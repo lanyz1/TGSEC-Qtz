@@ -3,9 +3,9 @@
 > **渗透中途必查。** 命中资产类型后：先本表 → `case-lessons/<slug>.md`（课）。全文卷已撤库（原文存本机案卷）。
 > 不要只读通用 playbook 就开打；同面有 case 时必须至少打开 1 篇相关课。
 
-- 课（case-lessons）：**127**（全量实计；含 web-security / web-injection / crypto-attacks 域）
+- 课（case-lessons）：**139**（全量实计；含 web-security / web-injection / crypto-attacks 域）
 - 域覆盖：api-security, auth-security, business-logic, cloud-security, gambling-pentest, llm-ai-security, recon, redteam-framework, reverse-engineering, web-attack, web-security, web-injection, crypto-attacks, gpu-ai-security
-- 生成：2026-09-20（闭环优化后） · 2026-10-12 增补（报告包 B 批） · 2026-10-17 增补（pack-20261017 +12 课）
+- 生成：2026-09-20（闭环优化后） · 2026-10-12 增补（报告包 B 批） · 2026-10-17 增补（pack-20261017 +12 课） · 2026-10-19 增补（pack-20261019 +12 课）
 
 ## 怎么用（Hermes / 任意 AI）
 
@@ -44,7 +44,7 @@
 | MCP / DCR / OAuth 客户端 | auth-security cloudflare-mcp / okx-mcp |
 | LLM / LiteLLM 网关 | `llm-gateway-pentest` + badhost-litellm |
 
-## `api-security`（18）
+## `api-security`（20）
 | slug | 一句话 | 课 | 全文 |
 |------|--------|----|------|
 | `711tock-tg-cloud` | - Source report: 711tock_审计报告.md | `domains/api-security/case-lessons/711tock-tg-cloud.md` | 已撤库 |
@@ -62,8 +62,10 @@
 | `kt8899-tg-cloud` | TG群控：SVG 验证码明文 + roleIdList:[] 绕过后门账号 + TG session 收割 | `domains/api-security/case-lessons/kt8899-tg-cloud-multisurface.md` | 已撤库 |
 | `fina-icu-audit` | fina.icu 非破坏审计：_app.config.js RSA 私钥内联 + 测试面板暴露 | `domains/api-security/case-lessons/fina-ruoyi-nondestructive-audit.md` | 已撤库 |
 | `openim-default-jwt-and-intel` | OpenIM 默认密钥 openIM123 伪造 imAdmin；「星环」指挥平台裸奔情报 | `domains/api-security/case-lessons/openim-default-jwt-and-intel.md` | — |
+| `lynxcode-heapdump-whitelist-takeover` | heapdump 扒白名单 → getLoginToken 任意用户 / userRole 自封超管 / 源码读取 | `domains/api-security/case-lessons/lynxcode-heapdump-whitelist-takeover.md` | — |
+| `dalikefu-backup-2fa-skip` | 目录 403 但备份直读 → bcrypt+TOTP 明文 → 登录 code 空值绕过接管客服后台 | `domains/api-security/case-lessons/dalikefu-backup-2fa-skip.md` | — |
 
-## `auth-security`（6）
+## `auth-security`（9）
 | slug | 一句话 | 课 | 全文 |
 |------|--------|----|------|
 | `cloudflare-mcp-dcr` | - Source report: Cloudflare_DCR_漏洞报告.md | `domains/auth-security/case-lessons/cloudflare-mcp-dcr.md` | 已撤库 |
@@ -72,8 +74,11 @@
 | `ruoyi-plus-anonymous-gettoken` | RuoYi-Vue-Plus 匿名/getToken发固定会员会话→批量PII | `domains/auth-security/case-lessons/ruoyi-plus-anonymous-gettoken.md` | — |
 | `xmnyme-forget-unauth-code` | 未授权 send_email type=2 + forget_password 改密接管邮箱号；后台 429 禁喷 | `domains/auth-security/case-lessons/xmnyme-forget-unauth-code.md` | — |
 | `2fa-logic-bypass-13` | 2FA 逻辑绕过 13 条（响应篡改/码复用/关 2FA CSRF/不踢旧会话） | `domains/auth-security/case-lessons/2fa-logic-bypass-13.md` | — |
+| `sonata-code-array-totp-secret` | `_code[]=1` → hash_equals TypeError → debug 帧参数吐出 TOTP secret | `domains/auth-security/case-lessons/sonata-code-array-totp-secret.md` | — |
+| `zgycpd-lockout-oracle-budget` | 15min 锁窗 + 三级错误文案预言机；2-shot/16min 预算，HIT 即转 OTP | `domains/auth-security/case-lessons/zgycpd-lockout-oracle-budget.md` | — |
+| `botion-point-captcha-mask` | botion 点选：遮罩 pointer-events 必关；序号 1/2/3 才是成功；entryErr 22411=密码对 | `domains/auth-security/case-lessons/botion-point-captcha-mask.md` | — |
 
-## `business-logic`（20）
+## `business-logic`（21）
 | slug | 一句话 | 课 | 全文 |
 |------|--------|----|------|
 | `acg-faka-mass-hunt` | - Source report: acg_mass_hunt_report.md | `domains/business-logic/case-lessons/acg-faka-mass-hunt.md` | 已撤库 |
@@ -96,6 +101,7 @@
 | `zhihuizhongguo-final-205k` | 智慧中国终局：SSRF→Redis MIGRATE COPY 全键谱 → 205,676 全档 + 收网研判 | `domains/business-logic/case-lessons/zhihuizhongguo-final-205k.md` | — |
 | `minzu-gongfu-314k-idor` | 民族共富：equity IDOR 神谕 → 314k 全量（8 桶 242 req/s）+ 残差证明法 | `domains/business-logic/case-lessons/minzu-gongfu-314k-idor.md` | — |
 | `scam-exchange-evidence-and-fundgraph` | 杀猪盘归因/资金图谱四件套：订单溯源/邮件头/钓鱼统计/链上图谱 | `domains/business-logic/case-lessons/scam-exchange-evidence-and-fundgraph.md` | — |
+| `we7-cashier-fee-tamper` | 微擎收银台金额由 DOM 计算、params base64 改 fee；只定性到展示层 | `domains/business-logic/case-lessons/we7-cashier-fee-tamper.md` | — |
 
 ## `cloud-security`（4）
 | slug | 一句话 | 课 | 全文 |
@@ -105,7 +111,7 @@
 | `saas-backup-bucket-full-db-offline` | SaaS 整库备份桶一网打尽：19 租户每 30 分钟备份 + 离线破密 + 完整性证明 | `domains/cloud-security/case-lessons/saas-backup-bucket-full-db-offline.md` | — |
 | `ha8-aws-backup-empire-whitelabel` | AWS 74 桶备份帝国：白标家族源码/数据总入口 | `domains/cloud-security/case-lessons/ha8-aws-backup-empire-whitelabel.md` | — |
 
-## `gambling-pentest`（14）
+## `gambling-pentest`（16）
 | slug | 一句话 | 课 | 全文 |
 |------|--------|----|------|
 | `712win3-partial-users` | 玩家态可扩 部分用户（排行榜 11326 + BindThird 占用预言机 + FB 弱密）；全站用户表卡在 admin JWT（cache 桶）/ 外网 MSSQL ACL。 | `domains/gambling-pentest/case-lessons/712win3-partial-users.md` | 已撤库 |
@@ -122,6 +128,8 @@
 | `ha8-hash8-casino-chain` | 哈希8加密赌场：ECDH v2/WS 信道突破/验证码族/风控指纹对抗/加固战 | `domains/gambling-pentest/case-lessons/ha8-hash8-casino-chain.md` | — |
 | `olympus-tm99s-filament-rce-ddl` | FILAMENT 显示名 LFI → PEARCMD 马 → rc code 注入 → DDL 克隆表 → 10 库 | `domains/gambling-pentest/case-lessons/olympus-tm99s-filament-rce-ddl.md` | — |
 | `r64-grey-card-ledger-desens` | R64 灰产卡密台账判读：字段模板 + 脱敏不彻底判据 + 实体链 | `domains/gambling-pentest/case-lessons/r64-grey-card-ledger-desens.md` | — |
+| `ttzslots-gameinternal-rtp-control` | 去 `/admin` 前缀的 gameInternal 未授权：RTP 软/硬控、养客杀客字段全表 | `domains/gambling-pentest/case-lessons/ttzslots-gameinternal-rtp-control.md` | — |
+| `v66-seo-poison-front-token` | SEO 壳→V66 导航 config.json 未鉴权→CMS XSS 偷前台 token；错误码语义表 | `domains/gambling-pentest/case-lessons/v66-seo-poison-front-token.md` | — |
 
 ## `llm-ai-security`（2）
 | slug | 一句话 | 课 | 全文 |
@@ -129,7 +137,7 @@
 | `badhost-litellm` | - Source report: BadHost_LiteLLM_报告.md | `domains/llm-ai-security/case-lessons/badhost-litellm.md` | 已撤库 |
 | `xiniuzi-shannon-llm-container-root` | LLM /tools/execute → 容器 root + 反向隧道持久化（Shannon 栈） | `domains/llm-ai-security/case-lessons/xiniuzi-shannon-llm-container-root.md` | — |
 
-## `recon`（13）
+## `recon`（14）
 | slug | 一句话 | 课 | 全文 |
 |------|--------|----|------|
 | `176-122-161-117-audit` | - Source report: 176.122.161.117-渗透审计报告.md | `domains/recon/case-lessons/176-122-161-117-audit.md` | 已撤库 |
@@ -142,6 +150,7 @@
 | `143-tg-farm` | 单 IP 36-40 套系统：TG 监听三件套 + 策略平台 + 假投注；端口→应用矩阵 | `domains/recon/case-lessons/143-tg-farm-takeover.md` | 已撤库 |
 | `tg-fmt30-delivery-audit` | TG 会话交割格式 + 抽检外推 + 禁混算口径表 | `domains/recon/case-lessons/tg-fmt30-delivery-audit.md` | — |
 | `email-archive-extraction-assessment` | 58,977 封邮件批量分类法 / 实体抽取 / 企业画像六要素 | `domains/recon/case-lessons/email-archive-extraction-assessment.md` | — |
+| `ydt-ops-origin-topology` | 云顶盾 Ops 弱口令 → rules 表即回源拓扑（宝塔/MySQL/MinIO/节点网关） | `domains/recon/case-lessons/ydt-ops-origin-topology.md` | — |
 
 ## `redteam-framework`（3）
 | slug | 一句话 | 课 | 全文 |
@@ -160,7 +169,7 @@
 | `c17-captured-arsenal-persistence` | 缴获包四底座：APK 授权爆破 / WebRTC 追踪 / UDS 微服务 C2 / Steam 群控 | `domains/reverse-engineering/case-lessons/c17-captured-arsenal-persistence.md` | — |
 | `hyrz-il2cpp-privacy-audit` | IL2CPP 字段链定位 tel_number；ACE 30s 校验；静态证据分级不越级 | `domains/reverse-engineering/case-lessons/hyrz-il2cpp-privacy-audit.md` | — |
 
-## `web-attack`（20）
+## `web-attack`（23）
 | slug | 一句话 | 课 | 全文 |
 |------|--------|----|------|
 | `183-179-252-26` | - Source report: 渗透测试报告-183.179.252.26.md | `domains/web-attack/case-lessons/183-179-252-26.md` | 已撤库 |
@@ -182,6 +191,9 @@
 | `guoqiang-jinpan` | /install 重入 + rogue MySQL 写配置；FCGI sock 0666 + sendmail 绕 disable_functions | `domains/web-attack/case-lessons/install-reentry-rogue-mysql.md` | 已撤库 |
 | `skyline-cpanel-28site-chain` | cPanel 共享主机 28 站链：FoxQR 上传 RCE → .env/27库 → 隐藏 SSH 21098 → SOCKS | `domains/web-attack/case-lessons/skyline-cpanel-28site-chain.md` | — |
 | `ha8-ghgc-sysjob-to-cron-root` | RuoYi sys_job 直写库→JNDI→MUDb→/etc/cron.d root 链 | `domains/web-attack/case-lessons/ha8-ghgc-sysjob-to-cron-root.md` | — |
+| `subconverter-getlocal-quickjs-rce` | subconverter /getlocal 任意读 + filter_script QuickJS RCE + Cloudreve 策略写 root | `domains/web-attack/case-lessons/subconverter-getlocal-quickjs-rce.md` | — |
+| `playtube-social-login-forge` | PlayTube social_login 伪造 base64 access_token → user_id=1 管理员 | `domains/web-attack/case-lessons/playtube-social-login-forge.md` | — |
+| `phpstudy-workerman-root` | FastAdmin + UEditor catchimage/phar → phpstudy 9080 → Workerman 8090 root | `domains/web-attack/case-lessons/phpstudy-workerman-root.md` | — |
 
 ## `web-security`（13）
 | slug | 一句话 | 课 | 全文 |
