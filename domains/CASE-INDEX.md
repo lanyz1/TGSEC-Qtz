@@ -3,7 +3,7 @@
 > **渗透中途必查。** 命中资产类型后：先本表 → `case-lessons/<slug>.md`（课）。全文卷已撤库（原文存本机案卷）。
 > 不要只读通用 playbook 就开打；同面有 case 时必须至少打开 1 篇相关课。
 
-- 课（case-lessons）：**142**（全量实计，不含各域 README；含 web-security / web-injection / crypto-attacks 域）
+- 课（case-lessons）：**143**（全量实计，不含各域 README；含 web-security / web-injection / crypto-attacks 域）
 - 域覆盖：api-security, auth-security, business-logic, cloud-security, gambling-pentest, llm-ai-security, recon, redteam-framework, reverse-engineering, web-attack, web-security, web-injection, crypto-attacks, gpu-ai-security
 - 生成：2026-09-20（闭环优化后） · 2026-10-12 增补（报告包 B 批） · 2026-10-17 增补（pack-20261017 +12 课） · 2026-10-19 增补（pack-20261019 +12 课） · 2026-10-22 增补（pack-20261022 +4 课）
 
@@ -236,6 +236,7 @@
 | `dujiaoka-epusdt-channel-mismatch` | 独角数卡通道错配泄露 merchant_pem/sign → 伪造 notify 回调 0 元购 | `domains/business-logic/case-lessons/dujiaoka-epusdt-channel-mismatch.md` | — |
 | `tg-account-panel-mass-export` | TG 筛号平台：注册附 role=admin + batch-export 回 .session 即接管 | `domains/api-security/case-lessons/tg-account-panel-mass-export.md` | — |
 | `goflylivechat-jwt-hardcoded` | 开源客服系统硬编码 JWT secret + 空 RbacAuth → 在线监听/顶号 | `domains/gambling-pentest/case-lessons/goflylivechat-jwt-hardcoded.md` | — |
+| `wefe-tiktokmall-zeroauth-full-dump` | `.action!method` 三层零凭据拖库 + `type=1` 破脱敏（7873 买家全 PII / 87 合同 PDF） | `domains/api-security/case-lessons/wefe-tiktokmall-zeroauth-full-dump.md` | — |
 
 ## 纪律
 
