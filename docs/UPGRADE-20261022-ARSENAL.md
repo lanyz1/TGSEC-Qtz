@@ -39,6 +39,8 @@ git pull origin master
 bash scripts/apply-arsenal-20261022.sh
 ```
 
+> 若 `git pull` 报 `divergent branches`（本批中途 amend 过一次历史）：`git stash -u && git fetch origin && git reset --hard origin/master`，再跑脚本。
+
 脚本做 6 步，**幂等**，重复跑不会重复删：
 
 1. 把仓库版 `tools/arsenal/*` 装到 `~/.hermes/arsenal/`（覆盖旧版）
