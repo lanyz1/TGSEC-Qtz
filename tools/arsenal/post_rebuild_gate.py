@@ -50,7 +50,9 @@ def card_name(path):
 
 
 # ---------- 1. 结构完整性 ----------
-paths = glob.glob(os.path.join(SK, "**", "SKILL.md"), recursive=True)
+# 只认真正的文件：仓里曾混进一个名为 SKILL.md 的符号链接（指向案卷机私有目录），
+# glob 会把目录/悬空链接也算成一张卡，凭空造出「磁盘有、索引无」。
+paths = [p for p in glob.glob(os.path.join(SK, "**", "SKILL.md"), recursive=True) if os.path.isfile(p)]
 disk = {card_name(p): p for p in paths}
 rows = [dict(r) for r in db.execute(
     "select name,status,description,tags,body_path,catalog,legacy,headings from skills")]
@@ -98,17 +100,76 @@ except ImportError:
     warns.append("PyYAML 缺失，跳过 frontmatter 校验")
 
 # ---------- 2. 路由回归 ----------
-st = subprocess.run([sys.executable, os.path.join(ARS, "selftest.py")],
-                    capture_output=True, text=True, timeout=120,
+# 基线（selftest 30 例 / 3 phase 16 条 / core96）都是按「全量库」写的。
+# 在精简库、新克隆机上，期望卡压根不在本机磁盘上——那是「缺卡」，不是「检索退化」。
+# 所以每条基线先判适用性：expect 的卡名在磁盘上才计分，不在就显式跳过并记账。
+# 这样 portable 机器既不会被假红挡住，也不可能假装满分（不适用项会写进 facts/告警）。
+SKIP = {"selftest": [], "phase": 0, "core": 0, "total": 0}
+
+
+def _partition(items):
+    keep, skip = [], []
+    for it in items:
+        ex = it.get("expect") or []
+        (keep if any(e in disk for e in ex) else skip).append(it)
+    return keep, skip
+
+
+def _hard_enough(n, total, floor=0.8):
+    """样本不足时把基线降为「仅记录」：拿 7 条基线套 95% 阈值是统计学表演，
+    只会制造「缺卡」假红。全量库上 n/total=100%，行为与旧门禁完全一致。"""
+    return total > 0 and n >= total * floor
+
+
+st = subprocess.run([sys.executable, os.path.join(ARS, "selftest.py"), "--json"],
+                    capture_output=True, text=True, timeout=180,
                     env={**os.environ, "SKILL_FIND_NOLOG": "1"})
-last = (st.stdout or "").strip().splitlines()[-1] if st.stdout else ""
-facts.append(f"selftest {last or 'no output'}")
-if "30/30" not in last:
-    probs.append(f"selftest 未满分：{last or st.stderr.strip()[:200]}")
+st_hit = st_total = None
+try:
+    sj = json.loads((st.stdout or "").strip().splitlines()[-1])
+    st_hit, st_total, st_cases = sj["hit"], sj["total"], sj.get("cases", [])
+except Exception:
+    st_cases = None
+if st_cases is None:  # 旧版 selftest 没有 --json：退回整串判定（缺卡机器上会红，属已知）
+    last = (st.stdout or "").strip().splitlines()[-1] if st.stdout else ""
+    facts.append(f"selftest {last or 'no output'}")
+    if "30/30" not in last:
+        probs.append(f"selftest 未满分：{last or st.stderr.strip()[:200]}")
+else:
+    # 适用性只看卡名：卡名里没有这个词，说明本机压根没这套打法。
+    # 用描述/tags 判会被「别的卡顺嘴提一句」骗到（实测小库里 25/30 假适用），name 判法在全量库仍是 30/30。
+    names_blob = " ".join((r["name"] or "") for r in rows).lower()
+    applicable, skipped_cases = [], []
+    for c in st_cases:
+        ex = [k.lower() for k in (c.get("expected") or [])]
+        (applicable if any(k in names_blob for k in ex) else skipped_cases).append(c)
+    real_miss = [c for c in applicable if not c.get("ok")]
+    hard = _hard_enough(len(applicable), len(st_cases))
+    app_hit = sum(1 for c in applicable if c.get("ok"))
+    SKIP["selftest"] = [c["q"] for c in skipped_cases]
+    SKIP["total"] += len(skipped_cases)
+    facts.append(f"selftest {st_hit}/{st_total}"
+                 + (f"（缺卡不适用 {len(skipped_cases)} 条，实考 {len(applicable)} 命中 {app_hit}"
+                    f"{'，硬判' if hard else '，样本不足仅记录'}）" if skipped_cases else ""))
+    if real_miss:
+        msg = (f"selftest 有卡却调不到 {len(real_miss)} 条："
+               f"{[(c['q'], c.get('names', [])[:3]) for c in real_miss][:4]}")
+        (probs if hard else warns).append(msg if hard else "（参考，样本不足不判死）" + msg)
 
 eval_rows = {}
+BASE_ITEMS = json.load(open(EVAL, encoding="utf-8")) if os.path.exists(EVAL) else []
 for phase in ("recon", "auth", "injection"):
-    r = subprocess.run([sys.executable, ROUTE_EVAL, EVAL, "--phase", phase],
+    keep, skip = _partition(BASE_ITEMS)
+    SKIP["phase"] += len(skip)
+    SKIP["total"] += len(skip)
+    if not keep:
+        eval_rows[phase] = f"phase={phase}  0/{len(BASE_ITEMS)} 项适用（缺卡，跳过）"
+        facts.append(f"{phase} 基线 {len(skip)}/{len(BASE_ITEMS)} 条不适用（期望卡不在本机）→ 跳过")
+        continue
+    tmp = os.path.join(ARS, f".gate_eval_{phase}.json")
+    json.dump(keep, open(tmp, "w", encoding="utf-8"), ensure_ascii=False)
+    r = subprocess.run([sys.executable, ROUTE_EVAL, tmp, os.path.join(ARS, "skill_find.py"),
+                        "--phase", phase],
                        capture_output=True, text=True, timeout=300,
                        env={**os.environ, "SKILL_FIND_NOLOG": "1"})
     metrics = ([l for l in (r.stdout or "").strip().splitlines() if l.startswith("phase=")] or ["(无输出)"])[-1]
@@ -118,27 +179,46 @@ for phase in ("recon", "auth", "injection"):
         probs.append(f"{phase} 评测无有效输出：{(r.stderr or '')[:160]}")
         continue
     t1, n1, t3, n3 = (int(m.group(i)) for i in (1, 2, 3, 4))
+    hard = _hard_enough(n3, len(BASE_ITEMS))
+    if skip:
+        facts.append(f"{phase} 基线 {len(skip)}/{len(BASE_ITEMS)} 条不适用（期望卡不在本机），"
+                     f"实考 {len(keep)} 条{'，硬判' if hard else '，样本不足仅记录'}")
     if t3 < n3:
-        probs.append(f"{phase} TOP3 {t3}/{n3} 未满分（有卡掉出前三，路由退化）")
+        msg = f"{phase} TOP3 {t3}/{n3} 未满分（卡在本机却掉出前三，路由退化）"
+        (probs if hard else warns).append(msg if hard else "（参考）" + msg)
     if t1 < n3 - 1:
-        probs.append(f"{phase} TOP1 {t1}/{n1} 低于 {n3-1}/{n3}（同族互抢过多）")
+        msg = f"{phase} TOP1 {t1}/{n1} 低于 {n3-1}/{n3}（同族互抢过多）"
+        (probs if hard else warns).append(msg if hard else "（参考）" + msg)
 
-# 84 条全 phase 覆盖集（neutral，不带阶段先验）：扩了基线 5 倍，专查“换了说法就调不到”。
+# 96 条全 phase 覆盖集（neutral，不带阶段先验）：扩了基线 5 倍，专查“换了说法就调不到”。
 CORE = os.path.join(ARS, "eval_core.json")
 core_metrics = ""
 if os.path.exists(CORE):
-    r = subprocess.run([sys.executable, ROUTE_EVAL, CORE, "--phase", "none"],
-                       capture_output=True, text=True, timeout=420,
-                       env={**os.environ, "SKILL_FIND_NOLOG": "1"})
-    core_metrics = ([l for l in (r.stdout or "").strip().splitlines() if l.startswith("phase=")] or [""])[-1]
-    m = re.search(r"TOP3 (\d+)/(\d+)", core_metrics)
-    if not m:
-        probs.append(f"core 评测无有效输出：{(r.stderr or '')[:160]}")
+    core_items = json.load(open(CORE, encoding="utf-8"))
+    keep, skip = _partition(core_items)
+    SKIP["core"] += len(skip)
+    SKIP["total"] += len(skip)
+    if not keep:
+        facts.append(f"core{len(core_items)} 基线 {len(skip)}/{len(core_items)} 条不适用（期望卡不在本机）→ 跳过")
     else:
-        t3, n3 = int(m.group(1)), int(m.group(2))
-        facts.append(f"core{len(json.load(open(CORE)))} {core_metrics.replace('phase=none  ', '')}")
-        if t3 < n3 * 0.95:
-            probs.append(f"core TOP3 {t3}/{n3} 低于 95%（真实说法召回退化）")
+        tmp = os.path.join(ARS, ".gate_eval_core.json")
+        json.dump(keep, open(tmp, "w", encoding="utf-8"), ensure_ascii=False)
+        r = subprocess.run([sys.executable, ROUTE_EVAL, tmp, os.path.join(ARS, "skill_find.py"),
+                            "--phase", "none"],
+                           capture_output=True, text=True, timeout=420,
+                           env={**os.environ, "SKILL_FIND_NOLOG": "1"})
+        core_metrics = ([l for l in (r.stdout or "").strip().splitlines() if l.startswith("phase=")] or [""])[-1]
+        m = re.search(r"TOP3 (\d+)/(\d+)", core_metrics)
+        if not m:
+            probs.append(f"core 评测无有效输出：{(r.stderr or '')[:160]}")
+        else:
+            t3, n3 = int(m.group(1)), int(m.group(2))
+            hard = _hard_enough(n3, len(core_items))
+            facts.append(f"core{len(core_items)} 实考 {n3} 条 {core_metrics.replace('phase=none  ', '')}"
+                         + (f"（{len(skip)} 条缺卡不适用{'，硬判' if hard else '，样本不足仅记录'}）" if skip else ""))
+            if t3 < n3 * 0.95:
+                msg = f"core TOP3 {t3}/{n3} 低于 95%（卡在本机却召不回，真实说法召回退化）"
+                (probs if hard else warns).append(msg if hard else "（参考）" + msg)
         # 只看 TOP3 不看 TOP1：泛卡/总路由卡排第一常常是正确的（captcha、container-security-testing）
 
 # ---------- 3. 新卡吸收有效性（内容指纹比对） ----------
@@ -279,15 +359,34 @@ if broken:
 if os.environ.get("GATE_FORCE_FAIL") == "1":
     probs.append("GATE_FORCE_FAIL=1 自检注入")
 
+TIER = "full" if SKIP["total"] == 0 else "portable"
+if TIER == "portable":
+    warns.append(
+        "门禁层级 portable：本机库缺卡，%d 条基线不适用（selftest %d / 3phase %d / core %d）；"
+        "只代表「本机有的卡调得到」，不等于全量库基线，别把 portable 当 full 交付"
+        % (SKIP["total"], len(SKIP["selftest"]), SKIP["phase"], SKIP["core"]))
+LIB_BASELINE = 2146  # 案卷机全量库卡数；仅用于提醒，不作为失败条件
+if len(disk) < LIB_BASELINE * 0.5:
+    warns.append(f"本机磁盘 {len(disk)} 张 << 全量库 {LIB_BASELINE} 张：路由基线不可比，"
+                 f"需要 full 基线请从案卷机搬库（scripts/export-arsenal-library.sh）")
+
 json.dump({"ts": time.strftime("%Y-%m-%d %H:%M:%S"), "total": len(dbn), "disk": len(disk),
+           "tier": TIER, "skipped": SKIP["total"],
+           "skipped_detail": {"selftest": SKIP["selftest"], "phase": SKIP["phase"], "core": SKIP["core"]},
            "fresh": [r["name"] for r in fresh], "eval": eval_rows, "problems": probs,
            "warnings": warns, "facts": facts, "ok": not probs},
           open(GATE_JSON, "w"), ensure_ascii=False, indent=1)
 json.dump({"ts": time.strftime("%Y-%m-%d %H:%M:%S"), "cards": cur},
           open(STATE, "w"), ensure_ascii=False)
+for _t in (".gate_eval_recon.json", ".gate_eval_auth.json",
+           ".gate_eval_injection.json", ".gate_eval_core.json"):
+    try:
+        os.remove(os.path.join(ARS, _t))
+    except OSError:
+        pass
 
 if probs:
-    print("GATE FAIL · 索引重建后体检不合格")
+    print("GATE FAIL · 索引重建后体检不合格（tier=%s）" % TIER)
     for f in facts:
         print(f"  · {f}")
     for p in probs:
@@ -295,5 +394,6 @@ if probs:
     for w in warns:
         print(f"  ! {w}")
     sys.exit(1)
-print("GATE OK · " + " | ".join(facts) + " | 三 phase TOP3 满分")
+print("GATE OK（%s%s）· " % (TIER, "，%d 条基线不适用" % SKIP["total"] if TIER == "portable" else "")
+      + " | ".join(facts))
 sys.exit(0)

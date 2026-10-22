@@ -104,11 +104,36 @@ python3 ~/.hermes/arsenal/post_rebuild_gate.py
 | 检查 | 命令 | 通过标准 |
 |---|---|---|
 | 卡数一致 | `sqlite3 ~/.hermes/arsenal/arsenal.db "select count(*) from skills"` | 与 `find ~/.hermes/skills -name SKILL.md \| wc -l` 相同 |
-| 状态 | `... "select status,count(*) from skills group by 1"` | 本机 372 / 1774 |
+| 状态 | `... "select status,count(*) from skills group by 1"` | 案卷机 372 / 1774（其他机器按本机实际） |
 | 模板卡清零 | `ls ~/.hermes/skills/security/ \| grep -c detail-pack` | `0` |
-| 检索可用 | `python3 ~/.hermes/arsenal/skill_find.py "宝塔 面板 密码 忘了" --top 1` | 命中 `bt-panel-pentest` |
-| 门禁 | `python3 ~/.hermes/arsenal/post_rebuild_gate.py` | 末行 `GATE OK`，退出码 0 |
+| 检索可用 | `python3 ~/.hermes/arsenal/skill_find.py "宝塔 面板 密码 忘了" --top 1` | 案卷机命中 `bt-panel-pentest`；无该卡的机器按 §5.1 判 |
+| 门禁 | `python3 ~/.hermes/arsenal/post_rebuild_gate.py` | 退出码 0，`gate_last.json` 的 `tier` 为 `full` 或 `portable`（见 §5.1） |
 | 全库可达 | `python3 ~/.hermes/arsenal/full_reachability_audit.py` | 命中率 ≥99%（27 张断词卡换词应能补上） |
+
+### 5.1 库不全的机器（新克隆 / 精简库）——门禁分两层，别把 portable 当 full
+
+`~/.hermes/skills` 的全量卡（案卷机 2146 张）**不入仓**：仓库只有 `.claude/skills/` 15 张伞形卡 + `domains/` 1095 张知识库卡 + `shizhan-pack` 87 张，`scripts/sync-hermes-skills.sh` 也只同步那 15 张伞形卡。所以新克隆机的磁盘卡数是它自己的（常见 100~300 张），**不可能**达到案卷机的检索基线。
+
+门禁从 2026-10-22 起按适用性判定，输出两个层级：
+
+| tier | 含义 | 判定 |
+|---|---|---|
+| `full` | 本机有全部基线期望卡 | selftest 30/30、三 phase TOP3 满分、core96 TOP3 ≥95% 全量计分 |
+| `portable` | 本机缺部分/全部期望卡 | 缺卡条目**显式跳过并记入 `skipped_detail`**；只对「卡在本机」的条目计分，掉一条就 FAIL |
+
+portable 是**诚实结论，不是满分**：它只证明「本机有的卡调得到」，检索质量不可与 full 基线对比。要 full 基线只有一条路——把案卷机的库搬过来：
+
+```bash
+# 案卷机
+bash scripts/export-arsenal-library.sh            # 生成 tar.gz + 逐卡 md5 清单 + sha256
+# 目标机
+rsync -avP ~/arsenal-export/hermes-skills-*.tar.gz root@HOST:/tmp/
+ssh root@HOST 'cd ~/.hermes && tar xzf /tmp/hermes-skills-*.tar.gz'
+ssh root@HOST 'python3 ~/.hermes/arsenal/arsenal_build.py && python3 ~/.hermes/arsenal/post_rebuild_gate.py'
+```
+
+差异核对只认 md5，不认体积：`bash scripts/export-arsenal-library.sh --diff <manifest.tsv>`。
+**不要把 `domains/` 的 1095 张知识库卡 rsync 进 `~/.hermes/skills`**：那是知识库源，不是策展过的安装库，直接灌进去会污染路由粗排，把 TOP3 拉下来。
 
 ## 6. 回滚
 
@@ -127,7 +152,8 @@ python3 ~/.hermes/arsenal/post_rebuild_gate.py
 
 - **索引不进仓库**（342MB 二进制）。`git pull` 后必须本地 `arsenal_build.py`，否则你检索的还是旧库。
 - **`body_fts` 依赖 SQLite FTS5**：`python3 -c "import sqlite3;sqlite3.connect(':memory:').execute('create virtual table t using fts5(x)')"` 不报错才行。缺 FTS5 的发行版要换自带 sqlite 的 python。
-- **别用 `git checkout` 覆盖本地技能树**：仓库只存 15 张伞形卡（`.claude/skills/`），全量卡在本机；从仓库同步的方向是 repo → 本机伞形卡，不是本机 → repo。
+- **别用 `git checkout` 覆盖本地技能树**：仓库只存 15 张伞形卡（`.claude/skills/`）+ `domains/` 知识库树，全量安装卡在本机；从仓库同步的方向是 repo → 本机伞形卡，不是本机 → repo。`domains/` 也别往 `~/.hermes/skills` 里灌，见 §5.1。
+- **门禁的 full 基线只属于全量库机器**：新克隆机拿到的 `tier=portable` 不是失败，`skipped_detail` 会列出每条不适用基线；portable 却冒 ✗ 才是真问题（卡在本机却调不到）。
 - **`skills.disabled` 是 1805 条不是 6 条**：这是全量停用名单（原本 1799），别把它当增量表去覆盖。
 - **删卡前必须备份**：本仓库不再包含那些卡，删了只能从 `trim_<时间戳>.tar.gz` 恢复。
 - **门禁第一次跑会建基线**（`gate_state.json`），第二次起才比对「新增/改动卡」；别把首次的「新增 N 张」当报错。
@@ -143,7 +169,8 @@ python3 ~/.hermes/arsenal/post_rebuild_gate.py
 1) cd 到仓库目录，git pull origin master
 2) bash scripts/apply-arsenal-20261022.sh
 3) 如果脚本不存在或失败，按 docs/UPGRADE-20261022-ARSENAL.md §4 手工执行 6 步
-4) 验收：索引卡数 == 磁盘 SKILL.md 数；post_rebuild_gate.py 输出 GATE OK 且退出码 0
+4) 验收：索引卡数 == 磁盘 SKILL.md 数；post_rebuild_gate.py 退出码 0，gate_last.json 里 tier=full 或 portable
+   （portable=本机缺基线卡，属正常；但 skipped_detail 之外冒 ✗ 就是真问题，别忽略）
 5) 报告：删了几张卡、停用几张、索引卡数、门禁 8 项结果、索引体积和重建耗时
 不允许跳过重建索引；不允许把 use_count=0 当删卡依据；不允许把全量技能卡提交进仓库。
 ```

@@ -40,6 +40,7 @@ CASES = [
 def main():
     hit = 0
     misses = []
+    results = []
     for q, expected, phase in CASES:
         r = subprocess.run(
             [sys.executable, os.path.join(ARS, "skill_find.py"), q, "--phase", phase, "--top", "5", "--json"],
@@ -49,12 +50,20 @@ def main():
             data = json.loads(r.stdout)
         except Exception:
             misses.append((q, "bad-json", r.stderr[:120]))
+            results.append({"q": q, "ok": False, "expected": expected, "names": [], "error": "bad-json"})
             continue
         blob = " ".join((x["name"] + " " + x["description"]).lower() for x in data)
         ok = any(e.lower() in blob for e in expected)
         hit += ok
+        names = [x["name"] for x in data]
+        results.append({"q": q, "ok": bool(ok), "expected": expected, "names": names})
         if not ok:
-            misses.append((q, expected, [x["name"] for x in data]))
+            misses.append((q, expected, names))
+    if "--json" in sys.argv:
+        # post_rebuild_gate 用：门禁必须按「本机有没有对应卡」判适用性，
+        # 只给一行 route-hit 的话，缺卡机器上分不清「没卡」和「路由退化」。
+        print(json.dumps({"hit": hit, "total": len(CASES), "cases": results}, ensure_ascii=False))
+        sys.exit(0 if hit == len(CASES) else 1)
     print(f"route-hit {hit}/{len(CASES)}")
     for m in misses:
         print("MISS", m)

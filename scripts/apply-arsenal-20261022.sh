@@ -87,14 +87,32 @@ else
 fi
 
 say "6/6 重建索引 + 门禁"
+DISK_N=$(find "$SK" -name SKILL.md | wc -l | tr -d ' ')
+echo "  预检：本机 SKILL.md $DISK_N 张"
+if [ "$DISK_N" -lt 1000 ]; then
+  echo "  [i] 精简库/新克隆机。门禁会输出 portable 层级：基线按「本机有卡才计分」，"
+  echo "      不适用条目逐条列在 facts 里，不再把缺卡误判成检索退化。"
+  echo "      要 full 基线（案卷机 2146 卡）请先在案卷机跑 scripts/export-arsenal-library.sh 搬库。"
+fi
 [ -f "$AR/arsenal_build.py" ] || { echo "FATAL: $AR/arsenal_build.py 不存在"; exit 1; }
 time python3 "$AR/arsenal_build.py"
 python3 "$AR/post_rebuild_gate.py"
 RC=$?
 echo
-if [ $RC -eq 0 ]; then
-  echo "升级完成：索引应为 2146 卡（启用 372 / 归档 1774），门禁 GATE OK。"
-else
-  echo "门禁未过（rc=$RC）：先看上面 ✗ 行；回滚见 docs/UPGRADE-20261022-ARSENAL.md §回滚"
-fi
+python3 - "$AR/gate_last.json" <<'PY'
+import json, sys
+try:
+    d = json.load(open(sys.argv[1]))
+except Exception:
+    print("  门禁状态文件读不到：%s" % sys.argv[1]); raise SystemExit(0)
+tier, ok = d.get("tier", "?"), d.get("ok")
+print("  索引 %s 卡 / 磁盘 %s 张 · tier=%s · 不适用基线 %s 条"
+      % (d.get("total"), d.get("disk"), tier, d.get("skipped", 0)))
+if ok and tier == "full":
+    print("升级完成：全量库基线全绿（selftest / core96 / 三 phase 全量计分）。")
+elif ok:
+    print("升级完成（portable）：本机库不全，基线只按「本机有卡」的条目计分；full 基线需搬全量库。")
+else:
+    print("门禁未过（判的不是缺卡，是真问题）：看上面 ✗ 行；回滚见 docs/UPGRADE-20261022-ARSENAL.md §回滚")
+PY
 exit $RC

@@ -1,5 +1,5 @@
 ---
-name: conducting-cyber-ri[REDACTED]
+name: conducting-cyber-risk-assessment-with-nist-800-30
 description: >-
   Conduct a defensible cybersecurity risk assessment using the NIST SP 800-30 Rev 1
   methodology: prepare scope and a risk model, identify threat sources and threat events,

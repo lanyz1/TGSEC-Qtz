@@ -1,5 +1,5 @@
 ---
-name: edgeone skill scanner
+name: edgeone-skill-scanner
 version: 1.0.0
 author: Tencent Zhuque Lab
 auth: aigsec

@@ -14,6 +14,8 @@ TGSEC-Qtzuu 技能库换代了（2026-10-22，master）。
 升级（仓库目录里跑）：
   git pull origin master && bash scripts/apply-arsenal-20261022.sh
 验收：脚本最后必须打印 GATE OK，且「索引卡数 == 磁盘 SKILL.md 数」。
+      库不全的机器会打印 `GATE OK（portable，N 条基线不适用）`——那是正常结论，不是失败；
+      判定细则见 docs/UPGRADE-20261022-ARSENAL.md §5.1（portable≠满分，full 基线要搬全量库）。
 说明：docs/UPGRADE-20261022-ARSENAL.md
 ```
 
@@ -38,10 +40,10 @@ TGSEC-Qtzuu 技能库换代了（2026-10-22，master）。
 
 4) 验收（全过才算完）：
    - python3 ~/.hermes/arsenal/arsenal_build.py      # 结束打印 total/enabled/disabled
-   - python3 ~/.hermes/arsenal/post_rebuild_gate.py  # 末行必须是 GATE OK，退出码 0
+   - python3 ~/.hermes/arsenal/post_rebuild_gate.py  # 退出码 0；gate_last.json 里 tier=full 或 portable
    - 索引卡数 == find ~/.hermes/skills -name SKILL.md | wc -l
    - ls ~/.hermes/skills/security | grep -c detail-pack   # 必须是 0
-   - python3 ~/.hermes/arsenal/skill_find.py "宝塔 面板 密码 忘了" --top 1   # 必须命中 bt-panel-pentest
+   - python3 ~/.hermes/arsenal/skill_find.py "宝塔 面板 密码 忘了" --top 1   # 有 bt-panel-pentest 的机器必须命中它；没有则该条不适用
 
 5) 汇报格式（缺一项算没做完）：
    删了几张卡 / 停用几张 / 索引卡数 / 门禁 8 项结果 / 索引体积 / 重建耗时 / 有没有报错。
@@ -71,5 +73,6 @@ python3 ~/.hermes/arsenal/arsenal_build.py && python3 ~/.hermes/arsenal/post_reb
 ## 四、一句话验收
 
 > 脚本末行 `GATE OK` + 索引卡数等于磁盘 `SKILL.md` 数 + `detail-pack` 计数为 0。
+> 库不全的机器会带 `portable` 后缀并列出不适用基线数：**这是真话，不是满分**（要 full 基线就搬库，见 UPGRADE §5.1）。
 
 出问题回滚：`docs/UPGRADE-20261022-ARSENAL.md §6`（tar 解回 + 从 `skills.disabled` 删 6 个名字 + 重建）。
