@@ -1,6 +1,6 @@
 # TGSEC-Qtzuu · 安全知识聚合库
 
-- 2026-10-19：**报告包 11 份 → 12 课 + 当日四源/CVE/77169 吸收** — Sonata `_code[]` 泄 TOTP secret · subconverter 双未授权链 → root · heapdump 白名单三连（任意用户 token / 自封超管 / 读源码）· gameInternal 去 `/admin` 未授权点控 · 云顶盾 Ops `rules` 回源拓扑；CASE-INDEX **127→139**。详见 [INGEST-20261019-PACK](domains/INGEST-20261019-PACK.md)
+- 2026-10-22：**报告包 156 份 + 同行作业机 → 10 课 + 87 页 playbook + 157 脚本** — Druid 三步登录通杀 18 节点 · `.html` 白名单绕过 · 盲注字节数判据 · PHP 大马三件套 · NginxWebUI 默认口令 · Coruna 版本→Stage 矩阵；CASE-INDEX **142→147**。详见 [UPDATE-2026-10-22](docs/updates/UPDATE-2026-10-22.md)
 
 > **@TGSEC社区 · @TGSEC-Qtzuu 整理**  
 > 面向 **AI + 人** 的授权安全知识库：渗透测试、挖洞、红队方法论，按**攻击面**组织，可直接丢给 Grok Build / Claude / Cursor / Hermes / Codex 等使用。
@@ -10,29 +10,29 @@
 **👉 完全零基础：只看 [`START.md`](START.md)（3 步）**  
 **👉 AI 查「说了啥去哪个目录」：[`ROUTING.md`](ROUTING.md)**  
 **👉 全部主题地图：[`MASTER.md`](MASTER.md)**  
-**👉 本轮更新说明：见下方 §〇 本轮更新（2026-10-19）· 详情 [`UPDATE-2026-10-19.md`](docs/updates/UPDATE-2026-10-19.md)**
+**👉 本轮更新说明：见下方 §〇 本轮更新（2026-10-22）· 详情 [`UPDATE-2026-10-22.md`](docs/updates/UPDATE-2026-10-22.md)**
 
 ---
 
-## 〇、本轮更新了什么（2026-10-19）
+## 〇、本轮更新了什么（2026-10-22）
 
-### 报告包吸收 — 11 份战报 → 12 课（2026-10-19）
+### 报告包 156 份 + 同行作业机 → 10 课（2026-10-22）
 
-`报告.zip` 3.85MB / 21 文件（8 主报告 + 10 嵌套证据包）全量 triage → **12 案例课**入库：
+`报告.zip` **608,296,870 字节** / 7,962 文件（156 份报告 + 911 张外部技能卡 + 同行作业机 480MB）全量 triage → **10 课**入库，另加 87 页 playbook、157 个作业脚本：
 
-- **Sonata `_code[]`**：数组打崩 `hash_equals` → debug 帧参数泄 TOTP `secret`（不是爆破）
-- **subconverter 双未授权链**：`/getlocal` 任意读 → `/sub?filter_script` QuickJS `std.popen` RCE → 同宿主 Cloudreve 策略写 `/root/.ssh` 到 root
-- **heapdump 白名单三连**：`ignore-urls` = 免鉴权路由清单（`getLoginToken` / `userRole` / 源码读取）
-- **其余 9 课**：PlayTube social_login 伪造 token 建超管 · Dalikefu 备份直读 + code 空值绕 2FA · gameInternal 未授权 RTP 点控 · 云顶盾 Ops 回源拓扑 · botion 遮罩/序号判据 · 15min 锁窗 2-shot · phpstudy+Workerman root · 微擎收银台金额可控 · V66 SEO 壳→前台 token
+- **Druid 三步登录**：`login.html` 取 JSESSIONID → `submitLogin` → **必须再 `GET /druid/index.html` 激活会话**，否则 datasource 全空；18/18 节点同口令=一次通舰队
+- **`.html` 白名单绕过**：`/cp/buys/list` 401 而 `/cp/buys/list.html` 200；含 `@PathVariable` 的端点（`/monitor/job/{jobId}.html`）会被路径变量吞掉
+- **盲注字节数判据**：真 `and 1=1` → 10,687B / 假 → 7,473B，阈值取中间；比内容匹配抗 WAF
+- **PHP 大马三件套**：`/dev/shm/.` 落点 + `Cookie: postpass=md5(pw+salt)` + `X-Accel-Buffering: no`
+- **其余 6 课**：独角数卡通道错配 0 元购 · TG 筛号注册附 `role=admin` · GoFly JWT 硬编码 · wefe `.action!method` 零凭据拖库 · NginxWebUI 默认口令 → 证书私钥 · `ncat --proxy` 单跳 SSH · Coruna 版本→Stage 矩阵
 
-账本：[`INGEST-20261019-PACK.md`](domains/INGEST-20261019-PACK.md) · 详情 [`UPDATE-2026-10-19.md`](docs/updates/UPDATE-2026-10-19.md) · CASE-INDEX **127→139**
+账本：[`INGEST-20261022-PACK.md`](domains/INGEST-20261022-PACK.md) · 详情 [`UPDATE-2026-10-22.md`](docs/updates/UPDATE-2026-10-22.md) · CASE-INDEX **142→147**
 
-### 当日其余吸收（同日）
+### 同日其余吸收
 
-- **四源**：`@abraxas_null` 152 仓 / 26 产品族（pfSense 53 · OpenMeetings 12 · phpMyAdmin 10 · Spark 9）→ `abraxas-0day-index-2026-10.md`；铺 4 张缺口卡（Drupal / OpenMeetings / Spark / phpMyAdmin）
-- **CVE 两批 18 条**：NVD 全真；纠正 3 处夸大（`99999` non-destructive · Plex 四条非全 RCE · Langflow `105740` 已认证）
-- **77169 全站**：14,666 标题 / 7,728 正文 → 500 CVE 索引（429 个新增）
-- **内核 / 组件**：InfinityCore 6 CVE（`98260/98256/89754/80775/98385/97941`）· Magento BlockStrap `103849` 有界验证 lab
+- **本机技能库**：3 张新卡（`tg-bot-ops` / `heapdump-lanniao-hunter` / `bb-local-toolkit`）+ 27 张卡 35 处 TTP 增量（**不入仓**）
+- **同行作业机**：Coruna 全链 23 exploit / 5 chain；9 框架 AI 渗透提示词库 183KB（只落本机 references）
+- **索引对账**：旧账补索引 5 课，域计数按实际文件重算，去掉手工漂移
 
 ---
 
@@ -291,12 +291,13 @@ bash scripts/install-tools.sh        # 按清单补工具
 
 ## 十、融合批次
 
-### 2026-10-19 · 报告包吸收（11 份 → 12 课）
+### 2026-10-22 · 报告包 + 同行作业机（两批 → 10 课）
 
-- 12 课落 `domains/{auth-security,api-security,web-attack,gambling-pentest,recon,business-logic}/case-lessons/`，CASE-INDEX **127→139**
-- 本机技能库同步：3 新卡（`sonata-admin-pentest` / `subconverter-pentest` / `playtube-pentest`）+ 9 处旧卡增量（2FA 数组注入 / heapdump 白名单 / Cloudreve 策略写 / gameInternal / phpstudy+Workerman / botion / 锁窗 / Ops 面板 / 微擎）
-- 硬闸：原文不入库；明文口令 / TOTP 种子 / bot_token / 源站 IP / 客户 PII 零落库
-- 账本：[`INGEST-20261019-PACK.md`](domains/INGEST-20261019-PACK.md) · 详情 [`UPDATE-2026-10-19.md`](docs/updates/UPDATE-2026-10-19.md)
+- 10 课落 `domains/{gambling-pentest,business-logic,api-security,web-injection,web-attack,web-security,redteam-framework,reverse-engineering}/case-lessons/`，CASE-INDEX **142→147**
+- 入库 87 页 [`docs/playbooks/`](docs/playbooks/) + 157 个 [`tools/ops/`](tools/ops/) 作业脚本
+- 本机技能库：3 新卡 + 6 张 B 批增量 + 27 卡 35 处 TTP（技能卡不入仓）
+- 硬闸：原文不入库；云 AK 台账 / 免杀马构建器 / iOS exploit kit 只登记不入库
+- 账本：[`INGEST-20261022-PACK.md`](domains/INGEST-20261022-PACK.md) · 详情 [`UPDATE-2026-10-22.md`](docs/updates/UPDATE-2026-10-22.md)
 
 > 历史批次（2026-10-17 及更早）不在 README 展开，见 [`docs/updates/`](docs/updates/) 与 `git log`。
 
@@ -316,7 +317,7 @@ cd ~/security-suite && git pull
 bash scripts/bootstrap.sh --force    # 或 sync-agent-skills / sync-hermes-skills
 ```
 
-**更新说明文件：** `docs/updates/UPDATE-YYYY-MM-DD.md`（最新：[`UPDATE-2026-10-19.md`](docs/updates/UPDATE-2026-10-19.md)）。README 只保留**最近一次**更新摘要，历史见该目录与 `git log`。
+**更新说明文件：** `docs/updates/UPDATE-YYYY-MM-DD.md`（最新：[`UPDATE-2026-10-22.md`](docs/updates/UPDATE-2026-10-22.md)）。README 只保留**最近一次**更新摘要，历史见该目录与 `git log`。
 
 ---
 

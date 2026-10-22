@@ -3,9 +3,9 @@
 > **渗透中途必查。** 命中资产类型后：先本表 → `case-lessons/<slug>.md`（课）。全文卷已撤库（原文存本机案卷）。
 > 不要只读通用 playbook 就开打；同面有 case 时必须至少打开 1 篇相关课。
 
-- 课（case-lessons）：**143**（全量实计，不含各域 README；含 web-security / web-injection / crypto-attacks 域）
+- 课（case-lessons）：**147**（全量实计，不含各域 README；含 web-security / web-injection / crypto-attacks 域）
 - 域覆盖：api-security, auth-security, business-logic, cloud-security, gambling-pentest, llm-ai-security, recon, redteam-framework, reverse-engineering, web-attack, web-security, web-injection, crypto-attacks, gpu-ai-security
-- 生成：2026-09-20（闭环优化后） · 2026-10-12 增补（报告包 B 批） · 2026-10-17 增补（pack-20261017 +12 课） · 2026-10-19 增补（pack-20261019 +12 课） · 2026-10-22 增补（pack-20261022 +4 课）
+- 生成：2026-09-20（闭环优化后） · 2026-10-12 增补（报告包 B 批） · 2026-10-17 增补（pack-20261017 +12 课） · 2026-10-19 增补（pack-20261019 +12 课） · 2026-10-22 增补（pack-20261022 +5 课 / PEER_LOOT +5 课 / 旧账补索引 5 课）
 
 ## 怎么用（Hermes / 任意 AI）
 
@@ -44,7 +44,7 @@
 | MCP / DCR / OAuth 客户端 | auth-security cloudflare-mcp / okx-mcp |
 | LLM / LiteLLM 网关 | `llm-gateway-pentest` + badhost-litellm |
 
-## `api-security`（20）
+## `api-security`（22）
 | slug | 一句话 | 课 | 全文 |
 |------|--------|----|------|
 | `711tock-tg-cloud` | - Source report: 711tock_审计报告.md | `domains/api-security/case-lessons/711tock-tg-cloud.md` | 已撤库 |
@@ -64,6 +64,9 @@
 | `openim-default-jwt-and-intel` | OpenIM 默认密钥 openIM123 伪造 imAdmin；「星环」指挥平台裸奔情报 | `domains/api-security/case-lessons/openim-default-jwt-and-intel.md` | — |
 | `lynxcode-heapdump-whitelist-takeover` | heapdump 扒白名单 → getLoginToken 任意用户 / userRole 自封超管 / 源码读取 | `domains/api-security/case-lessons/lynxcode-heapdump-whitelist-takeover.md` | — |
 | `dalikefu-backup-2fa-skip` | 目录 403 但备份直读 → bcrypt+TOTP 明文 → 登录 code 空值绕过接管客服后台 | `domains/api-security/case-lessons/dalikefu-backup-2fa-skip.md` | — |
+| `double-content-type-parser-disparity` | 双 `Content-Type` 头解析分歧：反代与后端取不同头 → WAF 侧写绕过 | `domains/api-security/case-lessons/double-content-type-parser-disparity.md` | — |
+| `graphql-sort-to-es-painless` | GraphQL `sort_query` 未校验直通 ES `sort` → Painless 代码注入（H1 #3694007，$7,000） | `domains/api-security/case-lessons/graphql-sort-to-es-painless.md` | — |
+| `zhangduozhe-api-router-and-weakadmin` | 自研 `?action=` JSON 路由 2×2×2 调用约定 + 注册文案账号 oracle + 子系统弱口令 | `domains/api-security/case-lessons/zhangduozhe-api-router-and-weakadmin.md` | — |
 
 ## `auth-security`（9）
 | slug | 一句话 | 课 | 全文 |
@@ -78,7 +81,7 @@
 | `zgycpd-lockout-oracle-budget` | 15min 锁窗 + 三级错误文案预言机；2-shot/16min 预算，HIT 即转 OTP | `domains/auth-security/case-lessons/zgycpd-lockout-oracle-budget.md` | — |
 | `botion-point-captcha-mask` | botion 点选：遮罩 pointer-events 必关；序号 1/2/3 才是成功；entryErr 22411=密码对 | `domains/auth-security/case-lessons/botion-point-captcha-mask.md` | — |
 
-## `business-logic`（21）
+## `business-logic`（22）
 | slug | 一句话 | 课 | 全文 |
 |------|--------|----|------|
 | `acg-faka-mass-hunt` | - Source report: acg_mass_hunt_report.md | `domains/business-logic/case-lessons/acg-faka-mass-hunt.md` | 已撤库 |
@@ -111,7 +114,7 @@
 | `saas-backup-bucket-full-db-offline` | SaaS 整库备份桶一网打尽：19 租户每 30 分钟备份 + 离线破密 + 完整性证明 | `domains/cloud-security/case-lessons/saas-backup-bucket-full-db-offline.md` | — |
 | `ha8-aws-backup-empire-whitelabel` | AWS 74 桶备份帝国：白标家族源码/数据总入口 | `domains/cloud-security/case-lessons/ha8-aws-backup-empire-whitelabel.md` | — |
 
-## `gambling-pentest`（16）
+## `gambling-pentest`（18）
 | slug | 一句话 | 课 | 全文 |
 |------|--------|----|------|
 | `712win3-partial-users` | 玩家态可扩 部分用户（排行榜 11326 + BindThird 占用预言机 + FB 弱密）；全站用户表卡在 admin JWT（cache 桶）/ 外网 MSSQL ACL。 | `domains/gambling-pentest/case-lessons/712win3-partial-users.md` | 已撤库 |
@@ -137,7 +140,7 @@
 | `badhost-litellm` | - Source report: BadHost_LiteLLM_报告.md | `domains/llm-ai-security/case-lessons/badhost-litellm.md` | 已撤库 |
 | `xiniuzi-shannon-llm-container-root` | LLM /tools/execute → 容器 root + 反向隧道持久化（Shannon 栈） | `domains/llm-ai-security/case-lessons/xiniuzi-shannon-llm-container-root.md` | — |
 
-## `recon`（14）
+## `recon`（12）
 | slug | 一句话 | 课 | 全文 |
 |------|--------|----|------|
 | `176-122-161-117-audit` | - Source report: 176.122.161.117-渗透审计报告.md | `domains/recon/case-lessons/176-122-161-117-audit.md` | 已撤库 |
@@ -151,8 +154,9 @@
 | `tg-fmt30-delivery-audit` | TG 会话交割格式 + 抽检外推 + 禁混算口径表 | `domains/recon/case-lessons/tg-fmt30-delivery-audit.md` | — |
 | `email-archive-extraction-assessment` | 58,977 封邮件批量分类法 / 实体抽取 / 企业画像六要素 | `domains/recon/case-lessons/email-archive-extraction-assessment.md` | — |
 | `ydt-ops-origin-topology` | 云顶盾 Ops 弱口令 → rules 表即回源拓扑（宝塔/MySQL/MinIO/节点网关） | `domains/recon/case-lessons/ydt-ops-origin-topology.md` | — |
+| `appinsights-js-connection-string` | Azure App Insights 连接串 JS 泄漏：按设计公开，滥用面在写遥测 | `domains/recon/case-lessons/appinsights-js-connection-string.md` | — |
 
-## `redteam-framework`（3）
+## `redteam-framework`（4）
 | slug | 一句话 | 课 | 全文 |
 |------|--------|----|------|
 | `redteam-chain-reasoning-matrix` | - Source report: CLAUDE.md | `domains/redteam-framework/case-lessons/redteam-chain-reasoning-matrix.md` | 已撤库 |
@@ -160,7 +164,7 @@
 | `gameseal-b3w1443-not-landed` | 2000+ 域名矩阵 + TOTP 伪枚举；假阳性/负证据纪律（未落地） | `domains/redteam-framework/case-lessons/gameseal-b3w1443-not-landed.md` | — |
 | `session-20261012-three-chains` | 三链并进：kgytd JWT 枚举 / xiniuzi LLM tools RCE / nbgame operlog 权限地图 | `domains/redteam-framework/case-lessons/session-20261012-three-chains.md` | — |
 
-## `reverse-engineering`（5）
+## `reverse-engineering`（6）
 | slug | 一句话 | 课 | 全文 |
 |------|--------|----|------|
 | `jjpc28-frontend-malware` | - Source report: jjpc28-static-malware-analysis.md | `domains/reverse-engineering/case-lessons/jjpc28-frontend-malware.md` | 已撤库 |
@@ -169,7 +173,7 @@
 | `c17-captured-arsenal-persistence` | 缴获包四底座：APK 授权爆破 / WebRTC 追踪 / UDS 微服务 C2 / Steam 群控 | `domains/reverse-engineering/case-lessons/c17-captured-arsenal-persistence.md` | — |
 | `hyrz-il2cpp-privacy-audit` | IL2CPP 字段链定位 tel_number；ACE 30s 校验；静态证据分级不越级 | `domains/reverse-engineering/case-lessons/hyrz-il2cpp-privacy-audit.md` | — |
 
-## `web-attack`（23）
+## `web-attack`（24）
 | slug | 一句话 | 课 | 全文 |
 |------|--------|----|------|
 | `183-179-252-26` | - Source report: 渗透测试报告-183.179.252.26.md | `domains/web-attack/case-lessons/183-179-252-26.md` | 已撤库 |
@@ -194,8 +198,9 @@
 | `subconverter-getlocal-quickjs-rce` | subconverter /getlocal 任意读 + filter_script QuickJS RCE + Cloudreve 策略写 root | `domains/web-attack/case-lessons/subconverter-getlocal-quickjs-rce.md` | — |
 | `playtube-social-login-forge` | PlayTube social_login 伪造 base64 access_token → user_id=1 管理员 | `domains/web-attack/case-lessons/playtube-social-login-forge.md` | — |
 | `phpstudy-workerman-root` | FastAdmin + UEditor catchimage/phar → phpstudy 9080 → Workerman 8090 root | `domains/web-attack/case-lessons/phpstudy-workerman-root.md` | — |
+| `fcgi-socket-sendmail-disable-bypass` | FPM sock 0666 → `sendmail_path` 覆写绕 disable_functions → PwnKit root | `domains/web-attack/case-lessons/fcgi-socket-sendmail-disable-bypass.md` | — |
 
-## `web-security`（13）
+## `web-security`（14）
 | slug | 一句话 | 课 | 全文 |
 |------|--------|----|------|
 | `drainer-static-server-three-killshots` | 自建静态服务器盗U站：/server.js 源码直读 + ?soladmin=1 + 管理API未鉴权 | `domains/web-security/case-lessons/drainer-static-server-three-killshots.md` | — |
@@ -212,7 +217,7 @@
 | `okx-icu-darkword-c2-panel` | 恶意 SPA 面板：前端 AES 密钥 → SQLi 全库 → 注册角色注入 → Web 根可写传马 | `domains/web-security/case-lessons/okx-icu-darkword-c2-panel.md` | — |
 | `magento-recaptcha-header-signup` | Magento 2 建号绕过：X-ReCaptcha 头 + REST/表单逻辑不一致（fs 战役） | `domains/web-security/case-lessons/magento-recaptcha-header-signup.md` | — |
 
-## `web-injection`（4）
+## `web-injection`（5）
 | slug | 一句话 | 课 | 全文 |
 |------|--------|----|------|
 | `sqli-minimal-probe-to-ato` | SQLi 三步探型（200→500→200）→ ATO | `domains/web-injection/case-lessons/sqli-minimal-probe-to-ato.md` | — |
@@ -237,6 +242,11 @@
 | `tg-account-panel-mass-export` | TG 筛号平台：注册附 role=admin + batch-export 回 .session 即接管 | `domains/api-security/case-lessons/tg-account-panel-mass-export.md` | — |
 | `goflylivechat-jwt-hardcoded` | 开源客服系统硬编码 JWT secret + 空 RbacAuth → 在线监听/顶号 | `domains/gambling-pentest/case-lessons/goflylivechat-jwt-hardcoded.md` | — |
 | `wefe-tiktokmall-zeroauth-full-dump` | `.action!method` 三层零凭据拖库 + `type=1` 破脱敏（7873 买家全 PII / 87 合同 PDF） | `domains/api-security/case-lessons/wefe-tiktokmall-zeroauth-full-dump.md` | — |
+| `blind-sqli-byte-length-oracle` | 盲注用响应字节数做布尔判据（真 10,687B / 假 7,473B），阈值取中间 | `domains/web-injection/case-lessons/blind-sqli-byte-length-oracle.md` | — |
+| `php-webshell-stealth-trio` | PHP 大马三件套：`/dev/shm` 落点 + `postpass` 盐 Cookie + `X-Accel-Buffering:no` | `domains/web-attack/case-lessons/php-webshell-stealth-trio.md` | — |
+| `nginxwebui-default-admin` | NginxWebUI 8000：无鉴权 version 指纹 + admin/admin → 证书私钥 / 配置重载 | `domains/web-security/case-lessons/nginxwebui-default-admin.md` | — |
+| `ncat-proxy-single-hop-ssh` | `ncat --proxy` 塞 ProxyCommand 单跳 SSH，替代 proxychains 全局劫持 | `domains/redteam-framework/case-lessons/ncat-proxy-single-hop-ssh.md` | — |
+| `coruna-ios-stage-matrix` | Coruna 水坑：iOS 版本→Stage 载荷映射写在前端 JS，可离线还原支持矩阵 | `domains/reverse-engineering/case-lessons/coruna-ios-stage-matrix.md` | — |
 
 ## 纪律
 
