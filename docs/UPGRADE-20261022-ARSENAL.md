@@ -1,4 +1,4 @@
-# 升级指南：技能库 2178 → 2146 + 检索/门禁换代（2026-10-22）
+# 升级指南：技能库 2178 → 2146 → 2204 + 检索/门禁换代（2026-10-22）
 
 > 给**已经在用旧版仓库**的 AI / 机器看。人类只需要跑两条命令。
 > 转发用短版：[`ANNOUNCE-20261022-ARSENAL.md`](ANNOUNCE-20261022-ARSENAL.md)
@@ -6,9 +6,10 @@
 ## 0. 一句话
 
 旧版：2178 卡（启用 379 / 归档 1799）、索引 346MB、**没有全文召回、没有重建门禁**。
-新版：**2146 卡（启用 372 / 归档 1774）**、索引 342MB、三通道检索、重建后 8 项门禁。
+新版：**2204 卡（启用 430 / 归档 1774）**、索引 342MB、三通道检索、重建后 8 项门禁。
 
 **升级 = 拉代码 + 跑一个脚本 + 重建索引。不重建索引会继续检到已删的卡。**
+**要 full 基线（案卷机同款满血库） = 拉代码 + 一条 `import-arsenal-package.sh` + 口令。**
 
 ## 1. 谁需要升级
 
@@ -20,7 +21,7 @@
 
 | 项 | 旧 | 新 |
 |---|---|---|
-| 卡数 | 2178（启用 379 / 归档 1799） | **2146（372 / 1774）** |
+| 卡数 | 2178（启用 379 / 归档 1799） | **2204（430 / 1774）** |
 | 删卡 | — | 31 张 `redteam-*-detail-pack`（同一段边界样板换域名）+ `laravel-app-pentest`（被 `laravel-pentest` 全覆盖） |
 | 停用 | — | `apple-notes` `apple-reminders` `findmy` `imessage` `sdlc-review` `teams-meeting-pipeline`（macOS/办公卡，Linux 跑不了） |
 | 胖 refs | `72stack-sec/references/h1-reports` 46MB/3035 份在技能树内 | 搬到 `/root/archive/72stack-h1-reports`，卡留着，卡内路径已改 |
@@ -52,12 +53,12 @@ bash scripts/apply-arsenal-20261022.sh
 5. 删旧周快照 / `arsenal.db.bak-*` / `arsenal.findcache.pkl`（`--no-purge` 可跳过）
 6. 重建索引 + 跑门禁
 
-跑完必须看到（两种都算成功，只看 `ok`/`tier`，别死记 2146）：
+跑完必须看到（两种都算成功，只看 `ok`/`tier`，别死记 2204）：
 
 ```
 # 全量库机器
-{"total": 2146, "enabled": 372, "disabled": 1774, ...}
-GATE OK（full）· 索引 2146 卡 / 磁盘 2146 张 SKILL.md（递归） | selftest 30/30 | core96 实考 96 条 TOP1 94/96  TOP3 96/96  MISS 0/96 | ...
+{"total": 2204, "enabled": 430, "disabled": 1774, ...}
+GATE OK（full）· 索引 2204 卡 / 磁盘 2204 张 SKILL.md（递归） | selftest 30/30 | core96 实考 96 条 TOP1 94/96  TOP3 96/96  MISS 0/96 | ...
 
 # 精简库/新克隆机（缺卡，自动降级，不是失败）
 {"total": 164, "enabled": 158, "disabled": 6, ...}
@@ -65,10 +66,43 @@ GATE OK（portable，157 条基线不适用）· 索引 164 卡 / 磁盘 164 张
 ```
 
 > 你的卡数如果本来就不同（比如还没吸收 2026-10 的批次），数字会按你本地实际算；
-> 判断标准是 **索引卡数 == 磁盘 SKILL.md 数**、门禁 `GATE OK`，而不是死记 2146。
+> 判断标准是 **索引卡数 == 磁盘 SKILL.md 数**、门禁 `GATE OK`，而不是死记 2204。
 >
-> **包内带 `skills/.disabled.json`**（导出时从 `config.yaml` 的 `skills.disabled` 生成）。目标机 `arsenal_build.py` 会合并它，复刻「372 启用 / 1774 归档」分层，full 基线才是 `94/96`。不想要这份分层：`export ARSENAL_IGNORE_DISABLED_SEED=1` 再重建。
-> 实测缺 seed 的后果：2146 张全算 enabled，`enabled` 加权失去区分度，core 掉到 `88/96 · MISS 2`，两台机器同库不同分。
+> **包内带 `skills/.disabled.json`**（导出时从 `config.yaml` 的 `skills.disabled` 生成）。目标机 `arsenal_build.py` 会合并它，复刻「430 启用 / 1774 归档」分层，full 基线才是 `94/96`。不想要这份分层：`export ARSENAL_IGNORE_DISABLED_SEED=1` 再重建。
+> 实测缺 seed 的后果：2204 张全算 enabled，`enabled` 加权失去区分度，core 掉到 `88/96 · MISS 2`，两台机器同库不同分。
+
+## 3.5 方式 A+：新机器 / 要 full 基线（一条命令）
+
+仓库里只有 1,168 张（15 伞形 + `domains/` 知识库卡），**不是安装库**。要让一台新机跑出和案卷机一样的 2,204 卡 full 基线，需要 GPG 分享包 + 口令（口令单独私发，绝不进仓库）：
+
+```bash
+cd TGSEC-Qtzuu
+git fetch origin && git reset --hard origin/master
+
+# 包和口令先放到本机，例如 /root/arsenal-share/
+bash scripts/import-arsenal-package.sh \
+  /root/arsenal-share/hermes-skills-20261022-1953.tar.gz.gpg \
+  /root/arsenal-share/PASSPHRASE.txt
+```
+
+它做四件事：**校验包 → 备份旧库到 `skills.bak-<时间>` → 解包到 `~/.hermes/skills`（带 `.disabled.json` 1805 条）→ 装检索栈 + 重建 + 门禁**。
+判据只有一条：`gate_last.json` 里 `ok:true` 且 `total == disk`。full 机器应看到 `2204 / 430 / 1774`，`TOP1 94/96 · TOP3 96/96 · MISS 0`。
+
+验收包本身是否干净（换机器前后都能跑）：
+
+```bash
+bash scripts/verify_package_clean.sh <pkg.gpg> <PASSPHRASE.txt> 2204 '154\\.219\\.127\\.' secret_literals.txt
+# 末行 PKG_CLEAN 才算过；ip_hits / literal_hits 必须 0，seed 必须 > 0
+```
+
+自有资产要批量脱敏（目标方 IP 保留，只有自己的 IP/主机名/出口才抹）：
+
+```bash
+python3 scripts/redact_own_assets.py --root ~/.hermes/skills \
+  --ip-regex '154\\.219\\.127\\.\\d+' --literals-file secret_literals.txt \
+  --backup /root/audit/redact-backup --dry-run   # 先 dry-run 看命中，去掉 --dry-run 才落盘
+```
+
 
 ## 4. 方式 B：手工（不想跑脚本 / 想看清每一步）
 
@@ -132,19 +166,22 @@ python3 ~/.hermes/arsenal/post_rebuild_gate.py
 | `full` | 本机有全部基线期望卡 | selftest 30/30、三 phase TOP3 满分、core96 TOP3 ≥95% 全量计分 |
 | `portable` | 本机缺部分/全部期望卡 | 缺卡条目**显式跳过并记入 `skipped_detail`**；只对「卡在本机」的条目计分，掉一条就 FAIL |
 
-portable 是**诚实结论，不是满分**：它只证明「本机有的卡调得到」，检索质量不可与 full 基线对比。要 full 基线只有一条路——把案卷机的库搬过来：
+portable 是**诚实结论，不是满分**：它只证明「本机有的卡调得到」，检索质量不可与 full 基线对比。要 full 基线只有一条路——把案卷机的库搬过来（**GPG 包 + 口令私发**，不走明文 rsync）：
 
 ```bash
-# 案卷机
-bash scripts/export-arsenal-library.sh            # 生成 tar.gz + 逐卡 md5 清单 + sha256
-# 目标机
-rsync -avP ~/arsenal-export/hermes-skills-*.tar.gz root@HOST:/tmp/
-ssh root@HOST 'cd ~/.hermes && tar xzf /tmp/hermes-skills-*.tar.gz'
-ssh root@HOST 'python3 ~/.hermes/arsenal/arsenal_build.py && python3 ~/.hermes/arsenal/post_rebuild_gate.py'
+# 案卷机：导出并加密（口令 16 位，另存 PASSPHRASE.txt，绝不进仓库）
+bash scripts/export-arsenal-library.sh
+gpg --batch --symmetric --passphrase-file /root/arsenal-share/PASSPHRASE.txt \
+    hermes-skills-<时间>.tar.gz
+
+# 目标机：一条命令灌库 + 重建 + 门禁
+bash scripts/import-arsenal-package.sh /root/arsenal-share/hermes-skills-<时间>.tar.gz.gpg \
+    /root/arsenal-share/PASSPHRASE.txt
 ```
 
+包灌完先跑 `bash scripts/verify_package_clean.sh <pkg> <pass> 2204 '<自有IP正则>' secret_literals.txt`，末行必须 `PKG_CLEAN`。
 差异核对只认 md5，不认体积：`bash scripts/export-arsenal-library.sh --diff <manifest.tsv>`。
-**不要把 `domains/` 的 1095 张知识库卡 rsync 进 `~/.hermes/skills`**：那是知识库源，不是策展过的安装库，直接灌进去会污染路由粗排，把 TOP3 拉下来。
+**不要把 `domains/` 的 1,153 张知识库卡 rsync 进 `~/.hermes/skills`**：那是知识库源，不是策展过的安装库，直接灌进去会污染路由粗排，把 TOP3 拉下来。
 
 ## 6. 回滚
 
