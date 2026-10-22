@@ -95,7 +95,12 @@ with open(man, "w", encoding="utf-8") as f:
 print("  manifest: %s（%d 行）" % (man, len(rows)))
 PY
 
-tar czf "$TAR" -C "$(dirname "$SK")" "$(basename "$SK")"
+tar czf "$TAR" -C "$(dirname "$SK")" \
+  --exclude='.curator_backups' \
+  --exclude='.curator_ledger.jsonl' \
+  --exclude='*.pkl' \
+  --exclude='__pycache__' \
+  "$(basename "$SK")"
 # 只数真正的卡文件（basename 恰为 SKILL.md）；references/upstream-*-SKILL.md 这类参考资料不算
 IN_TAR=$(tar tzf "$TAR" | awk -F/ '$NF=="SKILL.md"' | wc -l | tr -d ' ')
 echo "[✓] $TAR（$(du -h "$TAR" | cut -f1)），包内 $IN_TAR 张 SKILL.md / 磁盘 $N 张"
