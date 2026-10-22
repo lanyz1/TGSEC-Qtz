@@ -14,6 +14,18 @@ try:
 except Exception:
     DISABLED = set()
 
+# 归档/启用分层随库走：导出包内含 skills/.disabled.json（由 export 脚本生成）。
+# 新机器装全量库后，若不继承这份名单，2146 张会全部算 enabled，
+# enabled 卡的 1.15 加权失去区分度，core 基线会从 94/96 掉到 88/96（实测）。
+# 想在本机覆盖：设 ARSENAL_IGNORE_DISABLED_SEED=1，或直接删 .disabled.json。
+SEED = os.path.join(ROOT, ".disabled.json")
+if os.environ.get("ARSENAL_IGNORE_DISABLED_SEED") != "1" and os.path.exists(SEED):
+    try:
+        DISABLED |= set(json.load(open(SEED, encoding="utf-8")))
+    except Exception:
+        pass
+
+
 def frontmatter(text):
     if not text.startswith("---"):
         return {}, text

@@ -95,6 +95,29 @@ with open(man, "w", encoding="utf-8") as f:
 print("  manifest: %s（%d 行）" % (man, len(rows)))
 PY
 
+# 归档/启用分层随库走：把当前 config 的 skills.disabled 写进 skills/.disabled.json，
+# 目标机 arsenal_build.py 会合并它，否则全量 2146 张全算 enabled，core 基线 94/96 → 88/96。
+python3 - "$SK" <<'PY'
+import json, sys, os
+sk = sys.argv[1]
+sys.path.insert(0, "/usr/local/lib/hermes-agent")
+try:
+    from hermes_cli.config import load_config
+    d = (load_config().get("skills", {}) or {}).get("disabled") or []
+except Exception:
+    d = []
+if not d:
+    cfg = os.path.expanduser("~/.hermes/config.yaml")
+    try:
+        import yaml
+        d = ((yaml.safe_load(open(cfg, encoding="utf-8")) or {}).get("skills", {}) or {}).get("disabled") or []
+    except Exception:
+        d = []
+json.dump(sorted(set(d)), open(os.path.join(sk, ".disabled.json"), "w", encoding="utf-8"),
+          ensure_ascii=False, indent=0)
+print("  disabled seed: %d 条 → skills/.disabled.json" % len(set(d)))
+PY
+
 tar czf "$TAR" -C "$(dirname "$SK")" \
   --exclude='.curator_backups' \
   --exclude='.curator_ledger.jsonl' \

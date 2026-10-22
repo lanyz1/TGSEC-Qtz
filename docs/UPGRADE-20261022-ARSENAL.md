@@ -66,6 +66,9 @@ GATE OK（portable，157 条基线不适用）· 索引 164 卡 / 磁盘 164 张
 
 > 你的卡数如果本来就不同（比如还没吸收 2026-10 的批次），数字会按你本地实际算；
 > 判断标准是 **索引卡数 == 磁盘 SKILL.md 数**、门禁 `GATE OK`，而不是死记 2146。
+>
+> **包内带 `skills/.disabled.json`**（导出时从 `config.yaml` 的 `skills.disabled` 生成）。目标机 `arsenal_build.py` 会合并它，复刻「372 启用 / 1774 归档」分层，full 基线才是 `94/96`。不想要这份分层：`export ARSENAL_IGNORE_DISABLED_SEED=1` 再重建。
+> 实测缺 seed 的后果：2146 张全算 enabled，`enabled` 加权失去区分度，core 掉到 `88/96 · MISS 2`，两台机器同库不同分。
 
 ## 4. 方式 B：手工（不想跑脚本 / 想看清每一步）
 
