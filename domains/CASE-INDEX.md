@@ -3,9 +3,9 @@
 > **渗透中途必查。** 命中资产类型后：先本表 → `case-lessons/<slug>.md`（课）。全文卷已撤库（原文存本机案卷）。
 > 不要只读通用 playbook 就开打；同面有 case 时必须至少打开 1 篇相关课。
 
-- 课（case-lessons）：**139**（全量实计；含 web-security / web-injection / crypto-attacks 域）
+- 课（case-lessons）：**142**（全量实计，不含各域 README；含 web-security / web-injection / crypto-attacks 域）
 - 域覆盖：api-security, auth-security, business-logic, cloud-security, gambling-pentest, llm-ai-security, recon, redteam-framework, reverse-engineering, web-attack, web-security, web-injection, crypto-attacks, gpu-ai-security
-- 生成：2026-09-20（闭环优化后） · 2026-10-12 增补（报告包 B 批） · 2026-10-17 增补（pack-20261017 +12 课） · 2026-10-19 增补（pack-20261019 +12 课）
+- 生成：2026-09-20（闭环优化后） · 2026-10-12 增补（报告包 B 批） · 2026-10-17 增补（pack-20261017 +12 课） · 2026-10-19 增补（pack-20261019 +12 课） · 2026-10-22 增补（pack-20261022 +4 课）
 
 ## 怎么用（Hermes / 任意 AI）
 
@@ -232,6 +232,10 @@
 | `mining-pool-group-luckypool` | 矿池团伙 LuckyPool.IO：NOMP 未授权面 · 19 池矩阵 · 心跳网关逆向 | `domains/gpu-ai-security/case-lessons/mining-pool-group-luckypool.md` | — |
 | `nju-jump-host-cluster-chain` | FRPS 未授权→家目录裸奔→身份链→sudo 双路径（打人再打集群） | `domains/gpu-ai-security/case-lessons/nju-jump-host-cluster-chain.md` | — |
 | `gpu-vps-cve-shortlist-2026q4` | GPU 推理栈 × VPS 面板 40+ CVE 短清单（KEV 15，情报未验） | `domains/gpu-ai-security/case-lessons/gpu-vps-cve-shortlist-2026q4.md` | — |
+| `tgbet6684-ruoyi-druid-fleet` | 78 机 RuoYi 白标集群：`.html` 后缀白名单绕过 + Druid 三步登录通杀 18 节点 | `domains/gambling-pentest/case-lessons/tgbet6684-ruoyi-druid-fleet.md` | — |
+| `dujiaoka-epusdt-channel-mismatch` | 独角数卡通道错配泄露 merchant_pem/sign → 伪造 notify 回调 0 元购 | `domains/business-logic/case-lessons/dujiaoka-epusdt-channel-mismatch.md` | — |
+| `tg-account-panel-mass-export` | TG 筛号平台：注册附 role=admin + batch-export 回 .session 即接管 | `domains/api-security/case-lessons/tg-account-panel-mass-export.md` | — |
+| `goflylivechat-jwt-hardcoded` | 开源客服系统硬编码 JWT secret + 空 RbacAuth → 在线监听/顶号 | `domains/gambling-pentest/case-lessons/goflylivechat-jwt-hardcoded.md` | — |
 
 ## 纪律
 
