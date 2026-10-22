@@ -1,6 +1,6 @@
 # TGSEC-Qtzuu · 安全知识聚合库
 
-- 2026-10-22：**报告包 156 份 + 同行作业机 → 10 课 + 87 页 playbook + 157 脚本** — Druid 三步登录通杀 18 节点 · `.html` 白名单绕过 · 盲注字节数判据 · PHP 大马三件套 · NginxWebUI 默认口令 · Coruna 版本→Stage 矩阵；CASE-INDEX **142→147**。同日 C 批：**技能库 2178→2146** + 检索三通道 + 8 项重建门禁，旧版机器见 [升级指南](docs/UPGRADE-20261022-ARSENAL.md)。详见 [UPDATE-2026-10-22](docs/updates/UPDATE-2026-10-22.md)
+- 2026-10-22：**报告包 156 份 + 同行作业机 → 10 课 + 87 页 playbook + 157 脚本** — Druid 三步登录通杀 18 节点 · `.html` 白名单绕过 · 盲注字节数判据 · PHP 大马三件套 · NginxWebUI 默认口令 · Coruna 版本→Stage 矩阵；CASE-INDEX **142→147**。同日 C 批：**技能库 2178→2146** + 检索三通道 + 8 项重建门禁，旧版机器见 [升级指南](docs/UPGRADE-20261022-ARSENAL.md)。同日 F 批：**技能库 2146→2204**（两台工作机 90 张独有卡筛留 58 张 + 自有 IP/密钥脱敏）。详见 [UPDATE-2026-10-22](docs/updates/UPDATE-2026-10-22.md)
 
 > **@TGSEC社区 · @TGSEC-Qtzuu 整理**  
 > 面向 **AI + 人** 的授权安全知识库：渗透测试、挖洞、红队方法论，按**攻击面**组织，可直接丢给 Grok Build / Claude / Cursor / Hermes / Codex 等使用。
@@ -41,6 +41,19 @@
 - **检索补两条通道**：`headings` 进粗排（标题独有词 0/16→16/16）+ `body_fts` FTS5 trigram 全文召回（正文独有词 2/12→11/12）
 - **8 项重建门禁上线**：YAML/路径/core96/selftest/三 phase/标题词/正文词，红则 exit 1 + 告警
 - 旧版机器怎么覆盖：**[`UPGRADE-20261022-ARSENAL.md`](docs/UPGRADE-20261022-ARSENAL.md)** · 工具 **[`tools/arsenal/`](tools/arsenal/)** · 明细 [`UPDATE-2026-10-22.md`](docs/updates/UPDATE-2026-10-22.md)
+
+### 跨机吸收 58 张：技能库 2146→2204（F 批，同日）
+
+两台工作机各有一套精简库，与本库比名字差集 **31 + 59 张**，按「新面才收」筛留 **25 + 33 = 58 张**，丢弃 32 张平级卡（thinkphp 6 张 / 验证码 10 张 / 报告 8 张 / dujiao 2 张 / 收尾·代理·磁盘等）。
+
+第一台（31→25）：`vaultwarden`（3 个 CVE + Send 投递链）· `headscale`（CVE-2026-46484）· `hypervisor-appliance`（CVE-2025-54593）· `kibana/ES`（含假 ES 诱饵识别）· `1win`（BFF 网关端点）· `虚拟卡代充`（卡密导出 step-up 链）· `VPS 面板`（Laravel 前端加密逆向）· `遮罩还原`（显示层神谕逐位还原）
+
+第二台（59→33）：`web-api-auth-surface-audit`（Druid `weburi.json` 仅保留 ~1000 行且 JVM 重启即清；SPA 分 chunk 挖端点）· `selfhosted-panel-exploitation`（整片网段面板按脆弱度排序）· `jingfaka`（鲸发卡 v9–v13 nulled 源码 `application/route.php` 即端点表）· `NFS/rpcbind` · `SockJS/STOMP` · `noVNC/websockify` · `TokenPay` · `包网白牌接入` · `Cocos 客户端` · `韩国 DART 财报` · `发卡站未售库存提取`
+
+- **内容级去重**：5-gram Jaccard 对全库跑过，最高命中 0.01x —— 不是改名复制，是真新面
+- **检索实测**：18 条口语查询 17 条 TOP3 命中（未中的一条 TOP1 为同族卡）
+- **门禁**：2204 卡 / 430 启用 / 1774 归档，`94/96 · 96/96 · MISS 0`，本机与两台工作机数字一致
+- **同批脱敏**：吸收卡带进 6 个目标站真密钥（`VITE_Pay_AesKey` 40 hex、`channel_secret` 32 hex 等）、网盘分享口令与自有出口 IP。仓库 `amend + force-push` 清历史引用，安装库 12 文件刷净，分享包复核 `ip_hits=0 / secret_hits=0`。铁律：**目标方 IP/域名是知识，保留；自有 IP/主机名 0 知识价值，必抹；commit message 永不写真实 IP**
 
 ---
 
@@ -307,6 +320,7 @@ bash scripts/install-tools.sh        # 按清单补工具
 - 硬闸：原文不入库；云 AK 台账 / 免杀马构建器 / iOS exploit kit 只登记不入库
 - 账本：[`INGEST-20261022-PACK.md`](domains/INGEST-20261022-PACK.md) · 详情 [`UPDATE-2026-10-22.md`](docs/updates/UPDATE-2026-10-22.md)
 - C 批：技能库 **2178→2146**（删 32 张模板/重复卡、停 6 张 macOS 卡、回收 ≈325MB）+ 检索三通道 + 8 项门禁；工具 [`tools/arsenal/`](tools/arsenal/) · 迁移 [`UPGRADE-20261022-ARSENAL.md`](docs/UPGRADE-20261022-ARSENAL.md)
+- F 批：技能库 **2146→2204**（两台工作机独有卡 90 张筛留 58、丢 32 张平级卡；内容级去重最高 0.01x；门禁 `94/96 · 96/96 · MISS 0`；同批自有 IP/目标密钥脱敏）
 
 > 历史批次（2026-10-17 及更早）不在 README 展开，见 [`docs/updates/`](docs/updates/) 与 `git log`。
 
@@ -325,7 +339,7 @@ bash scripts/install-tools.sh        # 按清单补工具
 cd ~/security-suite && git pull
 bash scripts/bootstrap.sh --force    # 或 sync-agent-skills / sync-hermes-skills
 
-# 2026-10-22 技能库换代（2178→2146，检索三通道 + 8 项门禁）：
+# 2026-10-22 技能库换代（2178→2146→2204，检索三通道 + 8 项门禁）：
 bash scripts/apply-arsenal-20261022.sh   # 幂等；重建索引 + 跑门禁
 ```
 

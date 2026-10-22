@@ -1,5 +1,6 @@
 # 小白从这里开始（3 步）
 
+- 2026-10-22：**报告包 156 份 + 同行作业机 + 技能库换代（C/F 批）** — 10 课 + 87 页 playbook + 157 脚本；技能库 **2178→2146→2204**（两台工作机独有卡 90 张筛留 58 张）+ 检索三通道 + 8 项门禁 + 自有 IP/目标密钥脱敏。详见 [UPDATE-2026-10-22.md](docs/updates/UPDATE-2026-10-22.md)
 - 2026-10-17：**abraxas 增量批 — 外部 83 仓 + 工具/研究卡** — **83 新包**（pfSense CE×44 · OpenMeetings×10 · pfSense-API×9 · Spark×9 · OPNsense×7 · vsftpd×3 · tomcat+1）+ **研究卡×3**（Atlassian **21589** 9.3 · TG Desktop **107181** · WP **15826** 9.8）+ **nextjs 55182** + **工具/词表/靶场×26**（Web-Fuzzing-Box · ClatScope · HUNT · keyhunter · CloudRip · XNLDorker …）。**署名清理归零**。详见 [UPDATE-2026-10-17.md](docs/updates/UPDATE-2026-10-17.md)
 - 2026-10-12（B）：**报告包 — 本地独有经验迁移** — 127 技能卡 + 7 新卡 + 14 案课（betmaster 终局 · 智慧中国 205k · 民族共富 314k · TSDD · cPanel 28 站 · 矿池 LuckyPool · NJU 跳板链 · ClickHouse …）+ GPU 域 05-07 扩编。技能库 → 1203。详见 [UPDATE-2026-10-12.md](docs/updates/UPDATE-2026-10-12.md)（B 批节）
 - 2026-10-12：**0day 批 — 外部 158 仓差分吸收** — 145 包入库（SQLite×14 · WordPress×13 · phpMyAdmin×10 · CakePHP×9 · gitea×8 · mysql×6 · VFS×6 · joomla×5 …）+ AnyDesk AnyPwn（pre-auth root RCE）+ 工具/研究件 + 方法论提炼。**署名/来源全批清理**。详见 [UPDATE-2026-10-12.md](docs/updates/UPDATE-2026-10-12.md)
@@ -14,9 +15,10 @@
 这是 **TGSEC 安全知识聚合库**：按攻击面整理的授权渗透 / 挖洞资料 + 伞形技能路由 + 工具/PoC/字典入口。  
 给 **AI 和人**一起用（Grok / Claude / Cursor / Hermes / Codex…）。
 
-**规模体感：** 24 个主题域 · `domains/` 约 **29800+** 文件 · 14 个伞形技能 · **95** 实战课 · 80+ 工具清单。
+**规模体感：** 30 个主题域目录 · `domains/` **29,829** 文件（其中 **1,153** 张真卡 + 15 伞形 = **1,168**）· 15 个伞形技能 · **149** 实战课 · 80+ 工具清单。
 
-**本轮更新（2026-10-17）：**  
+**本轮更新（2026-10-22）：**  
+**技能库换代 + 跨机吸收（C/F 批）** — 2178→2146（删模板/重复卡、停 macOS 卡、回收 ≈325MB）→ **2204**（两台工作机独有 90 张筛留 58 张：鲸发卡 · NFS/rpcbind · SockJS/STOMP · noVNC · TokenPay · 包网白牌 · Cocos · 韩国 DART …），检索补 `headings` + `body_fts` 两条通道，8 项重建门禁上线，同批完成自有 IP / 目标密钥脱敏。详见 [UPDATE-2026-10-22.md](docs/updates/UPDATE-2026-10-22.md)。  
 **abraxas 增量批（外部 83 仓 + 工具/研究卡）** — 241 仓对账 → **83 真新包全量入库**（pfSense CE×44 · OpenMeetings×10 · pfSense-API×9 · Spark×9 · OPNsense×7 · vsftpd×3 · tomcat+1；**CVE-2026-111228 已被 VulnCheck 收录**）+ **研究卡×3**（Atlassian **21589** 预认证任意文件读 9.3 · 8 产品 · PoC×4 · TG Desktop **107181** IPC 盗 tdata · WP Profile Builder **15826** 类型混淆 9.8 建超管 + 双靶场）+ **nextjs 55182**（React2Shell 扫描器+靶场）+ **工具/词表/靶场 ×26**（Web-Fuzzing-Box 102MB · ClatScope · HUNT · keyhunter · CloudRip · bypass-403 · ffufai · XNLDorker · JS-Analyser · recox · CerberusX · 7 靶场）。**署名清仓 344 文件 + 84 图 · 279 .py 编译 0 失败**。完整说明 → [UPDATE-2026-10-17.md](docs/updates/UPDATE-2026-10-17.md)。  
 
 **上一轮（2026-10-12）：**  
