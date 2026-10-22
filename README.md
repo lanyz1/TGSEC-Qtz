@@ -333,6 +333,8 @@ bash scripts/apply-arsenal-20261022.sh   # 幂等；重建索引 + 跑门禁
 
 **旧版技能库怎么覆盖：** [`docs/UPGRADE-20261022-ARSENAL.md`](docs/UPGRADE-20261022-ARSENAL.md)（含手工步骤、验收清单、回滚、9 条坑）。
 
+**转发给别人 / 别的 AI：** [`docs/ANNOUNCE-20261022-ARSENAL.md`](docs/ANNOUNCE-20261022-ARSENAL.md)（短版通告 + 整段指令 + 只取工具版）。
+
 ---
 
 ## 十三、常见问题
