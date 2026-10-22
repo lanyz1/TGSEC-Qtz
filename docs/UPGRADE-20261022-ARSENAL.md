@@ -112,7 +112,9 @@ python3 ~/.hermes/arsenal/post_rebuild_gate.py
 
 ### 5.1 库不全的机器（新克隆 / 精简库）——门禁分两层，别把 portable 当 full
 
-`~/.hermes/skills` 的全量卡（案卷机 2146 张）**不入仓**：仓库只有 `.claude/skills/` 15 张伞形卡 + `domains/` 1095 张知识库卡 + `shizhan-pack` 87 张，`scripts/sync-hermes-skills.sh` 也只同步那 15 张伞形卡。所以新克隆机的磁盘卡数是它自己的（常见 100~300 张），**不可能**达到案卷机的检索基线。
+`~/.hermes/skills` 的全量卡（案卷机 2146 张）**不入仓**。仓库跟踪的卡是 **1160 张**：`.claude/skills/` 15 张伞形卡 + `domains/` 1145 张知识库卡。`docs/learning/*` 被 `.gitignore` 挡住（L51），是**本地脚手架**——里面 283 个 `SKILL.md` 全是指向案卷机安装位的符号链接，克隆机上悬空，`arsenal_build.py` 会静默跳过、门禁会按「非常规文件」忽略。`scripts/sync-hermes-skills.sh` 只同步那 15 张伞形卡。
+
+所以新克隆机的磁盘卡数是它自己的（常见 100~300 张），**不可能**达到案卷机的检索基线。
 
 门禁从 2026-10-22 起按适用性判定，输出两个层级：
 
