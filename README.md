@@ -1,6 +1,6 @@
 # TGSEC-Qtzuu · 安全知识聚合库
 
-- 2026-10-22：**报告包 156 份 + 同行作业机 → 10 课 + 87 页 playbook + 157 脚本** — Druid 三步登录通杀 18 节点 · `.html` 白名单绕过 · 盲注字节数判据 · PHP 大马三件套 · NginxWebUI 默认口令 · Coruna 版本→Stage 矩阵；CASE-INDEX **142→147**。详见 [UPDATE-2026-10-22](docs/updates/UPDATE-2026-10-22.md)
+- 2026-10-22：**报告包 156 份 + 同行作业机 → 10 课 + 87 页 playbook + 157 脚本** — Druid 三步登录通杀 18 节点 · `.html` 白名单绕过 · 盲注字节数判据 · PHP 大马三件套 · NginxWebUI 默认口令 · Coruna 版本→Stage 矩阵；CASE-INDEX **142→147**。同日 C 批：**技能库 2178→2146** + 检索三通道 + 8 项重建门禁，旧版机器见 [升级指南](docs/UPGRADE-20261022-ARSENAL.md)。详见 [UPDATE-2026-10-22](docs/updates/UPDATE-2026-10-22.md)
 
 > **@TGSEC社区 · @TGSEC-Qtzuu 整理**  
 > 面向 **AI + 人** 的授权安全知识库：渗透测试、挖洞、红队方法论，按**攻击面**组织，可直接丢给 Grok Build / Claude / Cursor / Hermes / Codex 等使用。
@@ -33,6 +33,14 @@
 - **本机技能库**：3 张新卡（`tg-bot-ops` / `heapdump-lanniao-hunter` / `bb-local-toolkit`）+ 27 张卡 35 处 TTP 增量（**不入仓**）
 - **同行作业机**：Coruna 全链 23 exploit / 5 chain；9 框架 AI 渗透提示词库 183KB（只落本机 references）
 - **索引对账**：旧账补索引 5 课，域计数按实际文件重算，去掉手工漂移
+
+### 技能库 2178→2146 + 检索/门禁换代（C 批，同日）
+
+- **删 32 张**（31 张 `redteam-*-detail-pack` 同模板卡 + `laravel-app-pentest` 重复卡），打包备份可还原；`skills` 316M→201M
+- **停用 6 张** macOS/办公卡（`apple-notes`/`findmy`/`imessage` 等，Linux 跑不了）
+- **检索补两条通道**：`headings` 进粗排（标题独有词 0/16→16/16）+ `body_fts` FTS5 trigram 全文召回（正文独有词 2/12→11/12）
+- **8 项重建门禁上线**：YAML/路径/core96/selftest/三 phase/标题词/正文词，红则 exit 1 + 告警
+- 旧版机器怎么覆盖：**[`UPGRADE-20261022-ARSENAL.md`](docs/UPGRADE-20261022-ARSENAL.md)** · 工具 **[`tools/arsenal/`](tools/arsenal/)** · 明细 [`UPDATE-2026-10-22.md`](docs/updates/UPDATE-2026-10-22.md)
 
 ---
 
@@ -291,13 +299,14 @@ bash scripts/install-tools.sh        # 按清单补工具
 
 ## 十、融合批次
 
-### 2026-10-22 · 报告包 + 同行作业机（两批 → 10 课）
+### 2026-10-22 · 报告包 + 同行作业机 + 技能库换代（三批 → 10 课）
 
 - 10 课落 `domains/{gambling-pentest,business-logic,api-security,web-injection,web-attack,web-security,redteam-framework,reverse-engineering}/case-lessons/`，CASE-INDEX **142→147**
 - 入库 87 页 [`docs/playbooks/`](docs/playbooks/) + 157 个 [`tools/ops/`](tools/ops/) 作业脚本
 - 本机技能库：3 新卡 + 6 张 B 批增量 + 27 卡 35 处 TTP（技能卡不入仓）
 - 硬闸：原文不入库；云 AK 台账 / 免杀马构建器 / iOS exploit kit 只登记不入库
 - 账本：[`INGEST-20261022-PACK.md`](domains/INGEST-20261022-PACK.md) · 详情 [`UPDATE-2026-10-22.md`](docs/updates/UPDATE-2026-10-22.md)
+- C 批：技能库 **2178→2146**（删 32 张模板/重复卡、停 6 张 macOS 卡、回收 ≈325MB）+ 检索三通道 + 8 项门禁；工具 [`tools/arsenal/`](tools/arsenal/) · 迁移 [`UPGRADE-20261022-ARSENAL.md`](docs/UPGRADE-20261022-ARSENAL.md)
 
 > 历史批次（2026-10-17 及更早）不在 README 展开，见 [`docs/updates/`](docs/updates/) 与 `git log`。
 
@@ -315,9 +324,14 @@ bash scripts/install-tools.sh        # 按清单补工具
 ```bash
 cd ~/security-suite && git pull
 bash scripts/bootstrap.sh --force    # 或 sync-agent-skills / sync-hermes-skills
+
+# 2026-10-22 技能库换代（2178→2146，检索三通道 + 8 项门禁）：
+bash scripts/apply-arsenal-20261022.sh   # 幂等；重建索引 + 跑门禁
 ```
 
 **更新说明文件：** `docs/updates/UPDATE-YYYY-MM-DD.md`（最新：[`UPDATE-2026-10-22.md`](docs/updates/UPDATE-2026-10-22.md)）。README 只保留**最近一次**更新摘要，历史见该目录与 `git log`。
+
+**旧版技能库怎么覆盖：** [`docs/UPGRADE-20261022-ARSENAL.md`](docs/UPGRADE-20261022-ARSENAL.md)（含手工步骤、验收清单、回滚、9 条坑）。
 
 ---
 

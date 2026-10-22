@@ -1,0 +1,146 @@
+# 升级指南：技能库 2178 → 2146 + 检索/门禁换代（2026-10-22）
+
+> 给**已经在用旧版仓库**的 AI / 机器看。人类只需要跑两条命令。
+
+## 0. 一句话
+
+旧版：2178 卡（启用 379 / 归档 1799）、索引 346MB、**没有全文召回、没有重建门禁**。
+新版：**2146 卡（启用 372 / 归档 1774）**、索引 342MB、三通道检索、重建后 8 项门禁。
+
+**升级 = 拉代码 + 跑一个脚本 + 重建索引。不重建索引会继续检到已删的卡。**
+
+## 1. 谁需要升级
+
+- 2026-10-22 之前拉过本仓，并且本机跑过 `~/.hermes/arsenal/` 索引的；
+- 本机技能树里存在 `redteam-*-detail-pack` 这类模板卡的；
+- 本机 `post_rebuild_gate.py` 不存在 / 少于 8 项检查的。
+
+## 2. 变更摘要
+
+| 项 | 旧 | 新 |
+|---|---|---|
+| 卡数 | 2178（启用 379 / 归档 1799） | **2146（372 / 1774）** |
+| 删卡 | — | 31 张 `redteam-*-detail-pack`（同一段边界样板换域名）+ `laravel-app-pentest`（被 `laravel-pentest` 全覆盖） |
+| 停用 | — | `apple-notes` `apple-reminders` `findmy` `imessage` `sdlc-review` `teams-meeting-pipeline`（macOS/办公卡，Linux 跑不了） |
+| 胖 refs | `72stack-sec/references/h1-reports` 46MB/3035 份在技能树内 | 搬到 `/root/archive/72stack-h1-reports`，卡留着，卡内路径已改 |
+| 索引 | 346MB，只有 description/tags 打分 | 342MB，`body_fts`（FTS5 trigram）全文召回 + `headings` 进粗排 |
+| 权重 | 中文单字当强关键词（`调` 撞「回调/调试」） | 单字权重 0.2（ASCII/中文一致） |
+| 门禁 | 无 | 8 项，任一红 exit 1 |
+| 磁盘 | skills 316M + arsenal 579M | skills 201M + arsenal 366M（回收 ≈325M） |
+
+检索命中率基线（本机实测，你的机器卡数不同会略有差异）：
+`core96 TOP1 94/96 · TOP3 96/96 · MISS 0` / `selftest 30/30` / 全库可达 2146/2146。
+
+## 3. 方式 A：脚本（推荐）
+
+```bash
+cd TGSEC-Qtzuu
+git pull origin master
+bash scripts/apply-arsenal-20261022.sh
+```
+
+脚本做 6 步，**幂等**，重复跑不会重复删：
+
+1. 把仓库版 `tools/arsenal/*` 装到 `~/.hermes/arsenal/`（覆盖旧版）
+2. 把待删的卡打包到 `~/.hermes/arsenal/trim_<时间戳>/cards_backup_*.tar.gz` 再删
+3. `h1-reports` 搬到 `/root/archive/72stack-h1-reports`
+4. 把 6 张卡名写进 `~/.hermes/config.yaml` → `skills.disabled`（非 Hermes 环境自动跳过）
+5. 删旧周快照 / `arsenal.db.bak-*` / `arsenal.findcache.pkl`（`--no-purge` 可跳过）
+6. 重建索引 + 跑门禁
+
+跑完必须看到：
+
+```
+{"total": 2146, "enabled": 372, "disabled": 1774, ...}
+GATE OK · 索引 2146 卡 / 磁盘 2146 张 SKILL.md（递归） | ...
+```
+
+> 你的卡数如果本来就不同（比如还没吸收 2026-10 的批次），数字会按你本地实际算；
+> 判断标准是 **索引卡数 == 磁盘 SKILL.md 数**、门禁 `GATE OK`，而不是死记 2146。
+
+## 4. 方式 B：手工（不想跑脚本 / 想看清每一步）
+
+```bash
+# 1) 备份
+mkdir -p ~/.hermes/arsenal/trim_$(date +%Y%m%d)
+cd ~/.hermes/skills/security
+tar czf ~/.hermes/arsenal/trim_$(date +%Y%m%d)/cards.tar.gz redteam-*-detail-pack laravel-app-pentest
+
+# 2) 删模板卡 + 重复卡
+rm -rf redteam-*-detail-pack laravel-app-pentest
+
+# 3) 胖 refs 搬出技能树
+mkdir -p /root/archive
+mv 72stack-sec/references/h1-reports /root/archive/72stack-h1-reports
+# 顺手改掉 72stack-sec/SKILL.md 里旧路径引用（grep -n 'h1-reports' 72stack-sec/SKILL.md）
+
+# 4) 停用 6 张（Hermes）
+python3 - <<'PY'
+import sys, json, subprocess
+sys.path.insert(0, '/usr/local/lib/hermes-agent')
+from hermes_cli.config import load_config
+add = ['apple-notes','apple-reminders','findmy','imessage','sdlc-review','teams-meeting-pipeline']
+d = list(load_config().get('skills', {}).get('disabled') or [])
+new = [x for x in add if x not in d] + d
+print(subprocess.run(['hermes','config','set','skills.disabled',json.dumps(new)],capture_output=True,text=True).returncode)
+PY
+
+# 5) 清可再生磁盘
+rm -rf ~/.hermes/skills/.curator_backups/2026-09-* ~/.hermes/skills/.curator_backups/2026-10-0* ~/.hermes/skills/.curator_backups/2026-10-1[0-3]*
+rm -f ~/.hermes/arsenal/arsenal.db.bak-* ~/.hermes/arsenal/arsenal.findcache.pkl
+
+# 6) 装新检索栈 + 重建 + 门禁
+cp tools/arsenal/*.py tools/arsenal/*.json ~/.hermes/arsenal/
+cp tools/arsenal/arsenal_keeper.py ~/.hermes/scripts/
+python3 ~/.hermes/arsenal/arsenal_build.py
+python3 ~/.hermes/arsenal/post_rebuild_gate.py
+```
+
+## 5. 验收（少一条就是没升完）
+
+| 检查 | 命令 | 通过标准 |
+|---|---|---|
+| 卡数一致 | `sqlite3 ~/.hermes/arsenal/arsenal.db "select count(*) from skills"` | 与 `find ~/.hermes/skills -name SKILL.md \| wc -l` 相同 |
+| 状态 | `... "select status,count(*) from skills group by 1"` | 本机 372 / 1774 |
+| 模板卡清零 | `ls ~/.hermes/skills/security/ \| grep -c detail-pack` | `0` |
+| 检索可用 | `python3 ~/.hermes/arsenal/skill_find.py "宝塔 面板 密码 忘了" --top 1` | 命中 `bt-panel-pentest` |
+| 门禁 | `python3 ~/.hermes/arsenal/post_rebuild_gate.py` | 末行 `GATE OK`，退出码 0 |
+| 全库可达 | `python3 ~/.hermes/arsenal/full_reachability_audit.py` | 命中率 ≥99%（27 张断词卡换词应能补上） |
+
+## 6. 回滚
+
+```bash
+cd ~/.hermes/skills/security
+tar xzf ~/.hermes/arsenal/trim_<时间戳>/cards_backup_*.tar.gz
+# 6 张停用卡：从 ~/.hermes/config.yaml 的 skills.disabled 里删掉那 6 个名字
+python3 ~/.hermes/arsenal/arsenal_build.py
+python3 ~/.hermes/arsenal/post_rebuild_gate.py
+```
+
+`h1-reports` 回滚：`mv /root/archive/72stack-h1-reports ~/.hermes/skills/security/72stack-sec/references/`，
+并把 `72stack-sec/SKILL.md` 里的路径改回 `references/h1-reports/`。
+
+## 7. 坑（都踩过）
+
+- **索引不进仓库**（342MB 二进制）。`git pull` 后必须本地 `arsenal_build.py`，否则你检索的还是旧库。
+- **`body_fts` 依赖 SQLite FTS5**：`python3 -c "import sqlite3;sqlite3.connect(':memory:').execute('create virtual table t using fts5(x)')"` 不报错才行。缺 FTS5 的发行版要换自带 sqlite 的 python。
+- **别用 `git checkout` 覆盖本地技能树**：仓库只存 15 张伞形卡（`.claude/skills/`），全量卡在本机；从仓库同步的方向是 repo → 本机伞形卡，不是本机 → repo。
+- **`skills.disabled` 是 1805 条不是 6 条**：这是全量停用名单（原本 1799），别把它当增量表去覆盖。
+- **删卡前必须备份**：本仓库不再包含那些卡，删了只能从 `trim_<时间戳>.tar.gz` 恢复。
+- **门禁第一次跑会建基线**（`gate_state.json`），第二次起才比对「新增/改动卡」；别把首次的「新增 N 张」当报错。
+- **评测/门禁/selftest 一律带 `SKILL_FIND_NOLOG=1`**，否则污染 `query.log`（真实检索统计）。
+- **重建期间别并发检索**：`arsenal_build.py` 会重建表，检索进程可能读到半成品（本机 keeper 已串行化，手工跑注意）。
+- **磁盘余量 ≥1G**：重建时旧库 + 新库会短暂并存。
+- **`tools/arsenal/` 必须整目录拷，别只拷三个主脚本**：`arsenal_build.py` 会调同目录 `build_termdf.py`（缺了 `term_df` 表，门禁判硬伤），门禁会调 `selftest.py`、评测会调 `route_eval.py`；升级脚本已按 `*.py` 全拷。
+
+## 8. 给 AI 的提示词（复制即用）
+
+```
+你正在使用 TGSEC-Qtzuu 旧版技能库。请升级到 2026-10-22 版：
+1) cd 到仓库目录，git pull origin master
+2) bash scripts/apply-arsenal-20261022.sh
+3) 如果脚本不存在或失败，按 docs/UPGRADE-20261022-ARSENAL.md §4 手工执行 6 步
+4) 验收：索引卡数 == 磁盘 SKILL.md 数；post_rebuild_gate.py 输出 GATE OK 且退出码 0
+5) 报告：删了几张卡、停用几张、索引卡数、门禁 8 项结果、索引体积和重建耗时
+不允许跳过重建索引；不允许把 use_count=0 当删卡依据；不允许把全量技能卡提交进仓库。
+```
