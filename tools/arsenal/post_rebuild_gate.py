@@ -322,7 +322,12 @@ for label, field in (("标题", "headings"), ("正文", "body_path")):
     if tried >= 4:
         facts.append(f"{label}词召回 {ok}/{tried}")
         if ok < tried * 0.75:
-            probs.append(f"{label}词召回率 {ok}/{tried} 低于 75%（{field} 没进粗排/召回通道坏了）：{misses[:4]}")
+            # 基线词取自全量库语料；精简库上 IDF/词表分布完全不同，硬判会制造假红
+            # （2026-10-22 实测：全新机器只装 15 张伞形卡时正文词 3/8，但同一套代码在全量库 7/8）。
+            if SKIP.get("total", 0) == 0:
+                probs.append(f"{label}词召回率 {ok}/{tried} 低于 75%（{field} 没进粗排/召回通道坏了）：{misses[:4]}")
+            else:
+                warns.append(f"{label}词召回 {ok}/{tried} 低于 75%，但本机是 portable 库（缺 {SKIP['total']} 条基线），只记录不判死")
 if first_run:
     fresh = []
     facts.append("首次运行：已建内容基线，新卡检测从下一次开始")

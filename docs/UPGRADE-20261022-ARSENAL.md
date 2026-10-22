@@ -44,7 +44,8 @@ bash scripts/apply-arsenal-20261022.sh
 
 脚本做 6 步，**幂等**，重复跑不会重复删：
 
-1. 把仓库版 `tools/arsenal/*` 装到 `~/.hermes/arsenal/`（覆盖旧版）
+0. 安装位为空（新机器/克隆机）时先自动 `sync-hermes-skills.sh` 装 15 张伞形卡，否则后面无卡可建索引
+1. 把仓库版 `tools/arsenal/*` 装到 `~/.hermes/arsenal/`（覆盖旧版，装完逐个 md5 自检）
 2. 把待删的卡打包到 `~/.hermes/arsenal/trim_<时间戳>/cards_backup_*.tar.gz` 再删
 3. `h1-reports` 搬到 `/root/archive/72stack-h1-reports`
 4. 把 6 张卡名写进 `~/.hermes/config.yaml` → `skills.disabled`（非 Hermes 环境自动跳过）

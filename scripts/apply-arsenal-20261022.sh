@@ -15,6 +15,13 @@ PURGE=1
 [ "${1:-}" = "--no-purge" ] && PURGE=0
 
 say() { printf '\n== %s\n' "$*"; }
+# 新机器 bootstrap：安装位不存在或一张卡都没有时，先用仓里的伞形卡把库立起来，
+# 否则后面的每一步都没得跑（2026-10-22 实测：干净机器直接 FATAL: 技能树不存在）。
+mkdir -p "$HOME/.hermes"
+if [ ! -d "$SK" ] || [ "$(find "$SK" -name SKILL.md 2>/dev/null | wc -l)" -eq 0 ]; then
+  echo "[i] 安装位为空（$SK），先用仓库伞形卡 bootstrap"
+  bash "$REPO/scripts/sync-hermes-skills.sh" || { echo "FATAL: bootstrap 失败"; exit 1; }
+fi
 [ -d "$SK" ] || { echo "FATAL: 技能树不存在：$SK"; exit 1; }
 mkdir -p "$AR" "$BK"
 
