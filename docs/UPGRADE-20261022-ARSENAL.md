@@ -30,7 +30,7 @@
 | 磁盘 | skills 316M + arsenal 579M | skills 201M + arsenal 366M（回收 ≈325M） |
 
 检索命中率基线（本机实测，你的机器卡数不同会略有差异）：
-`core96 TOP1 94/96 · TOP3 96/96 · MISS 0` / `selftest 30/30` / 全库可达 2146/2146。
+`core96 TOP1 94/96 · TOP3 96/96 · MISS 0` / `selftest 30/30` / 全库 TOP10 可达 **2122/2146（98.88%）**，24 张断词卡待补。
 
 ## 3. 方式 A：脚本（推荐）
 
@@ -51,11 +51,16 @@ bash scripts/apply-arsenal-20261022.sh
 5. 删旧周快照 / `arsenal.db.bak-*` / `arsenal.findcache.pkl`（`--no-purge` 可跳过）
 6. 重建索引 + 跑门禁
 
-跑完必须看到：
+跑完必须看到（两种都算成功，只看 `ok`/`tier`，别死记 2146）：
 
 ```
+# 全量库机器
 {"total": 2146, "enabled": 372, "disabled": 1774, ...}
-GATE OK · 索引 2146 卡 / 磁盘 2146 张 SKILL.md（递归） | ...
+GATE OK（full）· 索引 2146 卡 / 磁盘 2146 张 SKILL.md（递归） | selftest 30/30 | core96 实考 96 条 TOP1 94/96  TOP3 96/96  MISS 0/96 | ...
+
+# 精简库/新克隆机（缺卡，自动降级，不是失败）
+{"total": 164, "enabled": 158, "disabled": 6, ...}
+GATE OK（portable，157 条基线不适用）· 索引 164 卡 / 磁盘 164 张 SKILL.md（递归） | ...
 ```
 
 > 你的卡数如果本来就不同（比如还没吸收 2026-10 的批次），数字会按你本地实际算；
@@ -108,11 +113,11 @@ python3 ~/.hermes/arsenal/post_rebuild_gate.py
 | 模板卡清零 | `ls ~/.hermes/skills/security/ \| grep -c detail-pack` | `0` |
 | 检索可用 | `python3 ~/.hermes/arsenal/skill_find.py "宝塔 面板 密码 忘了" --top 1` | 案卷机命中 `bt-panel-pentest`；无该卡的机器按 §5.1 判 |
 | 门禁 | `python3 ~/.hermes/arsenal/post_rebuild_gate.py` | 退出码 0，`gate_last.json` 的 `tier` 为 `full` 或 `portable`（见 §5.1） |
-| 全库可达 | `python3 ~/.hermes/arsenal/full_reachability_audit.py` | 命中率 ≥99%（27 张断词卡换词应能补上） |
+| 全库可达 | `SKILL_FIND_NOLOG=1 python3 ~/.hermes/arsenal/full_reachability_audit.py`（结果写 `/tmp/full_reachability.json`，`REACH_OUT=` 可改；耗时 ~10 分钟） | 案卷机实测 **TOP1 1899/2146（88.49%）· TOP3 2067/2146（96.32%）· TOP10 2122/2146（98.88%）· MISS 24**；这是现状，不是 100% |
 
 ### 5.1 库不全的机器（新克隆 / 精简库）——门禁分两层，别把 portable 当 full
 
-`~/.hermes/skills` 的全量卡（案卷机 2146 张）**不入仓**。仓库跟踪的卡是 **1160 张**：`.claude/skills/` 15 张伞形卡 + `domains/` 1145 张知识库卡。`docs/learning/*` 被 `.gitignore` 挡住（L51），是**本地脚手架**——里面 283 个 `SKILL.md` 全是指向案卷机安装位的符号链接，克隆机上悬空，`arsenal_build.py` 会静默跳过、门禁会按「非常规文件」忽略。`scripts/sync-hermes-skills.sh` 只同步那 15 张伞形卡。
+`~/.hermes/skills` 的全量卡（案卷机 2146 张）**不入仓**。仓库里的卡是 **1110 张真卡**：`.claude/skills/` 15 张伞形卡 + `domains/` 1095 张知识库卡。`git ls-files | grep -c 'SKILL.md$'` 会报 **1160**，多出的 50 条是 `references/upstream-*-SKILL.md` 这类上游资料转储——文件名以 `SKILL.md` 结尾但不是卡，`arsenal_build.py` 不认，**别拿 1160 跟本机 `find` 数对账**。`docs/learning/*` 被 `.gitignore` 挡住（L51），是**本地脚手架**：里面 283 个符号链接（其中 90 个名为 `SKILL.md`）指向案卷机安装位，案卷机上全部有效、克隆机上悬空；`arsenal_build.py` 跳过悬空项、门禁按「非常规文件」忽略。`scripts/sync-hermes-skills.sh` 只同步那 15 张伞形卡。
 
 所以新克隆机的磁盘卡数是它自己的（常见 100~300 张），**不可能**达到案卷机的检索基线。
 

@@ -23,6 +23,16 @@ for f in "$REPO"/tools/arsenal/*.py "$REPO"/tools/arsenal/*.json; do
   cp "$f" "$AR/$(basename "$f")"
   echo "  -> $AR/$(basename "$f")"
 done
+# 拷完自检：逐个比 md5。少一个文件后面验收命令就会 File not found（2026-10-22 案卷机就踩过：
+# 只装了 build/gate/selftest，full_reachability_audit.py 一直没到位，说明里的验收藏了半个月）。
+miss=0
+for f in "$REPO"/tools/arsenal/*.py "$REPO"/tools/arsenal/*.json; do
+  b="$(basename "$f")"
+  if [ "$(md5sum "$f" | cut -d' ' -f1)" != "$(md5sum "$AR/$b" 2>/dev/null | cut -d' ' -f1)" ]; then
+    echo "  !! 拷贝不一致：$b"; miss=$((miss+1))
+  fi
+done
+[ "$miss" -eq 0 ] && echo "  校验：工具栈 $(ls "$REPO"/tools/arsenal/*.py "$REPO"/tools/arsenal/*.json | wc -l) 个文件全部到位（md5 一致）"
 mkdir -p "$HOME/.hermes/scripts"
 cp "$REPO/tools/arsenal/arsenal_keeper.py" "$HOME/.hermes/scripts/arsenal_keeper.py" 2>/dev/null || true
 
