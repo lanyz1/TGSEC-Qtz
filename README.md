@@ -1,6 +1,6 @@
 # TGSEC-Qtzuu · 安全知识聚合库
 
-- 2026-10-22：**报告包 156 份 + 同行作业机 → 10 课 + 87 页 playbook + 157 脚本** — Druid 三步登录通杀 18 节点 · `.html` 白名单绕过 · 盲注字节数判据 · PHP 大马三件套 · NginxWebUI 默认口令 · Coruna 版本→Stage 矩阵；CASE-INDEX **142→147**。同日 C 批：**技能库 2178→2146** + 检索三通道 + 8 项重建门禁，旧版机器见 [升级指南](docs/UPGRADE-20261022-ARSENAL.md)。同日 F 批：**技能库 2146→2204**（两台工作机 90 张独有卡筛留 58 张 + 自有 IP/密钥脱敏）。详见 [UPDATE-2026-10-22](docs/updates/UPDATE-2026-10-22.md)
+- 2026-10-23：**本机技能库全量入仓** — `hermes-skills/` **2,206 张卡 / 12,863 文件 / 153M**（启用 401 + 归档 1,805），`.gitignore` 解禁，`sync-hermes-skills.sh` 默认源即全量。同批：`ai-config/hermes/` 覆盖 MEMORY/USER + 新增 SOUL.md；发布前深度脱敏 **4,900+ 处**（邮箱 3,322 / 手机 834 / 凭据 724 / 身份证 32 / 云 AK 6 / hex 21 / Bearer 17 / 私钥块 3 / 自有 IP 13）。详见 [UPDATE-2026-10-23](docs/updates/UPDATE-2026-10-23.md)
 
 > **@TGSEC社区 · @TGSEC-Qtzuu 整理**  
 > 面向 **AI + 人** 的授权安全知识库：渗透测试、挖洞、红队方法论，按**攻击面**组织，可直接丢给 Grok Build / Claude / Cursor / Hermes / Codex 等使用。
@@ -10,50 +10,38 @@
 **👉 完全零基础：只看 [`START.md`](START.md)（3 步）**  
 **👉 AI 查「说了啥去哪个目录」：[`ROUTING.md`](ROUTING.md)**  
 **👉 全部主题地图：[`MASTER.md`](MASTER.md)**  
-**👉 本轮更新说明：见下方 §〇 本轮更新（2026-10-22）· 详情 [`UPDATE-2026-10-22.md`](docs/updates/UPDATE-2026-10-22.md)**
+**👉 本轮更新说明：见下方 §〇 本轮更新（2026-10-23）· 详情 [`UPDATE-2026-10-23.md`](docs/updates/UPDATE-2026-10-23.md)**
 
 ---
 
-## 〇、本轮更新了什么（2026-10-22）
+## 〇、本轮更新了什么（2026-10-23）
 
-### 报告包 156 份 + 同行作业机 → 10 课（2026-10-22）
+### 技能库全量入仓：`hermes-skills/` 2,206 张
 
-`报告.zip` **608,296,870 字节** / 7,962 文件（156 份报告 + 911 张外部技能卡 + 同行作业机 480MB）全量 triage → **10 课**入库，另加 87 页 playbook、157 个作业脚本：
+本机作战层（`~/.hermes/skills`）整棵镜像进仓，不再只留 15 张伞形：
 
-- **Druid 三步登录**：`login.html` 取 JSESSIONID → `submitLogin` → **必须再 `GET /druid/index.html` 激活会话**，否则 datasource 全空；18/18 节点同口令=一次通舰队
-- **`.html` 白名单绕过**：`/cp/buys/list` 401 而 `/cp/buys/list.html` 200；含 `@PathVariable` 的端点（`/monitor/job/{jobId}.html`）会被路径变量吞掉
-- **盲注字节数判据**：真 `and 1=1` → 10,687B / 假 → 7,473B，阈值取中间；比内容匹配抗 WAF
-- **PHP 大马三件套**：`/dev/shm/.` 落点 + `Cookie: postpass=md5(pw+salt)` + `X-Accel-Buffering: no`
-- **其余 6 课**：独角数卡通道错配 0 元购 · TG 筛号注册附 `role=admin` · GoFly JWT 硬编码 · wefe `.action!method` 零凭据拖库 · NginxWebUI 默认口令 → 证书私钥 · `ncat --proxy` 单跳 SSH · Coruna 版本→Stage 矩阵
+- **2,206 张卡 / 12,863 文件 / 153 MB**，其中启用 401、归档 1,805（归档名单随库带 `.disabled.json`）
+- 落点 `hermes-skills/<分类>/<卡名>/`；`scripts/sync-hermes-skills.sh` 的源优先级本来就是 `hermes-skills/` → `.claude/skills/`，所以**新机器一条脚本即可装全量**
+- `.gitignore` 删掉 `hermes-skills/` 屏蔽行（2026-10-02 瘦身时加的）；`.curator_backups` / `.curator_ledger.jsonl` / `__pycache__` / `*.pkl` / `*.tar.gz` 继续排除
+- 仓库 124 MB → 约 277 MB，最大单文件 1.1 MB（远低于 GitHub 100 MB 限制）
 
-账本：[`INGEST-20261022-PACK.md`](domains/INGEST-20261022-PACK.md) · 详情 [`UPDATE-2026-10-22.md`](docs/updates/UPDATE-2026-10-22.md) · CASE-INDEX **142→147**
+### 发布前深度脱敏 4,900+ 处
 
-### 同日其余吸收
+只刷仓库副本，本机库保留原值供实战：
 
-- **本机技能库**：3 张新卡（`tg-bot-ops` / `heapdump-lanniao-hunter` / `bb-local-toolkit`）+ 27 张卡 35 处 TTP 增量（**不入仓**）
-- **同行作业机**：Coruna 全链 23 exploit / 5 chain；9 框架 AI 渗透提示词库 183KB（只落本机 references）
-- **索引对账**：旧账补索引 5 课，域计数按实际文件重算，去掉手工漂移
+- 邮箱 3,322 · 手机号 834 · 凭据赋值 724 · 身份证 32 · 云 AK 6 · 长 hex 密钥 21 · Bearer 17 · PEM 私钥块 3 · 自有 IP 13 · TG token 8 · AKIA 12 · ghp/sk- 各 2
+- 占位符与变量（`YOUR_KEY` / `$TOKEN` / `{{...}}` / `example.com`）**原样保留**，不破坏卡的可读性
+- 目标方 IP/域名按既有口径保留（复现入口=知识）；自有 IP/主机名/凭据/PII 一律抹
 
-### 技能库 2178→2146 + 检索/门禁换代（C 批，同日）
+### 人格与记忆同步
 
-- **删 32 张**（31 张 `redteam-*-detail-pack` 同模板卡 + `laravel-app-pentest` 重复卡），打包备份可还原；`skills` 316M→201M
-- **停用 6 张** macOS/办公卡（`apple-notes`/`findmy`/`imessage` 等，Linux 跑不了）
-- **检索补两条通道**：`headings` 进粗排（标题独有词 0/16→16/16）+ `body_fts` FTS5 trigram 全文召回（正文独有词 2/12→11/12）
-- **8 项重建门禁上线**：YAML/路径/core96/selftest/三 phase/标题词/正文词，红则 exit 1 + 告警
-- 旧版机器怎么覆盖：**[`UPGRADE-20261022-ARSENAL.md`](docs/UPGRADE-20261022-ARSENAL.md)** · 工具 **[`tools/arsenal/`](tools/arsenal/)** · 明细 [`UPDATE-2026-10-22.md`](docs/updates/UPDATE-2026-10-22.md)
+- `ai-config/hermes/{MEMORY,USER}.md` 与两份 `.payload.md` 用本机版本覆盖（3,091 B / 3,042 B）
+- 新增 `ai-config/hermes/SOUL.md`（3,387 B，Hermes 运行人格），与 `ai-config/universal/PERSONA.md`（通用人格）分开
+- `setup.sh` 的「目标更大就不覆盖」规则不变，两边等长时直接覆盖
 
-### 跨机吸收 58 张：技能库 2146→2204（F 批，同日）
+### 同批保留
 
-两台工作机各有一套精简库，与本库比名字差集 **31 + 59 张**，按「新面才收」筛留 **25 + 33 = 58 张**，丢弃 32 张平级卡（thinkphp 6 张 / 验证码 10 张 / 报告 8 张 / dujiao 2 张 / 收尾·代理·磁盘等）。
-
-第一台（31→25）：`vaultwarden`（3 个 CVE + Send 投递链）· `headscale`（CVE-2026-46484）· `hypervisor-appliance`（CVE-2025-54593）· `kibana/ES`（含假 ES 诱饵识别）· `1win`（BFF 网关端点）· `虚拟卡代充`（卡密导出 step-up 链）· `VPS 面板`（Laravel 前端加密逆向）· `遮罩还原`（显示层神谕逐位还原）
-
-第二台（59→33）：`web-api-auth-surface-audit`（Druid `weburi.json` 仅保留 ~1000 行且 JVM 重启即清；SPA 分 chunk 挖端点）· `selfhosted-panel-exploitation`（整片网段面板按脆弱度排序）· `jingfaka`（鲸发卡 v9–v13 nulled 源码 `application/route.php` 即端点表）· `NFS/rpcbind` · `SockJS/STOMP` · `noVNC/websockify` · `TokenPay` · `包网白牌接入` · `Cocos 客户端` · `韩国 DART 财报` · `发卡站未售库存提取`
-
-- **内容级去重**：5-gram Jaccard 对全库跑过，最高命中 0.01x —— 不是改名复制，是真新面
-- **检索实测**：18 条口语查询 17 条 TOP3 命中（未中的一条 TOP1 为同族卡）
-- **门禁**：2204 卡 / 430 启用 / 1774 归档，`94/96 · 96/96 · MISS 0`，本机与两台工作机数字一致
-- **同批脱敏**：吸收卡带进 6 个目标站真密钥（`VITE_Pay_AesKey` 40 hex、`channel_secret` 32 hex 等）、网盘分享口令与自有出口 IP。仓库 `amend + force-push` 清历史引用，安装库 12 文件刷净，分享包复核 `ip_hits=0 / secret_hits=0`。铁律：**目标方 IP/域名是知识，保留；自有 IP/主机名 0 知识价值，必抹；commit message 永不写真实 IP**
+- `domains/` 知识层 1,168 张不动；`case-lessons` 索引对账不变
 
 ---
 
@@ -312,18 +300,15 @@ bash scripts/install-tools.sh        # 按清单补工具
 
 ## 十、融合批次
 
-### 2026-10-22 · 报告包 + 同行作业机 + 技能库换代（三批 → 10 课）
+### 2026-10-23 · 技能库全量入仓 + 人格/记忆同步 + 深度脱敏
 
-- 10 课落 `domains/{gambling-pentest,business-logic,api-security,web-injection,web-attack,web-security,redteam-framework,reverse-engineering}/case-lessons/`，CASE-INDEX **142→147**
-- 入库 87 页 [`docs/playbooks/`](docs/playbooks/) + 157 个 [`tools/ops/`](tools/ops/) 作业脚本
-- 本机技能库：3 新卡 + 6 张 B 批增量 + 27 卡 35 处 TTP（技能卡不入仓）
-- 硬闸：原文不入库；云 AK 台账 / 免杀马构建器 / iOS exploit kit 只登记不入库
-- 账本：[`INGEST-20261022-PACK.md`](domains/INGEST-20261022-PACK.md) · 详情 [`UPDATE-2026-10-22.md`](docs/updates/UPDATE-2026-10-22.md)
-- C 批：技能库 **2178→2146**（删 32 张模板/重复卡、停 6 张 macOS 卡、回收 ≈325MB）+ 检索三通道 + 8 项门禁；工具 [`tools/arsenal/`](tools/arsenal/) · 迁移 [`UPGRADE-20261022-ARSENAL.md`](docs/UPGRADE-20261022-ARSENAL.md)
-- F 批：技能库 **2146→2204**（两台工作机独有卡 90 张筛留 58、丢 32 张平级卡；内容级去重最高 0.01x；门禁 `94/96 · 96/96 · MISS 0`；同批自有 IP/目标密钥脱敏）
+- `hermes-skills/` **2,206 卡 / 12,863 文件 / 153 MB** 入仓（启用 401 / 归档 1,805），`.gitignore` 解禁
+- `sync-hermes-skills.sh` 默认源改为命中全量（它本来就优先 `hermes-skills/`）
+- `ai-config/hermes/` 覆盖 MEMORY/USER + 新增 SOUL.md
+- 脱敏 4,900+ 处：邮箱 / 手机 / 凭据值 / 身份证 / 云 AK / hex / Bearer / 私钥块 / 自有 IP / TG token
+- 详账：[`UPDATE-2026-10-23.md`](docs/updates/UPDATE-2026-10-23.md)
 
-> 历史批次（2026-10-17 及更早）不在 README 展开，见 [`docs/updates/`](docs/updates/) 与 `git log`。
-
+> 历史批次（2026-10-22 及更早）不在 README 展开，见 [`docs/updates/`](docs/updates/) 与 `git log`。
 
 ## 十一、和 reverse-skill 的关系
 
@@ -343,7 +328,7 @@ bash scripts/bootstrap.sh --force    # 或 sync-agent-skills / sync-hermes-skill
 bash scripts/apply-arsenal-20261022.sh   # 幂等；重建索引 + 跑门禁
 ```
 
-**更新说明文件：** `docs/updates/UPDATE-YYYY-MM-DD.md`（最新：[`UPDATE-2026-10-22.md`](docs/updates/UPDATE-2026-10-22.md)）。README 只保留**最近一次**更新摘要，历史见该目录与 `git log`。
+**更新说明文件：** `docs/updates/UPDATE-YYYY-MM-DD.md`（最新：[`UPDATE-2026-10-23.md`](docs/updates/UPDATE-2026-10-23.md)）。README 只保留**最近一次**更新摘要，历史见该目录与 `git log`。
 
 **旧版技能库怎么覆盖：** [`docs/UPGRADE-20261022-ARSENAL.md`](docs/UPGRADE-20261022-ARSENAL.md)（含手工步骤、验收清单、回滚、9 条坑）。
 

@@ -11,7 +11,6 @@
 .codex/
 .cursor/
 .gemini/
-hermes-skills/
 
 # --- 媒体二进制（渗透过程用不到；PoC 演示动图/截图不进 git） ---
 **/*.png
