@@ -22,9 +22,9 @@ FOFA key失效(20261022 -700);隐藏域:ip反查+crt.sh+Host头;端口须TCP复�
 §
 write_file/execute_code长内容偶截断→拆小;输出常被吞→落盘核验;TG投库分卷curl;大库提取见pentest-execution/references/
 §
-★主目标=所有用户库;xx7=14696/xx8=27852已交付完整;xx边=88/89/90/114+38.182.151.3:8088(.91/.117=FULL仅xx7;87/69/126=MASK xx5);xx-app=92端点(self-scoped;login=手机+oracle+ddddocr;reg开;上传白名单);鲸鱼=FIN_xx7_*(54卡)+WHALE;基址=loader __BASE_URL_LIST__/highDefenseApi;看门狗=xx_watchdog.py
+★主目标=所有用户库;xx7=14696/xx8=27852已交付完整;xx边=88/89/90/114+[OWN_IP]:8088(.91/.117=FULL仅xx7;87/69/126=MASK xx5);xx-app=92端点(self-scoped;login=手机+oracle+ddddocr;reg开;上传白名单);鲸鱼=FIN_xx7_*(54卡)+WHALE;基址=loader __BASE_URL_LIST__/highDefenseApi;看门狗=xx_watchdog.py
 §
-★xx5现役链=apixx5daguo.cc+storageproxy.cc+154.38.99.69:8088(拦)+95.169.6.12(Rust0.2.0)
+★xx5现役链=[OWN_DOMAIN]+[OWN_DOMAIN]+[OWN_IP]:8088(拦)+[OWN_IP](Rust0.2.0)
 §
 abraxas=0day工厂(10-11~18 152仓/26族;索引@1day refs;pfSense53/OpenMeetings12);triage@security-kb-ingest;nitter@intel-ingest
 §
@@ -38,7 +38,7 @@ abraxas=0day工厂(10-11~18 152仓/26族;索引@1day refs;pfSense53/OpenMeetings
 §
 bkkgames:ShopXO ROOT(BT34140,跳板2222/SOCKS1080,.fun诱饵)
 §
-TGSEC=public仓(master 4a6e3a25;全量禁推→gpg包1953 43MB+口令单发;import-arsenal-package.sh一键灌库);gate=full/portable;仓1258卡/1130名;库2206/启401;包须带.disabled.json seed(缺则88/96);commit禁写自有IP
+TGSEC=public仓 master f22dc2ff:hermes-skills全量已推(2217卡/12708文件/153M)+35处明文口令→[REDACTED];pre-push脱敏闸@.git/hooks+secret-denylist.txt;GPG包1953@10-22旧版;import-arsenal-package.sh灌库;gate=full/portable;库2206/启401;seed缺则88/96;commit禁写自有IP/口令
 §
 技能库本地记账OPTIMIZE-LOG.md;建库arsenal_build.py;改卡后cron 7260a4c2b961重建;评测longtask_battery.py;桩_stub-manifest.json;裁卡扫描skill-library-invocation-audit/scripts/trim_scan.py(只读)
 §

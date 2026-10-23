@@ -1,0 +1,156 @@
+# 吸收溯源审计
+
+- 卡总数：2173
+- pack 数：1
+- 缺失 `docs/learning/*` 路径：317
+- 仍缺失 `tools/ops` 名：109
+
+## Pack 分布
+- `survey-skill`: 194
+
+## 溯源来源
+- ``trailofbits/skills``: 78
+- ``hermes/software-development``: 30
+- ``hermes/security-research``: 17
+- ``hermes/creative``: 13
+- ``anbeime/skill-local``: 8
+- ``anthropics/skills``: 7
+- ``hermes/productivity``: 6
+- ``hermes/autonomous-ai-agents``: 6
+- ``hermes/mlops``: 6
+- ``hermes/devops``: 4
+- ``hermes/networking``: 3
+- ``hermes/research``: 3
+- ``hermes/media``: 3
+- ``getsentry/skills``: 2
+- ``hermes/legal``: 1
+- ``hermes/voice-ai``: 1
+- ``LambdaTest/agent-skills``: 1
+- ``hermes/inference``: 1
+- ``hermes/hp-deskjet-4900-print-fix``: 1
+- ``better-auth/skills``: 1
+- ``firebase/skills``: 1
+
+## 缺失资产路径（Top）
+- `docs/learning/skill-store/skills/`: 2 张卡引用
+- `docs/learning/shizhan-pack/skills/`: 2 张卡引用
+- `docs/learning/extended-pack/skills/autonomous-social-engagement/SKILL.md`: 2 张卡引用
+- `docs/learning/extended-pack/INDEX.md`: 2 张卡引用
+- `docs/learning/skill-store/skills/github-triage/`: 1 张卡引用
+- `docs/learning/skill-store/skills/ruzzy/`: 1 张卡引用
+- `docs/learning/shizhan-pack/skills/smart-contract-vulnerabilities/SKILL.md`: 1 张卡引用
+- `docs/learning/shizhan-pack/skills/type-juggling/SKILL.md`: 1 张卡引用
+- `docs/learning/skill-store/skills/qavlixor-ui-audit/`: 1 张卡引用
+- `docs/learning/skill-store/skills/audit-context-building/`: 1 张卡引用
+- `docs/learning/skill-store/skills/semgrep-rule-creator/`: 1 张卡引用
+- `docs/learning/shizhan-pack/skills/redteam/free-package-claim-bypass/SKILL.md`: 1 张卡引用
+- `docs/learning/shizhan-pack/skills/injection-agent/SKILL.md`: 1 张卡引用
+- `docs/learning/skill-store/skills/mcp-builder/`: 1 张卡引用
+- `docs/learning/skill-store/skills/tauri-app-modding/`: 1 张卡引用
+- `docs/learning/skill-store/skills/gh-cli/`: 1 张卡引用
+- `docs/learning/skill-store/skills/api-crypto-analysis/`: 1 张卡引用
+- `docs/learning/shizhan-pack/skills/redteam/metrics-to-admin-sql/SKILL.md`: 1 张卡引用
+- `docs/learning/skill-store/skills/libfuzzer/`: 1 张卡引用
+- `docs/learning/skill-store/skills/qavlixor-prod-ops/`: 1 张卡引用
+- `docs/learning/shizhan-pack/skills/redteam/spa-crypto-auth-recon/SKILL.md`: 1 张卡引用
+- `docs/learning/skill-store/hermes/sentinel_state.json`: 1 张卡引用
+- `docs/learning/skill-store/skills/node-vps-deployment/`: 1 张卡引用
+- `docs/learning/SecAtlas/references/payment-callback-discovery.md`: 1 张卡引用
+- `docs/learning/skill-store/skills/fintech-api-pentest/`: 1 张卡引用
+- `docs/learning/skill-store/skills/ctf-web-lab/`: 1 张卡引用
+- `docs/learning/skill-store/skills/fuzzing-dictionary/`: 1 张卡引用
+- `docs/learning/skill-store/skills/audit-prep-assistant/`: 1 张卡引用
+- `docs/learning/shizhan-pack/skills/http-host-header-attacks/SKILL.md`: 1 张卡引用
+- `docs/learning/skill-store/skills/dimensional-analysis/`: 1 张卡引用
+- `docs/learning/shizhan-pack/skills/redteam/macos-post-exploitation/SKILL.md`: 1 张卡引用
+- `docs/learning/skill-store/skills/business-contract-drafting/`: 1 张卡引用
+- `docs/learning/skill-store/skills/direct-translation/`: 1 张卡引用
+- `docs/learning/skill-store/skills/ai-agent-jailbreak/`: 1 张卡引用
+- `docs/learning/skill-store/skills/hermes-messaging-gateway/`: 1 张卡引用
+- `docs/learning/skill-store/skills/web-ui-prototyping/`: 1 张卡引用
+- `docs/learning/shizhan-pack/skills/redteam/macos-screensharing-pentest/SKILL.md`: 1 张卡引用
+- `docs/learning/extended-pack/skills/yudao-tma-pentest/SKILL.md`: 1 张卡引用
+- `docs/learning/extended-pack/skills/yudao-web-appapi-pentest/SKILL.md`: 1 张卡引用
+- `docs/learning/skill-store/skills/trailmark/`: 1 张卡引用
+- `docs/learning/shizhan-pack/skills/ntlm-relay-coercion/SKILL.md`: 1 张卡引用
+- `docs/learning/skill-store/skills/vector-forge/`: 1 张卡引用
+- `docs/learning/skill-store/skills/sharp-edges/`: 1 张卡引用
+- `docs/learning/skill-store/skills/html-admin-prototype/`: 1 张卡引用
+- `docs/learning/skill-store/skills/local-voice-assistant/`: 1 张卡引用
+- `docs/learning/skill-store/skills/firebase-apk-scanner/`: 1 张卡引用
+- `docs/learning/skill-store/skills/paper-analysis-assistant/`: 1 张卡引用
+- `docs/learning/shizhan-pack/skills/redteam/777vvip-bfla-takeover/SKILL.md`: 1 张卡引用
+- `docs/learning/skill-store/skills/windows-app-crash-troubleshooting/`: 1 张卡引用
+- `docs/learning/skill-store/skills/django-access-review/`: 1 张卡引用
+- `docs/learning/skill-store/skills/skill-library-digest/`: 1 张卡引用
+- `docs/learning/skill-store/skills/v2rayn-proxy-diagnostics/`: 1 张卡引用
+- `docs/learning/skill-store/skills/writing-lean-proofs/`: 1 张卡引用
+- `docs/learning/shizhan-pack/skills/xslt-injection/SKILL.md`: 1 张卡引用
+- `docs/learning/skill-store/skills/law-to-markdown/`: 1 张卡引用
+- `docs/learning/shizhan-pack/skills/code-obfuscation-deobfuscation/SKILL.md`: 1 张卡引用
+- `docs/learning/shizhan-pack/skills/crypto-exchange-mm-backend/SKILL.md`: 1 张卡引用
+- `docs/learning/skill-store/skills/single-file-html-i18n/`: 1 张卡引用
+- `docs/learning/skill-store/skills/tampermonkey-spa-automation/`: 1 张卡引用
+- `docs/learning/skill-store/skills/gambling-platform-source-audit/`: 1 张卡引用
+
+## 缺失 tools/ops（Top）
+- `rce_forge.py`: 6 张卡；例：command-injection-testing, edr-bypass-re, expression-language-injection
+- `host_c2_verify.py`: 4 张卡；例：authorized-botnet-lab, edr-bypass-re, host-c2-verify
+- `strike_probe.py`: 4 张卡；例：attack-chain, cloud-ide-codex-rce, gambling-family-router
+- `ato_reset_withdraw_probe.py`: 3 张卡；例：account-takeover-chain, gambling-password-reset-ato, reset-token-surface
+- `payload_forge.py`: 3 张卡；例：edr-bypass-re, file-upload-testing, host-c2-verify
+- `se_listen.py`: 3 张卡；例：edr-bypass-re, host-c2-verify, oob-exfil-kit
+- `sig_cleanup_scan.py`: 3 张卡；例：edr-bypass-re, host-c2-verify, redteam-opsec
+- `fund_edge_ops_probe.py`: 2 张卡；例：fund-edge-ops, idor-bola-chain
+- `nextjs_react2shell2_poc.py`: 2 张卡；例：cve-precondition-triage, nextjs-ssr-hunt
+- `se_inject.py`: 2 张卡；例：host-tool-bridge, se-inject
+- `client_state_skip_probe.py`: 2 张卡；例：client-crack-cheat, client-state-skip
+- `cf_backup_bypass.py`: 2 张卡；例：attack-chain, cf-rate-limit-evasion-bulk-dump
+- `fastadmin_shop_tenant_probe.py`: 2 张卡；例：fastadmin-shop-tenant-bola, idor-bola-chain
+- `xxljob_admin_probe.py`: 2 张卡；例：xxljob-admin-glue-chain, xxljob-postex-infra-chain
+- `cache_poison_probe.py`: 2 张卡；例：hypothesis-ledger, web-cache-poisoning
+- `usdt_attr_hijack.py`: 2 张卡；例：hypothesis-ledger, usdt-deposit-attribution-hijack
+- `social_engineer_agent.py`: 2 张卡；例：autonomous-social-engagement, tg-account-library
+- `wireless_surface_probe.py`: 2 张卡；例：wifi-wireless, wireless-security
+- `hitcon_chain_probe.py`: 2 张卡；例：client-state-skip, hitcon-zeroday-intel
+- `payload_lookup.py`: 2 张卡；例：72stack-sec, xss-testing
+- `idor_swap_probe.py`: 2 张卡；例：idor-bola-chain, idor-testing
+- `ollama_unauth_probe.py`: 1 张卡；例：ollama-unauth
+- `se_skill_alias.py`: 1 张卡；例：se-skill-alias
+- `se_skill_route.py`: 1 张卡；例：se-skill-alias
+- `orchestrator.py`: 1 张卡；例：orchestration-layer
+- `hermes_intake.py`: 1 张卡；例：hermes-skill-sentinel
+- `hermes_skill_sentinel.py`: 1 张卡；例：hermes-skill-sentinel
+- `skill_prune.py`: 1 张卡；例：hermes-skill-sentinel
+- `digitalhuman_inference_probe.py`: 1 张卡；例：digitalhuman-inference-rce
+- `ransom_lab.py`: 1 张卡；例：authorized-ransom-lab
+- `tg_bot_admin_bac.py`: 1 张卡；例：tg-bot-webhook-hijack
+- `tg_bot_token_probe.py`: 1 张卡；例：tg-bot-webhook-hijack
+- `osint_recon.py`: 1 张卡；例：osint-recon
+- `teamcity_probe.py`: 1 张卡；例：teamcity-rce-supply-chain
+- `tg_number_admin_probe.py`: 1 张卡；例：tg-number-admin-pentest
+- `flow_runner.py`: 1 张卡；例：fixed-flow-pentest-platform
+- `jump.py`: 1 张卡；例：fixed-flow-pentest-platform
+- `jump_tunnel.py`: 1 张卡；例：fixed-flow-pentest-platform
+- `pt.py`: 1 张卡；例：fixed-flow-pentest-platform
+- `url_chain.py`: 1 张卡；例：fixed-flow-pentest-platform
+- `yudao_daifu_probe.py`: 1 张卡；例：yudao-daifu-mock-file-rce
+- `open_redirect_surface_probe.py`: 1 张卡；例：open-redirect-chain
+- `upload_forge_probe.py`: 1 张卡；例：file-upload-testing
+- `thinkphp_surface_probe.py`: 1 张卡；例：whgame-tp5-login-sqli
+- `whgame_blind_helper.py`: 1 张卡；例：whgame-tp5-login-sqli
+- `forensic_surface_probe.py`: 1 张卡；例：digital-forensics
+- `ot_ics_probe.py`: 1 张卡；例：ot-ics
+- `grpc_surface_probe.py`: 1 张卡；例：grpc-reflection-hunt
+- `shell_drop_intel.py`: 1 张卡；例：wp-shell-drop-hunt
+- `wp_drop_lib.py`: 1 张卡；例：wp-shell-drop-hunt
+- `client_crack_cheat_probe.py`: 1 张卡；例：client-crack-cheat
+- `php_cgi_4577_probe.py`: 1 张卡；例：php-cgi-cve-2024-4577
+- `xxx.py`: 1 张卡；例：surveyengine-knowledge-pack
+- `doris_probe.py`: 1 张卡；例：doris-unauth
+- `ashx_fintech_idor_probe.py`: 1 张卡；例：dotnet-ashx-fintech-idor
+- `hardcoded_token_cfip.py`: 1 张卡；例：hardcoded-token-cfip-fund
+- `printer_pjl_probe.py`: 1 张卡；例：printer-pjl-surface
+- `ginvue_stealth_takeover.py`: 1 张卡；例：ginvue-admin-stealth-takeover
+- `yudao_hidden_admin_sql.py`: 1 张卡；例：ginvue-admin-stealth-takeover
+- `qxxt_125_sh.py`: 1 张卡；例：ruoyi-quartz-whitelist-bypass-el-rce

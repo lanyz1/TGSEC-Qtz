@@ -1,0 +1,223 @@
+[
+ {
+  "label": "Druid 三步登录",
+  "card": "ruoyi-fork-admin-pentest",
+  "keywords": [
+   "druid",
+   "三步"
+  ]
+ },
+ {
+  "label": ".html 白名单绕过",
+  "card": "ruoyi-framework-pentest",
+  "keywords": [
+   ".html",
+   "白名单"
+  ]
+ },
+ {
+  "label": "同构农场 md5 分组",
+  "card": "multi-app-farm-pentest",
+  "keywords": [
+   "md5",
+   "农场",
+   "同构"
+  ]
+ },
+ {
+  "label": "宝塔离线取证 port.pl",
+  "card": "bt-panel-pentest",
+  "keywords": [
+   "port.pl",
+   "离线",
+   "取证"
+  ]
+ },
+ {
+  "label": "filter[sub_id] 多租户",
+  "card": "fastadmin-daifu-pentest",
+  "keywords": [
+   "filter[",
+   "多租户",
+   "sub_id"
+  ]
+ },
+ {
+  "label": "wss 支付网关无鉴权",
+  "card": "white-label-pay-admin",
+  "keywords": [
+   "wss",
+   "订阅"
+  ]
+ },
+ {
+  "label": "Cognito 匿名换凭据",
+  "card": "anonymous-object-storage-access",
+  "keywords": [
+   "cognito"
+  ]
+ },
+ {
+  "label": "422 鉴权判据",
+  "card": "unauthenticated-admin-api",
+  "keywords": [
+   "422"
+  ]
+ },
+ {
+  "label": "j_username 303 判据",
+  "card": "admin-credential-hunt",
+  "keywords": [
+   "j_username",
+   "303"
+  ]
+ },
+ {
+  "label": "type=1 内部视图",
+  "card": "api-authorization-and-bola",
+  "keywords": [
+   "type=1",
+   "内部视图"
+  ]
+ },
+ {
+  "label": "....// 段归一化",
+  "card": "nginx-misconfig",
+  "keywords": [
+   "....//",
+   "归一化"
+  ]
+ },
+ {
+  "label": "白名单差分",
+  "card": "mass-assignment",
+  "keywords": [
+   "白名单差分",
+   "差分"
+  ]
+ },
+ {
+  "label": "PATH_INFO + JSON body",
+  "card": "thinkphp-legacy-pentest",
+  "keywords": [
+   "path_info",
+   "json body"
+  ]
+ },
+ {
+  "label": "verify/reset 三步错位",
+  "card": "captcha-registration-bypass",
+  "keywords": [
+   "verify",
+   "reset",
+   "信任错位"
+  ]
+ },
+ {
+  "label": "blazor.boot.json",
+  "card": "spa-protocol-reverse",
+  "keywords": [
+   "blazor"
+  ]
+ },
+ {
+  "label": "字节数判据",
+  "card": "sqli-manual",
+  "keywords": [
+   "字节数",
+   "长度"
+  ]
+ },
+ {
+  "label": "ncat --proxy",
+  "card": "network-tunneling",
+  "keywords": [
+   "ncat"
+  ]
+ },
+ {
+  "label": "NginxWebUI",
+  "card": "self-hosted-panel-takeover",
+  "keywords": [
+   "nginxwebui"
+  ]
+ },
+ {
+  "label": "版本→Stage 矩阵",
+  "card": "darksword-coruna-c2-pentest",
+  "keywords": [
+   "版本",
+   "stage"
+  ]
+ },
+ {
+  "label": "FMT30 号库目录",
+  "card": "tg-account-library",
+  "keywords": [
+   "fmt30"
+  ]
+ },
+ {
+  "label": "网关根路径 HMAC",
+  "card": "gambling-platform-pentest",
+  "keywords": [
+   "hmac",
+   "网关"
+  ]
+ },
+ {
+  "label": "/api/actuator/*",
+  "card": "spring-actuator-cloud-takeover",
+  "keywords": [
+   "/api/actuator",
+   "actuator"
+  ]
+ },
+ {
+  "label": "Host 头尾缀绕过",
+  "card": "llm-gateway-pentest",
+  "keywords": [
+   "host",
+   "尾缀"
+  ]
+ },
+ {
+  "label": "AST 沙箱 gi_frame",
+  "card": "bms-pc28-console-pentest",
+  "keywords": [
+   "ast",
+   "gi_frame",
+   "沙箱"
+  ]
+ },
+ {
+  "label": "file.File/export LFI",
+  "card": "lfi-rfi-exploit",
+  "keywords": [
+   "file.file",
+   "export"
+  ]
+ },
+ {
+  "label": "active_session null",
+  "card": "jwt-attacks",
+  "keywords": [
+   "active_session"
+  ]
+ },
+ {
+  "label": "systemd 缺 User=",
+  "card": "linux-privilege-escalation",
+  "keywords": [
+   "systemd"
+  ]
+ },
+ {
+  "label": "updateInvitationCode",
+  "card": "api-authz-idor-testing",
+  "keywords": [
+   "updateinvitationcode",
+   "邀请码"
+  ]
+ }
+]
