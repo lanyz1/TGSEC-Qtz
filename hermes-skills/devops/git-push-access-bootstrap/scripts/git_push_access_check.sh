@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Verify git remote WRITE access over SSH.
-# Usage: bash git_push_access_check.sh [<EMAIL-REDACTED>:OWNER/REPO.git]
+# Usage: bash git_push_access_check.sh [git@github.com:OWNER/REPO.git]
 set -u
 
 REMOTE="${1:-}"
@@ -21,7 +21,7 @@ command -v gh >/dev/null 2>&1 && { echo "-- gh auth --"; gh auth status 2>&1 | h
 echo
 if [ -z "$REMOTE" ]; then
   echo "===== [3] remote checks skipped (no remote arg) ====="
-  echo "    re-run as: bash $0 <EMAIL-REDACTED>:OWNER/REPO.git"
+  echo "    re-run as: bash $0 git@github.com:OWNER/REPO.git"
   exit 0
 fi
 

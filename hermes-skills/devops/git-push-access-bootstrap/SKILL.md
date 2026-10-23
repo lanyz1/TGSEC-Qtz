@@ -65,7 +65,7 @@ GitLab equivalents: *Preferences → SSH Keys* (account) or *Settings → Reposi
 ## Step 4 — verify (do not trust the owner's "done")
 
 ```sh
-bash scripts/git_push_access_check.sh <EMAIL-REDACTED>:OWNER/REPO.git
+bash scripts/git_push_access_check.sh git@github.com:OWNER/REPO.git
 ```
 
 Expected: `Hi <user>! You've successfully authenticated` plus `ls-remote` returning a SHA. Only then mark the pending action complete.
@@ -73,7 +73,7 @@ Expected: `Hi <user>! You've successfully authenticated` plus `ls-remote` return
 ## Pitfalls
 
 - **Deploy key without write access** authenticates fine and pushes 403 — check the toggle.
-- **HTTPS remote on a non-interactive host** can never prompt; `git remote set-url origin <EMAIL-REDACTED>:OWNER/REPO.git` first.
+- **HTTPS remote on a non-interactive host** can never prompt; `git remote set-url origin git@github.com:OWNER/REPO.git` first.
 - **Secret scanning / push protection** frequently rejects these pushes when the repo carries harvested material; strip or redact tokens, keys and dumps before committing, then push. Expect it to recur — plan the redaction pass into the workflow.
 - **Fresh/near-bare host**: a previous session's paths (`/root/cases/`, tool dirs, wordlists) may simply not exist here. Check the inventory before assuming a stored campaign can be resumed, and say so plainly instead of reporting phantom progress.
 - Registration latency is the user's, not the key's: generate immediately, do the local wiring, and only then wait on the paste.

@@ -16,7 +16,7 @@
 
 ## 推后验收（三件齐平才算完成）
 1. `push_verify_live.sh [repo]` — 本地 HEAD == 远端 `refs/heads/master` == 远端 `HEAD`；工作树 `## master` 0 残留（脚本在技能自身 `scripts/` 下、**不在仓库里**；用法 `bash <skill>/scripts/push_verify_live.sh [repo]`）
-2. 反向克隆抽验 — 全新 clone 到 /tmp（`git clone --quiet <EMAIL-REDACTED>:lanyz1/TGSEC-Qtzuu.git /tmp/revcheck_<tag>`）：tip == 本地 HEAD、`git rev-list HEAD --count` 对齐。旧对象 404 探针**先本地筛**：`git merge-base --is-ancestor <sha> HEAD`——**祖先 sha（如 bb5f85b6）远端必然可达，不可当探针**；只挑非祖先旧 sha，在克隆里 `git cat-file -t` 逐枚验，全部 "Not a valid object name" 才算旧对象永 404
+2. 反向克隆抽验 — 全新 clone 到 /tmp（`git clone --quiet git@github.com:lanyz1/TGSEC-Qtzuu.git /tmp/revcheck_<tag>`）：tip == 本地 HEAD、`git rev-list HEAD --count` 对齐。旧对象 404 探针**先本地筛**：`git merge-base --is-ancestor <sha> HEAD`——**祖先 sha（如 bb5f85b6）远端必然可达，不可当探针**；只挑非祖先旧 sha，在克隆里 `git cat-file -t` 逐枚验，全部 "Not a valid object name" 才算旧对象永 404
 3. 落盘 — 批量目录 `/root/tgsec-ingest/verify-<date>/`：`guard-prepush-<tag>.log` / `verify-<tag>.log` / `push-<tag>.log` / `accept-verify-live-<tag>.log` + `ACCEPT-<tag>-<date>.md` 判决注记（判决以落盘为准）
 
 ## GitHub 侧守卫：GH013 Push Protection（2026-10-17 增补）

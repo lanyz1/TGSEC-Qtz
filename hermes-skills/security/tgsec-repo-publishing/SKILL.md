@@ -9,7 +9,7 @@ description: "Use when 发布 TGSEC 仓库内容：案例课、情报层、或�
 
 ## 仓库契约（先认门）
 
-- 路径 `/root/TGSEC-Qtzuu`；远端 `<EMAIL-REDACTED>:lanyz1/TGSEC-Qtzuu.git`；分支 `master`
+- 路径 `/root/TGSEC-Qtzuu`；远端 `git@github.com:lanyz1/TGSEC-Qtzuu.git`；分支 `master`
 - `.claude/skills/` = 伞形技能卡（约 15 张），由 `scripts/sync-hermes-skills.sh` **从仓库同步到本机**（方向别搞反）
 - `domains/<域>/case-lessons/<slug>.md` = 案例课（唯一新增落点）
 - `domains/CASE-INDEX.md` = 总索引：分域表 + 总课数
@@ -47,7 +47,7 @@ description: "Use when 发布 TGSEC 仓库内容：案例课、情报层、或�
 2. **整目录拷贝**：`build` 会调同目录 helper（如 `build_termdf.py`）、门禁会调 `selftest.py`、评测会调 `route_eval.py`。只拷三个主脚本 → 别人第一次重建就 `no such table: term_df` / traceback。升级脚本用 `for f in "$REPO"/tools/<name>/*.py` 全拷。
 3. **路径全部 env 可覆盖**（`ARSENAL_SKILLS` / `ARSENAL_DIR` / `ARSENAL_DB` / `ARSENAL_ROUTE_EVAL`…），默认值保持原样；硬编码 `/root/...` 的包换个用户就废。
 4. **拿假 HOME 跑“首次安装”分支（必做）**：真机已升级过，跑脚本只会走“无待删卡”分支，删卡/搬 refs/写 disabled/首建库全都没被执行过。用 `scripts/fake_home_fixture.sh` 造 2~3 张卡的假技能树，`HOME=/tmp/fh HERMES_SKILLS=... bash scripts/apply-*.sh --no-purge`，必须看到 备份→删卡→搬 refs→重建 全过；门禁在假树上**应当 FAIL**（卡不够），但**不许出 traceback**。首次跑就靠这招抓出漏 helper + 硬编码路径两个死穴。
-5. **验收要从真 remote 重新 clone 再跑一遍**：私有仓 `https://github.com/...` 匿名 clone 会 `could not read Username`，用 SSH remote（`<EMAIL-REDACTED>:...`）。在 clone 里跑同一脚本，确认 executable bit、文件清单、脚本自解析路径都对。
+5. **验收要从真 remote 重新 clone 再跑一遍**：私有仓 `https://github.com/...` 匿名 clone 会 `could not read Username`，用 SSH remote（`git@github.com:...`）。在 clone 里跑同一脚本，确认 executable bit、文件清单、脚本自解析路径都对。
 6. **门禁/评测自测必须 `SKILL_FIND_NOLOG=1`**：三 phase 评测漏这个变量，每跑一次门禁就往 `query.log` 灌几十条假检索，把“实战命中率”统计毁掉（2026-10-22 实修）。
 7. **别在发布中途 amend/force-push**：已推出去的 commit 被 amend，别的克隆 `git pull` 会 `divergent branches`。真发生了就在 UPGRADE 文档写恢复命令（`git stash -u && git fetch origin && git reset --hard origin/master`）；教训是本地测干净再推。
 8. **仓库不含全量卡、也不含索引 db**（342MB 二进制）：升级只删“对方本机存在的同名卡”再重建，所以别人的卡数不会等于你的。验收口径写成“索引卡数 == 磁盘 SKILL.md 数 + `GATE OK`”，别写死 2146。
@@ -63,12 +63,14 @@ description: "Use when 发布 TGSEC 仓库内容：案例课、情报层、或�
 实战账（12 文件、3 个真 bug、假 HOME 输出、真 remote clone 验收）：`references/toolchain-migration-20261022.md`。
 文档口径对账（10 条实测清单 + 4 处错口径 + 给其他 AI 的三版同步话术）：`references/doc-vs-machine-audit-and-sync.md`。
 
-## 全量卡入仓：先过可见性闸（public = 硬拒）
+## 全量卡入仓：先过可见性闸（2026-10-23 起 = public 仓「脱敏副本」已落地）
+
+**现状，别再按「public 硬拒」结案**：2026-10-23 已把全量库脱敏后推进公开仓 —— `hermes-skills/` 12,708 文件 / 2,206 卡 / 153MB（远端 `f22dc2ff`），同批 `884811f1` 补进 `arsenal/` 检索栈。结论变了：判据不是「能不能推」，而是**脱敏过没过闸**。可见性判断照旧先做。
 
 用户喊「为什么不能好好提交到仓库完整」时，先量再答，顺序不许反：
 
 1. **判可见性**：`bash scripts/repo_visibility_gate.sh /root/TGSEC-Qtzuu`（或 `curl -s https://api.github.com/repos/<owner/repo> | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d.get("visibility"))'`）。
-2. **public → 禁止**把 `~/.hermes/skills` 整棵推上去。本机实测（2026-10-22）：仓 public / 123MB；安装库 2146 张里 **46 个文件含 PRIVATE KEY 块、8 个 AKIA、1 个 `ghp_`、1 个 `sk-`、114 个文件有明文口令、1858 份带真实域名/IP 的 legacy 案卷**。
+2. **public → 只推脱敏副本，不推原树**（2026-10-23 已跑通一次，见下节）。本机实测（2026-10-22）：仓 public / 123MB；安装库 2146 张里 **46 个文件含 PRIVATE KEY 块、8 个 AKIA、1 个 `ghp_`、1 个 `sk-`、114 个文件有明文口令、1858 份带真实域名/IP 的 legacy 案卷**。
 3. **公开仓本来就在漏 lab 密钥**：tracked 内容里已有 60 个 `BEGIN … PRIVATE KEY`、16 个 AKIA、3 个 `ghp_`——抽样全是 CVE 靶场自签密钥（`lab/uaa.yml`）、扫描器正则、`AKIAIO...MPLE` 占位。再推 150MB 实战卡不是「补齐」，是开闸。
 
 **话术纪律**：别用「按设计不入仓」搪塞（用户当场炸：「瞎鸡巴搞」）。一次说清三条出路，并说明各自代价：
@@ -83,13 +85,26 @@ description: "Use when 发布 TGSEC 仓库内容：案例课、情报层、或�
 
 细节与原始命令输出：`references/full-library-push-gate-20261022.md`。
 
+## 用户硬要「全量覆盖到仓库」：可执行路径（2026-10-23 实测）
+
+public 仓也能满足「完整覆盖」，前提是**只推脱敏副本**，本机库保留原值供实战。顺序固定：
+
+1. **落点** `hermes-skills/`（`sync-hermes-skills.sh` 的首选源）→ 必须删掉 `.gitignore` 里 `hermes-skills/` 那行（2026-10-02 瘦身加的），否则 `git status` 永远看不到。
+2. **rsync 排垃圾**：`.curator_backups/`（39.7MB 旧快照）、`.curator_ledger.jsonl`（11.5MB）、`__pycache__`、`*.pkl`、`*.tar.gz`、`*.log`。实测 **2,206 卡 / 12,863 文件 / 153MB**，最大单文件 1.1MB。
+3. **脱敏必须扫全部文本类型**，不能只 `*.md`：`redact_own_assets.py` 只处理 md，`scripts/` 里的 PEM、key、token 全漏。按扩展名白名单 + 前 4KB 含 NUL 判二进制跳过。
+4. **四类一起刷**：① 自有 IP（`198.51.100.*.*` 整段，不只 /127）② CRIT 家族（下表）③ PII（邮箱/手机/身份证）④ 凭据赋值（`password|secret|token|api_key|aes_key|channel_secret` 的值，占位符与 `$VAR`/`{{}}` 保留）。
+5. **guard 点名的家族比想象多**（`/root/tgsec-guard/scan_push.py` 的 `CRIT`）：`sk-`16+、`AKID`（腾讯 SecretID）、`AIza`（Google）、`AKIA`、`xai-`、`gsk_`、`hf_`、`pplx-`、`nvapi-`、`tgp_v1_`、`gh[pousr]_`、`github_pat_`、`xox[baprs]-`、`tg[ab]_`、`[0-9]{8,10}:AA…`。第一轮只按 AKIA/ghp 刷必被 `DO NOT PUSH` 打回。
+6. **实测替换量**（2206 卡那批）：邮箱 3,322 · 手机 834 · 凭据值 724 · 身份证 32 · LTAI 6 · AIza 7 · AKID 2 · AKIA 12 · 长 hex 21 · Bearer 17 · PEM 块 3 · sk 3 · TG token 8 · 自有 IP 13。
+7. **闭环**：rsync → redact → `git add -A` → commit → guard（不过就补刷 → `--amend`）→ push → `git ls-remote` 对上 HEAD、`git status` dirty=0。
+8. **人格/记忆同批**：`ai-config/hermes/{MEMORY,USER}.md` + 两份 `.payload.md` 覆盖，新增 `SOUL.md`（Hermes 运行人格，别覆盖 `universal/PERSONA.md`）。`setup.sh` 只在目标文件小于 payload 时才覆盖。
+
 ## 对外分发两条路：公开仓管「跑得起来」，加密包管「卡齐」
 
 别人（人或其他 AI）问「到底怎么更新」时，只给这两条，别把设计再讲一遍：
 
 | 路 | 给什么 | 对方做什么 | 结果 |
 |---|---|---|---|
-| **A 公开仓** | `<EMAIL-REDACTED>:lanyz1/TGSEC-Qtzuu.git` | `git fetch origin master && git reset --hard origin/master` → `bash scripts/apply-arsenal-20261022.sh` | 检索栈 + 15 伞形 + `domains/` 1095 知识库；门禁 `tier=portable` |
+| **A 公开仓** | `git@github.com:lanyz1/TGSEC-Qtzuu.git` | `git fetch origin master && git reset --hard origin/master` → `bash scripts/apply-arsenal-20261022.sh` | 检索栈 + 15 伞形 + `domains/` 1095 知识库；门禁 `tier=portable` |
 | **B 全量 2204** | `hermes-skills-20261022-1953.tar.gz.gpg`（43MB）+ sha256 + **口令单独发** | 建议**案卷机解密、只传 tar**（口令不落目标机）：`scp lib.tar` → 目标机 `sha256sum -c` → `tar xz -C ~/.hermes` → `bash scripts/apply-arsenal-20261022.sh` | `tier=full` |
 
 - **一条命令灌库（首选，2026-10-22 新增）**：`bash scripts/import-arsenal-package.sh <pkg.gpg> <PASSPHRASE.txt>` —— 校验包（数卡 + 读 seed）→ 旧库 `mv` 成 `skills.bak-<时间>` → 解包到 `~/.hermes/skills`（带 `.disabled.json`）→ 装检索栈 + 重建 + 门禁，末行打印 `total/disk/tier/skipped/ok`。`HERMES_SKILLS` / `BACKUP_DIR` 可覆盖。干净 HOME 实测（`HOME=/tmp/t9 HERMES_SKILLS=... `）：`2204 / 2204 / full / skipped=0 / ok=True`，`IMPORT_RC=0`。**别再让对方手敲五条 tar/gpg**——手敲版本最容易漏 seed 与工具链。
@@ -97,7 +112,7 @@ description: "Use when 发布 TGSEC 仓库内容：案例课、情报层、或�
 - **两种导入模式，先选一种再谈数字**：① **overlay**（直接解到现有库上）→ 索引 = 2204 + 对方私有卡，`total == disk` 仍成立但**不等于基准数**；② **move-aside**（`mv ~/.hermes/skills /root/skills.thin-<date>` 再解包）→ 得到与案卷机一字不差的 `2171 / 397 启用 / 94-96 · 96-96 · MISS 0`，那批私有卡留作下一轮吸收原料。要跟别人对数用②，要保对方私有卡用①。
 - **导入后先看 `enabled/disabled` 两个数，再看 TOP1**：`arsenal_build.py` 末行应打印 `"enabled": 372, "disabled": 1774`。如果看到 `enabled 2140+ / disabled 个位数`，说明包里的 `skills/.disabled.json` 没生效（老包或 `ARSENAL_IGNORE_DISABLED_SEED=1`），此时 TOP1 会只有 88/96，别当成机器性能问题。
 - **口令不进群、不写摘要**：`PASSPHRASE.txt` 离线单发；包和解密口令分渠道，sha256 先校验再解。
-- 公开仓永远不推全量（见上一节的 public 硬拒）；要「一条 `git pull` 全同步」只有转私有这一条路。
+- 公开仓 2026-10-23 起带**脱敏全量**（`hermes-skills/` + `arsenal/`），「一条 `git pull` 全同步」现在成立；但拉下来的是脱敏版，实战原值只在本机库与案卷。
 
 实测命令与预期输出、精简库导入后的数字：`references/distribution-and-clean-machine-20261022.md`。
 
@@ -154,6 +169,21 @@ description: "Use when 发布 TGSEC 仓库内容：案例课、情报层、或�
 脱敏脚本：`scripts/redact_own_assets.py`（自有 IP 正则 + 字面量表，改前自动备份到 `<root>/redact-backup/`，`--dry-run` 先看命中再落盘）· 验包：`bash scripts/verify_package_clean.sh <pkg.gpg> <passfile> <期望卡数> '<自有IP正则>' <字面量表>` —— **四查**（卡数 / 自有 IP / 密钥字面量 / `.disabled.json` 条数），末行 `PKG_CLEAN` 才算过；`ip_hits>0`、`literal_hits>0`、卡数不符任一即 `PKG_FAIL`，seed=0 只 WARN（老包）。
 实账（12 文件 / 13 处自有 IP / 4 处密钥、安装库 323 个文件带目标站凭据、包 `1903 → 1912`、新 sha256）：`references/pre-publish-redaction-and-ip-opsec.md`。
 
+## 全量入仓后的脱敏验收：gitleaks + 推前闸（2026-10-23 实测）
+
+推 public 仓只有一条硬标准：**脱敏过闸**。自写正则只覆盖「关键词+值」，漏「值在前」的中文写法（`<口令> 系口令`、`root/<口令>`、`admin/<口令>`），两套必须一起跑：
+
+1. **装 gitleaks**（单二进制，30 秒）：`curl -sL https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz | tar xz gitleaks && install -m755 gitleaks /usr/local/bin/gitleaks`。
+2. **全树扫**：`gitleaks detect --source hermes-skills --no-git --report-format json --report-path /tmp/gl.json --exit-code 0`（153MB / 4.3 秒）。
+3. **降噪口径**（775 条里真货只有个位数）：`curl-auth-user`(364)/`curl-auth-header`(195)/`generic-api-key`(184) 绝大多数是文档示例 —— `Harbor12345`（Harbor 默认）、`kPH+bIxk5D2deZiIxcaaaA==`（Shiro 默认）、`P@ssw0rd`、`YOUR_API_KEY`、`dGhlIHNhbXBsZSBub25jZQ==`（"the sample nonce"）一律保留；`private-key` 命中全是 `secret_scan.py` 里的检测正则；`stripe` 是 `sk_liv...xxxx`。逐条看 `File/StartLine/Secret` 三列判，别按规则名一刀切。
+4. **补充扫描中文叙述里的口令**：`(?:口令|密码)\s*[：:=]?\s*([A-Za-z0-9!@#$%^&*_.+-]{8,})` / `(?<![\w-])-p\s*['\"]?([\w!@#$%^&*.-]{8,})` / `\b(?:root|admin|redis|mysql)/([\w!@#$%^&*.-]{8,})` / `AUTH\s+(\S{8,})`，再用「含数字或符号」+ 排除 `root/.bash_history`、`root/*.session` 这类路径噪声。实测：宽版 1,771 文件/3,601 命中全是噪声 → 收紧到 54 条 → 真口令 10 个。
+5. **只换字面量、保留句式**：一律 `[REDACTED]`，字段名与技术点不动；改完对脚本类文件跑 `python3 -c "import ast;ast.parse(open(f).read())"` 验还能解析。
+6. **推前闸（一次装好、永久生效）**：`bash scripts/prepush-secret-gate.sh --install <repo>` → 装进 `.git/hooks/pre-push`，命中字面量/真私钥体/AKIA/ghp_/完整 xoxb/真 `sk-` 就 abort（4 秒跑完）；字面量表 `.git/secret-denylist.txt` **不入仓**。首版用 `xoxb-[0-9]` 会误伤「讲 token 格式的文档」，必须收紧成完整 token 形状。
+7. **检索栈必须同批入仓**：只搬卡不搬 `arsenal_build.py` / `skill_find.py` / `eval_core.json` → 新机器有卡但搜不出来（本轮 `arsenal/` 14 文件后补）。索引本体 `arsenal.db`(367MB)/`vuln.db`(15MB) 不入仓（GitHub 单文件 100MB 上限），README 给重建命令。
+8. **推完三证**：`git ls-remote origin master` 对 HEAD、`git ls-tree -r --name-only origin/master | grep '^hermes-skills/' | wc -l`、GitHub API 的 `size`/`pushed_at`。
+
+实账（时间线、两轮扫描的真/假命中、23 文件 35 处清单）：`references/full-library-public-push-20261023.md`。
+
 ## 闭环验收：`git clean` 不等于闭环
 
 一次吸收的闭环 = **仓 + 索引 + 账本 + README + 远端** 五处齐平。假闭环长这样：技能卡改完、`git status` 干净，于是以为完事——其实那批只落本机 `~/.hermes/skills/`，仓库还停在几小时前的 commit（2026-10-22 被用户一句「已经完成闭环了吗」当场抓出）。
@@ -204,7 +234,7 @@ README 有**三处**会堆历史，每次发布一起收：
 ## Pitfalls
 
 - **脱敏验收看包不看树**：源树 `sweep` 报空之后解包复验仍可能命中（本次 2 处自有 IP + 1 处目标密钥都在 `tgsec-repo-publishing` 自己的 SKILL.md / references 里，被当成范例留着）。全库所有文本类型一起扫、不排除讲纪律的卡，最后以 `tar xz` 出来的包里 `ip_hits=0 / secret_hits=0` 为准。
-- **克隆/验收走 SSH**：仓库私有，`git clone https://github.com/...` 会 `fatal: could not read Username`（无 TTY），用 `<EMAIL-REDACTED>:lanyz1/TGSEC-Qtzuu.git`；推完用 `git ls-remote` 核对哈希
+- **克隆/验收走 SSH**：仓库私有，`git clone https://github.com/...` 会 `fatal: could not read Username`（无 TTY），用 `git@github.com:lanyz1/TGSEC-Qtzuu.git`；推完用 `git ls-remote` 核对哈希
 - **工具链发布先假 HOME 后真库**：先在 `HOME=/tmp/fh` 的 2~3 卡 fixture 上跑首次安装分支，再回真库跑幂等分支；否则「删卡 / 搬 refs / 首建库」三条从没被验证过（本次两个真 bug 都是 fixture 抓的）
 - **缺卡机器上基线必须判适用性**：门禁基线（selftest 30 + 3phase 48 + core96）是按全量库写的。克隆机/精简库缺卡时，旧门禁把「本机没这张卡」判成「检索退化」，永远红、结论无效（2026-10-22 一台 165 卡克隆机被判死，实际仓库跟踪 1160 张卡、只是没装到 `~/.hermes/skills`）。现版 `post_rebuild_gate.py` 输出 `tier=full|portable`：expect 卡名不在磁盘→跳过并写 `skipped_detail`（selftest 适用性只看卡名），样本 <80% 降为「仅记录」不判死；portable 明确标注「不等于 full 基线」。搬全量库用 `scripts/export-arsenal-library.sh`（tar.gz + 逐卡 md5 + sha256，`--diff manifest` 核对，md5 判增量不看体积）。
 - **别的机器贴来的「升级完成」汇报，先在本机复测再转述**：本轮收到一份「164 卡 / portable / 索引 28MB / 重建 4.3s」的漂亮汇报，实测本机是 2146 卡 / full / 342.6MB / 70.75s——那是另一套精简库的数字，只有 commit 哈希对得上。复测三项即可定性：`find ~/.hermes/skills -name SKILL.md | wc -l`、`ls -l ~/.hermes/arsenal/arsenal.db`、`python3 -c "import json;print(json.load(open('$HOME/.hermes/arsenal/gate_last.json'))['tier'])"`。三项全不对就是别的库，别拿它当本机验收结论。
@@ -219,6 +249,10 @@ README 有**三处**会堆历史，每次发布一起收：
 - **引导标记会让每台机报 `dirty`**：`scripts/bootstrap.sh` 往仓库根写 `.tgsec-bootstrapped`，`.gitignore` 没这两行时 `git status` 永远是 `?? .tgsec-bootstrapped`，验收口径 `dirty=0` 直接不成立（一台实测就栽在这）。修法：`.gitignore` 加 `.tgsec-bootstrapped` / `.tgsec-bootstrapped.*`，各机 `fetch + reset --hard` 后 tracked 干净、untracked 被忽略即归零。
 - **跨机搬包别把口令带上目标机**：解密放案卷机做，目标机只收 `.tar` + `.sha256`。目标机装 gpg 只为解一次包 = 多一个口令落地面。
 - **`git add` 之前先数凭据**：`git grep -lI "BEGIN.*PRIVATE KEY" -- .` / `AKIA[0-9A-Z]{16}` / `ghp_[A-Za-z0-9]{20,}` / 明文口令。公开仓里这些命中可能是 lab 测试件，但也是推全量库前唯一的硬证据；先跑 `scripts/repo_visibility_gate.sh`，再谈提交。
+- **`git push` 工具超时 ≠ 推送失败**：420s 被工具截断后，后台 git 仍把 `4a6e3a25..4f3ab31a` 推完（`PUSH_RC=0` 晚到一条通知）。超时后先 `git ls-remote origin master` 再决定重试，否则会重复推、或把「其实成功了」报成失败。
+- **`commit` 了 ≠ 推了，差多少要按子树量**：本地 ahead 1 摆了一夜，用户看到的就是「前面让你优化的全没提交」。三连定位：`git status -sb`（ahead N）、`git rev-list --left-right --count origin/master...HEAD`、`git ls-tree -r --name-only origin/master | grep -c '^hermes-skills/.*SKILL.md$'`（实测远端 **0** / 本地 2,217 = 整棵子树没上去，不是部分遗漏）。
+- **脱敏要连 `ai-config/hermes/MEMORY{,.payload}.md` 一起扫**：上一版只扫 `hermes-skills/`，自有 IP/域名在人格记忆 payload 里原样躺在公开仓（本轮才补成 `[OWN_IP]`/`[OWN_DOMAIN]`）。记忆里带自有链路的，公开版一律占位，新机灌库后再从本机拷真值。
+- **仓库的脱敏副本 ≠ 本机库，别反向同步**：`sync-hermes-skills.sh` 是仓库→本机，会把 `[REDACTED]` 盖掉本机原值；反过来 rsync 本机→仓库会把真口令推上去。改完仓库只提交、不回灌；两边差异（实测 1,453 个文件内容不同）就是脱敏差，不是漏提交。
 - **guard 与 git 分两条跑**：`python3 /root/tgsec-guard/scan_push.py <repo> && git push` 一键串时，长输出会被吞掉看不到 verdict；先看 `clear to push` 再推
 - **guard 扫的是已提交 diff**（`origin/master..HEAD`）：先 commit 再跑闸；工作区没提交时跑它等于没跑
 - `sync-hermes-skills.sh` 是仓库→本机：想“把技能推上去”方向是反的，新单卡先落本机技能库

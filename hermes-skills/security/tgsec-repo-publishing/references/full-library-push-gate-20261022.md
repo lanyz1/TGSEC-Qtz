@@ -64,7 +64,7 @@ python3 scripts/measure_repo_coverage.py /root/TGSEC-Qtzuu ~/.hermes/skills
 ```bash
 git -C /root/TGSEC-Qtzuu status --porcelain | wc -l        # 0
 find /root/TGSEC-Qtzuu/hermes-skills -name SKILL.md | wc -l  # 2146
-git clone -q --depth 1 <EMAIL-REDACTED>:lanyz1/TGSEC-Qtzuu.git /tmp/v && find /tmp/v/hermes-skills -name SKILL.md | wc -l  # 2146
+git clone -q --depth 1 git@github.com:lanyz1/TGSEC-Qtzuu.git /tmp/v && find /tmp/v/hermes-skills -name SKILL.md | wc -l  # 2146
 ```
 
 clone 出来的卡数不等于 2146 就是没推全（rsync 的 `--delete` 会按本机为准，私有卡多的机器先在

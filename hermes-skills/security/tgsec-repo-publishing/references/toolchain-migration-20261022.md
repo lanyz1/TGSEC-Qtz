@@ -34,6 +34,6 @@ HOME=/tmp/fh HERMES_SKILLS=/tmp/fh/.hermes/skills \
 ## 验收与坑
 
 - 真机幂等跑：`GATE OK · 2146 卡 · TOP1 94/96 · TOP3 96/96 · MISS 0 · selftest 30/30`；`query.log` 不增长。
-- 从真 remote 重 clone 再跑：`git clone <EMAIL-REDACTED>:lanyz1/TGSEC-Qtzuu.git`（HTTPS 私有仓匿名 clone 报 `could not read Username`），clone 里 `ls tools/arsenal | wc -l` = 12、`bash -n` 过、executable bit 在。
+- 从真 remote 重 clone 再跑：`git clone git@github.com:lanyz1/TGSEC-Qtzuu.git`（HTTPS 私有仓匿名 clone 报 `could not read Username`），clone 里 `ls tools/arsenal | wc -l` = 12、`bash -n` 过、executable bit 在。
 - 中途 amend 导致 force-push：`082202e1 → fca9a05b`（首版）被 amend 成 `2808b425`，别的克隆 pull 会 divergent。补救：文档写 `git stash -u && git fetch origin && git reset --hard origin/master`；教训是本地 fixture 跑完再推第一次。
 - 不要承诺「别人卡数=2146」：仓里没有全量卡，升级只删对方本机存在的同名卡。验收口径：索引卡数 == 磁盘 SKILL.md 数 + `GATE OK`。
