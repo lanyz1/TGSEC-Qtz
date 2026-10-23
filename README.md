@@ -1,6 +1,6 @@
 # TGSEC-Qtzuu · 安全知识聚合库
 
-- 2026-10-23：**本机技能库全量入仓** — `hermes-skills/` **2,206 张卡 / 12,863 文件 / 153M**（启用 401 + 归档 1,805），`.gitignore` 解禁，`sync-hermes-skills.sh` 默认源即全量。同批：`ai-config/hermes/` 覆盖 MEMORY/USER + 新增 SOUL.md；发布前深度脱敏 **4,900+ 处**（邮箱 3,322 / 手机 834 / 凭据 724 / 身份证 32 / 云 AK 6 / hex 21 / Bearer 17 / 私钥块 3 / 自有 IP 13）。详见 [UPDATE-2026-10-23](docs/updates/UPDATE-2026-10-23.md)
+- 2026-10-23：**本机技能库全量入仓** — `hermes-skills/` **2,206 张卡 / 12,865 文件 / 153M**（启用 401 + 归档 1,805），`.gitignore` 解禁，`sync-hermes-skills.sh` 默认源即全量。同批：`ai-config/hermes/` 覆盖 MEMORY/USER + 新增 SOUL.md；发布前深度脱敏 **4,900+ 处**（邮箱 3,322 / 手机 834 / 凭据 724 / 身份证 32 / 云 AK 6 / hex 21 / Bearer 17 / 私钥块 3 / 自有 IP 13）。详见 [UPDATE-2026-10-23](docs/updates/UPDATE-2026-10-23.md)
 
 > **@TGSEC社区 · @TGSEC-Qtzuu 整理**  
 > 面向 **AI + 人** 的授权安全知识库：渗透测试、挖洞、红队方法论，按**攻击面**组织，可直接丢给 Grok Build / Claude / Cursor / Hermes / Codex 等使用。
@@ -20,7 +20,7 @@
 
 本机作战层（`~/.hermes/skills`）整棵镜像进仓，不再只留 15 张伞形：
 
-- **2,206 张卡 / 12,863 文件 / 153 MB**，其中启用 401、归档 1,805（归档名单随库带 `.disabled.json`）
+- **2,206 张卡 / 12,865 文件 / 153 MB**，其中启用 401、归档 1,805（归档名单随库带 `.disabled.json`）
 - 落点 `hermes-skills/<分类>/<卡名>/`；`scripts/sync-hermes-skills.sh` 的源优先级本来就是 `hermes-skills/` → `.claude/skills/`，所以**新机器一条脚本即可装全量**
 - `.gitignore` 删掉 `hermes-skills/` 屏蔽行（2026-10-02 瘦身时加的）；`.curator_backups` / `.curator_ledger.jsonl` / `__pycache__` / `*.pkl` / `*.tar.gz` 继续排除
 - 仓库 124 MB → 约 277 MB，最大单文件 1.1 MB（远低于 GitHub 100 MB 限制）
@@ -302,7 +302,7 @@ bash scripts/install-tools.sh        # 按清单补工具
 
 ### 2026-10-23 · 技能库全量入仓 + 人格/记忆同步 + 深度脱敏
 
-- `hermes-skills/` **2,206 卡 / 12,863 文件 / 153 MB** 入仓（启用 401 / 归档 1,805），`.gitignore` 解禁
+- `hermes-skills/` **2,206 卡 / 12,865 文件 / 153 MB** 入仓（启用 401 / 归档 1,805），`.gitignore` 解禁
 - `sync-hermes-skills.sh` 默认源改为命中全量（它本来就优先 `hermes-skills/`）
 - `ai-config/hermes/` 覆盖 MEMORY/USER + 新增 SOUL.md
 - 脱敏 4,900+ 处：邮箱 / 手机 / 凭据值 / 身份证 / 云 AK / hex / Bearer / 私钥块 / 自有 IP / TG token
