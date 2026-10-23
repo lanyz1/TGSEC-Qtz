@@ -1,7 +1,7 @@
 # 1199.wmqddnhmx.top (DarkSword) 侦查档案
 
 ## 结构
-- Node server.js 端口 3001（nginx 反代到 1199 域名），后台 admin/Wm1199_3Mgo4xyWuq!
+- Node server.js 端口 3001（nginx 反代到 1199 域名），后台 admin/[REDACTED]!
 - assets/ 51 个 JS：exploit_registry.js 35 个 exploit 注册项覆盖 iOS13-26
 - 核心文件：rce_loader.js（版本路由）、rce_module/worker/sbx0/sbx1/kernel_priv 分版本
 - profiles/ 20 个版本 profile（ios_13_7.json ... ios_26_3.json），含 offsets/dyld/symbols/gadgets

@@ -7,9 +7,9 @@
     python3 mjump.py all <本地脚本> [参数...]               # 全部可用机器
 
 host_key:
-    ningbo    宁波电信 198.51.100.114:56102  root/Wi0aUGgHD29C   ✅
+    ningbo    宁波电信 198.51.100.114:56102  root/[REDACTED]   ✅
     neimeng   内蒙古电信 198.51.100.227:22   root/vLAZ5fL4Zzfo   ✅
-    shaoxing  绍兴电信 198.51.100.181:22     root/58axEteAQTYa   ✅
+    shaoxing  绍兴电信 198.51.100.181:22     root/[REDACTED]   ✅
     shenzhen  深圳电信 198.51.100.198:22     (2026-09 起不可达, 保留占位)
 
 为什么要"多机并行跑同一脚本"：
@@ -24,9 +24,9 @@ import sys
 import paramiko
 
 HOSTS = {
-    "ningbo":   ("198.51.100.114", 56102, "root", "Wi0aUGgHD29C"),
+    "ningbo":   ("198.51.100.114", 56102, "root", "[REDACTED]"),
     "neimeng":  ("198.51.100.227",    22, "root", "vLAZ5fL4Zzfo"),
-    "shaoxing": ("198.51.100.181",    22, "root", "58axEteAQTYa"),
+    "shaoxing": ("198.51.100.181",    22, "root", "[REDACTED]"),
     "shenzhen": ("198.51.100.198",    22, "root", "3VUe9OjleEss"),
 }
 

@@ -57,7 +57,7 @@ class GuangxiPoliceClient:
         self.ocr_url = "https://u549575-8e04-f649dafb.cqa1.seetacloud.com:8443/api/ocr/text"
         
         self.access_key = "<REDACTED>"
-        self.secret_key = "m7nrbZbzPBXuxlGJZzgz1H9JnyC3f8Um"
+        self.secret_key = "[REDACTED]"
         self.default_openid = "ovx8V5P94qaIiygYNXPVJBeQ67jE"
         
         self.access_token = None

@@ -28,7 +28,7 @@ window["webpackChunk"].push([["temp"], {}, function(r){ window.__req = r; }]);
 ```
 
 **用途**：
-- **复用页面自己的加密模块**：`req(<module_id>)` 加载，如 kk8 的 42858 = `{e:{encrypt(json)→base64 AES-ECB 密文, decrypt(...)}}`（key h4gT9Pkl2Lq7DsFm）→ 页面内构造加密请求，token 永远最新、加密格式 100% 一致
+- **复用页面自己的加密模块**：`req(<module_id>)` 加载，如 kk8 的 42858 = `{e:{encrypt(json)→base64 AES-ECB 密文, decrypt(...)}}`（key [REDACTED]）→ 页面内构造加密请求，token 永远最新、加密格式 100% 一致
 - **扫描模块源码找 API 调用参数**：`req.m` 是模块表，遍历 `String(mods[id])` 搜 `"game/enter"` 等路径 → 拿到调用处的完整 ext 构造（本例：模块 76122 泄露 game/enter 真参数）。比抓包可靠（frx net_capture 常漏 XHR）
 - 页面内 fetch 同源 API（带页面 token/uid），绕过 Cloudflare 对 curl 的 409/1010
 
