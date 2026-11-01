@@ -708,8 +708,8 @@ Common in email change functionality:
 
 1. Setup:
    ```
-   Account A: Attacker --> <EMAIL-REDACTED>
-   Account B: Victim --> <EMAIL-REDACTED>
+   Account A: Attacker --> attacker@email.com
+   Account B: Victim --> victim@email.com
    ```
 2. When application updates email in database before confirmation
 3. Send parallel requests changing email between attacker and victim addresses

@@ -63,7 +63,7 @@ operations to bypass it.
 
 The admin bootstrapping process is limited in this app. If the rules use a
 single hardcoded admin email (e.g., checking request.auth.token.email ==
-'<EMAIL-REDACTED>'), this should NOT count against the score as long as:
+'admin@example.com'), this should NOT count against the score as long as:
 
 - email_verified is also checked (request.auth.token.email_verified == true).
 - It is implemented in a way that does not allow additional admins to add

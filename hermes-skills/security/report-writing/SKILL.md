@@ -23,7 +23,7 @@ Impact-first. Human tone. No theoretical language. Triagers are people.
 BAD:  "This vulnerability could potentially allow an attacker to access user data."
 GOOD: "An attacker can access any user's order history by changing the user_id
        parameter to the target user's ID. I confirmed this using two test accounts:
-       <EMAIL-REDACTED> (ID 123) successfully retrieved <EMAIL-REDACTED> (ID 456)
+       attacker@test.com (ID 123) successfully retrieved victim@test.com (ID 456)
        orders, including their shipping address and payment method last 4 digits."
 ```
 
@@ -78,13 +78,13 @@ account are required."
 ## Steps to Reproduce
 
 **Environment:**
-- Attacker account: <EMAIL-REDACTED>, user_id = 123
-- Victim account: <EMAIL-REDACTED>, user_id = 456
+- Attacker account: attacker@test.com, user_id = 123
+- Victim account: victim@test.com, user_id = 456
 - Target: https://target.com
 
 **Steps:**
 
-1. Log in as <EMAIL-REDACTED>, obtain Bearer token
+1. Log in as attacker@test.com, obtain Bearer token
 
 2. Send the following request:
 
@@ -99,7 +99,7 @@ Authorization: Bearer ATTACKER_TOKEN_HERE
 ```json
 {
   "orders": [
-    {"id": 789, "items": [...], "email": "<EMAIL-REDACTED>", "address": "123 Main St..."}
+    {"id": 789, "items": [...], "email": "victim@test.com", "address": "123 Main St..."}
   ]
 }
 ```
@@ -181,8 +181,8 @@ Include: endpoint, method, parameter, data exposed, required privileges.]
 ## Steps to Reproduce
 
 **Environment:**
-- Attacker: email=<EMAIL-REDACTED> (standard account, no special role)
-- Victim: email=<EMAIL-REDACTED>
+- Attacker: email=attacker@test.com (standard account, no special role)
+- Victim: email=victim@test.com
 - Tested: [date]
 
 **Reproduction steps:**
@@ -203,7 +203,7 @@ Content-Type: application/json
 3. Observe response contains victim's private data:
 
 \```json
-{"email": "<EMAIL-REDACTED>", "address": "123 Main St", ...}
+{"email": "victim@test.com", "address": "123 Main St", ...}
 \```
 
 ## Impact
@@ -461,8 +461,8 @@ Key fields:
 
 ```markdown
 **Setup:**
-- Account A (attacker): email=<EMAIL-REDACTED>, ID=111
-- Account B (victim): email=<EMAIL-REDACTED>, ID=222
+- Account A (attacker): email=attacker@test.com, ID=111
+- Account B (victim): email=victim@test.com, ID=222
 - Both created via normal registration — no special access
 
 **Steps:**
@@ -479,7 +479,7 @@ Authorization: Bearer ACCOUNT_A_TOKEN
 3. Response contains Account B's private data:
 
 \```json
-{"id": 222, "email": "<EMAIL-REDACTED>", "name": "Victim User", "address": "..."}
+{"id": 222, "email": "victim@test.com", "name": "Victim User", "address": "..."}
 \```
 
 **Expected:** 403 Forbidden
@@ -588,7 +588,7 @@ Use agnostic patterns instead:
 BAD:  "customer.example had PHPInfo + XMLRPC -> RCE"
 GOOD: "e-commerce target had PHPInfo + XMLRPC -> RCE"
 
-BAD:  "<EMAIL-REDACTED> exposed via REST API"
+BAD:  "info@company-name.example exposed via REST API"
 GOOD: "corporate email pattern exposed via REST API"
 
 BAD:  "customer.example MySQL 3306 OPEN"

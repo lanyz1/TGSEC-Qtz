@@ -213,7 +213,7 @@ def tg_login(base_url: str, init_data: str) -> str:
  return ''
  data = parse_response(raw_data)
  token = data.get('token') or data.get('access_token')
- print(f'Login status: {data.get("code")} token: <REDACTED> if token else "NONE"}...')
+ print(f'Login status: {data.get("code")} token: {token[:20] if token else "NONE"}...')
  return token
 
 TOKEN = tg_login('https://<目标>', INIT_DATA)

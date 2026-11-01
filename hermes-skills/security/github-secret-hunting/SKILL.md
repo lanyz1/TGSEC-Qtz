@@ -59,7 +59,7 @@ python3 GitDorker.py \
 # Also search by employee emails found in LinkedIn or metadata
 python3 GitDorker.py \
   -tf $GITHUB_TOKEN \
-  -q "<EMAIL-REDACTED>" \
+  -q "john.doe@target.com" \
   -d dorks/medium_dorks.txt
 
 # Custom dork: find env files

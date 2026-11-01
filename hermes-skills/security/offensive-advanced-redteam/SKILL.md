@@ -381,7 +381,7 @@ tar czf - loot/ | gpg --symmetric --cipher-algo AES256 \
   --batch --passphrase-file /path/to/engagement.key > loot.tar.gz.gpg
 
 # Transfer via SCP to your secure evidence server
-scp loot.tar.gz.gpg <EMAIL-REDACTED>:/engagements/2026-CLIENT/
+scp loot.tar.gz.gpg operator@evidence.internal:/engagements/2026-CLIENT/
 
 # Verify integrity
 sha256sum loot.tar.gz.gpg > loot.tar.gz.gpg.sha256

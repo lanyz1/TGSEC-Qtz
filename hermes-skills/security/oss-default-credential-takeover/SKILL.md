@@ -35,7 +35,7 @@ description: "开源产品上生产未改默认凭据/默认密钥时: 种子号
 |---|---|
 | WiseMapping | `data-postgresql.sql` 种子号；`application.yml` 的 jwt secret（HS384，含 `=`） |
 | epusdt/GMPay | `auth/init-password` 吐初始口令哈希；商户密钥在库/配置 |
-| Chatwoot | `<EMAIL-REDACTED>` / 安装时设的密码；`ENABLE_ACCOUNT_SIGNUP` |
+| Chatwoot | `admin@example.com` / 安装时设的密码；`ENABLE_ACCOUNT_SIGNUP` |
 | SnappyMail | `/?admin` 默认 `admin/12345`；`_data_/_default_/admin_password.txt` |
 | ShopXO | `/install.php` 默认管理员；后台随机路径 |
 

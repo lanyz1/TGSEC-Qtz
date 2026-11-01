@@ -37,7 +37,7 @@ GET /V2/json2/user/verify?TZ=024958977&method=OTP
 
 # 触发方式2：密码重置接口
 POST /api/password/reset
-{"email": "<EMAIL-REDACTED>"}
+{"email": "user@example.com"}
 → {"message": "重置链接已发至手机 ****7191"}
 
 # 触发方式3：登录成功后页面显示

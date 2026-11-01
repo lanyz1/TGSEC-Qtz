@@ -146,7 +146,7 @@ curl --max-time 30 --connect-timeout 10 -sk "https://TARGET/wp-json/wc/v3/produc
 
 ### Chain A: CORS → User Enum → Spear-Phish → ATO
 1. CORS exfiltrates all users with names/slugs
-2. Craft spear-phishing email to admin (`<EMAIL-REDACTED>`)
+2. Craft spear-phishing email to admin (`admin@target.com`)
 3. Link to CORS phishing page that steals WP session cookie
 4. Login as admin with stolen session → full site compromise
 

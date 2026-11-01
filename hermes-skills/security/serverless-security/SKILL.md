@@ -124,14 +124,14 @@ gcloud functions describe <name> --region=<region> --format="table(serviceConfig
 import os
 
 # ❌ 不良实践
-API_KEY = <REDACTED>'API_KEY']  # 明文存在于明文环境变量
+API_KEY = os.environ['API_KEY']  # 明文存在于明文环境变量
 
 # ✅ 良好实践 - 使用KMS/Secret Manager解密
 import boto3
 from base64 import b64decode
 kms = boto3.client('kms')
 encrypted_key = os.environ['ENCRYPTED_API_KEY']
-API_KEY = <REDACTED>'Plaintext']
+API_KEY = kms.decrypt(CiphertextBlob=b64decode(encrypted_key))['Plaintext']
 
 # 不良实践：无输入验证
 def handler(event, context):

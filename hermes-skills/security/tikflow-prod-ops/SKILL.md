@@ -87,8 +87,8 @@ const user = await p.$transaction(async (tx) => {
 
 ## 测试账号（生产库，勿乱动）
 
-- `<EMAIL-REDACTED>`（ADMIN）/ `<EMAIL-REDACTED>`（测试）
-- `<EMAIL-REDACTED>`（测试账号，余额 5000，密码在会话记录——再建新号走上面流程）
+- `admin@tikflow.dev`（ADMIN）/ `demo@tikflow.dev`（测试）
+- `tk201cb0@tikflow.dev`（测试账号，余额 5000，密码在会话记录——再建新号走上面流程）
 
 ## 相关
 

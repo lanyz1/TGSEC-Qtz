@@ -129,7 +129,7 @@ curl --max-time 30 --connect-timeout 10 -s -X POST https://$TARGET/api/internal 
 for i in $(seq 1 50); do
   curl --max-time 30 --connect-timeout 10 -s https://$TARGET/api/login \
     -H "X-Forwarded-For: 1.2.3.$i" \
-    -d '{"email":"<EMAIL-REDACTED>","password":"wrong"}' \
+    -d '{"email":"admin@test.com","password":"wrong"}' \
     -o /dev/null -w "$i: %{http_code}\n"
 done
 ```

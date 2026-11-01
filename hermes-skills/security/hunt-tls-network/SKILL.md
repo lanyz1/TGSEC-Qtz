@@ -19,7 +19,7 @@ Most findings in this class are **Info/Low and routinely rejected** as "best-pra
 
 **What actually pays in this class (in order):**
 - **Dangling-CNAME / dangling-A subdomain takeover** — you control content on `target.com` subdomain. Real impact, real bounty. (Owned in depth by `hunt-subdomain`; covered here for the TLS/DNS recon angle.)
-- **Spoofable DMARC, proven by delivered-to-inbox email** — not "p=none exists" but an actual mail from `<EMAIL-REDACTED>` landing in a real inbox with a passing/none DMARC verdict in the headers.
+- **Spoofable DMARC, proven by delivered-to-inbox email** — not "p=none exists" but an actual mail from `ceo@target.com` landing in a real inbox with a passing/none DMARC verdict in the headers.
 - **DNS AXFR returning internal hosts** — full internal hostname/IP map. Concrete recon value, often Medium.
 - **mTLS / client-cert bypass on an internal service** — reaching authenticated-only functionality without the cert. Real auth bypass = High.
 - **Exploited TLS weakness with a working decrypt/MitM PoC** — almost never achievable remotely in 2024-2026 against a patched stack; see Phase 1 caveats.
@@ -158,7 +158,7 @@ Do not report "missing DMARC = email spoofing" from `dig` output alone. DMARC `p
 ```bash
 # PROOF: send a spoofed mail and confirm INBOX delivery (use a tester account you own)
 # Use an account on the receiver the program actually uses (check their MX: dig MX $TARGET)
-swaks --to <EMAIL-REDACTED> \
+swaks --to your-tester@gmail.com \
       --from "CEO <ceo@$TARGET>" \
       --header "Subject: [TEST] DMARC spoof PoC for $TARGET" \
       --body "Authorized bug-bounty test. Spoofed from-domain: $TARGET" \

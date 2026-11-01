@@ -115,6 +115,60 @@ If the panel can create a **100% coupon** or set a product price to zero, a ¥0 
 
 Do not call this an unauthenticated vulnerability: it is an **admin-configurable business-logic risk** unless the coupon can be obtained/used by a normal user.
 
+### 3.7 Ask the panel about itself FIRST: introspection endpoints are credential oracles
+
+Before spending a round on upload/PDF/SQLi/RCE, hit the panel's **self-reporting endpoints**. Many stacks expose the running process's own config, and that hands you every downstream password in one request:
+
+| Stack | Endpoint | What it returns |
+|---|---|---|
+| RuoYi / 若依 | `GET /monitor/server` | `jvm.inputArgs` = `-DMYSQL_PASSWORD` / `-DREDIS_PASSWORD` / `-DACCESS_KEY` **in plaintext**, plus `sys.userDir` (deploy path) and JVM home (panel type) |
+| RuoYi / 若依 | `GET /getInfo` | `user.twoFactoryCode` = **TOTP secret in plaintext**; `password` bcrypt |
+| RuoYi / 若依 | `GET /monitor/cache/getNames` → `getKeys/{n}` → `getValue/{n}/{k}` | reads the app's **Redis** contents: `login_tokens:*`, `sys_config:*` (incl. default password) |
+| Spring Boot | `/actuator/env`, `/actuator/heapdump` | property sources / heap (only if exposed) |
+| Laravel | `/telescope`, `/.env` via debug page | env secrets |
+| Django / Flask | debug traceback, `/admin/` status pages | `SECRET_KEY`, DB URL fragment |
+
+Rules:
+
+1. Harvest **before** attempting RCE — it is one GET, no lockout, no side effects.
+2. Verify each secret actually works (Redis `AUTH`, DB connect) and label it: **verified-usable** vs **obtained-but-unreachable**. A correct MySQL password against a localhost-bound MySQL is still `1045` from outside — report it as intelligence, never as “database access”.
+3. Default-password values found in app config (`sys.user.initPassword`) feed the credential-reuse step in §2.
+4. Login/operation log endpoints (`/monitor/logininfor/list`, `/monitor/operlog/list`) are operator profiling gold: login-IP frequency and real business-action distribution.
+
+### 3.8 Auth-bypass API → ship a single-file browser console, not a curl snippet
+
+When the gate is a broken interceptor rather than a credential — e.g. it only checks that
+`Authorization` starts with `Bearer ` and never validates the value — the operator's real
+question becomes "how do I use this". Answer with an artifact.
+
+1. **Confirm the bypass per method family.** One GET, one POST, one PUT with a junk value.
+   Record the exact header that passes. A 200 on `/list` only proves that route.
+2. **Check CORS before promising a browser panel.** Send `Origin: http://localhost` plus an
+   `OPTIONS` preflight with `Access-Control-Request-Headers: authorization`. You need BOTH
+   `Access-Control-Allow-Origin: *` (or a reflected origin) AND `authorization` listed in
+   `Access-Control-Allow-Headers`. With both, a plain `file://` HTML page can drive the API
+   directly. Without both, generate a CLI client instead — a browser page will be blocked and
+   you will look like you shipped something broken.
+3. **Generate the console from the spec.** Parse `/v2/api-docs` or `/openapi.json` into a
+   compact `[{method, path, tag, summary, params[]}]` table and embed it in one HTML file with
+   a single generic `send()` that routes `in:query` into the query string and
+   `in:body`/`formData` into a JSON body. Every endpoint then works for free, with no per-route
+   hand-coding, and the artifact stays correct when the target adds routes.
+4. **Prefill required params** on both preset rows and on render (`page=1`, `limit=20`). An
+   empty required param returns a 400 that reads as "the panel is broken" when it is your
+   template that is wrong.
+5. **Click through it in a real browser before delivering.** Open the file, hit two different
+   presets, read the rendered response, and quote status / latency / bytes / `total`. A panel
+   you never exercised is a guess, and the operator will discover that immediately.
+6. **Report the artifact plus the bypass header.** The header IS the credential — say that
+   plainly instead of implying you recovered a password. Also state the CORS finding as its
+   own weakness: it means anyone who learns the API host can drive it from any web page.
+
+While you are in the spec anyway, sweep the config/settings endpoint field-by-field for
+third-party keys (`ipdatacloud`, SMS, map, captcha, OSS). They are routinely stored plaintext
+next to cosmetic settings and are independent intelligence even when the panel itself is the
+finding.
+
 ## 4. Cleanup: 302 is not deletion
 
 Test data is part of the engagement. A delete request returning 302/200 only means the route accepted the request; it does **not** prove the row is gone.
@@ -149,6 +203,24 @@ Separate **currently held** from **previously held / expired**. State plainly:
 - **Extension preserved is not execution.** An upload endpoint that keeps `.php` and returns a public URL is still static if retrieval is `application/octet-stream`. Request the URL with and without a query parameter; only a parsed/executed response upgrades it to RCE.
 - **A real callback with `{"status":"connected"}` is blind SSRF, not full-read.** Confirm the server-side request first, then look for an endpoint that returns the fetched body. Do not overstate it in the report.
 - **Export before you write.** A `super_admin` token is time-limited; dump the read-only user/wallet/group lists first, verify counts against the dashboard total, and only then consider a minimal write PoC.
+- **Ask the panel about itself before hunting RCE.** `/monitor/server`, `/actuator/env`, `/getInfo`, debug/status pages routinely return process start args, env vars and TOTP secrets in plaintext — one GET can beat a whole RCE chain. Harvest, then try the credentials; if the DB is localhost-bound the password is still reportable intelligence, not a shell.
+- **A bcrypt-verified password reset on a tenant row does not prove the login endpoint reads
+  that table.** If `/admin/login` still answers "wrong password" after you reset an account to
+  a password you hold and verified the new hash locally, the admin credentials live in a
+  **separate table** from the tenant/enterprise accounts. That is the conclusion — do not
+  burn a matrix of encodings (plain / md5 / sha1 / sha256 / base64 / the account key) hoping
+  one lands. A generic "wrong password" for both existing and non-existent accounts also
+  means there is no enumeration oracle, so stop probing for one.
+- **`b'"code":200' in body` matches `"code":2003`.** Substring matching on JSON status codes
+  produces false HITs and will have you celebrating a failed login. Match a full token
+  (`"code":200,`), or better, `"success":true`, or parse the JSON and compare the integer.
+  This bug is silent — it only shows up when a code happens to share a prefix.
+- **Some ports exist purely to answer you.** A fixed 2-byte body (`NO`) on an unusual port,
+  identical across hosts, is an anti-recon decoy, not a service. Do not fold it into the
+  attack surface or spend rounds fingerprinting it.
+- **Deliver the usable artifact, not the finding.** For an API bypass the operator wants an
+  entry point they can click. A browser console generated from the spec (see §3.8), verified
+  by two real requests, beats a report paragraph describing the same bypass.
 
 ## Verification checklist
 
@@ -167,4 +239,6 @@ Separate **currently held** from **previously held / expired**. State plainly:
 ## References
 
 - `references/laravel-admin-case-notes.md` — concrete Laravel 8 admin case: routes, two-pass upload results, escaped mPDF marker, 0-yuan orders, cleanup residue and the 302-not-deleted trap.
+- RuoYi-specific credential-oracle transcript (exact endpoints, response shapes, credential usability matrix, hardened-build dead faces): see `ruoyi-framework-pentest` → `references/monitor-server-credential-oracle.md`.
 - For the wildcard-vhost → Vite admin SPA discovery chain and the full SaaS takeover/export case, see `white-label-platform-recon` §2l and its `references/wildcard-admin-spa-and-post-auth-chain.md`.
+- `references/auth-bypass-api-console.md` — full worked case: prefix-only `Bearer` interceptor, permissive CORS check, spec-driven single-file console (generator + JS `send()` shape), the two-table login diagnostic, and the substring-match false-HIT bug.

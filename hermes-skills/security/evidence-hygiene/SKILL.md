@@ -113,7 +113,7 @@ When a PoC necessarily exposes another user's data (e.g., demonstrating IDOR by 
 
 **Bad (leaks victim's full PII):**
 ```json
-{"data":{"contact":{"first_name":"Nadene","last_name":"Afton","email":"<EMAIL-REDACTED>","phone":"+1-555-867-5309"}}}
+{"data":{"contact":{"first_name":"Nadene","last_name":"Afton","email":"nadene.afton@example.com","phone":"+1-555-867-5309"}}}
 ```
 
 **Good (proves the bug, masks the PII):**

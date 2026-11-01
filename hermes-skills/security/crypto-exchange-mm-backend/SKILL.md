@@ -59,7 +59,7 @@ GET  /api/ggex/listen-key                    # WS 监听 key
 - 若拿到 shell 可本地直连官方 API
 
 ## HMAC-SHA256 签名公式（直连交易所私有 API 参考）
-- Header: `X-MBX-APIKEY: <REDACTED>
+- Header: `X-MBX-APIKEY: {api_key}`
 - 签名消息: `{timestamp}{apiKey}{recvWindow}{queryString}`
 - `signature = HMAC-SHA256(secret, msg)`
 - 参数: timestamp, recvWindow(5000), queryString(sort)

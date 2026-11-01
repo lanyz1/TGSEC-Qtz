@@ -45,8 +45,8 @@ ccupp generate -o passwords.txt
 - surname: 张
   first_name: 三
   phone_numbers:
-    - '<PHONE-REDACTED>'
-  identity: '<IDCARD-REDACTED>'
+    - '13800138000'
+  identity: '110101199001011234'
   birthdate:
     - '1990'
     - '01'

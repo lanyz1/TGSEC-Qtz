@@ -474,17 +474,17 @@ iconv -f UTF-8 -t UTF-16 request.xml > request_utf16.xml
 
 <!-- 原始签名文档 -->
 <saml:Assertion ID="original">
-  <saml:Subject><EMAIL-REDACTED></saml:Subject>
+  <saml:Subject>user@example.com</saml:Subject>
   <ds:Signature>...</ds:Signature>
 </saml:Assertion>
 
 <!-- 攻击：包装另一个Assertion -->
 <saml:Assertion ID="original">
-  <saml:Subject><EMAIL-REDACTED></saml:Subject>
+  <saml:Subject>user@example.com</saml:Subject>
   <ds:Signature>...</ds:Signature>
   <!-- 注入的恶意Assertion -->
   <saml:Assertion ID="injected">
-    <saml:Subject><EMAIL-REDACTED></saml:Subject>
+    <saml:Subject>admin@example.com</saml:Subject>
     <!-- 解析器可能取第一个或最后一个Subject -->
   </saml:Assertion>
 </saml:Assertion>

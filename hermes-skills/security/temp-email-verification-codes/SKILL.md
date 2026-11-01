@@ -32,7 +32,7 @@ temp-mail.io 的公开内网 API 免登录就能创建+收信，生成的邮箱�
 curl -s -X POST "https://api.internal.temp-mail.io/api/v3/email/new" \
   -H "Content-Type: application/json" \
   -d '{"min_name_length":8,"max_name_length":15}'
-# -> {"email":"<EMAIL-REDACTED>","token":"pBwk0qQMc8123CMz5RzX"}
+# -> {"email":"3te4svf1@ruutukf.com","token":"pBwk0qQMc8123CMz5RzX"}
 ```
 
 收信（Bearer token 轮询，空 `[]` = 还没信）：

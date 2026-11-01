@@ -236,7 +236,7 @@ curl --max-time 30 --connect-timeout 10 -sk -X POST "$SUPABASE_URL/auth/v1/signu
   -H "apikey: $ANON_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "<EMAIL-REDACTED>",
+    "email": "test@test.com",
     "password": "TestPassword123!"
   }'
 # HTTP 200 with access_token + user = OPEN SIGNUP!
@@ -248,7 +248,7 @@ curl --max-time 30 --connect-timeout 10 -sk -X POST "$SUPABASE_URL/auth/v1/signu
 SIGNUP=$(curl --max-time 30 --connect-timeout 10 -sk -X POST "$SUPABASE_URL/auth/v1/signup" \
   -H "apikey: $ANON_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"email":"<EMAIL-REDACTED>","password":"TestPassword123!"}')
+  -d '{"email":"test@test.com","password":"TestPassword123!"}')
 
 ACCESS_TOKEN=*** "$SIGNUP" | python3 -c "import sys, json; print(json.load(sys.stdin).get('access_token', 'NONE'))")
 

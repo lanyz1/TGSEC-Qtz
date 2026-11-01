@@ -28,7 +28,7 @@ Broken Object Level Authorization (BOLA) is the most prevalent API vulnerability
 
 ```http
 GET /api/v1/users/1001/orders HTTP/1.1
-Authorization: Bearer <BEARER-REDACTED>
+Authorization: Bearer eyJhbGciOi...user_a_token
 Host: target.example.com
 ```
 
@@ -36,7 +36,7 @@ Replay with a different user ID while retaining the original token:
 
 ```http
 GET /api/v1/users/1002/orders HTTP/1.1
-Authorization: Bearer <BEARER-REDACTED>
+Authorization: Bearer eyJhbGciOi...user_a_token
 Host: target.example.com
 ```
 
@@ -85,7 +85,7 @@ Test authentication endpoints for credential stuffing resilience, token lifecycl
 for i in $(seq 1 100); do
   code=$(curl -s -o /dev/null -w "%{http_code}" \
     -X POST -H "Content-Type: application/json" \
-    -d "{\"email\":\"<EMAIL-REDACTED>\",\"password\":\"attempt${i}\"}" \
+    -d "{\"email\":\"test@example.com\",\"password\":\"attempt${i}\"}" \
     "https://target.example.com/api/v1/auth/login")
   echo "Attempt ${i}: HTTP ${code}"
   [ "$code" = "429" ] && echo "Rate limit hit at attempt ${i}" && break

@@ -106,7 +106,7 @@ requests.patch("https://target.com/api/profile/", json={
 
 # Laravel Eloquent — forceFill bypass
 requests.post("https://target.com/api/users", json={
-    "name": "test", "email": "<EMAIL-REDACTED>",
+    "name": "test", "email": "test@test.com",
     "is_admin": 1, "role": "admin"
 })
 

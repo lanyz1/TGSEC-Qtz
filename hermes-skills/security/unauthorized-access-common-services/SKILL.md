@@ -229,7 +229,7 @@ python3 ajpShooter.py TARGET 8009 /uploaded_avatar.txt eval
 
 ```xml
 <!-- server.xml — disable AJP or add secret: -->
-<Connector port="8009" protocol="AJP/1.3" secretRequired="true" secret="<REDACTED>"/>
+<Connector port="8009" protocol="AJP/1.3" secretRequired="true" secret="STRONG_SECRET"/>
 <!-- Or remove the AJP connector entirely -->
 ```
 

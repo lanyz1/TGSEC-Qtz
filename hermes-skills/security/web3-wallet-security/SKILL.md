@@ -103,7 +103,7 @@ async function safeTransfer(contract, to, amount) {
 import { Blowfish } from "@blowfishxyz/sdk";
 
 const blowfish = new Blowfish({
-    apiKey: <REDACTED>
+    apiKey: process.env.BLOWFISH_API_KEY
 });
 
 async function simulateTransaction(userAddress, txData) {

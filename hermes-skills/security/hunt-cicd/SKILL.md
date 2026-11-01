@@ -264,7 +264,7 @@ trufflehog docker --image ORG/IMAGE:latest --only-verified
 - A masked GitLab variable that is `protected` and only exposed to protected branches the attacker can't push to.
 - Trufflehog "unverified" hits that are example/expired keys.
 
-**Severity:** Jenkins console / CVE-2024-23897 / Actions secret exfil / runner poisoning / OIDC role assumption / Terraform live creds = **Critical**. Image/log/artifact secret = <REDACTED> by credential scope.
+**Severity:** Jenkins console / CVE-2024-23897 / Actions secret exfil / runner poisoning / OIDC role assumption / Terraform live creds = **Critical**. Image/log/artifact secret = **High/Critical** by credential scope.
 
 ---
 

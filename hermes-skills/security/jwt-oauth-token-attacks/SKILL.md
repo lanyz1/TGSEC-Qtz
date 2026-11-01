@@ -41,7 +41,7 @@ echo "eyJ1c2VySWQiOjEyMzQsInJvbGUiOiJ1c2VyIn0" | base64 -d
   "role": "admin",
   "isAdmin": true,
   "userId": OTHER_USER_ID,
-  "email": "<EMAIL-REDACTED>",
+  "email": "victim@target.com",
   "sub": "admin",
   "permissions": ["admin", "write", "delete"],
   "tier": "premium"
@@ -206,7 +206,7 @@ Authorization codes are sent to `redirect_uri`. If validation is weak:
 Original: redirect_uri=https://target.com/callback
 Attack:   redirect_uri=https://target.com/callback/../../../attacker.com
           redirect_uri=https://attacker.com.target.com/callback
-          redirect_uri=https://<EMAIL-REDACTED>/callback
+          redirect_uri=https://target.com@attacker.com/callback
 ```
 
 ### Partial Path Match

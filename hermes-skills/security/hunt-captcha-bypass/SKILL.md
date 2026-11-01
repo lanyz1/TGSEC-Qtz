@@ -18,7 +18,7 @@ report_count: 6
 **Pattern 2 — Empty or null CAPTCHA value:**
 Instead of omitting the field entirely, include it with an empty string, `null`, `0`, or `undefined`:
 ```
-captcha=&email=<EMAIL-REDACTED>&password=test123
+captcha=&email=test@example.com&password=test123
 ```
 Some apps validate field presence but not content.
 

@@ -79,7 +79,7 @@ python3 -c "import pymongo; c=pymongo.MongoClient('<IP>',27017,serverSelectionTi
 供应链制品库是当前最热在野目标之一(49%~62% 可达实例至少命中一个洞)。
 - **CVE-2026-82329(CVSS 9.8,默认配置即可)**: JFrog Access 对未配置额外 join key 的实例发"phantom join key" → `POST /access/api/v1/registry/join` 直接返回 **admin 作用域令牌**,单洞直通管理员。CISA KEV 已收录。
   - 缓解(暂不能升级时): `system.yaml` 里加随机 join key,只接受自己的 key
-- **链 CVE-2026-42018 + CVE-2026-42016**: `POST /access/api/v1/aws/token/`(**注意尾斜杠**)返回匿名 JWT → 拿去 `POST /access/api/v1/tokens` 换成 admin token(42016 = token scope 校验缺陷,低权 token 可换高权)。日志里显示 `token: <REDACTED> 却带管理员权限(天然防溯源)
+- **链 CVE-2026-42018 + CVE-2026-42016**: `POST /access/api/v1/aws/token/`(**注意尾斜杠**)返回匿名 JWT → 拿去 `POST /access/api/v1/tokens` 换成 admin token(42016 = token scope 校验缺陷,低权 token 可换高权)。日志里显示 `token: anonymous` 却带管理员权限(天然防溯源)
 - **后利用**: `/api/security/users/` 建持久管理员(<5 分钟)→ 装恶意 **Groovy 插件**(原生插件框架)= 服务端任意命令 → 落 Rust 后门,payload 下 `/dev/shm` `/tmp` `/var/tmp` → 拖 Artifactory 配置 + cluster join key + 仓库/token/用户枚举 → 加 SSH key
 - **已修复版本**: 7.111.21 / 7.117.28 / 7.125.20 / 7.133.29 / 7.146.38 / 7.161.20 及以上
 - **指纹**: `X-Artifactory-Id` 响应头、`title="Artifactory"`、`/artifactory/` UI、FOFA `app="JFrog-Artifactory"`

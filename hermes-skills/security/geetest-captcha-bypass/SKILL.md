@@ -1,6 +1,6 @@
 ---
 name: geetest-captcha-bypass
-description: "Automate GeeTest 极验 captcha via captcha_auto.py (headed slider or solver API)."
+description: "Use when GeeTest 极验 captcha gates a login or API. v3 offline md5, v4 captcha_id self-ticket, headed slider."
 version: 1.0.0
 license: MIT
 platforms: [linux, macos, windows]
@@ -118,3 +118,32 @@ geetest_seccode   = md5(challenge)        (或 md5(challenge)+"|jordan")
 
 **⇒ 铁律：见到 Geetest 先花 ~5 个请求跑 0-A 判据；判为离线就直接通，判为在线再考虑下面的浏览器路线（成本高一个数量级）。**
 若同源码多域名（白标多品牌），**逐域比对 `gt`/`success`**，常有一个域是离线或测试配置。
+
+## 0-B 极验 v4 自出票（固定 captcha_id + `product:'bind'`）★ 在线模式也能通
+
+**判据**（在线模式，0-A 全败时用这条）：
+- 页面加载 `gcaptcha4.geetest.com/load`、`gt4.js`
+- 初始化里是**写死的 `captcha_id`**（32 hex），`product:'bind'`，且**不随服务端 challenge 变化**
+- ⇒ 控件是“独立出票”：本地生成的票，服务端只验票本身，不绑服务端 challenge
+
+**打法**：
+1. 本地起 harness 页：引**真 SDK** `gt4.js` + 同一个 `captcha_id`，`product:'bind'`
+2. 浏览器（有头或 Xvfb）让 SDK 自解滑块：缺口轮廓匹配 + 单调拖拽，解完 SDK 自己写 getValidate
+3. **成功判据只看 `window.__state.val` / `g.getValidate()` 非 null** —— ❌ 不要看控件类名 `geetest_lock_success`（那是初始锁定态，假阳性，踩过）
+4. 取 `{lot_number, captcha_output, gen_time, pass_token}` 当票，直接塞业务接口
+5. **票可复用**：同一张票对同一接口连打多次（实测 reset_password 连打 5 次均进业务层，非 20003）
+6. **限流**：连解 ~6 次后极验开始判失败 → 退避 40s~数分钟（脚本内置冷却），别硬刚
+
+**证实票真过了（业务侧差分）**：
+```
+无票  → {"code":20003,"data":"<256B RSA密文>"}          # 要票
+带票  → {"code":400,"message":"无法自助找回..."}          # 业务策略层 = 闸门已过
+```
+区分「验证码没过」与「业务关了」——两者都可能是 400，但文案不同。
+
+**配套坑**：
+- `smsEnable:"0"` / 页面 404 ≠ 接口死：短信任意找回页关了但 **API 仍活着** ⇒ 直接打 API，别在前端页面打转
+- 同族多租户（tw5501~5504 类）常共用同一 `captcha_id` ⇒ 一套 harness 通杀全族
+- 改密类接口字段可能是 `rawPassword/newPassword/confirmPassword` 且经**运行时密钥**异步编码；JS 里 3 把 RSA-1024 公钥逐个试（实测其中一把对 `addChild` 有效），全败即密钥运行时取 → 只能浏览器内让 app 自己加密（XHR 钩子改写 URL + body 重映射）
+
+**实测**：tw5500/kc509 台湾体育系（2026-10-07）—— 自出票打穿后用 `query_mobile_phone` 差分确认；同案 298 个代理端接口统一作用域守卫（越权=空返回）、XML 只用于响应（XXE 判死），勿重跑。

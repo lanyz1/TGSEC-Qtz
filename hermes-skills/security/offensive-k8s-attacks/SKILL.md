@@ -132,7 +132,7 @@ kubectl auth can-i impersonate serviceaccounts
 kubectl --as=system:serviceaccount:kube-system:default get secrets -n kube-system
 
 # Impersonate a user
-kubectl --as=<EMAIL-REDACTED> get pods -A
+kubectl --as=admin@example.com get pods -A
 
 # Impersonate a group
 kubectl --as-group=system:masters --as=dummy get secrets -A

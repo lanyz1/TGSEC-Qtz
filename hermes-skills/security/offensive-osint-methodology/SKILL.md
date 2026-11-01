@@ -224,7 +224,7 @@ When this skill is active:
     - Labelers and moderation: Check user's selected labelers (affects content visibility); different from centralized moderation
     - PDS (Personal Data Server): Users can self-host; identify via DID document to understand data custody
   - **Mastodon / Fediverse**
-    - Instance matters: `@<EMAIL-REDACTED>` vs `@<EMAIL-REDACTED>` - different jurisdictions, moderation policies, logging practices
+    - Instance matters: `@user@mastodon.social` vs `@user@infosec.exchange` - different jurisdictions, moderation policies, logging practices
     - WebFinger for discovery: `https://<instance>/.well-known/webfinger?resource=acct:<user>@<instance>` returns ActivityPub actor URL
     - Cross-instance search: [FediSearch](https://fedisearch.skorpil.cz/) aggregates public posts; not all instances are indexed
     - Instance enumeration: [Fediverse Observer](https://fediverse.observer/), [Fediverse.party](https://fediverse.party/) for instance lists, stats, software versions

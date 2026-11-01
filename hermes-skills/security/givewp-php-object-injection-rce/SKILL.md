@@ -48,7 +48,7 @@ data = {
     'give_title': 'O:8:"WP_Theme":2:{...}',  # serialized payload
     'give_first': 'Test',
     'give_last': 'User', 
-    'give_email': '<EMAIL-REDACTED>',
+    'give_email': 'test@test.com',
     'give-amount': '1.00',
     'give-gateway': 'manual',
 }

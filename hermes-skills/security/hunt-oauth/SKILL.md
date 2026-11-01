@@ -136,7 +136,7 @@ intent://
 # Host confusion
 https://evil.com#legit.com
 https://legit.com.evil.com
-https://<EMAIL-REDACTED>
+https://legit.com@evil.com
 
 # Path traversal
 https://legit.com/oauth/callback/../../redirect?url=https://evil.com
@@ -148,7 +148,7 @@ https://legit.com/logout?next=https://evil.com
 ?redirect_uri=https://legit.com/cb&redirect_uri=https://evil.com/cb
 
 # URL encoded slashes
-https://<EMAIL-REDACTED>
+https://legit.com%2F@evil.com
 https://legit.com%252F..%252F..evil.com
 ```
 
@@ -196,7 +196,7 @@ curl --max-time 30 --connect-timeout 10 -X POST https://target.com/oauth/token \
 # Test with unverified account credentials
 curl --max-time 30 --connect-timeout 10 -X POST https://target.com/oauth/token \
   -d "grant_type=password" \
-  -d "username=<EMAIL-REDACTED>" \
+  -d "username=unverified@evil.com" \
   -d "password=password123" \
   -d "client_id=CLIENT_ID"
 ```
@@ -365,7 +365,7 @@ A server-side prefix-match flaw on `redirect_uri` is **necessary but not suffici
 
 | Server `redirect_uri` validator | Attack URL | Server `startswith()` | Browser actual host | Exploit? |
 |---|---|---|---|---|
-| prefix = `https://acme.example` (no slash) | `https://<EMAIL-REDACTED>/cb` | passes | evil.com (per WHATWG URL parsing — `@` is the userinfo delimiter, BEFORE the first `/` after `://`) | **YES** |
+| prefix = `https://acme.example` (no slash) | `https://acme.example@evil.com/cb` | passes | evil.com (per WHATWG URL parsing — `@` is the userinfo delimiter, BEFORE the first `/` after `://`) | **YES** |
 | prefix = `https://acme.example/` (trailing slash) | `https://acme.example/@evil.com/cb` | passes | **acme.example** (the `@` is now AFTER the first `/`, so WHATWG parses it as a path character) | **NO** — browser stays on acme.example |
 | prefix = `https://acme.example` (substring match) | `https://acme.example.evil.com/cb` | passes | acme.example.evil.com (subdomain extension — the `.evil.com` extends the host) | **YES** |
 | prefix = `https://acme.example/` (trailing slash, server normalizes `..`) | `https://acme.example/../../@evil.com/cb` | passes raw startswith | acme.example (server normalizes path; even if it didn't, browser path-normalizes too) | usually **NO** |
@@ -416,5 +416,5 @@ All 3 tests verify the skill is properly structured and ready for use.
 - **`hunt-ato`** — OAuth state-CSRF is the textbook ATO-via-account-linking primitive. Chain primitive: `state` parameter absent or not session-bound + victim is already logged into target.com + attacker initiates OAuth flow from their own account, captures `code` before exchange + crafts callback URL with attacker's code → forces victim to visit → victim's target.com session is now linked to attacker's Google/Facebook identity → attacker logs in via Google → owns victim's account.
 - **`hunt-llm-ai`** — Modern OAuth flows for AI agents (ChatGPT plugins, Claude MCP servers, agentic copilots) reuse OAuth 2.1 + PKCE. Chain primitive: agentic AI accepts `redirect_uri` from indirect prompt-injection in a document → model crafts OAuth authorize URL with attacker callback → user clicks "approve" thinking it's the agent's own flow → tokens exfiltrated via tool-use to attacker domain.
 - **`hunt-saml`** — When OAuth is layered atop a SAML IdP, the IdP-level XSW becomes the OAuth ATO path. Chain primitive: SAML SP that issues OAuth tokens after assertion-validation + XSW attack on the assertion alters `NameID` to admin user → SP issues OAuth token bearing admin identity → OAuth-scoped APIs grant admin access.
-- **`security-arsenal`** — Pull the OAuth `redirect_uri` Bypass Table (host-confusion `<EMAIL-REDACTED>`, `legit.com.evil.com`, path-traversal, parameter pollution, encoded-slash `%2F`, fragment-injection `#legit.com`) and the open-redirect chain catalog when exact-match validation forces you to find an open-redirect on the whitelisted domain first.
+- **`security-arsenal`** — Pull the OAuth `redirect_uri` Bypass Table (host-confusion `legit.com@evil.com`, `legit.com.evil.com`, path-traversal, parameter pollution, encoded-slash `%2F`, fragment-injection `#legit.com`) and the open-redirect chain catalog when exact-match validation forces you to find an open-redirect on the whitelisted domain first.
 - **`triage-validation`** — Run the Pre-Severity Gate before claiming Critical on an OAuth "open redirect" that doesn't actually leak a token (only the `state` param, or the callback page doesn't include credentials in URL). State-only leakage is Low; token/code leakage with successful exchange demonstration is Critical. The exchange-the-code step is non-negotiable.

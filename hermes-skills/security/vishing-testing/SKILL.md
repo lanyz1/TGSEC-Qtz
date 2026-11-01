@@ -159,7 +159,7 @@ exten => _X.,1,NoOp(拨出呼叫)
 EOF
 
 # 发起呼叫
-asterisk -rx 'channel originate SIP/trunk-provider/<PHONE-REDACTED> application echo'
+asterisk -rx 'channel originate SIP/trunk-provider/13800138000 application echo'
 ```
 
 ### 4. 语音分析与社会工程评估

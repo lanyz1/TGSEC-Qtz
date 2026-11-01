@@ -125,7 +125,7 @@ POST /api/projects/{pid}/fact-edges
 **融资/邮箱/ICP**（各自一条 fact, category 分类, body 用 list）:
 ```
 fact_key: "financing/<root-cid>" category: financing body: {"list":[{date,round,amount,investors}]}
-fact_key: "contacts/<root-cid>" category: contacts body: {"list":["<EMAIL-REDACTED>"]}
+fact_key: "contacts/<root-cid>" category: contacts body: {"list":["a@b.com"]}
 fact_key: "icp/<域名>" category: icp body: {"icp":"沪ICP备XXX号","subject":"主办单位"}
 ```
 

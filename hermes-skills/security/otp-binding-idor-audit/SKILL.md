@@ -57,8 +57,8 @@ curl -X POST https://目标/api/v2/card/sensitive \
 
 | 模型 | Redis Key | 安全？ |
 |------|-----------|--------|
-| `user:action` | `otp:<EMAIL-REDACTED>:view_card` | ⚠️ 不绑对象 |
-| `user:action:object` | `otp:<EMAIL-REDACTED>:view_card:card_123` | ✅ |
+| `user:action` | `otp:john@test.com:view_card` | ⚠️ 不绑对象 |
+| `user:action:object` | `otp:john@test.com:view_card:card_123` | ✅ |
 | `session:action` | `otp:sess_abc:view_card` | ⚠️ 不绑对象 |
 | `global:code` | `otp:123456` | ❌ 最危险 |
 

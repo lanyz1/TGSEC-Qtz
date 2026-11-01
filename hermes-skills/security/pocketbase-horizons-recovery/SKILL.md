@@ -118,7 +118,7 @@ print('Modified payload:', new_payload)
 # 检查超管集合是否可写（已锁定 = 安全）
 curl -sk https://<目标>/hcgi/platform/api/collections/_superusers/records \
  -X POST -H 'Content-Type: application/json' \
- -d '{"email":"<EMAIL-REDACTED>","password":"Test@12345","passwordConfirm":"Test@12345"}' \
+ -d '{"email":"test@test.com","password":"Test@12345","passwordConfirm":"Test@12345"}' \
  | python3 -m json.tool
 # 返回 "Only superusers" = 已锁定（正常）
 # 返回 201 = 未锁定（严重漏洞）

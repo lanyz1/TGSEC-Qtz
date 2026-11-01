@@ -36,7 +36,7 @@ description: >-
 ```bash
 python3 tools/ops/whgame_blind_helper.py selftest
 python3 tools/ops/whgame_blind_helper.py oracle --url https://授权API/ \
- --plain 'Machine={INJECT}&login_machine={INJECT}&protocal=167&username=test&password=<REDACTED>' \
+ --plain 'Machine={INJECT}&login_machine={INJECT}&protocal=167&username=test&password=x&token=' \
  --case <案卷>
 python3 tools/ops/whgame_blind_helper.py map --url https://授权API/ --plain '...' --case <案卷>
 python3 tools/ops/thinkphp_surface_probe.py -u https://授权API --case <案卷>

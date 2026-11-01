@@ -212,7 +212,7 @@ POST /api/invoices
 
 ```http
 PUT /api/users/me
-{ "email": "<EMAIL-REDACTED>", "isAdmin": true, "credits": 10000, "tenantId": "victim" }
+{ "email": "x@y.com", "isAdmin": true, "credits": 10000, "tenantId": "victim" }
 ```
 
 Test every field that exists on the model, not just those the form exposes.
@@ -282,9 +282,9 @@ Logic checks that read state, then act on state, are TOCTOU-vulnerable. (Also se
 
 ```http
 # Email aliasing
-<EMAIL-REDACTED>, <EMAIL-REDACTED>         # Plus-aliasing
-<EMAIL-REDACTED>, <EMAIL-REDACTED>         # Dots ignored on Gmail
-<EMAIL-REDACTED>                            # gmail/googlemail equivalence
+attacker+1@gmail.com, attacker+2@gmail.com         # Plus-aliasing
+attacker.@gmail.com, a.t.t.acker@gmail.com         # Dots ignored on Gmail
+attacker@googlemail.com                            # gmail/googlemail equivalence
 
 # Phone number recycling (number-portable VOIP) — identity not unique
 # Device-ID rotation (mobile testing) — wipe storage, new install
@@ -293,9 +293,9 @@ Logic checks that read state, then act on state, are TOCTOU-vulnerable. (Also se
 ### Referral / Reward Loops
 
 ```http
-POST /api/refer { "email": "<EMAIL-REDACTED>" }   # +$5 to me when they sign up
+POST /api/refer { "email": "a@x.com" }   # +$5 to me when they sign up
 # Sign up the alias, receive referral
-POST /api/refer { "email": "<EMAIL-REDACTED>" }  # Repeat — many sign-ups, all same person
+POST /api/refer { "email": "a+1@x.com" }  # Repeat — many sign-ups, all same person
 ```
 
 ---

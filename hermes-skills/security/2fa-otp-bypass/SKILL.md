@@ -69,7 +69,7 @@ metadata:
 - SAML SP-initiated SSO,IdP 侧常不强制 2FA
 
 ## §7 TOTP 密钥提取
-- 设置时 QR URL 泄露 secret: <REDACTED>
+- 设置时 QR URL 泄露 secret: `otpauth://totp/site:email?secret=BASE32SECRET&issuer=site`
 - API 直接返回 secret: `GET /api/2fa/setup` → 提取后 pyotp 生成任意 OTP:
 ```python
 import pyotp, time

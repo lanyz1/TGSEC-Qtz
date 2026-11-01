@@ -188,11 +188,11 @@ Attack: craft input so "admin" + padding lands in its own block,
 then swap it in place of "user" block.
 
 Step 1: Send email that aligns "admin" + PKCS7 to a block:
-  email = "<EMAIL-REDACTED>\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b"
+  email = "foo@bar.coadmin\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b"
   → Block 1 encrypts "admin\x0b\x0b..."  (save this block)
 
 Step 2: Send email that puts "role=" at end of block:
-  email = "<EMAIL-REDACTED>"
+  email = "foo@bar.co"
   → Block 2 = "=user&uid=10..."  (but we replace this)
 
 Step 3: Replace last block with saved "admin\x0b..." block

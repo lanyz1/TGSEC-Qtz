@@ -199,7 +199,7 @@ echo "[*] Rate limiting test (5 rapid attempts with wrong password)..."
 for i in $(seq 1 5); do
   code=$(curl -sk -o /dev/null -w "%{http_code}" --max-time 10 --connect-timeout 10 \
     -X POST "https://$TARGET/owa/auth.owa" \
-    -d "destination=https://$TARGET/owa/&username=testuser$<EMAIL-REDACTED>&password=<REDACTED>" 2>/dev/null)
+    -d "destination=https://$TARGET/owa/&username=testuser$i@domain.com&password=WrongPass123!" 2>/dev/null)
   echo "  Attempt $i: HTTP $code"
 done
 

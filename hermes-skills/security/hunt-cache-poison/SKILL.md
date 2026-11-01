@@ -35,7 +35,7 @@ Host: attacker.com
 X-Forwarded-Host: attacker.com
 X-Host: attacker.com
 
-email=<EMAIL-REDACTED>
+email=victim@target.com
 Content-Type: application/x-www-form-urlencoded
 ```
 

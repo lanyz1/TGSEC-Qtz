@@ -200,7 +200,7 @@ When POST/PUT takes a JSON body, properties in the underlying model may be setta
 POST /api/v1/register
 {
   "username": "attacker",
-  "email": "<EMAIL-REDACTED>",
+  "email": "a@evil.com",
   "password": "password",
   "role": "admin",          ← hidden field
   "isAdmin": true,          ← hidden field

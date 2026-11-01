@@ -309,7 +309,7 @@ Teamserver:
 
 Operators:
   - Name: "operator1"
-    Password: "<REDACTED>"
+    Password: "Sup3rS3cure!"
 
 Listeners:
   - Name: "HTTPS-Primary"
@@ -524,7 +524,7 @@ TLS certificates on your C2 infrastructure affect both OPSEC and implant trust v
 ```bash
 # Let's Encrypt for legitimate-looking certificates
 certbot certonly --standalone -d cdn-static.example.com \
-    --agree-tos --email <EMAIL-REDACTED>
+    --agree-tos --email ops@example.com
 
 # Self-signed with matching metadata for internal redirectors
 openssl req -x509 -newkey rsa:4096 -sha256 -days 365 \

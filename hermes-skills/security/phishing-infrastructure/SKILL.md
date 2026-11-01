@@ -96,10 +96,10 @@ chown opendkim:opendkim /etc/opendkim/keys/default.private
 # phish-domain.com  TXT "v=spf1 mx ip4:YOUR_IP ~all"
 
 # DMARC 记录
-# _dmarc.phish-domain.com  TXT "v=DMARC1; p=none; rua=mailto:<EMAIL-REDACTED>"
+# _dmarc.phish-domain.com  TXT "v=DMARC1; p=none; rua=mailto:admin@phish-domain.com"
 
 # 发送测试邮件
-echo "This is a test phishing email" | mail -s "Test" -r "<EMAIL-REDACTED>" <EMAIL-REDACTED>
+echo "This is a test phishing email" | mail -s "Test" -r "security@phish-domain.com" target@victim.com
 ```
 
 ### 3. 反向代理钓鱼 (Modlishka)

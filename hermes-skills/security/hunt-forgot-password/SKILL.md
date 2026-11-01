@@ -10,8 +10,8 @@ report_count: 6
 **Start with username enumeration — it's the fastest win and gates the rest.**
 
 **Pattern 1 — Username enumeration (response difference for valid vs invalid email):**
-1. POST to the forgot-password endpoint with a clearly invalid email (e.g. `<EMAIL-REDACTED>`) — record the response body, status code, and length
-2. POST with an email you know exists (or try common patterns like `<EMAIL-REDACTED>`, `<EMAIL-REDACTED>`, `<EMAIL-REDACTED>`)
+1. POST to the forgot-password endpoint with a clearly invalid email (e.g. `nonexistent@fakedomain12345.com`) — record the response body, status code, and length
+2. POST with an email you know exists (or try common patterns like `admin@target.com`, `test@target.com`, `user@target.com`)
 3. Compare responses: different message ("Email sent" vs "Email not found"), different HTTP status, or meaningfully different body length = username enumeration confirmed
 4. Proof: enumeration is confirmed when the two responses differ measurably (baseline vs probe) in message text, status code, or body length
 
@@ -73,7 +73,7 @@ An uncapped reset endpoint enables:
 
 JSON API 的密码重置端点：同字段塞两个邮箱（`\n` 分隔）：
 ```json
-{"action":"reset-password", "email":"<EMAIL-REDACTED>\<EMAIL-REDACTED>"}
+{"action":"reset-password", "email":"accA@mail.com\naccB@mail.com"}
 ```
 - 结果：**两个邮箱都会收到重置链接**（@SirBagoza 实战，经 @ethical_h4ck3r_ 2026-09-17）。
 - 意义：邮件地址注入/账户混同；对只取首值校验、却对整串发信的实现命中率最高。

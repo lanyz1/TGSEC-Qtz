@@ -324,7 +324,7 @@ graph LR
 
 - **CSRF Token Bypass**: Duplicating anti-CSRF tokens
   ```
-  https://example.com/transfer?token=<REDACTED>
+  https://example.com/transfer?token=valid_token&token=random_value&amount=1000
   ```
 - **SSRF Augmentation**: Overriding restricted URLs
   ```
@@ -433,7 +433,7 @@ flowchart TD
 
    ```
    # Test CSRF token pollution
-   token=<REDACTED>
+   token=legitimate&token=fake
 
    # Test parameter validation bypass
    param=valid_value&param=malicious_value

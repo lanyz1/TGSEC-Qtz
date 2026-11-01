@@ -323,7 +323,7 @@ Host 头攻击、Web 缓存欺骗、开放重定向等配置或路由问题不�
           "response": {
             "status_code": 200,
             "headers": {"Content-Type": "text/html"},
-            "body": "your uid:1 your email is: <EMAIL-REDACTED> your uid:2 your email is: <EMAIL-REDACTED> ..."
+            "body": "your uid:1 your email is: token@test.com your uid:2 your email is: allen@pikachu.com ..."
           }
         },
         {

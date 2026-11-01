@@ -102,10 +102,10 @@ curl --max-time 30 --connect-timeout 10 -sk "https://<tenant>.okta.com/api/v1/se
 ### Method 4 — Org-specific identifier probing
 Some Okta orgs use email-as-username; others use `firstname.lastname` or employee-id. Test pattern guesses:
 ```
-<EMAIL-REDACTED>
-<EMAIL-REDACTED>  
-<EMAIL-REDACTED>
-<EMAIL-REDACTED>
+firstname.lastname@target.com
+firstname_lastname@target.com  
+flastname@target.com
+employeeID@target.com
 ```
 
 ### Method 5 — OIDC `/v1/authorize` with login_hint
@@ -135,7 +135,7 @@ Response structure reveals factor configuration:
   "_embedded": {
     "factors": [
       {"factorType": "push", "provider": "OKTA"},
-      {"factorType": "token:<REDACTED>", "provider": "OKTA"},
+      {"factorType": "token:software:totp", "provider": "OKTA"},
       {"factorType": "sms", "provider": "OKTA"},
       {"factorType": "call", "provider": "OKTA"},
       {"factorType": "email", "provider": "OKTA"},
@@ -214,7 +214,7 @@ curl --max-time 30 --connect-timeout 10 -sk "https://<tenant>.okta.com/.well-kno
 for ruri in \
     "https://attacker.example.com/" \
     "https://target.com.attacker.com/" \
-    "https://<EMAIL-REDACTED>/" \
+    "https://target.com@attacker.com/" \
     "https://target.com#@attacker.com/" \
     "https://target.com\\@attacker.com/" \
     "//attacker.com/" \

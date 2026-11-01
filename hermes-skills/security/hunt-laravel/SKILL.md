@@ -127,7 +127,7 @@ curl --max-time 30 --connect-timeout 10 -s "https://$TARGET/storage/logs/laravel
 cat recon/$TARGET/urls.txt | grep "signature="
 
 # Test: modify a non-signature parameter — should fail validation
-SIGNED_URL="https://$TARGET/unsubscribe?user=123&email=<EMAIL-REDACTED>&signature=VALID_SIG"
+SIGNED_URL="https://$TARGET/unsubscribe?user=123&email=test@test.com&signature=VALID_SIG"
 
 # Modify user ID → should fail if properly signed
 curl --max-time 30 --connect-timeout 10 -s "${SIGNED_URL/user=123/user=999}"
@@ -151,7 +151,7 @@ curl --max-time 30 --connect-timeout 10 -s "${SIGNED_URL}&extra=malicious"
 curl --max-time 30 --connect-timeout 10 -s -X POST "https://$TARGET/api/profile" \
   -H "Cookie: laravel_session=SESSION" \
   -H "Content-Type: application/json" \
-  -d '{"name": "Test", "email": "<EMAIL-REDACTED>", "is_admin": true, "role": "admin"}'
+  -d '{"name": "Test", "email": "test@test.com", "is_admin": true, "role": "admin"}'
 
 # Registration
 curl --max-time 30 --connect-timeout 10 -s -X POST "https://$TARGET/api/register" \

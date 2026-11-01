@@ -12,7 +12,7 @@ tags: [websocket, hunt, redteam]
 
 ## Crown Jewel Targets
 
-CSWSH (Cross-Site WebSocket Hijacking) with a cookie-authenticated handshake and no CSRF/per-connection token = <REDACTED> (real-time exfil of any logged-in victim's data).
+CSWSH (Cross-Site WebSocket Hijacking) with a cookie-authenticated handshake and no CSRF/per-connection token = High–Critical (real-time exfil of any logged-in victim's data).
 
 **Highest-value chains:**
 - **CSWSH → data exfil / ATO** — handshake authenticates via ambient cookie, no CSRF token, Origin not enforced → attacker page opens WS as the victim and streams their messages/PII/tokens. If the stream carries a session/refresh/CSRF token, this escalates to ATO.

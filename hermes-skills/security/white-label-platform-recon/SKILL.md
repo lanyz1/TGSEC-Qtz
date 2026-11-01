@@ -115,6 +115,46 @@ granularity is *team-scale full profiles* — everything outside your team stays
 Detail, route inventory and the AES-enveloped variant of this platform family:
 `references/agent-panel-and-crypto-envelope.md`.
 
+## 2c2. ★ One IP, many ports = one backend, many tenants — probe the port matrix
+
+白标后端常把每个租户绑在同一台机器的不同高端口（`37xxx`），前端只暴露其中一个。扫全端口后**别挑一个就打**——按下面的矩阵把租户和构建版本分开：
+
+```bash
+for p in 37416 37424 37442 37451; do
+  curl -sk https://$IP:$p/v1/user -H "Authorization: Bearer $TOK" | jq -r '.data'
+done
+```
+
+判读：
+
+- 同一 token 在不同端口返回**不同 realname / idcard** ⇒ 独立库、独立 uid 空间，只是共享签名密钥（一个 token 通用）；
+- `401 token异常` ⇒ 该实例密钥不同；`500` ⇒ 该库无此 uid；`200` 但只有 99 字节占位 HTML ⇒ 空壳端口；
+- **构建版本会差**：同一份代码，有的实例漏写归属校验。用同一个受控端点差分（例：`/v1/user-team?parentId=1` 对零下线账号），一个实例回他人下线、另一个回空 ⇒ 前者可整树爬（真名+余额），并可据此反推主站是否有同版本旧端口。
+
+三北实测：`139.199.15.92` 上 37416（主站）/ 37424 / 37442 / 37451 四套独立库共一对 RS256 密钥，37424 的 `user-team` 完全无归属校验。
+
+## 2c3. ★ 证书日志就是舰队花名册 — 猜子域前先拉 crt.sh
+
+拿不到 §2b 的 config 域名表，或要验证它全不全：拉厂商 apex 的证书透明度日志，一次摊开全部品牌实例与静态分发域。
+
+```bash
+curl -s "https://crt.sh/?q=%25.<apex>&output=json" | jq -r '.[].name_value' | tr ',' '\n' | sort -u
+```
+
+命名即角色，先分堆再打：
+
+- `*api.<apex>` — 品牌 API 实例，一品牌一套库（本族 47 子域里 20+ 个 `*api`）
+- `*tp.` / `*htmlal.` / `*s3kvdz.` / `*apkal.` — 对象存储与静态分发；对每个 `GET https://<sub>/`，按 `ListBucketResult` / `NoSuchKey` / `AccessDenied` 三态定性，打法见 `cloud-storage-bucket-recon` §2c
+- `*html.` — 打包/分发控制台（`/api/admin` 家族）
+
+**跨品牌 token 重放只证明共键，不证明同库。** 本族一对 RS256 密钥全省通用，同一 token 在每个 `*api` 实例都回 200，但 uid 空间各自独立：uid 415 在三北是钱红梅、在 chuanboapi 是杨凡、在 xywyapi 是廖方林。想拿数据得逐品牌爬，别把「token 通用」写成「跨品牌直取」。
+
+**归属校验差分定构建。** 同一端点在新旧实例上的错误语义不同：`/v1/goods-order/{id}` 在主站老实例直接 200 回他人订单（`receiverPhone` / `receiverName` / `receiverAddress` 全明文），在品牌新实例回 `UNKNOWN_IDENTITY`。一个端点两种语义 = 两套构建，**老实例才是 IDOR 面**——舰队每个实例都差分一遍再收结论。
+
+**订单 ID 稀疏，max 不等于量。** 上述 IDOR 全量扫 1..106,141 只落 2,182 单；先扫完再报「全量」，别拿最大 ID 当单量估算。
+
+桶四态判读（`ListBucketResult` / `NoSuchKey` / `AccessDenied` / 应用）、翻页游标、并发读半截 key 的坑：`references/subdomain-bucket-fleet.md`；探测脚本 `scripts/bucket_fleet_probe.py`（`--keys` 直接 dump）。
+
 ## 2d. ★ The ban is per-DOMAIN — rotate hosts before rotating IPs
 
 On a multi-tenant fleet the WAF blocks **one hostname at a time**, not the
@@ -180,6 +220,33 @@ Most need a **valid `activityId`** — sending `{}` yields `参数错误` or emp
 which is not proof the surface is closed; take ids from the in-app `/activity/list/<id>`
 routes or the activity config endpoint.
 
+
+## 2m. ★ The panel lives on the *vendor's* root domain, not the brand's
+
+When the brand is CF-fronted, every `/admin`-ish path 307s to the player app, and the brand
+has **no subdomains at all** (not even `www` — verify with a random-name control), stop
+fuzzing paths. Go source-first:
+
+1. **The gateway's own api-docs leak the backend hostname** in `servers`:
+   `https://prod-eai.<vendor>.local`. Swap `.local` → `.com` and you often get a real,
+   public host that **bypasses the gateway entirely** — the tell is Spring-native error JSON
+   (`timestamp`/`requestId`) on this host vs the gateway's generic `999999` fallback on the brand.
+2. **Brute the vendor apex, not the brand apex.** It typically yields the operator panel
+   (`prod-backoffice.<vendor>`, title often literally "Whitelabel System"), a second
+   environment (`uat-backoffice`, `uat-eai`), a sibling tenant (`<other-brand>.<vendor>`),
+   and an object-store endpoint (`cdn.<vendor>` → `NoSuchBucket`, echoes the bucket name).
+3. **Beware wildcard vendor zones** — fire one random subdomain first; if it resolves to the
+   same few IPs, the whole dictionary is noise.
+4. **UAT is not a brute-force lab.** It usually shares or clones the production user table
+   (same `admin` answers identically on both), so lockouts propagate. Use it for config
+   drift only.
+
+Full chain (bundle client extraction, lazy-chunk login sequence, lock policy, dual-origin
+upload): `gateway-partition-authz-sweep` → `references/bo-plane-and-panel-client.md`.
+
+Brand frontend is Next.js and you want to reach for React2Shell / middleware bypass?
+Read `references/nextjs-front-waf-triage.md` first — it saves you from calling a nginx
+403 a "Cloudflare block" and from shipping a payload with no liveness proof.
 
 ## 全文导航（已拆分）
 

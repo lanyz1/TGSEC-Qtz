@@ -58,14 +58,14 @@ imsg history --chat-id 1 --limit 20 --attachments --json
 
 ```bash
 # Text only
-imsg send --to "+<PHONE-REDACTED>" --text "Hello!"
+imsg send --to "+14155551212" --text "Hello!"
 
 # With attachment
-imsg send --to "+<PHONE-REDACTED>" --text "Check this out" --file /path/to/image.jpg
+imsg send --to "+14155551212" --text "Check this out" --file /path/to/image.jpg
 
 # Force iMessage or SMS
-imsg send --to "+<PHONE-REDACTED>" --text "Hi" --service imessage
-imsg send --to "+<PHONE-REDACTED>" --text "Hi" --service sms
+imsg send --to "+14155551212" --text "Hi" --service imessage
+imsg send --to "+14155551212" --text "Hi" --service sms
 ```
 
 ### Watch for New Messages

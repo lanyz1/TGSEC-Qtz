@@ -465,7 +465,7 @@ Effective social engineering starts with intelligence gathering. The more you kn
 ```bash
 # LinkedIn scraping for employee enumeration
 # Use linkedin2username for email format derivation
-python3 linkedin2username.py -u <EMAIL-REDACTED> -c "TargetCorp" -s 1000
+python3 linkedin2username.py -u user@email.com -c "TargetCorp" -s 1000
 
 # theHarvester for multi-source OSINT
 theHarvester -d targetcorp.com -b all -l 500

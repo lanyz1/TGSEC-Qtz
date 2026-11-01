@@ -215,7 +215,7 @@ sequenceDiagram
   ```
 - **DNS Spoofing**: Register expired domains from allowlist
 - **Subdomain Takeover**: Control subdomains of allowed domains
-- **Path Traversal**: `https://<EMAIL-REDACTED>`
+- **Path Traversal**: `https://allowed-domain.com@evil.com`
 
 ### Denylist Bypasses
 

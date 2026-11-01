@@ -20,7 +20,7 @@ If the store/distribution link is dead, look for a "官方下载链接公示" ar
    - `grep -oE 'r16 = "[^"]+"' urls.dart | sort -u` → **complete endpoint list**
    - `grep -n -B10 -A25 '<fieldName>' apis.dart` → exact JSON body keys
    - `grep -rn 'chatTokenOptions\|operationID' asm/` → auth header scheme
-5. JWT/auth: dynamic `operationID` (ms % 60) and `token: <REDACTED> means the server issues the JWT — no client-side key to steal. Confirm by testing: standard HS256 `{"sub":"1","exp":...,"iat":...}` returns `signature is invalid` (format ok), `{"userId":...}` returns Malformed (payload shape wrong).
+5. JWT/auth: dynamic `operationID` (ms % 60) and `token: DataSp.chatToken` means the server issues the JWT — no client-side key to steal. Confirm by testing: standard HS256 `{"sub":"1","exp":...,"iat":...}` returns `signature is invalid` (format ok), `{"userId":...}` returns Malformed (payload shape wrong).
 
 ## Path B — uni-app (plaintext)
 

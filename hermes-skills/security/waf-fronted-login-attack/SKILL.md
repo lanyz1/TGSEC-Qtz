@@ -75,6 +75,95 @@ Tested and **did not** work here (don't re-burn time): `%27`/double-encoding (ap
 
 Full probe log + raw results: `references/waf-content-rule-mapping.md`.
 
+## 2c. curl and curl_cffi both 403 but the browser passes → replay from inside the page
+
+Symptom: plain `curl` and `curl_cffi` with `impersonate="chrome"` both get `403 网站防火墙`, yet the same POST from a real Chrome returns `200`. The WAF is fingerprinting something neither client reproduces (JS-computed cookie, header order, HTTP/2 frame shape). Installing more impersonation does not fix it; **move the request into the browser's own JS context** — same origin, same cookies, same TLS, and you keep full control of body/captcha/loop.
+
+Workflow (browser tools, no proxy, no headless fight):
+
+1. `browser_navigate` to any page on the target origin (the login page is fine).
+2. Issue the request with an async IIFE in `browser_console` and return status+body:
+   ```js
+   (async()=>{const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({username:'admin',password:'x',captcha:'1',captcha_id:'x'})});
+     const t=await r.text();return JSON.stringify({status:r.status,body:t.slice(0,300)});})()
+   ```
+3. **Hook first, drive the UI second.** When the form is easier to click than to re-implement, install a logger before submitting so you get the raw response instead of a toast that vanishes in 3 s:
+   ```js
+   (()=>{window.__log=[];const of=window.fetch;window.fetch=async function(...a){const r=await of.apply(this,a);
+     try{window.__log.push({url:String(a[0]&&a[0].url||a[0]),status:r.status,body:(await r.clone().text()).slice(0,300)})}catch(e){}return r};
+     const oo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){this.addEventListener('load',()=>{
+       window.__log.push({url:String(u),status:this.status,body:String(this.responseText).slice(0,300)})});return oo.apply(this,arguments)};return 'hooked'})()
+   ```
+   Then fill/click normally and read `window.__log` — this is how a silent 403 (WAF page inside an XHR) becomes visible.
+4. **Captcha-gated loop without leaving the browser:** `fetch('/…/captcha')` in-page → it usually returns `{captcha_id, captcha_img}` where `captcha_img` is a `data:` URL. Assign that URL to the page's captcha `<img>` and enlarge it (`t.style.width='260px'`), read the 4 chars with `browser_vision`, then POST `{captcha_id, captcha}` via in-page fetch. One captcha per attempt; reuse is rejected.
+5. **Interpretation comes free from the 2-axis compare.** Same session, same headers, only the password value differs: `password:"admin123"` → `403 网站防火墙`; `password:"x"` → `200 {"code":400,"msg":"验证码错误"}`. That single pair proves (a) the block is a **content rule**, not TLS, and (b) the 200 proves the request reaches the app. Weak-password spraying is therefore structurally dead behind such a rule — the guess never reaches password verification — and it also implies the operator's real password is not a weak string.
+
+**`\uXXXX` escaping — partial fails, FULL per-character escape works (corrected 2026-10-28).** Escaping just the first char (`\u0061dmin123`) still 403s, which is how this got written off the first time. Escaping **every** character of the value and sending a hand-built body does not:
+
+```python
+def uesc(s):                       # 逐字符，包含值本身的引号
+    assert '\\' not in s and '\x00' not in s
+    return "".join("\\u%04x" % ord(c) for c in s)
+
+body = '{"username":"%s","password":"%s","captcha":"%s","captcha_id":"%s"}' % (
+    uesc(user), uesc(pw), code, uesc(cid))
+r = requests.post(B + "/login", data=body.encode(), timeout=20)   # data=，绝不用 json=
+# 403 <title>网站防火墙</title>  →  200 {"code":401,"msg":"用户名或密码错误"}
+```
+
+The `200` proves the request cleared the WAF and reached password verification. Two conditions are load-bearing: **`data=`** (not `json=`, which re-serialises the escapes back to plaintext) and **all** characters escaped (one escaped char leaves the matching substring intact). Same trick on `username` gives you a clean SQLi verdict: `admin'-- -` as `\u0027` reaching the business layer and still answering "wrong password" = parameterised, not injectable.
+
+## 2d. Same build, sibling domain → attack the instance with no WAF
+
+Before grinding an encoder family, check whether the operator runs the **same build** on another hostname without the WAF. Whitelabel fleets do this constantly.
+
+1. `curl -s https://HOST/ | grep -oE '/assets/[A-Za-z0-9_.-]+\.js'` on every sibling; identical `index-<hash>.js` hash **and** byte size = same build.
+2. Probe each with a benign authenticated endpoint (`/api/admin/info`, `/v1/user`).
+3. Classify: `200 {"code":401,"msg":"请登录"}` from an **API** means no WAF in front (WAFs answer with an HTML block page, never application JSON).
+
+Observed 2026-10-28 on one whitelabel product: `gojghtml.<apex>` sat behind a content-matching WAF (403 HTML on weak-password bodies) while `jghtmlzxgo.<other apex>` served the **byte-identical** `index-DLB1uJPU.js` (2,153,920 B) and answered `{"code":401,"msg":"请登录"}` with no blocking at all — same login endpoint, no escapes needed. Always spend one request per sibling on this check; it can invalidate the whole bypass effort in your favour.
+
+Still real on the open instance: per-IP `429` (seen within ~100 requests) and per-attempt captchas. A no-WAF instance removes the *content* gate, not the *rate* gate.
+
+**Budget the captcha before you budget the wordlist.** Measured on the open instance: 4-char mixed-case captcha, `ddddocr` hit rate ≈ 40 %. A 500-attempt run bucketed as `{-1: 379, 401: 15, 429: 106}` — only **15 attempts actually reached password verification**, and `429` landed before attempt 400. Effective yield ≈ 1 useful try per 30 HTTP calls. Either raise OCR quality (see `captcha-ocr`) or accept that a 10³ candidate list is a multi-hour job; never quote the raw attempt count as coverage.
+
+**Two pre-checks that can end the brute before it starts** — both captcha-free, run them first:
+
+| Check | Payload | Verdict |
+|---|---|---|
+| captcha binding | `{"captcha":"","captcha_id":""}`, then a UUID-shaped id with `"captcha":"null"` | `参数错误` then `验证码错误` ⇒ captcha is struct-validated (`binding:"required"`) and enforced — no skip path, stop looking for one |
+| JWT weak key | HS256 token, 3 claim shapes (`{id,userId,ID,username:"admin"}` / `{ID,UUID}` / `{userId,uType}`) × ~20 secrets (`secret`,`123456`,`jwt`,`jwt-secret`,`gin-vue-admin`,`go-admin`,`admin`,`<brand>`,`<apex>`, empty) → `GET /info` | any body that is **not** `{"code":401}` ⇒ admin without a password |
+
+Get the auth header name from the bundle before testing — grep `interceptors.request`. A line like `Cn.interceptors.request.use(e=>{const t=localStorage.getItem("token");t&&(e.headers.Authorization=\`Bearer ${t}\`),e})` proves it is `Authorization: Bearer`, not `x-token`; guessing the wrong header makes every forgery look like a failure.
+
+## 2e. Sa-Token 后台：401 是框架话术，500 是 handler 没部署
+
+管理面前面挂着 CF/WAF 时，先把「框架话术」和「业务错误」分开，否则会在一个根本没部署的登录口上耗一整晚。
+
+**指纹。** `{"code":401,"msg":"未能读取到有效 token"}` 是 **Sa-Token** 的 `NOT_TOKEN_MESSAGE`（Java）。同类还有 `token 无效` / `token 已过期` / `token 已被顶下线`。看到这一串就说明后台是 Java/Spring，哪怕客户端 API 是 Go。
+
+**token 载体枚举顺序**（Sa-Token 默认名是 `satoken`，不是 `Authorization`）：`satoken` 头 → `?satoken=` → `Cookie: satoken=` → `Authorization: Bearer` → `token` / `X-Token` / `Admin-Token`。
+判据是**文案变化**：头名对了但值无效，会从「未能读取到」变成「token 无效」；文案一动不动 = 头名不对或 token 根本不走 HTTP（在加密信封里）。
+
+**catch-all 401。** `/api/admin/<任意路径>`（含 `/api/admin/zzz`）都回同一个 401 ⇒ 过滤器在路由之前跑，在该前缀下枚举路径毫无信息量。先打一个必然不存在的子路径确认是 catch-all，再停止枚举。
+
+**登录 handler 生死的判据。** 用 form 提交（JSON 常被网关整站 400）：
+
+```
+POST /api/admin/auth/login   username=admin&password=admin
+→ {"code":500,"msg":"服务暂时不可用，请稍后重试"}
+```
+
+30+ 字段超集（`account/loginName/userName/phone/pwd/passwd/code/uuid/clientId/grantType/tenantId…`）、4 组弱口令、`clientid` 头全试完仍恒 500 ⇒ **handler 抛异常（Redis 未就绪 / 接口未部署）**。这不是口令错，是门没装：运营方自己也登不进去。判死，不爆破，转下一个面。
+
+**Content-Type 门先排除。** 同一路径 GET 正常、JSON POST 回 400 且 0 字节、form POST 回业务 JSON ⇒ 网关按 Content-Type 拦，**不是路由不存在**。任何「路径 404/400」的结论前，用 form 复测一次。
+
+### Dead ends, recorded so they are not re-run
+
+Escaping only part of the value; `json=` instead of `data=`; URL-encoding the `\u` (`%5Cu0061`); double-encoding; mixing `\u` with literal halves of the payload string.
+
+
 ## 3. Lockout bypass via identifier-variant aliasing
 
 Fingerprint the policy, then test whether the counter is keyed on the **raw submitted string**:
@@ -108,7 +197,13 @@ Success criterion: the live handshake endpoint returns `{sessionId, serverPubKey
 
 ## Pitfalls
 
+- **Business-layer JSON `{"code":401,...}` is a win, not a failure.** It means the WAF released the request and the app authenticated the attempt. Log it as `bypass established, credential unknown` — never as "still blocked", and never stop at the first 401 without checking whether the same body previously returned 403 HTML.
+- **Read the failure string — a role/authorization message means the password was CORRECT.** Four buckets: `账号或密码错误` (credential wrong) · `请使用<角色>号登录` / `请使用代理账号` (500, **credential verified**, account lacks the role) · `404 page not found` (path/prefix wrong) · `Token cannot be empty` (prefix right, no auth). This session a correct phone+password returned `HTTP 500 请使用代理号登录` — that was the only signal a whole brute-free path existed, and the remaining gap was membership, not the password. Never bucket a 500 as "failed login" without reading it.
+- **Two login endpoints can coexist and one is a decoy.** `/v1/login` (real, RSA-wrapped) and `/api/v1/login` (returns the same `账号或者密码不能为空` for *every* body — dead/legacy) both answered on one panel. Rule: if every field combination yields the same `*_EMPTY`, the endpoint's expected schema is not what you think **or the endpoint is dead** — stop reverse-engineering an envelope and go back to the bundle's call site to confirm which path is actually invoked.
+- **对象存储/静态域上的 403 先换 UA。** 默认 `curl` UA 打桶根回的是运营方/WAF 的 403 页面；换成移动端 UA 后同一对象可能直接 200。判「桶不可读」之前用浏览器 UA 复测一次，否则会把可读桶写成不可读。
 - One 403 is not proof a path is blocked — exit quality varies. Re-test with fresh exits and classify by body.
+- Two different 403s look identical at a glance: **TLS/fingerprint block** (whole client rejected, every body) vs **content-rule block** (only some bodies). Separate them by holding the request constant and varying one value; a `200` on the benign value is the proof the channel is open.
+- A rate limiter is a separate gate from the WAF: after a handful of failures the panel answered `{"code":429,"message":"登录尝试过多，请 900 秒后重试"}`. Measure it on a throwaway account **before** planning any enumeration — a 15-minute window per IP turns a 10⁶ keyspace into decades.
 - `curl -D -` mixes headers into stdout; use `-D hdr.txt -o body.txt` and read the files.
 - Never report a credential as found without re-playing the login cleanly on a single fresh exit.
 - Banned-range bans are often /24-wide — a second box on the same subnet is no help.

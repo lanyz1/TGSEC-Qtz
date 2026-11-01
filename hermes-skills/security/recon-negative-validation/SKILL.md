@@ -31,6 +31,7 @@ license: MIT
 - 2. 纪律：每批枚举都塞「已知阳性自检」
 - 3. ground truth 优先：能拿源码就拿
 - 4. 顺带：路径签名拦截下的路由存在性 oracle
+- 4b. 反面：签名先于路由时，泛化 5xx 无存在性信息（`references/status-code-does-not-prove-route.md`）
 - 5. 节流（throttle）key 判定与出口轮换
 - Response and Error-Page Discriminators
 - Pitfalls
@@ -38,5 +39,14 @@ license: MIT
 - References
 
 加载：`skill_view(name='recon-negative-validation', file_path='references/full.md')`
+
+> **本地盘上的「0 命中」同样是假阴性源**（探针不存在 / 索引表缺失 / 输出被吞）：
+> `references/local-search-false-negatives.md`（实测：`rg` 不在 PATH + `2>/dev/null` 吞掉 127，
+> 差点把「档案还在」答成「没了」；`session_search` 缺 `messages_fts` 时直连 `state.db`）
+
+> **API 探针的两道必检闸**（同时错位时，整轮「全站 0 泄露」会是纯粹的假阴性）：
+> ① **鉴权承载头名**——登录 200、JWT `exp` 未到、却所有端点回同一个 `401 INVALID_TOKEN` ⇒ 是头名错（`token:` vs `Authorization:`），不是票错；
+> ② **参数作用域**——参数「生效」不等于「全局」，失败关闭式过滤（`WHERE parent_id=? AND 你在我的树里`）会让你把自有团队当成全站。
+> 详见 `references/api-probe-validity-gates.md`。
 
 > 全文较大（24986 字符），已分 2 片：`references/parts/index.md`（每片约 12KB）。整包仍可读 `references/full.md`。

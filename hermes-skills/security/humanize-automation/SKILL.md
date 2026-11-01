@@ -41,7 +41,7 @@ page = browser.new_page()
 page.goto("https://target.com/login")
 
 # All interactions are automatically humanized
-page.locator("#email").fill("<EMAIL-REDACTED>")     # per-character timing
+page.locator("#email").fill("user@example.com")     # per-character timing
 page.locator("#password").fill("password123")       # with thinking pauses
 page.locator("button[type=submit]").click()         # Bézier curve movement
 browser.close()
@@ -132,7 +132,7 @@ config = resolve_config("default")
 patch_page(page, config)
 
 # All interactions now humanized
-page.locator("#email").fill("<EMAIL-REDACTED>")
+page.locator("#email").fill("user@example.com")
 ```
 
 ## Behavioral Parameters Reference

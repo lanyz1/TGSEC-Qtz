@@ -195,7 +195,7 @@ https://attacker.com/.target.com
 https://target.com.attacker.com
 https://attackertarget.com
 https://target.com%60attacker.com
-https://<EMAIL-REDACTED>
+https://target.com%2F@attacker.com
 https://attacker.com#.target.com
 https://attacker.com?.target.com
 null

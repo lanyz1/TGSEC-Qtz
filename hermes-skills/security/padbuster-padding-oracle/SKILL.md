@@ -20,7 +20,7 @@ Padding Oracle 漏洞出现在使用 CBC 模式块加密（AES-CBC/DES-CBC）的
 
 ```bash
 # 解密 URL 参数中的密文（Base64 编码，AES-128）
-padbuster "http://target/api?token=<REDACTED>" "ENCRYPTED_VALUE" 16 -encoding 0
+padbuster "http://target/api?token=ENCRYPTED_VALUE" "ENCRYPTED_VALUE" 16 -encoding 0
 
 # 解密 Cookie 中的密文
 padbuster "http://target/" "BASE64_CIPHER" 16 \

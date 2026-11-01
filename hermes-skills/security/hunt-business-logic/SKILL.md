@@ -113,11 +113,11 @@ curl --max-time 30 --connect-timeout 10 -s https://target.com/assets/app.js | gr
 curl --max-time 30 --connect-timeout 10 -s -X POST https://monitor.target.com/api/monitoring/enable \
   -H "Cookie: session=<your_unverified_session>" \
   -H "Content-Type: application/json" \
-  -d '{"email":"<EMAIL-REDACTED>"}'
+  -d '{"email":"victim@example.com"}'
 
 # Replay verification token on different account
 curl --max-time 30 --connect-timeout 10 -X POST https://target.com/verify \
-  -d 'token=VALID_TOKEN_FROM_ACCOUNT_A&email=<EMAIL-REDACTED>'
+  -d 'token=VALID_TOKEN_FROM_ACCOUNT_A&email=account_b@example.com'
 ```
 
 **Grep patterns for client-side logic issues:**
