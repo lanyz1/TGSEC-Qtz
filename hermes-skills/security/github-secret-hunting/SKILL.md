@@ -191,3 +191,10 @@ exiftool doc.pdf | grep -i "author\|creator\|producer"
 - **`js-secrets-extraction`** — Find API keys and endpoints in JavaScript bundles that may lead to GitHub repos.
 - **`hardcoded-credential-hunt`** — Detect hardcoded passwords in HTML, JS, and API responses.
 - **`source-leak-hunt`** — Find exposed config files (.env, .git) on live web servers.
+
+## 供应链横切：供应商 Git 仓库员工弱口令 → 生产凭据（2026-09 gmail168 实战）
+- 主站打不动时转向「供应商/外包」的 Gitea/GitLab：员工弱口令进得去 → 读其他客户仓库
+- 仓库里高频物：`.env`、`config/*.yml`、`deploy.sh`、`*.sql`、CI 变量、测试账号
+- 同源命中：生产 DB、ES、对象存储 AK、TG Bot Token 常与主站共用
+- 判据：仓库提交历史里出现 `password`/`secret`/`AKID` 且能用（只读验证）
+- 顺序：先 `gitea` 用户枚举 → 弱口令 → 仓库列表 → 全仓 grep

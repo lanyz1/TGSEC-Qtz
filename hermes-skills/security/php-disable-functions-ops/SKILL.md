@@ -311,3 +311,9 @@ if(isset($_GET['proxy'])){
 3. **PDO 凭据不要硬编码**: 每次查询通过参数传入，避免被人读你的 shell 时泄露凭据
 4. **大文件分块传输**: file_get_contents 读大文件可能超时/OOM，用 fopen+fseek+fread 分块
 5. **写入 php.ini 后记得恢复**: 即使没生效，修改过的文件也要恢复原状（留痕迹）
+
+## AutoAuth 无验证卖家注册 + System Update 任意文件写（2026-09 phpv4 实战）
+- `AutoAuth` 接口允许任意人注册为卖家（无审核）→ 进卖家后台拿上传点
+- `/admin/system/update` 接受 ZIP/文件路径参数，写任意路径 → 覆盖 PHP 即 RCE（配合 `fpm-openbasedir-bypass` 读写系统文件）
+- 预存后门 `_or1e45ffb8.php` 说明上一手已植入 → 先查 `find / -name "_*.php" -newer` 再谈利用
+- MySQL root 共享口令 + Redis 无密码 → 横向到同服其它项目

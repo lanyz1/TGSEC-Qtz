@@ -461,3 +461,9 @@ print(f"OTP: {otp}")  # 直接拿到 OTP，绕过邮箱验证
 
 ### 参考
 - 完整链: `.cursor/skills/react-spa-tempuser-idor-otp-chain/SKILL.md`
+
+## 2FA secret 泄露 = 2FA 失效（2026-09 实战）
+- `/api/user/2fa`、`/api/security/info`、备份码页面、数据库 `google2fa_secret` 明文 → 离线 `oathtool --totp -b <secret>` 直接算码
+- 等价能力：重绑 2FA 到攻击者设备、生成无限备份码 → 会话失窃后 2FA 完全无防护
+- 判据：拿到 secret 后本地生成动态码 → 登录页校验通过
+- 采集点：日志接口、heapdump、客服后台用户详情、导出 CSV、备份 SQL

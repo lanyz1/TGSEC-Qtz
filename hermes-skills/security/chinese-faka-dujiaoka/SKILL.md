@@ -113,3 +113,8 @@ curl -sk https://TARGET/pay/yipay/notify_url
 - 商品绑定了**未开启**的支付通道 → 下单直接算已支付，0 元拿到卡密（先枚举可用通道 ID，再挑未启用那个下单）
 - 前端 sign 由 JS 生成，反推参数顺序后离线造签名 → 任意改价/改数量
 - 判据：下单响应 `code=1` 且 `pay_url` 为空/无跳转 = 走内部余额链路，重点查
+
+## 回调弱类型 → 0 元购（2026-10 joinplus 实锤）
+- `sign: true` + `X-HTTP-Method-Override: GET` 打 `/pay/yipay/notify_url` → 订单 completed 自动发卡
+- 限购只校验单笔，`quantity` 填库存上限一次全发
+- 细节见 `dujiaoka-yipay-notify-weaktype`

@@ -312,3 +312,10 @@ curl https://target.com/artisan → 如果返回 Usage 信息就是项目根暴�
 - **认证**：不比对明文密码，改 `Cookie: postpass = md5(password + salt)`（salt 硬编码在样本内），无 cookie 直接 `exit`，扫马器抓不到登录页
 - **输出**：`header('X-Accel-Buffering: no')` 关 Nginx 缓冲，否则命令回显要等整页完成，容易以为马没通
 - 错误抑制：`error_reporting(E_ALL & ~E_NOTICE & ~E_WARNING & ~8192)`，避免报错泄露路径
+
+## 三站同源后门投递（2026-09 实战）
+- 同一套 CMS/建站模板的多个站（weihua/kszy/czsd 类）→ 一次拿到上传点，三站同法落后门
+- 落点优先级：`application/common.php`（Discuz 类）、编译视图目录、Composer autoload 文件
+- 验证：`BDHIT` 类固定回显串（避免每次请求都有输出，用参数触发）
+- 记录：每站后门路径 + 触发参数 + 落地时间，交付时逐站验活
+- 清理：交付完成后按 `pwned-host-trace-removal` 逐条撤除

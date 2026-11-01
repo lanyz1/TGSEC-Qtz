@@ -356,6 +356,28 @@ def _read_body(h):
 - **判定依据在用户消息里**：注入块会出现在该轮 user 消息开头，老板能直接看到 `<skill-recall>` 原文 —— 被问「现在会自动调了吗」时，直接引用他刚发的那条消息上方那块，比任何解释都硬。
 - 每次改插件都要重启网关，且**每次用新的 unit 名**：`systemd-run --unit=gw-reload-v2 --on-active=75 --collect /root/.hermes/scripts/gw_reload.sh`；复用同名 unit 会撞 `--collect` 的清理竞态。重启成功的铁证是脚本自己写的日志（`/tmp/gw_reload.log` 出现 `reloaded ... at HH:MM:SS`）+ `systemctl show <svc> -p ActiveEnterTimestamp` 时间变了。
 
+#### v0.3 「新吸收的卡现在能不能调」——四通道实测协议（2026-11-01）
+
+老板的原话是「新吸收的在实战能不能调用得到**现在**」。只报 `skill_find` 分数不够，要**四条通道各跑一次**，缺哪条就明说：
+
+| 通道 | 怎么测（不是读代码，是实调） | 合格线 |
+|---|---|---|
+| ① 自动召回钩子 | 直接 import 插件模块调 `on_pre_llm_call(user_message=…, **{})`，看返回的 `context` | 新卡进前 5；`score>=700` 时正文被灌进来 |
+| ② `skill_view(name=…)` | 真工具调用 | 返回全文（含末尾章节） |
+| ③ `skill_find.py '<现场说法>' --fast --top 2` | CLI | 第 1 |
+| ④ `arsenal_load(name=…, section=…)` | 真工具调用（备用通道，管 disabled 卡） | 返回正文/指定节 |
+
+实测模板（拿 `threatwire-cve-briefs-2026-11` 为例，8 条实战口语）：Cisco ASA / Tomcat 集群 / WordPress 抢窗 / NetScaler 默认配置 / Grafana Editor → **TOP1**；GitLab 19.4 → 第 3；AD CS 证书 → 第 2。**8/8 进前五、6/8 TOP1**；首次命中时注入块 **7,779 字符**（含正文前 6,000）。
+
+四个必踩的坑（本次全中）：
+
+1. **冷却会被误判成「没注入」**。`_body_seen` 是**按卡名 30 分钟**的，同一进程里连测 6 条，第 2 条起 body 就是空 —— 那是设计（防刷屏），不是坏。要证明正文注入，**用第一条让新卡当 TOP1 的查询**，或换一张没测过的卡；别拿第 3 条的 `body=False` 当结论。
+2. **`BODY_MAX=6000` 会砍掉卡尾**。9,007 字符的卡只能灌前面 6 节，PoC 表/附录进不去。所以**关键信息必须放前半**（版本→前置→打法在前，PoC 仓库表可以放后但要指一句 `skill_view` 读全文），或者答题时直接 `arsenal_load(section='现成 PoC')`。
+3. **新卡抢不到 TOP1 多半是 triggers 缺中文口语词**，不是索引坏。实测 `Grafana Editor 账号 联系人 凭据` 被 `ueditor-exposure-pentest` 抢 TOP1、`AD CS 普通域用户 拿域管` 把新卡挤出前五；`triggers.json` 里补 `Grafana 告警 联系点 contact point webhook Editor 越权` / `AD CS ADCS 证书模板 SKI certipy 域管` 后立刻变 TOP1 / 第 2。补完**必须** `arsenal_build.py` 重建（本次 2,308 卡 70s 级）。
+4. **插件 handler 必须吃 `**kwargs`**。Hermes 调工具时会塞 `task_id`，签名写死 `def handle(name, section="", max_chars=30000)` 就 `TypeError: handle() got an unexpected keyword argument 'task_id'`，**整条备用通道对全部卡都废**，而且只在真调时才暴露（单元内直接调是好的）。改法一行：`def handle(..., **kwargs)`。改完进程内带 `task_id` 自测，**运行中的网关要重启才生效**（`discover_plugins` 不热加载）。
+
+口径：回答这类问题给「通道 × 实测值」表 + 一句结论（现在调得到 / 哪条待重启），别只说「能调」。明细见 `references/new-card-callability-4channels-20261101.md`。
+
 ## 吸收闭环清单（缺一项别宣布「闭环」）
 
 1. 卡落位（新卡 / patch / references）

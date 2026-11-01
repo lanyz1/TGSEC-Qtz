@@ -280,3 +280,10 @@ Want to relay NTLM authentication
     ├── Try cross-protocol (SMB → LDAP)
     └── Try WebDAV coercion (avoids SMB signing)
 ```
+
+## SMB 签名未强制 = 中继目标（2026-09 175.178.222.66 实战）
+- `nmap --script smb2-security-mode` → `message signing enabled but not required` 即中继靶
+- Windows Server 2012 R2 管理面公网暴露（RDP/WinRM/SMB）+ 未强制签名 → 诱使目标机向攻击者认证
+- 强制认证三件套：`PetitPotam`、`PrinterBug`（spoolsv）、`DFSCoerce` 的 `MS-DFSNM`
+- 拿到 NetNTLMv2 后：中继到同网段其它 SMB/WinRM（不能中继回本机），或离线爆破
+- 判据：`smb2-security-mode` 显示 not required + 触发后 Responder 收到 challenge

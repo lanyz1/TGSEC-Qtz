@@ -44,3 +44,8 @@ For token cryptography and JWT header abuse, also load:
 - CORS or cross-origin token exposure: [cors cross origin misconfiguration](../cors-cross-origin-misconfiguration/SKILL.md)
 - XML federation or enterprise SSO: [saml sso assertion attacks](../saml-sso-assertion-attacks/SKILL.md)
 - CSRF-heavy login or binding bugs: [csrf cross site request forgery](../csrf-cross-site-request-forgery/SKILL.md)
+## 固定 OAuth state → 微信绑定 CSRF（2026-09 乐彩网 实战）
+- `state` 由前端硬编码常量（如 `state=wx_login`），服务端不校验与会话绑定 → 攻击者用自己的授权码构造回调链接，诱导目标点击 → 目标账号被绑到攻击者微信
+- 判据：两次授权请求 state 相同且服务端不校验
+- 放大：绑定后攻击者微信可直接登录目标账号（无需密码）
+- 修复视角：state 随机 + 会话绑定 + 一次性

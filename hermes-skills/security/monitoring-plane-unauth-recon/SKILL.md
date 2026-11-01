@@ -82,3 +82,14 @@ tags: [grafana, prometheus, 监控面, 默认口令, 弱口令, grafana默认口
 ## 2026-10 Prometheus / Grafana 增量
 - **Prometheus 3.15.0**: `remote_write` 的 google_iam/azuread 跨域重定向仍带 Bearer（凭据泄露）；`http_sd` 的 `__unix_socket__` 未净化 Dial（SSRF）。
 - **Grafana 13.2.3**: Git Sync URLValidator 只在 admission 做 DNS（重绑定绕过）；SignUpStep2 无邀请码即加入 pending org（邀请接管）。
+
+## Grafana Helm 默认口令 + Loki 单租户（2026-10 te-k8s 实锤）
+- `admin:prom-operator`（chart 默认）直接进 → `/api/datasources` 拿 Loki uid → proxy 查全部 namespace 日志
+- `auth_enabled: false` 时任何 `X-Scope-OrgID` 都能读；改密**不吊销**既有 session
+- 日志明文打印 S3 AK/SK、TG Bot Token、SOCKS5 账密 → 见 `log-endpoint-secret-harvest`
+
+## 缓存监控 = 会话与密钥金矿（2026-09 taskking 实战）
+- 后台「缓存监控」页开 Redis 全命名空间 → 直接读到 14 个在线会话令牌 + 全部配置密钥明文
+- 找法：`/monitor/cache`、`/system/cache`、`/admin/cache`、RedisInsight/Another Redis Desktop
+- Redis 里重点 key：`login_tokens:*`、`session:*`、`*:token`、`sys_config`
+- 判据：`KEYS *` 或监控页能列出业务 key（不是空白 demo）

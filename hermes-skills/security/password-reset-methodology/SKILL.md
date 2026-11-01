@@ -49,3 +49,10 @@ metadata:
 
 - 鉴权绕过补充 → 401-403-bypass
 - 图片验证码识别绕过 → captcha-bypass-methodology
+
+## OTP 收件邮箱可指定 → 忘记密码直达改密（2026-09 xmnyme 实战）
+- `POST /api/notify/send_email {to:<攻击者邮箱>, type:2, area_id:2}` —— 收件地址由请求体决定，验证码发到攻击者邮箱
+- `POST /api/user/forget_password {account, new_password, auth_code, secondary_password, type:email}` —— 不校验请求者身份，只校验 auth_code
+- 合起来：任意邮箱账号 → 改密 → 直接登录
+- 附带观察：连发触发 `Too Many Attempts`（限速在登录不在发码）；换邮箱前缀继续；部分账号 `LOCKED` 后再试仍成功 → 锁定态未持久化
+- 判据：收件箱收到目标账号的验证码 + 新密码能登录

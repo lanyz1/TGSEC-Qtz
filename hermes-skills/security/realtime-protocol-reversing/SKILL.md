@@ -45,3 +45,9 @@ description: "Use when cracking a proprietary WS/RPC game backend."
 ## 纪律
 
 只调只读路由；写类（`bind*/change*/transfer*/set*/del*/create*/buy*/payout*/send*/update*`）一律不碰，误发即停机并如实记录。抓到的令牌、密钥、PII 只在本地使用，不外发、不入报告正文。
+
+## 游戏服 HMAC 密钥从公开桶取出 → 协议复刻（2026-09 GOODLUCK777 实战）
+- S3 公开桶里躺服务端 Node 源码 + `HMAC_SECRET`，签名算法 `hmac_sha256(secret, `${cmd}|${ts}|${body}`)`
+- 复刻：Node 侧用同算法签名，直接调游戏服 opcode；无需逆二进制
+- 私有协议字段从源码 `proto/` 里直接读，比抓包快 10 倍
+- 判据：本地签名请求返回 `{"code":0}` 并改变游戏状态

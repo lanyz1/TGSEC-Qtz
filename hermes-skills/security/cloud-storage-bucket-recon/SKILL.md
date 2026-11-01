@@ -83,3 +83,10 @@ App 的 `/v1/blob/qiniu`（或同类 upload-token 端点）即使返回**服务�
 - `references/xcard-oss-case-20261019.md` — XCard/bitcoinscard 7 桶案例：object-public/List-403、dev 桶空、region mismatch。
 - `scripts/oss_bucket_classify.py` — 输入桶名列表，自动探 region/列目录/随机 key 分类。
 - `references/upload-token-cdn-content-type-host.md` — 上传 token 控 Content-Type → 可信域 JS/HTML 宿主（Qiniu 实证）；S3 桶三态/ACL 判读。
+
+## 桶里最常见三类高价值物（2026-09 实战）
+- **`.git` 目录**：`/.git/config`、`/.git/HEAD` 可读 → 用 `git-dumper` 拉全量源码（含 `.env`）
+- **生产 APK/IPA**：`app-release.apk` 233MB 级，含硬编码密钥与后端域名
+- **源码包**：`dist.zip`、`source.zip`、`backup.sql`
+- 判定顺序：`GET /?list-type=2`（S3）→ `?prefix=` 分页 → 已知 key 直取；GCS 用 `storage.googleapis.com/<bucket>?prefix=`
+- 交付：对象数、总大小、命中文件名（不下载全量业务数据）

@@ -112,3 +112,9 @@ metadata:
 - jar 是 classfile 70(Java 26)的 HunterLauncher 只走 batch Main 的 jar 主类 JDK17 即可
 - 全堆 String 导出会爆磁盘 → 不加 export-strings
 - actuator heapdump 端点通常需登录或限 IP;下堆前先确认授权范围
+
+## 82MB heapdump 直出 + 分片拖取（2026-09 A88BG 实战）
+- `/actuator/heapdump` 返回 `application/octet-stream`，`Content-Length: 82487656`，支持 `Range` 206 分片
+- 拖回后 `jhat`/`MAT` 找 `UsernamePasswordAuthenticationToken` → 明文口令；再搜 `nacos`/`redis`/`token`/`balance`
+- 同一目标业务域 `/api/actuator/**` 13 端点同时未鉴权 → 双域确认
+- 判据：文件头 `JAVA PROFILE 1.0.2`

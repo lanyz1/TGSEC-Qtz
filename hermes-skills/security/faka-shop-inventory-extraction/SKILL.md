@@ -62,3 +62,9 @@ See `references/api-surfaces-and-gates.md` for the client crypto, endpoint table
 - **Trade-number randomness** (3.1.1: 3 random + ymdHis + 3 random; 5.x: `9`+YYMMDD+HHMMSS+11 random) makes order enumeration and secret-oracle sweeps infeasible. Do not build them.
 - **Admin paths are the wall**: 3.1.1 Entrance plugin (`?s=<random>` sets a session flag; gate text "没有使用正确入口"), 5.x admin absent from the nginx whitelist even though `/language/pack` proves the admin bundle ships. Operator-set random strings — brand-name dictionaries are wasted requests.
 - Payment callbacks are signed (Epay md5 key, BEpusdt merchant token, Alipay RSA) and gateway admin paths are install-random. Do not spend the session forging callbacks; document the gate instead.
+
+## 卡密隔离架构导致「有后台也提不到货」（2026-08 观海号铺 实战）
+- `admin123` 类弱口令进的是「商户后台」，卡密在另一套 `Business` 拦截器后面，按商户 ID 硬隔离
+- 拦截器判 `merchant_id + 上游供应商 token`，后台无该 token → 列表恒空
+- 破局两条：拿上游供应商会话（客服/对接群）或直接打供应商 API（常同 IP 另一端口）
+- 判据：订单表可见但 `card_key` 列为空/加密 → 属架构隔离，不是权限不足

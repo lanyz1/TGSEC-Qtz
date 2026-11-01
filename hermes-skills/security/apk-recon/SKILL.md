@@ -283,3 +283,9 @@ bash <package-root>/kali/scripts/bootstrap-reverse.sh 工具名 --start-services
 - [ ] 我是否在路由成功后读取了目标 skill 的 SKILL.md？
 - [ ] 路由未命中时，我是否提议了新增 skill 而非强行匹配？
 - [ ] 我是否基于 `tool-index` 使用了真实工具路径？
+
+## APK 内置自动入网 GRANT（2026-09 whh6666 实战）
+- 内置 `GRANT`/`enroll` 逻辑：装包即自动把设备注册进租户机群，等于把审计机挂进目标网络
+- 静态找：`SharedPreferences` 里的 `tenant`/`cluster` 常量、`enroll` 接口、证书 pin
+- 处置：只在隔离机装；装完立即看有没有产生注册请求（抓包或服务端日志）
+- 判据：APK 启动后服务端多出一台设备记录

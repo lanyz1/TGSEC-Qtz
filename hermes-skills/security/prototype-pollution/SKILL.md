@@ -262,3 +262,7 @@ ppfuzz -u "https://授权站/?param=FUZZ"
 - 手法：`docs/playbooks/测绘引擎原型链污染作业手法.md`
 - 工具：`python3 tools/ops/param_abuse_probe.py proto --help`
 - 长文：`docs/learning/shizhan-pack/skills/prototype-pollution/SKILL.md`
+
+## 沙箱原型链逃逸补充
+- 若能污染沙箱内 `Object.prototype` 且宿主用同一 realm（如 vm 直接跑）→ 污染 `shell`/`env`/`NODE_OPTIONS` 后触发 `child_process`
+- 与 `js-sandbox-escape-rce` 配合：污染 + constructor chain 双路

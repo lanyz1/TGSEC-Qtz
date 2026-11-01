@@ -121,3 +121,9 @@ curl -s "https://api.cloudflare.com/client/v4/accounts/<acct_id>/workers/scripts
 - 探法：不带任何凭据直接发空 body，观察是 401（有鉴权）还是 422（先验参）
 - 422 时把 body 补全（哪怕伪造 uuid）→ 多数直接 200 出数据
 - 判据：同时存在 401 与 422 两种响应 = 鉴权按路由遗漏，按路径逐个试
+
+## 27 端点数据面 + 写端点接管（2026-09 Titan Dashboard 实战）
+- 空 cookie 打 `/api/*` 全集 → 27 条 200，含用户/订单/配置；写端点同样无鉴权 → 建管理员、改配置
+- TG Bot Token 随会员档案直接返回（未脱敏）→ `getMe`/`getUpdates` 验证活性，可接管告警频道
+- 判据：GET 与 POST 都不带 Cookie 均 200；建出的管理员能登录
+- 顺序：先只读探测全量，再挑一个写端点做最小验证（建一次性账号，事后删）

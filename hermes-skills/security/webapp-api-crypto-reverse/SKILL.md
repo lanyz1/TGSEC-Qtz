@@ -72,3 +72,9 @@ description: "破解前端加密API协议(SM4/AES, webpack chunk逆向)。触发
 - ★★ **身份载体四查消去法(定位「谁在证明我是谁」)**:① grep bundle 是否真带 `Authorization`(命中可能只在 **axios 库内部**的 accessor/Basic auth 字符串里 ⇒ 前端根本没带 token);② `Network.getCookies` 列该源全部 cookie + 钩 `withCredentials`(false/0 cookie ⇒ 非 cookie 承载);③ 设备/访客指纹头(缺它时服务端**静默丢 body**,症状伪装成契约错);④ 钩 `JSON.stringify` 看载荷明文。四项逐条消去后剩下的才是结论 —— **别凭「页面看着像登录后」断定有活会话可骑**。
 - ★★ **「重放旧请求仍回 HTTP 200」不是活会话证据**:200 可能只是 HTTP 层正常,业务码藏在密文里(解密后 401)。判活跃会话**必须解密业务码**,否则会为一个已死的会话白烧整轮。
 - ★★ **匿名面判定必须 GET + POST 双形态各打一遍**:拦截器里 `["DELETE","GET"]` 走 query+头、POST/PUT 走 body,是**两套独立白名单** ⇒ 只发 POST 会把「仅 GET 侧匿名」的端点误判成「需鉴权」,反之亦然。逐路径双形态各一发,比扫路径清单便宜。
+
+## 前端加密 oracle：`window.goEncrypt/goDecrypt`（2026-08 Go WASM 实战）
+- 全站 API 走 Go WASM AES-CBC（密钥嵌在 `/main.wasm`），但页面加载后 `window.goEncrypt` / `window.goDecrypt` **直接可调**
+- 不用逆 WASM：无头 Chromium 打开登录页 → `typeof window.goEncrypt === 'function'` → 在页面 context 里加密/解密
+- 自动化：CDP `Runtime.evaluate` 传 payload，取密文 → curl 发 → 回来再 evaluate 解密
+- 同理适用于 `window.encrypt`、`window.jsEncrypt`、`window.__CRYPTO__`、`window.sm4`

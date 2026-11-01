@@ -301,3 +301,11 @@ Targeting AD CS
 └── Already CA admin?
     └── Golden certificate for persistence (§11)
 ```
+
+## 12. 2026-10 新增：CVE-2025-27740 SKI 注入公开 PoC
+
+补丁前企业 CA 采信 CSR 自带 `SubjectKeyIdentifier` 而非按公钥重算；SKI 属 2022 Certifried 硬化后的强映射（`altSecurityIdentities: X509:<SKI>…`）。低权域用户提交「受害者 SKI + 自己公钥」的 client-auth CSR → CA 签发你的私钥 / 受害者的 SKI → 走 Schannel 映射的服务（IIS、WinRM-HTTPS）把你当受害者认证。
+
+- 脆弱样本 Server 2025 GA `26100.1742`（`certsrv.exe 10.0.26100.1591`）；修复 KB5055523 / build `26100.3775`；CVSS 8.8。
+- 公开 PoC：`Dannners/CVE-2025-27740_POC`（`poc_cve_2025_27740.py`，2026-10 放出）；PKINIT 路径有额外限制，Schannel 路径直通。
+- 检查：`certipy find -u <u>@<d> -p <p> -dc-ip <ip> -vulnerable` 看哪些模板允许 client auth 且带 SKI 映射。

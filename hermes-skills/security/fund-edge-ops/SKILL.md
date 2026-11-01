@@ -98,3 +98,14 @@ python3 tools/ops/object_matrix.py check --case <案卷> --strict
 - 手法：`docs/playbooks/会员资金面边缘越权与状态机手法.md`
 - 工具：`python3 tools/ops/fund_edge_ops_probe.py --help`
 - 矩阵：`测绘/object_matrix.md` · `object_matrix.py check --strict`
+
+## 内部钱包对接 API 未授权（2026-10 B8Casino 实锤）
+- `/openapi.json` 230 路由零鉴权 → `/transfer/deposit`、`/transfer/withdraw-all`、`/game/launch-url` 免密进游戏
+- 双账本判定（游戏钱包 ≠ 现金钱包），`/diag/egress` 泄出口白名单
+- 细节见 `internal-wallet-transfer-unauth`
+
+## 红包 handsel + 余额写 + 充值地址改写（2026-09 osaka web3 实战）
+- 管理 API `P0 BALANCE WRITE` / `P0 HANDSEL` 均无二次校验：直接改余额、发红包
+- 展示层充值地址被改写后，用户充值进攻击者地址（服务端不校验地址归属）
+- 提现队列 `pending withdraws` 可读可改状态
+- 判据：写 1 分钱自测 + 读回余额一致；红包发出后到账

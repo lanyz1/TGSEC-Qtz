@@ -178,3 +178,15 @@ curl -s -D- --max-time 15 -H "Host: <host>" "http://<IP>/"
 - `references/vendor-product-identification.md` — 黑盒后台 → 认商业产品 → 厂商/卖家：可直接跑的命令（TG 频道预览、GitHub 仓库搜索、中文搜索选路）与源码到手后看什么
 - `references/credential-attack-orchestration.md` — 凭据面编排：开工前三问（密码认证是否开 / 版本 CVE / 字典路径）、多出口 IP 轮转、paramiko 判别式 SSH 爆破 vs hydra 监控坑、同宿主 CPU 竞争、进程自杀与回报口径
 - `references/database-backup-harvest.md` — 「完整数据库」的四类落点（定时备份桶 / 云盘快照 / 托管 DB 快照 / CSI+etcd）：备份变量族、桶前缀与批次枚举、dump 文件布局与还原顺序、**Web DB 管理器(DBX)实时通道**、**dumpInstance 还原三规矩**、**「这是最新的库吗」取证模板**、覆盖率口径
+
+## 运营方前端账号 + 在线会话文件（2026-09 Lucky162 实战）
+- 运营方后台 `ly_users` 表是「人」的入口；更重要的是 server 上的 **session 文件实时可读**（`/var/lib/php/sessions/sess_*`）
+- 读当前在线运营者的 session → 直接冒用其后台会话（不用破密码）
+- 同源兄弟站判定：`preexpert.top` 家族同一 origin/同一套代码 → 一次拿下多品牌
+- 判据：session 文件 mtime 在最近 10 分钟 + 对应 `ly_users` 在线状态
+
+## Discuz authcode 解密 + 会话文件（2026-09 Lucky162 实战）
+- 运营方自研站用 Discuz `authcode` 加密 cookie，密钥硬编码在 `application/common.php`：`KEY='AC_KEY'`
+- 解密脚本：`authcode($str,'DECODE','AC_KEY')` → 拿到 `uid/username` → 直接伪造登录态
+- 服务器上 `/var/lib/php/sessions/sess_*` 实时可读，配合 `ly_users` 表定位在线运营者
+- 判据：解密出的 uid 与 `ly_users` 匹配 + 会话文件 mtime 在 10 分钟内

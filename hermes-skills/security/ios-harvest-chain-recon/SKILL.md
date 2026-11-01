@@ -68,3 +68,10 @@ description: >-
 - 偏移查表：`rce_offsets[device_model]`；`slide = globalFuncParseFloat - offsets.JavaScriptCore__globalFuncParse`
 - 成功标志：`Finished stage2 prims succesfully, rce done`；机型白名单 chipset = A15/A16/A17 Pro
 - 舰队规模视图 / iOS 26 模块族（rce_worker_26·kernel_priv_26·pe_main）→ 见 `darksword-coruna-c2` 课 10-12 增补段
+
+## 企业签恶意 IPA 静态拆解（2026-09 kylin v1.2.0 实战）
+- 壳名伪装 `worldpay.app`，Bundle ID 冒充系统服务 `com.apple.mobile.MobileHouseArrest`
+- IPA 里硬链 4 枚恶意 dylib：`libappcore.dylib`（iOS 12–15.2 八策略内核 exploit）+ Keychain 全机解密 + Documents ZIP 外带
+- 静态判定：`otool -L` 看非系统 dylib、`strings` 找 C2 域名/`/var/mobile` 路径、`Info.plist` 看企业签描述文件
+- 硬约束：**不要在本机安装/运行**（内嵌内核 exploit）
+- 同源下载链：`mduyn.*`/`mdzin.*` 通用入口 + CloudFront 备用

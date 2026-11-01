@@ -34,3 +34,9 @@ python3 tools/ops/ip_whitelist_bypass.py --help
 源站只露 CF、直连要带 Host/XFF 的 **C2 零信任控制台** 走 `c2-zero-trust-console` · `c2_zt_probe.py --origin-ip`，本卡只负责信任头把 403 打成 200。
 
 真源：`docs/playbooks/信任IP头旁路手法.md`
+
+## 未鉴权资金端点 + 伪造内网来源头 + 状态码 oracle（2026-09 AmWager 实战）
+- 三个 Affiliate 端点无鉴权，但要求「内网来源」；伪造 `X-Forwarded-For: 10.x/172.16.x` 或 `X-Real-IP` 即过
+- **状态码即枚举 oracle**：存在/不存在/被锁返回不同码（200/404/423），无需读响应体
+- 配 PIN 爆破：4-6 位纯数字，节流按状态码判定，别按 body
+- 判据：伪造头前后状态码差分；用自己的号验证（推荐路径），只做验证不做出金

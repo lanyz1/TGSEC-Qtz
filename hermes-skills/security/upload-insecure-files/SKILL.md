@@ -302,3 +302,9 @@ shell.php\x0a     → Bypasses regex but Apache still executes as PHP
 - 16. CONTENT-TYPE VALIDATION BYPASS
 
 加载：`skill_view(name='upload-insecure-files', file_path='references/full.md')`
+
+## 后台更新组件 ZIP 解压重部署（2026-09 实战）
+- `aiz-uploader`（若依生态文件上传组件）+ `/update` 解压接口 → 传 ZIP → 解到 web 根 → 覆盖 JSP/PHP 或改配置后重启即执行
+- 判据：`/update` 返回 `{"code":0}` 且目标路径出现新文件（用唯一文件名验证）
+- 变体：`/common/upload` + `/common/download/resource?resource=` 组合读写；`/profile/upload` 覆盖
+- 落地前先算好回滚（备份原文件），覆盖式写入不可逆

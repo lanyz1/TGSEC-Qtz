@@ -205,3 +205,14 @@ for i, obj in enumerate(oss2.ObjectIteratorV2(b, max_keys=1000)):
 - 关联
 
 加载：`skill_view(name='object-storage-takeover-mining', file_path='references/full.md')`
+
+## 一把 AK 的权限边界判定（2026-09 yzitc 实战）
+- 先 `GetCallerIdentity`：返回 `acs:ram::<uid>:root` = **主账号根钥**（不是 OSS 子账号），权限面最大
+- 同一把钥对多个桶/网盘 `uploads/` **读/写/删**都成立：只写 marker 验证，随后删除
+- 列举：`ossutil ls oss://<bucket> -s`；对象数/总量写进报告口径
+- 根钥到手后顺着 `RAM` 列表看有没有别的子号（常给运维/CI）
+
+## 预发环境裸奔 + 回调伪造入账（2026-09 GOODLUCK777 实战）
+- STG 预发域名无鉴权注册 + 支付回调无签名 → 自造回调入账
+- 未授权全量封禁库（95,824 条）说明「封禁表」也常是独立服务，别只盯主 API
+- 前端硬编码支付 AES 密钥 + 第三方 OAuth secret → 直接构造合法回调密文

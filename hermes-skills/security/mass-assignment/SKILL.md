@@ -294,3 +294,9 @@ for fields in INJECT_FIELDS:
 - 服务端若把未传字段置 null/默认值 = 存在“整对象覆盖”，可借此清空 admin email / 改 role / 重置 2FA
 - 反之未传字段保留 = 部分更新，只能靠 `role`/`isAdmin` 类字段直接提权
 - 配合 `PATCH`/`PUT` 与 `POST` 分别试：路由层白名单常只写给 POST
+
+## 图床 LskyPro 注册 `is_admin=1`（2026-09 yzitc 实战）
+- `POST /register` 注册体里加 `is_admin=1`（或 `role=admin`、`group_id=1`）→ 直接建出超管账号
+- 进后台后系统设置页明文给 OSS/COS `accessKey/secret`，一把 AK 打通网盘读写删
+- 判据：注册后 `/user` 或后台首页显示管理员菜单；`SELECT is_admin` 为 1
+- 通用：LskyPro 1.6.x、Chevereto、Cloudreve 等自建图床/网盘的注册字段

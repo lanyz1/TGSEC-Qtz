@@ -125,3 +125,9 @@ POST /api/v1/user/forgot/verify {
 
 手法：`docs/playbooks/任意验证码重置与无旧密提现手法.md`。  
 下面 §1–5 只在「code 真校验且无限重试」时才走。
+
+## 提款密码无原密码覆盖 + MD5 哈希泄露（2026-09 777VVIP 实战）
+- `POST /api/user/withdrawPwd` 只要新密码、不要旧密码 → 会话到手即可改提款密
+- 用户表把 `password` 以裸 MD5 下发给前端/客服接口 → 直接碰撞常见口令
+- `sessionToken` 全量下发（419 条）→ 逐条复验即接管
+- 判据：改密后立即用新提款密发起提现预校验（不落单）

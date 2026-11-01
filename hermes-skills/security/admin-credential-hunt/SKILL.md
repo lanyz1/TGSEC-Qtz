@@ -176,3 +176,9 @@ python3 tools/ops/object_matrix.py check --case <案卷> --strict
 - 成功特征：303 Location 指向首页/菜单页；失败：200 回登录页并带错误文案
 - 前端 `login.do` / `adminLogin.do` / `system/login` 三路径都试；带验证码的先抓 `/captcha.jpg` 看是否固定值
 - 弱口令优先：`admin/admin`、`admin/123456`、`system/system`、`manager/manager`
+
+## 默认口令 + 验证码「不校验」（2026-09 taskking 实战）
+- `admin/admin123` 直接进，登录页有验证码但**服务端不校验**（随便填/空着都过）
+- 判据：验证码填 `0000` 或空 → 仍返回 token
+- 配套：未授权 OpenAPI 328 路径、`front/{key}` 配置读取、KYC 证件照直链下载
+- 顺序：先试默认口令 + 验证码空过，再谈爆破（省时间且不留爆破日志）

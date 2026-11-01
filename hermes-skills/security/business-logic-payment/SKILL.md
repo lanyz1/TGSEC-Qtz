@@ -409,3 +409,11 @@ GROUP BY reference HAVING COUNT(*) > 1;
 - 网关按**金额**匹配订单并自动回调发货 → 蹲单截获他人付款（覆盖两网关四站）
 - 配套游客零鉴权下单做挂单面：下单→拿同额订单→等他人付款→自动发货给自己
 - 钱包 Bot 无鉴权 webhook：`/api/telegram/webhook` 受用户级指令，改提现密码/绑地址/发起提现均不校验旧凭证
+
+## 支付回调签名弱类型（2026-10 joinplus 实锤）
+- `md5($x) != $sign` + body 里 `sign: true` → 校验恒过；配 `X-HTTP-Method-Override: GET` 命中 GET 通知路由
+- 完整链见 `dujiaoka-yipay-notify-weaktype`
+
+## 余额/库存计费绕过（2026-09 gmail168 实战）
+- Cookie-Store 类「零余额出库」：下单走 A 接口校验余额，出库走 B 接口不校验 → 直接出库
+- 判据：两个接口对同一订单返回不同余额语义；库存减了但账没扣 = 命中
