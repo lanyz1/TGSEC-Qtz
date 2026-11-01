@@ -1,6 +1,7 @@
 # TGSEC-Qtzuu · 安全知识聚合库
 
-- 2026-10-23：**本机技能库全量入仓** — `hermes-skills/` **2,206 张卡 / 12,865 文件 / 153M**（启用 401 + 归档 1,805），`.gitignore` 解禁，`sync-hermes-skills.sh` 默认源即全量。同批：`ai-config/hermes/` 覆盖 MEMORY/USER + 新增 SOUL.md；发布前深度脱敏 **4,900+ 处**（邮箱 3,322 / 手机 834 / 凭据 724 / 身份证 32 / 云 AK 6 / hex 21 / Bearer 17 / 私钥块 3 / 自有 IP 13）。详见 [UPDATE-2026-10-23](docs/updates/UPDATE-2026-10-23.md)
+- 2026-11-01：**报告包蒸馏（127 篇）+ threatwire 情报卡 + 技能库 2,330** — `报告.zip` 330 文件 → 127 篇去重 → 2,474 finding 归 **29 技术族**：**17 张新卡 + 41 张老卡补 45 处**；`hermes-skills/` **2,206 → 2,330 张 / 13,024 文件 / 155 MB**；推前脱敏闸拦下 3 处明文。详见 [UPDATE-2026-11-01](docs/updates/UPDATE-2026-11-01.md)
+- 2026-10-23（上一轮）：**本机技能库全量入仓** — `hermes-skills/` **2,206 张卡 / 12,865 文件 / 153M**（启用 401 + 归档 1,805），`.gitignore` 解禁，`sync-hermes-skills.sh` 默认源即全量。同批：`ai-config/hermes/` 覆盖 MEMORY/USER + 新增 SOUL.md；发布前深度脱敏 **4,900+ 处**（邮箱 3,322 / 手机 834 / 凭据 724 / 身份证 32 / 云 AK 6 / hex 21 / Bearer 17 / 私钥块 3 / 自有 IP 13）。详见 [UPDATE-2026-10-23](docs/updates/UPDATE-2026-10-23.md)
 
 > **@TGSEC社区 · @TGSEC-Qtzuu 整理**  
 > 面向 **AI + 人** 的授权安全知识库：渗透测试、挖洞、红队方法论，按**攻击面**组织，可直接丢给 Grok Build / Claude / Cursor / Hermes / Codex 等使用。
@@ -10,13 +11,40 @@
 **👉 完全零基础：只看 [`START.md`](START.md)（3 步）**  
 **👉 AI 查「说了啥去哪个目录」：[`ROUTING.md`](ROUTING.md)**  
 **👉 全部主题地图：[`MASTER.md`](MASTER.md)**  
-**👉 本轮更新说明：见下方 §〇 本轮更新（2026-10-23）· 详情 [`UPDATE-2026-10-23.md`](docs/updates/UPDATE-2026-10-23.md)**
+**👉 本轮更新说明：见下方 §〇 本轮更新（2026-11-01）· 详情 [`UPDATE-2026-11-01.md`](docs/updates/UPDATE-2026-11-01.md)**
 
 ---
 
-## 〇、本轮更新了什么（2026-10-23）
+## 〇、本轮更新了什么（2026-11-01）
 
-### 技能库全量入仓：`hermes-skills/` 2,206 张
+### 报告包蒸馏：127 篇 → 17 张新卡 + 41 张老卡补 45 处
+
+`报告.zip` 展开 330 文件 / 12 MB（含两层嵌套包）→ 219 篇 md/txt → **按内容哈希去重 127 篇独立文档** → 2,474 条 finding **归 29 个技术族**，族族有落点：
+
+- **17 张新卡**：`java-tomcat-2026-10-cve-pack`（JNDIRealm 错口令 / SpEL 绕护栏 / HTTP2 错配）· `node-runtime-2026-10-cve-pack`（dns NUL 绕 SSRF / Brotli 越界写）· `dujiaoka-yipay-notify-weaktype`（弱类型回调 0 元购）· `internal-wallet-transfer-unauth`（230 路由零鉴权 + `launch-url` 拿 ssid 免密进游戏）· `log-endpoint-secret-harvest` · `kvm-vhost-csum-host-read`（PwnEscape 12B 越界）· `api-aggregator-upstream-cred-traversal` · `jdbc-malicious-mysql-file-read`（假 MySQL 回 `0xFB`）· `cognito-anon-pool-s3-takeover`（11 桶 / 23.5 万对象）· `yudao-oauth-token-captcha-bypass` · `fastadmin-filter-op-tenant-bypass`（跨商户 542,071 条）· `unauth-fixed-token-mint` · `login-scene-branch-bypass`（`scene=3` 免密分支）· `magic-link-token-reuse` · `unauth-sms-send-chain` · `js-sandbox-escape-rce` · `eth-rpc-debug-exposure`
+- **41 张老卡补 45 处**：Thymeleaf 3.1 文本内联绕 ACL · 同源上传 XSS · 1Panel 安全入口 · NTLM 中继（签名 not required）· Grafana/Loki 未授权 · 提款密码无旧密覆盖 · `roletype=player` 调管理接口 …
+- **9 篇不入卡**：纯凭据 / PII / 流水台账（`CREDS_LIVE` / `ROOT_ACCESS` / `LOGIN_ACCOUNTS` …）
+- 台账 `~/cases/rpt_in/CARDS.md`（120 行：127 篇逐组处置 + 17 卡明细 + 45 处补节来源）
+
+### threatwire 情报卡
+
+- `threatwire.tech`：119 CVE 页 + 114 文章 → 抓 45 篇 → **17 条原库无覆盖** → `threatwire-cve-briefs-2026-11`（143 行，含现成 PoC 表）；同批补 `cve-wave-2026-11` 指针、`active-directory-certificate-services` §12
+
+### 技能库 2,206 → 2,330 张
+
+| 指标 | 2026-10-23 | 2026-11-01 |
+|---|---|---|
+| `hermes-skills/` 卡数 | 2,206 | **2,330**（security 2,201） |
+| 文件 / 体积 | 12,865 / 153 MB | **13,024 / 155 MB** |
+| 启用 / 归档 | 401 / 1,805 | **525 / 1,805** |
+| 检索索引 `arsenal.db` | — | 2,328 条（enabled 554） |
+| 口语触发词 `triggers.json` | — | **49** 条 |
+
+### 推前脱敏闸拦下 3 处明文
+
+`pre-push` 首轮 **BLOCK**：`apk-redteam-pipeline` 的 AKIA 测试串改运行时拼接、`kk8-tma-*` 两卡的 `UMI_APP_API_SECRET_KEY` 打码、`national-strategy-scam-family-pentest` 的 MySQL 口令打码（本机库同文件同步改，防下次 sync 带回来）。详见 [`UPDATE-2026-11-01.md`](docs/updates/UPDATE-2026-11-01.md)
+
+### 上一轮（2026-10-23）：技能库全量入仓 `hermes-skills/` 2,206 张
 
 本机作战层（`~/.hermes/skills`）整棵镜像进仓，不再只留 15 张伞形：
 
@@ -56,11 +84,12 @@
 | 初学可从 `START.md` 进，熟手可从 `MASTER`/`domains` 深挖 | 只有黑盒脚本、没有说明 |
 | **文档 + 工具链入口 + PoC/字典/战役脚本**一体 | 「只能读 md、真跑全靠宿主瞎猜」 |
 
-**规模（以本机 `domains/` 实计，2026-09-10 融合后）：**
+**规模（以本机实计，2026-11-01）：**
 
 - **24** 个主题域
 - **约 23000+** 文件（`domains/` 正文；含 poc-catalog 全量；以 `find domains -type f | wc -l` 为准）
-- **14** 个伞形技能入口（`hermes-skills/` → 可 sync 到 Claude/Cursor/Hermes/…）
+- **2,330** 张技能卡（`hermes-skills/`，13,024 文件 / 155 MB；启用 525 + 归档 1,805）
+- **49** 条口语触发词 + `arsenal.db` 2,328 条检索索引（三通道：FTS / headings / body）
 - **80+** 工具清单（`scripts/tools-manifest.json` + `check-tools.sh` / `install-tools.sh`）
 
 > 旧文案里的「2879 / 3800+ / 5200+」是历史口径；**以本 README 与本地实计为准**。
@@ -300,6 +329,14 @@ bash scripts/install-tools.sh        # 按清单补工具
 
 ## 十、融合批次
 
+### 2026-11-01 · 报告包蒸馏（127 篇）+ threatwire 情报卡 + 技能库 2,330
+
+- `报告.zip` 330 文件 → 127 篇去重 → 2,474 finding 归 29 技术族：**17 张新卡 + 41 张老卡补 45 处**
+- threatwire 119 CVE 页 + 114 文章 → 45 篇抓取 → 17 条新内容 → `threatwire-cve-briefs-2026-11`
+- `hermes-skills/` **2,206 → 2,330**（13,024 文件 / 155 MB，启用 525 / 归档 1,805）；索引 2,328 / 触发词 49
+- 推前脱敏闸首轮 BLOCK 3 处明文（AKIA 测试串 / kk8 AES key / MySQL 口令），已打码并同步本机库
+- 详账：[`UPDATE-2026-11-01.md`](docs/updates/UPDATE-2026-11-01.md)
+
 ### 2026-10-23 · 技能库全量入仓 + 人格/记忆同步 + 深度脱敏
 
 - `hermes-skills/` **2,206 卡 / 12,865 文件 / 153 MB** 入仓（启用 401 / 归档 1,805），`.gitignore` 解禁
@@ -328,7 +365,7 @@ bash scripts/bootstrap.sh --force    # 或 sync-agent-skills / sync-hermes-skill
 bash scripts/apply-arsenal-20261022.sh   # 幂等；重建索引 + 跑门禁
 ```
 
-**更新说明文件：** `docs/updates/UPDATE-YYYY-MM-DD.md`（最新：[`UPDATE-2026-10-23.md`](docs/updates/UPDATE-2026-10-23.md)）。README 只保留**最近一次**更新摘要，历史见该目录与 `git log`。
+**更新说明文件：** `docs/updates/UPDATE-YYYY-MM-DD.md`（最新：[`UPDATE-2026-11-01.md`](docs/updates/UPDATE-2026-11-01.md)）。README 只保留**最近一次**更新摘要，历史见该目录与 `git log`。
 
 **旧版技能库怎么覆盖：** [`docs/UPGRADE-20261022-ARSENAL.md`](docs/UPGRADE-20261022-ARSENAL.md)（含手工步骤、验收清单、回滚、9 条坑）。
 
