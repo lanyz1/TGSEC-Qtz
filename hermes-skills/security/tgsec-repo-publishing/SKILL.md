@@ -44,6 +44,22 @@ description: "Use when 发布 TGSEC 仓库内容：案例课、情报层、或�
    - `git status --porcelain | wc -l`
    要求本地=远端、dirty=0、`scripts/reconcile_case_index.py` 报「文件↔索引零差」。
 
+### 只发布「技能库卡」的那条支线（不动 domains/case-lessons）
+
+主人说「提交到仓库吧」但本轮产物是**技能卡**（吸收报告包 / 情报源）时，走这条，别硬套 case-lesson 流程：
+
+1. **先算清本批新增与改动**，别凭记忆写 changelog：
+   ```bash
+   git show --diff-filter=A --name-only --format="" <commit> | grep '/SKILL.md$' | sed 's|.*/\([^/]*\)/SKILL.md|\1|' | tr '\n' ' '   # 新增卡名
+   git show --diff-filter=M --name-only --format="" <commit> | grep -c '/SKILL.md$'                                    # 改动计数
+   git show --stat <commit> | tail -2                                                                                 # 文件数 / +- 行
+   ```
+2. **同步方向**：本机 `~/.hermes/skills/**/SKILL.md` → 仓库 `hermes-skills/`（`scripts/sync-hermes-skills.sh` 或一次性 `repo_sync.py --apply`）；`git status --short hermes-skills | wc -l` 应等于「新增 + 改动」。
+3. **脱敏闸 → commit → push**：见下节「推前闸」9/10 条；BLOCK 时**先修再推**，修脱敏单独一个 commit。
+4. **内容级自证**：`git ls-tree -r --name-only origin/master | grep -E '<新卡1>|<新卡2>'` 命中 + `raw.githubusercontent.com` 抓 README 首条 + 新 `UPDATE-<date>.md` 返回 200。
+5. **别把编译产物塞进去**：`domains/**/exploit`、`*.o` 这类本地构建残留保持 untracked，交付时点一句「这些没提交」，别静默 `git add -A`。
+
+
 一键体检：`bash scripts/verify_publish.sh /root/TGSEC-Qtzuu` · 索引对账：`python3 scripts/reconcile_case_index.py /root/TGSEC-Qtzuu`（加 `--fix` 自动补行 + 按实际文件重算计数）
 
 ## 发布工具链/迁移包（不是案例课的那种发布）
@@ -193,9 +209,17 @@ public 仓也能满足「完整覆盖」，前提是**只推脱敏副本**，本
 5. **只换字面量、保留句式**：一律 `[REDACTED]`，字段名与技术点不动；改完对脚本类文件跑 `python3 -c "import ast;ast.parse(open(f).read())"` 验还能解析。
 6. **推前闸（一次装好、永久生效）**：`bash scripts/prepush-secret-gate.sh --install <repo>` → 装进 `.git/hooks/pre-push`，命中字面量/真私钥体/AKIA/ghp_/完整 xoxb/真 `sk-` 就 abort（4 秒跑完）；字面量表 `.git/secret-denylist.txt` **不入仓**。首版用 `xoxb-[0-9]` 会误伤「讲 token 格式的文档」，必须收紧成完整 token 形状。
 7. **检索栈必须同批入仓**：只搬卡不搬 `arsenal_build.py` / `skill_find.py` / `eval_core.json` → 新机器有卡但搜不出来（本轮 `arsenal/` 14 文件后补）。索引本体 `arsenal.db`(367MB)/`vuln.db`(15MB) 不入仓（GitHub 单文件 100MB 上限），README 给重建命令。
-8. **推完三证**：`git ls-remote origin master` 对 HEAD、`git ls-tree -r --name-only origin/master | grep '^hermes-skills/' | wc -l`、GitHub API 的 `size`/`pushed_at`。
+8. **推完三证**：`git ls-remote origin master` 对 HEAD、`git ls-tree -r --name-only origin/master | grep '^hermes-skills/' | wc -l`、GitHub API 的 `size`/`pushed_at`。再加一条**内容级**核对（比哈希实）：`curl -s https://raw.githubusercontent.com/<owner/repo>/master/README.md | sed -n '1,4p'` 首条已是本轮；新建的 `docs/updates/UPDATE-<date>.md` 用 `curl -s -o /dev/null -w '%{http_code}'` 必须 `200`。
+9. **闸要能单跑，别等 push 才试**：`cd <repo> && bash .git/hooks/pre-push </dev/null; echo "gate=$?"` —— commit 前后都能跑，4 秒出 `pre-push 脱敏闸 OK` / BLOCK。push 被拦时先跑它定位，别反复 push。
+10. **BLOCK 后按「假串也照改 + 两侧同改」闭环**（2026-11-01 实测一轮被拦 3 处）：
+   - **假测试串同样算命中**：`AKIA<16位>` 形状的示例 key（哪怕是人写的 `AKIA<16位占位>`）照样 abort。改法保住检测语义——`echo "$(printf 'AKIA%s' '1234567890ABCDEF')" | grep -qE 'AKIA[A-Z0-9]{16}'`，字面量消失、正则仍在。别直接删测试用例。
+   - **AES key / 口令改「指向取值路径」**：`UMI_APP_API_SECRET_KEY=[REDACTED-16位AES密钥]（同 key 亦作 iv；从 10243 配置块直取）`，比裸 `[REDACTED]` 保留更多可操作性。
+   - **两侧同改**：仓库副本改完必须改 `~/.hermes/skills/<同一相对路径>`，否则下次 `repo_sync`/`sync-hermes-skills.sh` 会把明文原样搬回仓库（本轮 4 文件 × 2 树）。反之仍禁止（脱敏副本不反向回灌本机）。
+   - **讲脱敏的更新说明自己是盲区**：写 `docs/updates/UPDATE-<date>.md` 时别把原值抄进表格当反例（本轮写成 `root/<真口令>` 又被拦一次），只写「MySQL `root` 口令明文 → `root/[REDACTED]`」。
+   - 改完跑一次单跑闸 + `grep -rn '<字面量>' hermes-skills/ | wc -l`，再 commit（修脱敏单独一个 commit，别 amend 吸收批）。
 
 实账（时间线、两轮扫描的真/假命中、23 文件 35 处清单）：`references/full-library-public-push-20261023.md`。
+闸拦截→修复→双写→复核全流程（3 处命中、4 文件 × 2 树、内容级验收）：`references/prepush-gate-block-recovery-20261101.md`。
 
 ## 闭环验收：`git clean` 不等于闭环
 
@@ -256,7 +280,14 @@ README 有**三处**会堆历史，每次发布一起收：
 - **同一句话被问第二、三遍 = 上一版答得太散**：用户连问「那到底让其他 AI 怎么同步更新啊」「那现在其他机器人 要怎么更新啊到底」，根因是我在给 A/B 设计说明。改法是给**一个整段可复制粘贴的提示词块**（判可见性→覆盖仓库→跑脚本→贴验收）+ 两行通过标准 + 可选的第二步，末尾一句「就这些」。要能直接转发，不要设计文档。
 - **portable 机器别硬判标题/正文词召回**：基线词取自全量库语料，15 卡小库的 IDF/词表完全不同，实测标题词/正文词只有 3/8；`ok < 75%` 只在 `tier == "full"` 时进 `probs`，portable 只写 `facts`。否则干净机器每次都被假红挡住（2026-10-22 实修，全量库回归仍 7/8）。
 - **库同步 ≠ 仓库同步**：worker 的 `~/.hermes/skills` 已经 2204 全绿，仓库 HEAD 却可能还停在两天前的 commit（实测两台都落后 4 个提交）。后果不是数字错，是**下次跨机操作调用的是旧版脚本/旧 `domains/`**。收尾必须对每台各跑一次 `git fetch -q origin && git reset --hard -q origin/master && echo "$(hostname) HEAD=$(git rev-parse --short HEAD) dirty=$(git status --porcelain|wc -l)"`，两台输出同一短哈希 + `dirty=0` 才算齐。（口令从本机既有脚本里提取给 `sshpass -e`，别手打、别落盘。）
-- **「简介改了吗」= 四处数字同源 + About 单列**：改卡数时 `README.md`、`START.md`（顶部更新 bullet + `规模体感` 那行虚数）、`docs/updates/UPDATE-<date>.md`、`docs/UPGRADE-<date>-*.md`（变更表 + 验收示例里的 `total/enabled`）四处都要动；只改 README 会被下一句追着问。仓库右上角 About 描述**改不了**（SSH deploy key 只能推代码，本机无 token/gh），交付时给一句可直接粘的描述文案，别装作已改。测量口径与实测值见 `references/doc-number-sync-and-one-command-import.md`。
+- **「简介/自述改了吗」= 8 处同源，不是 1 处**（2026-11-01 用户原话「自述那些没更新啊」，只改 README 必被追着问）。逐块清单，改卡数/吸收批时一次收干净：
+  - `README.md` **5 处**：① 顶部 bullet（新条目置顶，旧条目降为「（上一轮）」）② `## 〇、本轮更新了什么`（整段换本轮；旧内容降成 `### 上一轮（<date>）` 保留，不删）③ `## 一、这是什么` 的 **规模** 块（旧口径「14 个伞形技能入口」这类虚数要换成 `N 张技能卡 / M 文件 / x MB / 启用+归档 / 索引条数 / 触发词条数`）④ `## 十、融合批次`（本轮一条置顶）⑤ `## 十二、更新` 里的「最新：`UPDATE-<date>.md`」指针。
+  - `START.md` **3 处**：① 顶部 bullet ② `规模体感` 那行 ③ `**本轮更新（<date>）：**` 段（旧的降为 `**上一轮（<date>）：**`）。
+  - 旁证两个文件：`docs/updates/UPDATE-<date>.md`（新建，承载全部明细）、`docs/UPGRADE-<date>-*.md`（有则同步 `total/enabled` 示例）。
+  - 自检：`grep -n '2,\?2[0-9]\{2\}' README.md START.md` 只应剩历史段的旧数；`grep -n '2026-1[01]-' README.md` 顶部三段全是本轮日期。
+  - 只按「自述」二字改 `README.md` + `START.md` **两个文件**，别顺手动 `ROUTING.md` / `AGENTS.md` / `MASTER.md`（用户明确划过界）。
+  - 仓库右上角 About 描述**改不了**（SSH deploy key 只能推代码，本机无 token/gh），交付时给一句可直接粘的描述文案，别装作已改。
+  - 测量口径与实测值见 `references/doc-number-sync-and-one-command-import.md`；本轮 8 处逐条 diff：`references/selfdescription-sync-20261101.md`。
 - **会话临时物不进仓库根**：审计脚本、`*_run.log`、一次性的 `sync-*.sh` 用完就挪 `/root/audit-<date>/`。`git status` 一脏，用户直接一句「你怎么给我越改越乱了」；汇报前先 `git status --porcelain | wc -l` = 0。
 - **commit message 也是发布物**：本次把来源机真实 IP 写进提交信息，文件全干净、`git grep` 也查不出来（它只扫工作树），照样公开泄漏。提交信息里只写代号；改完 message 用 `git log -1 --format=%B | grep -E '<自有IP正则>'` 自查。
 - **引导标记会让每台机报 `dirty`**：`scripts/bootstrap.sh` 往仓库根写 `.tgsec-bootstrapped`，`.gitignore` 没这两行时 `git status` 永远是 `?? .tgsec-bootstrapped`，验收口径 `dirty=0` 直接不成立（一台实测就栽在这）。修法：`.gitignore` 加 `.tgsec-bootstrapped` / `.tgsec-bootstrapped.*`，各机 `fetch + reset --hard` 后 tracked 干净、untracked 被忽略即归零。
