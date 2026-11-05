@@ -274,6 +274,31 @@ curl --max-time 30 --connect-timeout 10 -sk "https://$TARGET/wp-json/gf/v2/forms
 curl --max-time 30 --connect-timeout 10 -sk "https://$TARGET/wp-json/litespeed/v1/token" 2>/dev/null
 ```
 
+## `eval()` 沙箱绕过：XOR 构造函数名（Cost Calculator Builder Pro ≤ 4.0.3，CVE-2026-14900，2026-11）
+
+未授权 RCE，CVSS 9.8，端点 `POST /wp-admin/admin-ajax.php`，`action=create_cc_order`。
+
+`js_to_php()` 把用户提交的公式直接送 `eval()`。防护只有一条正则：把**字母数字** token 替换成 `0`。**不删标点**——这就是全部突破口。
+
+```php
+// 想执行 passthru()，但直写会被打掉成 0(0)
+// 用单字符 XOR 拼函数名：'p'^'a' 之类，全部由标点/符号运算构成
+// 每个字符 -> 数字常量 XOR，拼成字符串再当函数名调用
+```
+
+**"数学中和器"（实测坑）**：函数返回值是 `null`，外层算术 `null * 5` 直接 500，服务端崩。解法是给表达式尾部追加 `&& 0` —— 强制整体求值为 `0`，算术正常结束，函数已经执行过了。
+
+**同类结构识别**：`eval()` / `assert()` / `create_function()` 前置只有「字符白名单替换」类过滤，且过滤目标是 `[a-zA-Z0-9]` 而不是「只允许数字与运算符」。判据：把 `phpinfo()` 写成 `0()` 能过 → 说明函数名字符被吃掉了，但拼接仍在 → XOR/位运算可重建。
+
+**同一战役的完整链（红队初始访问 → root）**：
+
+1. CVE-2026-14900 未授权 RCE（本卡）
+2. **CVE-2026-15962** Fluent Forms Pro PHP Object Injection → 提权
+3. **CVE-2026-6344** Fluent Forms Pro 任意文件读 → `wp-config.php` 拿 DB 凭据
+4. 后台 **主题编辑器**写 PHP → 持久 root RCE
+
+**判据顺序**：插件版本 → `admin-ajax.php` 的 `action=create_cc_order` 是否 200 → 页面里有没有 calculator 短代码。三者齐再上 payload，别盲打。
+
 ## Pitfalls
 
 - **REST namespace 200 ≠ plugin present.** Some themes and security plugins return 200 for all `/wp-json/` paths. Verify response content has actual plugin data (JSON with `id`, `name`, or `slug` fields).

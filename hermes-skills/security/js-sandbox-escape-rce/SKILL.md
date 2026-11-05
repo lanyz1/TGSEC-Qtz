@@ -24,6 +24,19 @@ description: >-
 5. `import('node:child_process')` 动态导入绕过 require 白名单
 6. 原型链污染 `Object.prototype.shell = 'node'; Object.prototype.env = {...}` 后打 `child_process` 调用点
 
+## vm2 是「授权边界」不是「隔离边界」（CVE-2026-100721，< 3.12.2）
+
+传统逃逸要绕 V8 隔离；vm2 后期版本真正的软肋是**名字/路径边界混淆**——allowlist 判错，包就直接在 **host context** 加载，顶层模块代码跑在沙箱包装之前，`child_process`、文件读、密钥全在射程内。
+
+两条同族：
+
+1. **包名子串匹配**（GHSA-c48m-32m9-vx93）：allowlist 写 `left-pad`，guest 请求 **`evil-left-pad`** 也过——判定用的是 `contains` 而不是完整包名边界。前提是该碰撞包在自定义 resolver 可达路径里。
+2. **解析路径前缀匹配**（`lib/resolver-compat.js`，**3.12.2 修**）：`context: 'host'` + 自定义 resolver 时，允许目录被记成**前缀正则**，不带路径分隔符/结尾边界。于是 guest 能 `require()` 一个**绝对路径的兄弟目录**——`.../node_modules/foo2/index.js` 在只 allowlist 了 `foo` 的情况下通过 `isPathAllowedForModule`，在 host 进程执行。
+
+**打法**：先探 resolver 配置（自定义 resolver 是必要条件），再枚举 allowlist 隔壁的兄弟包名 / 相邻目录。判据不是"能不能出沙箱"，是"**包名能不能撞上**"。
+
+**版本线**：`< 3.12.2` 全中；同族名字碰撞修复更早落了一部分（3.11.x）。看 `node_modules/vm2/package.json` 的 version，别猜。
+
 ## 落地
 - 逃逸到 `process` 后：`process.mainModule.require('child_process').execSync('id')`
 - 无回显时写文件到可读目录（`/tmp`、public/）再用 HTTP 读回
