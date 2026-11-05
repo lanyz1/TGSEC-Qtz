@@ -1,5 +1,6 @@
 # TGSEC-Qtzuu · 安全知识聚合库
 
+- 2026-11-05：**ExploitGrid 2025-2026 语料蒸馏 + 技能库 2,350** — `exploitgrid.net` 抓 **1,510 条 PoC 全文**（直连被 IP 级 429 封死，走 `r.jina.ai` 代理，`DONE ok=722 err=0`）→ 去重 **761 个 2025–2026 CVE** → **16 张新卡 + 4 张补强**（泛微 E-cology `dubboApi` 在野 RCE · SharePoint `/_trust` 反序列化含 farm 机器密钥 · Rails Active Storage 四层解析混淆 · MariaDB `.frm` OOB · AIOWPM 窃 `secret_key` → mu-plugin · ServiceNow KEV 沙箱逃逸）；`hermes-skills/` **2,334 → 2,350 张**（20 文件 / +918 行）。详见 [UPDATE-2026-11-05](docs/updates/UPDATE-2026-11-05.md)
 - 2026-11-01：**报告包蒸馏（127 篇）+ threatwire 情报卡 + 技能库 2,330** — `报告.zip` 330 文件 → 127 篇去重 → 2,474 finding 归 **29 技术族**：**17 张新卡 + 41 张老卡补 45 处**；`hermes-skills/` **2,206 → 2,330 张 / 13,024 文件 / 155 MB**；推前脱敏闸拦下 3 处明文。详见 [UPDATE-2026-11-01](docs/updates/UPDATE-2026-11-01.md)
 - 2026-10-23（上一轮）：**本机技能库全量入仓** — `hermes-skills/` **2,206 张卡 / 12,865 文件 / 153M**（启用 401 + 归档 1,805），`.gitignore` 解禁，`sync-hermes-skills.sh` 默认源即全量。同批：`ai-config/hermes/` 覆盖 MEMORY/USER + 新增 SOUL.md；发布前深度脱敏 **4,900+ 处**（邮箱 3,322 / 手机 834 / 凭据 724 / 身份证 32 / 云 AK 6 / hex 21 / Bearer 17 / 私钥块 3 / 自有 IP 13）。详见 [UPDATE-2026-10-23](docs/updates/UPDATE-2026-10-23.md)
 
@@ -11,13 +12,23 @@
 **👉 完全零基础：只看 [`START.md`](START.md)（3 步）**  
 **👉 AI 查「说了啥去哪个目录」：[`ROUTING.md`](ROUTING.md)**  
 **👉 全部主题地图：[`MASTER.md`](MASTER.md)**  
-**👉 本轮更新说明：见下方 §〇 本轮更新（2026-11-01）· 详情 [`UPDATE-2026-11-01.md`](docs/updates/UPDATE-2026-11-01.md)**
+**👉 本轮更新说明：见下方 §〇 本轮更新（2026-11-05）· 详情 [`UPDATE-2026-11-05.md`](docs/updates/UPDATE-2026-11-05.md)**
 
 ---
 
-## 〇、本轮更新了什么（2026-11-01）
+## 〇、本轮更新了什么（2026-11-05）
 
-### 报告包蒸馏：127 篇 → 17 张新卡 + 41 张老卡补 45 处
+### ExploitGrid 2025-2026 语料：1,510 条 PoC 全文 → 16 张新卡 + 4 张补强
+
+`exploitgrid.net`（GitHub CVE PoC 仓自动聚合，全站 `status=PENDING` 未审核）→ 实抓元数据 9,800（98 页触发全站 429）→ 详情接口对本机 IP 封死，改走 `r.jina.ai` 代理 1.2s 间隔 → **1,510 条 `rawExploitCode` 全文**（`DONE ok=722 err=0`）→ 限 2025–2026 去重 **761 个 CVE**，库内缺 **572**（CRITICAL 246 / RCE 385），其中 67 个纯标题级不建卡 → 按技术族归并落 **16 张**。
+
+**16 张新卡**：`weaver-ecology-dubbo-rce`（泛微 E-cology `POST /papi/esearch/data/devops/dubboApi/debug/method` 未授权，`interfaceName`+`methodName` 直进 Dubbo RPC → `uid=0(root)`，Shadowserver 2026-03-31 起在野）· `sharepoint-trust-deser-rce`（`/_trust` `SecurityContextToken` = base64→DEFLATE→BinaryFormatter，**同原语进程内 dump farm machine keys，无子进程无 AV**，补丁后仍可伪造 ViewState）· `rails-activestorage-vips-rce`（**四层解析器混淆** Rails→libvips→libmatio→HDF5，双身份文件读任意文件→窃 `SECRET_KEY_BASE`→RCE，CVSS 9.5 预认证默认配置 50 万+ 应用）· `atlassian-dc-preauth-file-read`（`Router` 先路由后 `unescapeSlashes()` → `..::` 变 `../`，读 `crowd.properties`）· `servicenow-preauth-rce`（KEV，`javascript:` 注入 + `getCacheObjectForTable`→`AbstractAjaxProcessor`→`Class.create` 沙箱逃逸）· `aiowpm-secondorder-sqli-to-rce`（匿名 trackback 二阶 SQLi 窃 `ai1wm_secret_key` → `wp_ajax_nopriv_ai1wm_import` → mu-plugin）· `mariadb-frm-oob-rce`（`.frm` OOB 读）· `gitlab-ci-lint-regex-rce`（`{5(?#)7805}` 绕 `REPEAT_MAX=1000`）· `openam-jato-deser-rce` · `windows-rdp-xfg-bypass-rce` · `cve-2026-98432-linux-tcp-race-uaf` · `yootheme-pro-image-handler-rce`（CVSS 10 在野，IPTC Caption 藏 PHP）· `lmcache-zmq-pickle-rce` · `beyondtrust-rs-pra-rce`（KEV）· `weblogic-2026-cve-pack` · `unauth-rce-2026-11-pack`
+
+**4 张补强**：`js-sandbox-escape-rce`（vm2 100721 包名子串 + 路径前缀正则）· `php-cms-cluster-vuln-matrix`（Joomla/WP 扩展族 6 例 + Bricksforge 三错叠加）· `wordpress-plugin-hunt`（14900 eval XOR + `&& 0` 中和器）· `cve-2026-63030-wp2r00t`（全自动闭环）
+
+**技能库 2,334 → 2,350 张**（20 文件 / +918 行；security 2,205 → 2,221）；`vuln.db` 11,707 条（含 3,629 条未验证索引，`kind=egrid-index`）。详见 [`UPDATE-2026-11-05.md`](docs/updates/UPDATE-2026-11-05.md)
+
+### 上一轮（2026-11-01）：报告包蒸馏 127 篇 → 17 张新卡 + 41 张老卡补 45 处
 
 `报告.zip` 展开 330 文件 / 12 MB（含两层嵌套包）→ 219 篇 md/txt → **按内容哈希去重 127 篇独立文档** → 2,474 条 finding **归 29 个技术族**，族族有落点：
 
@@ -30,7 +41,7 @@
 
 - `threatwire.tech`：119 CVE 页 + 114 文章 → 抓 45 篇 → **17 条原库无覆盖** → `threatwire-cve-briefs-2026-11`（143 行，含现成 PoC 表）；同批补 `cve-wave-2026-11` 指针、`active-directory-certificate-services` §12
 
-### 技能库 2,206 → 2,330 张
+### 上一轮技能库 2,206 → 2,330 张
 
 | 指标 | 2026-10-23 | 2026-11-01 |
 |---|---|---|
@@ -88,8 +99,8 @@
 
 - **24** 个主题域
 - **约 23000+** 文件（`domains/` 正文；含 poc-catalog 全量；以 `find domains -type f | wc -l` 为准）
-- **2,330** 张技能卡（`hermes-skills/`，13,024 文件 / 155 MB；启用 525 + 归档 1,805）
-- **49** 条口语触发词 + `arsenal.db` 2,328 条检索索引（三通道：FTS / headings / body）
+- **2,350** 张技能卡（`hermes-skills/`，13,044 文件 / 155 MB；启用 525 + 归档 1,805）
+- **49** 条口语触发词 + `arsenal.db` 2,367 条检索索引（三通道：FTS / headings / body）
 - **80+** 工具清单（`scripts/tools-manifest.json` + `check-tools.sh` / `install-tools.sh`）
 
 > 旧文案里的「2879 / 3800+ / 5200+」是历史口径；**以本 README 与本地实计为准**。

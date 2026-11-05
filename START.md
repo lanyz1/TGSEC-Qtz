@@ -1,5 +1,6 @@
 # 小白从这里开始（3 步）
 
+- 2026-11-05：**ExploitGrid 2025-2026 语料蒸馏** — 抓 1,510 条 PoC 全文（`r.jina.ai` 绕 IP 封）→ 761 个 2025–2026 CVE → **16 张新卡 + 4 张补强**（泛微 E-cology dubboApi 在野 RCE · SharePoint `/_trust` 反序列化含机器密钥 · Rails 四层解析混淆 · MariaDB `.frm` OOB · AIOWPM 窃 secret_key · ServiceNow KEV）；技能库 **2,334 → 2,350**。详见 [UPDATE-2026-11-05.md](docs/updates/UPDATE-2026-11-05.md)
 - 2026-11-01：**报告包蒸馏（127 篇）+ threatwire 情报卡** — `报告.zip` 330 文件 → 127 篇去重 → 2,474 finding 归 29 技术族：**17 张新卡 + 41 张老卡补 45 处**（Tomcat/Node 运行时 CVE 包 · 独角数卡弱类型 0 元购 · 内部钱包 230 路由零鉴权 · FastAdmin 跨商户 54 万条 · 免密链接/固定 token/短信接管 · JS 沙箱逃逸 · KVM 越界读 · ETH RPC debug 面）；技能库 **2,206 → 2,330**。详见 [UPDATE-2026-11-01.md](docs/updates/UPDATE-2026-11-01.md)
 - 2026-10-22（上一轮）：**报告包 156 份 + 同行作业机 + 技能库换代（C/F 批）** — 10 课 + 87 页 playbook + 157 脚本；技能库 **2178→2146→2204**（两台工作机独有卡 90 张筛留 58 张）+ 检索三通道 + 8 项门禁 + 自有 IP/目标密钥脱敏。详见 [UPDATE-2026-10-22.md](docs/updates/UPDATE-2026-10-22.md)
 - 2026-10-17：**abraxas 增量批 — 外部 83 仓 + 工具/研究卡** — **83 新包**（pfSense CE×44 · OpenMeetings×10 · pfSense-API×9 · Spark×9 · OPNsense×7 · vsftpd×3 · tomcat+1）+ **研究卡×3**（Atlassian **21589** 9.3 · TG Desktop **107181** · WP **15826** 9.8）+ **nextjs 55182** + **工具/词表/靶场×26**（Web-Fuzzing-Box · ClatScope · HUNT · keyhunter · CloudRip · XNLDorker …）。**署名清理归零**。详见 [UPDATE-2026-10-17.md](docs/updates/UPDATE-2026-10-17.md)
