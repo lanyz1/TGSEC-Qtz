@@ -134,6 +134,15 @@ def main():
 
     eco = ECO_MAP[a.ecosystem]
     sevs = [s.strip().lower() for s in a.severity.split(",") if s.strip()]
+    # CVSS 封顶剪枝：high 档最高 8.9，要 9.0+ 就只剩 critical。
+    # 不剪会白翻 high 的十几页，额度一次打光（PIP 实测 10 页全是 0 命中）。
+    _CEIL = {"critical": 10.0, "high": 8.9, "moderate": 6.9, "low": 3.9}
+    _before = list(sevs)
+    sevs = [s for s in sevs if _CEIL.get(s, 10.0) >= a.min_cvss]
+    if _before != sevs:
+        print(f"  CVSS>={a.min_cvss} 剪枝 {_before} → {sevs}（high 封顶 8.9）", file=sys.stderr)
+    if not sevs:
+        raise SystemExit(f"--min-cvss {a.min_cvss} 高于所请求 severity 的封顶，无结果")
     since = parse_since(a.since)
     out_path = Path(a.output or f"data/{eco}.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)

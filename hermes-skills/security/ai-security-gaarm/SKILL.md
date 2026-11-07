@@ -59,3 +59,14 @@ description: "Use when 打 AI 应用/模型/MCP/Agent：GAARM 矩阵 33 篇。"
 
 ## 附件
 48 个 reference 原件在 `references/`：`ai-app-*`(10) / `ai-model-*`(9) / `ai-data-*`(7) / `ai-identity-*`(4) / `ai-baseline-*`(5) / `web-*`(9) / `original-SKILL.md`
+
+## 2026-11 新增：AI 基础设施未授权 RCE（实测批次）
+
+`references/ghsa-2026-11-ai-infra-critical.md` — 30 天窗口 PyPI 生态 11 条 CVSS≥9.0，其中 7 条本库只有 CVE 记录没有打法、4 条完全空白。四条带完整链：
+
+- **Mercury `/api/terminals` 未授权 RCE（10.0）**：`BLOCKED_PATTERNS` 缺一个逗号，Python 相邻字符串自动拼接 → 黑名单规则失效 → Jupyter terminal API 直通 → WS 拿 root shell。同族 `/api/kernels`（9.8）
+- **PraisonAI CodeAgent（10.0）**：`os.environ.copy()` + 无 AST 校验 + `sandbox=True` 被忽略 → prompt injection 直取全部密钥
+- **Agno `eval(field_type)`（9.8）**：FunctionCall 参数类型字段进 `eval()`，CWE-95
+- **MLflow 第三方 scorer 反序列化（9.8）**：白名单用 `startswith(prefix + ".")` 匹配后代 → 在 allowed 包目录下写文件即造出"合法"模块，五步链无需认证
+
+适用范围：打 AI 平台/notebook 托管/模型服务/agent 框架时，先按这份清单扫 `/api/terminals`、`/api/kernels`、`/ajax-api/3.0/mlflow/scorer/invoke`、带 `field_type` 的注册端点。
