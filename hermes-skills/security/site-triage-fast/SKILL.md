@@ -1,8 +1,8 @@
 ---
 name: site-triage-fast
-description: "Use when 拿到一个新站点要最快变成可打攻击面：3 分钟固定流水线（DNS/端口/HTTP/TLS/指纹/WAF/路径/登录口/JS）。"
-version: 1.0.0
-tags: [recon, triage, fast, attack-surface, fingerprint, decision-tree, one-shot]
+description: "Use when 拿到一个新站点要最快变成可打攻击面：3 分钟固定流水线（DNS/端口/HTTP/TLS/指纹/WAF/路径/登录口/JS）+ 管理面一键确认（六态判定，200≠管理面）。"
+version: 1.1.0
+tags: [recon, triage, fast, attack-surface, fingerprint, decision-tree, one-shot, admin-panel, admin-surface]
 ---
 
 # 站点快速分诊：3 分钟把「一个域名」变成「可打清单」
@@ -155,3 +155,71 @@ Python `ssl` 在 `CERT_NONE` 下 `getpeercert()` 返回 `{}`，不是 `None` —
 - 是已知产品 → `1day-nuclei-kit` + `vuln_find`
 
 **不要**在分诊阶段做子域枚举/全端口/大字典 —— 那是全量测绘的活，会把 3 分钟变成 3 小时。
+
+## 八、管理面快速确认（`admin_surface.py`）
+
+「这个站有没有后台、在哪、能不能进」——一条命令回答，不再靠翻 9 张卡。
+
+```bash
+python3 scripts/admin_surface.py example.com                  # 单目标 ~31s
+python3 scripts/admin_surface.py a.com b.com --workers 20     # 批量
+python3 scripts/admin_surface.py --from-file targets.txt --out /tmp/am
+```
+
+覆盖四个维度：**80 条管理路径 × 25 个管理子域 × 22 个管理端口 × 端口上的管理面复探**。
+
+### 8.1 六态判定 —— **200 不等于管理面**
+
+| 状态 | 判据 | 含义 |
+|---|---|---|
+| `OPEN` | 200 **且** 命中后台强特征、无密码框 | 未授权可达，直接进 |
+| `LOGIN` | 200 **且** body 有 `<input type=password>` | 认证面，走口令/绕过 |
+| `REDIRECT` | 3xx | 记录落地（常是 `/login?return_to=`） |
+| `BLOCKED` | 401/403 | 鉴权拦截，走 edge bypass |
+| `SOFT404` | 200 但 body 指纹与随机基线一致 | 假，SPA fallback |
+| `PAGE` | 200 但命中托管平台/404 词 | 不是管理面 |
+
+`MISS`=404，`ERR`=连接失败。
+
+### 8.2 三个实测坑（都踩过）
+
+**坑 1：用路径名匹配 body 是自证。** 打 `/actuator` 拿到的页面里当然有 "actuator" —— 首版因此把 GitHub 的 `/cms/`、`/wp-admin/`（都是用户名主页）判成 **42 个 OPEN**。
+修法：`OPEN` 必须命中**强特征**（`管理后台|系统管理|仪表盘|退出登录` 等）+ 排除**托管平台负面词**（`GitHub|page not found|仓库|repository`），并把 `sidebar`/`menu-item` 这类弱特征全部剔除。
+
+**坑 2：输入不带 scheme 时 base 是 `http://`。** 全站强制 HTTPS 的站点会把**每条路径**都返回 301，全部变成假 `REDIRECT`。必须先探 base，若 301 到同 host 的 https 就自动切过去再扫。
+
+**坑 3：密码框可能在 60KB 之后。** GitHub 登录页 46KB，`<input type=password>` 在前 20KB 之外。首版只搜前 20KB → `/login` 漏判成 `PAGE`。改成搜前 **60KB**。
+
+### 8.3 命中之后分流
+
+| 结果 | 下一刀 |
+|---|---|
+| `OPEN` + `/druid/` | 看 `websession.html` 拿会话 → 读全站 SQL |
+| `OPEN` + `/actuator` | `/actuator/env` + `heapdump` 抽 JWT/DB 口令 → `spring-actuator-cloud-takeover` |
+| `OPEN` + swagger/api-docs | 全量 API 摊开 → `api-authz-idor-testing` 逐条测 |
+| `OPEN` + `/nacos/` | 默认 `nacos/nacos` → 改配置 RCE |
+| `OPEN` + 通用后台 | 先看菜单结构判权限模型，再找「用户管理」→ 改自己角色 |
+| `LOGIN` | 10-20 个默认口令（`admin/admin`、`admin/123456`、`admin/admin888`），无果即转逻辑漏洞/注册面 |
+| `BLOCKED` | `admin-panel-edge-bypass` / `401-403-bypass`：`X-Forwarded-For`、路径变体、大小写、`;` 后缀 |
+| 子域命中 | 逐个跑 `site_triage.py` —— **兄弟管理端常有更弱的鉴权** |
+| 全 MISS | 去 JS bundle 挖隐藏路由（`spa-api-discovery`），或换端口/子域维度 |
+
+### 8.4 已验证
+
+```
+github.com   → 假阳性 42 → 0；/login 正确判 LOGIN；admin.github.com 子域命中
+gitlab.com   → 无假阳性；internal / staging 子域命中
+127.0.0.1    → 只报真实端口
+判据单测     → OPEN / LOGIN / 200? / PAGE 四态全对
+```
+
+## 九、整库调用（`arsenal` 命令）
+
+渗透时不用记 2,383 个卡名，只记四条：
+
+```bash
+arsenal find "若依 druid 未授权" --phase auth   # 检索，中位 0.38s
+arsenal card admin-panel-postauth               # 直接出卡全文
+arsenal stage auth                              # 当前阶段该用哪些卡（含 1,825 张归档）
+arsenal grep "heapdump.*JWT"                    # 全库正文 grep，带卡名+行号
+```
