@@ -135,3 +135,19 @@ description: "Use when 打 FTP/GitLab/Prometheus/Grafana/n8n/OpenLiteSpeed/Tomca
 - **ASP.NET Core ×2（9.4 / 9.1）** —— Security Feature Bypass，修 8.0.32 / 11.0.0-rc.2；历史上这类多为 DataProtection key 隔离失效或 antiforgery 校验绕过
 
 **口径**：rubygems 在 GHSA 里 30/60 天都是 0 条 —— Ruby 漏洞走 `rubygems.org` + `api.osv.dev`，别查 GHSA。
+
+## 2026-11 追加：JVM / Ruby 生态 OSV 全量批（90 条，GHSA 盲区）
+
+`references/java-ruby-2026-11-osv-critical.md` — **GHSA 对 maven/rubygems 覆盖稀疏**（maven 30 天 critical 仅 2 条且 `cvss=null`，rubygems 全 0）。
+改走 **OSV 全量本地过滤**后 60 天拿到 maven 82 + rubygems 8 = **90 条**，88 条是 GHSA 批次没有的。
+
+四条带完整 PoC：
+1. **OpenC3 COSMOS RCE 9.9**（CVE-2026-77602）—— 卫星地面站，`targets_modified/` 配置当代码执行；
+   ERB / GENERIC conversion / script suite 三条链，**任何认证用户**可达（开源版 authorize 只验 token）。
+2. **OGNL 反射绕过**（修 3.4.13）—— `Class.getMethods()` + `Method.invoke()` 当代理，见 ssti 卡。
+3. **A2A Java SDK fail-open 7.5** —— `InMemoryTaskStore()` 默认 `authorizationProvider=null`，未授权读任意任务（含消息历史/artifacts）。
+4. **jackson-databind `Comparable` 白名单绕过 + `Path` 无 scheme 白名单** —— gadget 链少了过滤层 + 直接 SSRF/文件读。
+
+其他高地：http4s 13 个（**CL.TE/TE.CL/TE.TE/TE.0 四种走私** + H2 五处无界 + CookieJar 跨源泄露）、
+async-http-client 15 条凭据泄露、Keycloak 6 条（见 jwt-attacks）、Kestra 未授权 actuator + Pebble SSRF、
+Central Dogma 硬编码 ZK 密钥、Netty SNI 分片绕过、MariaDB Connector/J 恶意服务器打客户端。
