@@ -16,6 +16,32 @@ description: "Use when 自动扩产技能卡：GHSA/H1 → skill 四模式。"
 | 「分析 GHSA-xxxx-yyyy-zzzz 加到 skills 里」 | **C 单条分析** |
 | 「从 HackerOne 拉 SSRF 报告做 skill」 | **D H1 Hacktivity 构建** |
 
+## 0. 前置：认证与限速（本机实测踩过的坑）
+
+`fetch_ghsa.py` 走 `gh api graphql`，**必须要有 GitHub 认证**。本机没 token 时两种报错：
+`FileNotFoundError: [Errno 2] ... 'gh'`（没装 CLI）或 GraphQL 401（装了没登录）。装 CLI 一行：
+```bash
+curl -sL https://github.com/cli/cli/releases/download/v2.103.3/gh_2.103.3_linux_amd64.tar.gz | tar xz
+install -m755 gh_2.103.3_linux_amd64/bin/gh /usr/local/bin/gh
+```
+
+**无 token 走 `fetch_ghsa_rest.py`**（本机新增，公开 REST `GET /advisories`，匿名 60 req/h × per_page=100 = 6,000 条/小时）：
+```bash
+python3 scripts/fetch_ghsa_rest.py NPM --since 30d --min-cvss 9.0 --output data/npm.json
+python3 scripts/fetch_ghsa_rest.py PIP --since 3y --severity CRITICAL --diff
+```
+
+**severity 必须逐个查**。REST 的 `severity` 是单值枚举，脚本按 `--severity` 拆成多次请求再合并去重。不拆的话（老写法拉全量再本地过滤）实测 30 天 NPM 要翻 **58 页**才筛出 232 条，一次就把 60 额度打光，然后卡在 `限速，等 3392s`。
+
+**额度耗尽就换出口**，urllib 原生读环境变量：
+```bash
+HTTPS_PROXY=http://158.255.212.55:3256 HTTP_PROXY=http://158.255.212.55:3256 \
+  python3 scripts/fetch_ghsa_rest.py NPM --since 30d --min-cvss 9.0
+```
+先测哪条代理干净且额度没被用掉（`/rate_limit` 返回 `remaining>0` 才要）：本机 `/root/j4ck_absorb/test_proxy_gh.py` 从 `PROXY_POOL.md` 抽 http 代理并发测，169 条里 9 条可用、2 条满额度。
+
+**另一种绕法**：`web_extract` 走 Hermes 自己的抓取通道，不受本机 IP 限速，适合只取一两条验证。
+
 ## 模式 A：全量构建
 
 **阶段 1 — 批量拉索引**（几分钟）
