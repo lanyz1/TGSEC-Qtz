@@ -124,3 +124,14 @@ description: "Use when 打 FTP/GitLab/Prometheus/Grafana/n8n/OpenLiteSpeed/Tomca
 2. 取原文：`curl -sL https://raw.githubusercontent.com/abraxas/<仓名>/main/README.md`。
 3. `Remote` 先打，`Local`/`Authenticated` 留到有 shell 或低权账号之后。
 4. 与既有专门卡（`gitlab-*`、`prometheus`/`monitoring-plane-unauth-recon`、`grafana`、`ftp` 相关）重叠时以专门卡流程为主，本卡补 2026-10 新洞。
+
+## 2026-11 追加：MQTT / .NET / Rust 运行时（NuGet + Rust，60 天窗口）
+
+`references/2026-11-mqtt-dotnet-rust-critical.md` — 7 条 CVSS≥9.0，`vuln_find` 只有模糊命中，无一条有打法卡。四条重点：
+
+- **Moquette MQTT broker（9.6，CVE-2026-85724，修 0.18.1）** —— **默认允许匿名客户端连入**，五个预认证问题：① `%c`/`%u` 展开时不校验通配符，clientId 填 `+` 或 `#` 就把 ACL 变成 `sensor/+/data` → 跨租户订阅；② clientId 含 `#` 触发 `Topic.match` NPE 打挂会话线程（`Topic.java:173`）；③ `PostOffice.publishWill()` 不做 canWrite 检查 → Last-Will 可发到任意 topic 含 `$SYS/#`；④ H2 durable 队列命名撞 `sensor_meta` → 跨会话损坏；⑤ 认证类加载失败回落 `PermitAll`/`AcceptAll` → fail-open
+- **Microsoft QUIC（9.8，CWE-122）** —— 构造的 **IPv6 QUIC 包**打 HTTP/3 路径堆溢出，无需认证/交互。影响 Windows 上的 .NET 8/9/10/11，修 `2.5.11-ci.159417053`
+- **Wasmtime Cranelift ×2（9.9，修 36.0.19）** —— aarch64 后端跳转目标算错 + bit-packing 静默溢出 → 沙箱逃逸。打点：嵌 Wasmtime 的服务（插件系统、边缘计算、FaaS）
+- **ASP.NET Core ×2（9.4 / 9.1）** —— Security Feature Bypass，修 8.0.32 / 11.0.0-rc.2；历史上这类多为 DataProtection key 隔离失效或 antiforgery 校验绕过
+
+**口径**：rubygems 在 GHSA 里 30/60 天都是 0 条 —— Ruby 漏洞走 `rubygems.org` + `api.osv.dev`，别查 GHSA。
