@@ -1,6 +1,7 @@
 # TGSEC-Qtzuu · 安全知识聚合库
 
-- 2026-11-05：**ExploitGrid 2025-2026 语料蒸馏 + 技能库 2,350** — `exploitgrid.net` 抓 **1,510 条 PoC 全文**（直连被 IP 级 429 封死，走 `r.jina.ai` 代理，`DONE ok=722 err=0`）→ 去重 **761 个 2025–2026 CVE** → **16 张新卡 + 4 张补强**（泛微 E-cology `dubboApi` 在野 RCE · SharePoint `/_trust` 反序列化含 farm 机器密钥 · Rails Active Storage 四层解析混淆 · MariaDB `.frm` OOB · AIOWPM 窃 `secret_key` → mu-plugin · ServiceNow KEV 沙箱逃逸）；`hermes-skills/` **2,334 → 2,350 张**（20 文件 / +918 行）。详见 [UPDATE-2026-11-05](docs/updates/UPDATE-2026-11-05.md)
+- 2026-11-07：**11 个外部仓库吸收 + 技能库 2,421** — `J4ck3LSyN-Gen2`(59仓) / `Decepticon`(329 张 SKILL.md / 2.6MB) / `confident-ai/deepteam`(57M / 691 py) / `cloudflare/security-audit-skill`(官方审计规范) 等 11 仓先体检再蒸馏 → **12 张新卡 + 5 张补强 + 21 张历史欠账补齐**（Decepticon 架构蒸馏 36 切片 · deepteam 24 攻击器×40 判据×7 框架 · Cloudflare 覆盖台账+三态 finding 契约 · dirtyfrag 双 CVE page-cache LPE · CVE-2026-40369 内核任意地址自增写）；`hermes-skills/` **2,350 → 2,421 张**（472 文件 / +134,588 行）。详见 [UPDATE-2026-11-07](docs/updates/UPDATE-2026-11-07.md)
+- 2026-11-05（上一轮）：**ExploitGrid 2025-2026 语料蒸馏 + 技能库 2,350** — `exploitgrid.net` 抓 **1,510 条 PoC 全文**（直连被 IP 级 429 封死，走 `r.jina.ai` 代理，`DONE ok=722 err=0`）→ 去重 **761 个 2025–2026 CVE** → **16 张新卡 + 4 张补强**（泛微 E-cology `dubboApi` 在野 RCE · SharePoint `/_trust` 反序列化含 farm 机器密钥 · Rails Active Storage 四层解析混淆 · MariaDB `.frm` OOB · AIOWPM 窃 `secret_key` → mu-plugin · ServiceNow KEV 沙箱逃逸）；`hermes-skills/` **2,334 → 2,350 张**（20 文件 / +918 行）。详见 [UPDATE-2026-11-05](docs/updates/UPDATE-2026-11-05.md)
 - 2026-11-01：**报告包蒸馏（127 篇）+ threatwire 情报卡 + 技能库 2,330** — `报告.zip` 330 文件 → 127 篇去重 → 2,474 finding 归 **29 技术族**：**17 张新卡 + 41 张老卡补 45 处**；`hermes-skills/` **2,206 → 2,330 张 / 13,024 文件 / 155 MB**；推前脱敏闸拦下 3 处明文。详见 [UPDATE-2026-11-01](docs/updates/UPDATE-2026-11-01.md)
 - 2026-10-23（上一轮）：**本机技能库全量入仓** — `hermes-skills/` **2,206 张卡 / 12,865 文件 / 153M**（启用 401 + 归档 1,805），`.gitignore` 解禁，`sync-hermes-skills.sh` 默认源即全量。同批：`ai-config/hermes/` 覆盖 MEMORY/USER + 新增 SOUL.md；发布前深度脱敏 **4,900+ 处**（邮箱 3,322 / 手机 834 / 凭据 724 / 身份证 32 / 云 AK 6 / hex 21 / Bearer 17 / 私钥块 3 / 自有 IP 13）。详见 [UPDATE-2026-10-23](docs/updates/UPDATE-2026-10-23.md)
 
@@ -12,13 +13,25 @@
 **👉 完全零基础：只看 [`START.md`](START.md)（3 步）**  
 **👉 AI 查「说了啥去哪个目录」：[`ROUTING.md`](ROUTING.md)**  
 **👉 全部主题地图：[`MASTER.md`](MASTER.md)**  
-**👉 本轮更新说明：见下方 §〇 本轮更新（2026-11-05）· 详情 [`UPDATE-2026-11-05.md`](docs/updates/UPDATE-2026-11-05.md)**
+**👉 本轮更新说明：见下方 §〇 本轮更新（2026-11-07）· 详情 [`UPDATE-2026-11-07.md`](docs/updates/UPDATE-2026-11-07.md)**
 
 ---
 
-## 〇、本轮更新了什么（2026-11-05）
+## 〇、本轮更新了什么（2026-11-07）
 
-### ExploitGrid 2025-2026 语料：1,510 条 PoC 全文 → 16 张新卡 + 4 张补强
+### 11 个外部仓库吸收：12 张新卡 + 5 张补强 + 21 张历史欠账
+
+11 个仓库全部**先体检再决定吸收方式**，不逐仓 clone 全量灌库——`yaklang/hack-skills` 103 张里 102 张与本地同构（99% 重合）只取 1 张；`Decepticon` 329 张按 22 类蒸馏成 36 切片不逐张建卡；`crazyMarky` 11 张太浅合并成 1 张速查表。
+
+**12 张新卡**：`decepticon-skilltree`（tmux 持久会话 + 自动提示符检测 + 双网隔离 + 动态容器生命周期；XBOW 102/104 = 98.08%）· `llm-redteam-deepteam`（24 攻击器 × 40 判据 × 7 框架，56 refs；prompt_injection 把恶意请求包装成「安全数据集负样本」，crescendo 带 `MemorySystem` + 拒绝回退；含 **OWASP ASI 2026**）· `security-audit-method`（Cloudflare 官方：覆盖台账四元组 + coverage-critic 波 + 三态 finding 契约字段互斥 + promotion 11 步 no-follow + 2 个可跑校验器）· `dirtyfrag-linux-lpe`（CVE-2026-43284 xfrm-ESP + CVE-2026-43500 RxRPC，48 个 SA 改 192 字节，page cache 拼 root-shell ELF）· `cve-2026-40369-win-kernel-increment`（`NtQuerySystemInformation(253)` → `ExpGetProcessInformation` 任意地址自增写，offsets `Token 0x248` / `ActiveProcessLinks 0x1D8`，Chrome renderer sandbox 可达）· `ai-security-gaarm`（5域×3阶段 48 refs）· `vuln-harness-dnr`（五阶段 + PoC 引爆才置 `confirmed_exploited`）· `threat-modeling-stride`（Count Conservation 硬约束）· `ghsa-skill-builder`（四模式流水线 + 28 样例）· `attack-surface-mapping` · `mobile-ssl-traffic-analysis`（`idaapi.get_fileregion_offset(va)`，不是 `VA-0x1000`）· `pentest-quickref-web`
+
+**5 张补强**：`llm-security`（**Claude Code v2.1.177 awk 权限绕过**——`kCH["awk"]="read"` 导致 `print >` / `system()` 对权限系统不可见，GT8/k1A 敏感文件保护被 `if (K!=="read")` 整段跳过，7 个 PoC 含 `.mcp.json` 持久 RCE）· `windows-av-evasion`（gh0stloader：Halo's Gate 双 stub + 间接 syscall + X25519/AES-256-GCM gossip mesh）· `internal-tunnel`（PSU ICMP 隧道完整协议规格）· `j4ck3lsyn-cve-pack` · `pentest-finding-verification`
+
+**21 张历史欠账**：`exploitgrid-poc-index` / `java-memshell-toolchain` / `pic-shellcode-agent` / `proxy-egress-pool-build` / `mobile-guard-bypass-matrix` / `operator-opsec-anonymity-stack` / `cve-2026-111497-wp-brotli-rce` 等，本机一直有、仓库缺失，本批一次补齐。
+
+**技能库 2,350 → 2,421 张**（472 文件 / +134,588 行）。详见 [`UPDATE-2026-11-07.md`](docs/updates/UPDATE-2026-11-07.md)
+
+### 上一轮（2026-11-05）：ExploitGrid 1,510 条 PoC → 16 张新卡 + 4 张补强
 
 `exploitgrid.net`（GitHub CVE PoC 仓自动聚合，全站 `status=PENDING` 未审核）→ 实抓元数据 9,800（98 页触发全站 429）→ 详情接口对本机 IP 封死，改走 `r.jina.ai` 代理 1.2s 间隔 → **1,510 条 `rawExploitCode` 全文**（`DONE ok=722 err=0`）→ 限 2025–2026 去重 **761 个 CVE**，库内缺 **572**（CRITICAL 246 / RCE 385），其中 67 个纯标题级不建卡 → 按技术族归并落 **16 张**。
 
@@ -95,12 +108,12 @@
 | 初学可从 `START.md` 进，熟手可从 `MASTER`/`domains` 深挖 | 只有黑盒脚本、没有说明 |
 | **文档 + 工具链入口 + PoC/字典/战役脚本**一体 | 「只能读 md、真跑全靠宿主瞎猜」 |
 
-**规模（以本机实计，2026-11-01）：**
+**规模（以本机实计，2026-11-07）：**
 
 - **24** 个主题域
 - **约 23000+** 文件（`domains/` 正文；含 poc-catalog 全量；以 `find domains -type f | wc -l` 为准）
-- **2,350** 张技能卡（`hermes-skills/`，13,044 文件 / 155 MB；启用 525 + 归档 1,805）
-- **49** 条口语触发词 + `arsenal.db` 2,367 条检索索引（三通道：FTS / headings / body）
+- **2,421** 张技能卡（`hermes-skills/`，13,503 文件 / 163 MB；启用 616 + 归档 1,805）
+- **61** 条口语触发词 + `arsenal.db` 2,381 条检索索引（三通道：FTS / headings / body）
 - **80+** 工具清单（`scripts/tools-manifest.json` + `check-tools.sh` / `install-tools.sh`）
 
 > 旧文案里的「2879 / 3800+ / 5200+」是历史口径；**以本 README 与本地实计为准**。
@@ -339,6 +352,14 @@ bash scripts/install-tools.sh        # 按清单补工具
 ---
 
 ## 十、融合批次
+
+### 2026-11-07 · 11 个外部仓库吸收 + 技能库 2,421
+
+- 11 仓（`J4ck3LSyN-Gen2` 59 仓 / `Decepticon` 329 卡 / `deepteam` 57M / `cloudflare/security-audit-skill` 等）**先体检再吸收**，不灌库
+- **12 张新卡 + 5 张补强 + 21 张历史欠账补齐**（本机有、仓库缺的旧卡一次入仓）
+- `hermes-skills/` **2,350 → 2,421**（13,503 文件 / 163 MB，启用 616 / 归档 1,805）；索引 2,381 / 触发词 61
+- 472 文件 / **+134,588 −359**；脱敏闸 `clear to push`，2 类软告警均为教学示例假数据
+- 详账：[`UPDATE-2026-11-07.md`](docs/updates/UPDATE-2026-11-07.md)
 
 ### 2026-11-01 · 报告包蒸馏（127 篇）+ threatwire 情报卡 + 技能库 2,330
 
