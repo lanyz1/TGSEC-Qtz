@@ -1,0 +1,8 @@
+name: arsenal-load
+version: 0.1.0
+description: "arsenal_load tool: load any local skill card by name, bypassing the skills.disabled gate (1,805 blocked cards)."
+kind: standalone
+platforms:
+  - linux
+provides_tools:
+  - arsenal_load

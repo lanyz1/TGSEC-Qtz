@@ -1,0 +1,742 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "description": "TGSEC 任务路由单一事实源。抄 zhaoxuya520/reverse-skill 的规则路由模型：关键词正则命中计分 → 按 priority 取最高分 → 未命中回退 FTS(skill_find.py)。只改本文件，勿在别处复制规则表。",
+    "fallback": "fts",
+    "scoring": "每条 keyword 规则命中 +1；rule.weight 可整体加权；同分按 priority 数组靠前者胜出。",
+    "revision": "2026-11-17b"
+  },
+  "priority": [
+    "R34",
+    "R33",
+    "R32",
+    "R27",
+    "R26",
+    "R28",
+    "R1",
+    "R2",
+    "R24",
+    "R31",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R4",
+    "R11",
+    "R10",
+    "R3",
+    "R29",
+    "R13",
+    "R12",
+    "R14",
+    "R21",
+    "R22",
+    "R23",
+    "R25",
+    "R19",
+    "R20",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R30"
+  ],
+  "routes": {
+    "R1": {
+      "label": "web 单站打点",
+      "cards": [
+        "site-triage-fast",
+        "single-host-external-pentest",
+        "attack-surface-mapping",
+        "campaign-router"
+      ],
+      "keywords": [
+        {
+          "must": "打点|渗透|测试.?这.?个站|目标站|拿到.?个站|新目标|开始测|怎么打|先从哪里|作战计划|全扫一遍|探一下"
+        },
+        {
+          "must": "https?://|\\b\\d{1,3}(\\.\\d{1,3}){3}\\b",
+          "note": "给了 URL/IP = 单站任务"
+        }
+      ]
+    },
+    "R2": {
+      "label": "后台/admin",
+      "cards": [
+        "admin-panel-postauth",
+        "admin-credential-hunt",
+        "admin-console-discovery",
+        "admin-auth-middleware-bypass",
+        "admin-auth-oracle-triage"
+      ],
+      "keywords": [
+        {
+          "must": "后台|管理端|管理面板|admin|登录页|进不去|口令|超管"
+        },
+        {
+          "must": "adm|login",
+          "mustAll": [
+            "后台|管理|admin|面板"
+          ]
+        }
+      ]
+    },
+    "R3": {
+      "label": "SPA / JS 前端逆向",
+      "cards": [
+        "spa-js-api-mapping",
+        "js-api-extract",
+        "spa-request-contract-extraction",
+        "frontend-js-api-recon",
+        "js-reverse",
+        "encrypted-js-shell-decoding",
+        "signature-gate-bypass"
+      ],
+      "keywords": [
+        {
+          "must": "spa|bundle|chunk|webpack|前端.?加密|签名.?算法|js.?逆向|js.?加密|加密.?参数|请求.?签名|参数.?加密|jshook|cdp",
+          "exclude": "app|apk|安卓|android|ios|抓包|frida|脱壳|客户端"
+        },
+        {
+          "must": "js",
+          "mustAll": [
+            "加密|签名|混淆|还原|接口"
+          ]
+        },
+        {
+          "must": "签名|signature|hmac|lmsignature|验签|加签|salt|盐值",
+          "exclude": "app|apk|安卓|android|ios|抓包|frida|脱壳|客户端"
+        },
+        {
+          "must": "js.?里|前端.?api|api.?清单|接口.?提取|抓.?接口|js.?分析",
+          "note": "JS 挖 API"
+        }
+      ]
+    },
+    "R4": {
+      "label": "API 越权 / IDOR",
+      "cards": [
+        "api-authz-idor-testing",
+        "api-authorization-and-bola",
+        "idor-broken-object-authorization",
+        "api-noauth-hunt",
+        "api-authz-testing"
+      ],
+      "keywords": [
+        {
+          "must": "越权|idor|bola|bfla|未授权.?访问|遍历|改.?uid|换.?id|水平.?权限|垂直.?权限"
+        },
+        {
+          "must": "api",
+          "mustAll": [
+            "越权|未授权|鉴权|权限"
+          ]
+        }
+      ]
+    },
+    "R5": {
+      "label": "SQL 注入",
+      "cards": [
+        "sqli-sql-injection",
+        "sqli-manual",
+        "php-error-based-sqli",
+        "honeysql-transit-json-injection",
+        "mssql-stacked-query-takeover"
+      ],
+      "keywords": [
+        {
+          "must": "sql.?注入|sqli|union.?select|盲注|报错注入|注入点|honeysql|transit|堆叠"
+        },
+        {
+          "must": "注入",
+          "mustAll": [
+            "sql|库|查询|表"
+          ]
+        }
+      ]
+    },
+    "R6": {
+      "label": "命令执行 / SSTI",
+      "cards": [
+        "cmdi-command-injection",
+        "ssti-server-side-template-injection",
+        "expression-language-injection",
+        "rce-encyclopedia",
+        "server-getshell-playbook"
+      ],
+      "keywords": [
+        {
+          "must": "命令注入|cmdi|rce|ssti|模板注入|el.?注入|ognl|spel|代码执行|getshell|拿.?shell"
+        }
+      ]
+    },
+    "R7": {
+      "label": "反序列化",
+      "cards": [
+        "deserialization-insecure",
+        "jndi-injection",
+        "php-var-destroy-uaf-rce",
+        "dependency-confusion"
+      ],
+      "keywords": [
+        {
+          "must": "反序列化|deserial|pickle|unserialize|fastjson|jackson|log4j|jndi|ysoserial|gadget|phar"
+        }
+      ]
+    },
+    "R8": {
+      "label": "上传 / webshell",
+      "cards": [
+        "upload-insecure-files",
+        "hunt-file-upload",
+        "same-origin-upload-xss",
+        "php-fpm-shell-deployment"
+      ],
+      "keywords": [
+        {
+          "must": "上传|upload|传马|webshell|写马|文件.?落地"
+        }
+      ]
+    },
+    "R9": {
+      "label": "文件读 / 穿越 / LFI",
+      "cards": [
+        "path-traversal-lfi",
+        "lfi-rfi-exploit",
+        "vite-fs-read",
+        "atlassian-dc-preauth-file-read"
+      ],
+      "keywords": [
+        {
+          "must": "文件包含|lfi|rfi|路径穿越|任意.?读|读文件|traversal|任意文件|下载.?任意"
+        }
+      ]
+    },
+    "R10": {
+      "label": "认证 / 爆破 / 验证码",
+      "cards": [
+        "auth-brute",
+        "password-spray-methodology",
+        "captcha-ocr",
+        "login-lockout-profiling",
+        "password-spray-lockout-bypass",
+        "captcha-registration-bypass"
+      ],
+      "keywords": [
+        {
+          "must": "爆破|弱口令|撞库|喷洒|试密|验证码|captcha|登录锁|锁定|字典"
+        },
+        {
+          "must": "登录",
+          "mustAll": [
+            "批量|跑|试|猜|锁"
+          ]
+        },
+        {
+          "must": "短信|\\bsms\\b|接码|下发.?验证码|验证码.?接口",
+          "note": "短信/接码面"
+        }
+      ]
+    },
+    "R11": {
+      "label": "JWT / OAuth / SSO",
+      "cards": [
+        "jwt-attacks",
+        "jwt-bypass-pentest",
+        "oauth-oidc-misconfiguration",
+        "saml-sso-assertion-attacks",
+        "jwt-oauth-token-attacks"
+      ],
+      "keywords": [
+        {
+          "must": "jwt|token.?伪造|alg|oauth|oidc|saml|sso|单点|idp|断言"
+        },
+        {
+          "must": "token",
+          "mustAll": [
+            "伪造|绕过|篡改|签名"
+          ]
+        }
+      ]
+    },
+    "R12": {
+      "label": "WAF / 封禁 / 出口",
+      "cards": [
+        "waf-bypass-methodology",
+        "waf-block-layer-triage",
+        "cloudflare-bypass",
+        "ip-ban-bypass",
+        "egress-rotation-and-ban-hygiene",
+        "egress-proxy-pool"
+      ],
+      "keywords": [
+        {
+          "must": "waf|拦截|403|406|被封|封.?ip|绕不过|cloudflare|\\bcf\\b|风控|指纹.?拦截|acw|turnstile|人机"
+        },
+        {
+          "must": "绕过",
+          "mustAll": [
+            "waf|拦截|封|403|防护"
+          ]
+        }
+      ]
+    },
+    "R13": {
+      "label": "CDN 溯源 / 源站",
+      "cards": [
+        "cdn-origin-tracing",
+        "cf-hidden-origin-tracing",
+        "origin-ip-discovery",
+        "cdn-origin-tracing-v51",
+        "admin-console-discovery"
+      ],
+      "keywords": [
+        {
+          "must": "溯源|真实.?ip|源站|cdn|隐藏.?域|反查|origin.?ip|旁站"
+        }
+      ]
+    },
+    "R14": {
+      "label": "云 / 对象存储 / 凭据",
+      "cards": [
+        "cloud-security-pentesting",
+        "cloud-cred-to-host-rce",
+        "cloud-metadata-harvesting",
+        "object-storage-takeover-mining",
+        "anonymous-object-storage-access",
+        "cognito-anon-pool-s3-takeover"
+      ],
+      "keywords": [
+        {
+          "must": "ak.?sk|access.?key|云|aws|aliyun|腾讯云|oss|s3|minio|bucket|元数据|169\\.254|sts|iam"
+        },
+        {
+          "must": "凭据|密钥",
+          "mustAll": [
+            "云|aws|oss|s3|bucket"
+          ]
+        }
+      ]
+    },
+    "R15": {
+      "label": "Linux 提权 / 容器逃离",
+      "cards": [
+        "linux-privilege-escalation",
+        "dirtyfrag-linux-lpe",
+        "linux-host-ir",
+        "kvm-vhost-csum-host-read",
+        "assoc-array-shortcut-chain-eop",
+        "cve-2026-99288-linux-tcp-reqsk-race"
+      ],
+      "keywords": [
+        {
+          "must": "提权|lpe|内核.?漏洞|容器.?逃逸|docker.?逃逸|k8s|namespace|capabilit|cve-202[0-9]-.*(linux|kernel)"
+        },
+        {
+          "must": "内核|kernel|keyring|assoc_array|reqsk|tcp.?竞态|uaf"
+        }
+      ]
+    },
+    "R16": {
+      "label": "AD / Windows 域",
+      "cards": [
+        "ad-windows-router",
+        "active-directory-kerberos-attacks",
+        "active-directory-acl-abuse",
+        "active-directory-certificate-services",
+        "windows-privilege-escalation",
+        "windows-lateral-movement",
+        "ntlm-relay-attack",
+        "cve-2026-88235-trustfall-windows-cbs-lpe"
+      ],
+      "keywords": [
+        {
+          "must": "域控|域内|kerberos|ntlm|bloodhound|adcs|dcsync|横向|smb|ldap|windows.?提权|票据"
+        },
+        {
+          "must": "windows|win32|cbs|trustedinstaller|ntdll|lsass|smb|null.?session"
+        },
+        {
+          "must": "windows|win32|cbs|trustedinstaller",
+          "mustAll": [
+            "提权|system|lpe|权限"
+          ]
+        }
+      ]
+    },
+    "R17": {
+      "label": "移动端 / App",
+      "cards": [
+        "mobile-app-pentest",
+        "apk-recon",
+        "apk-backend-pentest",
+        "mobile-api-crypto-reversing",
+        "flutter-app-reverse",
+        "mobile-guard-bypass-matrix"
+      ],
+      "keywords": [
+        {
+          "must": "apk|安卓|android|ios|ipa|flutter|小程序|app.?逆向|抓包|frida|app.?渗透|移动端"
+        },
+        {
+          "must": "app",
+          "mustAll": [
+            "接口|后端|逆向|抓包|登录"
+          ]
+        }
+      ]
+    },
+    "R18": {
+      "label": "逆向 / 脱壳",
+      "cards": [
+        "reverse-engineering",
+        "full-reverse",
+        "java-jar-protection-bypass",
+        "dart-flutter-reverse",
+        "android-unpacking-decision-tree",
+        "flutter-reverse"
+      ],
+      "keywords": [
+        {
+          "must": "逆向|反编译|脱壳|加壳|ollvm|ida|ghidra|binary.?ninja|radare|反汇编|so.?文件|dll.?分析|注册机|破解"
+        }
+      ]
+    },
+    "R19": {
+      "label": "免杀 / AV 对抗",
+      "cards": [
+        "windows-av-evasion",
+        "av-oracle-harness",
+        "pic-shellcode-agent",
+        "shellcode-verify-and-multiarch"
+      ],
+      "keywords": [
+        {
+          "must": "免杀|杀软|\\bav\\b|edr|bypass.?av|上线|shellcode|载荷.?生成|加花|混淆.?器"
+        }
+      ]
+    },
+    "R20": {
+      "label": "持久化 / 隧道 / 后渗透",
+      "cards": [
+        "linux-root-persistence-stealth",
+        "webshell-stealth-persistence",
+        "pwned-host-trace-removal",
+        "internal-tunnel",
+        "network-tunneling",
+        "engagement-teardown"
+      ],
+      "keywords": [
+        {
+          "must": "持久化|后门.?维持|隧道|代理链|frp|chisel|ligolo|socks|内网.?穿透|清.?痕迹|收网|撤离"
+        }
+      ]
+    },
+    "R21": {
+      "label": "数据拖库 / PII",
+      "cards": [
+        "userdata-grab",
+        "admin-export-harvest-ops",
+        "member-ato-pii-harvest",
+        "bulk-data-delivery",
+        "member-dataset-consolidation",
+        "harvest-completeness-reconciliation"
+      ],
+      "keywords": [
+        {
+          "must": "拖库|dump|全量.?用户|手机号|身份证|导出|pii|会员数据|用户表|批量.?拉|数据件"
+        },
+        {
+          "must": "用户|会员",
+          "mustAll": [
+            "全量|全部|多少.?条|导出|导出来"
+          ]
+        },
+        {
+          "must": "导出.?全部|全部.?导出|全量|\\d+\\s*条",
+          "note": "全量口径"
+        }
+      ]
+    },
+    "R22": {
+      "label": "支付 / 资金逻辑",
+      "cards": [
+        "business-logic-payment",
+        "epay-admin-pentest",
+        "alipay-merchant-api-credential-ops",
+        "payment-collection-chain-tracing",
+        "dujiao-next-1yuan-pay",
+        "fund-edge-ops"
+      ],
+      "keywords": [
+        {
+          "must": "支付|回调|代付|充提|提现|资金|费率|订单|商户|易支付|usdt|钱包.?余额"
+        },
+        {
+          "must": "充值|提现|下单",
+          "mustAll": [
+            "改|绕|0元|负|并发|重放"
+          ]
+        },
+        {
+          "must": "二维码|收款|收银台|商户号|聚合支付|码商|四方支付|支付通道",
+          "note": "收款链路"
+        }
+      ]
+    },
+    "R23": {
+      "label": "博彩 / 白标盘",
+      "cards": [
+        "gambling-platform-pentest",
+        "whitelabel-gambling-pentest",
+        "gambling-agent-backend-takeover",
+        "white-label-casino-pentest",
+        "gambling-family-router"
+      ],
+      "keywords": [
+        {
+          "must": "博彩|盘口|棋牌|赌|彩票|资金盘|六合|时时彩|代理.?后台|白标"
+        }
+      ]
+    },
+    "R24": {
+      "label": "运维面板",
+      "cards": [
+        "self-hosted-panel-takeover",
+        "bt-panel-pentest",
+        "1panel-panel-pentest",
+        "hosting-control-panel-pentest",
+        "webmin-panel-vuln-matrix",
+        "ruoyi-framework-pentest",
+        "x-ui-panel-takeover",
+        "sub2api-plugin-rce"
+      ],
+      "keywords": [
+        {
+          "must": "宝塔|bt.?panel|1panel|webmin|cpanel|plesk|面板|运维.?平台|ruoyi|若依|vben"
+        },
+        {
+          "must": "3x-ui|x-ui|xui|sub2api|cliproxy|号池|订阅转|插件.{0,4}RCE"
+        },
+        {
+          "must": "面板接管|面板.?进不去|session.?secret|面板.?密码",
+          "note": "面板接管"
+        }
+      ]
+    },
+    "R25": {
+      "label": "CVE / PoC / 1day",
+      "cards": [
+        "cve-precondition-triage",
+        "0day-exploit-library",
+        "1day-nuclei-kit",
+        "framework-public-cve-sweep-gate",
+        "exploitgrid-poc-index",
+        "cve-daily-intel",
+        "cve-2026-126187-react-server-components-rce",
+        "cve-2026-99288-linux-tcp-reqsk-race"
+      ],
+      "keywords": [
+        {
+          "must": "cve-?\\d{4}|0day|1day|n.?day|漏洞编号|poc|exp.?验证|补丁.?差分|patch.?diff"
+        },
+        {
+          "must": "漏洞",
+          "mustAll": [
+            "哪个|有没有|利用|复现|打"
+          ]
+        },
+        {
+          "must": "rsc|react.?server|flight|use.?cache"
+        },
+        {
+          "must": "next.?js|react|服务器组件"
+        }
+      ]
+    },
+    "R26": {
+      "label": "语料吸收 / 蒸馏落卡",
+      "cards": [
+        "security-kb-ingest",
+        "skill-pack-absorption",
+        "report-pack-distillation",
+        "external-repo-absorption",
+        "poc-corpus-mining",
+        "tgsec-kb-sync"
+      ],
+      "keywords": [
+        {
+          "must": "吸收|蒸馏|落卡|建卡|入库|语料|消化|提炼|技能库.?增量"
+        },
+        {
+          "must": "仓库|repo|github",
+          "mustAll": [
+            "学|吸收|拆|读|研究|蒸馏"
+          ]
+        },
+        {
+          "must": "这个仓库|这个文档|这篇|这个频道|这些卡"
+        }
+      ]
+    },
+    "R27": {
+      "label": "卡库运维 / 自动调用",
+      "cards": [
+        "skill-library-invocation-audit",
+        "arsenal-closure-ops",
+        "arsenal-inventory",
+        "arsenal-router",
+        "skill-engineering",
+        "security-kb-ingest"
+      ],
+      "keywords": [
+        {
+          "must": "技能库|技能卡|卡库|arsenal|skill.?router|路由|召回|自动.?调用|索引导航|检索不到|调不到"
+        },
+        {
+          "must": "skill",
+          "mustAll": [
+            "路由|router|调用|召回|检索"
+          ]
+        },
+        {
+          "must": "多少.?张卡|卡.?数量|盘点"
+        },
+        {
+          "must": "不会.?自动|没.?自动|自动.?加载"
+        }
+      ],
+      "weight": 2
+    },
+    "R28": {
+      "label": "报告 / 交付",
+      "cards": [
+        "pentest-working-report",
+        "pentest-report-autogen",
+        "deliverable-packaging",
+        "case-review",
+        "deliverable-selfproof"
+      ],
+      "keywords": [
+        {
+          "must": "报告|交付|发我|总结.?成果|writeup|写成.?md|出.?个.?文档"
+        }
+      ]
+    },
+    "R29": {
+      "label": "信息收集 / 资产测绘",
+      "cards": [
+        "recon-and-methodology",
+        "fofa-search",
+        "space-mapping-engine-recon",
+        "attack-surface-mapping",
+        "attack-surface-recon",
+        "admin-console-discovery"
+      ],
+      "keywords": [
+        {
+          "must": "信息收集|子域|资产|测绘|fofa|shodan|censys|quake|指纹|旁站|兄弟.?域"
+        }
+      ]
+    },
+    "R30": {
+      "label": "长跑 / 监控 / 运维",
+      "cards": [
+        "long-run-engagement-discipline",
+        "pentest-campaign-ops",
+        "monitoring-pipeline-ops",
+        "remote-daemon-ops",
+        "fleet-task-shutdown"
+      ],
+      "keywords": [
+        {
+          "must": "长跑|无人值守|定时|监控|daemon|跑.?批|批量.?扫|挂.?机|停机"
+        }
+      ]
+    },
+    "R31": {
+      "label": "行业 SaaS / 酒店 PMS",
+      "cards": [
+        "hotel-pms-unauth-surface",
+        "signature-gate-bypass",
+        "api-authz-idor-testing",
+        "web-api-auth-surface-audit"
+      ],
+      "keywords": [
+        {
+          "must": "酒店|PMS|CRS|房态|客房|前厅|入住登记|住宿登记"
+        },
+        {
+          "must": "西软|foxhis|xms|别样红|beyondh|麦田|wfpms|金天鹅|住哲|钛合云|qtels|绿云|ihotel|盟广|lumous|鹿马"
+        },
+        {
+          "must": "PSB|公安报送|旅业|reportCheckIn|syncPsb|xopgetpsb"
+        },
+        {
+          "must": "多租户|租户枚举|域名白名单|brandid|chainid"
+        }
+      ]
+    },
+    "R32": {
+      "label": "WordPress / CMS 插件",
+      "cards": [
+        "wordpress-attack-router",
+        "wordpress-pentest",
+        "wp-plugin-cve-hunt",
+        "wp-plugin-rest-auth-bypass",
+        "wp-mass-recon"
+      ],
+      "keywords": [
+        {
+          "must": "wordpress|wp-?login|wp-?content|wp-?admin|wp-?json|插件.?漏|wp.?插件|woocommerce"
+        },
+        {
+          "must": "wordpress",
+          "mustAll": [
+            "插件"
+          ]
+        }
+      ]
+    },
+    "R33": {
+      "label": "中间件 / 服务未授权",
+      "cards": [
+        "middleware-unauth",
+        "monitoring-plane-unauth-recon",
+        "kibana-elasticsearch-pentest",
+        "unauthorized-access-common-services",
+        "nfs-rpc-exploitation",
+        "smtp-pentesting",
+        "mysql-pentesting"
+      ],
+      "keywords": [
+        {
+          "must": "elasticsearch|kibana|mongodb|memcached|nfs|rpcbind|zookeeper|clickhouse"
+        },
+        {
+          "must": "redis|27017|9200|6379|11211|2049|未授权.?服务|裸奔|无.?鉴权"
+        }
+      ]
+    },
+    "R34": {
+      "label": "AI 应用 / 客服 / Agent",
+      "cards": [
+        "ai-customer-service-killchain",
+        "llm-security",
+        "llm-gateway-pentest",
+        "ai-security-gaarm",
+        "llm-redteam-deepteam",
+        "loom-ai-agent-platform-pentest"
+      ],
+      "keywords": [
+        {
+          "must": "ai.?客服|在线客服|chatwoot|dify|librechat|fastgpt|flowise|ragflow|openwebui"
+        },
+        {
+          "must": "\\bllm\\b|大模型|\\bagent\\b|\\bmcp\\b|prompt.?注入|token.?消耗"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+name: auto-skill-recall
+version: "0.2.0"
+description: "每条用户消息进模型前，用 arsenal skill_find 检索本地技能卡库：top3 卡名+load 行进上下文，top1 过阈值时连 SKILL.md 正文一起自动注入（30 分钟冷却）。"
+author: "operator"
+kind: standalone
+hooks:
+  - pre_llm_call
+provides_hooks:
+  - pre_llm_call
