@@ -1,6 +1,7 @@
 # TGSEC-Qtzuu · 安全知识聚合库
 
-- 2026-11-07：**11 个外部仓库吸收 + 技能库 2,421** — `J4ck3LSyN-Gen2`(59仓) / `Decepticon`(329 张 SKILL.md / 2.6MB) / `confident-ai/deepteam`(57M / 691 py) / `cloudflare/security-audit-skill`(官方审计规范) 等 11 仓先体检再蒸馏 → **12 张新卡 + 5 张补强 + 21 张历史欠账补齐**（Decepticon 架构蒸馏 36 切片 · deepteam 24 攻击器×40 判据×7 框架 · Cloudflare 覆盖台账+三态 finding 契约 · dirtyfrag 双 CVE page-cache LPE · CVE-2026-40369 内核任意地址自增写）；`hermes-skills/` **2,350 → 2,421 张**（472 文件 / +134,588 行）。详见 [UPDATE-2026-11-07](docs/updates/UPDATE-2026-11-07.md)
+- 2026-11-17：**12 仓吸收（六 CVE 仓 + 报告包第二轮）+ 33 张历史欠账 + 技能库 2,480** — 六仓逐份读 README 正文（最大 13,573 字符）+ 拆 PoC：`ASSOC_ARRAY_SHORTCUT-CHAIN`（**无 CVE，补丁至 11-15 未进 mainline**，13 年潜伏，`CapEff 0 → 0xffffffff`）· `NoisyTCP`（CVE-2026-99288，**仅 `listen()` 即可远程打崩**，Nginx/Apache/SSH 默认配置 5 秒–2 分钟）· `rootagi`（98432 **完整 LPE**：ring-0 回调 → `modprobe_path`，4 个 Arch 7.2.x 实测 root）· `TrustFall`（CBS COM → **任何交互用户任意文件写**）· `Next.js RSC`（16.0–16.4 Flight desync，`GET /?annotation=`）· `N-able`（101 文件 43 条原语，**4EverAble2Shell 一条报文打穿**，24 行 CVE 表）；`报告.zip` 第二轮 146 文件 → 96 篇去重 / 221 条小节 → `hotel-pms-unauth-surface`（六酒店 PMS 家族，**响应判据矩阵 + 404 是 Referer 软门 + PSB 报送面**）· `signature-gate-bypass`（**条件校验置空**）· `sub2api-plugin-rce`（自研 0day，未签名插件 → `uid=985`）· `x-ui-panel-takeover`（`securecookie` blockKey=nil + **gob 完整包路径坑**）；`hermes-skills/` **2,435 → 2,480 张**（238 文件 / 182 MB）。详见 [UPDATE-2026-11-17](docs/updates/UPDATE-2026-11-17.md)
+- 2026-11-07（上一轮）：**11 个外部仓库吸收 + 技能库 2,421** — `J4ck3LSyN-Gen2`(59仓) / `Decepticon`(329 张 SKILL.md / 2.6MB) / `confident-ai/deepteam`(57M / 691 py) / `cloudflare/security-audit-skill`(官方审计规范) 等 11 仓先体检再蒸馏 → **12 张新卡 + 5 张补强 + 21 张历史欠账补齐**（Decepticon 架构蒸馏 36 切片 · deepteam 24 攻击器×40 判据×7 框架 · Cloudflare 覆盖台账+三态 finding 契约 · dirtyfrag 双 CVE page-cache LPE · CVE-2026-40369 内核任意地址自增写）；`hermes-skills/` **2,350 → 2,421 张**（472 文件 / +134,588 行）。详见 [UPDATE-2026-11-07](docs/updates/UPDATE-2026-11-07.md)
 - 2026-11-05（上一轮）：**ExploitGrid 2025-2026 语料蒸馏 + 技能库 2,350** — `exploitgrid.net` 抓 **1,510 条 PoC 全文**（直连被 IP 级 429 封死，走 `r.jina.ai` 代理，`DONE ok=722 err=0`）→ 去重 **761 个 2025–2026 CVE** → **16 张新卡 + 4 张补强**（泛微 E-cology `dubboApi` 在野 RCE · SharePoint `/_trust` 反序列化含 farm 机器密钥 · Rails Active Storage 四层解析混淆 · MariaDB `.frm` OOB · AIOWPM 窃 `secret_key` → mu-plugin · ServiceNow KEV 沙箱逃逸）；`hermes-skills/` **2,334 → 2,350 张**（20 文件 / +918 行）。详见 [UPDATE-2026-11-05](docs/updates/UPDATE-2026-11-05.md)
 - 2026-11-01：**报告包蒸馏（127 篇）+ threatwire 情报卡 + 技能库 2,330** — `报告.zip` 330 文件 → 127 篇去重 → 2,474 finding 归 **29 技术族**：**17 张新卡 + 41 张老卡补 45 处**；`hermes-skills/` **2,206 → 2,330 张 / 13,024 文件 / 155 MB**；推前脱敏闸拦下 3 处明文。详见 [UPDATE-2026-11-01](docs/updates/UPDATE-2026-11-01.md)
 - 2026-10-23（上一轮）：**本机技能库全量入仓** — `hermes-skills/` **2,206 张卡 / 12,865 文件 / 153M**（启用 401 + 归档 1,805），`.gitignore` 解禁，`sync-hermes-skills.sh` 默认源即全量。同批：`ai-config/hermes/` 覆盖 MEMORY/USER + 新增 SOUL.md；发布前深度脱敏 **4,900+ 处**（邮箱 3,322 / 手机 834 / 凭据 724 / 身份证 32 / 云 AK 6 / hex 21 / Bearer 17 / 私钥块 3 / 自有 IP 13）。详见 [UPDATE-2026-10-23](docs/updates/UPDATE-2026-10-23.md)
@@ -13,13 +14,41 @@
 **👉 完全零基础：只看 [`START.md`](START.md)（3 步）**  
 **👉 AI 查「说了啥去哪个目录」：[`ROUTING.md`](ROUTING.md)**  
 **👉 全部主题地图：[`MASTER.md`](MASTER.md)**  
-**👉 本轮更新说明：见下方 §〇 本轮更新（2026-11-07）· 详情 [`UPDATE-2026-11-07.md`](docs/updates/UPDATE-2026-11-07.md)**
+**👉 本轮更新说明：见下方 §〇 本轮更新（2026-11-17）· 详情 [`UPDATE-2026-11-17.md`](docs/updates/UPDATE-2026-11-17.md)**
 
 ---
 
-## 〇、本轮更新了什么（2026-11-07）
+## 〇、本轮更新了什么（2026-11-17）
 
-### 11 个外部仓库吸收：12 张新卡 + 5 张补强 + 21 张历史欠账
+### 12 仓吸收：12 张新卡 + 33 张历史欠账 + 7 处补强
+
+**六 CVE 仓**逐份读 README 正文 + 拆 PoC 函数，不按标题建卡：
+
+| 仓 | 核心判据 | 落点 |
+|---|---|---|
+| `Rat5ak/ASSOC_ARRAY_SHORTCUT-CHAIN-EoP` | 该节点已是另一 shortcut 的 target 时，新 shortcut 被挂成旧 shortcut 的**下一个 node** → 破坏不变量。**18 插入 / 1 删除 / 1 `add_key(2)`** 复现；`fake_key->user` 落在 `struct cred` 下方 8 字节，per-UID 配额写进 `cred->cap_effective` | `assoc-array-shortcut-chain-eop` |
+| `V4bel/NoisyTCP` | `request_sock` ABA → NULL listener；**仅需 `listen()`**，Nginx/Apache/SSH 默认配置 5 秒–2 分钟崩；2015-10-03 引入、2026-11-03 修复 | `cve-2026-99288-linux-tcp-reqsk-race` |
+| `rootagi/CVE-2026-98432` | 补齐完整链：`unshare -Urn` + TAP → `ireq_opt` 回收 → `ip_options_build()` 把 `0x0f02000a` 写进 `shinfo->destructor_arg` → `uarg->ops->complete()` 得 CPL0 → `modprobe_path`。**57 字节**是关键常数；4 个 Arch 7.2.x 实测 root | `cve-2026-98432-linux-tcp-race-uaf`（85 → 208 行） |
+| `crisprss/cve-2026-88235` | `ICbsSession10::CreateExternalTransformerExecutor` **不校验调用者**；`TransformInvoke Plugin="CopyData"` 无签名/无源/无目录限制；执行者 `TiWorker.exe` | `cve-2026-88235-trustfall-windows-cbs-lpe` |
+| `briskets/CVE-2026-126187-poc` | Flight **desync**：共享 ArrayBuffer 被 transfer/detach 后 decoder 多读进填充字节，在 resume 偏移伪造 Flight row 调真实 Server Action。`GET /?annotation=<b64>`，不走 `Next-Action` | `cve-2026-126187-react-server-components-rce` |
+| `MSPNightmare/CVEs/0-Days/N-Central N-Able` | **101 文件 / 43 条原语**；`4EverAble2Shell` 一条报文打穿 2026.4.1.26 HF2：`ServerUI` 的 `<exceptionName>jline.internal.TerminalLineSettings</exceptionName>`，Axis 校验类型**之前**就构造该类，JLine 把 `<data>` 拼进 `sh -c` 以 `nable` 执行 | `nable-ncentral-appliance-pentest`（+§9，24 行 CVE 表） |
+
+**`报告.zip` 第二轮**：146 文件 → sha1 去重 **96 篇独立文档 / 221 条漏洞小节**，逐篇台账 146 行 **0 未匹配**。按题材落 4 卡：
+
+- **`hotel-pms-unauth-surface`（185 行）** — 西软云 XMS / 鹿马 / 别样红 NextPMS / 麦田云 / 金天鹅 / 住哲 / 钛合云 / 绿云 / 盟广。核心是**响应判据矩阵**：`401`=有 `[Authorize]`；`500 An error has occurred`=缺 `[Authorize]` 但**鉴权前已执行**；`434 域名不存在`=**多租户枚举 oracle**（别样红 434 域名里 20 个有效租户）；`{"State":201,"ErrMsg":"系统出现小问题了"}`=**验签被跳过**。**404 是 Referer 软门**——补 `Referer: https://<host>/WebXMS/` 从 404 恢复 200。PSB 公安报送面（`/gw/psbmgr/guest/reportCheckIn`、`xopgetpsblist`）存真实住宿登记；鹿马的 AES key 复用为 PSB `encodeKey`，拿一个等于拿两个
+- **`signature-gate-bypass`（160 行）** — 三类：硬编码盐 / **条件校验置空**（参数删掉或置 `""`、`null`，服务端 `if (sign != null)` 分支不进）/ 密钥复用。置空实验：逐参数置空 + 错签名，判据是响应从「签名错误」变「业务层错误」
+- **`sub2api-plugin-rce`（184 行）** — **自研 0day，CVSS 9.1**：未签名插件 zip → enable → 重启加载 → 任意命令。manifest 六条约束报错原文全录；`PrivateTmp` 坑（载荷写 `/tmp` 起不来，须写 `/opt/sub2api/data/`）；实测 `uid=985(sub2api)`
+- **`x-ui-panel-takeover`（182 行）** — `securecookie.New(secret, nil)`，**blockKey=nil 只签名不加密** → 自签 cookie。两判据：`checkAPIAuth` 未登录返 **404**（非 401/302）；**gob 类型名须完整包路径** `github.com/mhsanaei/3x-ui/v2/database/model.User`，自建 `package model` 只得 `model.User`，解码静默失败
+
+**7 处补强**：`sqli-manual`（§7.1 注入点常在**列表页搜索/筛选字段**；§10 升级**四问边界**——权限 / `secure_file_priv` / **AppArmor 第三道门** / 堆叠）· `api-authz-idor-testing`（+§12 **uid 镜像钥匙**：多租户共用 JWT 密钥 + 各自从 1 编号，4 小时 120,081 条）· `egress-proxy-pool`（+§3 **Tor 电路隔离**：SOCKS5 凭据 = 独立电路，20 并发 9-10/s）· `gpu-hunter`（XDP+LKM rootkit：**摘链矛盾**——`/sys/fs/bpf/` 有 pin 但 `ip link` 没 `prog/xdp`；签名矛盾）· `cve-2026-98432-linux-tcp-race-uaf` · `nable-ncentral-appliance-pentest` · `ibm-rmc-novalink-pentest`
+
+**33 张历史欠账**：本机一直有、仓库缺失，本批一次补齐（`admin-panel-api-surface-mining` / `auth-oracle-mask-brute` / `fastadmin-member-h5-pentest` / `cots-vendor-source-audit` / `im-sign-gate-and-file-surface` / `media-archive-pii-harvest` / `member-data-surface-audit` / `xyadmin-payment-platform-pentest` / `webmin-panel-vuln-matrix` / `loom-ai-agent-platform-pentest` 等）。
+
+**技能库 2,435 → 2,480 张**（238 文件 / 182 MB）。详见 [`UPDATE-2026-11-17.md`](docs/updates/UPDATE-2026-11-17.md)
+
+> 推前脱敏闸实测 **BLOCK → 修复 → OK**：首次全量同步把 10 条 denylist 字面量 + 7 处 `AKIA[0-9A-Z]{16}` 带回仓库，已回滚为仓库脱敏版，只增量同步本轮新卡与 5 张补强卡。
+
+### 上一轮（2026-11-07）：11 个外部仓库吸收 → 12 张新卡 + 5 张补强 + 21 张历史欠账
 
 11 个仓库全部**先体检再决定吸收方式**，不逐仓 clone 全量灌库——`yaklang/hack-skills` 103 张里 102 张与本地同构（99% 重合）只取 1 张；`Decepticon` 329 张按 22 类蒸馏成 36 切片不逐张建卡；`crazyMarky` 11 张太浅合并成 1 张速查表。
 
@@ -108,12 +137,12 @@
 | 初学可从 `START.md` 进，熟手可从 `MASTER`/`domains` 深挖 | 只有黑盒脚本、没有说明 |
 | **文档 + 工具链入口 + PoC/字典/战役脚本**一体 | 「只能读 md、真跑全靠宿主瞎猜」 |
 
-**规模（以本机实计，2026-11-07）：**
+**规模（以本机实计，2026-11-17）：**
 
 - **24** 个主题域
-- **约 23000+** 文件（`domains/` 正文；含 poc-catalog 全量；以 `find domains -type f | wc -l` 为准）
-- **2,421** 张技能卡（`hermes-skills/`，13,503 文件 / 163 MB；启用 616 + 归档 1,805）
-- **61** 条口语触发词 + `arsenal.db` 2,381 条检索索引（三通道：FTS / headings / body）
+- **约 29800** 文件（`domains/` 正文；实测 `find domains -type f | wc -l` = 29,836）
+- **2,480** 张技能卡（`hermes-skills/`，13,927 文件 / 182 MB；启用 675 + 归档 1,805）
+- **61** 条口语触发词 + `arsenal.db` 2,440 条检索索引（三通道：FTS / headings / body）
 - **80+** 工具清单（`scripts/tools-manifest.json` + `check-tools.sh` / `install-tools.sh`）
 
 > 旧文案里的「2879 / 3800+ / 5200+」是历史口径；**以本 README 与本地实计为准**。
@@ -352,6 +381,15 @@ bash scripts/install-tools.sh        # 按清单补工具
 ---
 
 ## 十、融合批次
+
+### 2026-11-17 · 12 仓吸收（六 CVE 仓 + 报告包第二轮）+ 技能库 2,480
+
+- 六 CVE 仓（`ASSOC_ARRAY_SHORTCUT-CHAIN` / `NoisyTCP` / `rootagi` / `TrustFall` / `Next.js RSC` / `N-Central N-Able`）**逐份读 README 正文 + 拆 PoC 函数**，最大 13,573 字符
+- `报告.zip` 第二轮：146 文件 → 96 篇去重 / 221 条小节 → **4 张新卡**（酒店 PMS / 签名闸门 / sub2api 0day / x-ui 接管）+ **5 处补强**
+- **12 张新卡 + 7 处补强 + 33 张历史欠账**；`hermes-skills/` **2,435 → 2,480**（13,927 文件 / 182 MB，启用 675 / 归档 1,805）；索引 2,440 / 触发词 61
+- 238 文件入仓；脱敏闸 **BLOCK → 修复 → OK**（全量同步带回 10 条 denylist + 7 处 AKIA，已回滚为脱敏版）
+- 路由层：`routing.json` 30 → **31 族**（新增 R31 行业垂直 SaaS），`test_route.py` **12/12**
+- 详账：[`UPDATE-2026-11-17.md`](docs/updates/UPDATE-2026-11-17.md)
 
 ### 2026-11-07 · 11 个外部仓库吸收 + 技能库 2,421
 

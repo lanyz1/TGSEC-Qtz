@@ -173,3 +173,50 @@ echo "[*] 存活: $(wc -l < /tmp/gpu_alive.txt), 捕获指纹: $(wc -l < /tmp/gp
 - 正确顺序：stop+disable+删 unit → daemon-reload → 删 cron → 多轮 kill → 删目录 → 重置 key → **静置≥60s** 复检；否则把瞬时清除误判为已清
 - 存活判据用 `nvidia-smi --query-gpu=utilization.gpu` 求和 ≥40，而非进程存在
 - 反竞争者：/proc/*/cmdline 正则 + 把对手落脚文件覆写为 `#!/bin/sh\nexit 0`
+
+## 内核级 rootkit（XDP + LKM）识别与处置 — h13 套件实证
+
+GPU 集群被投毒的进阶形态：用户态矿工之外，**先装一个内核态隐藏套件**再放矿工。
+2026-11-03 在 yangtzeailab GPU 集群 4 节点 2 分钟内批量投放，包结构（`h13.tgz`）：
+
+| 组件 | 作用 |
+|---|---|
+| `hwmon-helper` | XDP loader + 常驻器（用户态） |
+| `hwmon-poll` | 控制端 beacon，读写 BPF map |
+| `libh-modprobe` | 自实现 ELF 模块加载器（无 kmod 环境用） |
+| `hide-drv.ko` | **LKM：对象隐藏 + taint 洗白**（5 个 `prefix` 参数匹配文件名/PID） |
+| `hwmon-drv.ko` | **LKM：XDP 摘链 + 内核只读内存改写**（`set_memory_rw` 后改，再 `set_memory_ro`） |
+| `boot-helper.sh` | 编排器（安装/恢复全部组件） |
+
+伪装路径：`/usr/lib/nvidia/hwmon/`，进程名 `hwmon*`。
+
+### 检测：四条，按可靠性排序
+
+```bash
+# ① 摘链矛盾（最强指标，几乎无法伪造）
+ls /sys/fs/bpf/ | grep xdplink          # 有 pin
+ip link | grep -c 'prog/xdp'            # 但为 0  → XDP 被摘链但 pin 还在
+
+# ② taint 矛盾
+cat /proc/sys/kernel/tainted             # 加载了外部模块却 = 0 → 被洗白
+
+# ③ 模块名直查
+lsmod | grep -E 'hide_drv|hwmon_drv'
+
+# ④ BPF 数量不匹配
+cat /proc/vmallocinfo | grep -c bpf; bpftool prog list | wc -l
+ls -la /sys/fs/bpf/                     # h13_cmd / h13_events / h13_tb
+```
+
+辅助：`ps -eo comm | grep hwmon`（**会被 hide_drv 隐藏**，看到是运气，看不到不代表没有）；
+`ls /sys/kernel/debug/kprobes/list`（需 debugfs）。
+
+### 处置：唯一可靠方式 = 重启节点
+
+摘链 + 隐藏的组合让用户态清理（`ip link set xdp off`、`rmmod`、`rm pin`）**都可能失效**：
+`hide-drv.ko` 用 kprobe hook 隐藏对象，`hwmon-drv.ko` 直接改内核只读内存。
+**不要相信"rmmod 成功"的输出** —— 那正是它想让你看到的。
+
+正确顺序：取证（保存 `/sys/fs/bpf/` 列表、`lsmod`、tainted、进程树）→ 隔离节点 → **硬重启** →
+重启后立刻比对 `tainted` 与 `lsmod` 基线 → 重装 GPU 驱动前先查 `/usr/lib/nvidia/` 是否有非驱动文件。
+

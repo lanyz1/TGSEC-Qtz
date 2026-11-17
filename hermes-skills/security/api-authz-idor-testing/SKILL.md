@@ -211,4 +211,41 @@ python3 tools/ops/agent_probe.py fields --base https://game.TARGET --token $AGEN
 - 探测法：不带 Authorization 打一次，回 200/`code:200` 且数据变了 = 真未授权（不是仅“未拦截”）
 - 幂等验证：同 payload 重复 2 次，第二次仍成功且无副作用 → 可安全复验，适合做 PoC
 - 同类面：`updateXxx`、`bindXxx`、`changeOwner`、`transferXxx`、`setParent`——先搜接口名再打
-- 后果链：改绑后可用自己的推广码接管全部下游设备/代理，属于资金面前置面
+- 后果链：改绑后可用自己的推广码访问确认全部下游设备/代理，属于资金面前置面
+
+## 12. uid 镜像钥匙：多租户共用 JWT 密钥 + 各自从 1 编号
+
+**最省事的全库读取路径**，一次注册换一个库的读权限。
+
+### 机制
+- 主站与子租户（`<tenant>.example.com`）**共用同一套 JWT 验签密钥**；
+- 但用户表**各自从 uid 1 开始编号**，且鉴权只验签、不校验"这个 uid 属不属于当前租户"。
+
+### 判据（三步，全部只读）
+```bash
+# 1) 在任意租户注册（免邀请码 / 无短信最好）
+curl -s "https://<tenant>/v1/register" -d '{"phone":"<FRESH>","code":"<OCR>"}' -H 'Content-Type: application/json'
+# → {"token":"<TENANT_TOKEN>", "uid": 626}
+
+# 2) 拿这个 token 打**主站**（不是租户）
+curl -s "https://<main>/v1/user" -H "Authorization: Bearer <TENANT_TOKEN>"
+# → {"uid":626,"phone":"136****5423", ...}   ← 主站 uid 626 的真实档案
+
+# 3) 换租户再验一次，排除"主站就是同一个库"
+```
+
+**命中特征**：租户 token 在主站可用 + 返回的 uid 与你注册时拿到的 uid 一致 + 数据是别人的。
+三个条件同时成立才是"镜像钥匙"，只满足前两个可能只是共享库。
+
+### 变体识别
+- 主站 `/v1/user` 有 `uid` 参数 → 直接遍历，不用镜像；
+- token 里带 `tenant_id` 但服务端不校验 → 改 `tenant_id`（JWT 可解但不一定能改，需密钥）；
+- **A 租户注册 → B 租户读**（跨租户同 uid）比 A→主站 更常见。
+
+### 危害量化
+一旦成立，**注册速率 = 全库读取速率**。算力强国实测：4 小时 120,081 条，uid 覆盖 2–120,426
+（即几乎全量）。配额只按注册 IP 算，读接口不限速。
+
+### 修复方向（报告用）
+JWT 签发的 claim 里加 `tenant_id`，鉴权中间件强制 `where tenant_id = claim.tenant_id AND id = :uid`；
+用户表全局唯一序列（或 uid 加租户前缀），不复用编号空间。

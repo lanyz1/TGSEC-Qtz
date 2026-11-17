@@ -201,3 +201,77 @@ curl -x "$PROXY" -sk https://<目标站> -o /dev/null -w "%{http_code}"
 # 4. 通过代理继续作业
 python3 main.py --proxy "$PROXY" --task <your-task> --case <案卷>
 ```
+
+## 3. Tor 电路隔离：按配额维度绕限流
+
+**适用场景**：目标按 **TCP 源 IP** 计配额（注册次数、验证码次数、试错次数），
+且 `X-Forwarded-For` / `X-Real-IP` / `Client-IP` / `Forwarded` 四种头全都不生效。
+
+### 3.1 关键机制：SOCKS5 认证凭据 = 一条独立电路
+
+Tor 的 `IsolateSOCKSAuth`（默认开）让**每对 SOCKS5 用户名/密码**走一条独立电路，
+各自一个出口 IP。所以不需要重启 Tor、不需要等新 circuit：
+
+```python
+import socks, socket
+socks.set_default_proxy(socks.SOCKS5, "127.0.0.1", 9050,
+                        username=f"u{random.randrange(1<<30)}",
+                        password="x")     # ← 凭据唯一 = 电路唯一 = 出口唯一
+socket.socket = socks.socksocket
+```
+
+每次失败就换一组凭据，配额就绕过了。
+
+### 3.2 torrc 加固（防泄露 + 防自伤）
+
+```
+SocksPolicy accept 127.0.0.1
+SocksPolicy reject *
+
+# ★ DNS 全走 Tor（防 DNS 泄露，最容易翻车的一环）
+DNSPort 5353
+AutomapHostsOnResolve 1
+
+CircuitBuildTimeout 30
+NumEntryGuards 6
+KeepalivePeriod 60
+
+# 只当客户端，不做中继
+ORPort 0
+ExitRelay 0
+BridgeRelay 0
+```
+
+**DNS 泄露是这套方案唯一的硬伤**：如果 system resolver 还走本地 DNS，目标站的
+权威 DNS 能看到你的真实解析来源。必须把 `resolv.conf` 指到 `127.0.0.1:5353` 或在代码里
+强制 `socks5h://`（`h` = 让代理解析域名）。
+
+### 3.3 混合架构：把 Tor 往返压到 1 次
+
+Tor 慢，全走 Tor 会自伤。按"是否计入配额"分流：
+
+```
+直连  GET  /v1/captcha     → 解码（ddddocr）
+Tor   POST /v1/register    → token（失败即换电路重试）
+直连  GET  /v1/user        → 取档案
+```
+
+只把**计配额的那一步**放 Tor，其余直连。实测吞吐（单机）：
+
+| 并发 | 速率 | load | 封禁 |
+|---|---|---|---|
+| 10 | 4.9/s | 18 | 0 |
+| 20 | 9.2–10/s | 18–30 | 0 |
+| 40 | 2.8/s（自伤） | 447 | `CAPTCHA_ERROR` 泛滥 |
+
+**并发上限 20**。40 并发时 Tor 电路构建排队，验证码取回超时，反而更慢。
+
+### 3.4 判据：先确认配额维度
+
+```bash
+# 依次换头，看限流是否解除 —— 全无效才说明按 TCP 源 IP
+for h in X-Forwarded-For X-Real-IP Client-IP Forwarded; do
+  curl -s -o /dev/null -w "$h %{http_code}\n" "https://<target>/v1/register" -H "$h: 1.2.3.4"
+done
+```
+四种头全无效 → 上 Tor 电路。有一种生效 → 直接伪造头，别折腾 Tor。
