@@ -42,6 +42,6 @@ TGSEC=public仓 master f22dc2ff:hermes-skills全量已推(2217卡/12708文件/15
 §
 技能库本地记账OPTIMIZE-LOG.md;建库arsenal_build.py;改卡后cron 7260a4c2b961重建;评测longtask_battery.py;桩_stub-manifest.json;裁卡扫描skill-library-invocation-audit/scripts/trim_scan.py(只读)
 §
-worker .31/.60=2204+仓HEAD 4a6e3a25(旧库.mixed/.thin留作吸收原料)
+worker worker-b/worker-c=2204+仓HEAD 4a6e3a25(旧库.mixed/.thin留作吸收原料)
 §
 Vigil=老板监控(.166部署);已停+件隔离quarantine;恢复mv回/usr/bin+enable --now

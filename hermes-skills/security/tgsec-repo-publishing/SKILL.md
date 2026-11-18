@@ -156,7 +156,7 @@ public 仓也能满足「完整覆盖」，前提是**只推脱敏副本**，本
 5. **仓库对齐 + 一条脚本**：`git fetch -q origin master && git reset -q --hard origin/master`（不用 `pull`）→ `bash scripts/apply-arsenal-20261022.sh`。`APPLY_RC=0` 只说明脚本没崩，**不等于通过**。
 6. **三证验收**：`cat ~/.hermes/arsenal/gate_last.json` → `tier=full / total==disk / skipped=0 / ok=true` 且 core96 `94/96 · 96/96 · MISS 0`；再抽一条口语查询证**真能检索**（实测 `skill_find.py "1win 平台 打点" --phase recon` → TOP1 `1win-platform-pentest score=2028.5`）；最后 `rm -f /tmp/lib*.tar*` 清临时包。
 
-两台机器（`.31` / `.60`）的探测值、耗时与包 sha256：`references/new-machine-sync-20261022.md`。
+两台机器（`worker-b` / `worker-c`）的探测值、耗时与包 sha256：`references/new-machine-sync-20261022.md`。
 
 ## 吸收别机旧库独有卡：move-aside 之后的第二半
 

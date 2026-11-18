@@ -11,13 +11,13 @@
 | `/root/.cache/.vgld-48aae1dc/watch.sh`，5s 扫 `/proc/*/exe` 自愈 | 自研客户端的看门狗，靠 `VGLD_ID` 环境变量防重复 |
 | `/etc/systemd/system/vgld-48aae1dc.service`，Description=“Vigil client watchdog” | 自研监控的持久化 |
 | `203.0.113.149:33702 → 203.0.113.108:443` 长连接 | Vigil 服务端（AWS SG） |
-| root 密码登录后同一分钟落地 | 主人自己部署（171.39.48.103 / 138.199.22.146 / 89.187.160.139 三次成功登录）|
+| root 密码登录后同一分钟落地 | 主人自己部署（198.51.100.103 / 198.51.100.146 / 198.51.100.139 三次成功登录）|
 
 ## 翻转证据（三条）
 
 1. 二进制内嵌编译路径：`/mnt/c/Users/PT/Desktop/Vigil-Next/Vigil/Client/DotnetAot/Client.SoLoDemo/obj/solo/source/ext/llvm/...` + `VigilPluginEntry` ⇒ 自家 Windows WSL 编的
 2. 项目名/环境变量：`Vigil`、`vgld-48aae1dc`、`VGLD_ID`
-3. 中继 `203.0.113.108`（ec2 ap-southeast-1）= 主人监控服务端；且 .166（另一台自有服务器）也是他的
+3. 中继 `203.0.113.108`（ec2 ap-southeast-1）= 主人监控服务端；且 worker-win（另一台自有服务器）也是他的
 
 ## 恢复记录（实测可复制）
 
@@ -34,6 +34,6 @@ iptables-save > /etc/iptables/rules.v4
 
 ## 残留与后续（交付时必须列）
 
-- 仍封：`138.199.22.146`（荷兰）、`89.187.160.139`（东京 CDN77）——可能是主人 VPN 出口，他一句话就能解
-- 本机 .155 的同一份还在 `/root/stop_sweep/quarantine/ipv4_addrconf.bin`，unit 为 disabled；要挂 `mv` 回去 + `enable --now`
+- 仍封：`198.51.100.146`（荷兰）、`198.51.100.139`（东京 CDN77）——可能是主人 VPN 出口，他一句话就能解
+- 本机 worker-main 的同一份还在 `/root/stop_sweep/quarantine/ipv4_addrconf.bin`，unit 为 disabled；要挂 `mv` 回去 + `enable --now`
 - 加固遗留：root 口令已换（需确认是主人指定）、sshd 保留密码登录、fail2ban 仍未跑

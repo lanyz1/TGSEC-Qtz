@@ -13,7 +13,7 @@ tags: [hardening, defense, fail2ban, ufw, sshd, credential-rotation]
 ## 铁律
 1. **一次只改一层，改完立刻验，再动下一层**。顺序：口令 → fail2ban → sshd → 防火墙 → 复验。四层一起上，出问题分不清是谁掐的。
 2. **绝不把自己锁在门外**。动 sshd/ufw 前先确认当前会话来源与自家网段；改完必须用真认证打一次 22 端口（paramiko/sshpass 拿到 `AUTH_OK`）才算成功，不能只看 `systemctl is-active`。
-3. **保留老板自动化的命门**。`PermitRootLogin yes` + 口令登录常被 `.166` 这类部署机依赖，不许随手改成 `prohibit-password`；改口令前先说明“老口令的自动化会断”。
+3. **保留老板自动化的命门**。`PermitRootLogin yes` + 口令登录常被 `worker-win` 这类部署机依赖，不许随手改成 `prohibit-password`；改口令前先说明“老口令的自动化会断”。
 4. 只加防守、不删业务：预装服务和其他案卷文件一律不动。
 5. 每一步都要一条能贴给用户的证据（`sshd -T` 的值、`ufw status numbered`、`fail2ban-client status`、`Failed password` 归零），不要只报“已加固”。
 
@@ -35,7 +35,7 @@ passwd -S root      # 出 P 才叫有口令
 ```
 - **别只看 `chpasswd rc=0`**，用哈希自证：`python3 -c "import crypt,spwd;h=spwd.getspnam('root').sp_pwdp;print(crypt.crypt('<NEWPASS>',h)==h)"` → True。`$y$` = yescrypt。
 - 明文只落 `chmod 600` 的 `/root/.fleet_creds`，不进命令行历史、不进报告正文。
-- 改完立刻查依赖方（`.166` 部署脚本、fleet 自动化、写死旧口令的 cron），报告第一段就写“旧口令的自动化会断，需同步”。
+- 改完立刻查依赖方（`worker-win` 部署脚本、fleet 自动化、写死旧口令的 cron），报告第一段就写“旧口令的自动化会断，需同步”。
 
 ## Phase 3 fail2ban（爆破的真正防线）
 装包 → 写 `jail.local` → **reload** → 验监房数。三个必踩坑：

@@ -50,7 +50,7 @@ bash scripts/fleet/verify-auto-recall.sh <IP> [PORT]
 
 1. **`hermes` 不在远端 PATH**：用 `/usr/local/lib/hermes-agent/venv/bin/python -m hermes_cli.main`。
 2. **远端改 `plugins.enabled` 别覆盖已有项**：先读 `yaml.safe_load`，合并去重再 `config set`；
-   `.60` 上原有自己的 `skill-gate`，覆盖就丢。
+   `worker-c` 上原有自己的 `skill-gate`，覆盖就丢。
 3. **重启网关被本机守卫拦**：`terminal` 里的 `systemctl restart ...gateway` 会被
    `Blocked: ... from inside the gateway process` 挡。绕法：本地写脚本 → `base64 -w0` →
    ssh 远端 `base64 -d > /tmp/x.sh && bash /tmp/x.sh`。脚本由 sshd 会话执行，与网关进程无关。
@@ -59,21 +59,21 @@ bash scripts/fleet/verify-auto-recall.sh <IP> [PORT]
 5. **`hermes-gateway` + systemctl 同时出现在被扫描的脚本里也会触发守卫**，验收脚本里别写网关状态检查。
 6. **口径差**：`find ... -name SKILL.md`（含 `.archive/`）会大于 `arsenal_build.py` 的 total，
    `.archive/` 不计入索引；报数时把两个口径都列出来。
-7. **三机卡库是三条独立进化线**：实测 `.31` 与 `.60` 的「对方没有的卡」交集为 0，
+7. **三机卡库是三条独立进化线**：实测 `worker-b` 与 `worker-c` 的「对方没有的卡」交集为 0，
    全是各自 bot 实战写的。同步前必须先拉，否则一推就丢。
 
 ## 第四台 / 跳板机场景（2026-11-18 实测）
 
-`203.0.113.149`（HK, AS401701）是对本机 IP **直接 DROP**、只放行 `.60` 的 worker。
+`203.0.113.149`（HK, AS401701）是对本机 IP **直接 DROP**、只放行 `worker-c` 的 worker。
 所有操作必须两跳：
 
 ```bash
 ssh root@203.0.113.60 "sshpass -p '$FLEET_PASS' ssh root@203.0.113.149 '<cmd>'"
-cat file | ssh root@.60 "sshpass -p '$FLEET_PASS' ssh root@45 'cat > /tmp/file'"
+cat file | ssh root@worker-c "sshpass -p '$FLEET_PASS' ssh root@worker-hk 'cat > /tmp/file'"
 ```
 
 8. **判定「本机连不上」还是「服务挂了」**：从两台不同出口各打一次。本机全 `TIMEOUT/DROP`
-   而 `.60` 回 `REFUSED` 或 `OPEN` ⇒ 是**源 IP 白名单/DROP**，机器活着，别判死。
+   而 `worker-c` 回 `REFUSED` 或 `OPEN` ⇒ 是**源 IP 白名单/DROP**，机器活着，别判死。
 9. **`pgrep -f 'hermes_cli.main gateway run'` 抓不到主进程**：真实 cmdline 是
    `python3 -I -c <几千字的内联启动代码> gateway run`，pattern 中间隔着大段代码。
    正确做法读 systemd user unit：`XDG_RUNTIME_DIR=/run/user/0 systemctl --user <verb> hermes-gateway`，

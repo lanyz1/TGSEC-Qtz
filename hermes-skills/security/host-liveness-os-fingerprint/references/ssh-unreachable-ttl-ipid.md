@@ -20,9 +20,9 @@ $ ip route get 203.0.113.166
 
 | IP | 身份 | ttl | IP ID 序列 | TCP 22 | 判决 |
 |---|---|---|---|---|---|
-| `.155` 本机 | 真 Linux | 64 | — | open | 基准 |
-| `.31` / `.60` | 真 Linux worker | 64 | `64995,65016,65041` 跳跃 | SYN-ACK | 真机 |
-| **`.166` 目标** | ? | **128** | **`57629→57633` 严格 +1** | **NO-REPLY** | **Windows 真机** |
+| `worker-main` 本机 | 真 Linux | 64 | — | open | 基准 |
+| `worker-b` / `worker-c` | 真 Linux worker | 64 | `64995,65016,65041` 跳跃 | SYN-ACK | 真机 |
+| **`worker-win` 目标** | ? | **128** | **`57629→57633` 严格 +1** | **NO-REPLY** | **Windows 真机** |
 | `.3` / `.4` / `.7` / `.9` | 同 MAC `…:2F` | 128 | `64889→64893` 严格 +1 | NO-REPLY | 一机绑 4 IP |
 
 **结论：`ttl=128` + IP ID 全局单调 +1 = Windows TCP/IP 栈。**
@@ -52,7 +52,7 @@ UDP 打 33434 也不回 ICMP port unreachable，同样印证「全 DROP」。
 第一轮我看到「多个 IP 共 MAC + 全端口静默」时，**脱口而出「这是云 SDN 网关在代答 ARP/ICMP，主机根本没上线」**。
 错。两个证据把它顶翻了：
 
-1. **`.166` 的 MAC 是独占的**，一号一 IP；共享 MAC 的只是 `.3/.4/.7/.9` 那一台（一机多 IP）。
+1. **`worker-win` 的 MAC 是独占的**，一号一 IP；共享 MAC 的只是 `worker-net` 那一台（一机多 IP）。
 2. **IP ID 是整个 /24 一致的 Windows 特征**，且 ping reply 的 payload 完整回显。
 
 > 教训：**「多 IP 共 MAC」≠ 代答**。先想「一台机器买多个 IP」，再看 TTL/IP ID 是否同向。

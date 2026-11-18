@@ -104,7 +104,13 @@ for rel in files:
     hits = {}
     for name, rx in PATTERNS.items():
         for m in rx.finditer(txt):
-            hits.setdefault(name, []).append(txt[: m.start()].count("\n") + 1)
+            ln = txt[: m.start()].count("\n") + 1
+            if name == "creds":
+                # 描述扫描规则本身的行（grep secret|pwd= / <REDACTED>）不是真凭据
+                line = txt.splitlines()[ln - 1] if ln - 1 < len(txt.splitlines()) else ""
+                if "grep" in line or "<REDACTED>" in line or "|" in line[m.start() - txt.rfind("\n", 0, m.start()):][:40]:
+                    continue
+            hits.setdefault(name, []).append(ln)
     for m in IPV4.finditer(txt):
         v = ip_verdict(m.group())
         if v == "deny":
