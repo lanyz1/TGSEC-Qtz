@@ -54,3 +54,6 @@ docs/learning/
 # --- 引导标记（scripts/bootstrap.sh 生成，机器本地状态，不入库）---
 .tgsec-bootstrapped
 .tgsec-bootstrapped.*
+
+# --- Claude Code 技能副本（scripts/sync-agent-skills.sh 生成物，源在 hermes-skills/）---
+.claude/
