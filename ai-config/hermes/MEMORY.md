@@ -44,4 +44,4 @@ TGSEC=public仓 master f22dc2ff:hermes-skills全量已推(2217卡/12708文件/15
 §
 worker worker-b/worker-c=2204+仓HEAD 4a6e3a25(旧库.mixed/.thin留作吸收原料)
 §
-Vigil=老板监控(.166部署);已停+件隔离quarantine;恢复mv回/usr/bin+enable --now
+Vigil=老板监控(worker-win部署);已停+件隔离quarantine;恢复mv回/usr/bin+enable --now
