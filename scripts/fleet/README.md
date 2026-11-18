@@ -61,3 +61,27 @@ bash scripts/fleet/verify-auto-recall.sh <IP> [PORT]
    `.archive/` 不计入索引；报数时把两个口径都列出来。
 7. **三机卡库是三条独立进化线**：实测 `.31` 与 `.60` 的「对方没有的卡」交集为 0，
    全是各自 bot 实战写的。同步前必须先拉，否则一推就丢。
+
+## 第四台 / 跳板机场景（2026-11-18 实测）
+
+`203.0.113.149`（HK, AS401701）是对本机 IP **直接 DROP**、只放行 `.60` 的 worker。
+所有操作必须两跳：
+
+```bash
+ssh root@203.0.113.60 "sshpass -p '$FLEET_PASS' ssh root@203.0.113.149 '<cmd>'"
+cat file | ssh root@.60 "sshpass -p '$FLEET_PASS' ssh root@45 'cat > /tmp/file'"
+```
+
+8. **判定「本机连不上」还是「服务挂了」**：从两台不同出口各打一次。本机全 `TIMEOUT/DROP`
+   而 `.60` 回 `REFUSED` 或 `OPEN` ⇒ 是**源 IP 白名单/DROP**，机器活着，别判死。
+9. **`pgrep -f 'hermes_cli.main gateway run'` 抓不到主进程**：真实 cmdline 是
+   `python3 -I -c <几千字的内联启动代码> gateway run`，pattern 中间隔着大段代码。
+   正确做法读 systemd user unit：`XDG_RUNTIME_DIR=/run/user/0 systemctl --user <verb> hermes-gateway`，
+   用 `show -p ActiveEnterTimestamp --value` 验重启是否真生效。
+10. **卡数相等 ≠ 目录布局相等**：本机把办公/创意卡平铺在 `security/` 下，远端保留
+    `apple/ creative/ research/ devops/` 分类。`find | wc -l` 会差几十张，
+    但 `arsenal_build.py` 按 `name` 去重，**索引数与 enabled 数一致就代表能力等价**，
+    不要为了路径美观做大规模 mv（会打断正在跑的路由缓存）。
+11. **孤儿机的反向价值**：不同步的机器往往在独立进化。这台 2,423 张里有
+    **22 张比主线全**（净增 7–95 行、删除 0–2 行），6 张主线完全没有。同步顺序永远是
+    **先 md5 差集 → 行级 diff 判净增型 → 拉回 → 再推全量**，直接推会把它的增量冲掉。
