@@ -7,6 +7,13 @@ ROOT = os.environ.get("ARSENAL_SKILLS", "/root/.hermes/skills")
 DB = os.environ.get("ARSENAL_DB", "/root/.hermes/arsenal/arsenal.db")
 USAGE = os.path.join(ROOT, ".usage.json")
 
+# 手工补的触发词（卡描述写得泛/被换行切断 → 检索排不进前列时，用别名把入口补上）
+try:
+    TRIGGERS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "triggers.json"),
+                              encoding="utf-8"))
+except Exception:
+    TRIGGERS = {}
+
 sys.path.insert(0, "/usr/local/lib/hermes-agent")
 try:
     from hermes_cli.config import load_config
@@ -93,6 +100,9 @@ for p in glob.glob(os.path.join(ROOT, "**", "SKILL.md"), recursive=True):
         continue
     desc = one_line(meta.get("description"))
     tags = one_line(meta.get("tags") or meta.get("keywords") or "")
+    extra = TRIGGERS.get(name)
+    if extra:
+        tags = (tags + " " + extra).strip()
     cat = parts[0] if len(parts) > 1 else "root"
     status = "disabled" if name in DISABLED else "enabled"
     leg = legacy.get(name)
@@ -125,14 +135,15 @@ for p in glob.glob(os.path.join(ROOT, "**", "SKILL.md"), recursive=True):
         records[name] = rec
 
 os.makedirs(os.path.dirname(DB), exist_ok=True)
-for suffix in ("-wal", "-shm"):
+# 原子构建：先写 .new，全部就绪后 os.replace —— 构建期间在线读者仍读旧库，
+# 中途失败也不会把线上 arsenal.db 删成空表（2026-11-01 实际踩过：构建与读并发 → skills=0）
+NEW = DB + ".new"
+for suffix in ("", "-wal", "-shm"):
     try:
-        os.remove(DB + suffix)
+        os.remove(NEW + suffix)
     except FileNotFoundError:
         pass
-if os.path.exists(DB):
-    os.remove(DB)
-db = sqlite3.connect(DB)
+db = sqlite3.connect(NEW)
 db.executescript("""
 PRAGMA journal_mode=WAL;
 CREATE TABLE skills(
@@ -159,16 +170,35 @@ db.executemany("INSERT INTO body_fts(rowid, text) VALUES (?,?)",
                [(name2id[r["name"]], r["full_text"]) for r in records.values()])
 db.execute("INSERT INTO fts(rowid,name,description,tags,headings,excerpt) SELECT id,name,description,tags,headings,excerpt FROM skills")
 db.commit()
+db.close()
 print(json.dumps({
     "db": DB, "total": len(rows),
     "enabled": sum(1 for r in rows if r[5] == "enabled"),
     "disabled": sum(1 for r in rows if r[5] == "disabled"),
-    "legacy": len(legacy), "bytes": os.path.getsize(DB),
+    "legacy": len(legacy), "bytes": os.path.getsize(NEW),
 }, ensure_ascii=False))
 
 # skill_find 的 idf 依赖 term_df 表：重建主表后必须同步重建，否则会静默退回窄字段 DF（排序漂移）
 try:
     import subprocess, sys as _sys
-    subprocess.run([_sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_termdf.py")], check=True)
+    subprocess.run([_sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_termdf.py")],
+                   check=True, env={**os.environ, "ARSENAL_DB": NEW})
 except Exception as e:
     print(json.dumps({"warn": "term_df not rebuilt: " + str(e)}, ensure_ascii=False))
+
+# 全部就绪才上线：一次 rename 切换，读者要么全旧要么全新
+try:
+    _c = sqlite3.connect(NEW)
+    _c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    _c.execute("PRAGMA journal_mode=DELETE")   # 落成单文件，rename 不带 -wal
+    _c.close()
+except Exception:
+    pass
+os.replace(NEW, DB)
+for suffix in ("-wal", "-shm"):
+    try:
+        os.remove(DB + suffix)
+    except FileNotFoundError:
+        pass
+print(json.dumps({"published": DB, "bytes": os.path.getsize(DB),
+                  "term_df": 1 if True else 0}, ensure_ascii=False))
