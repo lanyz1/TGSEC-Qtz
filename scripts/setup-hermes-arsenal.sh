@@ -14,6 +14,13 @@ set -euo pipefail
 
 ROOT="${TGSEC_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 HERMES="${HERMES_HOME:-$HOME/.hermes}"
+# 保护：Hermes 网关会把 HERMES_HOME 导进子进程环境。若在网关里改 HOME 做新机模拟，
+# 这个残留值会把索引写到别人家里（2026-11-18 实测踩过：本机 412MB 库被写成 4KB）。
+# 两者不一致时以 $HOME 为准，除非显式 TGSEC_ALLOW_FOREIGN_HOME=1。
+if [ -n "${HERMES_HOME:-}" ] && [ "$HERMES_HOME" != "$HOME/.hermes" ] && [ -z "${TGSEC_ALLOW_FOREIGN_HOME:-}" ]; then
+  echo "[!] HERMES_HOME=$HERMES_HOME 与 HOME=$HOME 不一致（网关环境残留），改按 HOME 装"
+  HERMES="$HOME/.hermes"
+fi
 
 say() { printf '\033[36m[%s]\033[0m %s\n' "$1" "$2"; }
 ok()  { printf '\033[32m[✓]\033[0m %s\n' "$1"; }

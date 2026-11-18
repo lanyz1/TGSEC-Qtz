@@ -138,6 +138,28 @@ if [ -n "$EXTRA_DEST" ]; then
   DESTS+=("$EXTRA_DEST")
 fi
 
+# TGSEC_TARGETS:
+#   auto (默认) — 只装到「本机已存在的 AI 工具目录」，新机只装 ~/.hermes
+#   all         — 全部 10 个目录都拷（老行为，单次约 20 分钟）
+#   hermes      — 只装 ~/.hermes，其余一律跳过
+TARGETS="${TGSEC_TARGETS:-auto}"
+# auto: 项目内 5 个目录一律不拷（仓库里 hermes-skills/ 就是源，再复制一份纯属浪费），
+#       $HOME 下只拷本机真实存在的 AI 工具目录 → 新机只装 ~/.hermes，2 分钟内完成
+# all : 老行为，10 个目录全拷（约 20 分钟）
+# hermes: 只装 ~/.hermes
+if [ "$TARGETS" != "all" ]; then
+  _keep=(); _skipped=0
+  for d in ${DESTS[@]+"${DESTS[@]}"}; do
+    if [ "$TARGETS" = "hermes" ]; then _skipped=$((_skipped+1)); continue; fi
+    case "$d" in
+      "$ROOT"/*) _skipped=$((_skipped+1)); continue ;;
+    esac
+    if [ -d "$(dirname "$d")" ]; then _keep+=("$d"); else _skipped=$((_skipped+1)); fi
+  done
+  DESTS=(${_keep[@]+"${_keep[@]}"})
+  [ "$_skipped" -gt 0 ] && echo "[i] TGSEC_TARGETS=$TARGETS → 跳过 $_skipped 个目录（仓库内副本 + 本机不存在的工具）"
+fi
+
 SEEN="|"
 for d in "${DESTS[@]}"; do
   case "$SEEN" in
