@@ -27,7 +27,7 @@ elif [ ! -d "$SRC" ] && [ -d "$SUITE_DIR/.claude/skills" ]; then
   echo "[i] hermes-skills/ 不在仓内（瘦身后已 gitignore）→ 源回退 .claude/skills/"
 fi
 HERMES_DIR="${HERMES_DIR:-$HOME/.hermes}"
-DEST="$HERMES_DIR/skills/security"
+DEST="$HERMES_DIR/skills"   # 同级：hermes-skills/<cat>/ -> ~/.hermes/skills/<cat>/
 DRY=0
 PULL=0
 PRUNE=0
@@ -73,10 +73,10 @@ mkdir -p "$HERMES_DIR/skills"
 # resolution rglob's that tree and treats security.bak.*/<name> as Ambiguous.
 STAMP=$(date +%Y%m%d%H%M%S)
 BAK_ROOT="${HERMES_SKILL_BAK_ROOT:-$HERMES_DIR/skill-backups}"
-if [ -d "$DEST" ] && [ "$DRY" = 0 ]; then
+if [ -d "$DEST/security" ] && [ "$DRY" = 0 ]; then
   mkdir -p "$BAK_ROOT"
   BAK="$BAK_ROOT/security.bak.$STAMP"
-  cp -a "$DEST" "$BAK"
+  cp -a "$DEST/security" "$BAK"
   echo "[i] backup → $BAK"
   # keep last 3 backups only
   ls -1dt "$BAK_ROOT"/security.bak.* 2>/dev/null | tail -n +4 | while read -r old; do

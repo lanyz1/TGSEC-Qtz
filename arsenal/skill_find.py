@@ -265,7 +265,7 @@ def main():
     if q and os.environ.get("SKILL_FIND_NOLOG") != "1":
         try:
             import time as _t
-            with open("/root/.hermes/arsenal/query.log", "a", encoding="utf-8") as f:
+            with open(os.environ.get("ARSENAL_LOG", "/root/.hermes/arsenal/query.log"), "a", encoding="utf-8") as f:
                 f.write(json.dumps({"ts": _t.strftime("%Y-%m-%d %H:%M:%S"), "q": q,
                                     "phase": phase, "top": [x["name"] for x in out]},
                                    ensure_ascii=False) + "\n")

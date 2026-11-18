@@ -9,7 +9,7 @@ Usage:
 """
 import os, re, sys, json, sqlite3, argparse
 
-DB = "/root/.hermes/arsenal/vuln.db"
+DB = os.environ.get("ARSENAL_VULN_DB", "/root/.hermes/arsenal/vuln.db")
 CVE_RE = re.compile(r"CVE-\d{4}-\d{4,}", re.I)
 
 def terms_of(q):
