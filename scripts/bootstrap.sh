@@ -94,6 +94,9 @@ if [ -d "$HOME/.hermes" ]; then
     bash "$ROOT/ai-config/hermes/setup.sh" || true
   fi
   echo "[✓] Hermes memories（技能已由 sync-agent-skills 处理）"
+  if [ -f "$ROOT/scripts/setup-hermes-arsenal.sh" ]; then
+    bash "$ROOT/scripts/setup-hermes-arsenal.sh" || echo "[!] arsenal 索引未建成，手动补: bash scripts/setup-hermes-arsenal.sh"
+  fi
 else
   echo "[i] 无 ~/.hermes — 跳过 Hermes memories（正常）"
 fi
