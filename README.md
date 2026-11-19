@@ -1,6 +1,7 @@
 # TGSEC-Qtzuu · 安全知识聚合库
 
-- 2026-11-17：**12 仓吸收（六 CVE 仓 + 报告包第二轮）+ 33 张历史欠账 + 技能库 2,480** — 六仓逐份读 README 正文（最大 13,573 字符）+ 拆 PoC：`ASSOC_ARRAY_SHORTCUT-CHAIN`（**无 CVE，补丁至 11-15 未进 mainline**，13 年潜伏，`CapEff 0 → 0xffffffff`）· `NoisyTCP`（CVE-2026-99288，**仅 `listen()` 即可远程打崩**，Nginx/Apache/SSH 默认配置 5 秒–2 分钟）· `rootagi`（98432 **完整 LPE**：ring-0 回调 → `modprobe_path`，4 个 Arch 7.2.x 实测 root）· `TrustFall`（CBS COM → **任何交互用户任意文件写**）· `Next.js RSC`（16.0–16.4 Flight desync，`GET /?annotation=`）· `N-able`（101 文件 43 条原语，**4EverAble2Shell 一条报文打穿**，24 行 CVE 表）；`报告.zip` 第二轮 146 文件 → 96 篇去重 / 221 条小节 → `hotel-pms-unauth-surface`（六酒店 PMS 家族，**响应判据矩阵 + 404 是 Referer 软门 + PSB 报送面**）· `signature-gate-bypass`（**条件校验置空**）· `sub2api-plugin-rce`（自研 0day，未签名插件 → `uid=985`）· `x-ui-panel-takeover`（`securecookie` blockKey=nil + **gob 完整包路径坑**）；`hermes-skills/` **2,435 → 2,480 张**（238 文件 / 182 MB）。详见 [UPDATE-2026-11-17](docs/updates/UPDATE-2026-11-17.md)
+- 2026-11-19：**四仓吸收（AboutSecurity / Agentic-Bug-Hunter / NetExec / GPUStack PoC）+ Confluence 补位** — 68 MB 的 AboutSecurity（249 卡 / 664 篇漏洞文档）逐目录过滤后只取 tool 层 → `recon-toolchain-profiles`（spray 模式生成 / gogo 端口组 / ksubdomain 带宽 / ccupp 中文画像字典）；Agentic 25 卡里 9 张与库内同名，唯一硬货 `bug-chaining` 蒸馏成 `bug-chain-escalation-matrix`（**15 型链的连接器表**：哪两个单点能接、缺哪个 gadget 就断 + 4 类升级阶梯 + CVSS 乘数）；NetExec **137 模块** AST 全抽 → `netexec-module-matrix`（含 **10 个已被移除、全并进 `coerce_plus` 的模块**，照旧教程打会空转）；CVE-2026-102895 PoC 44 文件拆完 → `gpustack-preauth-admin-takeover`（**loopback 提权修于 2.2.0、未验签 SAML 修于 2.2.2**，只升一个版本仍被打穿；API Key 无视来源 IP = 持久化）；路由回归掉的那条 `confluence rce` 由新卡 `atlassian-confluence-pentest` 补上（22515 建管 / 22518 restore / 22527 OGNL / 21683 上传）。`Vuln/` 补 3 篇真缺（Konga / MinIO / cups-browsed）。技能库 **2,480 → 2,485**，`vuln.db` 重建 **8,142** 条，`selftest` **30/30**。详见 [UPDATE-2026-11-19](docs/updates/UPDATE-2026-11-19.md)
+- 2026-11-17（上一轮）：**12 仓吸收（六 CVE 仓 + 报告包第二轮）+ 33 张历史欠账 + 技能库 2,480** — 六仓逐份读 README 正文（最大 13,573 字符）+ 拆 PoC：`ASSOC_ARRAY_SHORTCUT-CHAIN`（**无 CVE，补丁至 11-15 未进 mainline**，13 年潜伏，`CapEff 0 → 0xffffffff`）· `NoisyTCP`（CVE-2026-99288，**仅 `listen()` 即可远程打崩**，Nginx/Apache/SSH 默认配置 5 秒–2 分钟）· `rootagi`（98432 **完整 LPE**：ring-0 回调 → `modprobe_path`，4 个 Arch 7.2.x 实测 root）· `TrustFall`（CBS COM → **任何交互用户任意文件写**）· `Next.js RSC`（16.0–16.4 Flight desync，`GET /?annotation=`）· `N-able`（101 文件 43 条原语，**4EverAble2Shell 一条报文打穿**，24 行 CVE 表）；`报告.zip` 第二轮 146 文件 → 96 篇去重 / 221 条小节 → `hotel-pms-unauth-surface`（六酒店 PMS 家族，**响应判据矩阵 + 404 是 Referer 软门 + PSB 报送面**）· `signature-gate-bypass`（**条件校验置空**）· `sub2api-plugin-rce`（自研 0day，未签名插件 → `uid=985`）· `x-ui-panel-takeover`（`securecookie` blockKey=nil + **gob 完整包路径坑**）；`hermes-skills/` **2,435 → 2,480 张**（238 文件 / 182 MB）。详见 [UPDATE-2026-11-17](docs/updates/UPDATE-2026-11-17.md)
 
 > **@TGSEC社区 · @TGSEC-Qtzuu 整理**  
 > 面向 **AI + 人** 的授权安全知识库：渗透测试、挖洞、红队方法论，按**攻击面**组织，可直接丢给 Grok Build / Claude / Cursor / Hermes / Codex 等使用。
@@ -10,7 +11,7 @@
 **👉 完全零基础：只看 [`START.md`](START.md)（3 步）**  
 **👉 AI 查「说了啥去哪个目录」：[`ROUTING.md`](ROUTING.md)**  
 **👉 全部主题地图：[`MASTER.md`](MASTER.md)**  
-**👉 本轮更新说明：[`UPDATE-2026-11-17.md`](docs/updates/UPDATE-2026-11-17.md)（12 仓吸收 · 12 新卡 + 33 欠账 + 7 补强）· 历史批次全在 [`docs/updates/`](docs/updates/)
+**👉 本轮更新说明：[`UPDATE-2026-11-19.md`](docs/updates/UPDATE-2026-11-19.md)（四仓吸收 · 5 新卡 + 3 篇漏洞文档 + Confluence 补位）· 历史批次全在 [`docs/updates/`](docs/updates/)**
 
 ---
 
@@ -25,12 +26,12 @@
 | 初学可从 `START.md` 进，熟手可从 `MASTER`/`domains` 深挖 | 只有黑盒脚本、没有说明 |
 | **文档 + 工具链入口 + PoC/字典/战役脚本**一体 | 「只能读 md、真跑全靠宿主瞎猜」 |
 
-**规模（以本机实计，2026-11-17）：**
+**规模（以本机实计，2026-11-19）：**
 
 - **24** 个主题域
-- **约 29800** 文件（`domains/` 正文；实测 `find domains -type f | wc -l` = 29,836）
-- **2,480** 张技能卡（`hermes-skills/`，13,927 文件 / 182 MB；启用 675 + 归档 1,805）
-- **61** 条口语触发词 + `arsenal.db` 2,440 条检索索引（三通道：FTS / headings / body）
+- **约 29800** 文件（`domains/` 正文；实测 `find domains -type f | wc -l` = 29,833）
+- **2,485** 张技能卡（`hermes-skills/`，13,932 文件 / 182 MB）
+- **73** 条口语触发词 + `arsenal.db` 2,774 条检索索引（启用 574 / 归档 2,200；三通道：FTS / headings / body）
 - **80+** 工具清单（`scripts/tools-manifest.json` + `check-tools.sh` / `install-tools.sh`）
 
 > 旧文案里的「2879 / 3800+ / 5200+」是历史口径；**以本 README 与本地实计为准**。
@@ -270,16 +271,17 @@ bash scripts/install-tools.sh        # 按清单补工具
 
 ## 十、融合批次
 
-### 2026-11-17 · 12 仓吸收（六 CVE 仓 + 报告包第二轮）+ 技能库 2,480
+### 2026-11-19 · 四仓吸收（AboutSecurity / Agentic-Bug-Hunter / NetExec / GPUStack PoC）+ 技能库 2,485
 
-- 六 CVE 仓（`ASSOC_ARRAY_SHORTCUT-CHAIN` / `NoisyTCP` / `rootagi` / `TrustFall` / `Next.js RSC` / `N-Central N-Able`）**逐份读 README 正文 + 拆 PoC 函数**，最大 13,573 字符
-- `报告.zip` 第二轮：146 文件 → 96 篇去重 / 221 条小节 → **4 张新卡**（酒店 PMS / 签名闸门 / sub2api 0day / x-ui 接管）+ **5 处补强**
-- **12 张新卡 + 7 处补强 + 33 张历史欠账**；`hermes-skills/` **2,435 → 2,480**（13,927 文件 / 182 MB，启用 675 / 归档 1,805）；索引 2,440 / 触发词 61
-- 238 文件入仓；脱敏闸 **BLOCK → 修复 → OK**（全量同步带回 10 条 denylist + 7 处 AKIA，已回滚为脱敏版）
-- 路由层：`routing.json` 30 → **31 族**（新增 R31 行业垂直 SaaS），`test_route.py` **12/12**
-- 详账：[`UPDATE-2026-11-17.md`](docs/updates/UPDATE-2026-11-17.md)
+- 68 MB 的 `AboutSecurity`（249 卡 / 664 篇漏洞文档）**逐目录过滤**：exploit 76 张与 `vuln.db` 同源、漏洞文档 660/664 已在库，只取 44 张 tool 卡 → `recon-toolchain-profiles`
+- `Agentic-Bug-Hunter` 25 卡，**9 张与库内同名**，其余逐张查库后只收 `bug-chaining` → `bug-chain-escalation-matrix`（15 型链连接器 + 升级阶梯）
+- `NetExec` **137 模块** AST 全抽 → `netexec-module-matrix`，含 **10 个已被移除并进 `coerce_plus` 的模块**（照旧教程会空转）
+- `CVE-2026-102895-POC` 44 文件 → `gpustack-preauth-admin-takeover`：**loopback 修于 2.2.0、SAML 修于 2.2.2**，只升一版仍被穿透；API Key 不校验来源 IP = 持久化
+- 路由回归缺的那条 `confluence rce` 由 `atlassian-confluence-pentest` 补上（22515 / 22518 / 22527 / 21683）
+- `Vuln/` 补 3 篇真缺（Konga `CVE-2021-42192` / MinIO `CVE-2023-28434` / cups-browsed `CVE-2024-47176`）；`vuln.db` 重建 **8,142** 条；`selftest` **30/30**
+- 详账：[`UPDATE-2026-11-19.md`](docs/updates/UPDATE-2026-11-19.md)
 
-> 历史批次（2026-11-07 及更早）不在 README 展开，见 [`docs/updates/`](docs/updates/) 与 `git log`。
+> 历史批次（2026-11-17 及更早）不在 README 展开，见 [`docs/updates/`](docs/updates/) 与 `git log`。
 
 ## 十一、和 reverse-skill 的关系
 
@@ -299,7 +301,7 @@ bash scripts/bootstrap.sh --force    # 或 sync-agent-skills / sync-hermes-skill
 bash scripts/apply-arsenal-20261022.sh   # 幂等；重建索引 + 跑门禁
 ```
 
-**更新说明文件：** `docs/updates/UPDATE-YYYY-MM-DD.md`（最新：[`UPDATE-2026-11-17.md`](docs/updates/UPDATE-2026-11-17.md)）。README 只保留**最近一次**更新摘要，历史见该目录与 `git log`。
+**更新说明文件：** `docs/updates/UPDATE-YYYY-MM-DD.md`（最新：[`UPDATE-2026-11-19.md`](docs/updates/UPDATE-2026-11-19.md)）。README 只保留**最近一次**更新摘要，历史见该目录与 `git log`。
 
 **旧版技能库怎么覆盖：** [`docs/UPGRADE-20261022-ARSENAL.md`](docs/UPGRADE-20261022-ARSENAL.md)（含手工步骤、验收清单、回滚、9 条坑）。
 
