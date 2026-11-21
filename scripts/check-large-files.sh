@@ -18,7 +18,7 @@ echo "[1/3] 单文件 > ${LIMIT_KB}KB 检查…"
 while IFS='|' read -r size path; do
   [ "$size" -le $((LIMIT_KB * 1024)) ] && continue
   # 中文/空格路径完整保留；白名单：PoC 武器目录 + 正文型后缀 → WARN 放行
-  if echo "$path" | grep -qE "$WL|\.md$|\.json$|\.txt$|\.cpp$|\.php$"; then
+  if echo "$path" | grep -qE "$WL|\.md$|\.json$|\.jsonl$|\.txt$|\.cpp$|\.php$"; then
     printf '  WARN %-10d %s\n' "$size" "$path"
   else
     printf '  FAIL %-10d %s\n' "$size" "$path"
@@ -39,7 +39,9 @@ pocbin=$(git -c core.quotePath=false ls-files | grep -E "$BIN_RE" | wc -l)
 echo "  INFO PoC 武器件 $pocbin 个（允许入库）"
 
 echo "[3/3] 重复技能镜像检查…"
-dupes=$(git ls-files | grep -cE '^(\.agents|\.codex|\.cursor|\.gemini|hermes-skills)/' || true)
+# hermes-skills/ 是技能唯一源（canonical，必须入库，不算镜像）；
+# 仅派生的技能副本禁止入库（.gitignore 已挡）；.claude/CLAUDE.md 与 settings.json 是配置，白名单放行。
+dupes=$(git ls-files | grep -cE '^(\.agents|\.codex|\.cursor|\.gemini)/|^\.claude/skills/' || true)
 if [ "$dupes" -gt 0 ]; then
   echo "  FAIL 技能镜像 $dupes 个"
   fail=1
