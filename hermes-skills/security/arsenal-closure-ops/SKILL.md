@@ -21,6 +21,10 @@ python3 selftest.py         # 路由回归应 30/30
 
 参考基线（2026-10-23）：arsenal 2,225 张（enabled 451 / disabled 1,774 / legacy 1,856）；vuln 8,007 条；selftest 30/30。
 
+**只加 3–5 张卡走增量**：`python3 /root/.hermes/skills/security/external-repo-absorption/scripts/arsenal_add_cards.py <SKILL.md...>`（插 `skills` 行 + FTS rebuild，秒级）；为几张卡跑全量 `arsenal_build.py` 是白等。但往 TGSEC `Vuln/` 补了文档就必须跑 `vuln_build.py`，否则 `vuln_find` 查不到。
+
+`selftest.py` 的 miss 是情报不是噪声：**miss 项通常=漏洞库有 PoC、技能库无卡**（2026-11-19 `confluence rce` 29/30 → 补卡后 30/30）。收尾时不许把 miss 当「回归波动」放过。
+
 基线只作**量级对照**，别当目标值背：以 build 输出的 JSON（`total/enabled/disabled/legacy/bytes`）为准，和上轮差 1~2 张是正常归档卡增删。
 口径提醒：`find ~/.hermes/skills -name SKILL.md` 会把 `.archive/` 下的归档重复卡算进去，build 不算 ⇒ **find 比 db 多 2 是正常的**（本库实测 2227 vs 2225），别把口径差当“没同步”。
 
@@ -33,7 +37,18 @@ python3 /root/.hermes/arsenal/skill_find.py "<新卡关键词>" --phase recon
 - ⚠️ **看完整 hits 列表，别 `head -6`** —— 实测新卡排在**第 2 位**，被 head 截断后误判成「没进索引」，白折腾一轮
 - `[E]` = enabled → 直接 `skill_view(name)`
 - `[D]` = 禁用归档 → 走该行 `load:` 给的 `catalog` + `references/legacy/<卡名>.md`
-- 新卡描述太素时会被归档老卡压分：把关键词（产品名/症状/手法名）写进 description 与正文首段即可上浮
+- 新卡描述太素时会被归档老卡压分：把关键词（产品名/症状/手法名）写进 description 与**章节标题**（不是只写正文段落）
+
+**粗排只读 name/description/tags/headings，不读 excerpt（2026-11-21 实测）**：
+`skill_find.py` 的 `score_row()` 在 rough 阶段 `if s > 0` 才进候选，excerpt 只在**精排**阶段按 8 分权重加分——
+正文写得再全，rough 阶段 0 分就被丢弃，**永远进不了精排**。所以三件事缺一不可：
+
+1. 正文里的关键词（`MTU`/`QUIC`/`IPv6`/症状名）**必须同时写进 `description` 和 `tags`**；
+2. `headings` 由 `## ` 行拼成 ⇒ 把词写进标题本身（`## 六、…（UDP 静默 / QUIC / IPv6 双栈 / MTU 黑洞 …）`）比写在段落里有用的多；
+3. 只改 SKILL.md、不回写 `skills` 表的 `description/tags/headings`，一样搜不到 —— patch 完必须重跑入库脚本把 frontmatter 同步进 DB。
+
+验收标准：`skill_find.py "<新词>" --top 5` 的**前三行里必须有这张卡**。没有就是没索引上，不是「库里没这张卡」。
+实测反例：正文 261 行写满 MTU/QUIC/UDP 三分，检索 `mtu` 全场 0 命中；补 description+tags+标题后同一查询 score=1111 排第一。
 
 ### 3. 案例课回写
 
@@ -101,7 +116,16 @@ ssh root@<host> "cd /root/.hermes/skills && find . -name SKILL.md -exec md5sum {
 2. 全库 grep 目标 token（域名/案子名）与**手法指纹**（接口名、参数名、框架名）
 3. 两个都命中才算真吸收；只命中通用手法卡 = 按形态吸收、按目标没留名，是正常形态但要说清楚
 
-详见 `references/fleet-parity-and-absorption-audit.md`。
+**自动调用四要件**（只推卡片 = 半瘫）：技能卡 + `arsenal.db` + 路由三件套（`route.py`/`routing.json`/`test_route.py`）+ 插件层（`auto-skill-recall` 的 `on_pre_llm_call` 注入、`arsenal-load`）。`config.yaml` 里连 `plugins:` 段都没有 ⇒ 这台机从来没配过；只有 `skill-gate` ⇒ 那是工具闸门，跟自动召回无关，追加新插件时必须保留原项。
+
+**常驻预算**（「卡太多调不到」的真病根不在检索、在提示词长度）：`enabled` 张数线性决定体积 —— 实测 986 张 = 76.5KB、560 张 = 43.0KB。改 `skills.disabled` 不用重启网关（`prompt_builder` 的 `cache_key` 含 `tuple(sorted(disabled))`，自动失效）；只有改插件代码 / `plugins.enabled` 才要重启。
+
+详见 `references/fleet-parity-and-absorption-audit.md`、`references/auto-recall-deployment-and-prompt-budget.md`。
+
+小批量审计（1–5 仓判「有没有吸收点」）、两套语料差值口径、逐仓处置台账：`references/github-skill-repo-absorption.md` §6。
+
+单批 5–20 个 CVE/PoC 仓库的完整处置（URL 去重、链接标题的 CVE 号不可信、本地 HIT 就并卡不重建、
+研究级 vs 实战级标注、落 `domains/0day-exploits/<product>/<CVE>/exploit/`）：`references/cve-repo-batch-absorption.md`。
 
 ## 交付账本要含
 
@@ -120,4 +144,7 @@ ssh root@<host> "cd /root/.hermes/skills && find . -name SKILL.md -exec md5sum {
 - ❌ 把「要不要清原件/清残留」也当成待办拖着 —— 明确抛给主人一句话
 - ❌ 没问就 `git push`（公开仓 = 对外发布；「保持现状」连撤回也一并禁止）
 - ❌ 把上一轮的「已全等」当现状复述（库一直在长，报数前重跑差集）
+- ❌ 认为「卡片同步完 = 自动调用生效」——缺插件层就是死通道，四要件要逐项验
+- ❌ 改完 `skills.disabled` 就去重启网关（cache_key 已含 disabled；本机重启等于杀自己这次会话）
+- ❌ `tail` 构建日志 / 写提交长消息时不避开 `gateway` 等敏感词（守卫扫内容，`exit 1` 且无 shell 报错就是它）
 - ❌ 借更新仓库的那几台机器当跳板/隧道（主人明令禁止）
