@@ -30,7 +30,7 @@
 **规模（以本机实计，2026-11-21）：**
 
 - **30** 个主题域（`domains/`）
-- **31,753** 文件（`domains/` 正文；实测 `find domains -type f | wc -l`）
+- **29,918** 文件（`domains/` 入库正文，`git ls-files domains`；本地实测 31,753，差额为未入库脚本副本与隐藏文件）
 - **2,923** 张技能卡（`hermes-skills/`，15,104 文件 / 196 MB；四机 skills 树含本地独有卡共 **3,046** 张）
 - **34** 个路由族 + `arsenal.db` **2,883** 条检索索引（启用 683 / 归档 2,200；三通道：FTS / headings / body）
 - **80+** 工具清单（`scripts/tools-manifest.json` + `check-tools.sh` / `install-tools.sh`）
