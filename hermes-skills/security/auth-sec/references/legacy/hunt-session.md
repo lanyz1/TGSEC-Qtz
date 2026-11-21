@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/hunt-session/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hunt-session/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/hunt-session/SKILL.md on 2026-10-21 -->
 
@@ -12,6 +13,7 @@ category: redteam
 tags: [session, hunt, redteam]
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/hunt-session`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-session/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-session`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-session/…')`，不要相对 `references/legacy/` 解析。
 
 

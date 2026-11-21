@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/phishing-infrastructure/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/phishing-infrastructure/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/phishing-infrastructure/SKILL.md on 2026-10-21 -->
 
@@ -7,6 +8,7 @@ name: phishing-infrastructure
 description: ⚙️ 钓鱼基础设施搭建 (Phishing Infrastructure)
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/phishing-infrastructure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/phishing-infrastructure/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/phishing-infrastructure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/phishing-infrastructure/…')`，不要相对 `references/legacy/` 解析。
 
 

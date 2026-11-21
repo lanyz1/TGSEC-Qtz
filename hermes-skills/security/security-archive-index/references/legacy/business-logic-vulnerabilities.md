@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/business-logic-vulnerabilities/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/business-logic-vulnerabilities/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/business-logic-vulnerabilities/SKILL.md on 2026-10-21 -->
 
@@ -8,6 +9,7 @@ description: >-
   Business logic vulnerability playbook. Use when reasoning about workflows, race conditions, price manipulation, coupon abuse, state machines, and multi-step authorization gaps.
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/business-logic-vulnerabilities`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/business-logic-vulnerabilities/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/business-logic-vulnerabilities`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/business-logic-vulnerabilities/…')`，不要相对 `references/legacy/` 解析。
 
 

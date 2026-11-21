@@ -12,13 +12,13 @@ worker 联盟后台，另有一个全公开的官方文档站（`wiki.<central>`
 
 ```bash
 # ✗ SNI=IP，只有 Host 头
-curl -sk -H "Host: nezawin.com" https://66.198.225.39/
+curl -sk -H "Host: nezawin.com" https://198.51.100.39/
 #   → code=000  size=0  ssl_verify_result=1
 #   → openssl: "TLSv1.3 (IN), TLS alert, internal error"
 #             "error:0A000438:SSL routines::tlsv1 alert internal error"
 
 # ✓ SNI=域名
-curl -sk --resolve nezawin.com:443:66.198.225.39 https://nezawin.com/
+curl -sk --resolve nezawin.com:443:198.51.100.39 https://nezawin.com/
 #   → 200  250,922 bytes
 ```
 
@@ -360,3 +360,11 @@ POST /api/auth/register {…}            → {"error":"multi_account_detected"} 
 - `/navigaciya/*`、`/.well-known/*`、`ads.txt`、`feed/`、`rss.xml` 全为托管商的统一 404。
 - 旧域（`gambler-panel.com/.is/.io/.net`、`wiki.gambler-panel.*`、`gambler-work.com`）**DNS 全空**：
   **下线域先 `dig`，再决定是否值得花时间**。
+
+## 20. 管理机定位：CT `gl.*` + SSH-only + CF 403 的读法
+
+- 站点矩阵/中央配置解完后，用 `crt.sh` 拉 `%.<base>` 的子域。管理机常命名为 `gl.`（管理）、`dl.`（下载）、`wgt.`（热更新）、`r2-xxN`（分站桶）；`gl` 往往不在页面里，只在证书日志里。
+- `gl.<base>` 解析到一台**只开 22/tcp**、SSH `publickey` only 的云主机（GCP/AWS）⇒ 不是“没有后台”，而是**后台 SPA 跑在它本机 `localhost:8081`，运维用 SSH 隧道进去**。没有私钥时不要在 8081 上反复扫。
+- 同一域名 `admin.<base>` 返回 **403 + 空 body**、而 `/admin.php` 返回 **404 + “File not found.”**：403 是源站 nginx `deny all`（不是 CF WAF），404 证明 PHP handler 活着、admin 入口被改名。**先找入口文件名，不要做 CF 绕过。**
+- 真浏览器打开 403 页仍是 403（无挑战）⇒ 不是浏览器可过的 WAF；换 CN 出口也 403 时，判源站 allowlist/deny，停止。
+- ViewDNS 历史 IP 常是域名前主人的旧记录（Host Europe/DOSARREST 之类），**不能当现源站**；只认当前 A/AAAA + 证书 + 同 C 段落地页。

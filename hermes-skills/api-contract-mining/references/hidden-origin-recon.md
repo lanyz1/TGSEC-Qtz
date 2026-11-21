@@ -56,3 +56,46 @@ Onshore proxies fronted by nginx/Tengine (ports 8080/3128) often answer a bare
 `CONNECT host:443` with HTTP 500 and return 200 once a normal browser `User-Agent` is sent on
 the CONNECT request. If a chained proxy works for curl but fails for the browser, test the
 provider's other ports and expect upstream slowness rather than a protocol error.
+
+## DNS TXT 域名池：前端自带的活域名清单
+
+前端 bundle 里如果出现「自己解析 DNS 再选域名」的代码，它同时就是一份运维的活域名表：
+
+- 特征字符串：`DNS_TARGET_DOMAIN`、`DNS_BACKUP_DOMAINS`、`dnsResolveUrl: "https://dns.alidns.com/resolve"`，
+  以及拼 `?name=<domain>&type=TXT&_t=<ts>` 的请求。
+- 直接查那条 TXT：`dig +short <target> TXT @192.0.2.5` → 拿到带引号的 base64 → `base64 -d` →
+  逗号分隔的**当前在用域名列表**。也可直接打 DoH：
+  `curl -s 'https://dns.alidns.com/resolve?name=<target>&type=TXT'`。
+- 实测：一个 `<?>xiow.<pool-domain>` 的 TXT 解出两条会员端域名，一条走 Cloudflare、一条走 EdgeOne。
+  客户端每 30s 刷一次，所以这张表会变，**隔一段时间重查**能拿到新上线的备用域。
+- 价值：备用域与主域的 CDN/WAF 姿态经常不一致（备用那条往往直接绑 EdgeOne/回源更松），
+  是绕主域边缘规则的最低成本入口；bundle 里的 `DNS_BACKUP_DOMAINS` 数组也一并读，两处取并集。
+- 同一套运营方可能给不同子系统各发一条 TXT（`admin<?>` / `api<?>` 之类）；按主域名的命名模式枚举 TXT 名，
+  只有真发过的会返回值，不会误报。
+
+## CT logs also enumerate admin/pay subdomains
+
+- `curl 'https://crt.sh/?q=%25.<domain>&output=json'` then unique every `name_value`. A mature
+target can hide `admin.`, `pay.`, `tcp.` subdomains that DNS wordlists miss; the admin UI is
+frequently on its own host and its API on a high port of the same IP.
+- Local resolvers may filter the CNAME while public resolvers still answer. Query
+`dig +short @198.51.100.8 <host>`, then use `curl --resolve <host>:443:<ip>` to keep SNI/Host
+matching (never edit `/etc/hosts` to redirect a live target).
+- A 403 on the admin vhost across every path is nginx server-level `allow/deny`, not a hidden
+  route: header spoofing only works when `real_ip` is configured. Move to the same IP's other
+  ports and the CORS header list (see `client-signature-scheme-reversal.md`).
+
+## Direct-IP vhost gateway: Host must be `<IP>:<port>`
+
+A Chinese origin front often answers every domain Host with the same
+"Please access via the domain name" page. That is a Host whitelist keyed to the
+machine's own listen address, not a dead end. Enumerate `Host` in this order:
+`domain` → `domain:port` → `IP` → `IP:port` → `127.0.0.1:port`, then
+`X-Forwarded-Host: domain`. Measured: on a CN member-API origin only
+`Host: <IP>:8088` returned the API (`/api/index/ping` → `+PONG`); every domain
+variant and `IP` alone returned the gateway page.
+
+Passing the gateway yields the app's ordinary surface only. Sensitive paths
+still 403 by nginx location rules and the SPA fallback still returns 200 for
+unknown paths — re-run the directory-level 403 test (same directory, random
+filename) before calling a config/backup file reachable.

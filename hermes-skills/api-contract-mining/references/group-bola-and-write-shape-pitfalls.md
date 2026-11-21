@@ -61,6 +61,10 @@ selfOpr  selfSlotIdentif  batchId  dayliModel  proxyUserAccount  proxyUserId
 
 ⇒ **判据是「用目标账号重放登录」，不是响应码**。另：该接口有频率限制（连测会吃 429「请求过于频繁」），矩阵测试要放慢单发。
 
+**字段名必须从前端 chunk 拿**：`update_pass` 一类接口的字段常是 `old_pass`/`new_pass`（不是 `old_password`/`password`）；用错字段会回“密码仅支持英文、数字和常见符号”这类**校验错误**，不要误判成接口坏了。
+
+**最稳的写 IDOR 判定：两个自有测试号 A/B。** A 的 token + B 的 `id`/`member_id` + 新密码 → 用 B 的新密码登录。成功才是越权；失败就是该 ID 参数被忽略。注意：改密会轮换 A 自己的密码，测前记录旧密码，测完用新密码回读，避免把“自己改了自己”误判成“目标被改”。
+
 ## 4. 分包被 WAF 挡 → 用 chunk 名反推端点，用 404 vs 500 判存在性
 
 `/assets/StatisticsApi-9hdjbLQ1.js` 等懒加载分包全被 CF 403（换 UA / 浏览器指纹客户端 / 同源 fetch 均无内容）。**但主包里的 chunk 文件名本身可用**：`StatisticsApi` / `BatchIndex` / `Invite` / `Index` / `Info` / `Edit` —— 功能名反推端点名做模糊测试，判据是：

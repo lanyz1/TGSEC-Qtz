@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/re-rtos/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/re-rtos/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/re-rtos/SKILL.md on 2026-10-21 -->
 
@@ -8,6 +9,7 @@ description: RTOS 结构分析：FreeRTOS/ThreadX/Zephyr/RT-Thread/VxWorks/QNX/R
 capabilities: [rtos-analysis]
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/re-rtos`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-rtos/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/re-rtos`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-rtos/…')`，不要相对 `references/legacy/` 解析。
 
 

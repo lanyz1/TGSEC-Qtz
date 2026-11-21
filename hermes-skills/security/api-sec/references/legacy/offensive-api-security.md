@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/offensive-api-security/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-api-security/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/offensive-api-security/SKILL.md on 2026-10-21 -->
 
@@ -7,6 +8,7 @@ name: offensive-api-security
 description: "Comprehensive API security testing methodology covering REST, gRPC, and WebSocket attack surfaces. Addresses the full OWASP API Security Top 10 2023 including BOLA/IDOR, broken authentication, excessive data exposure, rate limiting bypass, BFLA, mass assignment, SSRF, and security misconfiguration. Includes REST-specific attacks such as HTTP verb tampering, content-type switching, and parameter pollution. Covers gRPC exploitation through protobuf interception, reflection API enumeration, and metadata injection. Addresses WebSocket vulnerabilities including origin bypass, message injection, and cross-site WebSocket hijacking. Provides tooling guidance for Burp Suite, Postman, grpcurl, websocat, and mitmproxy. Each technique includes detection signatures and defensive indicators so you understand what artifacts your testing leaves behind. Designed for authorized penetration testing engagements against API-driven architectures."
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-api-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-api-security/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-api-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-api-security/…')`，不要相对 `references/legacy/` 解析。
 
 

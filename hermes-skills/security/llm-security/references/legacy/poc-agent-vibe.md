@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/poc-agent-vibe/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/poc-agent-vibe/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/poc-agent-vibe/SKILL.md on 2026-10-21 -->
 
@@ -7,6 +8,7 @@ name: poc-agent-vibe
 description: POC Agent — 基于指纹的已知漏洞验证
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/poc-agent-vibe`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/poc-agent-vibe/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/poc-agent-vibe`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/poc-agent-vibe/…')`，不要相对 `references/legacy/` 解析。
 
 

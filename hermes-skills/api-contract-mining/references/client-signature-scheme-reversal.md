@@ -78,3 +78,23 @@ Pitfalls:
   the dataset exists before treating an open endpoint as a finding.
 - Client-side encryption of credentials (`encryptionPassword`) can be raw RSA `NoPadding` rather
   than PKCS#1 — a mismatch makes every correct password look wrong.
+
+## 无 bundle 可读时：缺失头阶梯 + CORS 头清单
+
+原生 App / 加固包 / 远程配置型客户端拿不到 JS 签名代码时，不要先爆签名常量——先把**认证头的名字和单位**逼出来：
+
+1. 空 body、空自定义头 POST 登录端点，读第一个错误；逐次只补服务端点名的那个头：
+   - `请求头缺少x-nonce` → 加 `x-nonce`
+   - `请求头缺少x-timestamp` → 加 `x-timestamp`
+   - 变成 `时间差超过30秒` = 头齐了但**单位错**；秒/毫秒各试一次（有的服务只认毫秒）
+2. 头齐后错误变成 `数据签名不一致`，此时才进入签名算法问题。
+3. **先定位 secret 的来源再爆公式。** 如果客户端把 `signKey` 放在远程配置（如 `file.<domain>/tat.json`）且该配置域名无公网 DNS，客户端侧就没有可复算的密钥；继续跑 MD5/SHA/HMAC 组合是浪费。改用真机/用户网络取一次配置或一次登录请求；否则判死并写清「secret 服务端/远程下发」。
+4. 签名矩阵只在**已知 key 候选**（包内常量、UUID、appId）上跑；跑 100+ 组合全 `sign mismatch` 就停，不要把它当主要路径。
+
+## CORS 预检直接给认证头全集
+
+备用端口/网关的 `OPTIONS` 或任意响应里的 `Access-Control-Allow-Headers` 常把自定义认证头全列出来：
+`appid, noncestr, sign, timestamp, x-admin-password, x-nonce, x-timestamp, x-sign`。
+后台 UI 被 IP 白名单 403 时，先全端口扫同 IP；管理 API 往往在另一个高端口且 CORS 全开，头清单就是下一层的攻击面。
+
+`{"msg":"not found"}` 与 `404 page not found` 要分开：前者是**路由组存在**的自定义 404，后者是框架默认 404。

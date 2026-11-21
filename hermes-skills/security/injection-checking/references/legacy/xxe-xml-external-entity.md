@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/xxe-xml-external-entity/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/xxe-xml-external-entity/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/xxe-xml-external-entity/SKILL.md on 2026-10-21 -->
 
@@ -8,6 +9,7 @@ description: >-
   XXE playbook. Use when XML, SVG, OOXML, SOAP, or parser-driven imports may resolve external entities, files, or internal network resources.
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/xxe-xml-external-entity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xxe-xml-external-entity/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/xxe-xml-external-entity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xxe-xml-external-entity/…')`，不要相对 `references/legacy/` 解析。
 
 

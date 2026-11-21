@@ -92,7 +92,7 @@ def call(uri: str, payload: bytes, token: str | None = None, timeout=TIMEOUT):
     """payload = 已编好的业务消息字节；返回 (http_code, raw_bytes)"""
     headers = {"Content-Type": "application/x-protobuf", **sign(payload)}
     if token:
-        <REDACTED>"Authorization"] = token
+        headers["Authorization"] = token
     req = urllib.request.Request(HOST + uri, data=payload, headers=headers, method="POST")
     try:
         with urllib.request.urlopen(req, timeout=timeout, context=_CTX) as r:

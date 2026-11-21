@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/offensive-fuzzing-course/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-fuzzing-course/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/offensive-fuzzing-course/SKILL.md on 2026-10-21 -->
 
@@ -7,6 +8,7 @@ name: offensive-fuzzing-course
 description: "Week 2 of the exploit development curriculum. Covers fuzzing methodology: target selection, corpus generation, coverage-guided fuzzing with AFL++/libFuzzer, structured fuzzing, and triage/deduplication. Use when setting up fuzz campaigns, selecting harness strategies, or triaging fuzzer output."
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-fuzzing-course`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-fuzzing-course/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-fuzzing-course`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-fuzzing-course/…')`，不要相对 `references/legacy/` 解析。
 
 

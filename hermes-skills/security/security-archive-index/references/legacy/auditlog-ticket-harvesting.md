@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/auditlog-ticket-harvesting/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/auditlog-ticket-harvesting/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/auditlog-ticket-harvesting/SKILL.md on 2026-10-21 -->
 
@@ -7,6 +8,7 @@ name: auditlog-ticket-harvesting
 description: "审计日志活票收割: 无鉴权审计接口明文记 ST/JWT, TTL 内换票。触发: 审计日志, 活票, auditlog。"
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/auditlog-ticket-harvesting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/auditlog-ticket-harvesting/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/auditlog-ticket-harvesting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/auditlog-ticket-harvesting/…')`，不要相对 `references/legacy/` 解析。
 
 

@@ -53,3 +53,17 @@ full = await c(GetFullChannelRequest(r.chat)); full.full_chat.about, .participan
 → 解跳转链 → 解前端加密拿 API 与密钥 → 需要凭据时找 `/signup/visitor` 类免凭据端点 → 再用 crt.sh + 子域矩阵扩面。
 每一步都把「运营身份」（后台域名、TG、客服链接、邮箱、代理节点）单列一节进报告——这类目标的价值主要在
 **组织与资产定性**，不只是某个接口越权。
+
+## 5) 现代 cloak 落地页：短链 → 对象存储假政务页 → 微信小程序
+
+「官方通知群 / 邀请码」类短链常 301 到对象存储里的一个 HTML（阿里云 OSS `oss-cn-*`，对象公开读、桶列表 403）。页面本身是假政务/假政策落地页（抄真实政策原文、真 ICP 备案号 + 假公安备案号），负责过审和骗信任；真流量靠 JS 分流。
+
+- 页面 JS 是 `_0x` 字符串数组混淆：`_0x4fef()` 返回字符串表，`_0x175e(i)` 解码。不要整段跑；只抓 `sendFetch` / `getFrameUrl` / `getParams` / `getEnvironment` 四个函数（`scripts/deob_js_strings.js` 可直接 dump 字符串表）。
+- **回传端点** `sendFetch()`：把 `location.href` 以 FormData POST 到 `https://<随机>.<cloak-domain>/api.php/bus/visit/<env>`；`<env>` = `wx|douyin|weibo|qq|other`。这个 cloak 域名 WHOIS 常是真人姓名 + QQ，是运营技术线的新身份入口。
+- **UA 分流** `checkRobot()`：UA 命中 `mpcrawler/wechatcrawler/wx-spider/tencentbot/qqspider/wechatscanner/tencentsec` 等直接给假页；普通浏览器也落在 `other`。真页只在微信/抖音/微博/QQ 内嵌浏览器出现。
+- **参数轮换** `getParams()`：同一落地页接受 `ck/to/gif/pop/kfc/nws/ken/ques` 八种参数名，每个投放渠道一套；缺参数时 iframe 不加载，别把空白页当「站点挂了」。
+- **真页 URL 构造**：`https://<domain>/<随机7位>/<path>/<unix秒>/<tail>.html`；短链里的 `mini=<base64>` 解出 `域名/路径`，域名常是**不解析的假 TLD**（kill switch），只在微信小程序环境有意义。
+- 小程序短链（`mini=` 解出的 `xxx.yyy.hs/...`）不是公网 URL；要进群只能让用户用微信打开。不要在这个假 TLD 上做 DNS/端口探测。
+- 对象存储同目录常有多个落地页对象（随机路径 + 时间戳）；桶列表 403 时按已知对象 URL 直取。落地页的 ICP 备案号可去工信部查主办单位（需大陆网络/验证码）。
+
+Cloudflare 后的 cloak 后台（`ttlspop.<cloak-domain>`）通常是 ThinkPHP：`api.php/user/login` 要 `account`+`password`+图形验证码，`api.php/common/captcha` 返回 PNG，`api.php/bus/visit` 是访问记录。登录口常见**一发错密码即锁 1 天**，先看 `references/lockout-granularity-and-spray-budgeting.md` §8 再决定是否喷。

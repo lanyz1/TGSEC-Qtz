@@ -70,3 +70,10 @@ ws(token, gameid, o, issue)          // betpc28(token, gameid, betdata, issue)
 - `method 参数错误` = 后端**无**此方法（先打假名 `zzz_noexist` 校准形状）；`<x> 参数缺失或无效` = **真**方法。
 - 前端有完整调用点（`upflie` + FormData + 加密 `data` 部件）、后端回**与假名逐字相同**的错误 ⇒ **前端超前部署的假攻击面**，立即放弃该路线。
 - 云 WAF 对 `.git`/`.env` 回 403 + 1200B「网站防火墙」页（非 404）；判定要看产物特征串，命中防火墙字样一律算 WAF 拦截。
+
+## 7. 页面 chunk 的调用点 → API 函数定义（webpack / uni-app）
+
+- 页面 chunk 里常见 `(0,d.Ri)({level:e})` 或 `this.getTeamList(type)`；`Ri` / `getTeamList` 是 API 模块的导出别名，不是 URL。
+- 到主包或 API 模块 chunk 搜 `Ri` 的定义（`Ri:function(...)`、`Ri=function`、`export{...Ri}`），拿到真实 `/api/...` 路径与参数名。
+- 响应字段从同页模板反推：模板里出现 `realname/phone/level/is_sign`，说明列表项含这些字段，不必先猜。
+- 这是「调用点 → 定义 → 契约」的正向路径，比按页面文案猜端点稳；先拿调用点再发探针，避免把「参数猜错」误判成「接口无数据」。

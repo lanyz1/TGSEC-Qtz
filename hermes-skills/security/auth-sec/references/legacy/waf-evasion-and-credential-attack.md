@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/waf-evasion-and-credential-attack/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/waf-evasion-and-credential-attack/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/waf-evasion-and-credential-attack/SKILL.md on 2026-10-21 -->
 
@@ -9,6 +10,7 @@ version: 1.1.0
 tags: [pentest, waf, ratelimit, bruteforce, credential-attack, tor, redteam]
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/waf-evasion-and-credential-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/waf-evasion-and-credential-attack/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/waf-evasion-and-credential-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/waf-evasion-and-credential-attack/…')`，不要相对 `references/legacy/` 解析。
 
 

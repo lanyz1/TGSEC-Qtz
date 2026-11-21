@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/humanize-automation/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/humanize-automation/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/humanize-automation/SKILL.md on 2026-10-21 -->
 
@@ -17,6 +18,7 @@ related_skills:
   - tls-fingerprint-impersonation
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/humanize-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/humanize-automation/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/humanize-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/humanize-automation/…')`，不要相对 `references/legacy/` 解析。
 
 

@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/offensive-ssrf/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-ssrf/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/offensive-ssrf/SKILL.md on 2026-10-21 -->
 
@@ -7,6 +8,7 @@ name: offensive-ssrf
 description: "Server-Side Request Forgery testing checklist: SSRF discovery, blind SSRF with out-of-band, cloud metadata endpoints (AWS/GCP/Azure), SSRF filter bypass techniques (IP encoding, DNS rebinding, redirect chains), and SSRF to RCE escalation. Use for web app SSRF testing and bug bounty."
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-ssrf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-ssrf/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-ssrf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-ssrf/…')`，不要相对 `references/legacy/` 解析。
 
 

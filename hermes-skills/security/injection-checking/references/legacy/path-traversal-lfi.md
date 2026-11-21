@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/path-traversal-lfi/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/path-traversal-lfi/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/path-traversal-lfi/SKILL.md on 2026-10-21 -->
 
@@ -8,6 +9,7 @@ description: >-
   Path traversal and LFI playbook. Use when file paths, download endpoints, include operations, archive extraction, or wrapper behavior may expose filesystem control.
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/path-traversal-lfi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/path-traversal-lfi/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/path-traversal-lfi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/path-traversal-lfi/…')`，不要相对 `references/legacy/` 解析。
 
 

@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/security-awareness-training/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/security-awareness-training/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/security-awareness-training/SKILL.md on 2026-10-21 -->
 
@@ -8,6 +9,7 @@ description: 安全意识培训深度专业技能（v3.0高级版）：AI时代�
 version: 3.0.0
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/security-awareness-training`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/security-awareness-training/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/security-awareness-training`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/security-awareness-training/…')`，不要相对 `references/legacy/` 解析。
 
 

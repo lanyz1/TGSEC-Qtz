@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/reset-token-disclosure-ato/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/reset-token-disclosure-ato/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/reset-token-disclosure-ato/SKILL.md on 2026-10-21 -->
 
@@ -7,6 +8,7 @@ name: reset-token-disclosure-ato
 description: "找密接口回显 reset_token → 未授权账号接管(ATO)。"
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/reset-token-disclosure-ato`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/reset-token-disclosure-ato/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/reset-token-disclosure-ato`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/reset-token-disclosure-ato/…')`，不要相对 `references/legacy/` 解析。
 
 

@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/admin-cred-and-auth-bypass/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/admin-cred-and-auth-bypass/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/admin-cred-and-auth-bypass/SKILL.md on 2026-10-21 -->
 
@@ -14,6 +15,7 @@ metadata:
     related_skills: [admin-console-discovery, sensitive-dir-credential-hunt, heapdump-credential-hunter, jwt-attacks, frontend-auth-bypass, reset-token-disclosure-ato, api-authz-idor-testing, middleware-unauth-family, cn-admin-framework-pentest, spring-boot-api-pentest, admin-backdoor-persistence, credential-stuffing, vcs-repo-exposure, vendor-doc-default-credentials, server-getshell-playbook]
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/admin-cred-and-auth-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/admin-cred-and-auth-bypass/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/admin-cred-and-auth-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/admin-cred-and-auth-bypass/…')`，不要相对 `references/legacy/` 解析。
 
 

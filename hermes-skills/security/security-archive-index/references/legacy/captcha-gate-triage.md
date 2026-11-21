@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/captcha-gate-triage/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/captcha-gate-triage/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/captcha-gate-triage/SKILL.md on 2026-10-21 -->
 
@@ -7,6 +8,7 @@ name: captcha-gate-triage
 description: Use when 登录/注册被验证码/人机闸门挡住. 先判离线/降级模式免浏览器打穿, 再上浏览器.
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/captcha-gate-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/captcha-gate-triage/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/captcha-gate-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/captcha-gate-triage/…')`，不要相对 `references/legacy/` 解析。
 
 

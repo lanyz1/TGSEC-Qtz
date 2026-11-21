@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/webapp-rebuild-from-recon/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/webapp-rebuild-from-recon/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/webapp-rebuild-from-recon/SKILL.md on 2026-10-21 -->
 
@@ -11,6 +12,7 @@ platforms: [windows, linux, macos]
 
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/webapp-rebuild-from-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/webapp-rebuild-from-recon/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/webapp-rebuild-from-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/webapp-rebuild-from-recon/…')`，不要相对 `references/legacy/` 解析。
 
 

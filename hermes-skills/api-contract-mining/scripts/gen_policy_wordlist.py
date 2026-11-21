@@ -3,7 +3,7 @@
 
 Usage:
   ./gen_policy_wordlist.py --min-len 8 --charset alnum \\
-      --identifier admin --identifier daili1 --mobile <PHONE-REDACTED> \\
+      --identifier admin --identifier daili1 --mobile 15888888888 \\
       --word opensms --out wl_policy.txt
 
 Why: read the target's OWN password policy first (it is usually sitting in the

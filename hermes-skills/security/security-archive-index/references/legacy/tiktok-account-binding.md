@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/tiktok-account-binding/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/tiktok-account-binding/SKILL.md on 2026-10-21 -->
+
 ---
 name: tiktok-account-binding
 description: >-
@@ -8,6 +10,9 @@ owned: true
 tier: ops
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/tiktok-account-binding`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tiktok-account-binding/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/tiktok-account-binding`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tiktok-account-binding/…')`，不要相对 `references/legacy/` 解析。
 

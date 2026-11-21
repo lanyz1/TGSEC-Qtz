@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/pocketbase-horizons-recovery/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/pocketbase-horizons-recovery/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/pocketbase-horizons-recovery/SKILL.md on 2026-10-21 -->
 
@@ -10,6 +11,7 @@ description: >-
  在用户提到 PocketBase、/hcgi/platform、Horizons、safepayflow 类栈，或超管/_superusers 时使用。
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/pocketbase-horizons-recovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/pocketbase-horizons-recovery/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/pocketbase-horizons-recovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/pocketbase-horizons-recovery/…')`，不要相对 `references/legacy/` 解析。
 
 

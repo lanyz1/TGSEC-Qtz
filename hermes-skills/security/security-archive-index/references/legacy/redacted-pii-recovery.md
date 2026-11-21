@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/redacted-pii-recovery/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/redacted-pii-recovery/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/redacted-pii-recovery/SKILL.md on 2026-10-21 -->
 
@@ -7,6 +8,7 @@ name: redacted-pii-recovery
 description: "脱敏手机号/虚拟转接号还原时用。形态判定→双校验交叉还原→自关联扩散。"
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/redacted-pii-recovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redacted-pii-recovery/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/redacted-pii-recovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redacted-pii-recovery/…')`，不要相对 `references/legacy/` 解析。
 
 

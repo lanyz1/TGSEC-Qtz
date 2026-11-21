@@ -21,6 +21,12 @@ Measured non-solutions against a path-scoped WAF rule: `//assets`, `/assets/./`,
 `/assets%2f`, `X-Original-URL`, `X-HTTP-Method-Override`. None bypass; don't
 spend a batch on them.
 
+A whole-host CF 403 is not a fingerprint problem. Measured: a real browser from
+the same exit, a real Chrome UA, and `curl-impersonate` Chrome and Firefox JA3
+all returned 403 with an empty body. Once a real browser on that exit fails,
+the block is IP/ASN/rule-scoped — stop swapping UA/JA3 and move to origin
+hunting or exit rotation.
+
 ## Rotate the exit (cheapest first)
 
 1. A cheap proxy/VPS in a different ASN or jurisdiction. Measured: an HK exit

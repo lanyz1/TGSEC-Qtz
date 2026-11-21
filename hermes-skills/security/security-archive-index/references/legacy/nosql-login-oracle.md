@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/nosql-login-oracle/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/nosql-login-oracle/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/nosql-login-oracle/SKILL.md on 2026-10-21 -->
 
@@ -7,6 +8,7 @@ name: nosql-login-oracle
 description: Mongoose+bcrypt 登录口的类型冲突 oracle 与灰产建站工厂横向打法。
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/nosql-login-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nosql-login-oracle/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/nosql-login-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nosql-login-oracle/…')`，不要相对 `references/legacy/` 解析。
 
 

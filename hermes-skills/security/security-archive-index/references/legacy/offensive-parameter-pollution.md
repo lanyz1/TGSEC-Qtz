@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/offensive-parameter-pollution/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-parameter-pollution/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/offensive-parameter-pollution/SKILL.md on 2026-10-21 -->
 
@@ -7,6 +8,7 @@ name: offensive-parameter-pollution
 description: "HTTP parameter pollution (HPP) checklist: duplicate parameter injection, backend vs frontend parsing differences, WAF bypass via HPP, server-side vs client-side HPP, and practical exploitation patterns. Use when testing web applications for parameter handling flaws."
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-parameter-pollution`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-parameter-pollution/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-parameter-pollution`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-parameter-pollution/…')`，不要相对 `references/legacy/` 解析。
 
 

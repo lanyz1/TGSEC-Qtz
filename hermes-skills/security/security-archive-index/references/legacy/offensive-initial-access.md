@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/offensive-initial-access/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-initial-access/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/offensive-initial-access/SKILL.md on 2026-10-21 -->
 
@@ -7,6 +8,7 @@ name: offensive-initial-access
 description: "Initial access techniques checklist: phishing (spear/smishing), credential stuffing, exposed service exploitation, supply chain attacks, watering hole, VPN/RDP brute force, public-facing application exploitation. Maps to MITRE ATT&CK TA0001. Use when planning initial access phases of red team engagements."
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-initial-access`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-initial-access/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-initial-access`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-initial-access/…')`，不要相对 `references/legacy/` 解析。
 
 

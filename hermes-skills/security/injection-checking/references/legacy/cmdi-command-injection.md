@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/cmdi-command-injection/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/cmdi-command-injection/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/cmdi-command-injection/SKILL.md on 2026-10-21 -->
 
@@ -8,6 +9,7 @@ description: >-
   Command injection playbook. Use when user input may reach shell commands, process execution, converters, import pipelines, or blind out-of-band command sinks.
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/cmdi-command-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cmdi-command-injection/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/cmdi-command-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cmdi-command-injection/…')`，不要相对 `references/legacy/` 解析。
 
 

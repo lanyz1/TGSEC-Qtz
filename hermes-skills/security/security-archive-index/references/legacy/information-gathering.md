@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/information-gathering/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/information-gathering/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/information-gathering/SKILL.md on 2026-10-21 -->
 
@@ -8,6 +9,7 @@ description: 信息收集深度渗透测试专业技能（v3.0 高级版）：�
 version: 3.0.0
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/information-gathering`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/information-gathering/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/information-gathering`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/information-gathering/…')`，不要相对 `references/legacy/` 解析。
 
 

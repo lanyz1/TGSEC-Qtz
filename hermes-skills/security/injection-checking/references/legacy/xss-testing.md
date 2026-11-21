@@ -1,4 +1,5 @@
 <!-- archived from /root/.hermes/skills/security/xss-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/xss-testing/SKILL.md on 2026-10-21 -->
 
 <!-- archived from /root/.hermes/skills/security/xss-testing/SKILL.md on 2026-10-21 -->
 
@@ -8,6 +9,7 @@ description: XSS跨站脚本深度测试与利用高级技能：反射/存储/DO
 version: 3.0.0
 ---
 
+> 归档卡：原目录 `/root/.hermes/skills/security/xss-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xss-testing/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/xss-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xss-testing/…')`，不要相对 `references/legacy/` 解析。
 
 
