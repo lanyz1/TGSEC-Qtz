@@ -57,3 +57,11 @@ docs/learning/
 
 # --- Claude Code 技能副本（scripts/sync-agent-skills.sh 生成物，源在 hermes-skills/）---
 .claude/
+
+# --- 第三方仓库 clone 副本（2026-11-21 追加）---
+# gh-2026-batch/ 32 仓 29M + gh-2026-batch2/ 7 仓 11M = 40M，且带 39 个嵌套 .git
+# 抽取结果已落 GH-POC-ABSORB-20261121.md（294 仓检索 → 39 clone → 152 代码块 → 15 卡）
+# 需要复跑时按 GH-POC-ABSORB 的仓清单重新 clone，不靠 git 存副本
+domains/0day-exploits/gh-2026-batch/
+domains/0day-exploits/gh-2026-batch2/
+
