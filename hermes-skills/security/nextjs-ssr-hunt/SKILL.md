@@ -36,6 +36,7 @@ NEXTAUTH / Kyber / `tgadmin.` → **立刻** `tg-bot-nextauth-takeover`，不要
 | CVE-2026-75604 | **9.0** | React2Shell2 RCE | **仅 Windows** + Pages+App Router | Next 13.4–15.5.23 / 16.0–16.3.2 |
 | CVE-2026-64642 | High | 中间件绕过续作 | Turbopack + 单locale | Next <15.5.21/<16.2.11 |
 | CVE-2026-64645/64649 | High | SSRF | rewrites/redirects | Next <15.5.21/<16.2.11 |
+| CVE-2026-44578 | **8.6** | **WebSocket Upgrade SSRF**（NextSSRF） | `Upgrade: websocket` + absolute-form URI | 13.4.13–15.5.15 / 16.0.0–16.2.4 |
 | GHSA-2xp9 | Critical | Image AVIF RCE | sharp + libheif | 补丁禁 AVIF |
 | CVE-2026-64641 | High | DoS | App Router + Server Actions | Next <15.5.21/<16.2.11 |
 

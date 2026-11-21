@@ -3,7 +3,7 @@
 
 // Hardcoded API Keys
 const apiKey = "AIzaEXAMPLE";
-const awsAccessKey = "AKIAIOSFODNN7EXAMPLE";
+const awsAccessKey = "AKIA[REDACTED]";
 const awsSecret = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY";
 const stripeKey = "sk_live_REDACTED";
 const githubToken = "ghp_EXAMPLE";

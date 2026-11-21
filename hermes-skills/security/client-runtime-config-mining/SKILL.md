@@ -57,6 +57,23 @@ curl -s "https://dns.alidns.com/resolve?name=<target>&type=TXT"
 - 线路表里的域名才是真攻击面；同 apex 下其它 label、CT 历史名都值得顺手看一眼。
 - 轮询 + diff（`scripts/dns_switch_probe.py`）能**在新域名上线时先手**，常比子域爆破更早拿到下一套后台。
 
+### 3b. 换壳/防封壳页：配置在 inline script 里，不在 bundle 里
+
+uni-app/防封系统的「落地壳」（域名被墙后跳转的那个极简页面）常把运行期配置直接写在首页 inline script：
+
+```bash
+curl -sS -k 'https://<壳域>/' -H 'User-Agent: Mozilla/5.0 (Linux; Android 13) Mobile'
+# window.__BASE_URL_LIST__ = ["https://q80p306ft.<apex>"]     # 最新 API 域池
+# highDefenseApi            = "https://<ip>:8088"              # 高防直连后端
+# siteCode                  = "xx8"                           # 站点代号（兄弟盘定位）
+```
+
+- 壳页的域池**比 APK dex 里的新**（dex 是打包时快照，壳页是上线后实时改的）。
+  **顺序：壳页 → H5 entry/chunk → APK**，反了就拿到旧域池。
+- `highDefenseApi` 才是不过 CDN 的后端，常与同族另一个盘**同 IP 段不同端口**
+  （实测 xx3 是 `154.38.99.89:8088` 回 `+PONG`，xx8 是 `154.38.99.92:8088` 回 403 需正确 Host/SNI）。
+- `siteCode` + 源站 Host 直连（`curl -k --resolve <api域>:443:<源站IP>`）可完全绕开 CDN 限速。
+
 ### 4. 线路覆盖 = 可能直连源站
 
 `overrideBaseUrl` + `hostHeader` 说明客户端能切到**另一套后端并自带 Host 头**。浏览器带不了 Host，
@@ -80,7 +97,56 @@ curl -s "https://dns.alidns.com/resolve?name=<target>&type=TXT"
 
 把 bundle 里出现的**所有 host** 与已知资产表 diff，新 host = 新面（本次靠这招拿到第二个 Web 实例与存储桶）。
 
+### 3c. 对象存储远程配置（api_origins 总开关，比壳页还新）
+
+新一代客户端不在页面里写域池，而是**启动时去对象存储拉一份 JSON**。这份 JSON 就是运营方的
+换线总开关，也是你能拿到的最完整后端清单。
+
+```js
+// entry bundle 里原地可见，无需解混淆
+const cfg = "https://<bucket>.oss-cn-<region>.aliyuncs.com/app-config.json"
+const fallback = { api_origins: ["https://a.brand.xyz", "https://b.brand.xyz"] }
+```
+
+- **程序约定**：`cfg` + `fallback` 双保险 —— 即使拉不到远程，fallback 也已列出全部备用域。
+- 探测顺序：`app-config.json` → `config.json` / `notice.json` / `version.json` /
+  `hot-update.json` / `manifest.json` / `latest.json`。
+- **桶定性一发力**（阿里云 OSS / 腾讯 COS / S3 通用）：
+
+| 现象 | 结论 |
+|---|---|
+| 任意 path 回 `<Code>NoSuchKey</Code>` 且 `<Key>index.html</Key>` | **静态网站模式**：只服务对象、拒绝列举，对象通常 **public-read** |
+| `?list-type=2` / `?prefix=` 也回同一个 NoSuchKey（而非 `ListBucketResult`） | 列举关闭，但对象可读 → 只能猜 key |
+| `PUT probe-<rand>.txt` → `AccessDenied ... bucket acl` | **只读**，改不了 |
+| `PUT` 成功 | 开关可写 = **可对全部客户端做 API 劫持**（供应链级），先只验证、绝不动生产 key |
+
+- key 猜测 20 发值得打：`users/<id>.json` / `messages/<id>.json` / `<id>.json` / `data/<id>.json`；
+  NoSuchKey=没有，任何 200 = 活的用户数据。
+
+### 3d. 双域同源判定（别把孪生域当新目标）
+
+`api.brand.xyz` + `x.brand.xyz` 同时出现在 `api_origins` 里，多半是**同一套应用同一套库**，不是两个目标。
+三步定死，然后停止对孪生域重复打：
+
+1. 同一读接口两边比 **body 长度 + 字节**，不只看状态码；
+2. 两边各触发一次 **500**（如 `/api/v1/content/999999999999999999999`），回**等长**的通用
+   `{"message":"Server Error"}` = 同一份代码；
+3. 用**同一组账号密码**登两边 —— 都成功且 `/me` 结构一致 = 同一数据库、**同一套打码策略**。
+   孪生域不解锁任何字段，换域这条路直接判死。
+
+### 3e. 预埋域名 = 下一批线路
+
+壳页/entry 里常有按 hostname 强制跳转的常量：
+
+```js
+if(/^(zsys\.net|zsyss\.cc)$/.test(location.hostname)) location.replace("https://"+location.host+...)
+```
+
+这些域**当前 NXDOMAIN 不代表废弃**，而是封堵后要启用的下一批主域。记进资产表，下一轮直接复查。
+
 ## Pitfalls
+
+- **孪生 API 域先证同源再决定投不投入**：同一 Laravel/ThinkPHP 换个 CDN 边缘再服务一遍，打两遍是纯浪费。
 
 - **base64 ≠ 加密**：TXT/配置里那串 `aHR0cHM6...` 就是明文域名的编码，`base64 -d` 即得；不要绕去猜密钥。
 - **TXT 是当前值不是历史**：要历史只能靠你自己轮询落盘；一旦运营方换线，旧值就没了。
@@ -90,8 +156,14 @@ curl -s "https://dns.alidns.com/resolve?name=<target>&type=TXT"
 - **“管理端 SPA 200” ≠ 后台可打**：SPA 对任意路径回 200，必须打 `/admin/auth/login` 看 JSON 错误码才能确认后端在。
 - 配置里的硬编码 AK/SK 要先验形态（`AKID`/`LTAI`/`secret[:=]`），管理端 chunk 里多数是空的；
   别把一段看着像密钥的常量直接写进报告。
+- **只扒 APK 会拿到过期域池**：先打壳页 inline script，10 个字节的 curl 就能拿到比 98MB 包更新的域池和高防后端。
+- **前端字段表≠服务端字段表**：同代壳页/兄弟盘的字段清单只能当**候选表**；命中要到本盘同代客户端或调用点验证。
+  若空 body 与全字段 body 回**完全相同的错误串**，就是部署漂移（前端与后端不是一代），停补字段，记版本，挂到版本变化时重测。
+  实测：`references/xx8-shell-config-and-deploy-drift.md`。
 
 ## Support files
 
 - `scripts/dns_switch_probe.py` — 解析 TXT 换线开关，打印线路表并 diff 出新增域名（可 cron 轮询）。
 - `references/zglw-ofssi-case-20261027.md` — 完整实测：ofssi.com 换线域、TXT 解码、上传三探原文、117 chunk 结果。
+- `references/xx8-shell-config-and-deploy-drift.md` — 壳页 inline 域池/高防后端提取、部署漂移判据（同错字串）、全 self-scoped 数据面的负结果清单。
+- `references/remote-config-oss-and-twin-domain.md` — OSS 远程配置桶（`app-config.json` 总开关）定性四发、双域同源三步证据链、宝塔自签证书 SAN 泄 VPC 内网 IP。附完整命令与真实回显。

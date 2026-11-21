@@ -27,3 +27,4 @@ description: WebShell 免杀生成与权限管理：静态免杀/动态免杀/�
 - **10** REAL-WORLD SCENARIOS (实战场景) → `references/chapter-10-real-world-scenarios-01.md` (+1 续篇)
 - **11** TOOL INTEGRATION REFERENCE → `references/chapter-11-tool-integration-reference.md`
 - **12** REFERENCES → `references/chapter-12-references.md`
+- **13** 2026-11 仓库吸收增量（马体 / 检测规则 / 伪装）→ `references/chapter-13-2026-11-repo-absorb.md`

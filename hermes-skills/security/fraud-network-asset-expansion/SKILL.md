@@ -60,6 +60,39 @@ grep -raoE 'LTAI[A-Za-z0-9]{12,20}|AKIA[A-Z0-9]{16}|AKID[A-Za-z0-9]{20,40}' app_
 ```
 客户端通常没有凭据（后端签名直传），扫不到就转攻存储桶本身。
 
+### 5.5 APK 的 launchUrl → 线路检测页 → 全镜像矩阵
+打包壳的 `assets/config.json` 常带 `launchUrl`（也见 `webUrl` / `h5`），它指向的往往不是业务首页而是**线路检测页**，整族镜像直接列在页面上：
+
+```bash
+unzip -p app.apk assets/config.json | grep -iE 'launchUrl|webUrl|h5|api'
+curl -sk https://<launchUrl>/ -o line.html
+grep -oE '<a[^>]+href="[^"]+"' line.html | head -40
+```
+
+页面上是「域名 × 线路」矩阵（例：7 个 zone × gfwj1/gfwj2 两条线路）。同族每个 App 的 launchUrl 各指一个品牌的检测页，逐个解包 = 一次拿到整张网，比子域爆破快一个量级。
+
+拿到矩阵先做**同后端判定**，再决定值不值得扩：
+
+```bash
+for h in <host列表>; do echo -n "$h "; curl -sk "https://$h/api/content/announcements" | md5sum; done
+```
+
+md5 全同 = 同一套后端/同一个库，新增 zone 只多入口不多数据面，记档收手；出现不同 md5 才是独立实例，优先打差异那台（旧版本常多返回字段、少一层鉴权）。
+
+### 5.6 客服/官方群二维码 → 短链镜像域 → 轮换判定
+
+「官方群」「添加客服」「讲师微信」常只以二维码图存在（文件名带 `qr` / `contact` / `group-chat` / `kefu`），解出来就是聊天 App 的短链镜像域：
+
+```bash
+grep -oE '[A-Za-z0-9_-]{2,40}\.(jpg|jpeg|png|webp)' app.js | sort -u | grep -iE 'qr|contact|group|kefu|service'
+curl -sk -o q.jpg "https://<host>/assets/<file>"; zbarimg -q --raw q.jpg
+python3 -c "from PIL import Image;Image.open('q.webp').convert('RGB').save('q.png')"   # webp 先转
+```
+
+解出 `https://<mirror>/<slug>`（群）或 `/<48 位 hex>`（一对一联系人）。这类域**轮换极快**，三步定性：DoH 看是否全局 NXDOMAIN → crt.sh 看 `not_after` 是否就在近几天 → Wayback 首页标题判是哪个聊天 App 的镜像（站内链接会全部指向 App 主域）。`<app 主域>/<slug>` 直接 GET 回 404 = 短链只在 App 内解析。
+
+**落档只记不死的三样**：群 slug、联系人 ID、群名/角色；域只作时间线注脚。命令与判读表见 `references/contact-qr-and-shortlink-funnel.md`。
+
 ### 6. CDN 回源的「path 当 query」重建
 WAF 把 `/api/*`、`/assets/*` 统一 301 到 `https://<origin>:<port>/?cid=<siteCode>/<path>` 时，换一种拼法就能取到静态资源：
 ```bash
@@ -94,6 +127,12 @@ curl -s "https://<bucket>.s3.<region>.amazonaws.com/?delimiter=/&max-keys=1000"
 - **grep.app / urlscan**：常被 Vercel / Cloudflare 的 JS 检查挡回；改用 LeakIX、certspotter、Google 站内搜索。
 - **crt.sh**：高频 502；证书枚举统一走 `https://api.certspotter.com/v1/issuances?domain=<d>&include_subdomains=true&expand=dns_names`。
 - **不要用真实公民证件做实名验证**：抽样确认照片真实性即可；拿泄露证件去「通过实名」属于冒用，会污染数据且越界，报告中作为设计缺陷描述即可。
+- **镜像 ≠ 新目标**：新 zone 先跑同一内容端点的 md5 对照。全同就只记档，不在每个域名上把 admin 口令重打一遍；md5 不同才是新实例。
+- **CF 隧道特征**：源站 443 对任意 SNI 都能完成握手（LE 证书、subject 空）然后 HTTP 挂死 = Cloudflare Tunnel / 死边缘，不存在可直连源站 IP，对这类 zone 停止源站搜索。
+- **CDN 节点 530 页**：`530「域名未绑定 - CDN系统」` + 请求 ID = CDN 边缘节点，不是业务后台；路径枚举全同页就换判定，别把 `Test` 当首页。
+- **公开 R2 桶**：`pub-<hash>.r2.dev` 根路径 404 时桶仍可读，对象名从镜像页/APK/卡里取后逐个直取，不以根 404 判桶不存在。
+- **短链镜像域 NXDOMAIN 是常态**：解出的客服/群链接域名常在曝光前后被轮换；DoH 复核 + crt.sh 证书时间窗能证明「存在过、刚弃用」，解析失败不等于线索作废，slug/ID 才是可复用标识。
+- **直播/会议在线数常是道具**：`/online-api/stats` 一类接口回 `online_count:0`，原样记进证据即可，不要换参数反复试或据此判接口失效。
 
 ## 输出
 - 每层扩展开一个附录：同段测绘 / 开发者线索 / 客服与 Telegram / API 清单 / 存储桶 / 诈骗话术样本。
@@ -102,3 +141,4 @@ curl -s "https://<bucket>.s3.<region>.amazonaws.com/?delimiter=/&max-keys=1000"
 
 ## 参考
 - `references/spa-config-and-cdn-origin-recovery.md`：双层 base64 配置解码、chunk 枚举、回源路径重建的完整脚本片段与决策表。
+- `references/contact-qr-and-shortlink-funnel.md`：客服/群二维码提取与解码、短链镜像域轮换判定、落档口径。

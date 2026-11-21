@@ -60,6 +60,18 @@ commit `6785011f8b16`（`ip_check_csum_start`，5 个消费点），已回补：
 4. 32B 泄露是**小口子**：要反复打、按偏移拼宿主内存（页表/cred 结构各占不同偏移）
 5. 宿主侧取证要在**桥接口**抓（`br0`/`vnet*`），guest 内抓不到改写后的头
 
+## 同族：QEMU v11.1.2 三条 guest→host（abraxas 2026-10）
+
+除 vhost-net 这条，同一个 QEMU 11.1.2 上还有三个**未修干净的旧洞残留**。共同点：设备模型里有一步校验不全，guest 就能把 DMA/数据写到宿主动内存。前提都是 **guest 内核权限**（已破容器或拿到虚机 root）。
+
+| 仓 | CW | CVSS | 残留位置 | 断了什么 |
+|---|---|---|---|---|
+| `qemu-nvme-sgl-bar` | UAF | H 8.2 | `hw/nvme/ctrl.c:nvme_map_addr` | CVE-2021-3929 的残留：iomem 检查**只看起始地址**，不查长度 → 跨界 SGL DMA 打进 MMIO（BAR0 拒绝名单不全）→ UAF |
+| `qemu-xhci-complete-uaf` | 堆 UAF | H 8.2 | `hw/usb/hcd-xhci.c:xhci_complete` | CVE-2026-17588 的残留：11.1.2 补丁只守了部分路径；`USB_RET_ASYNC` 批量传输路径未管 → 堆 UAF（q35 默认带 xhci） |
+| `qemu-colo-l4-oob` | 堆越界读写 | H 8.2 | `net/colo.c:parse_packet_early` | 只要 L2 + `ip_hl*4` 塞得下就收包，**不要求最小 L4 头** → `fill_connection_key` 越界读写。入口：COLO rewriter netdev 上的 guest，或 COLO compare 对端（后者=远程） |
+
+**打法**：虚机内先 `lspci | grep -i 'nvme\|xhci'` / `ip link | grep colo` 看哪个设备存在，选对应一条；三条都给 `LPE→宿主内核` 的跳板，配合本条 vhost-net 的堆泄露拼完整链。
+
 ## 相关卡
 
 - `linux-privilege-escalation` — 拿到 guest/userland 之后

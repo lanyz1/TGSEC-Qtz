@@ -1,6 +1,6 @@
 ---
 name: php-core-dos-toctou-2026
-description: Use when PHP worker churn/DoS is in scope — 23-byte C: crasher, GC double-free, flock TOCTOU, session-wipe.
+description: "Use when PHP worker churn/DoS is in scope — 23-byte C: crasher, GC double-free, flock TOCTOU, session-wipe."
 ---
 
 # PHP 核心 DoS / TOCTOU 面（2026-10 存活集）：23 字节打死 worker、flock 空窗、GC 双释放

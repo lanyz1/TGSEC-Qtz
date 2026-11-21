@@ -16,6 +16,43 @@ Related but different: `egress-rotation-and-ban-hygiene` (permanent bans, exit r
 `password-spray-lockout-bypass` (account lockouts). This skill is about *sustained throughput
 inside a live, non-permanent quota*.
 
+## 0. Shrink the request set before touching the pool
+
+The cheapest quota is the request you never send. Measured on a public advisory API
+(60 req/h anonymous, no auth), 30-day window of one ecosystem:
+
+- Fetch-everything-then-filter-locally = **58 pages**. One run consumed the whole hour's budget and
+  returned nothing usable.
+- Splitting the query by a severity enum = still burned **10 pages** for nothing. Cause: the local
+  score floor was 9.0 and the `high` band tops out at 8.9 — every `high` page was guaranteed to be
+  discarded *after download*. The filter ran; it just ran too late to save anything.
+- Pruning the band list against the floor **before** issuing requests = **2 pages**, ~3% of budget.
+
+```python
+# ceiling per enum value; any band that cannot clear the floor is dropped pre-flight
+_CEIL = {"critical": 10.0, "high": 8.9, "moderate": 6.9, "low": 3.9}
+bands = [b for b in bands if _CEIL.get(b, 10.0) >= min_score]
+```
+
+Generalise: before any paginated, quota-bound fetch, compute which enum/date/status partitions can
+*possibly* satisfy your local filter and drop the rest from the query plan. A partition whose ceiling
+sits below your floor is pure waste — and it does not look like waste, because the responses are
+healthy and the filter silently discards them.
+
+Two corollaries that cost real time:
+
+- **Persist before you analyse.** A long fetch killed by a timeout loses everything held in memory.
+  `ls -l` the output file before starting analysis; a run that "got 20 results" but wrote no file
+  got zero.
+- **Proxies expire between runs.** Two exits that worked last session answered `Connection refused`
+  this session. Re-scan instead of reusing: probe the whole pool concurrently (~40 workers, 8 s
+  timeout), keep only exits whose own quota probe reports headroom, stop at N live ones. Budget one
+  exit per parallel fetch job, not one pool for everything.
+
+Also: when the source has a human-readable detail page per record (e.g. an advisory page), the
+list-endpoint JSON is usually a one-line summary. Pull the page for the handful you will actually
+write up — the mechanism, the PoC and the fixed version live there, not in the list payload.
+
 ## 1. Measure the bucket — never trust the number
 
 Quotas in your own earlier notes, in a README, or inferred from one slow run are usually wrong by 2×.
@@ -40,7 +77,7 @@ without touching the proxy pool.
 | Route prefix on one vhost | `/api/user/register` vs `/api/jmy/user/register` | test it, often independent |
 | HTTP vs HTTPS vhost on same IP | `:80` vs `:443` | usually the same limiter — do not count on it |
 | Host header variants | `Host: a.com` vs `Host: b.com` | usually the SAME limiter (verified: swapping Host did not reset) |
-| `X-Forwarded-For` / `CF-Connecting-IP` spoof | any | does **not** reset a CF edge limit or an nginx `$remote_addr` limit |
+| `X-Forwarded-For` / `CF-Connecting-IP` spoof | any | **分情况**：对 CF 边缘限流、nginx `$remote_addr` 限流无效；但**应用层自己按转发头计数的（Go/Node/自研 API 直连云 LB）是真的能绕**，见 §2.1 |
 
 **Verify, do not assume.** Exhaust channel A, send one request on channel B: passes ⇒ independent
 quotas. Two more rules learned the hard way:
@@ -51,6 +88,34 @@ quotas. Two more rules learned the hard way:
   `301` converts POST → GET, which lands on the nginx SPA catch-all (`200`, HTML) instead of the API
   JSON. That shows up as a clean-looking `oth` bucket with zero information — hit the origin over
   **HTTPS** with the `Host:` header.
+
+### 2.1 限流键就是转发头时的实测判定
+
+上面的「转发头不重置限流」只对 **边缘 / nginx 层** 成立。当源站是 Go/Node/自研 API 直连云 LB、
+自己实现计数时，键经常取 `X-Forwarded-For`（甚至 `X-Real-IP`），此时换头 = 换身份 = 无限流。
+
+三步定论（顺序不能反）：
+
+1. **先打满**：同 IP 顺序请求到第一个 `429`，记下 body（本案 `{"error":"rate_limited"}`）。
+2. **打满后立刻换头**：`X-Forwarded-For: <随机公网 IP>` + `X-Real-IP: <同一个随机 IP>`，
+   一次请求看状态。`429` 消失、回 `401 invalid_credentials` ⇒ 限流键就是这个头。
+3. **反向对照**：把**同一个**伪造 IP 连发 5–10 次，应该重新撞到 `429`。
+   不撞说明压根没限流，你只是碰上了别的分支 —— 别把「没限流」误判成「绕过成功」。
+
+```python
+import ipaddress, random
+
+def rand_ip():
+    return str(ipaddress.IPv4Address(random.randint(0x0B000000, 0xDF000000)))
+
+H = {"X-Forwarded-For": rand_ip(), "X-Real-IP": rand_ip()}   # 每个请求重建
+```
+
+**验证码 / 预检接口也要带同一组头。** 本案第一轮撞库把验证码请求漏带 XFF，两边抢同一个
+额度，几十条就 429 中断；带齐后 4.5 秒/发稳定跑穿。
+
+**无限流 ≠ 可以全速扫。** 每条 401 都是一行运维日志。本案压到 4.5 秒/发 + 断点续跑状态文件
+（已试口令集合落盘），命中才停，避免重启从头来。
 
 ## 3. Pace — a 429 is a permanently wasted attempt
 

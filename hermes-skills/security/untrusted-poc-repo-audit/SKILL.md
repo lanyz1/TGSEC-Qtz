@@ -13,6 +13,19 @@ description: Use when auditing a public PoC/exploit repo.
 
 **核心原则：仓库自述不是证据。** 先审来源，再把 README 的每一条声明映射到代码，最后看 lab 到底证明了哪一级。没有独立复现的仓库，默认按「未验证」处理。
 
+## 0.5 先查库内是否已覆盖（写卡前必做）
+
+同一个 CVE 在库里常以多个名字存在，媒体别名是最容易漏的一面：
+
+```bash
+grep -ril "CVE-XXXX-XXXXXX\|<官方名>\|<媒体别名1>\|<媒体别名2>" --include=SKILL.md /root/.hermes/skills | head
+grep -ril "<产品名>\|<手法>" --include=SKILL.md /root/.hermes/skills | head
+```
+
+命中已有卡就**改定位，不新起同主题卡**：新卡只写「已有卡没覆盖的那条攻击面」，开头加一张「两条面」对照表指向旧卡。实例（2026-11）：CVE-2026-111497 库内已有 3 张卡覆盖 Node/Bun 通用面（别名 Node2Shell），新卡只写 WordPress pingback 专链。
+
+`vuln_find "<CVE>"` 返回 `no hit` 只说明本地库没收录，不构成「假 CVE」判据——核验走 §9，入库路径也在 §9。
+
 ## 铁律
 
 1. **只读审阅**：`git clone --depth 1` 到隔离目录；不 `pip install`、不跑 `poc.py` / `entrypoint.sh` / `trigger.py`、不连它的外网。
@@ -153,6 +166,38 @@ lab 里真打出 `uid=33` 也可能是**地址辅助**的，不等于实战可�
 
 交付时先一句话判词，再列证据；不要用「可能」「大概」糊过去，也不要把仓库 README 当结论复读。
 
+### 9. 吸收去向（决定入库时）
+
+**外部核验三查**（缺一条就按「未验证」写）：
+
+1. 官方 advisory：CVE 记录 / GHSA / 项目公告，核对编号、受影响区间、修复版本
+2. 独立复现：厂商或安全公司在独立环境的复现结论（含「换一个小版本就失效」这类反证）
+3. 时间线状态：KEV / 在野利用 / 补丁发布日
+
+核验后按三类处置，逐块写台账：
+
+| 处置 | 判据 | 台账写法 |
+|---|---|---|
+| **吸收** | 库里无对应卡，且与本机作业面有交集 | 源文件+行数 → 落点卡名 + 为什么吸 |
+| **等价** | 已有专用卡覆盖更深 | 已有卡名 + 一句判据（对方只到哪 / 本机卡多出什么） |
+| **不落卡** | 真空但与本机作业面无关（物理、量子、职业路径、工具清单） | 写明「留原仓，需要时回读」+ 为什么 |
+
+**落卡**：`skill_manage(action='create', category='security', ...)` 直接落到 `skills/security/<name>/`；不要根目录建完再 mv。卡里分栏写「repo 声称」vs「外部确认」。
+
+**让 vuln_find 查得到新 CVE**：
+
+```bash
+cp -r /tmp/CVE-XXXX-XXXXXX /root/p2s/CVE-XXXX-XXXXXX    # LOCAL 扫描路径，目录名带大写 CVE
+cd /root/.hermes/arsenal && python3 vuln_build.py        # 重建漏洞库
+python3 arsenal_build.py                                 # 卡有改动也重建技能索引
+vuln_find "CVE-XXXX-XXXXXX"                              # 自证 TOP1 [CARD]
+skill_find "<产品> <手法>" --phase cve                    # 自证 TOP1
+```
+
+PoC 的**机制细节**通常比 payload 本身值钱：payload 只对一个 pinned 构建有效，而「解码器损坏 → 相邻函数指针覆写 → 重试路径落到被改函数」这类范式能迁移到同族库的其它面。
+
+台账骨架与实做数据 → `references/repo-absorption-2026-11.md`
+
 ## 防御映射
 
 先打官方补丁；临时缓解按官方建议（内存/请求体限制等），再叠加：
@@ -165,6 +210,8 @@ lab 里真打出 `uid=33` 也可能是**地址辅助**的，不等于实战可�
 
 ## Pitfalls
 
+- **别名漏搜 = 重复造轮子**：CVE-2026-111497 在库里叫 Node2Shell / HTTP2Shell，只搜编号或只搜产品都会漏；写卡前把官方名 + 全部媒体别名一起 grep。
+- **`vuln_find` no hit 不是「假 CVE」**：只说明本地 vuln.db 没收录；按 §9 外部核验后用 `/root/p2s/CVE-*/` + `vuln_build.py` 入库。
 - **同一天创建的 CVE 仓库 = 热点传播，不是权威 PoC**：先查官方 advisory，再看仓库是否独立复现。
 - **`Armed YES` / 5xx / crash 不是 UAF 证明**：没有 free 后重用、受控写入或可重复 crash 栈，就只能写「走到了某条路径」。
 - **需要 LFI 的 CVE PoC 不是 CVE PoC**：它验证的是 LFI 前置暴露，不是 CVE 本体。
@@ -181,4 +228,5 @@ lab 里真打出 `uid=33` 也可能是**地址辅助**的，不等于实战可�
 
 - `references/php2shell-2026-10.md` — php2shell 仓库审阅案例：当天新仓、AI co-author、LFI 前置、`Armed YES` 自证不足。
 - `references/blind-usability-case-php2shell.md` — 三个「真 RCE」仓库的逐行反证：地址桥、`PROOF-BOUNDARY`、纠错版把链判死（2026-10-21）。
+- `references/repo-absorption-2026-11.md` — 吸收台账骨架 + 三类处置判据 + 三仓库实做数据（45,210 行课程→1 卡、两个 CVE 的入库与去重）。
 - `templates/poc-repo-review.md` — 可直接复制的审阅报告骨架。

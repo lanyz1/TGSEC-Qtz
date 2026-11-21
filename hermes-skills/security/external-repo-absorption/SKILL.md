@@ -95,6 +95,97 @@ python3 /root/.hermes/arsenal/skill_find.py "<产品> <症状>" --phase recon | 
 判「哪份更深」看三样：有没有走到**最终效果**（泄堆 vs root）、有没有**实测次数/成功率**、有没有写**边界**（KPTI / SMEP / SMAP / 内核版本）。
 第三样最容易被忽略：能上 root 但只在 pre-KPTI + user-mapped stub 下成立，这条必须原样写进卡，否则下一场会照抄进打不动的环境。
 
+## 5.7.1 先判「吸收了没有」：查**仓库标识**，不查 CVE 号（2026-11-18 实测）
+
+主人问「https://github.com/<u>/<r> 这个吸收蒸馏了吗」时，正确的判据不是 `skill_find` 里有没有回出同 CVE 的卡——**CVE 号在卡里 ≠ 仓库被吸收**。查两样：
+
+```bash
+# 1) 卡里有没有出现过这个仓库的标识（owner / repo 名 / 标志性文件名）
+grep -ril -e '<owner>' -e '<repo>' /root/.hermes/skills --include=SKILL.md
+# 2) 命中卡里有没有引它的独有产物（文档名 / PoC 文件名 / 硬常量）
+grep -rnoE 'ANALYSIS\.md|Base64Trigger|0x[0-9a-f]{4}' <命中卡>
+```
+
+两条都空 ⇒ **没吸收**，先前那份卡只是「同 CVE 的早前版本」。本次实测：`cve-java4shell` 卡里 CVE 号、堆溢出、AVX-512 全有，但 `ikow` / `java4shell-poc` 零命中 → 结论是没吸收，需要补。
+
+### 披露当天写的卡是半成品，必须带时间边界
+
+同一张卡写于 CVE 披露后 6 小时，正文写「无 PoC、无 writeup、无厂商 advisory」。两小时後作者 PoC 仓上线——**旧句从事实变成错误陈述**。
+
+铁律：
+- 「无 PoC / 未公开利用 / 无 advisory」这类**否定陈述必须带写卡时间与数据源**（`as of <UTC 时间戳>，检索范围：…`）
+- PoC 出现后：**先改掉旧句，再追加新节**。只追加不改 = 卡内自相矛盾，下次自己照着旧句直接放弃这只洞
+- 同 CVE 多版本的触发串要分开写（本次：JDK 17 `"A"×128+"="` vs 21/25/27 `"A"×64+"="`）；用错版本号 = 打了也白打
+- 硬件门槛单独成段：同一内核/JVM 版本在不同 CPU 上一个能打一个免疫（本条是 AVX-512 VBMI + BMI2，ARM64 全免），不写进卡的洞会被当成「全量暴露」报上去
+
+## 5.7.2 「这个仓库吸收了吗」的权威判据：**同名卡计数**，不是 grep（2026-11-21 实测）
+
+§5.7.1 的 `grep '<owner>'` 只适用于**仓库主名就是卡名**的情形（CVE 单仓、工具仓）。对**技能包型仓库**（`skills/<name>/SKILL.md` 几十上百个）会给出**双向错判**：
+
+- **假阳**：索引卡 `claude-bughunter` 正文里满是 `Claude-BugHunter` / `elementalsouls` → grep 命中，但那张卡只写了「源目录在哪」，**一个 skill 正文都没进库**
+- **假阴**：83 个 skill 实际早已落成 `hunt-xxe` / `hunt-ssrf` 这类**产品名卡**，正文完全不提仓库名 → grep 全空
+
+权威方法是**逐单元计数**：
+
+```bash
+# 1) 枚举仓库自己的可交付单元
+find <repo>/skills -name SKILL.md | wc -l          # 本次 83
+# 2) 每个单元名拿去查本库，只认 top1 == 单元名
+for n in $(ls <repo>/skills); do
+  printf '%-24s ' "$n"
+  python3 skill_find.py "$n" --top 1 | sed -n '3p' | awk '{print $3}'
+done
+# 3) 分类：同名 / 异名命中 / 完全无命中
+```
+
+**阈值不许用 score**：第一版脚本写成 `score > 400 即已覆盖`，得 79/83「已吸收」——**这是错的**。严格 `top1 == 单元名` 才是 72 同名 + 11 异名 + 0 缺失。score 只反映词面重量，`hunt-xss` 会被 `admin-review-xss-trap`（1113 分）抢走，一字不挨着。
+
+**「异名命中」逐个判**：11 个里全部是**通用类卡**在承接（`hunt-rce→rce-encyclopedia`、`hunt-xss→xss-exploit`、`hunt-sqli→sqli-manual`、`hunt-ssrf→ssrf-server-side-request-forgery`、`hunt-idor→api-authz-idor-testing`、`hunt-csrf→csrf-cross-site-request-forgery`、`hunt-subdomain→subdomain-enumeration`、`hunt-cache-poison→web-cache-poisoning`、`hunt-aspnet→aspnet-viewstate-hunt`、`hunt-misc→hunt-api-misconfig`、`hunt-spa-api→spa-api-discovery`）。判据：目标卡是不是同一个攻击类。是 → 已覆盖，台账记「由 <通用卡> 承接」；不是 → 真缺口。
+
+**同名卡还要验内容**，光名字对上可能是自己另写的：
+
+```bash
+md5sum /root/.hermes/skills/security/<n>/SKILL.md <repo>/skills/<n>/SKILL.md
+# 更快的判断：比 description 行。完全一致 = 真吸收（本地版只是多了 version/license/category frontmatter）
+```
+
+### 仓库是分层的：`skills/` 吸收了 ≠ 仓库吸收了
+
+技能包型仓库一般有这几层，**每一层都要单独判**：
+
+```
+skills/     83 × SKILL.md      ← 常常早就吸收完了（本地 mtime 9 月）
+engine/     3,215 行 Python    ← 最容易漏：吸收之后才新增的
+commands/   15 个斜杠命令      ← 工作流定义，值钱
+mcp/        MCP 集成           ← 看有没有新协议面
+docs/       disclosed-reports / verification  ← pattern 一般已融进各 skill 卡
+eval/       评测代码           ← 结论（不是代码）才值得进卡
+cbh/cli.py  封装               ← 逻辑在 engine 层，本身可跳
+```
+
+**必须先 `git log -1`**：
+
+```bash
+git log -1 --format='%ci %s'
+# 2026-11-20 21:23 — 昨天还在提交，而本地卡 mtime 是 9 月 1 日 → 差 2.5 个月
+```
+
+本次的真缺口正是 `engine/`（`scope.py` / `recon.py` / `skill_map.py` / `closure.py`），`skills/` 一个字都不缺。**先看 git log 再决定读哪层**，比把整仓读一遍省一整天。
+
+### 索引卡腐化：指针卡指向已删目录
+
+`claude-bughunter` 那张卡整篇在讲「`/root/Claude-BugHunter/skills/...` 怎么读」，而 `/root/Claude-BugHunter` 早已删除 → 卡在库里、检索得到、**打开全是死路**。
+
+索引卡的正确形状是**自包含**：
+1. 怎么从**本库**取到那 N 张卡（`skill_view(name='hunt-sqli')` + 口语检索示例）
+2. 每块资产的归宿表（skills → 独立卡 / engine → 某张卡 / docs → 已融进哪）
+3. 原仓库最有价值的 2–3 句话（设计原则、反直觉结论）
+4. 死掉的源路径**只在 `git clone` 归档节出现**，绝不当唯一入口
+
+修一张坏索引卡的成本，远低于让下一次会话照着它白找一轮。
+
+细节与完整 83 行盘点、11 个异名映射表：`references/repo-absorption-status-audit.md`
+
 ## 5.8 多原语仓库（40+ PoC、100+ 文件）→ 一张矩阵卡 + 编号对照表
 
 `MSPNightmare/CVEs/0-Days/N-Central N-Able` = **101 文件 / 43 条唯一原语**（40 Able2Shell + 12 Agent2Shell + 24 个已分配 CVE 号）。

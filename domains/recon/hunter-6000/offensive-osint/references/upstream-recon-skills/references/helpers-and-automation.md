@@ -89,7 +89,7 @@ Drop-in Python helper that mirrors the 29-pattern catalog from §17. Pure stdlib
 """Stdlib-only secret scanner. Mirrors the 29-pattern catalog.
 
 Usage:
-  echo "AKIAIOSFODNN7EXAMPLE" | python3 secret_scan.py
+  echo "AKIA[REDACTED]" | python3 secret_scan.py
   python3 secret_scan.py file1.txt file2.js dir/
 
 Output: one JSON object per line: {pattern, severity, category, match, file, line}

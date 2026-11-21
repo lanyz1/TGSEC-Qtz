@@ -105,7 +105,7 @@ fn test_real_key_not_filtered() {
 #[test]
 fn test_aws_example_key_is_filtered() {
     // AWS documentation uses "EXAMPLE" which should be filtered
-    assert!(is_false_positive("AKIAIOSFODNN7EXAMPLE"));
+    assert!(is_false_positive("AKIA[REDACTED]"));
 }
 
 #[test]

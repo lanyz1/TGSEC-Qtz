@@ -95,6 +95,24 @@ metadata:
 | **1.2.83** | **Gadget-free RCE** | CVE-2026-16723(镜像 §三.6) |
 | **Fastjson2** | **FNV-1a 哈希碰撞** | QVD-2026-45876(镜像 §) |
 
+**CVE-2026-16723 事实卡（2026-11 校正，源 `xiaoqiMikko/fastjson-check`）**：
+
+- 影响 **1.2.68 ~ 1.2.83**，CVSS 9.0
+- **默认配置即利用**：不需要开 AutoType、不需要 classpath 上的 gadget、不需要认证 —— 这三条是它和 1.2.24/1.2.47/1.2.68 expectClass 那几代最大的区别
+- 主要打在 **Spring Boot fat-JAR** 部署上
+- **`1.2.84` 已于 2026-07-29 发布**：广为流传的"1.x 已 EOL、永远不会有补丁、只能迁 fastjson2"自该日起不再成立。见到通报这么写，说明是抄旧稿
+- 版本已修不等于不敢打：仍在 1.2.68–1.2.83 的存量极多，优先找 fat-JAR
+
+**fat-JAR 内版本清点**（黑盒时靠报错/依赖树拿不到版本）：
+
+```bash
+unzip -l app.jar | grep -i fastjson          # 看是否 vendored 进 BOOT-INF/lib
+unzip -p app.jar BOOT-INF/lib/fastjson-1.2.83.jar META-INF/MANIFEST.MF | head
+# 有源码/构建目录时：mvn dependency:tree -Dincludes=com.alibaba:fastjson
+```
+
+`BOOT-INF/lib/` 里有独立 jar 才说明版本；被 shade 进 `BOOT-INF/classes` 的只能靠类名/常量串比对。
+
 ### 利用链选择(不出网优先)
 | 链 | 场景 |
 |---|---|
@@ -104,6 +122,23 @@ metadata:
 | c3p0 WrapperConnectionPoolDataSource | 不出网 |
 | MySQL Connector | 文件读写/RCE |
 - **SafeMode**(1.2.68+ 全局开关)= 唯一有效阻断,开启则放弃 AutoType 面
+
+### 检测工程: 误报控制(源 `fisssh/fastjson_scan` v4.3 两阶段)
+
+扫 fastjson 最容易死在"任意 200 端点全命中"。这个工具的做法值得抄:
+
+| 探针 | 做法 | 作用 |
+|---|---|---|
+| **A2ctl 必错对照** | 同一端点先发一条**语法必错**的 JSON,只有"错误回显可观察"时,后面的宽松语法命中才算数 | 修掉「HTTP 200 就判存在」的重大误报 |
+| **A4 依赖 recon** | `direct` 优先 → `java.lang.Class` 通道兜底 → 对照组定标 | 依赖未知**不裁剪链**(只有 CNFE / 黑名单点名拒绝才排除),避免"未检出即裁剪"的漏报 |
+| **A3/A3b** | autoType 状态 + fastjson 2.x 指纹分开发 | 1 和 2 的链完全不同,别混判 |
+| **A5** | 纯 DNS 侧信道 + 多态引擎归因(inet/isa/isa2/te/jk) | 不出网环境唯一判据 |
+| **A6 时间盲** | 黑洞地址默认 RFC5737 **TEST-NET-1**,**单发不重试 + 3 次中位数基线** | 重试退避会污染计时,这条最常被写错 |
+
+两个必须交代的副作用:
+- **类缓存注种残留**: A4 的 `classwrap` 探测可能往服务端类映射缓存写条目(C1247),报告里要显式披露
+- **回连子域唯一 tag**: `fi-<ts>-<uuid6>` 形式,同一个 dnslog 域名重复用会串结果
+
 
 ## 4. 通用 Java 反序列化补充
 - 走 `web-deserialization` 技能(ysoserial gadget 全谱)

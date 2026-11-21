@@ -33,6 +33,7 @@ platforms: [linux, macos, windows]
  `name:"profile-wallet-add-wallet", path:"/profile/wallet/add-wallet", component:()=>p(()=>import("./chunks/index-index-CHMAGC40.js")...)`
  → 直接 `curl https://<site>/_nuxt/chunks/index-index-CHMAGC40.js` 补抓, 不用整站爬。
 - 表单构造代码特征: `new FormData` + `Object.keys(t).map(s=>(s!==void 0&&r.append(s,t[s])))` 的 API 包装 = **multipart 端点**;直接传对象 = JSON 端点。
+- **webpack runtime 是两张同构哈希表（js + css）**：`{<chunkId>:"<8hex>"}` 两张长得一样，整页 `re.findall` 会把 css 表并进来、同名 chunk 被 css 哈希覆盖 ⇒ 请求全 404。只取 `static/js/` 之后、`static/css/` 之前的片段再解析，落地前先单抓 `chunk-commons` 验活；命中后顺序下载（带 `Referer`，并发 ≤4），失败才逐块补抓。
 - **minified 单行 JS 陷阱**: search_files/ripgrep 默认行模式对超长行会 0 命中或截断 → 用 `rg -o '.{0,80}<pattern>.{0,200}' file` 提取上下文;python `re.finditer` 也一样可靠。
 - 找 API 方法调用方: 先 grep entry.js 里的方法定义(如 `addWallet(t,n={})`), 再 `rg -o '.{0,100}\.addWallet\(.{0,200}' chunks/*.js` 找调用点拿实参;调用方可能在未下载 chunk, 回到补抓。
 
@@ -106,3 +107,73 @@ Go-Gin `ShouldBindJSON`、Java `@Valid`、NestJS class-validator 都在 handler 
 ⇒ 铁律:**同一端点先用 form / json / query 三种载体各发一次**;响应有差异才进入字段级探测,响应完全相同则先怀疑载体。
 ⇒ 反证信号:「所有载荷文案完全一致」不是「服务端不读该字段」的证据,而是**载体/参数位置不对**的第一嫌疑。
 ⇒ 同族坑:multipart 端点用 JSON 发 ⇒ 报 `Missing Servlet Request Parameter` / Type Mismatch(见下「辅助技巧」末条)。
+
+## 核心技术 5: 用「已知字段/校验文案」当锚点，反查整个表单状态对象
+
+**你 grep 不出不知道的字段名。那就别 grep 它——grep 你已经知道的那个。**
+前端表单状态几乎总是一次性初始化成一个对象字面量:
+`const v = I({applicantName:"", contactPhone:"", provinceCode:..., detailAddress:"..."})`
+只要有一个字段名是已知的(来自别的接口响应、校验文案、或上一次成功的请求),grep 它的字面初始化就能把整组字段名一起捞出来:
+
+```bash
+# 已知字段 → 整个初始化对象(minified 单行必须带 .{n} 上下文)
+grep -oP '\{[^{}]{0,80}contactPhone[^{}]{0,300}\}' bundle.js
+grep -oP '.{300}contactPhone:""' bundle.js | head -3
+
+# 校验文案反查: 先 grep 中文报错原文, 再往前后读字段名/v-model
+grep -oP '.{150}请输入2-40位中文姓名.{250}' bundle.js
+```
+
+**反面教训(一次真实翻车)**: 接口回「请输入2-40位中文姓名」, 按直觉依次试了 `name`、`realName`、`recipientName`、`consignee`、`contactName` —— 全部回同一句, 因为服务端读的是 **`applicantName`**, 一个都不沾。换成 grep 兄弟字段 `contactPhone:""` 后一发拿到 `{applicantName, contactPhone, provinceCode, provinceCodeName, cityCode, districtCode, detailAddress, addressMismatchConfirmed}`。
+同族: 转账收款人字段真实名是 `recipientAccount`(不是 `recipientPhone`/`account`/`payee`)——同样是从兄弟字段锚点捞的。
+⇒ **铁律: 连续 2 个候选名都回同一句校验错, 立刻停手去 bundle 找锚点, 不要再猜第 3 个。** 这类字段名往往是业务专名(申请人=applicant/收款人=recipient), 不在通用字典里。
+
+**同族第二招: 一条正则 dump 全部写端点**
+minified 里的请求包装函数用一条正则全抽, 比逐个猜路径快一个数量级:
+
+```bash
+# 按站点实际的包装名替换 de/request/http/api
+grep -oP '(de|request|http|api)\("/api/[a-z0-9/_-]+",\{[^}]{0,200}' bundle.js | sort -u
+```
+实测一次吐出 `POST /api/me/card-activation`、`POST /api/me/transfers`、`PATCH /api/me/payment-features`、`POST /api/me/card-application` —— **包括从没在页面上点开过的接口**。拿到的每一条都带 method 和 body 前 200 字符, 直接就能构造请求。
+
+## 核心技术 6: Zod 校验器的错误指纹（Express / Next / Nest + Zod 常见）
+
+Zod 的报错直接给出期望类型，当 schema oracle 用：
+
+| 报文 | 含义 |
+|---|---|
+| `expected string, received undefined` | 该键没收到值 ⇒ **字段名不对**（不是类型错），换候选名 |
+| `expected number, received NaN` | 某数值字段收到缺失/非数；整包发时**不报字段名** ⇒ 按半区二分（保留一半字段，看错误是否消失）定位 |
+| `expected string, received object` | 该字段拒对象 ⇒ 对象注入 / NoSQLi（`$ne`/`$gt`）在这条路径上被 schema 挡死，换端点，别在 payload 形状上磨 |
+| `422` + `{"error":{"code":"VALIDATION_ERROR","message":"Invalid input: ..."}}` | 已过路由与鉴权、进入 handler 的绑定层 ⇒ 端点存在且可达 |
+
+判据：Zod 的 `VALIDATION_ERROR` 属于**绑定层**（同上「核心技术 3」三层表），过了它才能谈业务结论。同一端点先发空对象 `{}` 拿必填清单，再逐字段补齐，比一次性猜全字段快。
+
+## 核心技术 7: .NET Core `System.Text.Json` 缺字段报错 = 现成 DTO 枚举器
+
+模型绑定的反序列化错误会**逐字点名缺失的 required 属性**，零凭据、零锁定：
+
+```json
+{"$":["JSON deserialization for type 'Dto.LoginRequestDto' was missing required properties, including the following: otpPass"]}
+```
+
+做法：发 `{}` → 读报错里点名的缺失属性（**一次常同时列出 2–3 个**，先把这批一次补齐再发）→ 再发 → 读下一批。实测登录 DTO 两发收敛。
+
+**键名大小写敏感**：`username` 与 `userName` 是两个键，`System.Text.Json` 默认不做大小写不敏感匹配；
+报错里写成什么大小写，那就是唯一正确写法。发 `username` 只会继续报缺 `userName`，看起来像「字段名还是不对」。
+
+同族两种错误体要分清：
+- `{"$":[...]}` = **反序列化/必填层**（字段名不全）
+- `{"Field":["field is invalid"]}` = **字段级格式层**（名对了，值不合规）
+
+**格式层先于凭据层**：`otpPass:"admin"` 回 `otpPass is invalid`，而 `otpPass:"123456"` 才走到「用户名或密码错误」。
+⇒ 拿字段当凭据 oracle 时，dummy 必须**先满足格式**；否则正确口令也会被读成密码错（同「核心技术 4」的载体假阴性，这里是格式假阴性）。
+
+**前缀定位**：根路径 404（反代没转发）vs `/api/<rest>` 400（框架已处理）⇒ 框架 JSON 出现即证明 base path 正确，比在 bundle 里翻 `baseURL` 快。
+
+**⚠ 输出层脱敏会污染字段名证据（先自检再下结论）**：执行环境会把形似口令的键名与值统一替换成 `[PWD]`，所以「服务端报缺 `[PWD]`」既可能是 `password`，也可能是 `passWord`/`pwd`/`userPwd` —— **只看脱敏后的文本永远分不出来，会误判成「字段名不对」再白打一轮**。绕开：用长度与编码判身份 —— `len(name)`、`name.encode().hex()`、`base64.b64encode(name.encode())` 都能看到真字节；需要回读的敏感值（邀请码/密钥/令牌）也一律走 base64 打印，别让脱敏层把证据吃掉。
+
+**ModelState 报的是动作参数名，不是 JSON 外层键名**：`[FromBody]` 参数的正确形状是把该 DTO 的**属性放根级**（如 `/api/Local/BalanceQuery` 的 `{MerchantCode, Sign}`），不是把参数名当信封。实测 `{"queryDto":{...}}` 恒报 `queryDto required`，改根级后立刻推进到下一缺字段 `sign is required` ⇒ **报错推进到下一个缺字段才算绑定成功**。`{"":["The dto field is required."]}` 的 `dto` 是**动作签名里的参数名**，不是你想当然的 JSON 包装键。把它写成 `{"userDto":{...}}` 会让必填报错永远不消失，看起来像「字段名全错」，其实是信封结构错了。
+
+**同凭据的兄弟 oracle 常是 200**：同一套账号口令常被第二个端点复用（`util/otpbindstatus` 一类），且回 **200 + 中文错误体**（「用户名或密码错误」）而不是 401。判 credential oracle 读 body 文本，不读状态码；这类端点通常有**独立限速桶**，主登录口 429 不代表它也不能用 —— 反过来也别指望它无限打。

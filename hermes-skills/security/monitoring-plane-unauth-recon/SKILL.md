@@ -43,6 +43,18 @@ tags: [grafana, prometheus, 监控面, 默认口令, 弱口令, grafana默认口
 从 targets 一步得三样东西，直接进报告与下一步：**内网网段**（如 `10.0.x.0/24`）、**宿主 IP**、
 **栈成分**（同宿主跑着 MySQL + Postgres + Redis + 网关 = 一条写马链的全部要素）。
 
+## 自研统计/防御面板（非 Prom/Grafana）：路由从它自己的 bundle 抠
+
+运营方自建的反代/防御统计台（「请求统计」「流量实验室」「cc 控制台」之类）归同一类：常裸奔在非标端口、鉴权比 Prom 还松，但**没有 `/api/v1/targets` 这种行业约定路径**，猜路径纯属浪费轮次。
+
+1. **定面看 `/api/health`**：自研面板的健康响应就是指纹，实测样式 `{"ok":true,"startedAt":"…","ingestion":"nginx-vts","collectorHealthy":true}`。`startedAt` 直接当**部署时刻**用，和域名轮换、换 IP、换支付通道对时间线。
+2. **同 IP 多后端逐端口分流**：一台机器三个端口回三种 `/api/health`（旧业务 `{"service":"heika-api"}` / 统计台 `{"ingestion":"nginx-vts"}` / 注入调度台），别把某一个端口的指纹套到整台机器上。
+3. **抠路由只认 bundle**：首页是几百字节的 Vite SPA ⇒ 取 `<script src="/assets/index-*.js">`，`grep -oE '"/api/[A-Za-z0-9/_-]+"' | sort -u` 一次出全量（实测 policies / stats/summary / stats/series / stats/stream / register / hit / wall）。自研面板的路由名无惯例可循。
+4. **读面先榨干**：`/api/policies`（防御档位：全放 / WAF / 限流 / 地区放行 / 托管挑战 / 关闭）、`/api/stats/summary?profile=…`、`/api/stats/series?…&level=minute` 常零鉴权。
+5. **破坏性端点先认出再绕开**：这类面板把高危动作直接裸奔，只拿一个自定义确认头当闸（实测 `/api/stats/reset` 仅需 `X-Reset-Confirm: clear-all`）。清统计 = 毁证据 + 惊动运营方，**读面榨干即止**；`*/reset`、`*/clear`、`*/purge`、`*/reboot`、`*/stop` 命中后先回 bundle 看调用参数，不做试探性发送。
+6. **SSE/长连接端点会吃满工具超时**：`/api/stats/stream` 一挂就不返回，普通 `requests.get` 会卡死整轮探测并拖累同批其它端点。这类端点单拎出来，`curl -s --max-time 5` 或 `stream=True` 读几行即断。
+7. **空库也是结论**：`totalClients=0` / `totalRequests=0` + 全新 `startedAt` = 这是刚换的新栈，老栈统计在别的端口或旧机上。别把「数据全 0」读成面板无价值 —— 它同时是运营方刚做过迁移的时间证据。
+
 ## 从读面到 RCE 的路径（★推演，非本卡已验证结论）
 
 零鉴权读面本身不是漏洞结论，它的价值是**缩短到 RCE 的距离**。两条常规去向：

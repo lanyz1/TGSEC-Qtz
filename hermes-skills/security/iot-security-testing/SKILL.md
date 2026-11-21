@@ -115,6 +115,35 @@ unblob firmware.bin
 
 ## 外部库增量（2026-10-11 分享包）
 
+## 二、局域网活体面（2026-11 增补，源 `lflfllll/iot-scanner` + `myname-noname/H3C-Router-Security-Scanner`）
+
+固件分析是"拿到固件之后"的活；进现场最常见的是"只给一个网段、什么都不知道"。这节是从网段到设备台账的最短路径，纯标准库可跑。
+
+**四层递进**
+
+| 层 | 手段 | 拿什么 |
+|---|---|---|
+| 活体 | ICMP 扫荡 + TCP 保活 + ARP 表合并 + mDNS/NBNS/DNS 反解 | 幽灵设备清单 |
+| 端口 | 85 个 IoT 常用端口 / 全 1024 | 暴露面 |
+| 指纹 | MAC OUI（IEEE MA-L 10568 条）+ Banner + 首页标题 | 厂商/型号/类型 |
+| 深度 | HTTP 危险方法/目录列表、**匿名 MQTT**、**RTSP 免认证播放**、FTP 匿名、**Redis 未授权**、SNMP public、HTTPS 证书 | 直接可利用面 |
+
+**组播发现比端口扫描有效**：
+- ONVIF WS-Discovery → `239.255.255.250:3702`，一个 Probe 摄像头自己报型号和 XAddr，比扫 554 快一个数量级
+- SSDP M-SEARCH → `239.255.255.250:1900`，`ST: ssdp:all`，路由/NAS/电视/打印机全应答
+
+**出厂默认口令 22 组**（Telnet/HTTP Basic/FTP）：海康 `admin/12345`、大华 `admin/admin`、TP-Link `admin/admin`、宇视 `admin/123456`、通用 `root/root`、`admin` + 空口令。只在 `--creds` 显式开启时试，避免误锁。
+
+**H3C ER 系列配置泄露（未授权）**：
+
+```
+GET /userLogin.asp/../actionpolicy_status/../ER8300G2-X.cfg
+```
+
+路径穿越绕过鉴权直接下配置。`@webadmin` 段 `admpwd` = Web 管理密码，`@base` 段 `vtypasswd` = Telnet 密码，明文或弱可逆。型号写对（`ER8300G2-X` 即型号），不对就换型号试。同族：华为 AR / TP-Link 企业路由的 `.cfg` 下载口，路径不同思路一致 —— 先 `/../` 穿越，再猜 `<model>.cfg`。
+
+**"房间里有摄像头吗"**：组播发现 + 摄像头 OUI 指纹 + 红外灯/镜头反光物理检查。会议室/酒店排查用，比扫端口准。
+
 ## 工具（2026-09 上游收割补充）
 
 - MQTT 面：`MQTTsa` / `MQTTCheck`（匿名订阅、主题通配、`$SYS` 泄露）

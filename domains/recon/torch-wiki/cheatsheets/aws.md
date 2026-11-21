@@ -51,7 +51,7 @@ ls ~/.aws/cli/cache/
 aws sts get-caller-identity
 
 # Which account does this access key belong to? (works without auth to target)
-aws sts get-access-key-info --access-key-id AKIAEXAMPLE123456789
+aws sts get-access-key-info --access-key-id AKIA[REDACTED]
 
 # Describe the Organization (reveals management account email)
 aws organizations describe-organization
@@ -522,7 +522,7 @@ quiet_riot --s 3
 # Enter target account ID — reveals GuardDuty, Organizations, Support, etc.
 
 # Example: determine account ID from a known AKIA key (no auth to target needed)
-aws sts get-access-key-info --access-key-id AKIAEXAMPLE123456789
+aws sts get-access-key-info --access-key-id AKIA[REDACTED]
 ```
 
 ---

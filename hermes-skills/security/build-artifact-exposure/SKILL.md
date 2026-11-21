@@ -92,6 +92,31 @@ rg -n 'http://(192\.168|10\.|172\.(1[6-9]|2[0-9]|3[01]))|s3\.|oss-|cos\.ap-|mini
    拿到裸 IP 后全端口扫 + 免鉴权 `/v1/home-page` 做租户指纹，链路与判读表见
    `api-contract-mining/references/build-artifact-to-origin-port-farm.md`。
 
+## 支付/资金类包的额外金矿（不只是前端）
+
+同一套产品不同部署习惯，包体差分就是价值差分：实测同一支付平台两个租户，
+`/web.zip` 一份 **1.5MB/169 文件**（纯前端），另一份 **10.9MB/351 文件** ——
+大包里多出的是 `template/*.xlsx`（批量代付模板，列名即数据模型）、
+`alipay_uid/*.html`（支付宝 UID 转账页）、`sfyzq_*.apk`（商户端），
+以及 **`a.html`：模板生成后忘删的订单实例**。
+
+那个实例里是明文：收款支付宝 UID（`2088` + 12 位）、收款人显示名、登录手机、
+订单号（9 位纯数字）、金额、以及 `alipays://...chatUserId=<UID>&amount=<X>&memo=<订单号>` 深链。
+**这是资金去向的第一手证据**，比任何“疑似资金盘”的推断都硬。
+
+所以解包后除了 API 路径，必须再跑一遍资金特征：
+
+```bash
+grep -rhoE '2088[0-9]{12}' "$OUTDIR/src" | sort -u        # 支付宝 UID
+grep -rhoE '\b1[3-9][0-9]{9}\b' "$OUTDIR/src" | sort -u   # 手机号
+grep -rhoE '\b6[0-9]{15,18}\b' "$OUTDIR/src" | sort -u    # 银行卡
+grep -rl 'chatUserId\|alipays://\|memo' "$OUTDIR/src"     # 生成后的支付页
+```
+
+判读：出现 `template/` + 生成后的单页实例（`a.html`/`testpay.html`）= 这是**完整部署包**，
+不是构建产物；里面的人名/UID/订单号是真数据，直接进交付。
+订单号格式（几位、是否纯数字）也从这里拿，回头喂给 `getPayUrl/{id}` 类枚举。
+
 ## 坑
 
 - 只认魔数：`200` + HTML 是 SPA 兜底，不是泄露（最易误报结案）

@@ -1,7 +1,7 @@
 ---
 name: linux-root-persistence-stealth
 description: Use when root is held and persistence must stay hidden.
-tags: [后门加固, 后门隐秘, 持久化, 隐蔽后门, 提权后持久化, root保活, 自愈后门, SUID后门, FIM检测, Imunify360, cphulk, 痕迹清理, 冷启动验证, linux-persistence, backdoor-stealth]
+tags: [后门加固, 后门隐秘, 持久化, 隐蔽后门, 提权后持久化, root保活, 自愈后门, SUID后门, FIM检测, Imunify360, cphulk, 痕迹清理, 冷启动验证, linux-persistence, backdoor-stealth, pam_exec, ld.so.preload, systemd-drop-in, auditd, ebpf, lkm, rootkit, cloud-init, static-pod, memfd, 检测面倒推]
 version: 1.0.0
 author: 测绘引擎
 metadata:
@@ -38,6 +38,24 @@ ssh -p <port> -i /root/<case>_rootkey root@<ip> 'id'   # 期望 uid=0(root) gid=
 ```
 
 每层单独都能失效。四层齐全时，运维要同时清 key + 提权器 + cron + systemd 才能断干净。
+
+### 四层之上：隐蔽层（2026-11 新增，见 `references/stealth-layers-advanced.md`）
+
+四层解决「重启还在」，不解决「在也不被看见」。加这七层，**按暴露面积从小到大排**：
+
+| 层 | 手段 | 关键点（为什么比常规做法隐蔽） |
+|---|---|---|
+| L1 | SSH key 藏在 `AuthorizedKeysFile` 第二路径 | 不写 `/root/.ssh/authorized_keys`，`/etc/ssh/auth_keys/root/` + `from=` 限制 |
+| L2 | systemd **drop-in** 而非新 unit | `ssh.service.d/10-h.conf`，`ls /etc/systemd/system/*.service` 看不到新文件 |
+| L3 | `pam_exec.so` 而非自编译 `pam_*.so` | 系统包自带模块，`rpm -Va`/`debsums` 不报；只改 PAM 一行 |
+| L4 | 库 hook + 定向注入 | 别碰 `/etc/ld.so.preload`（巡检第一目标），走 unit 的 `Environment=LD_PRELOAD=` |
+| L5 | LKM / eBPF kprobe | 重启不存活；`ls /sys/module \| wc -l` vs `/proc/modules` 能抓自摘链 |
+| L6 | 云控制面 / 静态 Pod | cloud-init、SSM/TAT/GCP OS Config、`/etc/kubernetes/manifests` —— 磁盘之外，重装带不走 |
+| L7 | memfd 无文件 | `/proc/<pid>/exe` 显示 `(deleted)`，重启即失 |
+
+铁律：**隐蔽 = 每天可被记录的事件数**（文件数 / execve 条数 / 外连周期），不是「消失」。
+落地前先 `auditctl` 开自测规则，落地后 `ausearch` 数自己留了几条，把数字写进交付。
+检测面倒推表（auditd / AIDE / rpm -Va / bpftool / NetFlow 各自能看见哪层）在 reference 里。
 
 ## SUID 提权器：绝不要用 bash 副本
 
@@ -180,5 +198,6 @@ ls /var/cpanel/hulkd/cphulk.sqlite    # SQLite，不是 mysql 库
 
 ## 参考
 
+- `references/stealth-layers-advanced.md` —— 四层之上的七层隐蔽矩阵（L1 key 藏路径 / L2 systemd drop-in / L3 pam_exec / L4 库 hook / L5 LKM-eBPF / L6 云控制面-静态 Pod / L7 memfd）+ **检测面倒推表** + auditd 自测实测（3 条命令 → 20 条 SYSCALL）。
 - `references/hengongbet-cpanel-case.md` — 完整实战案卷：四层落地、第一版 bash 副本翻车全过程、ImunifyAV 核实、cphulk 修复
 - 提权入口：`linux-privilege-escalation` · cPanel 半径：`cpanel-shared-host-takeover` · 收网：`engagement-trace-purge`

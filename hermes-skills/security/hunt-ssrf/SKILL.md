@@ -504,6 +504,23 @@ The following real, verified bug-bounty / coordinated-disclosure cases extend th
 
 ---
 
+## 上传型 SSRF：AVI 容器 + m3u8 逐段回读（2026-11 增补，源 `SurrealSky/srcPython`）
+
+只允许上传 `.avi` 的站，可以通过**文本流内嵌 m3u8** 把它变成盲读文件的管道：
+
+1. 构造 AVI：`RIFF` 头正常，在文本流（`strh`/`strf` 之后的 data chunk）里塞一段 `#EXTM3U`
+2. 播放列表指向目标内部的 `file://` 路径（或 `http://127.0.0.1:<port>/...`）
+3. 用 `#EXT-X-BYTERANGE:<len>@<offset>` 把文件切成一段一段
+4. 服务端转码/预览时逐段读取 → 通过**返回的分片数量、时长、报错**判断每段是否有内容
+
+**为什么有效**：上传校验看的是容器头（MIME/魔术字节），转码器认的是内部播放列表。校验面和消费面看的不是同一个东西。
+
+**判读信号**（没有直接回显时）：转码成功但时长异常 = 段落可读；某段 404/超时 = 该偏移不可读；`#EXT-X-BYTERANGE` 越界通常报不同的 ffmpeg 错误码 —— 拿错误码差分就能做**盲读 oracle**。
+
+**同族面**：任何"上传媒体 → 服务端 ffmpeg/PlayKit 转码"的站。常见于短视频、在线教育、CMS 附件预览、IM 图片/视频压缩。只要能控制播放列表，`file://`、`http://169.254.169.254/`、内网地址都能进。
+
+**前置探测**：`/etc/ffmpeg` 类配置不可读时，先用一个**必然存在**的文件（`file:///etc/hostname`）做正对照，确认 oracle 有效，再逐段扫目标文件。没有正对照就别下结论。
+
 ## Related Skills & Chains
 
 - **`cloud-iam-deep`** — SSRF is the canonical entry to cloud metadata service. Chain primitive: SSRF → IMDSv1 token theft → `cloud-iam-deep` privilege escalation reaches `iam:CreateUser` / `sts:AssumeRole` on cross-account roles.

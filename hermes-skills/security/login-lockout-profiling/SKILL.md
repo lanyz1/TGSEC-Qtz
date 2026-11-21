@@ -47,6 +47,15 @@ The two budgets are independent: burning the IP budget does not touch the accoun
 - Body fields like `loginType` / `type` / `client` / `platform` usually do **not** join the lock key: one username + wrong password across every value still hit one `430`. Verify with one request per value before counting them as multipliers (and before assuming they route to a different user table — they usually don't; a valid App account tested against `admin|merchant|seller|shop|agent` returned `10002` for all).
 - Tor per-request circuit isolation: `curl --socks5-hostname <randname>:x@127.0.0.1:9050` (SOCKS-auth isolation gives a fresh exit per username); in requests use `socks5h://u<rand>:x@127.0.0.1:9050`.
 
+### Step 2b — the other dimension is not always IP: subject-keyed limiters
+
+Not every limiter keys on egress. Framework rate-limit stacks commonly carry **two independent counters**: one on the source IP, one on the **subject being attacked** (email / phone / username). Egress rotation defeats only the first. Measured on Rails + `Rack::Attack` (Chatwoot 4.17.1, `/super_admin/sign_in`): `super_admin_login/ip` = 5/5min **and** `super_admin_login/email` = 5/15min — rotating proxies cleared the IP counter, but the email counter still capped the campaign at **5 guesses per 15 minutes per mailbox**.
+
+- **Detect it before budgeting**: replay the same request from a second egress. Still capped → the key is not egress. Then vary only the subject with egress fixed to confirm the subject key.
+- **Fingerprint the 429 source**: `Rack::Attack` returns a bare `Retry later` body — that means you reached the app; no CDN trick (cache-bypass, header games, path variants) will help. Compare with the CDN's own block page before spending probes.
+- **Budget consequence**: when the subject key is the bottleneck, extra proxies are worth **zero**. Pick ≤N highest-value passwords per window, or spread across **more real subjects** (more known emails/phones) — the latter only widens coverage, it never accelerates one subject (same law as Step 5).
+- **Enumeration is a different question from rate**: paranoid auth modes (Devise `paranoid = true`) answer identically for "no such subject" and "bad password", so the limiter is your only signal and it is blind. Confirm with a paired probe, then stop enumerating and go find real subjects out-of-band (WHOIS, leaked mailboxes, sibling panels).
+
 ## Step 3 — measure threshold and window
 
 - Use a **throwaway username**, never a real one.
@@ -121,6 +130,8 @@ If the math says weeks and there is no multiplier, say it plainly and move the e
 - Assuming case variants are a bypass without testing inheritance.
 - **Declaring a variant bypass without the locked-base control test.** If the base is not locked while you test, every variant looks "independent" and you learn nothing. Lock the base first, then probe variants — that is the whole measurement.
 - **Unicode whitespace is not ASCII whitespace**: Java `trim()` strips only ≤U+0020, so `admin\t` inherits the `admin` key while `admin\u00A0` / U+2000 / U+3000 / U+200B / U+180E / U+200A are independent *non-matching* keys. They are not a bypass, just wasted budget.
+- **Assuming every limiter is IP-keyed.** Multi-counter stacks (`Rack::Attack`, django-ratelimit, Bucket4j) often carry a subject counter (email/phone/username) that survives egress rotation — measure it by replaying from a second egress and varying only the subject.
+- Reading the bare `Retry later` 429 as a CDN block: that string is `Rack::Attack`'s default, i.e. the app itself throttled you and no edge bypass applies.
 - Reporting a mechanical win to the user before the control test has run — a retraction costs more trust than the extra 10 minutes of measurement.
 
 ## References
@@ -128,3 +139,4 @@ If the math says weeks and there is no multiplier, say it plainly and move the e
 - `references/zglw-admin-lockout-2026-10.md` — full measured case: code semantics, threshold table, variant inheritance results, sibling collation test, SPA/baseURL trap, legacy `/api/index/*` lead, campaign configuration.
 - `references/collation-fold-control-test.md` — the zero-password control test in probe form, exact variant matrix (accents / combining marks / 9 Unicode spaces), rate-limiter keying experiment, and what the retraction cost looked like.
 - `references/lock-key-countdown-discriminator.md` — two-dimension `430` handling: unspoofed-vs-XFF baseline, countdown comparison across case/space variants, sibling-panel shared-store probe, blind-lock check, throughput consequence.
+- `references/rack-attack-two-dimension-limiter.md` — subject-keyed limiter case (Rails `Rack::Attack`): exact ip/email window values, `Retry later` fingerprint for app-level 429, paranoid-auth enumeration blackout, per-mailbox budget math, and why egress rotation is worth zero here.

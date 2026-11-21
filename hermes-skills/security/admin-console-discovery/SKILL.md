@@ -74,6 +74,77 @@ curl -s https://game-service.<A>.com/api/hall/version    # {"code":"404","msg":"
 curl -s https://game-service.<B>.com/api/hall/version    # 同上 → 同族坐实
 ```
 
+### 步骤 2b —— 同 CF 账户的镜像域横扫 admin 前缀（比 CT 快、比通配证书有效）
+
+一批镜像/兄弟域共用同一对 NS（如 `sergi/sunny.ns.cloudflare.com`）时，**管理端记录常常只挂在其中一个域上**。
+把前缀表对**每个域**各跑一遍，别只打主域：
+
+```bash
+for d in d1.com d2.com d3.com; do
+  for p in admin manage houtai backend console system gly yunying api; do
+    printf '%s.%s ' "$p" "$d"; getent hosts "$p.$d" | awk '{print $1}' || echo '-'
+  done
+done
+```
+
+实测 8 域 × 30 名 = 240 次查询只命中 2 个（`admin.<域>`、`api.<域>`），且都集中在同一域；同账户另外 7 个域零记录。
+DNS 查询近乎零成本 → 一步把结论从「没找到后台」变成「后台域名已知、源站 520」。
+
+**命中后的判读：** 解析出 A 记录但 HTTP 520 = **域名记录存在、源站不回**，写「后台域名存在、源站不可达，留待复测」，
+不要写成「没有后台」，也不要拿它当死入口反复打。
+
+### 步骤 2c —— 泛解析（`*.domain` → 同一 IP）不是死路，是换探针
+
+**先判泛解析，再谈子域爆破。** 随机取几个绝不存在的名字解析，若全部指向同一 IP
+（本例 25 个候选名 25 个全中 `*.etuw.cn -> 47.97.85.5`），说明 A 记录是通配的：
+**DNS 层的命中数没有意义，只有 HTTP 响应能区分 vhost。**
+
+判出泛解析后立刻改做 **同 IP Host 头对比**，按 `状态码 + body 长度 + <title>` 三元组分组，
+任何与主站不同的三元组就是一个独立应用：
+
+```bash
+for h in admin manage manager agent cp pay ops boss backend platform sys kf open m test h5 sdk www game gameapi; do
+  curl -s -m 10 -k -o /tmp/v.html -w "%{http_code} %{size_download} " "https://$h.<domain>/"
+  printf "%-22s %s\n" "$h" "$(grep -o '<title>[^<]*' /tmp/v.html | head -1)"
+done
+```
+
+**判读靠三元组，不靠标题语义**：`manager.<domain>` 回 **1987B + `vue-manage-system`**
+就足以定性为一个 Vue 后台外壳 —— 这种名字在任何目录字典里都排在很后面，是宽度换来的。
+
+### 步骤 2d —— 先按「字节数 + 标题」跨案指纹，再决定投人力
+
+同一套产品换个案子就换域名、换主体、换租户，但**打包产物不变**。
+给每个后台记 `(body 长度, <title>, 静态资源 hash)` 指纹；**长度精确到个位数相同 + 标题相同 = 同一份代码**。
+
+本例两个不相干的案子里，`manager.<A>.cn` 与 `manager.<B>.cn` 都是 `1987B / vue-manage-system` →
+同一套 TP5 后台，**登录契约、路由命名、`admin_id` 映射、`rsa_type`/captcha 参数全部复用**。
+这一条把「新目标」变成「旧目标的第二个租户」，前面踩过的坑直接省掉。
+**指纹要在开打前 30 秒取完**，别打完一整轮才发现是同款代码。
+
+### 步骤 4c —— 后台 SPA 与后台 API 同域时，直接抽路由全表
+
+后台主包里 `axios.create({baseURL: "/"})` 加绝对路径 `url: "/admin/..."` 说明
+**API 就在 SPA 同一 Host** —— 后台域名不是空壳，是入口本体。
+TP5 类 `.html` 伪静态后台的路由形态是 `/admin/<module>.<controller>/<action>.html`，一把抽干：
+
+```python
+import re, glob
+eps = set()
+for f in glob.glob("/tmp/mgr_*.js"):
+    t = open(f, errors="ignore").read()
+    eps |= set(re.findall(r'["\'`](/?admin/[A-Za-z0-9_.\-/]+\.html)["\'`]', t))
+print(len(eps)); print("\n".join(sorted(eps)))
+```
+
+13 个 chunk 抽出 **264 条** `/admin/*` 路由（`member.member/detail/mem_id/`、
+`financial.order/cpOrderList`、`game.server/import_post.html`、`rbac/roleaddpost.html`…）。
+比目录字典准得多，也直接给出**未授权/越权矩阵的候选集**。
+顺手记两个高价值常量：
+
+- 登录 chunk 里 `admin_id == 1602 ? 1 : admin_id` → **1602 是超管号**，是会话伪造/IDOR 的目标 id；
+- `rsa_type: 2002` + `/captcha/new.html?height=30&width=110&font_size=16` 是这套后台的固定登录契约。
+
 ### 步骤 3 —— 源站 IP + Host 头 vhost 枚举
 
 API 主机名**经常根本没在 CDN 后面**,一条 `getent hosts` 就出源站:
@@ -131,6 +202,21 @@ i.signature = md5( encodeURI( JSON.stringify(i) ) + secret );
 
 ---
 
+### 步骤 4b —— 路由表 = 隐藏管理端的图纸
+
+主包里 grep `path:"/` 与动态 import，往往直接吐出没在任何字典里的管理路由：
+
+```bash
+grep -aoE '\{path:"[^"]+",name:"[^"]+",component:\(\)=>[^}]{0,140}' app.js
+# -> {path:"/MshImGx",name:"management",component:()=>import("./ManagementPage-2bQ3TpIF.js"),
+```
+
+再单独下载那个懒加载 chunk：**管理 API 全清单、token 存储 key（如 `weizhong_admin_token`）、登录体字段**全在里面，比扫 1000 条路径快。
+
+**陷阱：浏览器访问该路由会被守卫重定向到用户登录页（`#/login`），页面看不到 ≠ 路由不存在。** chunk 才是唯一图纸；登录页渲染在守卫之后，不会给你用户名提示。
+
+**陷阱二：登录接口可能挂门禁。** 不带门禁 cookie 时 `POST /api/management/login` 回 `302 → /gate`，带 cookie 才是真实 401。门禁口令常硬编码在 `/gate` 页面上（`document.cookie='xxx_entry=1881'`），读一次就拿到。
+
 ## 拿 token 的优先顺序(比破管理员密码划算)
 
 1. **代理端 / 子账号端** —— 普通用户量级,口令弱、常有自助注册或找回,拿到的 token 先测
@@ -157,6 +243,11 @@ i.signature = md5( encodeURI( JSON.stringify(i) ) + secret );
   **看到非「密码错误」的响应先分类再下结论。**
 - **`<role>-<token>` 主机返回 404 不等于没价值**:中文 404 页说明**主机在、应用已下线**,
   是租户存在的证据,可以据此推断命名与租户数量。
+- **别把「看起来像主机名」的参数当 SSRF 打。** 先跑**错误阶梯**:空值 / 不存在的值 / 合法值各一次,
+  看服务端在哪一步拒绝。本例 `/baota/login` 的 `server` 字段喂 `127.0.0.1`、内网 IP、`localhost`
+  全回同一句「该游戏不存在」,喂空串才走到「该账号不属于大奖号」——
+  **阶梯证明它是 `gameId` 查询键而非网络目标**,SSRF 线当场关闭,省掉半天不存在的主机探测。
+  只有阶梯显示「连接失败 / 超时 / 内容回显」时才按 SSRF 继续。
 - **别把 TP5 RCE payload 当默认手段**:`/index.php?s=...invokefunction` / `request/input` /
   `view\driver\php` 三件套在现代框架上全部无回显;`?lang=../../etc/passwd` 的 500 只是参数进了解析器,
   **不是文件读成功**。

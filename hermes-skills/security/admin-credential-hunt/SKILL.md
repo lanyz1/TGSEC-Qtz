@@ -66,6 +66,27 @@ tags: [j_username, 303]
 > （CVE-2026-33032 MCPwn：`/mcp` 有鉴权、`/mcp_message` 没有，两条请求接管 nginx）。
 > 见 `/api/v1/x` 就试 `/api/v2/x` `/api/internal/x` `/api/x` `/api/legacy/x` `/api/admin/x` `/api/x/message`。
 
+## API-only 管理面（前端不在公网时）
+
+整组 `/api/<x>/*` 回同一句 401 时，按此顺序确认「有没有、认什么头、什么栈」，**不要一上来撞字典**。细节与可直接复制的命令：`references/admin-api-surface-confirmation.md`。
+
+1. **CORS 预检白送认证头名**：`OPTIONS` 带 `Access-Control-Request-Headers: authorization,x-admin-token`，读 `access-control-allow-headers` —— 它列的就是服务端认的头；不读这一行，发错头试一万次都是 401。顺带看 `allow-origin` 是否反射任意 Origin + `allow-credentials`。
+2. **中间件 401 ≠ 业务 401 ≠ 前置门禁页**：整组回同一句「登录状态已失效」= 全局中间件；对登录路径 POST 回「账号或密码错误」= 真 handler。**登录路由本身也回「登录已失效/无权访问」时，先怀疑前面还有一道门禁页**：带 `-L` 看重定向终点（常见 `/gate`、`/entry`、`/pass`、`/verify`），读该页内联 JS 里的比较字面量与 `Set-Cookie`，把 cookie 带上再发同一发错密码——文案变成「账号或密码错误」才算摸到 handler。摸不到 handler 文案就上字典 = 全数无效。
+   **状态行的 reason phrase 也是指纹**：`401 Unauthorized` 之外的 `401 Scoped` 这类短语是应用自己 `res.statusMessage` 设的 ⇒ 请求已到应用代码，别当边缘网关去绕。同一短语在**两台不相关主机**上出现（一个会员 API、一个「客服」域）= 同一套框架，一边的结论与绕过可直接迁移。若该短语连**登录路径本身**都回，且 12+ 条登录路径变体（`/api/admin/{auth/,}login`、`/api/{manage,boss,system,console}/login`、`/admin/login` 等）**逐字同一句**，判定「路由/中间件挂载错序」，**停止路径枚举**，转泄露面或源码/二进制取真路由表。
+3. **解析器差分定契约**：JSON 回 401、form 回 500 → 只吃 JSON（Express/body-parser）；畸形 JSON 回 `Unexpected token ... is not valid JSON` → Node 栈坐实。
+4. **静态挂载点 ENOENT 泄绝对路径**：请求**目录本身**（`/uploads/`、`/static/`）而非文件，常回 `ENOENT ... stat '/www/wwwroot/<vhost>/app/server/...'` —— 一次给出 vhost 根、应用分层、宝塔部署和**旧域名**（旧域名去 `crt.sh`/历史解析找兄弟域）。
+5. **nginx 正则挡目录 ≠ 有后台**：`/admin;/`、`/admin%09/` 能穿过 `location ~ ^/admin`，但落回 SPA 的 `index.html` 说明该路径没有管理前端 —— 记「规则确认」，不是「绕过成功」。要的是 200 + 登录表单/管理壳。
+6. **JWT 先解码再决定跑不跑字典**：`scope`/`aud` 即伪造目标（`scope=user, aud=X-user` → 试 `scope=admin, aud=X-admin`）。HS256 + rockyou 在 CPU 上约 5 分钟，跑一次没中即转路径；`alg:none`/空密钥/改 scope 各一发即可。
+7. **CDN 前的时间序侧信道报废**：~300ms RTT 吞掉查库差异，keep-alive 也压不平；字段名靠解析器差分和错误文案，不靠响应时间。
+8. **交付口径**：凭据没拿到就写「管理登录面可达（端点/头/栈已确认）、管理前端不在公网」，别写成「无管理面」。
+9. **GET 404 / POST 401 = 真登录端点**：同一路径 GET 回 SPA fallback 404、POST 回「账号或密码错误」→ 这是**只接 POST 的真 handler**。别因为 GET 404 就把端点记成不存在；对每个候选登录路径固定跑「GET 一发 + POST 一发」两连再下结论。
+10. **死前端（若依/Vben 部署了壳、没配反代）——判据与止损**：前端 bundle 里写 `baseURL:"/prod-api"`、但 `/prod-api/*` 全 404，而同机**另一个前缀（如 `/openapi/*`）能正常反代到 Java 后端** → nginx 在代理，只是没这条规则，管理后端根本没部署在这台机。此时 `X-Forwarded-Prefix` / `X-Rewrite-URL` / `X-Original-URL`、80 端口 vhost、`manage/boss/admin2/console` 子域全部是空转（请求到不了不存在的上游）。**判死后立刻转全端口扫描** —— 实测就是这样扫出改端口的 SSH（`Not allowed at this time` 是 sshd 拒绝语，不是 HTTP 错误，先 banner 再定协议）。
+11. **上字典前先证明你能分辨成败**：拿一条必然错误的凭据做基线，确认失败响应里存在可观测差异（状态码 / 302 / `Set-Cookie` / 长度 / 文案）。Devise API-only 就是反例：`/users/sign_in` 对正确与错误凭据都回 200 + `text/plain` 空体，96 次字典零信息量，只能靠 302 或 `Set-Cookie` 判。**没有 oracle 的字典 = 白跑**，先找 oracle（同路径 `.json` 变体、错误文案、cookie 下发）再谈批量。
+12. **管理登录路径从管理 bundle 取，不猜**：`/api/admin/login` 回 404 而真 handler 是 `/api/admin/auth/login` —— 盲猜路径会把锁定预算烧在错端点上（有的站同用户名 3 次就 429，正好烧在无效路径上）。做法：主 bundle 里 grep `path:"/<管理路由>"` 取到 `component:()=>import("./XxxPage-<hash>.js")`，拉这个 chunk，读登录函数里的 `post("/api/.../login",{字段})` 与 token 落点（localStorage key / cookie 名）。**用户端 `/api/auth/login` 与后台 `/api/management/login` 常是两个端点**——前端表单提交的端点不等于后台认证端点。再用浏览器里 hook `fetch`/`XMLHttpRequest` 抓一次真实提交交叉验证，最后「GET 一发 + 空体 POST 一发」两连确认。
+13. **先判会话模型，再谈 JWT 伪造**：登录响应看 `Set-Cookie`、再用**有效低权 token** 打一发管理端点。若低权 Bearer 恒 401 而登录又发了 cookie ⇒ 后台是服务端会话，claims 里改 `role/isAdmin/aud/sub`、`alg:none`、原签名、候选 HS256 密钥全是空转（实测 7 个密钥 + 五类 claims 全 401）。停在第二轮，转泄露面 / Session / 重置链，不在 JWT 上耗轮次。
+
+14. **单输入框门禁页 = 运营方入口，不是验证码**：管理路由 302 到一个只有搜索框/口令框的极简页（标题可能是 emoji 或「搜索」），内联 JS 直接写 `value === '<短口令>'`，命中后 `document.cookie='<名>=<口令>; path=/; max-age=...'` 再跳回 `/`。把口令原样写进 cookie，全站解锁；**cookie 名常带运营方 handle**（`wzyh_entry` ↔ TG 号 `wzyh99`），反过来可当用户名/OSINT 线索。这类门禁**逐实例**：同家族其它端口可能没有 `/gate`，或换了路径，逐个探 `/gate`、`/entry`、`/pass`，口令常是同一组运营数字，可横向复用。提权后管理 API 仍回「管理员登录已失效」= 还有独立的管理员会话层，普通用户 JWT 不通用（实测低权 Bearer 恒 401，别在用户 token 伪造上耗轮次）。
+
 ## 输入 / 输出
 
 | 项 | 说明 |
@@ -105,6 +126,19 @@ python3 tools/ops/admin_access_probe.py reset --base https://授权站 --case <�
 
 > 四个必记点：**`httptrace` 白送管理员活 token**；**heapdump 是终极杀器但 env 读的密钥不在堆里**；
 > **`.env` 的价值是横向+伪造签名，不一定给后台口令**；**`.env` 直读 404 是常态**（靠异常页/日志/备份兜底）。
+
+### 种子 / init.sql 凭据：先用同 dump 的哈希自证，再决定要不要登
+
+`db.sql` / `init.sql` 里常同时躺着**明文注释口令**（部署说明）和多条 bcrypt 哈希。先跑一发验证，再谈登录：
+
+```bash
+python3 -c "import bcrypt;print(bcrypt.checkpw(b'<明文>', b'<hash>'))"
+```
+
+- **True** ⇒ dump 自洽，你读到的就是种子口令。此时登录仍回「用户异常 / 账号不存在」= **生产库已换号**（种子只是历史版本）。**停止**在这条链上继续换字段、换路径、换包络；记「种子有效、生产已轮换」，转泄露面或其它实例。
+- **False** ⇒ 注释是文档残留（改过口令没改注释），别拿它登。
+
+推论：同一运营方多套部署共用一份 `init.sql` 时，一套换号不代表另一套也换了；但不要把该口令拿到别的主机/实例上复用试登——跨目标凭据复用只会把「哪套换过号」这个结论搅浑。
 
 命中后交接（授权内直接推进，不停在「发现漏洞」）：
 
@@ -167,6 +201,8 @@ python3 tools/ops/object_matrix.py check --case <案卷> --strict
 | `references/credential-source-matrix.md` | 凭据产地 14 类 × 精确路径 × 实测判据 × 拿到后怎么用（154 条） |
 | `references/bypass-matrix-path-method-header.md` | 401/403 路径·动词·头全矩阵 + 限流绕过 + nginx 止损点 |
 | `references/2026-admin-auth-bypass-cve-map.md` | 2026 在野认证绕过 CVE 速查（CVSS/版本/利用链） |
+| `references/admin-api-surface-confirmation.md` | API-only 管理面：CORS 预检取认证头、中间件/业务 401 差分、解析器差分、ENOENT 路径泄露、nginx 正则穿越判据、JWT 成本核算、限速与交付口径 |
+| `references/front-gate-and-login-layer.md` | 前置门禁页（/gate 单输入框 → cookie）识别与口令提取、SPA router→chunk→登录函数取真端点、四层文案差分与「字典作废」判据 |
 
 > 本卡已类级合并 Hermes `admin-cred-and-auth-bypass`（凭据产地 14 类 + 登录绕过 13 族 +
 > 判据纪律 + 国产框架专项 + pitfalls）。源头卡不单列，避免同主题碎卡。

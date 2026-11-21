@@ -1,0 +1,15 @@
+STOPPED / PAUSED — <TARGET>
+日期: <YYYY-MM-DD HH:MM UTC>
+状态: 暂停收工（用户令：保存进度 / 清理进程任务 / 切换新目标）
+
+现场:
+- 进程 0 / 监听 0 / Hermes cron 0（<N> 条全删，定义备份 cron_jobs_backup_<date>.json）
+- 监听 <pid> 已 TERM→确认消失；:<port> 已 CLOSED
+- /tmp 我方碎屑已清（<files>）
+- /etc/hosts 本役 pin 零命中
+- 保留：<tor / 共享基建>；案卷文件全留（<size>）
+- 远端 <host>：无本役进程；其他案卷未动
+
+硬指标: <生产库 ❌ / 后台 ❌ / root ❌>
+
+恢复: 需用户明确指令；先读同目录 RESUME.md 与 STATUS.md 最后一轮。

@@ -1,6 +1,6 @@
 ---
 name: password-spray-methodology
-description: End-to-end password spray playbook. User enumeration, lockout detection, password pattern generation, spray execution across all protocols, error code differentials, and engagement discipline. Unifies M365/Entra, Okta, Exchange, Kerberos, SharePoint, XMLRPC, OIDC, and AD SMB/WinRM spraying into one methodology.
+description: End-to-end password spray playbook（中文触发：密码喷洒 / 凭据喷射 / 口令喷洒 / 弱口令批量 / legba）. User enumeration, lockout detection, password pattern generation, spray execution across all protocols, error code differentials, and engagement discipline. Unifies M365/Entra, Okta, Exchange, Kerberos, SharePoint, XMLRPC, OIDC, and AD SMB/WinRM spraying into one methodology.
 version: 1.1.0
 revision_date: 2026-07-25
 license: MIT
@@ -219,6 +219,15 @@ hashcat --stdout -r /usr/share/hashcat/rules/best64.rule target_words.txt | sort
 
 ---
 
+
+## 工具选型速记（动手前 30 秒）
+
+| 需求 | 选 |
+|---|---|
+| 单目标、多协议一次性喷（SSH/SMB/RDP/FTP/LDAP/MSSQL/HTTP basic） | `legba`（Rust 单二进制，插件式，限速+抖动+会话续跑，另有 MCP server 可被 agent 直接调） |
+| 域内 Kerberos 枚举 + 无锁定喷洒 | `kerbrute` |
+| 内网批量（多协议 + 已有凭据库） | `netexec` |
+| 需要精确控制请求体 / 绕 WAF | Burp Intruder 或自写 Python（见 `m365-entra-attack` ROPC 模板） |
 
 ## 全文导航（已拆分）
 

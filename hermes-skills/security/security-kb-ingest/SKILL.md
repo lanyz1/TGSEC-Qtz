@@ -17,7 +17,11 @@ library, audit for conflicts, and (optionally) archive them to a git repo.
 
 批量 GitHub/CVE/Sploitus 链接的差分 triage 见 `references/batch-cve-repo-triage.md`。
 
+批量 CVE/PoC 仓**蒸馏落卡**（CVE 号核对 · 新卡/已覆盖/增量 三分 · 落仓规范 · arsenal.db 登记 · 脱敏层坑）见 `references/cve-repo-batch-absorption.md`。
+
 t.me 频道（cvebird）增量批处理管道见 `references/cvebird-batch-pipeline.md`（抓取 → 增量窗口 → 轻探 → 四桶决策表 → 等拍板）；抓取脚本 `scripts/fetch_tme_channel.py`。
+
+**披露当天 / CVE 仍 RESERVED 的仓**（补丁日、KEV 公告日、官方未发 advisory）：走 `references/cve-disclosure-day.md` —— 分档（已确证 / 当天闪烁 / 纯灌水）、单仓真伪三判据（常量靠猜 · 未确认区间倒推 SAFE · 只查宿主机）、以及「已确证事实表 + 攻击面排序 + 崩溃判据 + 补丁差分」的落卡模板。要点：**仓是灌水 ≠ 事件是假的**，照样出卡。
 
 1. **Clone/verify** — only AFTER user approval: `git clone --depth 1 <url>` to `/root/<repo>`, or accept local paths directly.
 2. **Inventory** — one terminal pass: `du -sh`, top-level dirs, counts (`find . -name SKILL.md | wc -l`, `*.py` counts, total files). Read README + one representative content file to learn the format (SKILL.md frontmatter vs YAML cards vs markdown docs).

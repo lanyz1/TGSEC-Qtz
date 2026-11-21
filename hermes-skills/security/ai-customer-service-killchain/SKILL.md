@@ -102,6 +102,25 @@ POST /api/v1/accounts
 ```
 **判据铁律**：6/7台 `/api/v1/accounts` POST → 404（`ENABLE_ACCOUNT_SIGNUP`关闭），只有1台200
 
+## 4.5 Chatwoot v4.19.1 五条（abraxas 2026-11-14）
+
+Chatwoot **v4.19.1** 一次性放了 5 个洞，覆盖“跨租户 + 认证链”。库里之前只有“开放注册”一条，这五条是另一个面。
+
+| 仓 | Class | CVSS | 前置 | 机理 |
+|---|---|---|---|---|
+| `chatwoot-agentbot-global-token` | Token disclosure / 跨租户对象访问 | **H 8.7** | Remote，账号 admin | inbox 的 agent-bot token 不绑租户 → 拿到就能读别的租户对象 |
+| `chatwoot-sso-mfa-bypass` | MFA 绕过 | **H 8.1** | 持有效 SSO token | SSO 登录在 MFA gate **之前**就 return → 有 SSO token 就是完整会话，TOTP 形同虚设 |
+| `chatwoot-sms-webhook-unauth` | Webhook 缺鉴权 | **H 7.5** | **无需认证** | Bandwidth SMS webhook 不验签不认证 → 直接向任意会话注入消息（伪造客户消息/伪造客服回复） |
+| `chatwoot-slack-oauth-state` | OAuth state 缺失 | **H 7.1** | 需要一个记录 admin 点一下 | Slack OAuth callback 不校验 `state` → 一次点击把攻击者的 Slack 绑到目标租户（或反过来） |
+| `chatwoot-hook-inbox-idor` | 跨租户对象引用 | M 6.6 | Remote admin | integration hook 接受外部 `inbox id` → 改别的租户的集成配置 |
+
+**打法**：
+1. 先试 `POST /api/v1/accounts` 开放注册（旧路）—— 死了再走下面
+2. 有任一低权账号 → 查 agent-bot token（`/api/v1/accounts/N/inboxes`）→ 跨租户读
+3. 看到 SSO 登录 → 拿任意有效 SSO token 直提会话，不管它要不要 TOTP
+4. 找到 Bandwidth SMS 接入的实例 → 未认证 webhook 注入，可用来伪造客户确认/引导转账
+5. 打 Slack 集成 → 钓鱼 admin 点一下
+
 ## 5. 铁律（违反即报废结论）
 
 ### 对照组铁律

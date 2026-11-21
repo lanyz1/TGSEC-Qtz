@@ -151,6 +151,16 @@ nc -zvw3 <IP> <port>                             # 超时 vs 秒拒，两者结�
 - `api=000` + `web=200` = 中间层只放行网页面，别写“接口不存在”
 - 结论层级：TCP 连通 < 应用层响应 < 业务数据回包；只有第三层能写“确认可用”
 
+## TCP 半开与 filtered 必须分开（2026-11）
+- **`filtered`**：connect 就超时 → 包被丢，网络/防火墙层。
+- **半开**：connect 有明确 RTT 返回、之后零字节或 ttfb 超时 → 网络通、**应用层不回**
+  （accept 队列满 / SLB 代答 SYN-ACK 而后端已死 / 应用 hang 在初始化）。
+- 判据一条命令：`curl -o /dev/null -w 'conn=%{time_connect} ttfb=%{time_starttransfer}\n' --max-time 8 https://T/`
+  —— `conn` 小 + `ttfb` 超时 = 半开；两者都超时 = filtered。
+- 这两种在报告里是两个不同结论，混写会让「服务挂了」和「到不了」颠倒。
+- 传输层九种假否全集（UDP/QUIC/双栈/MTU/SNI-ECH/ICMP/本地资源/敲击）见
+  `connectivity-exhaustion-proof` → `references/transport-layer-false-negatives.md`。
+
 ## 相关技能
 
 - `site-triage-fast` — **正向最快**：从域名到「栈 + 面 + 下一步」的 3 分钟流水线（本卡管结论可信度，它管先打哪）

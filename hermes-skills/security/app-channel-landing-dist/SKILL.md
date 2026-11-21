@@ -42,6 +42,30 @@ python3 tools/ops/app_channel_landing_probe.py decode --b64 '<拼接后的base64
 ⑧ 有身份填对象矩阵；专卡阴性回表
 ```
 
+## 桶内落地页（S3/OSS/R2 公共桶当跳板）
+
+公共桶的 `index.html` 常不是官网，而是「系统兼容提示 / 系统版本过低，请在浏览器打开」壳页：配 `ios.jpg`/`android.jpg` 引导图，**真实跳转目标写在内联 JS 的 charCode 数组里**。
+
+1. 取 `index.html` → 抽内联 `<script>` → 找 `String.fromCharCode(...)` 的数组 → 本地跑一遍还原 URL（常是 `https://<域>/register?inviteCode=<6位>`）。
+2. 还原后**先查目标域死活**：`dig +short`/CT 无解析 = 该渠道已弃用，只作历史链路证据；活域才进下一步。
+3. 引导图只是配图，跳转逻辑在 JS —— 别对 jpg 做 OCR 找线索。
+
+## Next.js / RSC 落地页：一条正则抓全分发生态
+
+`tato.im/<32hex>`、`<品牌>.im/<id>` 这类短链常落到 Next.js 落地页（`self.__next_f` 流式分片）。不用渲染，直接抓 HTML 全外链：
+
+```bash
+curl -sL -A 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)' 'https://<landing>' -o /tmp/land.html
+grep -oE 'https?://[a-zA-Z0-9._~:/?#@!$&()*+,;=%-]+' /tmp/land.html | sort -u \
+  | grep -viE 'nextjs|vercel|w3\.org|schema\.org|gstatic'
+```
+
+一次拿全：Android APK / Windows MSI / macOS DMG / TestFlight 邀请 / 自有 API 域 / OAuth 域 / 头像 CDN / 客服台。每个域按设施归账（客服 → `support-chat-platform-pentest`，APK → `apk-recon`）。
+
+分发包两条判据：
+- 桶根 `/` 回 `403 AccessDenied` 是常态，**精确对象路径照样能下**（`200 application/vnd.android.package-archive`，几十到几百 MB）。
+- 反过来 `200` + `text/html` + 几 KB = **SPA fallback，不是包**；别拿同一 URL 模板反复猜版本号。
+
 ## 交接
 
 | 认到 | 走 |

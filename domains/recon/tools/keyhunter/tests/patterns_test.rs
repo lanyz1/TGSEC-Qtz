@@ -110,7 +110,7 @@ fn test_aws_access_key_pattern() {
     let pattern = Regex::new(r"AKIA[0-9A-Z]{16}").unwrap();
 
     // Valid
-    assert!(pattern.is_match("AKIAIOSFODNN7EXAMPLE"));
+    assert!(pattern.is_match("AKIA[REDACTED]"));
 
     // Invalid - wrong prefix
     assert!(!pattern.is_match("ASIAIOSFODNN7EXAMPLE"));

@@ -24,6 +24,23 @@ tags: [pentest, web, spa, js, api, recon, webpack, chunk, 前端打包, 找接�
    - **枚举全部认证通道再选最弱一条**：同平台多通道（email/phone/whatsapp/account_id/oauth）门禁不同——本案例 email/phone 注册被地区门 418+反匿名全拦，而 `account_id` 通道**无短信/邮箱/证件/地区检查直接发号**（响应里连生成密码都在）。通道清单来自 JS 路由表，逐个页内 RPC 实测。
    - **登录后再测绘令牌面**：同平台常多 token 并存（普通 + 服务专用，如 `api_auth_token_promo_action`），TTL 不同、过期报 `JWT token expired`——勿跨会话缓存，用前重登刷新（signin 响应即含新 token）；路径参数多为 **UUID（user.id）而非数字账号**（塞数字 → 404/500）。跨账号探测换真实他人 UUID：对方服务直接 500 而非清洁拒绝 = 边界守住 + 健壮性缺陷（记入报告，非击穿）。
 
+## 端点契约提取：字段名从 bundle 读，不靠猜
+
+写接口的**确切字段名 + 校验规则就印在调用点前面**（客户端校验器必须知道字段名才能报错，minify 只删空白不删字符串）。猜字段名是本类任务最贵的时间黑洞：对同一端点按 `provinceCode/cityCode/districtCode/detailAddress` 猜六轮全 422，读 bundle 后一次过。
+
+```bash
+grep -oP '[A-Za-z_$]{1,4}\.(get|post|put|patch|delete)\("/[^"]{1,70}' index-*.js | sort -u   # 全量端点
+grep -oP '.{280}<endpoint 路径>.{480}' index-*.js                                            # 调用点前后即契约
+```
+
+- axios 实例名 minify 后是 1–4 字符随机串（`ge`/`kA`/`eA`），**别硬编码 `axios.`**；`[A-Za-z_$]{1,4}` 兜住全部包装器。
+- 调用点前 300–500 字符通常就是校验块（`if(!t.phone) throw "请输入正确的11位手机号码"`）→ 字段名 + 正则一次拿全；表单对象整体作 body 时（`put("/x", t)`），`t` 的赋值/校验处即完整请求契约。
+- 同期把校验块的**错误文案**抄下来：服务端多半回同款提示，用它做「字段是否正确」的 oracle，比盲试快一个数量级。
+- 端点清单拿到后先按前缀分组再打（`/pay/*`、`/user/*`、`/withdrawals/*`），并对每个 `/api/{user,me}/*` 端点跑 GET/POST/PUT/PATCH 四连——404 只说明该方法不存在，不等于端点不存在（写口常是 PUT/PATCH）。
+- **相对路径端点：baseURL 与路径分开存时，只 grep `/api/` 会几乎全漏**。前端把 `baseURL:"/api"` 实例化一次，调用点只写 `ge.get("/user/me")` —— 395KB 单包里 `grep -o '"/api/'` 可能只中 1 条（baseURL 本身），而 `grep -oE '[A-Za-z_$]{1,4}\.(get|post|put|patch|delete)\("[^"]+'` 一次出几十条。**两条正则都跑，相对路径手工拼 baseURL 去重**；只跑绝对路径正则会得出「这站只有 1 个接口」的错误结论，后面的 IDOR/越权测试全建在空集上。
+- **用户端 bundle 里 `admin` 串计数为 0 不能证明没有后台**：管理 SPA 是独立包，从不发给普通用户。判后台只认服务端响应 —— `/api/admin/*` 对**不存在的路由**也回统一 401/403 ⇒ 门禁中间件在；`/api/admin/login` 回「账号或密码错误」这类凭据 handler 文案 ⇒ 后台真存在。把「bundle 里没 admin」写成「没有后台」是本类任务最贵的一类误判。**后台宿主另找**：用户端域名的 `admin.<zone>` / `api.<zone>` 子域（crt.sh 一次拿全）才是后台入口，通常是独立部署、独立包；这类宿主常被 CF 访问规则单独封死，封死后别在用户端包里继续 grep 路由，转源站直连或泄露材料（判层见 `cloudflare-bypass` §5.3.1）。
+- **路由表可能整张钉在常量里，不在 axios 调用点**：Vite 单包（`assets/index-<hash>.js`）加一条 `grep -oE '"/api/[A-Za-z0-9_/{}$.-]+"' index-*.js | sort -u` 常一次出全量，含只出现在常量表/字符串拼接里的 `/api/admin/*`、`/api/me/*`；axios 包装正则只抓调用点会漏。两条都跑取并集。
+
 ## 高价值目标清单（见到优先测）
 
 - 平台配置 API（`/api/init/*`、`/api/manifest`）——免登录吐币种/地区/license/功能开关。
@@ -33,8 +50,14 @@ tags: [pentest, web, spa, js, api, recon, webpack, chunk, 前端打包, 找接�
 
 ## Pitfalls
 
-- 压缩单行 JS：grep 关键字 0 命中 ≠ 无内容；换字符串提取全量落盘再过滤。
+- **单行 minify bundle 上 `grep -c` 恒 0/1**：`grep -c` 数的是匹配**行数**，整个 bundle 一行 → 每个关键词都回 1，看起来像「没有业务代码」。曾据此误判「chunk 里无业务逻辑」整条线放弃。正解：`grep -o '<kw>' f | wc -l` 数次数、`grep -oP '.{250}<kw>.{450}' f` 抓上下文；同一文件里 `grep -c` 全 1 的关键词按次数计是 `pension` 46 / `housing` 44 / `lottery` 28。
 - 静态源常在独立云域（`src.<cloud>`），页面域名下不挂资源；证书/CNAME 里找。
+- **bundle 文件名带 content hash，发布即变**：上一轮抓的 `assets/index-XXXX.js` 重新部署后直接 404（nginx 404 页常 ~146B）。抓 bundle 前先 `curl /` 解析当前 `<script src>` 拿新 hash，不要拿旧路径判「前端没了 / 站挂了」。
+- **边缘 404 的旧 bundle 常还留在源站**：同一路径直连源站 `IP:端口` 取（源站与边缘发布不同步，旧文件未删），新旧两包都落盘做 diff —— 被新版删掉的端点往往后端仍在跑，是白送的老攻击面。
+- **同族镜像各自发布、包不同步 ⇒ 每个镜像都抓一份再取并集**：同一后端挂 N 个白标域名时，各镜像的 `index-<hash>.js` 常不是同一版（新镜像带新业务模块，老镜像停在旧版）。列出每个镜像首页的 script hash、各下一份落盘，按 `"/api/..."` 路由集合做 diff：**只在新包出现的路由 = 本轮新增攻击面**（实测新镜像才带 housing / lottery / prizes / payment-accounts），只在旧包出现的 = 已下线但仍可能被后端保留的接口。拿单个镜像的包当全站 API 会整块漏掉新模块。
+- **API base 不一定同源**：`axios.create({baseURL:l})` 里的 `l` 常是变量，而且可以指向完全独立的后端域（页面在 A 域、API 在 `free-api.B域`）。grep `baseURL` 的赋值点 + `https?://` 字面量找真实后端，只按页面域名拼 `/api` 会整轮打空。
+- **SPA catch-all 让目录爆破全变「命中」**：未知路径一律回同一个固定体积的 index（如 1737B / 428B），`ffuf -mc all` 会把整本字典都报成命中。先打一个随机路径记下体积，再 `-mc 200,301,302,307,401,403 -fs <该体积>`；滤完只剩真路径（一例一次只出 `/api`、`/assets`、`/uploads`）。
+- **`Cannot GET /x` 是路由存在性 oracle**：Express 默认 404 页（~150B）说明该路由**根本没注册**，与门禁回的 401/403 是两件事——先按这个把「端点不存在」和「端点有鉴权」分开，再决定要不要测越权。`X-Powered-By` 同批读，框架指纹决定后续用哪种 oracle。
 - 图片代理（imgproxy 类 `/_/<opts>/plain/<url>`）可当 SSRF 原语测：外链代理先确认，内网地址做负对照。
 - 版本 ≠ 漏洞；JS 里读到的路由要行为验证（状态码/响应体）。
 - 挑战/风控门：先读 JS 求解逻辑再复现；边缘（openresty 等）403 多为缺请求头/流程，不是端点不存在。

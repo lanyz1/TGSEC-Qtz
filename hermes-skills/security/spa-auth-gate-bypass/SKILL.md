@@ -77,6 +77,32 @@ root.$router.push('/users/account');
 2. **上传是真文件还是 base64 字段**：`el-upload action=/request/user.php?type=add_fund_account` 可能 `auto-upload:false`，组件 `getBase64()` 后把 `credential=<data URI>` 当普通表单字段发；读回接口（如 `get_fund_account`）不返回 URL/path = 入库，不落 webroot，不可能 RCE。判断标准：请求体有没有 `filename` + 原始字节。
 3. **WAF 分层判据**：同 payload 变形返回不同体积错误页 = 不同层在答（CF 403 ~5.5KB vs Apache 403 ~1.1KB）。大小写变形能过 CF 不代表后端语义等价（PHP upload-progress 字段名匹配大小写敏感），**能过边缘 ≠ 能触发漏洞**。
 
+## 6. 无凭据进壳：preload stub + 权限树反推（2026-11，源 `Cxiyuan/artex-ai` 的 api-recon）
+
+SPA 的权限系统常在 `bootstrap` 阶段一次性把「能访问哪些路由/菜单」灌进前端，然后前端自己决定显示什么。**前端权限 = 后端权限**时，这条路能拿到整个权限面。
+
+三步：
+
+```
+① preload stub 撑过 bootstrap
+   在页面脚本执行前，往 window 注入最小桩：路由表 / 用户对象 / 菜单配置 / 权限数组
+   目的只有一个 —— 让 bootstrap 不抛异常、不跳登录页，让后面的路由守卫继续走
+
+② 由 userRouteAuth 反推权限树
+   权限守卫函数（常见名 userRouteAuth / hasPermission / checkAuth）入参就是权限标识
+   拦截它的调用，或直接在 stub 里把参数全打印 → 得到完整权限树（含未开放给当前角色的）
+
+③ 补 stub 打模块级 API
+   拿到权限树后，把对应模块的懒加载 stub 补上，让 SPA 认为"我有权访问"
+   → 直接调模块的真实后端 API（此时前端不再拦，只剩后端校验）
+```
+
+**关键认知**：stub 只解决「前端拦你」，不解决「后端拦你」。所以第 ③ 步的产出是**枚举出后端真实接口清单**，然后按正常 BOLA/越权去打，而不是以为 stub 完就进去了。
+
+**判据**：bootstrap 响应里有 `routes`/`menus`/`permissions`/`auth` 数组就是这套；换账号对比两份 JSON 的差集 = 角色权限差，直接看出哪个字段是权限键。
+
+**常见实现坑**：守卫若在 `router.beforeEach` 里 await 一个不存在的接口，stub 要连 Promise 一起伪造（`Promise.resolve({code:0,data:...})`），只塞对象会卡在白屏。
+
 ## Pitfalls
 
 - 不要把老栈 `Invalid account` / `code:100` 当口令错误去爆破；先确认 captcha guard 和明文密码。

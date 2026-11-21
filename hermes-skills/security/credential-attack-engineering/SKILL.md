@@ -1,6 +1,6 @@
 ---
 name: credential-attack-engineering
-description: "Use when running credential/spray attacks on a host."
+description: "Use when 凭据验证/密码喷洒：散落凭据最小副作用探针。"
 version: 1.0.0
 tags: [pentest, credentials, brute-force, spray, paramiko, hydra, rate-limit]
 ---
@@ -137,6 +137,27 @@ sock = socket.socket(); sock.bind((src_ip, 0)); sock.connect((host, port))
 - 每条输出落到「已经打到什么 / 下一步打哪个面」。
 - 命中：先给「有 / 无 + 账号密码」，再补证据。未命中：直接说未命中，不要把不确定当失败，也不要把预言机清单充数。
 - 用户喊停（停 / 取消 / 停止）→ 立刻 kill 全部 spray 进程，报告「已测 X 未命中 + 按你要求停止」，不再输出攻击进度。
+
+## 8. 凭据验证矩阵（源 `YZBRH/keyrealm`，2026-11）
+
+拿到一堆散落凭据（API Key、云 AK/SK、机器人 Token、邮箱授权码、SSH 私钥、登录态）后，批量验证最怕两件事：**把凭据用坏**（写操作、触发告警、锁账号）和**假阴性**（网络问题判成失效，好凭据被扔掉）。
+
+**最小副作用验证顺序**：
+
+| 凭据 | 探针 | 不做什么 |
+|---|---|---|
+| SSH 私钥 | `PK_OK` 公钥查询（服务端 `publickey` 探测阶段） | 不建完整会话 |
+| RDP | 只做到 **NLA** 阶段 | 不完成登录 |
+| 云 AK/SK | 只读列举（`sts:GetCallerIdentity`、`DescribeRegions`） | 不创建、不删除 |
+| API Key | 无副作用 `GET /me`、`/user` | 不调写接口 |
+| 机器人 Token | `getMe` | 不发消息 |
+| 邮箱授权码 | `IMAP LOGIN` 后 `EXAMINE INBOX` | 不 `SELECT`（会标已读）、不发信 |
+
+**密码类（SSH/Telnet/FTP）一定会留认证记录** —— 这是事实。控制爆炸半径靠**每个凭据走独立出口**，不靠"小心"。
+
+**结果必须分档，不是二元**：`valid` / `valid-but-scoped`（能连但权限受限）/ `auth-failed` / `network-error`（必须重试，别算失效）/ `locked`（立刻停手，换批）。把 `network-error` 和 `auth-failed` 混一起，是批量验证最常见的自伤。
+
+**写副作用判定**：先看 API 文档的 read-only / idempotent 标记；拿不准就先发一个必然 400 的畸形请求，看它是否仍产生状态变更 —— 有变更说明这接口不能拿来做探针。
 
 ## 相关
 

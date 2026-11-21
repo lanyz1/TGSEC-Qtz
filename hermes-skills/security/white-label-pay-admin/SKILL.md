@@ -66,3 +66,21 @@ CF 罩住的多租户收银台 + 兄弟品牌管理端（常是芋道 yudao）�
 - 网关入口页 JS 里直接搜 `wss://`，连上后**不鉴权**就能收到全平台订单推送（含 user_id/金额/订单号）
 - 配合 `paymentGetState` 只凭订单号查询 → 订单号即凭证，无需 token；订单号递增/可预测时全量读取
 - 判据：WS 握手 101 且首帧即为业务 JSON = 无鉴权；先收 30s 再判空
+
+## UniPay / 老派支付 系（.NET Core 运营后台，另一支白标）
+
+与 worldpaypp/芋道完全不同的产品线，同一个「白标支付后台」大类；指纹与打点顺序：
+
+- **指纹**：`/admin/` 标题 `UniPay-运营后台`（Vue + Element，hash 路由）；错误体是 .NET `System.Text.Json` 的 `{"$":[...]}`；接口前缀 `/api`（`/api/operational/*` 运营、`/api/Common/*` 配置、`/api/Cashier/*` 收银）；品牌名从 `GetBasicSetting` 的 `appName` 取（可回「老派支付」）
+- **前缀一发确认**：根路径 `POST /operational/auth/login` → 反代 404；`/api/operational/auth/login` → 框架 400 JSON ⇒ 400 即证明 base path 正确
+- **登录 DTO 由缺字段报错白送**：`missing required properties ... otpPass` 逐次补名即枚举出 `{username, password, otpPass}`
+- **格式层先于凭据层**：非 6 位 otp 回 `{"OTPPass":["otpPass is invalid"]}`，格式合法才回「用户名或密码错误」⇒ dummy 必须格式合法才能当凭据 oracle
+- **OTP 是硬闸，先查配置再决定爆不爆**：`GET /api/Common/Setting/GetBasicSetting`、`GetOTPSetting` 均**未鉴权**，直接给出 `isOperationalBackendUseOTPForLogin` / `isMerchantBackendUseOTPForLogin`；强制 TOTP 时没有 secret 就没有登录面
+- **限速 3 发/分钟**：超出回 `429 请求过于频繁，请1分钟后重试`（60s 窗口）⇒ 撞密/枚举脚本按 1 发/25s 写，否则全被 429 吃掉
+- **限速按出口 IP 计，不按用户名**：不存在的用户名照样 429 ⇒ 换用户名绕不过；多出口（`curl --interface` 绑多个本机源 IP）能把预算线性拉高，但 3 发/桶 × 60s 窗口决定了**硬爆不可行**，只够验证少量高价值猜想
+- **凭据 oracle 双端点**：运营 `util/otpbindstatus`、商户 `merchant/util/otpbindstatus`，body `{userName, password}`，正确形态回 **200 + 「用户名或密码错误」**（不是 401）⇒ 只按状态码判会读成登录成功
+- **未鉴权面比 `Setting/*` 更宽**：`GetBasicSetting`/`GetOTPSetting` 直出之外，`Common/Channel/GetChannelGroupInfos`（17 个通道组、地区清算）、`Common/FundAccountCate/GetFundAccountCateInfos`（170+ 收款账户类型，约 40KB）也直出；`/api/operational/*` 其余 205 条与 `Operational/System/*` 一律 401 ⇒ 按前缀逐条取样，别整枝当墙、也别整枝当未鉴权。
+- **`/api/Local/*` 无 auth，是商户号 oracle**：`POST /api/Local/BalanceQuery` body **根级** `{MerchantCode,Sign}` → `商户不存在` = 无此商户 / `无法通过IP白名单(<你的出口IP>)` = **商户存在**（实测 `M103`–`M109` 连续存在）。白名单按 **TCP 源 IP** 判：6 种转发头全无效，报错还回显你的源 IP ⇒ 现成出口 IP oracle。`PayIn`/`PayOut` 是另一套 DTO，根级这两个字段不足以过其必填校验。
+- **admin chunk 全表可下（「挖不全」已证伪）**：`/admin/` 内联 webpack runtime 带完整映射（js/css 两张同构哈希表，取 `static/js/` 段并在 `static/css/` 处截断，否则 css 哈希覆盖 js 哈希 → 全 404）；顺序下载（带 `Referer`，并发 ≤4，统计 ok/fail）实测 **54 chunk → 205 条路由**。merchant 侧映射常只出一部分，仍需前缀字典 + 401/404/405 补。
+- 收银台 `POST /api/Cashier/SubmitPayInOrderClaim` 无鉴权可写，**但 200 `submit success` 只挂一条认领记录，订单仍是待支付**（商户侧 `query-payment` 不复位）⇒ 别当支付绕过证据（写操作有副作用，见 `payment-collection-chain-tracing`）
+- 细节：`references/unipay-laopai-pay.md`

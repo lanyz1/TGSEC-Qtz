@@ -38,7 +38,7 @@ The following imported sections retain upstream ordering, tables, and copy-pasta
 ```powershell
 $ python scout.py PROVIDER --help
 # The --session-token is optional and only used for temporary credentials (i.e. role assumption).
-$ python scout.py aws --access-keys --access-key-id <AKIAIOSFODNN7EXAMPLE> --secret-access-key <wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY> --session-token <token>
+$ python scout.py aws --access-keys --access-key-id <AKIA[REDACTED]> --secret-access-key <wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY> --session-token <token>
 $ python scout.py azure --cli
 ```
 

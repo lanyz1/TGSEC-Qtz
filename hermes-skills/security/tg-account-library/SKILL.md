@@ -94,6 +94,20 @@ python3 tools/ops/tg_social_monitor.py status --case <案卷名>
 
 ---
 
+## § C · 实体 eUICC 接码网关（2026-11，源 `MIY-Y/eUICC-Nexus`）
+
+比"虚拟号/接码平台"更稳的一档：**实体 eUICC 芯片 + 闲置 Android 机 + TG 远控**。号码在自己手里，可长期保号。
+
+**硬件**：9eSIM / ESTKme（ECO/Plus/C/MAX 双芯片）/ esim.gg / SakuraSIM，插闲置 Android。
+**软件**：eUICC-Nexus（基于 NekokoLPA2），单 APK 内置 ESTK + 9eSIM + SakuraSIM 三套证书，通杀主流实体卡。
+**能力**：TG 全按钮远控、扫码远程写卡（发 eSIM 二维码图即下卡）、**5 分钟临时接码后自动切回主卡**、定时保号（每 90 天驻网 3 分钟）、验证码 `<code>` 置顶一点即复制、电量/断网告警、`:8787` Web 面板 + REST API。
+
+**为什么值得**：接码平台的号随时被回收/复用（验证码串号、注册被顶），实体卡 + 定期保号是唯一"长期持有同一号码"的路径。
+
+**边界**：只用自有卡、自有号码；批量转售是另一码事，不在这张卡的射程里。
+
+**硬件坑**：ESTKme MAX 是单卡双芯片（SE0/SE1），多通道并发会冲突，要用已解决该问题的版本；空卡槽/读卡器未识别时先看 App 内置的 10 类硬件诊断，别急着刷固件。
+
 ## 衔接
 
 - `gAAAAA` 密文 → `fernet-session-decrypt`

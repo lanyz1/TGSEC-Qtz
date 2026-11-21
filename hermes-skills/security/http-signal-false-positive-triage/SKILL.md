@@ -38,6 +38,24 @@ curl    -sS -m 8 -o /tmp/h -w 'http  %{http_code} %{size_download}\n' "http://HO
 - `000` is curl connection failure, not an HTTP status; through SOCKS separate
   proxy failure from target refusal.
 
+**Same host, same port, two different applications.** Do not stop at "the port
+is alive" — compare body size across schemes:
+
+| http | https | conclusion |
+|---|---|---|
+| 200, 138 B | 200, 13,955 B | **two separate apps**; the big one is the real console |
+| same hash | same hash | one app on both schemes |
+| 404 on every path | 200 on `/prod-api/admin/*` | the API lives only under HTTPS |
+
+Measured: `http://IP/` returned a 138-byte stub and every admin path 404'd, while
+`https://IP/` returned the 13,955-byte real console and
+`/prod-api/admin/captchaImage` served a captcha JPEG. A whole round was wasted on
+"no admin panel here" while hitting the wrong scheme.
+
+If the SPA bundle declares a **relative** `baseURL` (`/prod-api/admin`), the API
+inherits the frontend's scheme+host+port. You already have the bundle — read
+`baseURL` instead of guessing the scheme.
+
 ## 1. API "success" that is a catch-all mock
 
 Symptom: many unrelated endpoints return the same tiny body, e.g. an 82-byte
@@ -51,6 +69,21 @@ Control steps:
    unchanged, call it **catch-all mock**, not mass assignment, not L1.
 
 A 200 response is not L1. L1 requires the field value to change on read-back.
+
+### 1b. A uniform `500` is also a fallback
+
+Spring-style global exception handlers return the same body for every unmatched
+route, e.g. `{"code":500,"message":"系统繁忙，请稍后再试"}`. A 500 then means
+"route does not exist", not "endpoint exists but errored".
+
+Control: request `/api/__no_such_<rand>__`. If it returns the same 500 body, the
+500 is the fallback — classify every other 500 as nonexistent and stop trying
+parameters on them.
+
+Measured: 18 "sibling endpoints" (`/api/admin/auth/login`, `/api/v1/admin/auth/login`,
+`/admin/login`, `/api/auth/login`, …) all returned the identical 500 as the random
+control. All 18 were fake; without the control they would have gone straight into
+the attack-surface list.
 
 ## 2. Vite `?raw` and SPA fallback
 
@@ -153,6 +186,10 @@ Before running a Host/XFF matrix, read the 403 body:
 ## Stopping rules
 
 - Same body/hash as a nonexistent route -> stop, write negative.
+- A uniform `400 未登录` (or any single auth error) returned even for a randomly
+  nonexistent path means an auth filter covers the whole prefix. It cannot
+  discriminate endpoint existence — stop the path sweep and switch to length,
+  latency, or an authenticated diff.
 - Proxy control also blocked -> stop that proxy, do not retry payloads.
 - All WS paths/origins 403 -> stop Origin enumeration.
 - Cert name resolves but zero ports -> mark dead, move on.

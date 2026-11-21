@@ -75,3 +75,12 @@ unzip -o -j app.apk "lib/arm64-v8a/*" -d lib/arm64-v8a
 ## Support files
 - `references/kkguoji-antblock-case.md` — 完整案例（反封锁解密→40 域→门户链）。
 - `scripts/decrypt_b64_candidates.py` — base64+AES 多形态试解器。
+
+## TLS 抓包：libflutter.so 里的 BoringSSL
+Flutter 不走系统证书库，普通代理抓不到。要 hook 必须定位 `SSL_write`/`SSL_read`，而 ecapture 要的是 **ELF 文件偏移**，不是 IDA 虚拟地址。
+
+- ❌ 别用 `file_offset = IDA_VA - 0x1000` —— 0x1000 是假设值，不同版本段布局不同，hook 直接失败。
+- ✅ IDA 内：`idaapi.get_fileregion_offset(va)`
+- ✅ 无 IDA：遍历 PT_LOAD 算 `VA - p_vaddr + p_offset`
+- 定位特征：`SSL_write` 附近有 `SSL_get_error` / `SSL_do_handshake` 错误串；`SSL_read` 附近有 `SSL_ERROR_WANT_READ`。
+- 完整流程与 Frida 路线 → `mobile-ssl-traffic-analysis`

@@ -225,7 +225,7 @@ When you compromise a system, check these locations in order:
 
 ```bash
 # Determine which AWS account an access key belongs to (works unauthenticated)
-aws sts get-access-key-info --access-key-id AKIAEXAMPLE123456789
+aws sts get-access-key-info --access-key-id AKIA[REDACTED]
 
 # Determine current caller identity
 aws sts get-caller-identity
