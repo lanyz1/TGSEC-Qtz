@@ -45,7 +45,7 @@ Define the classification hierarchy that maps to organizational data handling re
 - **Define protection settings per label**: For each label, configure encryption scope (all employees, specific groups, or custom permissions), content marking (headers, footers, watermarks), and auto-labeling conditions:
   ```powershell
   # Connect to Security & Compliance PowerShell
-  Connect-IPPSSession -UserPrincipalName <EMAIL-REDACTED>
+  Connect-IPPSSession -UserPrincipalName admin@contoso.com
 
   # Create parent label
   New-Label -DisplayName "Confidential" `
@@ -60,7 +60,7 @@ Define the classification hierarchy that maps to organizational data handling re
     -Tooltip "Financial data restricted to Finance department" `
     -EncryptionEnabled $true `
     -EncryptionProtectionType "Template" `
-    -EncryptionRightsDefinitions "<EMAIL-REDACTED>:VIEW,VIEWRIGHTSDATA,DOCEDIT,EDIT,PRINT,EXTRACT,OBJMODEL" `
+    -EncryptionRightsDefinitions "finance-group@contoso.com:VIEW,VIEWRIGHTSDATA,DOCEDIT,EDIT,PRINT,EXTRACT,OBJMODEL" `
     -ContentType "File, Email"
   ```
 - **Configure content marking**: Apply visual indicators that persist with the document:
@@ -558,8 +558,8 @@ Use Activity Explorer and the DLP alerts dashboard to monitor policy effectivene
 
 | Severity | Count | Top Policy | Top User |
 |----------|-------|------------|----------|
-| High | 12 | Financial Data Protection | <EMAIL-REDACTED> |
-| Medium | 89 | IP Protection - Research | <EMAIL-REDACTED> |
+| High | 12 | Financial Data Protection | j.smith@contoso.com |
+| Medium | 89 | IP Protection - Research | r.chen@contoso.com |
 | Low | 234 | General PII Protection | (distributed) |
 
 ### Activity Explorer Insights

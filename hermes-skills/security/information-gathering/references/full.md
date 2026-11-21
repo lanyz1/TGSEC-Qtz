@@ -203,7 +203,7 @@ python3 sublert.py --domains target.com --slack_api_token xxx
 # 场景：某域名解析到 Cloudflare 之前直连源站 IP → 该 IP 可绕过 CDN
 
 # 微步在线 API（国内数据全）
-curl -s "https://api.threatbook.cn/v3/domain/query?apikey=<REDACTED>" | jq .
+curl -s "https://api.threatbook.cn/v3/domain/query?apikey=KEY&domain=target.com" | jq .
 
 # passive DNS（被动 DNS 数据，覆盖历史解析对）
 # RiskIQ PassiveTotal / 微步 PDNS / DNSGrep
@@ -348,7 +348,7 @@ dnsReaper file -f subs.txt -o takeover.txt
 httpx -l targets.txt -proxy http://proxy:8080
 nuclei -l alive.txt -proxy http://proxy:8080 -rl 5
 
-# DNS 层隐蔽：使用公共/第三方 resolver，不直接向目标 NS 发包（dnsx -r 8.8.8.8,1.1.1.1）
+# DNS 层隐蔽：使用公共/第三方 resolver，不直接向目标 NS 发包（dnsx -r 198.51.100.8,198.51.100.1）
 ```
 
 ### 6.2 指纹伪装
@@ -1037,7 +1037,7 @@ subfinder -d target.com -all -o subdomains.txt -v   # 多数据源(填 API key �
 
 # Amass(最全面较慢)
 amass enum -passive -d target.com -o subs.txt
-amass enum -d target.com -r 8.8.8.8,1.1.1.1
+amass enum -d target.com -r 198.51.100.8,198.51.100.1
 
 # OneForAll(中文功能全)
 git clone https://github.com/shmilylty/OneForAll.git && cd OneForAll
@@ -1051,7 +1051,7 @@ curl -s "https://crt.sh/?q=%.target.com&output=json" | \
 
 ## 2. 主动 DNS 爆破
 ```bash
-dnsx -l wordlist.txt -d target.com -o dnsx_results.txt -r 8.8.8.8 -rl 500
+dnsx -l wordlist.txt -d target.com -o dnsx_results.txt -r 198.51.100.8 -rl 500
 # massdns: massdns -r resolvers.txt -t A -o S -w out.txt brute_list.txt
 # ffuf: ffuf -w subdomains-top1million-5000.txt -u http://FUZZ.target.com -mc 200,301,302,403
 # 常用字典: SecLists /Discovery/DNS/: subdomains-top1million-110000.txt / -5000.txt / dns-Jhaddix.txt
@@ -1062,9 +1062,9 @@ dnsx -l wordlist.txt -d target.com -o dnsx_results.txt -r 8.8.8.8 -rl 500
 # SecurityTrails(API key)
 curl -s "https://api.securitytrails.com/v1/domain/target.com/subdomains" -H "APIKEY: <key>" | jq '.subdomains[]'
 # VirusTotal
-curl "https://www.virustotal.com/vtapi/v2/domain/report?apikey=<REDACTED>" | jq '.subdomains[]'
+curl "https://www.virustotal.com/vtapi/v2/domain/report?apikey=KEY&domain=target.com" | jq '.subdomains[]'
 # 同 IP 旁站
-curl "https://api.hackertarget.com/reverseiplookup/?q=1.2.3.4"
+curl "https://api.hackertarget.com/reverseiplookup/?q=192.0.2.4"
 ```
 
 ## 4. 存活探测与指纹

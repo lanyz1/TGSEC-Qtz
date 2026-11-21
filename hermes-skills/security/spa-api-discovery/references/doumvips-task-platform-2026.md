@@ -4,7 +4,7 @@
 
 ## 资产面
 
-- 用户系统集中在 `api.doumvips.com`(阿里云 121.196.125.3 直连无 CDN),uid 连续分配至 693260+(≥69 万)
+- 用户系统集中在 `api.doumvips.com`(阿里云 192.0.2.3 直连无 CDN),uid 连续分配至 693260+(≥69 万)
 - 60+ 子域同 IP:api / kmapi / kmadmin / kmdb / upload / activity / comment / org 等;`admin.doumvip.com` = 数字人中台(另一产品线);`photo.doumvips.com` = 品貌颜测后台;`kmdb` = 打榜平台(Bootstrap 老后台)
 - 主域 doumvips.com 挂旧 ThinkPHP 系统:`/toupiao`、`/douxingbang`、`/change`(public/index.php,2026 仍可访问,接口免鉴权但未注入验证)
 - 上游母平台 `api.kuailetui.com.cn`(快乐推)已 NXDOMAIN(help-user.js 残留硬编码,域名死)
@@ -44,7 +44,7 @@ curl -sk "https://api.doumvips.com/api/study/course?uid=<自己>&debug=1&token=<
 # 2) 伪造 uid=teacher_uid 拉学员(任意注册用户)
 curl -sk "https://api.doumvips.com/api/teacher_study/study_users?uid=666915&debug=1&token=<自己的token>&course_id=20&keyword="
 ```
-返回每条:`{uid, order_no, course_id, body, has_income(学员收益), user:{nickname, phone:"<PHONE-REDACTED>"(明文全号), wechat:"viavia"}}`——**手机号+微信号一次拿全**。学员 uid 可再回链主库越权资金面。
+返回每条:`{uid, order_no, course_id, body, has_income(学员收益), user:{nickname, phone:"18086490056"(明文全号), wechat:"viavia"}}`——**手机号+微信号一次拿全**。学员 uid 可再回链主库越权资金面。
 
 4 门课(18/19/20 公开 + 15 下架)共 1164 条学员记录:1150 手机号、747 微信号。下架课 course_id 仍可访问(course_list 不列但 study_users 直查可中,前提知道 teacher_uid)。
 

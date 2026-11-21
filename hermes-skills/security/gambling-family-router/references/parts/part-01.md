@@ -10,7 +10,7 @@
 # 注册探测（看是否需要邀请码/实名/绑卡）
 curl -sk "https://TARGET/app-api/member/auth/register" \
   -X POST -H "Content-Type: application/json" \
-  -d '{"mobile":"<PHONE-REDACTED>","password":"Test123456"}' | python3 -m json.tool
+  -d '{"mobile":"13800000001","password":"Test123456"}' | python3 -m json.tool
 
 # 支付渠道探测
 curl -sk "https://TARGET/app-api/pay/channel/list" \

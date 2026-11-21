@@ -43,12 +43,12 @@ cat chunks/*.js manage_*.js | grep -oE '"/api/admin/[a-zA-Z0-9_/{}$.-]+"' | sort
 |---|---|
 | `POST /api/admin/news/crawl` | source 参数被白名单覆盖(odaily/chaincatcher/blockbeats/coindesk/bankless/thedefiant),传 URL 无变化 |
 | `POST /api/admin/partners/sync-weex` | host 参数被忽略,走默认配置 |
-| `GET /api/admin/partners/sync-config` | 泄露内部域名 `affiliates.wjekenx.online`(CloudFront 54.230.201.94, WEEX affiliate 系统)= 兄弟资产 |
+| `GET /api/admin/partners/sync-config` | 泄露内部域名 `affiliates.wjekenx.online`(CloudFront 203.0.113.94, WEEX affiliate 系统)= 兄弟资产 |
 
 ## 用户 token 获取难点
 
 - 注册: verification_code 必填, send-verification-code 不回显验证码
-- 测试号 <EMAIL-REDACTED> 常见密码全错(用户名或密码错误)
+- 测试号 3767186398@qq.com 常见密码全错(用户名或密码错误)
 - admin 端无用户密码重置接口(admins 是管理员不是用户)
 - 下一步可试: 验证码爆破(4位)/ 邮件 token 不可爆(记忆已有)/ 换交易所跑通 backtest 基线
 

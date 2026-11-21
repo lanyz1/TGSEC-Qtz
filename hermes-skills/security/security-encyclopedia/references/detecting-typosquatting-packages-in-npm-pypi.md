@@ -106,7 +106,7 @@ Combine signals into a composite risk score and generate an actionable report:
 3. Query the PyPI JSON API for each candidate, finding 34 that actually exist as published packages
 4. Score each existing candidate: 3 packages score above 70 (HIGH risk) with Levenshtein distance 1, created within the last 60 days, single version, and fewer than 100 downloads
 5. Manual review confirms 2 of the 3 are malicious typosquats containing obfuscated code that exfiltrates environment variables during installation
-6. Block the malicious packages in the organization's artifact proxy, report to PyPI for takedown via `<EMAIL-REDACTED>`, and add all 87 dependencies to the ongoing monitoring watchlist
+6. Block the malicious packages in the organization's artifact proxy, report to PyPI for takedown via `security@pypi.org`, and add all 87 dependencies to the ongoing monitoring watchlist
 7. Implement the detection agent as a scheduled CI job that runs weekly and alerts on new HIGH-risk findings
 
 **Pitfalls**:
@@ -138,6 +138,6 @@ Combine signals into a composite risk score and generate an actionable report:
 
 ### Recommendation
 - BLOCK: reqeusts, requsets, numpyy (add to artifact proxy deny-list)
-- REPORT: Submit malware reports to <EMAIL-REDACTED> with package names and evidence
+- REPORT: Submit malware reports to security@pypi.org with package names and evidence
 - MONITOR: Continue weekly scans for the full dependency watchlist
 ```

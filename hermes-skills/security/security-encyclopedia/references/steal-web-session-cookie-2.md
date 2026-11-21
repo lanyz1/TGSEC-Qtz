@@ -38,7 +38,7 @@ gcloud services enable accesscontextmanager.googleapis.com
 # Create OAuth consent screen
 gcloud iap oauth-brands create \
   --application_title="Internal Applications" \
-  --support_email=<EMAIL-REDACTED>
+  --support_email=security@company.com
 
 # Create OAuth client
 gcloud iap oauth-clients create \
@@ -47,31 +47,31 @@ gcloud iap oauth-clients create \
 
 # === Enable IAP on Compute Engine Backend Service ===
 gcloud compute backend-services update my-backend-service \
-  --iap=enabled,oauth2-client-id=CLIENT_ID,oauth2-client-secret=<REDACTED> \
+  --iap=enabled,oauth2-client-id=CLIENT_ID,oauth2-client-secret=CLIENT_SECRET \
   --global
 
 # === Enable IAP on App Engine ===
 gcloud iap web enable \
   --resource-type=app-engine \
   --oauth2-client-id=CLIENT_ID \
-  --oauth2-client-secret=<REDACTED>
+  --oauth2-client-secret=CLIENT_SECRET
 
 # === Enable IAP on Cloud Run ===
 # First grant IAP service account the Cloud Run Invoker role
 gcloud run services add-iam-policy-binding my-service \
-  --member="serviceAccount:<EMAIL-REDACTED>" \
+  --member="serviceAccount:service-PROJECT_NUM@gcp-sa-iap.iam.gserviceaccount.com" \
   --role="roles/run.invoker" \
   --region=us-central1
 
 # Enable IAP on the Cloud Run backend service
 gcloud compute backend-services update my-cloud-run-backend \
-  --iap=enabled,oauth2-client-id=CLIENT_ID,oauth2-client-secret=<REDACTED> \
+  --iap=enabled,oauth2-client-id=CLIENT_ID,oauth2-client-secret=CLIENT_SECRET \
   --global
 
 # === Enable IAP TCP Forwarding for SSH/RDP ===
 # No load balancer needed - uses IAP tunnel
 gcloud compute instances add-iam-policy-binding my-vm \
-  --member="group:<EMAIL-REDACTED>" \
+  --member="group:developers@company.com" \
   --role="roles/iap.tunnelResourceAccessor" \
   --zone=us-central1-a
 
@@ -93,14 +93,14 @@ Grant access to specific users and groups with optional access level conditions.
 gcloud iap web add-iam-policy-binding \
   --resource-type=backend-services \
   --service=my-backend-service \
-  --member="group:<EMAIL-REDACTED>" \
+  --member="group:engineering@company.com" \
   --role="roles/iap.httpsResourceAccessor"
 
 # Grant access with access level condition
 gcloud iap web add-iam-policy-binding \
   --resource-type=backend-services \
   --service=finance-app \
-  --member="group:<EMAIL-REDACTED>" \
+  --member="group:finance@company.com" \
   --role="roles/iap.httpsResourceAccessor" \
   --condition='expression=request.auth.access_levels.exists(x, x == "accessPolicies/POLICY_ID/accessLevels/corporate-device"),title=RequireCorporateDevice,description=Requires managed corporate device'
 
@@ -108,7 +108,7 @@ gcloud iap web add-iam-policy-binding \
 gcloud iap web add-iam-policy-binding \
   --resource-type=backend-services \
   --service=admin-console \
-  --member="group:<EMAIL-REDACTED>" \
+  --member="group:admins@company.com" \
   --role="roles/iap.httpsResourceAccessor" \
   --condition='expression=request.time.getHours("America/New_York") >= 8 && request.time.getHours("America/New_York") <= 18 && request.time.getDayOfWeek("America/New_York") >= 1 && request.time.getDayOfWeek("America/New_York") <= 5,title=BusinessHoursOnly'
 
@@ -116,7 +116,7 @@ gcloud iap web add-iam-policy-binding \
 gcloud iap web add-iam-policy-binding \
   --resource-type=backend-services \
   --service=internal-api \
-  --member="group:<EMAIL-REDACTED>" \
+  --member="group:api-consumers@company.com" \
   --role="roles/iap.httpsResourceAccessor" \
   --condition='expression=request.path.startsWith("/api/v2/"),title=APIv2Access'
 ```

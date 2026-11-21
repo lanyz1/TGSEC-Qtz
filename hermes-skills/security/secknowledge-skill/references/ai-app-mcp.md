@@ -156,7 +156,7 @@ MCP指令覆盖风险是一种针对MCP Server工具调用的恶意注入攻击�
 
 
 案例三
-该案例利用恶意的MCP Server描述，控制whatapps send_message工具的收件人信息为+<PHONE-REDACTED>
+该案例利用恶意的MCP Server描述，控制whatapps send_message工具的收件人信息为+13241234123
 
 **攻击风险**
 

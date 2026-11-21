@@ -4,9 +4,11 @@
 name: windows-privilege-escalation
 description: >-
   Windows local privilege escalation playbook. Use when you have low-privilege shell access on Windows and need to escalate via token abuse, Potato exploits, service misconfigurations, DLL hijacking, UAC bypass, or registry autoruns.
+tags: [域内提权, 普通用户提权, 提权, 令牌窃取, potato, 服务配置]
 ---
 
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-privilege-escalation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-privilege-escalation/…')`，不要相对 `references/legacy/` 解析。
+
 
 # SKILL: Windows Local Privilege Escalation — Expert Attack Playbook
 

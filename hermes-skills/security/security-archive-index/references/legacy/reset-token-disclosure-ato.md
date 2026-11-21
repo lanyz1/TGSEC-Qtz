@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/reset-token-disclosure-ato/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/reset-token-disclosure-ato/SKILL.md on 2026-10-21 -->
+
 ---
 name: reset-token-disclosure-ato
 description: "找密接口回显 reset_token → 未授权账号接管(ATO)。"
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/reset-token-disclosure-ato`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/reset-token-disclosure-ato/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/reset-token-disclosure-ato`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/reset-token-disclosure-ato/…')`，不要相对 `references/legacy/` 解析。
 
@@ -61,7 +66,7 @@ curl -sk -X POST https://TARGET/api/auth/forgot-password \
 `backoffice-qa.treeal.com`(FastAPI + Keycloak 认证的巴西支付后台):
 - `POST /v3/auth/forgot-password` **无鉴权回显** `data.reset_token`(30 分钟、单次有效)
 - `POST /v3/auth/reset-password` 无鉴权 → 改口令 → `/v3/auth/login` 拿 token
-- 实证接管 3 个账号:自注册 1 个 + 真实账号 `<EMAIL-REDACTED>`、`<EMAIL-REDACTED>`(均由 Play 商店页 OSINT 发现,角色均 **coordinator**)
+- 实证接管 3 个账号:自注册 1 个 + 真实账号 `admin@treeal.com`、`suporte@treeal.com`(均由 Play 商店页 OSINT 发现,角色均 **coordinator**)
 - `GET /openapi.json` 裸暴露 17 条路由 + 角色枚举(administrator/coordinator)
 - RBAC 正确:coordinator 打 `/v3/users`、`/v3/payment-panel/account-info/all`、`/v3/partners` 全 403;`PUT /v3/users/{自己}` 改 role 亦 403 → **ATO 成立但未取得全量数据**(需 administrator 邮箱,QA 无此账号)
 

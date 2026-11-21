@@ -9,7 +9,7 @@
 | AdminLogisticsTestPanel | 23 | 六面板同构(eyebrow/title/status 三元/4 格 grid/chip/actions) |
 | AdminChainTestPanel | 24 | 面板已有 data-currency-lock=""(article 级),金额 label 不用再加 |
 | AdminMailTestPanel | 25 | 三重三元 customReady/smtpReady/waiting |
-| AdminSmsTestPanel | 22 | 签名/模板 三元是 `a||b ? "已填写" : "未填写"`;placeholder +86 <PHONE-REDACTED> 无中文不标 |
+| AdminSmsTestPanel | 22 | 签名/模板 三元是 `a||b ? "已填写" : "未填写"`;placeholder +86 13800000000 无中文不标 |
 | AdminAlertTestPanel | 18 | |
 | AdminStorageTestPanel | 18 | |
 | AdminDepositTopUpForm | 9 | 表单已 data-currency-fixed="USD",金额 label 仍加 data-currency-lock 保持精确 USDT |

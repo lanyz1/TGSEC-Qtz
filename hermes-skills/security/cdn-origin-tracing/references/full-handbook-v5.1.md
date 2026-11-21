@@ -71,12 +71,12 @@ python cdn_tracer.py target.com --api-keys '{"securitytrails":"ST_KEY","virustot
 
 ```bash
 # 查询单个 IP 是否属于 CDN
-python cdn_ranges.py 104.16.1.1           # → CDN: Cloudflare (AS13335)
-python cdn_ranges.py 156.234.170.5        # → CDN: Anti-DDoS（鸡哥CDN）
+python cdn_ranges.py 192.0.2.1           # → CDN: Cloudflare (AS13335)
+python cdn_ranges.py 192.0.2.5        # → CDN: Anti-DDoS（鸡哥CDN）
 
 # 批量过滤候选 IP, 排除 CDN, 留下疑似源站
 # (v5.1: 首字节桶索引, 52k+ 网段批量过滤从线性扫描优化为同桶比对, 万级查询毫秒级)
-python cdn_ranges.py --filter 1.2.3.4 104.16.1.1 8.8.8.8 156.247.33.10
+python cdn_ranges.py --filter 192.0.2.4 192.0.2.1 198.51.100.8 192.0.2.10
 
 # 导出全部 IP 段为 JSON (供其他工具消费)
 python cdn_ranges.py --dump > cdn.json
@@ -119,11 +119,11 @@ python cdn_ip_collector.py --output my_collection.json --workers 16
 | RIPE Stat API | 所有 40+ 个 ASN | JSON API | 权威, 当前 BGP |
 | RADB whois | 所有 40+ 个 ASN | 本地 whois | 权威, 但可能不全 |
 
-**v5.1 收集器优化**：Azure ServiceTags URL 自动按周滚动（硬编码日期会过期，现回滚尝试最近 6 周）；多个国内厂商共用 ASN（如 AS9801）时只拉取一次；输出前对 CIDR 做相邻合并（`1.0.0.0/24 + 1.0.1.0/24 → 1.0.0.0/23`），段数更少、查询更快。
+**v5.1 收集器优化**：Azure ServiceTags URL 自动按周滚动（硬编码日期会过期，现回滚尝试最近 6 周）；多个国内厂商共用 ASN（如 AS9801）时只拉取一次；输出前对 CIDR 做相邻合并（`203.0.113.0/24 + 198.51.100.0/24 → 203.0.113.0/23`），段数更少、查询更快。
 
 ```bash
 # 自动加载: cdn_ranges.py 检测到 cdn_ranges_full.json 时自动加载
-python cdn_ranges.py 104.16.1.1  # 自动含 52,108 段 → 精准识别
+python cdn_ranges.py 192.0.2.1  # 自动含 52,108 段 → 精准识别
 
 # 手动加载 (任意路径)
 python cdn_ranges.py --load-full custom_collection.json
@@ -152,14 +152,14 @@ python cdn_ranges.py --refresh Cloudflare "阿里云 CDN"
 python cdn_ranges.py --load-cache
 
 # 之后所有查询 (单IP / --filter) 自动包含在线数据
-python cdn_ranges.py 104.16.1.1          # 已含在线拉取的最新段
+python cdn_ranges.py 192.0.2.1          # 已含在线拉取的最新段
 ```
 
 ```python
 # 在 cdn_tracer.py 或自定义脚本中调用
 from cdn_ranges import refresh, is_cdn, filter_candidates
 refresh()                                  # 在线深度收集 (耗时 5-15s)
-print(filter_candidates(["104.16.1.1", "1.2.3.4"]))  # 含在线段过滤
+print(filter_candidates(["192.0.2.1", "192.0.2.4"]))  # 含在线段过滤
 ```
 
 ### 端到端实战工作流（5 步拿源站 IP）
@@ -291,50 +291,50 @@ curl -sI https://target.com | grep -iE "(cf-ray|cf-cache|x-cache|via:|x-amz-cf|s
 
 | CDN 厂商 | ASN | IP 段 (CIDR) | 识别特征 |
 |----------|-----|-------------|----------|
-| Cloudflare | AS13335 | 103.21.244.0/22, 103.22.200.0/22, 103.31.4.0/22, 104.16.0.0/13, 104.24.0.0/14, 108.162.192.0/18, 131.0.72.0/22, 141.101.64.0/18, 162.158.0.0/15, 172.64.0.0/13, 173.245.48.0/20, 188.114.96.0/20, 190.93.240.0/20, 197.234.240.0/22, 198.41.128.0/17 · IPv6: 2400:cb00::/32, 2606:4700::/32, 2803:f800::/32, 2c0f:f248::/32 | cf-ray, cf-cache-status, server: cloudflare |
-| Amazon CloudFront | AS16509 | 13.32.0.0/15, 13.34.0.0/15, 13.224.0.0/14, 18.160.0.0/14, 18.64.0.0/15, 52.46.0.0/18, 52.84.0.0/15, 54.230.0.0/16, 54.233.0.0/18, 99.84.0.0/16, 116.129.226.0/24, 143.204.0.0/16, 205.251.192.0/19, 205.251.224.0/22, 205.251.248.0/22 | x-amz-cf-id, x-amz-cf-pop, via: CloudFront |
-| Akamai | AS20940/AS16625 | 2.16.0.0/13, 2.21.0.0/16, 23.0.0.0/12, 23.32.0.0/11, 23.64.0.0/14, 72.246.0.0/13, 88.221.0.0/16, 95.100.0.0/14, 104.64.0.0/10, 184.24.0.0/13 | X-Akamai-*, X-Cache, AkamaiGHost, server: AkamaiGHost |
-| Fastly | AS54113 | 23.235.32.0/20, 43.249.72.0/22, 103.244.50.0/24, 103.245.232.0/22, 151.101.0.0/16, 157.52.64.0/18, 167.82.0.0/17, 199.27.72.0/21, 199.232.0.0/16 | X-Served-By, X-Cache, via: Fastly |
-| Google Cloud CDN/GCLB | AS15169 | 35.191.0.0/16, 130.211.0.0/22, 35.190.0.0/17, 35.190.128.0/18 · 注:GFE 共享 AS15169 | Server: Google Frontend, via: 1.1 google |
-| Azure Front Door/CDN | AS8075 | 147.243.0.0/17 (FrontDoor 专用), 28.0.0.0/8 部分, 13.106.0.0/14, 20.0.0.0/8 部分, 52.224.0.0/14, 204.79.197.0/24 · Verizon/Akamai 引擎段见各自 | Server: Microsoft-Azure-Application-Gateway, x-azure-ref |
-| Imperva Incapsula | AS19551 | 23.226.0.0/22, 23.235.32.0/20, 45.60.0.0/16, 45.64.64.0/22, 103.21.244.0/22, 103.28.248.0/22, 107.154.0.0/16, 198.143.32.0/19, 199.83.128.0/21 | X-CDN, X-Iinfo, via: Imperva, server: Incapsula |
-| Sucuri | AS399758/AS54825 | 192.88.134.0/23, 192.124.249.0/24, 208.109.0.0/16 (部分) | X-Sucuri-ID, X-Sucuri-Cache, server: Sucuri/Cloudproxy |
-| StackPath/Highwinds | AS33438/AS64600 | 64.145.0.0/16, 151.139.0.0/16, 207.244.0.0/16, 209.197.0.0/16 | X-StackPath-*, X-HW-*, via: stackpath |
-| Edgecast/Verizon Digital | AS15133 | 93.184.0.0/16, 117.18.0.0/16, 192.16.0.0/12 (部分), 192.229.0.0/16 | X-EC-*, via: edgecast |
-| CDN77 | AS60068 | 37.77.0.0/16, 138.199.0.0/16, 185.152.0.0/16 | X-CDN77-*, via: cdn77 |
-| BunnyCDN | AS200919 | 185.156.0.0/16, 138.199.0.0/16, 188.114.0.0/16 | X-BunnyCDN-*, server: BunnyCDN |
-| KeyCDN | AS61317 | 185.134.0.0/16, 185.180.0.0/16, 185.230.0.0/16 | X-Cache: HIT, server: keycdn |
-| Gcore | AS199524 | 92.223.64.0/19, 5.188.120.0/22, 45.133.0.0/22 | Server: GCore, X-Cache |
-| Quantil (ChinaCache 海外) | AS20428 | 204.10.0.0/16, 204.11.0.0/16, 66.159.0.0/16 | X-Cache, via: quantil |
-| Leaseweb CDN | AS60626 | 23.108.0.0/19, 5.79.0.0/18, 178.162.0.0/17 | X-Cache, via: leaseweb |
-| HiberniaCDN | AS43350 | 185.32.224.0/22, 109.71.0.0/19 | X-Cache, via: hiberniacdn |
-| CDNetworks | AS36414 | 203.99.0.0/16, 66.114.0.0/16, 110.164.0.0/16 | X-Cache, via: CDNetworks |
-| ArvanCloud | AS208827 | 37.32.0.0/19, 188.34.0.0/16, 185.143.0.0/16, 92.114.0.0/16 | Server: ArvanCloud, X-ArvanCloud-* |
+| Cloudflare | AS13335 | 203.0.113.0/22, 198.51.100.0/22, 198.51.100.0/22, 192.0.2.0/13, 198.51.100.0/14, 203.0.113.0/18, 198.51.100.0/22, 203.0.113.0/18, 198.51.100.0/15, 192.0.2.0/13, 203.0.113.0/20, 198.51.100.0/20, 192.0.2.0/20, 192.0.2.0/22, 192.0.2.0/17 · IPv6: 2400:cb00::/32, 2606:4700::/32, 2803:f800::/32, 2c0f:f248::/32 | cf-ray, cf-cache-status, server: cloudflare |
+| Amazon CloudFront | AS16509 | 203.0.113.0/15, 192.0.2.0/15, 198.51.100.0/14, 198.51.100.0/14, 203.0.113.0/15, 203.0.113.0/18, 192.0.2.0/15, 203.0.113.0/16, 203.0.113.0/18, 192.0.2.0/16, 198.51.100.0/24, 192.0.2.0/16, 198.51.100.0/19, 203.0.113.0/22, 203.0.113.0/22 | x-amz-cf-id, x-amz-cf-pop, via: CloudFront |
+| Akamai | AS20940/AS16625 | 192.0.2.0/13, 198.51.100.0/16, 203.0.113.0/12, 203.0.113.0/11, 198.51.100.0/14, 192.0.2.0/13, 192.0.2.0/16, 192.0.2.0/14, 203.0.113.0/10, 198.51.100.0/13 | X-Akamai-*, X-Cache, AkamaiGHost, server: AkamaiGHost |
+| Fastly | AS54113 | 198.51.100.0/20, 198.51.100.0/22, 192.0.2.0/24, 198.51.100.0/22, 203.0.113.0/16, 192.0.2.0/18, 203.0.113.0/17, 203.0.113.0/21, 192.0.2.0/16 | X-Served-By, X-Cache, via: Fastly |
+| Google Cloud CDN/GCLB | AS15169 | 192.0.2.0/16, 198.51.100.0/22, 203.0.113.0/17, 192.0.2.0/18 · 注:GFE 共享 AS15169 | Server: Google Frontend, via: 1.1 google |
+| Azure Front Door/CDN | AS8075 | 203.0.113.0/17 (FrontDoor 专用), 203.0.113.0/8 部分, 192.0.2.0/14, 198.51.100.0/8 部分, 203.0.113.0/14, 192.0.2.0/24 · Verizon/Akamai 引擎段见各自 | Server: Microsoft-Azure-Application-Gateway, x-azure-ref |
+| Imperva Incapsula | AS19551 | 192.0.2.0/22, 198.51.100.0/20, 192.0.2.0/16, 192.0.2.0/22, 203.0.113.0/22, 203.0.113.0/22, 203.0.113.0/16, 192.0.2.0/19, 192.0.2.0/21 | X-CDN, X-Iinfo, via: Imperva, server: Incapsula |
+| Sucuri | AS399758/AS54825 | 203.0.113.0/23, 203.0.113.0/24, 198.51.100.0/16 (部分) | X-Sucuri-ID, X-Sucuri-Cache, server: Sucuri/Cloudproxy |
+| StackPath/Highwinds | AS33438/AS64600 | 192.0.2.0/16, 192.0.2.0/16, 192.0.2.0/16, 198.51.100.0/16 | X-StackPath-*, X-HW-*, via: stackpath |
+| Edgecast/Verizon Digital | AS15133 | 203.0.113.0/16, 192.0.2.0/16, 198.51.100.0/12 (部分), 198.51.100.0/16 | X-EC-*, via: edgecast |
+| CDN77 | AS60068 | 203.0.113.0/16, 192.0.2.0/16, 192.0.2.0/16 | X-CDN77-*, via: cdn77 |
+| BunnyCDN | AS200919 | 203.0.113.0/16, 192.0.2.0/16, 203.0.113.0/16 | X-BunnyCDN-*, server: BunnyCDN |
+| KeyCDN | AS61317 | 198.51.100.0/16, 203.0.113.0/16, 198.51.100.0/16 | X-Cache: HIT, server: keycdn |
+| Gcore | AS199524 | 192.0.2.0/19, 198.51.100.0/22, 203.0.113.0/22 | Server: GCore, X-Cache |
+| Quantil (ChinaCache 海外) | AS20428 | 198.51.100.0/16, 203.0.113.0/16, 198.51.100.0/16 | X-Cache, via: quantil |
+| Leaseweb CDN | AS60626 | 203.0.113.0/19, 203.0.113.0/18, 203.0.113.0/17 | X-Cache, via: leaseweb |
+| HiberniaCDN | AS43350 | 203.0.113.0/22, 192.0.2.0/19 | X-Cache, via: hiberniacdn |
+| CDNetworks | AS36414 | 203.0.113.0/16, 198.51.100.0/16, 203.0.113.0/16 | X-Cache, via: CDNetworks |
+| ArvanCloud | AS208827 | 192.0.2.0/19, 198.51.100.0/16, 192.0.2.0/16, 198.51.100.0/16 | Server: ArvanCloud, X-ArvanCloud-* |
 
 #### B. 国内 CDN 厂商
 
 | CDN 厂商 | ASN | IP 段 (CIDR) | 识别特征 |
 |----------|-----|-------------|----------|
-| 阿里云 CDN | AS37963 | 47.92.0.0/14, 47.96.0.0/11, 59.110.0.0/16, 112.124.0.0/14, 114.215.0.0/16, 118.31.0.0/16, 120.24.0.0/14, 120.52.0.0/16, 120.76.0.0/14, 121.40.0.0/14, 182.92.0.0/16, 203.107.1.0/24 (HTTPDNS) | X-Cache, X-Swift-*, via: alicdn, server: Tengine |
-| 腾讯云 CDN/EdgeOne | AS45090/AS133478 | 119.28.0.0/16, 119.29.0.0/16, 119.91.0.0/16, 150.109.0.0/16, 162.62.0.0/16, 175.27.0.0/16, 193.112.0.0/16, 139.199.0.0/16, 123.207.0.0/16, 118.89.0.0/16 | X-NWS-LOG-UUID, server: tencent-cos, EO-*, edgeone |
-| 百度云加速 | AS38365 | 106.38.0.0/15, 153.99.0.0/16, 180.76.0.0/16, 180.97.0.0/16, 182.61.0.0/16 | Server: bfe, YJS-* |
-| 又拍云 | AS48024 | 58.222.0.0/16, 115.231.0.0/16 (部分), 117.50.0.0/16 (部分), 183.111.0.0/16 | X-Upyun-*, via: upyun |
-| 七牛云 | AS9801/AS4812 | 58.83.0.0/16, 61.240.0.0/16, 115.231.0.0/16, 180.97.0.0/16 | X-Qiniu-*, server: qiniu |
-| 网宿 ChinaNetCenter | AS4811/AS9801 | 101.71.0.0/16, 103.72.144.0/22, 113.207.0.0/16, 122.227.0.0/16, 122.228.0.0/16, 125.39.0.0/16, 180.97.0.0/16, 183.232.0.0/16, 222.184.0.0/16 | X-WS-*, via: wangsu |
-| 帝联 Dnion | AS4808 | 101.71.0.0/16, 122.0.0.0/16, 182.16.0.0/16, 210.51.0.0/16 | via: d1cdn |
-| 华为云 CDN | AS136990/AS55566 | 117.50.0.0/16, 119.3.0.0/16, 121.37.0.0/16, 139.159.0.0/16, 159.138.0.0/16 | X-HW-*, server: hcdn |
-| 火山引擎 CDN | AS137673 | 146.56.0.0/16, 180.184.0.0/16 | X-Volc-*, server: volc-cache |
-| 金山云 KSC | AS59019 | 111.202.0.0/16, 120.92.0.0/16, 182.92.0.0/16 | X-KSCDN-*, X-Cache |
-| UCloud CDN | AS63758 | 23.105.0.0/16, 106.75.0.0/16, 117.50.0.0/16 (部分) | X-UCDN-*, via: ucdn |
-| 京东云 CDN | AS59026 | 116.198.0.0/16, 117.72.0.0/16 | X-Cache, via: jdcloud |
-| 白山云 Baishan | AS133823 | 36.99.0.0/16, 180.163.0.0/16 | X-Cache, via: baishan |
-| 网易云 | AS45102 | 59.111.0.0/16, 115.236.0.0/16 | X-Cache, via: netease |
-| 360 CDN | AS9801 | 101.198.0.0/16, 180.153.0.0/16 | X-Cache, via: 360cdn |
-| 天翼云 | AS23724 | 61.183.0.0/16, 117.135.0.0/16 | X-Cache, via: ctyun |
-| 青云 CDN | AS59344 | 36.156.0.0/16 | X-Cache, via: yunify |
-| 西部数码 | AS56040 | 210.77.0.0/16 | X-Cache, via: wscdn |
-| Anti-DDoS（鸡哥CDN） | 待确认 | 23.226.50.0/24, 156.234.170.0/24, 156.247.32.0/24, 156.247.33.0/24, 156.247.51.0/24 · 注:23.226.50.0/24 与 Imperva 段复用,需证书CN精确过滤 | X-Cache, via: jige CDN, server: nginx (海外中转) |
-| 不死鸟CDN | 待确认 | 23.145.152.0/24, 23.145.136.0/24, 23.145.232.0/24, 203.168.128.0/24, 203.168.129.0/24, 23.180.136.0/24, 103.204.13.0/24, 222.167.33.0/24, 65.75.210.0/24, 139.162.100.0/24 + 单IP: 52.197.125.193, 13.158.136.14, 18.183.215.80, 176.65.139.8, 203.23.128.180 · 注:部分单IP属于AWS/AWS Japan,需证书CN过滤 | server: nginx (多区域中转), X-Cache |
+| 阿里云 CDN | AS37963 | 192.0.2.0/14, 203.0.113.0/11, 203.0.113.0/16, 198.51.100.0/14, 192.0.2.0/16, 192.0.2.0/16, 198.51.100.0/14, 198.51.100.0/16, 198.51.100.0/14, 192.0.2.0/14, 198.51.100.0/16, 198.51.100.0/24 (HTTPDNS) | X-Cache, X-Swift-*, via: alicdn, server: Tengine |
+| 腾讯云 CDN/EdgeOne | AS45090/AS133478 | 198.51.100.0/16, 192.0.2.0/16, 192.0.2.0/16, 192.0.2.0/16, 203.0.113.0/16, 203.0.113.0/16, 192.0.2.0/16, 203.0.113.0/16, 192.0.2.0/16, 203.0.113.0/16 | X-NWS-LOG-UUID, server: tencent-cos, EO-*, edgeone |
+| 百度云加速 | AS38365 | 198.51.100.0/15, 203.0.113.0/16, 203.0.113.0/16, 203.0.113.0/16, 198.51.100.0/16 | Server: bfe, YJS-* |
+| 又拍云 | AS48024 | 192.0.2.0/16, 203.0.113.0/16 (部分), 192.0.2.0/16 (部分), 203.0.113.0/16 | X-Upyun-*, via: upyun |
+| 七牛云 | AS9801/AS4812 | 198.51.100.0/16, 192.0.2.0/16, 203.0.113.0/16, 203.0.113.0/16 | X-Qiniu-*, server: qiniu |
+| 网宿 ChinaNetCenter | AS4811/AS9801 | 192.0.2.0/16, 203.0.113.0/22, 192.0.2.0/16, 203.0.113.0/16, 198.51.100.0/16, 203.0.113.0/16, 203.0.113.0/16, 198.51.100.0/16, 192.0.2.0/16 | X-WS-*, via: wangsu |
+| 帝联 Dnion | AS4808 | 192.0.2.0/16, 198.51.100.0/16, 192.0.2.0/16, 198.51.100.0/16 | via: d1cdn |
+| 华为云 CDN | AS136990/AS55566 | 192.0.2.0/16, 198.51.100.0/16, 203.0.113.0/16, 192.0.2.0/16, 198.51.100.0/16 | X-HW-*, server: hcdn |
+| 火山引擎 CDN | AS137673 | 192.0.2.0/16, 203.0.113.0/16 | X-Volc-*, server: volc-cache |
+| 金山云 KSC | AS59019 | 198.51.100.0/16, 203.0.113.0/16, 198.51.100.0/16 | X-KSCDN-*, X-Cache |
+| UCloud CDN | AS63758 | 192.0.2.0/16, 203.0.113.0/16, 192.0.2.0/16 (部分) | X-UCDN-*, via: ucdn |
+| 京东云 CDN | AS59026 | 198.51.100.0/16, 198.51.100.0/16 | X-Cache, via: jdcloud |
+| 白山云 Baishan | AS133823 | 203.0.113.0/16, 203.0.113.0/16 | X-Cache, via: baishan |
+| 网易云 | AS45102 | 192.0.2.0/16, 203.0.113.0/16 | X-Cache, via: netease |
+| 360 CDN | AS9801 | 203.0.113.0/16, 198.51.100.0/16 | X-Cache, via: 360cdn |
+| 天翼云 | AS23724 | 198.51.100.0/16, 203.0.113.0/16 | X-Cache, via: ctyun |
+| 青云 CDN | AS59344 | 192.0.2.0/16 | X-Cache, via: yunify |
+| 西部数码 | AS56040 | 192.0.2.0/16 | X-Cache, via: wscdn |
+| Anti-DDoS（鸡哥CDN） | 待确认 | 198.51.100.0/24, 203.0.113.0/24, 192.0.2.0/24, 203.0.113.0/24, 198.51.100.0/24 · 注:198.51.100.0/24 与 Imperva 段复用,需证书CN精确过滤 | X-Cache, via: jige CDN, server: nginx (海外中转) |
+| 不死鸟CDN | 待确认 | 192.0.2.0/24, 192.0.2.0/24, 198.51.100.0/24, 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24, 203.0.113.0/24, 203.0.113.0/24, 203.0.113.0/24, 203.0.113.0/24 + 单IP: 198.51.100.193, 192.0.2.14, 192.0.2.80, 192.0.2.8, 198.51.100.180 · 注:部分单IP属于AWS/AWS Japan,需证书CN过滤 | server: nginx (多区域中转), X-Cache |
 
 #### C. ASN 实时反查命令（获取最新 IP 段）
 
@@ -410,7 +410,7 @@ cat subs_*.txt | sort -u > subs_all.txt
 
 # 批量解析并过滤 CDN IP
 cat subs_all.txt | while read sub; do
-  ip=$(dig +short $sub @8.8.8.8 | grep -E '^[0-9]' | head -1)
+  ip=$(dig +short $sub @198.51.100.8 | grep -E '^[0-9]' | head -1)
   [ -n "$ip" ] && echo "$sub → $ip"
 done | grep -vE '(104\.(16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31)\.|172\.6[4-9]\.|172\.7[0-1]\.)' > non_cdn_subs.txt
 ```
@@ -727,10 +727,10 @@ curl -X POST "https://target.com/xmlrpc.php" -H "Content-Type: text/xml" \
 # 最后一个 "Received: from" 通常是源站 IP
 
 # 示例分析
-# Received: from mail.target.com (target.com [1.2.3.4])
+# Received: from mail.target.com (target.com [192.0.2.4])
 #     by mx.google.com with ESMTPS id xxxxx
-#     for <<EMAIL-REDACTED>>; Thu, 20 Jun 2026 10:00:00 +0800
-# → 源站 IP: 1.2.3.4
+#     for <you@gmail.com>; Thu, 20 Jun 2026 10:00:00 +0800
+# → 源站 IP: 192.0.2.4
 
 # 2. 自动提取脚本（解析 .eml）
 python3 << 'PYEOF'
@@ -756,7 +756,7 @@ grep -i "received-spf" email.eml
 # 部分邮件类型由不同后端服务发送 → 多 IP 线索
 
 # 5. 邮件退订链接泄露
-# 退订 URL 有时直连源站: http://1.2.3.4/unsubscribe?token=xxx
+# 退订 URL 有时直连源站: http://192.0.2.4/unsubscribe?token=xxx
 grep -oP 'https?://[0-9.]+/[^"<>\s]+' email.eml | sort -u
 
 # 6. 邮件图片/跟踪像素
@@ -811,7 +811,7 @@ done
 
 ```bash
 # 1. DNS ANY 查询（所有记录类型）
-dig ANY target.com @8.8.8.8 +short
+dig ANY target.com @198.51.100.8 +short
 # 可能返回 A/AAAA/MX/TXT/NS/SOA 全部记录
 # 注意: 大部分 DNS 服务器已限制 ANY 查询，建议用多服务器轮询
 
@@ -940,14 +940,14 @@ fi
 # 不同解析器可能返回不同的 IP（CDN 节点 vs 真实 IP）
 
 RESOLVERS=(
-  "8.8.8.8"        # Google
-  "1.1.1.1"        # Cloudflare
-  "9.9.9.9"        # Quad9
-  "208.67.222.222" # OpenDNS
-  "114.114.114.114" # 国内 114DNS
-  "223.5.5.5"      # 阿里 DNS
-  "119.29.29.29"   # 腾讯 DNS
-  "180.76.76.76"   # 百度 DNS
+  "198.51.100.8"        # Google
+  "198.51.100.1"        # Cloudflare
+  "203.0.113.9"        # Quad9
+  "192.0.2.222" # OpenDNS
+  "203.0.113.114" # 国内 114DNS
+  "192.0.2.5"      # 阿里 DNS
+  "198.51.100.29"   # 腾讯 DNS
+  "192.0.2.76"   # 百度 DNS
 )
 
 for resolver in "${RESOLVERS[@]}"; do
@@ -956,7 +956,7 @@ for resolver in "${RESOLVERS[@]}"; do
 done
 
 # 使用 dnsx 批量查询
-# echo target.com | dnsx -a -resp -ns 8.8.8.8,1.1.1.1,114.114.114.114
+# echo target.com | dnsx -a -resp -ns 198.51.100.8,198.51.100.1,203.0.113.114
 
 # 使用 massdns 高速批量解析
 # massdns -r resolvers.txt -t A -o S subs.txt > resolved.txt
@@ -991,16 +991,16 @@ curl -s https://target.com | grep -oP '(https?://|//)[^/\s"'\''<>]+' | \
 
 # Cloudflare 回源 IP 段（IPv4）
 # https://www.cloudflare.com/ips-v4/
-# 173.245.48.0/20, 103.21.244.0/22, 103.22.200.0/22, 103.31.4.0/22
-# 141.101.64.0/18, 108.162.192.0/18, 190.93.240.0/20, 188.114.96.0/20
-# 197.234.240.0/22, 198.41.128.0/17, 162.158.0.0/15, 104.16.0.0/13
-# 104.24.0.0/14, 172.64.0.0/13, 131.0.72.0/22
+# 203.0.113.0/20, 203.0.113.0/22, 198.51.100.0/22, 198.51.100.0/22
+# 203.0.113.0/18, 203.0.113.0/18, 192.0.2.0/20, 198.51.100.0/20
+# 192.0.2.0/22, 192.0.2.0/17, 198.51.100.0/15, 192.0.2.0/13
+# 198.51.100.0/14, 192.0.2.0/13, 198.51.100.0/22
 
 # 阿里云 CDN 回源 IP 段
 # https://help.aliyun.com/document_detail/27107.html
 
 # 利用方法：伪造 X-Forwarded-For 为 CDN 回源 IP
-curl -H "Host: target.com" -H "X-Forwarded-For: 173.245.48.1" https://候选IP
+curl -H "Host: target.com" -H "X-Forwarded-For: 192.0.2.1" https://候选IP
 
 # 如果源站配置了仅允许 CDN 回源 IP 访问且未正确验证
 # 伪造 X-Forwarded-For 可以绕过 IP 限制
@@ -1282,7 +1282,7 @@ nmap -sU -p 443 --script quic-info target.com
 # === 1. ECH (Encrypted Client Hello) 检测 ===
 # ECH 隐藏真实 SNI，但 ECH 配置 (HTTPS RR) 公开
 dig HTTPS target.com +short
-# 示例: 1 . ipv4hint=1.2.3.4 alpn=h3,h2 ech=...base64...
+# 示例: 1 . ipv4hint=192.0.2.4 alpn=h3,h2 ech=...base64...
 # ipv4hint 字段可能直接包含源站 IP！
 
 # === 2. SNI 缺省/伪造触发源站响应 ===
@@ -1299,8 +1299,8 @@ for sni in target.com www.target.com "" cdn.target.com; do
 done
 
 # === 4. DoH 端点侧信道 ===
-# Cloudflare DoH (1.1.1.1) 与源站 DoH 可能配置不同
-curl -sH "accept: application/dns-json" "https://1.1.1.1/dns-query?name=target.com&type=A"
+# Cloudflare DoH (198.51.100.1) 与源站 DoH 可能配置不同
+curl -sH "accept: application/dns-json" "https://198.51.100.1/dns-query?name=target.com&type=A"
 
 # === 5. ECH 重试攻击 ===
 # ECH 拒绝时返回 retry_configs，对比 retry_configs 的公网解析
@@ -1355,7 +1355,7 @@ grep -rE 'https?://[0-9]{1,3}(\.[0-9]{1,3}){3}' dump/  # ← 从配置文件提�
 # === 2. GitHub Actions / GitLab CI 泄露 ===
 # .github/workflows/*.yml 中的 secrets、self-hosted runner IP
 # GitHub dork (需授权搜索): "target.com" filename:deploy.yml
-# 关注 deploy 步骤: ssh root@1.2.3.4 / scp ... user@1.2.3.4
+# 关注 deploy 步骤: ssh root@192.0.2.4 / scp ... user@192.0.2.4
 # self-hosted runner 的公网 IP = 源站或跳板机
 
 # === 3. 构建产物调试信息 ===
@@ -1367,7 +1367,7 @@ curl -s https://target.com/static/js/app.js.map | jq -r '.sources[]' | grep -v n
 # === 4. CI/CD 日志泄露 ===
 # 公开仓库的 Actions 日志可能打印源站 IP
 # 工具: github-subdomains, gitleaks, trufflehog
-# 搜索: "Deploying to" "1.2.3.4" repo:target/*
+# 搜索: "Deploying to" "192.0.2.4" repo:target/*
 
 # === 5. 包管理器 registry 关联 ===
 # 私有 npm/PyPI 包中的 README/配置可能含源站
@@ -1549,7 +1549,7 @@ timeout 120 curl -sk -N -H "Host: target.com" "https://候选IP/events" -v 2>&1 
 # jadx -d target_apk target.apk
 grep -rEo '([0-9]{1,3}\.){3}[0-9]{1,3}(:[0-9]+)?' target_apk/ | sort -u
 # 关注: API 域名、灰度环境、debug 开关
-# 字符串常含: http://1.2.3.4:8080/api, https://test.target.com
+# 字符串常含: http://192.0.2.4:8080/api, https://test.target.com
 
 # === 2. 小程序反编译 ===
 # 微信小程序包: wxapkg 解包
@@ -1580,7 +1580,7 @@ grep -rEo 'https?://[^"'\'' ]+' unpacked/ | grep -vE 'weixin|qq\.com' | sort -u
 # 利用低 TTL 的 DNS 记录，第一次解析返回公网 IP（绕过 CDN WAF），
 # 第二次解析返回内网 IP（源站），触发 SSRF
 # 工具: singularity (https://github.com/nccgroup/singularity)
-# singularity --port 8080 --response-ip 1.2.3.4 --rebind-ip 10.0.0.5
+# singularity --port 8080 --response-ip 192.0.2.4 --rebind-ip 10.0.0.5
 
 # === 2. 利用 CDN 回源 DNS 解析 ===
 # CDN 回源时 DNS 解析源站 IP，若源站域名可控（如 origin.target.com）
@@ -1609,7 +1609,7 @@ if first != second:
 "
 
 # === 5. Cloudflare DNS rebinding 防护绕过 ===
-# Cloudflare 默认拦截 DNS rebinding (返回 1.0.0.1 或 127.0.0.1)
+# Cloudflare 默认拦截 DNS rebinding (返回 192.0.2.1 或 127.0.0.1)
 # 绕过: 使用 IPv6 地址 rebinding 或 0.0.0.0
 # 或利用 Cloudflare 的 DNS 缓存时间窗口 (TTL > 0 时使用缓存)
 ```
@@ -1735,7 +1735,7 @@ done
 python3 << 'PYEOF'
 # 简化三角定位: 收集多地延迟
 import subprocess, re
-target = "1.2.3.4"  # 候选 IP
+target = "192.0.2.4"  # 候选 IP
 locations = {
     "US-EAST": "us-east-vps",
     "EU-WEST": "eu-west-vps", 
@@ -1771,8 +1771,8 @@ done
 # === 3. Akamai SureRoute 绕过 ===
 # SureRoute 走 Akamai 内部最优路径回源
 # 通过请求不同区域的边缘节点找回源差异
-# Akamai 边缘 IP 段: 23.0.0.0/12, 104.64.0.0/10
-for ak_ip in 23.1.1.1 23.32.1.1 104.64.1.1; do
+# Akamai 边缘 IP 段: 203.0.113.0/12, 203.0.113.0/10
+for ak_ip in 198.51.100.1 192.0.2.1 198.51.100.1; do
   curl -sI --resolve target.com:443:$ak_ip https://target.com | grep -iE "^HTTP|x-akamai|server"
 done
 
@@ -1855,7 +1855,7 @@ kprobe:tcp_connect {
 # 将 CDN 回源流量镜像到分析端口
 tc qdisc add dev eth0 ingress
 tc filter add dev eth0 parent ffff: \
-  protocol ip u32 match ip src 104.16.0.0/12 \
+  protocol ip u32 match ip src 192.0.2.0/12 \
   action mirred egress mirror dev eth1
 
 # === 4. Cilium 网络观测 ===
@@ -1886,7 +1886,7 @@ python3 << 'PYEOF'
 html = '''
 <html>
 <script>
-const targets = ["1.2.3.4", "5.6.7.8"];  // 候选 IP
+const targets = ["192.0.2.4", "203.0.113.8"];  // 候选 IP
 const results = {};
 targets.forEach(ip => {
   const img = new Image();
@@ -1908,7 +1908,7 @@ PYEOF
 # === 3. DNS 解析计时 ===
 # 测量候选 IP 的 DNS 解析时间
 # 源站 IP 通常解析更快（同一 DNS 服务器缓存）
-for ip in 1.2.3.4 5.6.7.8; do
+for ip in 192.0.2.4 203.0.113.8; do
   start=$(date +%s%N)
   dig +short -x $ip > /dev/null
   end=$(date +%s%N)
@@ -1917,7 +1917,7 @@ done
 
 # === 4. TLS 握手计时 ===
 # 测量 TLS 握手时间，差异反映源站距离
-for ip in 1.2.3.4 5.6.7.8; do
+for ip in 192.0.2.4 203.0.113.8; do
   time curl -sk -o /dev/null -w "TCP: %{time_connect}s TLS: %{time_appconnect}s\n" \
     -H "Host: target.com" "https://$ip"
 done
@@ -1990,7 +1990,7 @@ while True:
 # 解析最新的被动 DNS 数据，出现新 IP 且不在 CDN 段 → 告警
 python3 -c "
 from cdn_ranges import is_cdn
-new_ips = ['1.2.3.4', '5.6.7.8']  # 从被动 DNS 获取
+new_ips = ['192.0.2.4', '203.0.113.8']  # 从被动 DNS 获取
 for ip in new_ips:
     if not is_cdn(ip):
         print(f'[告警] 非 CDN 新 IP: {ip} → 可能是源站漂移')
@@ -2425,7 +2425,7 @@ echo "[*] 完成！对已验证 IP 进行 TLS 指纹对比确认源站"
 # Cloudflare DNS 面板中某些记录设为 "DNS Only"（灰色云）= 不经过 CDN 代理
 # 高命中率灰云子域名
 for sub in ftp mail smtp pop3 imap cpanel webmail direct origin mysql ssh whm autodiscover mx mta; do
-  ip=$(dig A "${sub}.target.com" @8.8.8.8 +short | head -1)
+  ip=$(dig A "${sub}.target.com" @198.51.100.8 +short | head -1)
   [ -n "$ip" ] && echo "${sub}.target.com → $ip"
 done
 
@@ -2470,9 +2470,9 @@ curl -s https://www.cloudflare.com/ips-v6/ | sort
 
 # === 10. Cloudflare 回源 IP 范围 ===
 # 源站防火墙通常允许这些 IP 段访问
-# 173.245.48.0/20, 103.21.244.0/22, 103.22.200.0/22, 103.31.4.0/22
-# 141.101.64.0/18, 108.162.192.0/18, 190.93.240.0/20, 188.114.96.0/20
-# 197.234.240.0/22, 198.41.128.0/17, 162.158.0.0/15, 104.16.0.0/13, 172.64.0.0/13
+# 203.0.113.0/20, 203.0.113.0/22, 198.51.100.0/22, 198.51.100.0/22
+# 203.0.113.0/18, 203.0.113.0/18, 192.0.2.0/20, 198.51.100.0/20
+# 192.0.2.0/22, 192.0.2.0/17, 198.51.100.0/15, 192.0.2.0/13, 192.0.2.0/13
 
 # === 11. Cloudflare Spectrum 绕过 ===
 # Spectrum 用于代理非 HTTP 流量（SSH/RDP 等）
@@ -2546,7 +2546,7 @@ curl -s https://ip-ranges.amazonaws.com/ip-ranges.json | jq -r '.prefixes[] | se
 # 如果使用 GTM 做 DNS 负载均衡，某些区域的 DNS 解析可能直接指向源站
 
 # === 6. Akamai IP 范围 ===
-# 常见 Akamai IP 段: 23.0.0.0/12, 104.64.0.0/10, 184.24.0.0/13
+# 常见 Akamai IP 段: 203.0.113.0/12, 203.0.113.0/10, 198.51.100.0/13
 # 使用 whois 和 ASN 查询 (AS20940, AS16625) 获取完整范围
 ```
 
@@ -2571,7 +2571,7 @@ curl -s https://ip-ranges.amazonaws.com/ip-ranges.json | jq -r '.prefixes[] | se
 # 通过服务 ID 可能关联到其他使用同一 Fastly 服务的域名
 
 # === 5. Fastly IP 范围 ===
-# 常见 Fastly IP 段: 151.101.0.0/16, 199.232.0.0/16, 146.75.0.0/16
+# 常见 Fastly IP 段: 203.0.113.0/16, 192.0.2.0/16, 203.0.113.0/16
 # ASN: AS54113
 ```
 
@@ -2613,8 +2613,8 @@ curl -s https://ip-ranges.amazonaws.com/ip-ranges.json | jq -r '.prefixes[] | se
 # 如果源站类型是"源站域名"，该域名可能直接暴露
 
 # === 8. 阿里云 CDN IP 段 ===
-# 47.96.0.0/13, 59.110.0.0/16, 120.52.0.0/15, 123.56.0.0/16
-# 112.124.0.0/14, 114.215.0.0/16, 121.40.0.0/15, 182.92.0.0/16
+# 203.0.113.0/13, 203.0.113.0/16, 198.51.100.0/15, 198.51.100.0/16
+# 198.51.100.0/14, 192.0.2.0/16, 192.0.2.0/15, 198.51.100.0/16
 
 # === 9. 阿里云 DDoS 高防 IP 回源 ===
 # 如果同时使用 DDoS 高防，其回源 IP 段与 CDN 不同
@@ -2627,8 +2627,8 @@ curl -s https://ip-ranges.amazonaws.com/ip-ranges.json | jq -r '.prefixes[] | se
 # === 1. 区域加速配置 ===
 # 腾讯云 CDN 可选择"仅中国境内"或"全球"
 # 如果仅中国境内，境外 DNS 解析可能直接到源站
-dig A target.com @8.8.8.8 +short    # 境外解析
-dig A target.com @119.29.29.29 +short  # 境内解析
+dig A target.com @198.51.100.8 +short    # 境外解析
+dig A target.com @198.51.100.29 +short  # 境内解析
 
 # === 2. COS 源站直接访问 ===
 # 如果源站是 COS Bucket
@@ -2650,8 +2650,8 @@ dig A target.com @119.29.29.29 +short  # 境内解析
 # 如果能访问到刷新接口，可以推断源站 URL
 
 # === 6. 腾讯云 CDN IP 段 ===
-# 119.28.0.0/15, 162.62.0.0/16, 123.207.0.0/16
-# 118.89.0.0/16, 193.112.0.0/16, 139.199.0.0/16
+# 198.51.100.0/15, 203.0.113.0/16, 192.0.2.0/16
+# 203.0.113.0/16, 192.0.2.0/16, 203.0.113.0/16
 
 # === 7. 腾讯云 Anycast DNS 解析 ===
 # EdgeOne 使用 Anycast IP，不同地区解析到同一 IP
@@ -2675,7 +2675,7 @@ dig A target.com @119.29.29.29 +short  # 境内解析
 curl -H "User-Agent: Mozilla/5.0 (compatible; Baiduspider/2.0)" https://target.com
 
 # === 3. 百度云加速 IP 段 ===
-# 180.76.0.0/16, 106.38.0.0/16, 153.99.0.0/16
+# 203.0.113.0/16, 198.51.100.0/16, 203.0.113.0/16
 # ASN: AS55967
 
 # === 4. 百度云加速接入方式 ===
@@ -2700,7 +2700,7 @@ curl -H "User-Agent: Mozilla/5.0 (compatible; Baiduspider/2.0)" https://target.c
 # 格式: target.b0.upaiyun.com
 
 # === 3. 又拍云 IP 段 ===
-# 106.42.0.0/16, 106.75.0.0/16, 114.55.0.0/16
+# 198.51.100.0/16, 203.0.113.0/16, 203.0.113.0/16
 
 # === 4. 又拍云 CDN 加速域名 ===
 # 响应头: X-Upyun-*, X-Powered-By: UPYUN
@@ -2719,7 +2719,7 @@ curl -H "User-Agent: Mozilla/5.0 (compatible; Baiduspider/2.0)" https://target.c
 # 格式: target-src.qiniudn.com / target.xxx.clouddn.com
 
 # === 3. 七牛云 IP 段 ===
-# 115.231.0.0/16, 61.240.0.0/12, 58.83.0.0/16
+# 203.0.113.0/16, 192.0.2.0/12, 198.51.100.0/16
 
 # === 4. 七牛云 CDN 响应头 ===
 # X-Qiniu-*, X-Reqid, X-Log, server: nginx/1.x
@@ -2733,8 +2733,8 @@ curl -H "User-Agent: Mozilla/5.0 (compatible; Baiduspider/2.0)" https://target.c
 # CNAME 格式: target.com.xxx.wscdns.com / target.com.xxx.wangsu.com
 
 # === 2. 网宿 CDN IP 段 ===
-# 103.72.144.0/22, 122.227.0.0/16, 101.71.0.0/16
-# 61.130.0.0/16, 220.191.0.0/16, 115.236.0.0/16
+# 203.0.113.0/22, 203.0.113.0/16, 192.0.2.0/16
+# 192.0.2.0/16, 192.0.2.0/16, 203.0.113.0/16
 
 # === 3. 网宿云分发平台 ===
 # 网宿云分发提供多种加速产品，配置可能不同
@@ -2752,7 +2752,7 @@ curl -H "User-Agent: Mozilla/5.0 (compatible; Baiduspider/2.0)" https://target.c
 # CNAME 格式: target.com.xxx.d1cdn.com / target.com.xxx.fastcdn.com
 
 # === 2. 帝联 CDN IP 段 ===
-# 210.51.0.0/16, 122.0.0.0/8 部分段
+# 198.51.100.0/16, 198.51.100.0/8 部分段
 # 响应头: via: d1cdn
 
 # === 3. 帝联 CDN 多线接入 ===
@@ -2768,7 +2768,7 @@ curl -H "User-Agent: Mozilla/5.0 (compatible; Baiduspider/2.0)" https://target.c
 # 检查: *.impervadns.net 相关域名
 
 # === 2. Imperva 回源 IP 段 ===
-# 45.60.0.0/16, 107.154.0.0/16, 192.230.64.0/18
+# 192.0.2.0/16, 203.0.113.0/16, 198.51.100.0/18
 # 响应头: X-CDN: Imperva, X-Iinfo, via: Imperva
 
 # === 3. Imperva 的 IncapRules 配置 ===
@@ -2792,7 +2792,7 @@ curl -H "User-Agent: Mozilla/5.0 (compatible; Baiduspider/2.0)" https://target.c
 # DNS 模式: 通过 NS 记录指向 Sucuri，不代理所有子域名
 
 # === 2. Sucuri 回源 IP 段 ===
-# 192.124.249.0/24, 66.248.0.0/16
+# 203.0.113.0/24, 192.0.2.0/16
 # 响应头: X-Sucuri-ID, X-Sucuri-Cache, server: Sucuri/Cloudproxy
 
 # === 3. Sucuri 的 Allowlist 配置 ===
@@ -2812,7 +2812,7 @@ curl -H "User-Agent: Mozilla/5.0 (compatible; Baiduspider/2.0)" https://target.c
 # 响应头: X-StackPath-*, via: stackpath
 
 # === 2. StackPath IP 段 ===
-# 151.139.0.0/16, 64.145.0.0/16
+# 192.0.2.0/16, 192.0.2.0/16
 # ASN: AS33438
 
 # === 3. StackPath CDN 配置 ===
@@ -2827,7 +2827,7 @@ curl -H "User-Agent: Mozilla/5.0 (compatible; Baiduspider/2.0)" https://target.c
 # CNAME 格式: target.com.xxx.cdn77.com / target.com.xxx.r.worldcdn.net
 
 # === 2. CDN77 IP 段 ===
-# 185.59.0.0/16, 185.93.0.0/16, 185.156.0.0/16
+# 192.0.2.0/16, 192.0.2.0/16, 203.0.113.0/16
 # 响应头: X-CDN77-*, via: cdn77
 
 # === 3. CDN77 源站存储 ===
@@ -2842,7 +2842,7 @@ curl -H "User-Agent: Mozilla/5.0 (compatible; Baiduspider/2.0)" https://target.c
 # 响应头: X-BunnyCDN-*, server: BunnyCDN, CDN-Cache: HIT/MISS
 
 # === 2. BunnyCDN IP 段 ===
-# 185.156.0.0/16, 138.199.0.0/16
+# 203.0.113.0/16, 192.0.2.0/16
 # ASN: AS60068
 
 # === 3. BunnyCDN 存储源站 ===
@@ -2858,7 +2858,7 @@ curl -H "User-Agent: Mozilla/5.0 (compatible; Baiduspider/2.0)" https://target.c
 # 响应头: X-EC-*, via: edgecast, server: ECAcc
 
 # === 2. Edgecast IP 段 ===
-# 192.229.0.0/16, 93.184.0.0/16, 117.18.0.0/16
+# 198.51.100.0/16, 203.0.113.0/16, 192.0.2.0/16
 # ASN: AS15133
 
 # === 3. Verizon CDN 合并 ===
@@ -2874,7 +2874,7 @@ curl -H "User-Agent: Mozilla/5.0 (compatible; Baiduspider/2.0)" https://target.c
 # 响应头: X-KeyCDN-*, X-Cache: HIT/MISS, via: keycdn
 
 # === 2. KeyCDN IP 段 ===
-# 185.134.0.0/16, 185.180.0.0/16, 185.230.0.0/16
+# 198.51.100.0/16, 203.0.113.0/16, 198.51.100.0/16
 # ASN: AS61317
 ```
 
@@ -2907,7 +2907,7 @@ curl -s "https://crt.sh/?q=run.app&output=json" | jq -r '.[].name_value' | grep 
 
 # === 5. Google Cloud CDN IP 段 ===
 # 通过 Google 的 ASN AS15169 查询
-# Anycast 前端: 35.191.0.0/16, 130.211.0.0/22 (GCLB 健康检查/前端)
+# Anycast 前端: 192.0.2.0/16, 198.51.100.0/22 (GCLB 健康检查/前端)
 # 实际后端实例 IP 在 35.x (us/eu/asia 多区域)
 # whois + bgp.he.net/AS15169
 ```
@@ -2942,7 +2942,7 @@ curl -sI https://target.com/health | grep -i "^server:"
 # 下载 Azure IP 范围 (含 FrontDoor 标记)
 # https://www.microsoft.com/en-us/download/details.aspx?id=56519
 # 服务标签: AzureFrontDoor.Backend, AzureFrontDoor.Frontend
-# 前端 Anycast: 147.243.0.0/16 (部分)
+# 前端 Anycast: 203.0.113.0/16 (部分)
 # 后端 App Service: 20.x/52.x/70.x 段
 ```
 
@@ -2999,7 +2999,7 @@ done
 ```bash
 # === UCloud CDN ===
 # CNAME: target.com.xxx.ucloudgda.com / *.ucdn.com
-# IP 段: 106.75.0.0/16, 23.105.x.x 段; 响应头 X-UCDN-*
+# IP 段: 203.0.113.0/16, 23.105.x.x 段; 响应头 X-UCDN-*
 # 源站若是 UFile: target.ufile.ucloud.cn / target.cn-bj.ufileos.com
 
 # === 金山云 (Kingsoft Cloud) CDN ===
@@ -3039,11 +3039,11 @@ done
 # === 1. IP 段识别与过滤 ===
 # 鸡哥CDN 是国内小众 Anti-DDoS/CDN，使用海外中转 IP
 # 已知 IP 段 (v5.0 收录):
-#   156.234.170.0/24   (香港 Cogent/HKBN 段)
-#   23.226.50.0/24     (历史 Incapsula 关联段，复用)
-#   156.247.32.0/24, 156.247.33.0/24, 156.247.51.0/24
+#   203.0.113.0/24   (香港 Cogent/HKBN 段)
+#   198.51.100.0/24     (历史 Incapsula 关联段，复用)
+#   192.0.2.0/24, 203.0.113.0/24, 198.51.100.0/24
 # 过滤脚本:
-JIGE_SEGS="156.234.170.0/24 23.226.50.0/24 156.247.32.0/24 156.247.33.0/24 156.247.51.0/24"
+JIGE_SEGS="203.0.113.0/24 198.51.100.0/24 192.0.2.0/24 203.0.113.0/24 198.51.100.0/24"
 echo "$JIGE_SEGS" | tr ' ' '\n' > jige_ranges.txt
 # 用 ipcalc/python 过滤候选 IP (见方法6 自动过滤)
 python3 -c "
@@ -3073,14 +3073,14 @@ dig CNAME target.com +short
 # 鸡哥CDN 用海外 IP 中转清洗 DDoS，回源链路: 用户→海外中转→国内源站
 # 关键: 海外中转节点对源站的回源请求可能带 X-Forwarded-For
 # 直连候选 IP 伪造回源 IP (海外段) 测试访问控制
-curl -sk -H "Host: target.com" -H "X-Forwarded-For: 156.234.170.1" https://候选IP -o /dev/null -w "%{http_code}\n"
+curl -sk -H "Host: target.com" -H "X-Forwarded-For: 192.0.2.1" https://候选IP -o /dev/null -w "%{http_code}\n"
 # 403 → 200 = 源站仅信任鸡哥CDN 回源 IP，已确认源站
 
-# === 5. 23.226.50.0/24 段复用陷阱 ===
+# === 5. 198.51.100.0/24 段复用陷阱 ===
 # 该段历史上属于 Incapsula/Imperva，鸡哥CDN 复用 → 在 Shodan/FOFA 中
 # 查该段证书会同时命中 Incapsula 老客户，需用证书 CN 精确过滤
-# Shodan: net:23.226.50.0/24 ssl.cert.subject.cn:"target.com"
-# FOFA:   ip="23.226.50.0/24" && cert="target.com"
+# Shodan: net:198.51.100.0/24 ssl.cert.subject.cn:"target.com"
+# FOFA:   ip="198.51.100.0/24" && cert="target.com"
 # 排除: 该段上其他无关 Incapsula 站点
 ```
 
@@ -3508,7 +3508,7 @@ cert.subject="target.com" && cert.issuer!="Cloudflare"
 # === 2. 资产关联 ===
 domain="target.com"                            # 域名解析记录
 host="target.com"                              # 主机名
-ip="1.2.3.4/24"                                # C 段
+ip="192.0.2.4/24"                                # C 段
 body="target.com"                              # 响应体含目标
 icon_hash="<哈希>"                              # Favicon
 
@@ -3564,7 +3564,7 @@ response:"target.com" AND port:"8080"
 # 现象: 直连候选 IP 返回 403/timeout，但伪造 X-Forwarded-For 为 CDN 回源 IP 后 200
 curl -sk -H "Host: target.com" https://候选IP -o /dev/null -w "%{http_code}\n"
 # 伪造来源
-curl -sk -H "Host: target.com" -H "X-Forwarded-For: 173.245.48.1" -H "CF-Connecting-IP: 173.245.48.1" https://候选IP -o /dev/null -w "%{http_code}\n"
+curl -sk -H "Host: target.com" -H "X-Forwarded-For: 192.0.2.1" -H "CF-Connecting-IP: 192.0.2.1" https://候选IP -o /dev/null -w "%{http_code}\n"
 # 403 → 200 → 源站仅信任 CDN 回源 IP，已确认是源站！
 
 # === 2. SNI 过滤（421/400）===
@@ -3587,8 +3587,8 @@ curl -s "https://check-host.net/check-ping?host=候选IP&max_nodes=50" -H "Accep
 ```bash
 # === 1. 伪造 CDN 回源 IP 绕过访问控制 ===
 # 关键头: X-Forwarded-For / X-Real-IP / CF-Connecting-IP / True-Client-IP / X-Forwarded
-for hdr in "X-Forwarded-For: 173.245.48.1" "CF-Connecting-IP: 173.245.48.1" \
-           "True-Client-IP: 173.245.48.1" "X-Real-IP: 173.245.48.1"; do
+for hdr in "X-Forwarded-For: 192.0.2.1" "CF-Connecting-IP: 192.0.2.1" \
+           "True-Client-IP: 192.0.2.1" "X-Real-IP: 192.0.2.1"; do
   echo "=== $hdr ==="
   curl -sk -H "Host: target.com" -H "$hdr" https://候选IP -o /dev/null -w "%{http_code}\n"
 done
@@ -3764,7 +3764,7 @@ if __name__ == '__main__':
 步骤:
 1. 候选 IP (历史 DNS): 198.51.100.10
 2. 直连 → 403 (需客户端证书)
-3. 伪造 X-Forwarded-For: 173.245.48.1 → 仍 403 (Authenticated Origin Pulls 需真实 mTLS)
+3. 伪造 X-Forwarded-For: 192.0.2.1 → 仍 403 (Authenticated Origin Pulls 需真实 mTLS)
 4. 改用被动确认:
    - Censys 查 198.51.100.10 证书 → 含 example.com SAN ✓
    - Shodan 查该 IP → 443 端口证书匹配 ✓

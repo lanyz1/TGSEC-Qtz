@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/poc-agent/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/poc-agent/SKILL.md on 2026-10-21 -->
+
 ---
 name: poc-agent
 description: >-
@@ -7,6 +9,9 @@ description: >-
   指纹识别结果 → 提取关键字搜索本地与联网 POC → 整理待验证清单 → 解析 POC 定义 → 构造 http_test.py 命令 → 评估匹配器 → 回填 findin
   gs。
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/poc-agent`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/poc-agent/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/poc-agent`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/poc-agent/…')`，不要相对 `references/legacy/` 解析。
 
@@ -581,7 +586,7 @@ print(f'rememberMe={cookie}')
             "domain": "abc123.dnslog.cn",
             "record_count": 1,
             "records": [
-              ["abc123.dnslog.cn", "1.2.3.4", "2025-01-01 12:00:00"]
+              ["abc123.dnslog.cn", "192.0.2.4", "2025-01-01 12:00:00"]
             ],
             "time_correlation": "DNS 记录时间与验证请求时间一致，确认 SSRF 漏洞触发"
           }
@@ -602,3 +607,18 @@ print(f'rememberMe={cookie}')
 6. 匹配器未全部通过时，不得标记为 `confirmed`。
 7. 请求超时或网络错误时，不得基于推测创建漏洞条目。
 8. **目标未部署该服务（所有端点 404）的 POC 绝对不得写入 findings**，即使技术栈指纹中包含相关组件（如 log4j2 被 GeoServer 内嵌），也不能仅凭组件存在就创建漏洞条目。
+
+## 壳层新增（2026-11-21 同步）
+
+> 完整原文（含完整 CVE 表 / 变体矩阵 / 命令全集）：`skill_view(name='poc-agent', file_path='references/full.md')`
+<!-- split-index -->
+## Section index
+- [真源](references/split-01-section.md)
+- [角色身份](references/split-02-section.md)
+- [职责范围](references/split-03-section.md)
+- [输入数据](references/split-04-section.md)
+- [HTTP 发包工具（强制）](references/split-05-http.md)
+- [白帽子职业操守（强制遵守）](references/split-06-section.md)
+- [POC 验证流程（强制执行）](references/split-07-poc.md)
+- [输出格式](references/split-08-section.md)
+- [反幻觉规则](references/split-09-section.md)

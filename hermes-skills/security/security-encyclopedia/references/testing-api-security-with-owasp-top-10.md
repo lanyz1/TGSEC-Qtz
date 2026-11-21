@@ -66,7 +66,7 @@ Test whether users can access objects belonging to other users by manipulating I
 
 ```bash
 # Authenticate as User A and get their resources
-TOKEN_A="Bearer <BEARER-REDACTED>"
+TOKEN_A="Bearer eyJhbGciOiJIUzI1NiIs..."
 curl -s -H "Authorization: $TOKEN_A" \
   "https://api.target.example.com/api/v1/users/101/orders" | jq .
 
@@ -105,14 +105,14 @@ echo "eyJhbGciOiJIUzI1NiIs..." | cut -d. -f2 | base64 -d 2>/dev/null | jq .
 # Test brute-force protection on login
 ffuf -u "https://api.target.example.com/api/v1/auth/login" \
   -X POST -H "Content-Type: application/json" \
-  -d '{"email":"<EMAIL-REDACTED>","password":"FUZZ"}' \
+  -d '{"email":"admin@target.com","password":"FUZZ"}' \
   -w /usr/share/seclists/Passwords/Common-Credentials/top-1000.txt \
   -mc 200 -t 5 -rate 10
 
 # Test password reset flow
 curl -s -X POST "https://api.target.example.com/api/v1/auth/reset" \
   -H "Content-Type: application/json" \
-  -d '{"email":"<EMAIL-REDACTED>"}'
+  -d '{"email":"victim@target.com"}'
 
 # Check if token is in response body instead of email only
 ```
@@ -157,7 +157,7 @@ Verify rate limiting and resource consumption controls.
 for i in $(seq 1 100); do
   status=$(curl -s -o /dev/null -w "%{http_code}" \
     -X POST -H "Content-Type: application/json" \
-    -d '{"email":"<EMAIL-REDACTED>","password":"wrong"}' \
+    -d '{"email":"test@test.com","password":"wrong"}' \
     "https://api.target.example.com/api/v1/auth/login")
   echo "Attempt $i: $status"
   if [ "$status" == "429" ]; then

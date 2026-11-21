@@ -50,7 +50,7 @@ E. 熵是否足够/随机源是否安全？（统计采集1000个样本分析）
   → 若攻击者可设置目标域Cookie（子域接管/CRLF注入/Cookie Tossing/HTTP与HTTPS混用），即可注入攻击者已知值
 场景B：Angular风格（XSRF-TOKEN Cookie + X-XSRF-Token Header）
   → 前端JS自动从Cookie读值放Header；攻击者先注入已知Cookie值 → 浏览器自动带正确Header → 绕过
-场景C：Token=<REDACTED>, 服务端密钥)
+场景C：Token=HMAC(CookieToken, 服务端密钥)
   → 需密钥；若HMAC验证存在"长度差异攻击/算法混淆/时序"缺陷则可绕过（见8.3节）
 ```
 

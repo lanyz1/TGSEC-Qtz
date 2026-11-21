@@ -44,7 +44,7 @@ await prisma.uiTranslation.upsert({
 
 ## #110 邮件配置找回：旧 .env.backup 是金矿
 **现象**：忘记密码点击只有提示、邮箱无信——①前端 forgotPassword 是占位（只 setNote 无 API）②生产 .env.local 无邮件配置。
-**恢复**：`grep -l 'EMAIL_FROM\|SMTP_HOST' /www/tiktok/.env.backup.*` 找到 Zoho SMTP（smtp.zoho.com/<EMAIL-REDACTED>），`while read line; do key="${line%%=*}"; grep -q "^${key}=" .env.local || echo "$line" >> .env.local; done` 合并（不覆盖现有）。
+**恢复**：`grep -l 'EMAIL_FROM\|SMTP_HOST' /www/tiktok/.env.backup.*` 找到 Zoho SMTP（smtp.zoho.com/no-reply@qavlixor.com），`while read line; do key="${line%%=*}"; grep -q "^${key}=" .env.local || echo "$line" >> .env.local; done` 合并（不覆盖现有）。
 **验证**：`sendEmail` 直调返回 `{sent:true, providerRef}`。
 **忘记密码已实现全链路**：User.resetToken/resetTokenExpires + POST /api/auth/forgot-password（防枚举+30min+邮件）+ /reset-password 页 + POST /api/auth/reset-password（sha256 hash token 存库）。
 

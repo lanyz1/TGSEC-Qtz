@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/offensive-phishing/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/offensive-phishing/SKILL.md on 2026-10-21 -->
+
 ---
 name: offensive-phishing
 description: "Phishing campaign execution methodology for authorized red team engagements. Covers end-to-end campaign lifecycle: infrastructure provisioning (GoPhish, SMTP relay configuration, domain acquisition and aging, SPF/DKIM/DMARC alignment), payload delivery vectors (Office macro weaponization, HTA droppers, ISO/IMG container abuse, LNK shortcut hijacking, OneNote embedded payloads, HTML smuggling), email authentication bypass techniques (SPF softfail exploitation, DKIM replay attacks, display name spoofing, homoglyph and cousin domain registration), credential harvesting with MFA bypass (EvilGinx2 transparent proxy, Modlishka session relay, pixel-perfect HTML cloning), spear phishing pretext development informed by OSINT, email security gateway evasion, QR code phishing (quishing), and callback phishing for initial access. Integrates with GoPhish for campaign management, EvilGinx2 for adversary-in-the-middle credential interception, King Phisher for template design, and the Social Engineering Toolkit for payload generation. Maps to MITRE ATT&CK T1566 (Phishing) and sub-techniques T1566.001 (Spearphishing Attachment), T1566.002 (Spearphishing Link), T1566.003 (Spearphishing via Service). Assumes you have written authorization and a defined scope before any campaign execution."
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-phishing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-phishing/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-phishing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-phishing/…')`，不要相对 `references/legacy/` 解析。
 
@@ -38,7 +43,7 @@ Register domains that visually or semantically resemble the target. Homoglyph su
 # Check domain availability and WHOIS history
 whois targetcorp-portal.com
 # Verify no existing reputation flags
-dig +short targetcorp-portal.com @8.8.8.8
+dig +short targetcorp-portal.com @198.51.100.8
 
 # Generate homoglyph candidates with dnstwist
 dnstwist --registered targetcorp.com
@@ -57,7 +62,7 @@ Proper SPF, DKIM, and DMARC records are non-negotiable. Without them, most moder
 opendkim-genkey -s mail -d targetcorp-portal.com -b 2048
 
 # DMARC record -- set policy to none during warmup
-# _dmarc.targetcorp-portal.com TXT "v=DMARC1; p=none; rua=mailto:<EMAIL-REDACTED>"
+# _dmarc.targetcorp-portal.com TXT "v=DMARC1; p=none; rua=mailto:dmarc@targetcorp-portal.com"
 
 # Verify DNS propagation
 dig TXT targetcorp-portal.com
@@ -276,8 +281,8 @@ with open("signed_message.eml", "r") as f:
 with smtplib.SMTP("mail.targetcorp-portal.com", 25) as smtp:
     smtp.starttls()
     smtp.sendmail(
-        "<EMAIL-REDACTED>",   # envelope from
-        "<EMAIL-REDACTED>",          # envelope to
+        "noreply@trusted-service.com",   # envelope from
+        "victim@targetcorp.com",          # envelope to
         msg.as_string()                   # original DKIM-signed content
     )
 ```
@@ -287,7 +292,7 @@ with smtplib.SMTP("mail.targetcorp-portal.com", 25) as smtp:
 The simplest bypass -- set the display name to match a trusted sender. Most email clients show the display name prominently and hide the actual address.
 
 ```text
-From: "IT Security Team <<EMAIL-REDACTED>>" <<EMAIL-REDACTED>>
+From: "IT Security Team <security@targetcorp.com>" <attacker@targetcorp-portal.com>
 Subject: Mandatory Password Reset - Action Required
 
 Combined with a homoglyph domain:
@@ -394,23 +399,23 @@ smtp-user-enum -M RCPT -U emails.txt -t mail.targetcorp.com
 
 ```text
 Scenario: IT department password reset
-  From: IT Helpdesk <<EMAIL-REDACTED>>
+  From: IT Helpdesk <helpdesk@targetcorp-portal.com>
   Pretext: Annual security compliance requires password rotation.
   Urgency: Account lockout in 24 hours.
   Landing: Cloned SSO portal.
 
 Scenario: Vendor invoice
-  From: <EMAIL-REDACTED> (compromised or spoofed)
+  From: accounts@vendor-corp.com (compromised or spoofed)
   Pretext: Updated banking details for upcoming payment.
   Payload: Macro-enabled Excel "invoice."
 
 Scenario: Shared document notification
-  From: DocuSign <<EMAIL-REDACTED>>
+  From: DocuSign <no-reply@docusign-notifications.com>
   Pretext: HR document awaiting signature.
   Landing: Credential harvesting page styled as DocuSign.
 
 Scenario: Callback phishing (BazarCall)
-  From: <EMAIL-REDACTED>
+  From: subscription@streaming-service-portal.com
   Pretext: Subscription renewal charge of $499.99.
   Action: Call this number to cancel (leads to vishing agent).
 ```

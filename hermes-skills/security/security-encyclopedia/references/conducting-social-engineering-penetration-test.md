@@ -146,7 +146,7 @@ gophish
 
 # Configure sending profile in GoPhish
 # SMTP server: mail.attackdomain.com
-# From: <EMAIL-REDACTED>
+# From: it-security@targetcorp-secure.com
 # Headers: proper DKIM/SPF for attack domain
 
 # Create landing page (credential harvesting)
@@ -175,7 +175,7 @@ evilginx2
       "name": "Mandatory Security Training",
       "subject": "Action Required: Complete Security Awareness Training by Friday",
       "html": "<html>...[branded email with urgency]...</html>",
-      "from": "IT Security Team <<EMAIL-REDACTED>>"
+      "from": "IT Security Team <security@targetcorp-secure.com>"
     },
     "landing_page": "Office 365 Login Clone",
     "sending_profile": "Phishing SMTP",
@@ -191,7 +191,7 @@ evilginx2
 **Template 1 — IT Security Update:**
 ```
 Subject: [Action Required] Mandatory Password Reset - Security Incident
-From: IT Security <<EMAIL-REDACTED>>
+From: IT Security <security@targetcorp-secure.com>
 
 Dear {FirstName},
 
@@ -211,7 +211,7 @@ IT Security Team
 **Template 2 — Finance Invoice:**
 ```
 Subject: Invoice #INV-2025-4821 - Approval Required
-From: Accounts Payable <<EMAIL-REDACTED>>
+From: Accounts Payable <ap@targetcorp-secure.com>
 
 Hi {FirstName},
 

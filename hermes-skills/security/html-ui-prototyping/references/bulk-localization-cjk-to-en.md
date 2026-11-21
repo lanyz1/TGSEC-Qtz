@@ -35,7 +35,7 @@ the user asks to flip a prototype's default language wholesale.
   compound strings; single-character leftovers must be resolved via the original
   string list, one context at a time.
 - **Blanket punctuation → space replacements break emails/URLs**:  。→'. ' turned
-  `<EMAIL-REDACTED>` into `ops@qavlixor. com`. Re-join known tokens after.
+  `ops@qavlixor.com` into `ops@qavlixor. com`. Re-join known tokens after.
 - **CSS selector corruption** (worst failure): blank space/punctuation normalizations
   turned `.card{` into `. card{` and `.st.green` into `.st. green` (space after the
   dot), and descendant selectors got merged (`.tbl .ops` → `.tbl.ops`). Symptom:

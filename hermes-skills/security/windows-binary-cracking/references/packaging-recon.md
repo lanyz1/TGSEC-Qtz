@@ -56,7 +56,7 @@ Context trick: find a keyword's file offset, then dump `data[idx-8192:idx+8192]`
 
 ## What you get from a good string pass
 
-- Server endpoint: `http://101.35.246.71:18888/Api?AppId=10013` + backup domain
-- Hardcoded credentials: `Token: <REDACTED>, `KEY: Szl137976`, AES string `sDxmQP644fafnDK3tGZnFBjA`, full RSA public keys (PEM blocks)
+- Server endpoint: `http://192.0.2.71:18888/Api?AppId=10013` + backup domain
+- Hardcoded credentials: `Token: ST7UUAN0HTDQAUUVJZBED42LBNBYNK80`, `KEY: Szl137976`, AES string `sDxmQP644fafnDK3tGZnFBjA`, full RSA public keys (PEM blocks)
 - Local state paths: `C:\JLA\login_prefs.json`, `C:\Windows\winS` / `winSS`
 - Module map: `core.auth`, `core.services`, `fndata`, `fndata_client`

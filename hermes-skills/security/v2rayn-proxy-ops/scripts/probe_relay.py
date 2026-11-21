@@ -91,5 +91,5 @@ if __name__ == "__main__":
     host = sys.argv[1]
     port = int(sys.argv[2])
     user = sys.argv[3] if len(sys.argv) > 3 else None
-    pwd = <REDACTED> if len(sys.argv) > 4 else None
+    pwd = sys.argv[4] if len(sys.argv) > 4 else None
     probe(host, port, user, pwd)

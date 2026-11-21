@@ -8,7 +8,7 @@
 | **UUIDv1** | `?id=xxxxxxxx-xxxx-1xxx-...` | **时间戳+MAC可预测，反推创建时间**（见6.2）|
 | 顺序UUID/雪花ID | `?id=...` | 位结构分解，发现单调递增规律（见6.3）|
 | 文件名 | `?file=report.pdf` | 路径遍历+枚举文件名 |
-| 邮箱/手机号 | `?email=<EMAIL-REDACTED>` | 遍历/爆破邮箱 |
+| 邮箱/手机号 | `?email=user@x.com` | 遍历/爆破邮箱 |
 | 用户名 | `/profile/admin` | 用户名枚举 |
 | 订单号/流水号 | `?order=202401010001` | 订单号规则猜测（日期+序号）|
 | Hash ID | `?id=abc123xyz` | Hashids解码、salt爆破（见6.5）|

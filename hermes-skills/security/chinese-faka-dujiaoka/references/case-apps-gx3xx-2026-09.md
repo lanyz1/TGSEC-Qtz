@@ -4,9 +4,9 @@
 
 - 前台：独角数卡 2.0.5 + luna；后台前缀 **`/savior`**
 - 支付双栈：
-  - Vue：`py.gx6x.com`（`110.42.9.252`），pid=`1000`，submit=`https://py.gx6x.com/submit.php`
-  - 经典彩虹易支付壳：`pay.gx6x.com`（同 `45.251.9.175`）`/user/login.php` + `ajax.php?act=login`（`captcha_open=0`）
-- apps/pay IP：`45.251.9.175`；公司/apex：`47.97.192.89`（宝塔 `:8888`）
+  - Vue：`py.gx6x.com`（`198.51.100.252`），pid=`1000`，submit=`https://py.gx6x.com/submit.php`
+  - 经典彩虹易支付壳：`pay.gx6x.com`（同 `198.51.100.175`）`/user/login.php` + `ajax.php?act=login`（`captcha_open=0`）
+- apps/pay IP：`198.51.100.175`；公司/apex：`198.51.100.89`（宝塔 `:8888`）
 - 别名：`appx.gx3xx.com` = 同站
 
 ## 命中
@@ -26,7 +26,7 @@
 
 ## 邮箱 IDOR 战果
 
-命中邮箱：`<EMAIL-REDACTED>` / `<EMAIL-REDACTED>` / `<EMAIL-REDACTED>` / `<EMAIL-REDACTED>` / `<EMAIL-REDACTED>` / `<EMAIL-REDACTED>` / `<EMAIL-REDACTED>`
+命中邮箱：`1@qq.com` / `123@qq.com` / `123456@qq.com` / `155@qq.com` / `158@qq.com` / `173@qq.com` / `183@qq.com`
 
 已落盘独立 Apple ID **≥16** → `/root/gx3xx/loot/ALL_CARDS.txt` / `ALL_CARDS_PARSED.json`
 

@@ -2,7 +2,7 @@
 
 **栈:** Next.js App Router + `baseURL:/api` → 网关 `/gateway/*`；Google LB；仅 443。  
 **品牌:** Anshin Trading / portal.anshinfx.app / anshinfx.com（FSCA 文案）。  
-**多入口同库:** `121.40.195.93`（杭州）与 `39.106.10.8`（北京）前端 chunk 一致、用户库共享（uid 连续、邮箱跨 IP EXISTS）。
+**多入口同库:** `203.0.113.93`（杭州）与 `203.0.113.8`（北京）前端 chunk 一致、用户库共享（uid 连续、邮箱跨 IP EXISTS）。
 
 ---
 
@@ -48,7 +48,7 @@ Node 参考（forge）：
 | `USER_01_08` PASSWORD_ERROR | **存在** |
 | MT5 错密 data `13 Not found` | 与 `3006 Invalid account password` 不同，注意区分 |
 
-已见存在：`<EMAIL-REDACTED>`、`<EMAIL-REDACTED>`。
+已见存在：`admin@admin.com`、`admin@anshinfx.com`。
 
 `loginType`: `mail`（字段 `mail`）| `mt5Login`（字段 `mt5Login`）。
 

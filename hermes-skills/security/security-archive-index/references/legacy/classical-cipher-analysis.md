@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/classical-cipher-analysis/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/classical-cipher-analysis/SKILL.md on 2026-10-21 -->
+
 ---
 name: classical-cipher-analysis
 description: >-
@@ -8,6 +10,9 @@ description: >-
   that requires frequency analysis, Kasiski examination, or known-plaintext
   cryptanalysis.
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/classical-cipher-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/classical-cipher-analysis/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/classical-cipher-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/classical-cipher-analysis/…')`，不要相对 `references/legacy/` 解析。
 
@@ -665,3 +670,15 @@ XOR:                  XOR (key as hex/utf8)
 Vigenere:             Vigenère Decode
 Morse:                From Morse Code
 ```
+
+## 壳层新增（2026-11-21 同步）
+
+## 全文导航（已拆分）
+主卡保留前 6 节；其余 6 节在 `references/full.md`：
+- 6. HILL CIPHER
+- 7. TRANSPOSITION CIPHERS
+- 8. XOR CIPHER
+- 9. SPECIAL CIPHERS
+- 10. DECISION TREE
+- 11. TOOLS
+加载：`skill_view(name='classical-cipher-analysis', file_path='references/full.md')`

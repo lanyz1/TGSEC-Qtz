@@ -10,7 +10,7 @@
 
 | 对照 | 语句 | 结果 | 判读 |
 |---|---|---|---|
-| A | `select card from fm_staff where <WHERE> limit 448,1` | `<IDCARD-REDACTED>` | 与采集值**逐位一致** ✓ |
+| A | `select card from fm_staff where <WHERE> limit 448,1` | `440801199206292946` | 与采集值**逐位一致** ✓ |
 | B | `select count(*) where card=0x<hex>` | **0** | 写法失效(假阴性) |
 | C | `select count(*) where card=(select card … limit 448,1)` | **1** | 阳性对照 ⇒ 真值确实在库 ✓ |
 

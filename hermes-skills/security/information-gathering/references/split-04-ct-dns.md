@@ -40,7 +40,7 @@ python3 sublert.py --domains target.com --slack_api_token xxx
 # 场景：某域名解析到 Cloudflare 之前直连源站 IP → 该 IP 可绕过 CDN
 
 # 微步在线 API（国内数据全）
-curl -s "https://api.threatbook.cn/v3/domain/query?apikey=<REDACTED>" | jq .
+curl -s "https://api.threatbook.cn/v3/domain/query?apikey=KEY&domain=target.com" | jq .
 
 # passive DNS（被动 DNS 数据，覆盖历史解析对）
 # RiskIQ PassiveTotal / 微步 PDNS / DNSGrep

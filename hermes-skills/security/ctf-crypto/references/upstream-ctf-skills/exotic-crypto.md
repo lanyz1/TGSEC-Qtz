@@ -16,7 +16,7 @@
 
 ## Braid Group DH — Alexander Polynomial Multiplicativity (DiceCTF 2026)
 
-**Pattern (Plane or Exchange):** Diffie-Hellman key exchange built over mathematical braids. Public keys are derived by connecting a private braid to public info, then scrambled with Reidemeister-like moves. Shared secret = <REDACTED>, their_pub))))`. The `calculate()` function computes the Alexander polynomial of the braid.
+**Pattern (Plane or Exchange):** Diffie-Hellman key exchange built over mathematical braids. Public keys are derived by connecting a private braid to public info, then scrambled with Reidemeister-like moves. Shared secret = `sha256(normalize(calculate(connect(my_priv, their_pub))))`. The `calculate()` function computes the Alexander polynomial of the braid.
 
 **Protocol structure:**
 ```python

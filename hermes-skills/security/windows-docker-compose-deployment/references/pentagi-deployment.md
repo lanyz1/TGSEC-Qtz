@@ -111,7 +111,7 @@ docker exec pentagi env | grep DEEPSEEK_PROVIDER
 
 ## Admin Account & API Access
 
-The auto-seeded admin user `<EMAIL-REDACTED>` has a bcrypt password set during initial
+The auto-seeded admin user `admin@pentagi.com` has a bcrypt password set during initial
 migration. The raw password is unknown — reset it via direct SQL.
 
 ### Password Reset via SQL
@@ -157,7 +157,7 @@ opener = urllib.request.build_opener(
 # Login
 opener.open(urllib.request.Request(
     "https://localhost:8443/api/v1/auth/login",
-    data=json.dumps({"mail": "<EMAIL-REDACTED>", "password": "admin123"}).encode(),
+    data=json.dumps({"mail": "admin@pentagi.com", "password": "admin123"}).encode(),
     headers={"Content-Type": "application/json"}
 ))
 # Subsequent requests auto-send the session cookie

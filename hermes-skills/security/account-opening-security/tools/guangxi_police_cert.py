@@ -56,7 +56,7 @@ class GuangxiPoliceClient:
         self.cancel_url = f"{self.base_url}/fwmhgxhlwService/hlwzw/userinfo/cancelAccount"
         self.ocr_url = "https://u549575-8e04-f649dafb.cqa1.seetacloud.com:8443/api/ocr/text"
         
-        self.access_key = "<REDACTED>"
+        self.access_key = "2007124b6c4196802ab580447b40b3a9"
         self.secret_key = "[REDACTED]"
         self.default_openid = "ovx8V5P94qaIiygYNXPVJBeQ67jE"
         

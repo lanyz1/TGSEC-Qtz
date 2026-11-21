@@ -30,7 +30,7 @@ const maxTransfer = required > 0 ? Math.round(Math.max(0, required - net) * 100)
 await p.sellerDeposit.create({ data: {
   depositNo: generateDocNo('DP'), storeId: store.id, kind: 'refund',
   requiredAmount: ov.requirement.requiredAmount, paidAmount: amount,
-  status: 'approved', reason: '差额退', submittedByEmail: '<EMAIL-REDACTED>',
+  status: 'approved', reason: '差额退', submittedByEmail: 'system@qavlixor.com',
 } });
 // 2. 并发复检（net < 0 则回滚删单）
 const after = await getDepositOverview(store.id);

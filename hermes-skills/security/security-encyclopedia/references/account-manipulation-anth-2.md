@@ -43,18 +43,18 @@ echo "Review and minimize super admin count (recommended: 2-3 maximum)"
 # - Requires FIDO2 security key for sign-in
 # - Blocks third-party app access to Gmail and Drive
 # - Enhanced account recovery verification
-gam update user <EMAIL-REDACTED> \
+gam update user superadmin@corp.com \
     advanced_protection true
 
 # Create dedicated break-glass admin account
-gam create user <EMAIL-REDACTED> \
+gam create user breakglass-admin@corp.com \
     firstname "Break" lastname "Glass Admin" \
     password "$(openssl rand -base64 32)" \
     changepassword true \
     org "/Emergency Accounts"
 
 # Assign super admin role to break-glass account
-gam create admin <EMAIL-REDACTED> "Super Admin"
+gam create admin breakglass-admin@corp.com "Super Admin"
 
 # Configure admin activity alerts
 # Alert Center API - create alert for admin actions
@@ -68,7 +68,7 @@ cat > admin_alert_policy.json << 'EOF'
         "filterCriteria": "actor.adminRole=SUPER_ADMIN"
       },
       "notifications": {
-        "email": ["<EMAIL-REDACTED>"],
+        "email": ["security-team@corp.com"],
         "webhook": "https://siem.corp.com/webhook/google-admin"
       }
     },
@@ -78,7 +78,7 @@ cat > admin_alert_policy.json << 'EOF'
         "eventType": "admin_role_change"
       },
       "notifications": {
-        "email": ["<EMAIL-REDACTED>"]
+        "email": ["security-team@corp.com"]
       }
     }
   ]
@@ -171,10 +171,10 @@ gam info dkim domain corp.com
 
 # Step 3c: Configure DMARC policy
 echo 'DNS TXT Record for DMARC (start with monitoring):'
-echo '_dmarc.corp.com TXT "v=DMARC1; p=none; rua=mailto:<EMAIL-REDACTED>; ruf=mailto:<EMAIL-REDACTED>; pct=100; adkim=s; aspf=s"'
+echo '_dmarc.corp.com TXT "v=DMARC1; p=none; rua=mailto:dmarc-reports@corp.com; ruf=mailto:dmarc-forensics@corp.com; pct=100; adkim=s; aspf=s"'
 echo ''
 echo 'After 30 days monitoring, escalate to quarantine then reject:'
-echo '_dmarc.corp.com TXT "v=DMARC1; p=reject; rua=mailto:<EMAIL-REDACTED>; pct=100; adkim=s; aspf=s"'
+echo '_dmarc.corp.com TXT "v=DMARC1; p=reject; rua=mailto:dmarc-reports@corp.com; pct=100; adkim=s; aspf=s"'
 
 # Step 3d: Enable advanced phishing and malware protection
 # Configure in Admin Console > Security > Email Safety
@@ -353,7 +353,7 @@ gam create alert \
     name "External Sharing Alert" \
     type "drive_external_share" \
     condition "shared_outside_domain=true AND file_type IN ('spreadsheet','document','presentation')" \
-    action "notify_admin <EMAIL-REDACTED>"
+    action "notify_admin security-team@corp.com"
 
 # Audit current external shares
 gam all users print filelist \

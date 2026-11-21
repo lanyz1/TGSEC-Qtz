@@ -5,7 +5,7 @@ When WordPress has open registration, it sends a **reset LINK** to the user's em
 ## Prerequisites
 
 - Open registration confirmed on target: `POST /wp-login.php?action=register`
-- Mailinator inbox created with random prefix (e.g., `<EMAIL-REDACTED>`)
+- Mailinator inbox created with random prefix (e.g., `wineatk3083@mailinator.com`)
 - [Optional] Python/requests library for parsing
 
 ## Step-by-Step

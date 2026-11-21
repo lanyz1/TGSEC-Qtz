@@ -11,7 +11,7 @@ backfill 每 10 分钟跑一次但 null 商品永远补不上（成功 0，失�
    —— 服务器 `.env.local` 残留旧配置 `TRANSLATE_PROVIDER=deepseek` → isSiliconflow=false → 走 deepseek 分支
 2. backfill 的 `baseUrl = process.env.TRANSLATE_BASE_URL || ...`
    —— 服务器残留 `TRANSLATE_BASE_URL=https://api.deepseek.com`（24字符）→ baseUrl=deepseek
-3. 但 `apiKey = <REDACTED> || TRANSLATE_API_KEY`（SiliconFlow 优先 = ...aoww）
+3. 但 `apiKey = SILICONFLOW_API_KEY || TRANSLATE_API_KEY`（SiliconFlow 优先 = ...aoww）
    → **SiliconFlow 的 key 发给 deepseek 服务器 → 401 "aoww is invalid"**
 
 **修复**（与 machine-translator.ts 对齐）：

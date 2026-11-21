@@ -54,7 +54,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.backends import default_backend
 import jwt, base64
 
-private_key = <REDACTED>, 2048, default_backend())
+private_key = rsa.generate_private_key(65537, 2048, default_backend())
 public_numbers = private_key.public_key().public_numbers()
 
 jwk = {

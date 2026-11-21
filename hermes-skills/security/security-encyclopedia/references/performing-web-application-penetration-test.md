@@ -155,7 +155,7 @@ including customer name, shipping address, email, phone number, and order
 items by incrementing the orderId path parameter.
 
 **Reproduction Steps**:
-1. Authenticate as user A (<EMAIL-REDACTED>)
+1. Authenticate as user A (testuser@example.com)
 2. Note user A's order ID: 10451
 3. Send GET /api/v1/orders/10452 with user A's session token
 4. Observe that user B's order details are returned with full PII

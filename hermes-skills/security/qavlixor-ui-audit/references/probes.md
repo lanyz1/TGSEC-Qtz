@@ -40,11 +40,11 @@
 ## 7. 登录（fetch 保 cookie，比表单点击稳）
 买家：
 ```js
-(()=>{return fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'<EMAIL-REDACTED>',password:'<见HANDOFF>'})}).then(r=>r.json().then(d=>({ok:d.ok}))).catch(e=>({error:String(e)}))})()
+(()=>{return fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'buyer@example.com',password:'<见HANDOFF>'})}).then(r=>r.json().then(d=>({ok:d.ok}))).catch(e=>({error:String(e)}))})()
 ```
 卖家（**必须带 `role:'seller'`，否则商户账号被 403 拒**——返回"该账号是商户账号，请从商户端登录"；成功返回 `entry:'/seller'`）：
 ```js
-(()=>{return fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'<EMAIL-REDACTED>',password:'Demo@2026view',role:'seller'})}).then(r=>r.json().then(d=>({ok:d.ok,entry:d.entry}))).catch(e=>({error:String(e)}))})()
+(()=>{return fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'demo-view@example.com',password:'Demo@2026view',role:'seller'})}).then(r=>r.json().then(d=>({ok:d.ok,entry:d.entry}))).catch(e=>({error:String(e)}))})()
 ```
 在已加载的页面（如 /login 或任意站内页）执行，然后直接 navigate 到目标页。若在 404/空白页执行会报 URL 解析错误——先 navigate 回站内页。
 

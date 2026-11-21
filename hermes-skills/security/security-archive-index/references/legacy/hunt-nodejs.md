@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/hunt-nodejs/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/hunt-nodejs/SKILL.md on 2026-10-21 -->
+
 ---
 name: hunt-nodejs
 description: Hunt Node.js specific vulnerabilities — Prototype Pollution → RCE chains (lodash/merge/assign), Express trust proxy misconfiguration, child_process/eval injection, template engine SSTI (EJS/Pug/Handlebars), path traversal in file servers, require() injection, environment variable exfil via /proc/self/environ. Use when target runs Node.js/Express/Fastify/NestJS/Koa.
@@ -9,6 +11,9 @@ license: MIT
 category: redteam
 tags: [nodejs, hunt, redteam, javascript]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/hunt-nodejs`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-nodejs/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-nodejs`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-nodejs/…')`，不要相对 `references/legacy/` 解析。
 
@@ -133,7 +138,7 @@ curl --max-time 30 --connect-timeout 10 -s -X POST https://$TARGET/api/internal 
 for i in $(seq 1 50); do
   curl --max-time 30 --connect-timeout 10 -s https://$TARGET/api/login \
     -H "X-Forwarded-For: 1.2.3.$i" \
-    -d '{"email":"<EMAIL-REDACTED>","password":"wrong"}' \
+    -d '{"email":"admin@test.com","password":"wrong"}' \
     -o /dev/null -w "$i: %{http_code}\n"
 done
 ```

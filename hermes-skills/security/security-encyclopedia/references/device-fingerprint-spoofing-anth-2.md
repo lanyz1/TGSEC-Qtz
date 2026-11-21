@@ -174,7 +174,7 @@ def configure_vault_database_rotation(vault_url, vault_token, db_config):
                        f"{db_config['host']}:{db_config['port']}/{db_config['database']}",
         allowed_roles=[db_config["role_name"]],
         username=db_config["admin_user"],
-        password=<REDACTED>"admin_password"],
+        password=db_config["admin_password"],
     )
 
     # Create a role for dynamic credentials

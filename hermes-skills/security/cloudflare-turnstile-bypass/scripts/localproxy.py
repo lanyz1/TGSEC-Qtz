@@ -51,7 +51,7 @@ def upstream_auth_header():
     password = os.environ.get("UPSTREAM_PASS", "")
     if not user:
         return b""
-    token = <REDACTED> + ":" + password).encode()).decode()
+    token = base64.b64encode((user + ":" + password).encode()).decode()
     return ("Proxy-Authorization: Basic %s\r\n" % token).encode()
 
 

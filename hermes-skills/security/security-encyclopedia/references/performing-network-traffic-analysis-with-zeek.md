@@ -155,7 +155,7 @@ redef LogAscii::use_json = T;
 redef FileExtract::prefix = "/opt/zeek/extracted/";
 
 # Set notice email
-redef Notice::mail_dest = "<EMAIL-REDACTED>";
+redef Notice::mail_dest = "soc@example.com";
 ```
 
 ### Step 3: Write Custom Detection Scripts

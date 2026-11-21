@@ -117,7 +117,7 @@
 5. Webhook / 回调 URL 是否用户可控？
 
 **易漏场景**:
-- URL 白名单基于 `urlparse().hostname` 但未处理 `http://<EMAIL-REDACTED>`
+- URL 白名单基于 `urlparse().hostname` 但未处理 `http://evil.com@allowed.com`
 - 仅校验 IP 不在 `127.0.0.0/8`，遗漏 `169.254.169.254`（云元数据）、`0.0.0.0`、IPv6 `::1`
 - 内部微服务调用使用用户提供的服务名/端口
 

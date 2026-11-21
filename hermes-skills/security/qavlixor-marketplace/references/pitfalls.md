@@ -42,8 +42,8 @@
 `process poll` 发现 not_found → `netstat -ano | grep -E ":300[01].*LISTEN" | awk '{print $5}' | sort -u | taskkill /F /PID` → 后台 `pnpm dev`（watch: Local/EADDRINUSE）→ sleep 18 && curl home=200 → 重登对应角色。用户已确认"dev 模式崩了自动重启"。
 
 ## 买家端测试账号
-- <EMAIL-REDACTED> 原 passwordHash 是 `session-...`（失效占位）——2026-08 已按 lib/password.ts 算法（sha256:salt:hash）重置为文档测试密码 QavTest@2026（dev 本地）
-- <EMAIL-REDACTED>（sha256 有效）密码未知；登录失败先查 hash 前缀（sha256=可登录，session-/imported=失效）
+- demo-buyer@example.com 原 passwordHash 是 `session-...`（失效占位）——2026-08 已按 lib/password.ts 算法（sha256:salt:hash）重置为文档测试密码 QavTest@2026（dev 本地）
+- buyer@example.com（sha256 有效）密码未知；登录失败先查 hash 前缀（sha256=可登录，session-/imported=失效）
 
 ## 总管理加余额分流
 `POST /api/admin/users/[id]/balance`：User 有 sellerAccount.store → SellerWallet.availableAmount + WalletRecharge(paid)；纯买家 → BuyerWallet + BuyerRecharge(approved)；员工行禁用按钮。买家余额买家端 /account 展示（无抵扣消费逻辑——下单使用是未接后续）。

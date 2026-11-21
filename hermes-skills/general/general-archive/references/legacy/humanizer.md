@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/creative/humanizer/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/creative/humanizer/SKILL.md on 2026-10-21 -->
+
 ---
 name: humanizer
 description: "Humanize text: strip AI-isms and add real voice."
@@ -14,6 +16,9 @@ metadata:
     homepage: https://github.com/blader/humanizer
     related_skills: [songwriting-and-ai-music]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/creative/humanizer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/humanizer/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/creative/humanizer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/humanizer/…')`，不要相对 `references/legacy/` 解析。
 
@@ -649,3 +654,23 @@ This skill is ported from [blader/humanizer](https://github.com/blader/humanizer
 Original author: Siqi Chen ([@blader](https://github.com/blader)). Original repo: https://github.com/blader/humanizer (version 2.5.1). Ported to Hermes Agent with Hermes-native tool references (`read_file`, `patch`, `write_file`) and guidance for when to load the skill. The original 29 patterns come from the source, and the before/after examples (including the full worked example) are kept as demonstrations. Patterns 30-34 and the "marketing and blog clichés" list added to pattern 7 are Hermes additions and are not part of the upstream source. The skill's own instructional prose has also been lightly edited to follow its own guidance (for example, removing em dashes and negative parallelism from the narration) so the skill models the writing it asks for. Original MIT license preserved in the `LICENSE` file alongside this `SKILL.md`.
 
 Key insight from Wikipedia: "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [When to use this skill](references/split-01-when-to-use-this-skill.md)
+- [How to use it in Hermes](references/split-02-how-to-use-it-in-hermes.md)
+- [Your task](references/split-03-your-task.md)
+- [Voice Calibration (optional)](references/split-04-voice-calibration-optional.md)
+- [PERSONALITY AND SOUL](references/split-05-personality-and-soul.md)
+- [CONTENT PATTERNS](references/split-06-content-patterns.md)
+- [LANGUAGE AND GRAMMAR PATTERNS](references/split-07-language-and-grammar-patterns.md)
+- [STYLE PATTERNS](references/split-08-style-patterns.md)
+- [COMMUNICATION PATTERNS](references/split-09-communication-patterns.md)
+- [FILLER AND HEDGING](references/split-10-filler-and-hedging.md)
+- [STYLE, RHYTHM, AND RHETORIC PATTERNS](references/split-11-style-rhythm-and-rhetoric-patterns.md)
+- [Process](references/split-12-process.md)
+- [Output Format](references/split-13-output-format.md)
+- [Full Example](references/split-14-full-example.md)
+- [Attribution](references/split-15-attribution.md)

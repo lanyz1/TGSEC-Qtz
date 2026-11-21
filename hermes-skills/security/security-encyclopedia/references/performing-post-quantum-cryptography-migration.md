@@ -86,7 +86,7 @@ Server Hello:
   selected_group: X25519MLKEM768
   key_share: X25519MLKEM768
 
-Shared Secret = <REDACTED> || MLKEM768_shared)
+Shared Secret = KDF(X25519_shared || MLKEM768_shared)
 ```
 
 ## Instructions

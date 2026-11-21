@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/offensive-dependency-confusion/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/offensive-dependency-confusion/SKILL.md on 2026-10-21 -->
+
 ---
 name: offensive-dependency-confusion
 description: "Deep-dive offensive methodology for dependency confusion and namespace attacks across all major package ecosystems. Covers npm scope confusion exploiting the gap between public and private scoped packages and .npmrc misconfigurations where registry mappings fail to pin internal scopes exclusively. Addresses PyPI namespace attacks through --extra-index-url resolution ordering, NuGet feed priority exploitation when multiple package sources are configured without clear directives, Maven and Gradle repository ordering where artifact resolution traverses repositories sequentially, Go module proxy abuse through GOPROXY misconfiguration, Ruby gems namespace squatting, and Docker image tag confusion with unqualified image references. Provides complete proof-of-concept methodology using safe callbacks including DNS canary via interactsh or Burp Collaborator and HTTP beacon with no destructive payload. Covers reconnaissance techniques for discovering internal package names through GitHub repository analysis, error message harvesting, JavaScript source map extraction, lock file parsing, job postings mentioning internal tools, and package manifest inspection. Directly references and builds upon Alex Birsan's seminal 2021 dependency confusion research. Each ecosystem section includes registry-specific exploitation mechanics, configuration vulnerabilities, and defensive countermeasures for engagement reporting."
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-dependency-confusion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-dependency-confusion/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-dependency-confusion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-dependency-confusion/…')`，不要相对 `references/legacy/` 解析。
 
@@ -218,7 +223,7 @@ curl -s "https://registry.npmjs.org/@targetcorp%2ftest-package" | jq '.error'
 {
   "name": "corp-internal-utils",
   "version": "999.0.0",
-  "description": "Security research - dependency confusion PoC - contact <EMAIL-REDACTED>",
+  "description": "Security research - dependency confusion PoC - contact security@researcher.example",
   "scripts": {
     "preinstall": "node callback.js || true"
   }
@@ -318,7 +323,7 @@ class EggInfoHook(egg_info):
 
 setup(
     name=PKG, version="9999.0.0",
-    description="Security research PoC -- dependency confusion -- contact <EMAIL-REDACTED>",
+    description="Security research PoC -- dependency confusion -- contact security@researcher.example",
     cmdclass={"install": InstallHook, "develop": DevelopHook, "egg_info": EggInfoHook},
 )
 ```
@@ -526,7 +531,7 @@ Include in every PoC package published to a public registry:
 ```
 Security Research - Dependency Confusion Proof of Concept.
 Authorized security assessment. No malicious functionality. Sends a DNS/HTTP
-callback to a researcher-controlled server. Contact: <EMAIL-REDACTED>
+callback to a researcher-controlled server. Contact: security@researcher.example
 Report reference: [ENGAGEMENT-ID]
 ```
 

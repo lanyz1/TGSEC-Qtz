@@ -331,7 +331,7 @@ public DataSource dataSource() {
 }
 
 // 🔴 API Token 权限过大
-String apiKey = "<REDACTED>";  // 拥有所有权限
+String apiKey = "[REDACTED]";  // 拥有所有权限
 
 // 🟢 安全: 最小权限原则
 @Bean

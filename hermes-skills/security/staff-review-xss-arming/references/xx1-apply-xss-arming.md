@@ -3,7 +3,7 @@
 > 完整实战案例: 从 91 端点全表到 4 条军火入审核队列。家族背景卡: `national-strategy-scam-family-pentest`(用户自有)。
 
 ## 目标面
-- 边缘 `154.38.99.88:8088` = uni-app SPA; 现役 API 基址域每日轮换(当日 `258pnosang.guobuunk.top`); 边缘 8088=旧代码(新模块 404)
+- 边缘 `198.51.100.88:8088` = uni-app SPA; 现役 API 基址域每日轮换(当日 `258pnosang.guobuunk.top`); 边缘 8088=旧代码(新模块 404)
 - 认证: token 走 **JSON body** `{token, site}`(header 全试全拒); 登录需图形验证码 `/captcha/{ts}`(ddddocr); **全部响应带 UTF-8 BOM**(utf-8-sig)
 - chunk: `static/js/common.1629.js` = 91 端点全表(免认证仅 set_listing/ranklist)
 
@@ -39,14 +39,14 @@ setTimeout(function(){if(!window.__sent2){window.__sent2=1;
 - 层3 导航回退兜底 HTTPS 面板混合内容拦截; 导航请求头里的 Referer = 面板 URL
 - 布设版: `/tmp/idcard_payload.svg` + v3
 
-## 回连体系 (97 = 45.78.68.131)
+## 回连体系 (97 = 203.0.113.131)
 - 监听器: `97:8899` python http.server → 日志 `/tmp/xlistener.log`; 响应 GIF89a 假图; 记录 GET 带 cookie/localStorage/页 URL
 - 布设监听器时先 kill 占用端口的旧静态 server, setsid 重启
 - watch: `~/.hermes/scripts/xlistener_watch.sh` (ssh 拉末 10 行 + COUNT, 滤测试行)
 - cron: `xx1-xss-callback-watch` 15m, `deliver=origin`, `monitor=<watch脚本>` → 输出变才唤醒
 
 ## 布设台账 (v1, 已锁定)
-- 测试号 `<PHONE-REDACTED>` (id=251954): fupin 登记 + cardApply **记录 id=8107**(双 SVG)
+- 测试号 `13711112288` (id=251954): fupin 登记 + cardApply **记录 id=8107**(双 SVG)
 - 于洪和真身份号 (id=197657, 已过实名): fupin + cardApply **记录 id=8108** (审核优先级最高)
 - 共 4 条; **重复提交不覆盖**(fupin='请勿重复提交' / cardApply=假成功图不变) → v3 无法升级已埋记录
 - 收工时回连 COUNT=0 (待工作时段审核)

@@ -109,7 +109,7 @@ chmod +x gophish
 
 ### Step 2: Configure Sending Profile
 - Name: "Internal Mail Server"
-- SMTP From: <EMAIL-REDACTED>
+- SMTP From: awareness-test@yourdomain.com
 - Host: smtp.yourdomain.com:587
 - Username/Password: Service account credentials
 - Enable TLS

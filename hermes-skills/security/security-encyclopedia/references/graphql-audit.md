@@ -305,7 +305,7 @@ curl -s -X POST https://target.com/graphql \
 
 # Try mutations without auth
 curl -s -X POST https://target.com/graphql \
-  -d '{"query":"mutation { createAdmin(email: \"<EMAIL-REDACTED>\", password: \"pass\") { id } }"}'
+  -d '{"query":"mutation { createAdmin(email: \"test@example.com\", password: \"pass\") { id } }"}'
 ```
 
 ### Horizontal → Vertical Privilege Escalation

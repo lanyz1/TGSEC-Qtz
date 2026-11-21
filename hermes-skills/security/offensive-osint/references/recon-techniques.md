@@ -77,11 +77,11 @@ Person:
   location:    "Boston, MA"
   linkedin_url: https://www.linkedin.com/in/alicedoe
   derived_emails:
-    - <EMAIL-REDACTED>    (TENTATIVE)
-    - <EMAIL-REDACTED>         (TENTATIVE)
-    - <EMAIL-REDACTED>        (TENTATIVE)
+    - alice.doe@acme.com    (TENTATIVE)
+    - adoe@acme.com         (TENTATIVE)
+    - alice@acme.com        (TENTATIVE)
   breach_hits:
-    - <EMAIL-REDACTED>    (HudsonRock; cleartext password redacted; FIRM)
+    - alice.doe@acme.com    (HudsonRock; cleartext password redacted; FIRM)
   pretext_hooks:
     - "DevOps tooling vendor evaluation" (recent posts)
     - "Boston DevOps Days speaker" (conference activity)

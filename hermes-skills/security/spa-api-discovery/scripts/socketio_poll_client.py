@@ -15,7 +15,7 @@ Typical use (see references/socketio-rpc-not-rest.md for the full protocol):
 
     pub = SIO(B)                                  # public / no-token connection
     print(pub.rpc("auth.register",
-                  {"name": "qa-tmp", "email": "<EMAIL-REDACTED>",
+                  {"name": "qa-tmp", "email": "qa-tmp@example.com",
                    "password": "Str0ng!Passw0rd"}))  # -> {'ok':..,'data':{'accessToken':..}}
 
     au = SIO(B, token="<accessToken>")            # authenticated connection

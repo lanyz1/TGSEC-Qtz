@@ -252,8 +252,8 @@ curl -s "https://search.censys.io/api/v2/hosts/search?q=target.com"   -u "API_ID
 # domain="target.com" && type="A"
 
 # 6. 多地Ping对比:
-nslookup target.com 8.8.8.8
-nslookup target.com 1.1.1.1
+nslookup target.com 198.51.100.8
+nslookup target.com 198.51.100.1
 ```
 
 **2. 邮件头**
@@ -261,17 +261,17 @@ _查看邮件源码中的Received头_
 ```
 # 通过邮件头泄露真实IP:
 # 1. 触发目标站点发送邮件(注册/找回密码/订阅):
-curl -d "email=<EMAIL-REDACTED>" "http://target.com/forgot-password"
-curl -d "email=<EMAIL-REDACTED>" "http://target.com/subscribe"
+curl -d "email=attacker@gmail.com" "http://target.com/forgot-password"
+curl -d "email=attacker@gmail.com" "http://target.com/subscribe"
 
 # 2. 查看收到邮件的原始头(Gmail: 显示原始邮件):
 # 查找以下字段中的IP:
 # Received: from mail.target.com (203.0.113.50)
 # X-Originating-IP: [203.0.113.50]
-# Return-Path: <<EMAIL-REDACTED>>
+# Return-Path: <noreply@target.com>
 
 # 3. 使用swaks发送邮件触发:
-swaks --to <EMAIL-REDACTED> --from <EMAIL-REDACTED> --server target.com
+swaks --to attacker@gmail.com --from test@target.com --server target.com
 
 # 4. 分析邮件头:
 # 最底部的Received字段通常包含源服务器真实IP
@@ -380,7 +380,7 @@ curl -6 "http://[IPv6_ADDRESS]/" -H "Host: target.com"
 # 4. 源站IP白名单探测:
 # 某些源站配置了仅允许CDN IP访问
 # 尝试伪造CDN的IP:
-curl -H "CF-Connecting-IP: 1.2.3.4" "http://REAL_IP/" -H "Host: target.com"
+curl -H "CF-Connecting-IP: 192.0.2.4" "http://REAL_IP/" -H "Host: target.com"
 curl -H "X-Forwarded-For: CDN_IP" "http://REAL_IP/" -H "Host: target.com"
 ```
 

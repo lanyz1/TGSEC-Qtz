@@ -38,7 +38,7 @@ The API returns object properties the client does not need:
 {
   "id": 123,
   "username": "john_doe",
-  "email": "<EMAIL-REDACTED>",
+  "email": "john@example.com",
   "name": "John Doe",
   "ssn": "123-45-6789",           // Sensitive - not needed by UI
   "salary": 95000,                 // Sensitive - not needed by UI
@@ -61,7 +61,7 @@ Content-Type: application/json
 
 {
   "name": "John Updated",
-  "email": "<EMAIL-REDACTED>",
+  "email": "new@example.com",
   "role": "admin",           // Attacker-injected: privilege escalation
   "is_verified": true,       // Attacker-injected: bypass verification
   "discount_rate": 100,      // Attacker-injected: business logic abuse

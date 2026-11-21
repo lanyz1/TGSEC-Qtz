@@ -71,7 +71,7 @@
 
 1. **买家 cookie 残留 → 管理端全 404**:cookie domain `.qavlixor.com` 全子域共享,主站登过买家 → 访问 admin 域名被当作"已登录但无管理权限"(`getAdminPermissions` null)→ 所有 /admin/* 页 404("哪个都进不去"根因)。修复:middleware 会话角色守卫——admin 域名下 `session && session.role !== "admin"` → 清 cookie(带 domain 与不带 domain 各清一次)重定向登录页。
 2. **⚠️ 守卫必须排除开放页**:会话角色守卫若覆盖 `/admin/login`(开放页)→ 买家 cookie 访问登录页也被重定向 → **ERR_TOO_MANY_REDIRECTS 死循环**。守卫条件必须 `!isAdminOpenPath`(/admin/login、/admin/notifications;seller 端 /seller/login、/seller/register、onboarding 同理)。
-3. **⚠️ /agent 守卫邮箱后缀是最大坑**:`app/agent/page.tsx` 原写 `email.endsWith("@globalmart.test")`——**自定义邮箱客服(如 <EMAIL-REDACTED>)登录成功后被踢回 `/login`** → middleware 拦 /login → /admin → 再跳 → 死循环。修复:删后缀判断,直接 `prisma.adminUser.findUnique({ where: { email } })` 查表(任何在职员工可进客服工作台);跳转目标 `/login`(买家登录页)→ **`/admin/login?next=/agent`**(配合域名隔离)。
+3. **⚠️ /agent 守卫邮箱后缀是最大坑**:`app/agent/page.tsx` 原写 `email.endsWith("@globalmart.test")`——**自定义邮箱客服(如 10086111@123456.com)登录成功后被踢回 `/login`** → middleware 拦 /login → /admin → 再跳 → 死循环。修复:删后缀判断,直接 `prisma.adminUser.findUnique({ where: { email } })` 查表(任何在职员工可进客服工作台);跳转目标 `/login`(买家登录页)→ **`/admin/login?next=/agent`**(配合域名隔离)。
 4. **/agent 不套买家壳**:AppShell `portal = pathname.startsWith("/admin") || pathname.startsWith("/agent") ? "admin" : ...`——否则客服工作台顶部出现买家导航栏(Search/Account/Favorites)。
 
 排查方法:无头浏览器监听 `page.on("requestfailed")` 抓 URL(`/login?next=/agent net::ERR_TOO_MANY_REDIRECTS` 一眼定位是哪个守卫在踢);curl `-D -` 看跳转链目标。修完必须无头走完整登录流验证(登录页 → 填表 → 跳 /agent → 断言页面文本)。

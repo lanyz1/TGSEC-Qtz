@@ -212,7 +212,7 @@ tasks:
         Subject: Action Required — Phishing Email in Your Inbox
         You recently received a phishing email (Subject: {{email_subject}}).
         If you clicked any links or opened attachments, please contact the SOC immediately.
-        Contact: <EMAIL-REDACTED> | x4444
+        Contact: soc@company.com | x4444
       management_notification: |
         CSOC Alert: Phishing campaign targeting [department] detected.
         [N] employees received the email. Status: [contained/investigating].
@@ -310,7 +310,7 @@ Required Actions:
 
 Next Update: {{next_update_time}}
 
-SOC Contact: <EMAIL-REDACTED> | +1-555-SOC-HELP
+SOC Contact: soc@company.com | +1-555-SOC-HELP
 ```
 
 ### 4. Shift Handover Report Generation
@@ -354,7 +354,7 @@ python scripts/alert_triager.py --report shift --shift night --date 2025-05-28 -
 
 ## Ongoing Watches (No Action Yet Required)
 - Increased scan activity from 198.51.100.0/24 — monitoring trend
-- User <EMAIL-REDACTED> multiple failed VPN logins — watching for successful auth
+- User john.doe@company.com multiple failed VPN logins — watching for successful auth
 
 ## Tool/System Issues
 - Splunk indexer latency 45 min this shift — events delayed, may affect investigation timing
@@ -362,7 +362,7 @@ python scripts/alert_triager.py --report shift --shift night --date 2025-05-28 -
 
 ## Recommended Actions for Next Shift
 1. Follow up on INC-2025-089: EDR report expected from endpoint team by 08:00
-2. Review <EMAIL-REDACTED> VPN activity — if successful login from new location, triage
+2. Review john.doe@company.com VPN activity — if successful login from new location, triage
 3. Watch for continued scanning from 198.51.100.x block
 ```
 

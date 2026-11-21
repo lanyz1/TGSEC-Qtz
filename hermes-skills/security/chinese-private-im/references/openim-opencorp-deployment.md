@@ -26,7 +26,7 @@
 
 ## 2026-10-10 管理员线拿下（bcpou.com 二次实访）
 
-**链条**：`POST /api/auth/get_admin_token`（headers: `operationID`+`token:x`，body `{secret:'<REDACTED>', userID:'imAdmin'}`）→ errCode 0 出 admin JWT（~175B）。旧批次试漏了短串 `openIM123`——**教程默认值字典要含长短两族**（openIM123 / openIM123456 / OpenIM123456 / openim123456 / tuoyun…）。
+**链条**：`POST /api/auth/get_admin_token`（headers: `operationID`+`token:x`，body `{secret:'openIM123', userID:'imAdmin'}`）→ errCode 0 出 admin JWT（~175B）。旧批次试漏了短串 `openIM123`——**教程默认值字典要含长短两族**（openIM123 / openIM123456 / OpenIM123456 / openim123456 / tuoyun…）。
 
 **全量用户导出**：`POST /api/user/get_users {pagination:{pageNumber:N,showNumber:500}}` 分页循环（4 线程）→ 81,698/81,698 条 0 失败（~2-3 分钟）。字段：`userID`(10 位数字串)/`nickname`(多为真实姓名)/`faceURL`(≈12k 有头像，托管 `zhzjim.shop/api/object/...`)/`createTime`。取样核对：接口 `statistics/user/register` total=81,700 ≈ 全量数。
 

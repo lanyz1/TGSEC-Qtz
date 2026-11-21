@@ -98,16 +98,16 @@ BloodHound Community Edition (CE) is a modern, web-based Active Directory reconn
 1. Execute custom Cypher queries in the BloodHound CE search bar:
    ```cypher
    // Find shortest path from owned principals to Domain Admins
-   MATCH p=shortestPath((n {owned:true})-[*1..]->(m:Group {name:"DOMAIN <EMAIL-REDACTED>"}))
+   MATCH p=shortestPath((n {owned:true})-[*1..]->(m:Group {name:"DOMAIN ADMINS@DOMAIN.LOCAL"}))
    RETURN p
 
    // Find Kerberoastable users with path to DA
    MATCH (u:User {hasspn:true})
-   MATCH p=shortestPath((u)-[*1..]->(g:Group {name:"DOMAIN <EMAIL-REDACTED>"}))
+   MATCH p=shortestPath((u)-[*1..]->(g:Group {name:"DOMAIN ADMINS@DOMAIN.LOCAL"}))
    RETURN p
 
    // Find computers with sessions of DA members
-   MATCH (c:Computer)-[:HasSession]->(u:User)-[:MemberOf*1..]->(g:Group {name:"DOMAIN <EMAIL-REDACTED>"})
+   MATCH (c:Computer)-[:HasSession]->(u:User)-[:MemberOf*1..]->(g:Group {name:"DOMAIN ADMINS@DOMAIN.LOCAL"})
    RETURN c.name, u.name
 
    // Find ACL-based attack paths (GenericAll, WriteDACL, GenericWrite)

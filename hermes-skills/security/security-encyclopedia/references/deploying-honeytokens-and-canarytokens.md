@@ -78,7 +78,7 @@ In `switchboard.env`:
 CANARY_PUBLIC_DOMAIN=canary.example.com
 CANARY_MAILGUN_DOMAIN_NAME=mg.example.com
 CANARY_MAILGUN_API_KEY=key-xxxxxxxxxxxxxxxx
-CANARY_ALERT_EMAIL_FROM_ADDRESS=<EMAIL-REDACTED>
+CANARY_ALERT_EMAIL_FROM_ADDRESS=canary@example.com
 CANARY_ALERT_EMAIL_FROM_DISPLAY=Canarytokens
 CANARY_ALERT_EMAIL_SUBJECT=Canarytoken Triggered
 # WireGuard token seed:
@@ -101,7 +101,7 @@ Both the public service and a self-hosted frontend expose a `POST /generate` end
 ```bash
 curl -s https://canarytokens.org/generate \
   -F 'type=http' \
-  -F 'email=<EMAIL-REDACTED>' \
+  -F 'email=soc@example.com' \
   -F 'memo=Internal wiki - IT admin passwords page' \
   -F 'webhook_url=https://hooks.slack.com/services/T000/B000/XXXX'
 # Response JSON includes: token, auth, hostname, url, url_components
@@ -112,7 +112,7 @@ The returned `url` is the trip-wire link; place it where only an intruder would 
 ```bash
 curl -s https://canarytokens.org/generate \
   -F 'type=aws_keys' \
-  -F 'email=<EMAIL-REDACTED>' \
+  -F 'email=soc@example.com' \
   -F 'memo=Decoy AWS keys - jenkins build host /root/.aws/credentials'
 # Response contains access_key_id and secret_access_key plus a downloadable
 # credentials file via /download?token=<token>&auth=<auth>&fmt=aws_keys
@@ -124,7 +124,7 @@ Drop the keys into a plausible `~/.aws/credentials` on a monitored host. Any `st
 # MS Word
 curl -s https://canarytokens.org/generate \
   -F 'type=msword' \
-  -F 'email=<EMAIL-REDACTED>' \
+  -F 'email=soc@example.com' \
   -F 'memo=Q4-Layoffs-DRAFT.docx on FILESERVER01\\HR$' \
   -o token-meta.json
 # Download the weaponized document:
@@ -136,7 +136,7 @@ For PDFs use `type=adobe_pdf`. The document phones home when opened (DNS/HTTP ca
 ```bash
 curl -s https://canarytokens.org/generate \
   -F 'type=dns' \
-  -F 'email=<EMAIL-REDACTED>' \
+  -F 'email=soc@example.com' \
   -F 'memo=DNS canary referenced in backup script comments'
 # Response 'hostname' is a unique FQDN; any resolution of it fires an alert.
 ```
@@ -146,11 +146,11 @@ Embed the hostname in scripts, configs, or `/etc/hosts` comments. Because resolu
 ```bash
 # Slack API token canary (fires when the fake token is used against Slack)
 curl -s https://canarytokens.org/generate -F 'type=slack_api' \
-  -F 'email=<EMAIL-REDACTED>' -F 'memo=Decoy Slack bot token in repo .env'
+  -F 'email=soc@example.com' -F 'memo=Decoy Slack bot token in repo .env'
 
 # Kubeconfig canary (fires when used against the kube API)
 curl -s https://canarytokens.org/generate -F 'type=kubeconfig' \
-  -F 'email=<EMAIL-REDACTED>' -F 'memo=Decoy kubeconfig in /home/deploy/.kube/config'
+  -F 'email=soc@example.com' -F 'memo=Decoy kubeconfig in /home/deploy/.kube/config'
 ```
 Commit decoy `.env` / `kubeconfig` files only to repos and hosts you instrument, never to public repos.
 

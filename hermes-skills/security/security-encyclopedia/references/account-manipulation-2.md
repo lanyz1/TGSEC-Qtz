@@ -288,7 +288,7 @@ Period: 2026-02-16 to 2026-02-23
 
 ACTIVE COMPROMISE INDICATORS:
 [CRED-001] AWS Console Login from Unusual Location
-  User: <EMAIL-REDACTED>
+  User: developer@company.com
   Source IP: 185.x.x.x (Russia)
   Normal Location: US-East
   GuardDuty Finding: UnauthorizedAccess:IAMUser/ConsoleLoginSuccess.B
@@ -296,7 +296,7 @@ ACTIVE COMPROMISE INDICATORS:
   Status: Credential deactivated
 
 [CRED-002] Azure Impossible Travel Detection
-  User: <EMAIL-REDACTED>
+  User: admin@company.onmicrosoft.com
   Location 1: New York, US (09:00 UTC)
   Location 2: Beijing, CN (09:15 UTC)
   Risk Level: HIGH

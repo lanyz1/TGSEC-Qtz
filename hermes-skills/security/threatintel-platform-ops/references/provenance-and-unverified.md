@@ -26,9 +26,9 @@
 
 | 条目 | 理由 |
 |:---|:---|
-| MISP Docker 部署流程与 `.env` 关键项、`<EMAIL-REDACTED>/admin` 初值、MISP-Guard 防误共享 | 上游有，且与官方仓库 README 实测一致；平台工程必需 |
+| MISP Docker 部署流程与 `.env` 关键项、`admin@admin.test/admin` 初值、MISP-Guard 防误共享 | 上游有，且与官方仓库 README 实测一致；平台工程必需 |
 | MISP 共享/分发概念（sharing group、TLP） | 情报生命周期"分发"环节的落地条件 |
-| PyMISP 用法（建 event/属性、freetext 抽 IOC、feed 管理、tag/object） | 上游思路 + **本卡按 2.5.34.4 实测签名改写**，修正了错误的构造方式 |
+| PyMISP 用法（建 event/属性、freetext 抽 IOC、feed 管理、tag/object） | 上游思路 + **本卡按 198.51.100.4 实测签名改写**，修正了错误的构造方式 |
 | TAXII/STIX 馈入概念与流程 | 上游给流程，命令按 taxii2-client 实测重写 |
 | APT 归因三层证据（技术/运营/战略）+ 输出物清单 | 上游最有价值的方法部分，保留 |
 | 情报质量指标（IOC 时效、命中率、误报率、alert→block 时长） | 上游 KPI 名保留，补充了覆盖率/富化率/退役卫生 |
@@ -71,7 +71,7 @@
 
 **实测（本机跑通或核对到真实返回/源码）**
 
-- `pymisp 2.5.34.4`、`stix2 3.0.2`、`taxii2-client 2.3.0`、`thehive4py 2.1.0` 安装成功；PyMISP/MISPEvent/MISPAttribute/MISPObject 行为实跑（含 `MISPAttribute(type=...)` 抛 TypeError 的反例）。
+- `pymisp 198.51.100.4`、`stix2 3.0.2`、`taxii2-client 2.3.0`、`thehive4py 2.1.0` 安装成功；PyMISP/MISPEvent/MISPAttribute/MISPObject 行为实跑（含 `MISPAttribute(type=...)` 抛 TypeError 的反例）。
 - MITRE ATT&CK TAXII 2.1：discovery 200（`api_roots=/api/v21`）、collections 200（3 个，含真实 collection id）、`Server→api_roots[0].collections→get_objects(limit=50)` 返回 `{'more':True,'objects':[...]}`，抽样 50 条类型分布 campaign 35/course-of-action 14/x-mitre-collection 1。
 - thehive4py 2.1.0 源码中 104 条 `/api/v1/...` 路径（含 case/observable/task/timeline/alert→case/query）。
 - 情报源状态码：feodo txt 200、ThreatFox export 200、URLhaus csv_recent 200（含真实字段）、ipsum 200、OpenPhish 302、OTX 403、AbuseIPDB 401、MalwareBazaar 假 Auth-Key→403 `unknown_auth_key`、VT 无 key→401 `X-Apikey header is missing`（`files/ip_addresses/domains/comments` 均为 401，错误路径 404）。

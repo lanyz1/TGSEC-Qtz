@@ -15,7 +15,7 @@ Vue-CLI/webpack SPA 的 `js/app.<hash>.js` 里常有整块配置:
     baseURL: "https://api.zhaofang.com/admin",
     projectKey: "98Admin",
     appid:  "768e520d6ad91e3d27",
-    secret: "<REDACTED>",   // ← 密钥明文
+    secret: "a7a944021a19020eb70e302be6a7ec3f",   // ← 密钥明文
   }
 }
 ```
@@ -56,7 +56,7 @@ p.interceptors.request.use(function(t){
 import json, hashlib, urllib.parse, urllib.request, ssl, time
 
 APPID  = "768e520d6ad91e3d27"
-SECRET = "<REDACTED>"
+SECRET = "a7a944021a19020eb70e302be6a7ec3f"
 BASE   = "https://api.zhaofang.com/admin"
 SAFE   = ";,/?:@&=+$-_.!~*'()#"       # 必须复刻 JS encodeURI 的 safe 集
 
@@ -142,7 +142,7 @@ game-service.9v.com/api/hall/version   -> {"code":"404","msg":"404 - Interface n
 game-service.5151.com/api/hall/version -> {"code":"404","msg":"404 - Interface não existe","data":null}
 ```
 
-### Host 头 vhost 枚举(IP=47.93.153.70,未配置 Host 一律 403)
+### Host 头 vhost 枚举(IP=198.51.100.70,未配置 Host 一律 403)
 | Host | 状态 | 大小 | 说明 |
 |---|---|---|---|
 | `admin.zhaofang.com` | **200** | 10790 | 管理端「找房邦」 |

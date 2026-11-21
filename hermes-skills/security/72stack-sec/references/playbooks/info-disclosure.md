@@ -39,7 +39,7 @@ WooYun 7,337 案例中 **48.7% 是敏感信息泄露**，**40% 涉及凭证 / �
 /site.rar       /site.zip       /site.tar.gz
 /backup.zip     /backup.tar.gz
 /{域名}.zip     /{域名}.rar     /{域名}.tar.gz   # 例：example.com.zip
-/{IP}.zip                                          # 例：1.2.3.4.zip
+/{IP}.zip                                          # 例：192.0.2.4.zip
 /{年份}.zip / /backup_2024.zip / /old_2023.zip
 
 # SQL（136 例命中）
@@ -209,7 +209,7 @@ inurl:wp-config.php.bak
 | 来源 | 找什么 |
 |------|------|
 | HTML 注释 | `<!-- TODO: 上线前删 admin/admin -->` |
-| JS 文件 | `apiKey =<REDACTED> =`、`token =<REDACTED> 路径 |
+| JS 文件 | `apiKey =`、`SECRET_KEY =`、`token =`、`/api/internal/` 路径 |
 | Source map | 站点是否暴露 `.map` 文件，可还原原始 TS/SCSS |
 | 响应头 | `X-Powered-By`、`Server`、`X-AspNet-Version`、`X-DNS-Prefetch-Control` |
 | robots.txt | `Disallow: /admin/` 暴露管理路径 |
@@ -348,7 +348,7 @@ strings heap.bin | grep -iE "(password|secret|jdbc|jwt|redis|aws)" | sort -u
 
 ```
 原文（不要写进报告）：
-  spring.datasource.password=<REDACTED>
+  spring.datasource.password=Mp4ssw0rd!
 
 报告（这样写）：
   spring.datasource.password=M****d!（共 13 位）

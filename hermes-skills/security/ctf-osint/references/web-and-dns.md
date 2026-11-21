@@ -121,7 +121,7 @@ Bot: "TIER 1: Which account used for online search?"
 Bot: "TIER 2: Which account name did you change?"
 -> Answer from Security event log (account rename events)
 
-Bot: [Grants access] "Website: http://x.x.x.x:5000, Username: mehacker, Password: <REDACTED>"
+Bot: [Grants access] "Website: http://x.x.x.x:5000, Username: mehacker, Password: flaghere"
 ```
 
 **Key insight:** Bot responses may reveal:
@@ -169,10 +169,10 @@ curl "https://api.securitytrails.com/v1/domain/example.com/whois" \
 # Reverse WHOIS — find all domains registered by same entity
 # Search by registrant email, org name, or phone number
 curl "https://reverse-whois-api.whoisxmlapi.com/api/v2" \
-  -d '{"searchType":"current","mode":"purchase","basicSearchTerms":{"include":["<EMAIL-REDACTED>"]}}'
+  -d '{"searchType":"current","mode":"purchase","basicSearchTerms":{"include":["target@email.com"]}}'
 
 # IP WHOIS (find network owner)
-whois 1.2.3.4
+whois 192.0.2.4
 # Look for: NetName, OrgName, CIDR range, abuse contact
 
 # ASN lookup

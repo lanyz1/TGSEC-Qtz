@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/email/himalaya/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/email/himalaya/SKILL.md on 2026-10-21 -->
+
 ---
 name: himalaya
 description: "Himalaya CLI: IMAP/SMTP email from terminal."
@@ -14,6 +16,9 @@ metadata:
 prerequisites:
   commands: [himalaya]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/email/himalaya`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/email/himalaya/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/email/himalaya`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/email/himalaya/…')`，不要相对 `references/legacy/` 解析。
 
@@ -62,7 +67,7 @@ Or create `~/.config/himalaya/config.toml` manually:
 
 ```toml
 [accounts.personal]
-email = "<EMAIL-REDACTED>"
+email = "you@example.com"
 display-name = "Your Name"
 default = true
 
@@ -70,7 +75,7 @@ backend.type = "imap"
 backend.host = "imap.example.com"
 backend.port = 993
 backend.encryption.type = "tls"
-backend.login = "<EMAIL-REDACTED>"
+backend.login = "you@example.com"
 backend.auth.type = "password"
 backend.auth.cmd = "pass show email/imap"  # or use keyring
 
@@ -78,7 +83,7 @@ message.send.backend.type = "smtp"
 message.send.backend.host = "smtp.example.com"
 message.send.backend.port = 587
 message.send.backend.encryption.type = "start-tls"
-message.send.backend.login = "<EMAIL-REDACTED>"
+message.send.backend.login = "you@example.com"
 message.send.backend.auth.type = "password"
 message.send.backend.auth.cmd = "pass show email/smtp"
 
@@ -141,7 +146,7 @@ himalaya envelope list --page 1 --page-size 20
 ### Search Emails
 
 ```bash
-himalaya envelope list from <EMAIL-REDACTED> subject meeting
+himalaya envelope list from john@example.com subject meeting
 ```
 
 ### Read an Email
@@ -171,8 +176,8 @@ Or build the reply manually:
 
 ```bash
 cat << 'EOF' | himalaya template send
-From: <EMAIL-REDACTED>
-To: <EMAIL-REDACTED>
+From: you@example.com
+To: sender@example.com
 Subject: Re: Original Subject
 In-Reply-To: <original-message-id>
 
@@ -190,7 +195,7 @@ himalaya message reply 42 --all
 
 ```bash
 # Get forward template and pipe with modifications
-himalaya template forward 42 | sed 's/^To:.*/To: <EMAIL-REDACTED>/' | himalaya template send
+himalaya template forward 42 | sed 's/^To:.*/To: newrecipient@example.com/' | himalaya template send
 ```
 
 ### Write a New Email
@@ -199,8 +204,8 @@ himalaya template forward 42 | sed 's/^To:.*/To: <EMAIL-REDACTED>/' | himalaya t
 
 ```bash
 cat << 'EOF' | himalaya template send
-From: <EMAIL-REDACTED>
-To: <EMAIL-REDACTED>
+From: you@example.com
+To: recipient@example.com
 Subject: Test Message
 
 Hello from Himalaya!
@@ -210,7 +215,7 @@ EOF
 Or with headers flag:
 
 ```bash
-himalaya message write -H "To:<EMAIL-REDACTED>" -H "Subject:Test" "Message body here"
+himalaya message write -H "To:recipient@example.com" -H "Subject:Test" "Message body here"
 ```
 
 Note: `himalaya message write` without piped input opens `$EDITOR`. This works with `pty=true` + background mode, but piping is simpler and more reliable.
@@ -306,3 +311,16 @@ RUST_LOG=trace RUST_BACKTRACE=1 himalaya envelope list
 - Message IDs are relative to the current folder; re-list after folder changes.
 - For composing rich emails with attachments, use MML syntax (see `references/message-composition.md`).
 - Store passwords securely using `pass`, system keyring, or a command that outputs the password.
+
+## 壳层新增（2026-11-21 同步）
+
+email = "<EMAIL-REDACTED>"
+backend.login = "<EMAIL-REDACTED>"
+message.send.backend.login = "<EMAIL-REDACTED>"
+himalaya envelope list from <EMAIL-REDACTED> subject meeting
+From: <EMAIL-REDACTED>
+To: <EMAIL-REDACTED>
+himalaya template forward 42 | sed 's/^To:.*/To: <EMAIL-REDACTED>/' | himalaya template send
+From: <EMAIL-REDACTED>
+To: <EMAIL-REDACTED>
+himalaya message write -H "To:<EMAIL-REDACTED>" -H "Subject:Test" "Message body here"

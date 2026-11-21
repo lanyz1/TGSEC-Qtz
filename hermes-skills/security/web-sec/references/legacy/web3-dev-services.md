@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/web3-dev-services/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/web3-dev-services/SKILL.md on 2026-10-21 -->
+
 ---
 name: web3-dev-services
 description: >-
@@ -7,6 +9,9 @@ description: >-
 version: 1.0.0
 author: 思念 (狗盾思念)
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/web3-dev-services`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web3-dev-services/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/web3-dev-services`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web3-dev-services/…')`，不要相对 `references/legacy/` 解析。
 
@@ -2822,3 +2827,17 @@ contract SecureContract is ReentrancyGuard, Pausable, AccessControl {
 | Certora Prover | v4.0 | 形式化验证 | 自动规则生成 |
 | Tenderly | - | 监控模拟 | 实时MEV检测 |
 | Defender | v2.0 | 安全运营 | 自动应急响应 |
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [0. RELATED ROUTING](references/split-01-0-related-routing.md)
+- [1. 技术栈全景](references/split-02-1.md)
+- [2. EVM链 & Solana链智能合约开发](references/split-03-2-evm-solana.md)
+- [3. DApp/DeFi项目定制 & Web3官网 & 白皮书](references/split-04-3-dapp-defi-web3.md)
+- [4. 合约审计 & Bitget上币 & KOL资源 & 海外站台](references/split-05-4-bitget-kol.md)
+- [5. 项目交付流程](references/split-06-5.md)
+- [6. 常见问题与解决方案](references/split-07-6.md)
+- [7. 工具链与资源](references/split-08-7.md)
+- [8. 2026 深度强化：Web3 最新生态与商业化全栈服务](references/split-09-8-2026-web3.md)

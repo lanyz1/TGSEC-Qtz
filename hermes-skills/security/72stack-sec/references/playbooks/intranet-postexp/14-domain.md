@@ -16,7 +16,7 @@
 **1. BloodHound分析**
 _查询到域管理员的最短路径_
 ```
-MATCH p=shortestPath((n:User)-[*1..]->(m:Group)) WHERE m.name="DOMAIN <EMAIL-REDACTED>" RETURN p
+MATCH p=shortestPath((n:User)-[*1..]->(m:Group)) WHERE m.name="DOMAIN ADMINS@DOMAIN.COM" RETURN p
 ```
 
 **2. 查找WriteDACL**  _[windows]_

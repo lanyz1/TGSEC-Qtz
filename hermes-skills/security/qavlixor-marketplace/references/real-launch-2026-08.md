@@ -1,6 +1,6 @@
 # 真实上线收尾全记录（2026-08-07）
 
-生产：qavlixor.com（Cloudflare DNS/代理）+ 202.95.1.135:12125（SSH），PM2 4 fork，PG16。
+生产：qavlixor.com（Cloudflare DNS/代理）+ 203.0.113.135:12125（SSH），PM2 4 fork，PG16。
 
 ## 1. 🔴 pm2 进程 DATABASE_URL 被 .env.local 覆盖 → 生产 DB 全挂（最重大发现）
 
@@ -40,7 +40,7 @@ function hashPassword(password) {
   const hash = crypto.createHash('sha256').update(`${salt}:${password}`).digest('hex');
   return `sha256:${salt}:${hash}`;
 }
-// upsert adminUser: email=`${role}<EMAIL-REDACTED>`, displayName=角色名, status='active'
+// upsert adminUser: email=`${role}.admin@globalmart.test`, displayName=角色名, status='active'
 ```
 - 密码：随机 16 位（大小写+数字+符号），**明文只在聊天交付一次**，work/ 临时文件用完删
 - 验证：新密码 200 / 旧密码 401；若旧密码仍 200 → 查 pm2 prisma:error（第 1 节）
@@ -79,8 +79,8 @@ iptables -A INPUT -p tcp --dport 443 -j DROP
 iptables-save > /etc/iptables/rules.v4   # 持久化（apt-get install iptables-persistent 可能卡超时，规则已生效无碍）
 ```
 
-- ⚠️ **先告知用户再执行**：加白名单后 IP 直连（202.95.1.135:80/443）断，必须走 qavlixor.com；SSH 12125 不受影响
-- 验证：本机 curl `https://qavlixor.com/` = 200（CF 回源，首次握手慢 ~12s 正常）；curl `http://202.95.1.135/` = 000（被拦）
+- ⚠️ **先告知用户再执行**：加白名单后 IP 直连（203.0.113.135:80/443）断，必须走 qavlixor.com；SSH 12125 不受影响
+- 验证：本机 curl `https://qavlixor.com/` = 200（CF 回源，首次握手慢 ~12s 正常）；curl `http://203.0.113.135/` = 000（被拦）
 - 服务器上 ufw/iptables 链并存：INPUT policy DROP + CF ACCEPT 规则在 ufw-before 链之后追加生效；SSH 放行靠 ufw-before（测试时 SSH 全程在线）
 
 ## 8. 验证注意事项

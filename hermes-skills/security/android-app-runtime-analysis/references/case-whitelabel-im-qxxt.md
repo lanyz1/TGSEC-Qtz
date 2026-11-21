@@ -24,7 +24,7 @@ GoLog: 线路Base检测: global-779.jldgjno2.cc   使用线路: global-779.jldgj
 <map>
   <boolean name="flutter.isConfirmUseApp" value="true" />
   <string name="flutter.enterprise">779</string>
-  <string name="flutter.username"><PHONE-REDACTED></string>
+  <string name="flutter.username">13379701960</string>
   <string name="flutter.uuid">ddfd8a2a-767b-5818-b8f3-e59f9566bb02</string>
   <string name="flutter.token">11qn4ed18pidlggqoai8delaaocisbo1</string>
 </map>

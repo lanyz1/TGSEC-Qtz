@@ -206,10 +206,10 @@ openssl pkey -in ed25519_private.pem -pubout -out ed25519_public.pem
 gpg --full-generate-key
 
 # 导出公钥
-gpg --armor --export <EMAIL-REDACTED> > alice_pubkey.asc
+gpg --armor --export alice@company.com > alice_pubkey.asc
 
 # 加密文件
-gpg --armor --encrypt --recipient <EMAIL-REDACTED> secret.txt
+gpg --armor --encrypt --recipient alice@company.com secret.txt
 
 # 解密文件
 gpg --decrypt secret.txt.asc > secret.txt

@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/xiaolanben-equity/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/xiaolanben-equity/SKILL.md on 2026-10-21 -->
+
 ---
 name: xiaolanben-equity
 description: >-
@@ -7,6 +9,9 @@ description: >-
  实战验证:百胜中国61家对外投资→26家≥51%→域名yumiching.com等;百盛10→7→parksongroup.com。
  Use when needing subsidiary/grandchild company discovery, equity penetration, or 子公司/孙公司域名收集.
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/xiaolanben-equity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xiaolanben-equity/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/xiaolanben-equity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xiaolanben-equity/…')`，不要相对 `references/legacy/` 解析。
 
@@ -130,7 +135,7 @@ POST /api/projects/{pid}/fact-edges
 **融资/邮箱/ICP**（各自一条 fact, category 分类, body 用 list）:
 ```
 fact_key: "financing/<root-cid>" category: financing body: {"list":[{date,round,amount,investors}]}
-fact_key: "contacts/<root-cid>" category: contacts body: {"list":["<EMAIL-REDACTED>"]}
+fact_key: "contacts/<root-cid>" category: contacts body: {"list":["a@b.com"]}
 fact_key: "icp/<域名>" category: icp body: {"icp":"沪ICP备XXX号","subject":"主办单位"}
 ```
 

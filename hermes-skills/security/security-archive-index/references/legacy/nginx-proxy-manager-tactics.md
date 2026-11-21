@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/nginx-proxy-manager-tactics/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/nginx-proxy-manager-tactics/SKILL.md on 2026-10-21 -->
+
 ---
 name: nginx-proxy-manager-tactics
 description: Use when 目标为 Nginx Proxy Manager(:81/openresty)——NPM 渗透速查。
@@ -7,6 +9,9 @@ version: 1.0
 author: yingying
 license: MIT
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/nginx-proxy-manager-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nginx-proxy-manager-tactics/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/nginx-proxy-manager-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nginx-proxy-manager-tactics/…')`，不要相对 `references/legacy/` 解析。
 
@@ -26,7 +31,7 @@ license: MIT
 - 管理台根页面 Last-Modified 可旁证部署时间
 
 ## 默认凭据（登录面默认凭据 ≤3 发纪律内）
-- 工厂默认 <EMAIL-REDACTED> / adminchangeme：`POST /api/tokens {"identity":"<EMAIL-REDACTED>","secret":"adminchangeme"}`
+- 工厂默认 admin@example.com / adminchangeme：`POST /api/tokens {"identity":"admin@example.com","secret":"adminchangeme"}`
 - 400 `{"error":{"code":400,"message":"Invalid email or password"}}` = 已改密，此面记死
 
 ## 未授权 CVE（2.0–2.15.1 全系受影响，截至 2026-09 无官方修复版）

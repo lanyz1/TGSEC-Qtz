@@ -108,7 +108,7 @@ $searcher.Filter = "(&(objectClass=user)(userAccountControl:1.2.840.113556.1.4.8
 # UAC位 4194304 = DONT_REQ_PREAUTH
 
 # ldapsearch (Linux/Kali)
-ldapsearch -x -H ldap://dc01.corp.local -D '<EMAIL-REDACTED>' -w 'Pass123!' \
+ldapsearch -x -H ldap://dc01.corp.local -D 'user@corp.local' -w 'Pass123!' \
   -b 'DC=corp,DC=local' '(servicePrincipalName=*)' sAMAccountName servicePrincipalName
 ```
 

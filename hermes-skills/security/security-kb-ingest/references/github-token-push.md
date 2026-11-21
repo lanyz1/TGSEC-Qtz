@@ -36,7 +36,7 @@ cd /root/TGSEC-Qtzuu   # fully assembled copy (cp -rL, NO symlinks)
 git init
 git config user.email "you@x" && git config user.name "you"
 git add -A && git commit -m "init"
-git push --set-upstream https://$<EMAIL-REDACTED>/{owner}/{repo}.git main
+git push --set-upstream https://$TOKEN@github.com/{owner}/{repo}.git main
 ```
 
 Never embed a symlink tree in git — `cp -rL` dereferences first.

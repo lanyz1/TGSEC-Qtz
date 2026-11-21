@@ -15,7 +15,7 @@
 ## 卖家端页面 → 组件映射
 | 路由 | 主要组件 | 要点 |
 |---|---|---|
-| /seller/login | SellerLoginForm | 默认邮箱 <EMAIL-REDACTED>；忘记密码仅提示不跳转 |
+| /seller/login | SellerLoginForm | 默认邮箱 seller@qavlixor.com；忘记密码仅提示不跳转 |
 | /seller/register | SellerRegisterForm | 3 协议全勾才可提交；密码强度条 |
 | /seller/application-status | —（静态） | Urge Review/Back to Login 均回 /seller/login；申请号硬编码 RB-20260731-0088 |
 | /seller/approved | —（静态） | 进后台/创建商品 |

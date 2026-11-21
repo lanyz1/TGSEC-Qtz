@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/tiktok-data-collection/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/tiktok-data-collection/SKILL.md on 2026-10-21 -->
+
 ---
 name: tiktok-data-collection
 description: >-
@@ -8,6 +10,9 @@ owned: true
 tier: ops
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/tiktok-data-collection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tiktok-data-collection/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/tiktok-data-collection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tiktok-data-collection/…')`，不要相对 `references/legacy/` 解析。
 
@@ -113,7 +118,7 @@ pack: survey-skill
 ## ★tiktok-signature 签名服务探索（2026-08-19，部分可行，未最终闭环）
 
 - **资源**：npm `tiktok-signature`（v4.3.6）——webmssdk 完整 SDK（`javascript/webmssdk_5.1.3.js` 等 3 个版本）+ **`xgnarly.mjs`（220 行纯 node X-Gnarly 算法，零浏览器依赖，ChaCha20 + 自定义 base64）** + 签名服务（server.mjs，puppeteer-extra stealth + Safari macOS UA + MacIntel platform + 1920x1080 viewport）
-- **xgnarly.mjs 用法**：`encode(queryString, body, userAgent)` → X-Gnarly 头值；`fields` 含 `md5(queryString)/md5(body)/md5(UA)/ts/sdkVersion`（sdkVersion 默认 "1.0.0.368"，字段9 固定 "5.1.3-ZTCA"）——**可纯 node 生成 X-Gnarly（不访问 TikTok、无指纹检测）**，已拷入项目 `src/lib/tiktok/xgnarly.mjs`
+- **xgnarly.mjs 用法**：`encode(queryString, body, userAgent)` → X-Gnarly 头值；`fields` 含 `md5(queryString)/md5(body)/md5(UA)/ts/sdkVersion`（sdkVersion 默认 "198.51.100.368"，字段9 固定 "5.1.3-ZTCA"）——**可纯 node 生成 X-Gnarly（不访问 TikTok、无指纹检测）**，已拷入项目 `src/lib/tiktok/xgnarly.mjs`
 - **部署实测**：服务器 `/srv/tsig`（server.mjs + xgnarly.mjs + javascript/webmssdk_*.js + puppeteer-extra）→ `node server.mjs` → `/health` OK（initMethod: local-sdk, hasAcrawler:true, 捕获 6 cookies）——**webmssdk 本地注入成功，浏览器无需访问 TikTok 页面也能生成签名**
 - **★外部重放无效（实测确认）**：`POST /signature` 返回签名 URL（1153 字符，含 X-Gnarly/msToken）→ curl 外部重放（同 IP）→ **HTTP 400 statusCode 10201**——签名绑定浏览器会话上下文，外部重放被 TikTok 拒绝（与 memory 既有结论一致）
 - **★IP 一致性原则**：香港服务器 IP 会话下 `/fetch` 也 10201（IP 层被风控）；签名服务加 `PROXY_ENABLED=true PROXY_HOST=127.0.0.1:8888`（本地桥 → 用户代理）后 `/fetch` 返回 `httpStatus:200`（过了风控）但 `data:null`（浏览器内 fetch 响应仍空）——**最后一步未闭环**（浏览器会话签名 fetch 的响应仍空，可能参数/会话上下文问题）
@@ -160,10 +165,10 @@ pack: survey-skill
 ## Pitfalls
 - **教小白用户拿 Cookie**:F12/Application 面板对多数人太复杂 → 直接给 CDP 工具(bat 双击),别教 console(拿不到 HttpOnly)
 - **★异地 IP 风控（实测，会话级，与数据中心 IP 降级不同）**:用户浏览器登录的 Cookie 从**异地 IP**(代理/服务器)使用时,TikTok 会**静默风控**——同一浏览器+同一 Cookie 几小时前成功(20条/527KB),之后变 `HTTP 200 空 body`,无任何错误提示。判别法:**同浏览器手工 CDP 复测**——也空 = Cookie 被风控(非代码问题),成功 = 才是代码/时序问题。这是行业现实(wukong 养 169 个号+固定 IP 的原因),不是可修复的 bug
-- **★数据中心 IP 全局限级（2026-08-17 实测，第四类空数据原因，与 Orca 接口拦截并列）**：**出口 IP 是数据中心 IP（DC 代理 198.51.100.12 / 香港机房 198.51.100.134）时，TikTok 对内容接口全局限级**——SSR `postData` 完全为空（连 @tiktok 官方账号、verified 账号也一样）、页面 DOM 滚动加载不出作品（DOMvids:0）、服务器直连抓包仅 12KB 骨架页 + captcha。**tokenBeat 护照接口不受影响（所以验证通过但采集为空——用户"应用了 wukong 协议还是采不到作品"的真相）**。判别三连：① tokenBeat ok:true（登录态好）；② 页面正常渲染（标题/用户信息有）；③ **SSR `ud.postData.itemList` 空 + DOM 滚动 0 作品 + 直连 curl 页面 <15KB 含 captcha** = IP 信誉降级。**与 Orca 拦截的区分**：Orca 是 recommend 正常而 post/item_list 空（接口级）；IP 降级是**所有内容数据全空**（SSR 就空）。**无解（协议无关）**——必须换住宅 IP 代理（residential），数据中心 IP 换什么协议都拿不到内容。已上线：`fetchVideosByCookie` 遇 SSR 空 → `no_items_ip_blocked` → 可读错误"出口 IP 被 TikTok 降级（数据中心 IP 常见），请更换住宅 IP 代理"
-- **★IP 信誉判定法 + 2026-08-17 深夜复核（推翻上条对 198.51.100.12 的"降级"结论——IP 是干净的，真凶是 Chrome JS 反爬）**：
+- **★数据中心 IP 全局限级（2026-08-17 实测，第四类空数据原因，与 Orca 接口拦截并列）**：**出口 IP 是数据中心 IP（DC 代理 192.0.2.12 / 香港机房 198.51.100.134）时，TikTok 对内容接口全局限级**——SSR `postData` 完全为空（连 @tiktok 官方账号、verified 账号也一样）、页面 DOM 滚动加载不出作品（DOMvids:0）、服务器直连抓包仅 12KB 骨架页 + captcha。**tokenBeat 护照接口不受影响（所以验证通过但采集为空——用户"应用了 wukong 协议还是采不到作品"的真相）**。判别三连：① tokenBeat ok:true（登录态好）；② 页面正常渲染（标题/用户信息有）；③ **SSR `ud.postData.itemList` 空 + DOM 滚动 0 作品 + 直连 curl 页面 <15KB 含 captcha** = IP 信誉降级。**与 Orca 拦截的区分**：Orca 是 recommend 正常而 post/item_list 空（接口级）；IP 降级是**所有内容数据全空**（SSR 就空）。**无解（协议无关）**——必须换住宅 IP 代理（residential），数据中心 IP 换什么协议都拿不到内容。已上线：`fetchVideosByCookie` 遇 SSR 空 → `no_items_ip_blocked` → 可读错误"出口 IP 被 TikTok 降级（数据中心 IP 常见），请更换住宅 IP 代理"
+- **★IP 信誉判定法 + 2026-08-17 深夜复核（推翻上条对 192.0.2.12 的"降级"结论——IP 是干净的，真凶是 Chrome JS 反爬）**：
   - **判定法（铁律：先用 curl 对照，别直接怪 IP）**：`curl --socks5-hostname 'user:pass@host:port' -H 'UA: Chrome Windows' 'https://www.tiktok.com/@handle' -o page.html`（服务器上跑，走同一代理）→ 页面 **≥200KB 且有 `"videoCount":N` / `"itemList"`** = **IP 干净**，问题在浏览器侧；页面 **<15KB 含 captcha/verify** = IP 真被降级（如香港机房 198.51.100.134 实测 12KB+captcha）。
-  - **权威 IP 类型检测**：`curl --socks5-hostname ... 'http://ip-api.com/json/?fields=query,isp,org,as,proxy,hosting,country,city'` → `hosting:false, proxy:false` = 非机房非代理标记。用户 SK5（198.51.100.12，NTT America/Centennial CO）实测 **hosting:false proxy:false**，curl 通过它拿 368KB 完整 SSR（@tiktok videoCount:1491）→ **代理 IP 从未被降级**。ipinfo.io 免费版 `type` 字段常缺，用 ip-api 更全。
+  - **权威 IP 类型检测**：`curl --socks5-hostname ... 'http://ip-api.com/json/?fields=query,isp,org,as,proxy,hosting,country,city'` → `hosting:false, proxy:false` = 非机房非代理标记。用户 SK5（192.0.2.12，NTT America/Centennial CO）实测 **hosting:false proxy:false**，curl 通过它拿 368KB 完整 SSR（@tiktok videoCount:1491）→ **代理 IP 从未被降级**。ipinfo.io 免费版 `type` 字段常缺，用 ip-api 更全。
   - **★Chrome 自动化被 JS 反爬降级（同 IP 同 URL：curl 有数据 / Chrome SSR 空 的决定性差异）**：TikTok 客户端 JS 检测自动化环境（不止 navigator.webdriver——CDP 痕迹/环境指纹），命中后**跳转首页**（`document.title` 变 "TikTok - Make Your Day"、`location.href` 变根路径、postData 空、DOM 滚动 0 作品）。**判别：页面 evaluate 时看 title/href 是否被跳首页**。**★2026-08-19 实测补丁组合：`--disable-blink-features=AutomationControlled` + `navigator.webdriver→undefined` + 时区伪装（`Intl.DateTimeFormat.prototype.resolvedOptions` 覆写 timeZone=America/Los_Angeles）后页面不再跳转**（标题保持 @tiktok | TikTok）——单 webdriver 覆盖确实不够，**时区伪装是关键补强**。**别在浏览器反爬对抗上死磕——绕开浏览器走纯 HTTP（下节）**
   - 结论修正：**"数据中心 IP 换什么协议都拿不到内容" 仅适用于真被降级的 IP（香港机房类）**；用户代理类 IP 先按判定法验证再下结论
 - **★wukong im/user/profile 免签名账号资料接口（2026-08-17 实测）**：`GET https://www.tiktok.com/tiktok/v1/im/user/profile/?aid=1988&user_ids=%5B<uid>%5D`（**user_ids 是 URL 编码 JSON 数组** `%5Buid%5D`，裸 uid 返回 Invalid parameters）带 Cookie + UA + sec-ch-ua + Origin/Referer → status_code 0 + `users[0].im_user_profile`（nick_name/unique_id/avatars/signature/user_id_str）——**免签名、数据中心 IP 也能用**，可作为账号资料兜底（私密/风控账号时至少能拿 handle/昵称/头像）。uid 从 cookie 取：`multi_sids=(\d+)`（**uid_tt 可能被脱敏截断成短值，别用它**）
@@ -178,7 +183,7 @@ pack: survey-skill
   1. profile SSR 解析出登录用户 → **Cookie 完全有效**,别信前端"Cookie 无效或已失效"文案(那是 videos 失败映射的误导)
   2. recommend/item_list 有数据 → 签名器/IP 正常
   3. post/item_list 空包(200, content-length 0, content-type application/json)→ Orca 拦截;铁证=响应头 **`tt_orcas_res: 1`**(正常响应带 `bd-tt-error-code: 0` 且无 orcas 头)
-  触发场景实测:新注册小号(0粉0作品)+ 数据中心代理(用户名含 ddcn,出口 198.51.100.12)+ headless 指纹,三者叠加信誉极低;连 @tiktok(1491作品)同条件也空包,证明是**会话级接口拦截**而非账号无作品。缓解:住宅(residential)代理 + 养号(工具浏览器真实浏览几分钟再抓 CK)。
+  触发场景实测:新注册小号(0粉0作品)+ 数据中心代理(用户名含 ddcn,出口 192.0.2.12)+ headless 指纹,三者叠加信誉极低;连 @tiktok(1491作品)同条件也空包,证明是**会话级接口拦截**而非账号无作品。缓解:住宅(residential)代理 + 养号(工具浏览器真实浏览几分钟再抓 CK)。
   **对绑定的影响**:bindAccount/updateAccountCookie 里 profile+videos 并行,videos 空包 → CookieAuthError → route 只回 `{error:"cookie_invalid"}`(message 被丢弃)→ 前端"Cookie无效或已失效"。**CK 没坏,是作品列表被拦**。**修复已上线(2026-08-16 拍板+E2E验证)**:① `fetchVideosByCookie` 作品列表类错误(no_ssr/no_user/json_200_ 等)一律 `console.warn`+`return []`(仅网络/代理层错误仍抛),绑定/刷新成败由 profile 决定;② `CookieAuthError` 加 code(proxy_error/page_unreachable/page_blocked/bind_timeout),bind route 返回 `{error:e.code}`,前端 bind-dialog 按 code 映射 i18n(bindProxyError/bindPageBlocked/bindPageUnreachable/bindTimeout/cookieInvalid);③ E2E 实测:真实 CK+代理绑 fan87921 → HTTP 200/38s/BOUND(作品0),坏代理 → 400 page_unreachable,裸 host:port → 400 invalid_input。复现探针:`scripts/repro-bind-flow.js`
 - **服务器容量参考(2026-08-16 实测 12核/8GB)**:无代理账号共用 9223 常驻实例,每 page ~50-100MB;有代理账号每次刷新动态独立实例 ~250-300MB/个,同时并发 15-20 个;刷新**串行**(for 循环),30 分钟窗口约刷 60-100 个账号。**风控是真正上限**:无代理全部共用服务器 1 个 IP → ≤3-5 个(互相关联风险);有代理独立 IP → 50-100 个。闲置账号(无 ACTIVE 投放)完全不刷,挂多少都不占资源
 - **作品列表 `json_200_` 空 body 的三类原因**:① webmssdk 签名器未就绪(新开 tab 立即 fetch,`waitForFunction('window.byted_acrawler.frontierSign')` + 延时可缓解)② Cookie 被全局风控(见上,延时无效)③ **Orca 接口级拦截(2026-08-16 实测,见上一条:recommend 正常而 post 空包 + 响应头 tt_orcas_res:1)**。判别法:同页面复测 recommend——recommend 有数据而 post 空 = 第③类(Orca 接口拦截,别改代码);recommend 也空 = ①/② 再细分
@@ -309,3 +314,31 @@ pack: survey-skill
 - 用户"搞个dev我看看"时:dev server 起来后,用 `open_preview` 在预览面板打开页面让用户直接看,比截图更直观
 - 登录态页面(账号管理页等)预览面板没有登录 cookie → 用 **CDP 注入会话**:`curl` 登录拿 set-cookie → 连 9222 调试 Chrome `Network.setCookie`(domain=localhost) → `Page.navigate` → `Page.captureScreenshot` 存 png → **MEDIA:路径直接发图**(用户能内联看图)
 - 当前模型(deepseek)无原生 vision 且辅助视觉模型不支持 image_url → `vision_analyze` 会 400 失败,**不要依赖它验证截图,直接发图让用户看**,再让用户描述问题
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [触发](references/split-01-section.md)
+- [数据采集三通道(全部实测验证,2026-08)](references/split-02-2026-08.md)
+- [★纯 HTTP 采集通道（2026-08-17 实测，推荐方向——绕开浏览器反爬）](references/split-03-http-2026-08-17.md)
+- [★游客模式 vs 登录态模式（2026-08-19 实测，作品列表触发条件）](references/split-04-vs-2026-08-19.md)
+- [★App 协议（api16 tiktokv.com + X-Gorgon）移植结论（2026-08-19 实测）](references/split-05-app-api16-tiktokv-com-x-gorgon-2026-08-1.md)
+- [★Linux 服务器环境指纹硬伤（2026-08-19 实测，\"用户网页空白\"的服务器侧真相）](references/split-06-linux-2026-08-19.md)
+- [★tiktok-signature 签名服务探索（2026-08-19，部分可行，未最终闭环）](references/split-07-tiktok-signature-2026-08-19.md)
+- [★服务器采集终极结论（2026-08-19 全路线穷尽，别再投入服务器浏览器方案）](references/split-08-2026-08-19.md)
+- [★客户端作品同步通道（2026-08-19 已上线 v1.3.2，作品采集最终方案）](references/split-09-2026-08-19-v1-3-2.md)
+- [Next.js 14 集成 CDP（工程坑,2026-08 实测）](references/split-10-next-js-14-cdp-2026-08.md)
+- [Pitfalls](references/split-11-pitfalls.md)
+- [产品闭环（CK 主通道,2026-08 用户拍板）](references/split-12-ck-2026-08.md)
+- [★每账号独立代理 IP(用户明确要求,2026-08 补)](references/split-13-ip-2026-08.md)
+- [服务端部署(headless 采集浏览器)](references/split-14-headless.md)
+- [★生产 .env 变更不生效 = pm2 环境快照坑(2026-08 实测,通用)](references/split-15-env-pm2-2026-08.md)
+- [支付启用链路(USDT TRC20 主通道,2026-08 验证)](references/split-16-usdt-trc20-2026-08.md)
+- [提现链路（USDT 收款地址,2026-08 完善）](references/split-17-usdt-2026-08.md)
+- [上线前文案清理(用户偏好:正式感)](references/split-18-section.md)
+- [域名 + HTTPS 上线(Caddy,2026-08 实测)](references/split-19-https-caddy-2026-08.md)
+- [★前端弹窗 fixed 定位被 backdrop-filter 劫持(2026-08 实测,通用 React/Next 坑)](references/split-20-fixed-backdrop-filter-2026-08-react-next.md)
+- [★Cookie 有效性验证 = 官方 tokenBeatWeb 协议(2026-08-16 实测,wukong 参考,最终方案)](references/split-21-cookie-tokenbeatweb-2026-08-16-wukong.md)
+- [参考](references/split-22-section.md)
+- [给用户看 dev 预览的技巧](references/split-23-dev.md)

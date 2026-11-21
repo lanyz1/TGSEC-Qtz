@@ -1,10 +1,15 @@
 <!-- archived from /root/.hermes/skills/security/re-rtos/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/re-rtos/SKILL.md on 2026-10-21 -->
+
 ---
 name: re-rtos
 description: RTOS 结构分析：FreeRTOS/ThreadX/Zephyr/RT-Thread/VxWorks/QNX/RTEMS/NuttX/eCos/µC-OS/SYS-BIOS/SAFERTOS/CMSIS-RTX5/T-Kernel/TOPPERS/OSE/INTEGRITY/ARINC 653/PikeOS/Deos 运行模型判定、任务表与 TCB…
 capabilities: [rtos-analysis]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/re-rtos`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-rtos/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-rtos`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-rtos/…')`，不要相对 `references/legacy/` 解析。
 
@@ -199,3 +204,16 @@ capabilities: [rtos-analysis]
 - **任务名字段是字符串指针不是内联数组**：现象——在 TCB 里按 FreeRTOS 习惯找定长名字数组，读到的却是地址值；原因——VxWorks td_name 是 char* 指向字符串池，QNX/INTEGRITY 线程名同理；对策——拿到字段后先判断是地址还是内联数据（交叉引用看是否指向字符串区），固件裁剪字符串后名字字段会失效，改用栈范围/优先级区分任务
 - **QNX 固件是 IFS 镜像，不能当裸二进制直接搜**：现象——整块固件里搜不到 procnto 或进程代码；原因——QNX 镜像内文件常 LZO 压缩，字符串与代码都不可见；对策——先按 startup 头（0x00ff7eeb）+ "imagefs" 签名定位镜像，用 dumpifs 解压提取（startup 头字段被改过时加 -z），得到各进程 ELF 再分析
 - **INTEGRITY 运行期没有动态创建**：现象——把分区模式切换（SET_PARTITION_MODE 的 COLD_START/WARM_START/NORMAL）或进程启停（START/STOP）当"创建任务"逻辑分析；原因——INTEGRITY 资源启动时静态分配，运行期主要是状态迁移，无动态内存分配；对策——创建类代码只出现在初始化/配置路径，业务逻辑按周期调度（major frame）与 APEX 服务调用组织
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [运行模型差异（不是同义替换）](references/split-01-section.md)
+- [失败模式决策表（本技能的主入口）](references/split-02-section.md)
+- [何时使用 / 何时不用](references/split-03-section.md)
+- [工具准备](references/split-04-section.md)
+- [操作步骤](references/split-05-section.md)
+- [平台分支（references）](references/split-06-references.md)
+- [跨域联合](references/split-07-section.md)
+- [常见坑与陷阱](references/split-08-section.md)

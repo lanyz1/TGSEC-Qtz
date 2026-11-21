@@ -71,8 +71,8 @@ https://bitbucket.org/xpay2050/xinbipay   (public, 8 commits)
 https://bitbucket.org/xpay2050/supay      (public, 4 commits)
 
 作者：
-  alen <<EMAIL-REDACTED>>
-  xpay <<EMAIL-REDACTED>>
+  alen <alen97067@gmail.com>
+  xpay <xinb2186@gmail.com>
 ```
 
 ### 域名轮换机制

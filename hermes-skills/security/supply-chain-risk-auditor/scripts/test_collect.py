@@ -119,7 +119,7 @@ def test_npm_lockfile_git_and_hashless_entries_are_unverifiable(tmp_path: Path):
                     "node_modules/good": registry_entry("good", "1.0.0"),
                     "node_modules/evil-git-dep": {
                         "version": "2.0.0",
-                        "resolved": "git+ssh://<EMAIL-REDACTED>/acme/evil-git-dep.git#abc",
+                        "resolved": "git+ssh://git@github.com/acme/evil-git-dep.git#abc",
                     },
                     "node_modules/@acme/private": {
                         "version": "3.0.0",
@@ -180,7 +180,7 @@ def test_requirements_filename_hints_dev(tmp_path: Path):
     (tmp_path / "requirements-dev.txt").write_text("pytest==8.0.0\nflask==1.0.2\n")
     # PEP 508 direct reference: the fork URL is the identity, not the public name
     (tmp_path / "requirements.txt").write_text(
-        "flask==2.0.0\ninternal-lib @ git+ssh://<EMAIL-REDACTED>/acme/internal-lib.git\n"
+        "flask==2.0.0\ninternal-lib @ git+ssh://git@github.com/acme/internal-lib.git\n"
     )
     deps, _ = parse_pypi(tmp_path)
     by_name = {d.name: d for d in deps}
@@ -219,7 +219,7 @@ def test_uv_lock_non_registry_sources_are_unverifiable(tmp_path: Path):
                 "[[package]]",
                 'name = "internal-lib"',
                 'version = "3.0.0"',
-                'source = { git = "ssh://<EMAIL-REDACTED>/acme/internal-lib" }',
+                'source = { git = "ssh://git@github.com/acme/internal-lib" }',
                 "",
                 "[[package]]",
                 'name = "vendored-flask"',
@@ -461,7 +461,7 @@ def test_ledger_is_sourced_independently_of_the_buckets(
                     "node_modules/attested": registry_entry("attested", "1.0.0"),
                     "node_modules/vendored": {
                         "version": "2.0.0",
-                        "resolved": "git+ssh://<EMAIL-REDACTED>/acme/vendored.git#abc",
+                        "resolved": "git+ssh://git@github.com/acme/vendored.git#abc",
                     },
                 }
             }

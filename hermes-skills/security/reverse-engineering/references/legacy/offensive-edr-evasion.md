@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/offensive-edr-evasion/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/offensive-edr-evasion/SKILL.md on 2026-10-21 -->
+
 ---
 name: offensive-edr-evasion
 description: "EDR evasion offensive checklist: hook unhooking (user/kernel), direct syscalls, PPID spoofing, process injection variants, AMSI bypass, ETW patching, memory encryption, and behavior-based evasion. Use when planning EDR bypass during red team engagements or researching AV/EDR evasion techniques."
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-edr-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-edr-evasion/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-edr-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-edr-evasion/…')`，不要相对 `references/legacy/` 解析。
 
@@ -401,7 +406,7 @@ A novel technique exploiting Windows Error Reporting (WER) to temporarily disabl
 
 - Virtualization-Based Security (VBS) enclaves provide an isolated user-mode TEE that even kernel-mode sensors cannot inspect under normal conditions.
 - Deprecation/support scope (Microsoft):
-  - Windows 11 ≤ 23H2: VBS enclaves are deprecated; existing enclaves signed with the legacy EKU (OID `1.3.6.1.4.1.311.76.57.1.15`) continue to run until re-signed. New enclave signing requires updated EKUs and is not supported on these versions.
+  - Windows 11 ≤ 23H2: VBS enclaves are deprecated; existing enclaves signed with the legacy EKU (OID `198.51.100.1.203.0.113.76.57.1.15`) continue to run until re-signed. New enclave signing requires updated EKUs and is not supported on these versions.
   - Windows 11 24H2+ and Windows Server 2025: VBS enclaves are supported with new EKUs.
 - Security fix: CVE-2024-49076 (VBS Enclave EoP) — ensure December 2024+ updates are applied.
 - Signing constraints: Only Microsoft-signed enclave DLLs or DLLs signed via Azure Trusted Signing load; test- or self-signed DLLs are rejected.
@@ -1810,3 +1815,22 @@ sequenceDiagram
     K->>S: Return to User Mode
     S->>L: Continue Execution
 ```
+
+## 壳层新增（2026-11-21 同步）
+
+> 完整原文（含完整 CVE 表 / 变体矩阵 / 命令全集）：`skill_view(name='offensive-edr-evasion', file_path='references/full.md')`
+<!-- split-index -->
+## Section index
+- [Metadata](references/split-01-metadata.md)
+- [Description](references/split-02-description.md)
+- [Trigger Phrases](references/split-03-trigger-phrases.md)
+- [Instructions for Claude](references/split-04-instructions-for-claude.md)
+- [Full Methodology](references/split-05-full-methodology.md)
+- [Fundamentals](references/split-06-fundamentals.md)
+- [EDR Visibility](references/split-07-edr-visibility.md)
+- [Detection Methods](references/split-08-detection-methods.md)
+- [OpSec Quickstart (lab)](references/split-09-opsec-quickstart-lab.md)
+- [Attacking EDR Infrastructure Directly](references/split-10-attacking-edr-infrastructure-directly.md)
+- [Evasion Techniques](references/split-11-evasion-techniques.md)
+- [Practical Implementation](references/split-12-practical-implementation.md)
+- [Diagrams](references/split-13-diagrams.md)

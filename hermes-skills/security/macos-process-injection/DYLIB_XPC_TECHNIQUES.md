@@ -181,7 +181,7 @@ int main(int argc, char *argv[]) {
 - (BOOL)listener:(NSXPCListener *)listener
     shouldAcceptNewConnection:(NSXPCConnection *)conn {
 
-    audit_token_t token = <REDACTED>;  // macOS 13+
+    audit_token_t token = conn.auditToken;  // macOS 13+
     // Or via private API:
     // [conn valueForKey:@"auditToken"];
 

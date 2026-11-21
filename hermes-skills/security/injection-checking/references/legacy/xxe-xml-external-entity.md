@@ -1,10 +1,15 @@
 <!-- archived from /root/.hermes/skills/security/xxe-xml-external-entity/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/xxe-xml-external-entity/SKILL.md on 2026-10-21 -->
+
 ---
 name: xxe-xml-external-entity
 description: >-
   XXE playbook. Use when XML, SVG, OOXML, SOAP, or parser-driven imports may resolve external entities, files, or internal network resources.
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/xxe-xml-external-entity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xxe-xml-external-entity/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/xxe-xml-external-entity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xxe-xml-external-entity/…')`，不要相对 `references/legacy/` 解析。
 
@@ -556,3 +561,13 @@ XSLT processors parse XML and can be chained with XXE:
 ### XXE → XSLT chain
 
 If the target accepts XML input with a stylesheet reference (`<?xml-stylesheet?>`), inject both an external entity and a malicious XSLT to escalate from file read to RCE.
+
+## 壳层新增（2026-11-21 同步）
+
+## 全文导航（已拆分）
+主卡保留前 16 节；其余 4 节在 `references/full.md`：
+- 16. XXE IN NON-OBVIOUS FORMATS
+- 17. XXE VIA FILE UPLOAD
+- 18. ERROR-BASED XXE
+- 19. XSLT INJECTION CONNECTION TO XXE
+加载：`skill_view(name='xxe-xml-external-entity', file_path='references/full.md')`

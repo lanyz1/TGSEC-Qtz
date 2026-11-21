@@ -57,7 +57,7 @@ if (ObjC.available) {
 // 方案C: 直接hook指定方法（含参数读取）
 var LoginVC = ObjC.classes.LoginViewController;
 if (LoginVC) {
-    Interceptor.attach(LoginVC['- storeCredentials:password:'<REDACTED>, {
+    Interceptor.attach(LoginVC['- storeCredentials:password:'].implementation, {
         onEnter: function(args){
             var pwd = new ObjC.Object(args[3]);
             console.log("[*] password = " + pwd.toString());

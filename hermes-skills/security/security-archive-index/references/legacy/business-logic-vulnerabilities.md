@@ -1,10 +1,15 @@
 <!-- archived from /root/.hermes/skills/security/business-logic-vulnerabilities/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/business-logic-vulnerabilities/SKILL.md on 2026-10-21 -->
+
 ---
 name: business-logic-vulnerabilities
 description: >-
   Business logic vulnerability playbook. Use when reasoning about workflows, race conditions, price manipulation, coupon abuse, state machines, and multi-step authorization gaps.
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/business-logic-vulnerabilities`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/business-logic-vulnerabilities/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/business-logic-vulnerabilities`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/business-logic-vulnerabilities/…')`，不要相对 `references/legacy/` 解析。
 
@@ -197,7 +202,7 @@ Password reset flow:
   4. Set new password (requires valid token from step 3)
 
 Attack: Try going to step 4 without completing step 3:
-POST /reset/password {"email": "<EMAIL-REDACTED>", "token": "invalid", "new_pass": "hacked"}
+POST /reset/password {"email": "victim@x.com", "token": "invalid", "new_pass": "hacked"}
 → Does server check that token was properly validated?
 
 Or: Try token from old/expired flow → still accepted?
@@ -313,7 +318,7 @@ Or: Change email to victim's email → no verification → account claim
 2. Change your email address (account settings)
 3. Reuse old password reset token → does it still work for old email?
 
-Or: Request reset for <EMAIL-REDACTED>
+Or: Request reset for victim@target.com
     Token sent to victim but check: does URL reveal predictable token pattern?
 ```
 

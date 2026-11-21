@@ -1,10 +1,15 @@
 <!-- archived from /root/.hermes/skills/security/information-gathering/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/information-gathering/SKILL.md on 2026-10-21 -->
+
 ---
 name: information-gathering
 description: 信息收集深度渗透测试专业技能（v3.0 高级版）：被动侦察全维度（证书透明度CT新来源/DNS历史/泄露数据库/暗网社工数据）、主动侦察与隐蔽性（代理池/指纹伪装/低频扫描）、子域名接管检测与利用、云资产发现（对象存储/云函数/未绑定域名）、小程序与App移动端资产、关联信息图谱（员工/组织架构/供应链）、AI大模型辅助OSINT自动化、信息收集到攻击面优先级评估的决策方法论
 version: 3.0.0
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/information-gathering`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/information-gathering/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/information-gathering`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/information-gathering/…')`，不要相对 `references/legacy/` 解析。
 
@@ -207,7 +212,7 @@ python3 sublert.py --domains target.com --slack_api_token xxx
 # 场景：某域名解析到 Cloudflare 之前直连源站 IP → 该 IP 可绕过 CDN
 
 # 微步在线 API（国内数据全）
-curl -s "https://api.threatbook.cn/v3/domain/query?apikey=<REDACTED>" | jq .
+curl -s "https://api.threatbook.cn/v3/domain/query?apikey=KEY&domain=target.com" | jq .
 
 # passive DNS（被动 DNS 数据，覆盖历史解析对）
 # RiskIQ PassiveTotal / 微步 PDNS / DNSGrep
@@ -352,7 +357,7 @@ dnsReaper file -f subs.txt -o takeover.txt
 httpx -l targets.txt -proxy http://proxy:8080
 nuclei -l alive.txt -proxy http://proxy:8080 -rl 5
 
-# DNS 层隐蔽：使用公共/第三方 resolver，不直接向目标 NS 发包（dnsx -r 8.8.8.8,1.1.1.1）
+# DNS 层隐蔽：使用公共/第三方 resolver，不直接向目标 NS 发包（dnsx -r 198.51.100.8,198.51.100.1）
 ```
 
 ### 6.2 指纹伪装
@@ -1041,7 +1046,7 @@ subfinder -d target.com -all -o subdomains.txt -v   # 多数据源(填 API key �
 
 # Amass(最全面较慢)
 amass enum -passive -d target.com -o subs.txt
-amass enum -d target.com -r 8.8.8.8,1.1.1.1
+amass enum -d target.com -r 198.51.100.8,198.51.100.1
 
 # OneForAll(中文功能全)
 git clone https://github.com/shmilylty/OneForAll.git && cd OneForAll
@@ -1055,7 +1060,7 @@ curl -s "https://crt.sh/?q=%.target.com&output=json" | \
 
 ## 2. 主动 DNS 爆破
 ```bash
-dnsx -l wordlist.txt -d target.com -o dnsx_results.txt -r 8.8.8.8 -rl 500
+dnsx -l wordlist.txt -d target.com -o dnsx_results.txt -r 198.51.100.8 -rl 500
 # massdns: massdns -r resolvers.txt -t A -o S -w out.txt brute_list.txt
 # ffuf: ffuf -w subdomains-top1million-5000.txt -u http://FUZZ.target.com -mc 200,301,302,403
 # 常用字典: SecLists /Discovery/DNS/: subdomains-top1million-110000.txt / -5000.txt / dns-Jhaddix.txt
@@ -1066,9 +1071,9 @@ dnsx -l wordlist.txt -d target.com -o dnsx_results.txt -r 8.8.8.8 -rl 500
 # SecurityTrails(API key)
 curl -s "https://api.securitytrails.com/v1/domain/target.com/subdomains" -H "APIKEY: <key>" | jq '.subdomains[]'
 # VirusTotal
-curl "https://www.virustotal.com/vtapi/v2/domain/report?apikey=<REDACTED>" | jq '.subdomains[]'
+curl "https://www.virustotal.com/vtapi/v2/domain/report?apikey=KEY&domain=target.com" | jq '.subdomains[]'
 # 同 IP 旁站
-curl "https://api.hackertarget.com/reverseiplookup/?q=1.2.3.4"
+curl "https://api.hackertarget.com/reverseiplookup/?q=192.0.2.4"
 ```
 
 ## 4. 存活探测与指纹
@@ -1110,3 +1115,37 @@ subjack -w all_subs.txt -t 50 -timeout 30 -o takeover.txt -ssl
 - 本机 v2rayN TUN 时 socket 直连全端口假 OPEN → 存活判定以 httpx 业务响应/Censys 为准
 - FOFA/Shodan 额度省着用: 先被动(零成本)再主动爆破
 - 旁站≠同库同业务,验证 HTTP 行为是否独立应用
+
+## 壳层新增（2026-11-21 同步）
+
+> 完整原文（含完整 CVE 表 / 变体矩阵 / 命令全集）：`skill_view(name='information-gathering', file_path='references/full.md')`
+<!-- split-index -->
+## Section index
+- [概述](references/split-01-section.md)
+- [一、信息收集方法论](references/split-02-section.md)
+- [二、被动侦察全维度（OSINT·企业/人员/泄露）](references/split-03-osint.md)
+- [三、证书透明度（CT）与 DNS 历史](references/split-04-ct-dns.md)
+- [四、子域名枚举（被动+主动全维度）](references/split-05-section.md)
+- [五、子域名接管检测与利用](references/split-06-section.md)
+- [六、主动侦察与隐蔽性](references/split-07-section.md)
+- [七、Web 指纹与内容识别](references/split-08-web.md)
+- [八、WAF/CDN 识别与真实 IP 溯源](references/split-09-waf-cdn-ip.md)
+- [九、云资产发现](references/split-10-section.md)
+- [十、移动端资产（小程序/App）](references/split-11-app.md)
+- [十一、关联信息图谱：员工/组织/供应链](references/split-12-section.md)
+- [十二、泄露数据库与暗网情报](references/split-13-section.md)
+- [十三、AI 大模型结合](references/split-14-ai.md)
+- [十四、信息收集 → 攻击面优先级评估决策方法论](references/split-15-section.md)
+- [十五、工具链总表](references/split-16-section.md)
+- [十六、信息收集检查清单](references/split-17-section.md)
+- [十七、修复建议](references/split-18-section.md)
+- [十八、注意事项](references/split-19-section.md)
+- [真源](references/split-20-section.md)
+- [触发条件](references/split-21-section.md)
+- [1. 被动枚举(不发 DNS 请求)](references/split-22-1-dns.md)
+- [2. 主动 DNS 爆破](references/split-23-2-dns.md)
+- [3. DNS 历史与旁站](references/split-24-3-dns.md)
+- [4. 存活探测与指纹](references/split-25-4.md)
+- [5. DNS 接管检测(Subdomain Takeover)](references/split-26-5-dns-subdomain-takeover.md)
+- [6. 完整流程串联(一键)](references/split-27-6.md)
+- [Pitfalls](references/split-28-pitfalls.md)

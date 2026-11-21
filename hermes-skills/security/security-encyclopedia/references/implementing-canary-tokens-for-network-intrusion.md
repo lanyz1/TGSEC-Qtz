@@ -70,7 +70,7 @@ import requests
 # Create DNS canary token via Canarytokens.org
 response = requests.post("https://canarytokens.org/generate", data={
     "type": "dns",
-    "email": "<EMAIL-REDACTED>",
+    "email": "soc@company.com",
     "memo": "Production database server - /etc/app/db.conf",
     "webhook_url": "https://hooks.slack.com/services/T.../B.../xxx"
 }, timeout=15)
@@ -96,7 +96,7 @@ source IP, User-Agent, and other HTTP headers of the requester.
 # Create HTTP token
 response = requests.post("https://canarytokens.org/generate", data={
     "type": "http",
-    "email": "<EMAIL-REDACTED>",
+    "email": "soc@company.com",
     "memo": "Internal wiki - IT admin passwords page",
     "webhook_url": "https://hooks.slack.com/services/T.../B.../xxx"
 }, timeout=15)
@@ -122,7 +122,7 @@ AWS API endpoint.
 # Create AWS API key canary token
 response = requests.post("https://canarytokens.org/generate", data={
     "type": "aws_keys",
-    "email": "<EMAIL-REDACTED>",
+    "email": "soc@company.com",
     "memo": "DevOps jump box - /home/deploy/.aws/credentials",
     "webhook_url": "https://hooks.slack.com/services/T.../B.../xxx"
 }, timeout=15)
@@ -136,7 +136,7 @@ Deploy the fake credentials:
 ```ini
 # Place in ~/.aws/credentials on honeypot or jump servers
 [default]
-aws_access_key_id = AKIA<REDACTED>
+aws_access_key_id = AKIA[REDACTED]
 aws_secret_access_key = wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 region = us-east-1
 
@@ -259,7 +259,7 @@ for alert in alerts:
 ```python
 # Deploy a comprehensive canary token network
 python scripts/agent.py --action full_deploy \
-    --email <EMAIL-REDACTED> \
+    --email soc@company.com \
     --webhook https://hooks.slack.com/services/T.../B.../xxx \
     --output deployment_report.json
 ```

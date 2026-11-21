@@ -1,11 +1,16 @@
 <!-- archived from /root/.hermes/skills/security/waf-evasion-and-credential-attack/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/waf-evasion-and-credential-attack/SKILL.md on 2026-10-21 -->
+
 ---
 name: waf-evasion-and-credential-attack
 description: "Use when WAF or rate limits block API/credential attacks."
 version: 1.1.0
 tags: [pentest, waf, ratelimit, bruteforce, credential-attack, tor, redteam]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/waf-evasion-and-credential-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/waf-evasion-and-credential-attack/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/waf-evasion-and-credential-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/waf-evasion-and-credential-attack/…')`，不要相对 `references/legacy/` 解析。
 
@@ -409,3 +414,19 @@ and the recursive harvest loop.
 - `references/captcha-solver-farm.md` — captcha-gated credential attacks: gate detection, solving
 Aliyun-class captchas from a locally-hosted page with Playwright real-mouse drags, the solver-farm
 file queue, one-solve-per-attempt consumer semantics, and volume-vs-acceptance behaviour.
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [Precondition gate (standing user rule)](references/split-01-precondition-gate-standing-user-rule.md)
+- [0. Identify which layer blocked you — before choosing a bypass](references/split-02-0-identify-which-layer-blocked-you-befor.md)
+- [1. Order of operations](references/split-03-1-order-of-operations.md)
+- [2. A few blocked paths — browser in-page fetch](references/split-04-2-a-few-blocked-paths-browser-in-page-fe.md)
+- [2b. SafeLine (雷池/Chaitin) specific — measured behaviour](references/split-05-2b-safeline-chaitin-specific-measured-be.md)
+- [3. Bulk — source-IP rotation by SOCKS credential isolation](references/split-06-3-bulk-source-ip-rotation-by-socks-crede.md)
+- [4. Harness engineering (every run)](references/split-07-4-harness-engineering-every-run.md)
+- [5. Lockout vs rate limit — model both before a big run](references/split-08-5-lockout-vs-rate-limit-model-both-befor.md)
+- [6. Client-side server list = alternate, often weaker, entry points](references/split-09-6-client-side-server-list-alternate-ofte.md)
+- [7. Recover the contract from the client binary before writing payloads](references/split-10-7-recover-the-contract-from-the-client-b.md)
+- [8. Depth notes](references/split-11-8-depth-notes.md)

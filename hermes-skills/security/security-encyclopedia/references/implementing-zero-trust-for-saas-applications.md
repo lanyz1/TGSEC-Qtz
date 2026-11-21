@@ -154,7 +154,7 @@ curl -X POST "https://api.cloudappsecurity.com/api/v1/policies/" \
     "actions": {
       "block": true,
       "notify": {
-        "emailRecipients": ["<EMAIL-REDACTED>"]
+        "emailRecipients": ["security-team@company.com"]
       }
     }
   }'

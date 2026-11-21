@@ -29,7 +29,7 @@
 - 审计:POST `/proxy/dataplatform/api/findList` body `{funcId:"auditlog",appId:"system",pageNum,pageSize:100,condition:'{"operation_details":{"like":"%"}}'}` **无鉴权**;detail 正则 `serviceTicket=([0-9a-f]{32})`
 - 数据池找竞价项目:index.json `stage∈{竞价中,待竞价}` + `bidStarttime` 窗口 + pack_map 非空
 - 采集机网络:本机/主服直连个别台会超时;经主服 paramiko 密码跳板(密码在 orch8b.py BOXES 明文);setsid 到采集机本地独立跑观察器,勿依赖 SSH 长连接
-- 观察器日志:杭1 `/tmp/room_obs.log`;实验项目:西安局73次废钢铁 `0163af89-68a8-4086-8ce3-a0c01b14a745`(09:00 竞价,5 家报名:hcxd<PHONE-REDACTED>/shanxiqiankunzhiye/dc12301/baoying123/xx2420441054)
+- 观察器日志:杭1 `/tmp/room_obs.log`;实验项目:西安局73次废钢铁 `0163af89-68a8-4086-8ce3-a0c01b14a745`(09:00 竞价,5 家报名:hcxd15049596743/shanxiqiankunzhiye/dc12301/baoying123/xx2420441054)
 
 ## 验证清单(下次续做)
 

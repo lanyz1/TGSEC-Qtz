@@ -44,7 +44,7 @@ POST /search-order-by-browser        # cookie dujiaoka_orders
 ### 订单 IDOR
 
 - 许多站 **关闭查询密码** 时，`search-order-by-sn` 仅凭 SN 出详情（商品/邮箱/金额/状态）
-- **`search-order-by-email` 同款高危**：无 `search_pwd` 时，短数字/常见邮箱可直接拉出 **已付订单卡密**（页面 `data-clipboard-text`）。优先测 `<EMAIL-REDACTED>` / `<EMAIL-REDACTED>` / `<EMAIL-REDACTED>` 等，再扩短 QQ 号段
+- **`search-order-by-email` 同款高危**：无 `search_pwd` 时，短数字/常见邮箱可直接拉出 **已付订单卡密**（页面 `data-clipboard-text`）。优先测 `1@qq.com` / `123@qq.com` / `123456@qq.com` 等，再扩短 QQ 号段
 - CSRF：每发一封邮箱查询用 **新 cookie jar + 新 `_token`**，复用易 419 Page Expired
 - 无效 SN：可能 200 + 「出现错误了哟~」同类模板——用标题/正文区分，别只看 status
 - SN 多为随机大写串（如 16 位），盲枚难；优先从邮箱 IDOR、下单 cookie、泄露日志拿 SN

@@ -2,11 +2,11 @@
 
 ## 系统最终架构(2026-08-29 晚)
 ```
-4 台国内采集机(上海192.0.2.1/杭州192.0.2.19/广州192.0.2.8/成都192.0.2.11)
+4 台国内采集机(上海8.133.188.178/杭州121.43.97.73/广州8.138.236.124/成都47.108.152.60)
   └─ collector.py 每 60s:审计抓 ST → 目标发现(48h窗口翻3页) → 企业识别 →
      getBuyPackageList → 落盘 /tmp/targets/<projId>/ + 心跳 v6_heartbeat.json +
      bid_status.json(竞价状态) + bid_live.json(出价尝试 bidRoom,尽力而为)
-海外主服 192.0.2.73:12971(qfgR3okF9wfn4PXF)
+海外主服 203.0.113.73:12971(qfgR3okF9wfn4PXF)
   ├─ merger.py 每5min(加速时2min)并行拉4台(sftp)→ /data_pool/<projId>/
   │   {项目信息.json, 包件清单.json+CSV, pack_map.json, 18列CSV, bid_status.json}
   ├─ pix_bot_server.py(TG bot,直连TG无需代理)
@@ -50,6 +50,6 @@ bot sup_profile() 先查企业档案再查供应商目录,合并补全手机/法
 
 ## 验证结果
 - 武汉局69次:13 包 + 18 企业(包件 CSV 兜底显示)
-- 供应商深度:河南凡欧 → 手机 <PHONE-REDACTED>
+- 供应商深度:河南凡欧 → 手机 15978632682
 - 覆盖率:13,173/16,891 = 78%(历史全量)
 - 企业排行:河南崇锐贸易 453 次

@@ -16,7 +16,7 @@ CREATE EXTENSION IF NOT EXISTS dblink;
 ```sql
 -- 创建命名连接（持久化，可复用）
 SELECT dblink_connect('lateral', 
-  'host=10.0.0.2 port=5432 user=postgres password=<REDACTED> dbname=postgres sslmode=disable');
+  'host=10.0.0.2 port=5432 user=postgres password=postgres dbname=postgres sslmode=disable');
 
 -- 执行查询
 SELECT * FROM dblink('lateral', 'SELECT version()') AS t(result TEXT);
@@ -75,7 +75,7 @@ SELECT dblink_disconnect('lateral');
 ```sql
 -- 直接在查询中指定连接串
 SELECT * FROM dblink(
-  'host=10.0.0.2 port=5432 user=postgres password=<REDACTED> dbname=postgres',
+  'host=10.0.0.2 port=5432 user=postgres password=postgres dbname=postgres',
   'SELECT version()'
 ) AS t(ver TEXT);
 ```

@@ -46,7 +46,7 @@
 **判定规则**:
 - `jwt.decode()` 无配套 `jwt.verify()` = **Critical (CVSS 9.1)**
 - `algorithms` 含 `"none"` = **Critical (签名绕过)**
-- 硬编码 session secret = <REDACTED>
+- 硬编码 session secret = **High**
 - WebSocket/GraphQL 端点无认证 = **High**
 
 ## D3: 授权

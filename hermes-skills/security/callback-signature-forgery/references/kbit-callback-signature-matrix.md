@@ -1,7 +1,7 @@
 # KbitPay kbit 回调验签黑盒矩阵(2026-09 实战,QQLink 案)
 
 目标:`POST https://api.wallet8.top/v1/kbit/callback`(KbitPay→wallet 入金/划转回调)。
-已知生产密钥:`kbit.appSecret = <REDACTED> config.yaml)。
+已知生产密钥:`kbit.appSecret = CHpME55k49XGkqTF3PZDc9jeFwzkyiSKxj83ldHYIJz2boCFrt`(loot config.yaml)。
 
 ## 核心发现:无签名差分
 

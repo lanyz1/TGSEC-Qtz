@@ -630,7 +630,7 @@ session_nonce = bytes(a ^ b for a, b in
     zip(wrapped_nonce, hashlib.sha256(s_bytes).digest()[:16]))
 
 # Derive AES key from secret + nonce
-aes_key = <REDACTED> + session_nonce).digest()
+aes_key = hashlib.sha256(s_bytes + session_nonce).digest()
 
 # Decrypt AES-GCM
 cipher = AES.new(aes_key, AES.MODE_GCM, nonce=aes_nonce)

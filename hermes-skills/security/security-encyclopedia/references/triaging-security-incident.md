@@ -39,7 +39,7 @@ Example SIEM alert context:
 Source:       CrowdStrike Falcon
 Detection:    Suspicious PowerShell Execution (T1059.001)
 Host:         WORKSTATION-FIN-042
-User:         <EMAIL-REDACTED>
+User:         jsmith@corp.example.com
 Timestamp:    2025-11-15T14:23:17Z
 Severity:     High (detection rule confidence: 92%)
 Process:      powershell.exe -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoA...
@@ -101,7 +101,7 @@ Triage Time:     2025-11-15T14:35:00Z (12 min from alert)
 Classification:  Malicious Code - Macro-based initial access
 Severity:        P2 - High
 Affected Assets: WORKSTATION-FIN-042 (Finance dept, handles PII)
-Affected Users:  <EMAIL-REDACTED>
+Affected Users:  jsmith@corp.example.com
 IOCs Identified: powershell.exe spawned by outlook.exe, encoded command
 TI Matches:      Base64 payload matches known Qakbot loader pattern
 Escalation:      Tier 2 - Malware IR team

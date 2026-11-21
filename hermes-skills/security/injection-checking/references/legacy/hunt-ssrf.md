@@ -9,6 +9,7 @@ report_count: 34
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-ssrf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-ssrf/…')`，不要相对 `references/legacy/` 解析。
 
+
 ## Crown Jewel Targets
 
 SSRF is highest-value when the target runs on cloud infrastructure (AWS, GCP, Azure) where metadata services expose credentials, or when the server sits inside a complex internal network (Kubernetes clusters, microservice meshes, internal APIs). Priority targets:
@@ -374,7 +375,7 @@ http://customer.attacker.com/ (A record → 192.168.1.1)
 # URL parser confusion
 http://evil.com@127.0.0.1/
 http://127.0.0.1#evil.com
-http://<EMAIL-REDACTED>  (URL encoding)
+http://127.0.0.1%25@evil.com  (URL encoding)
 http://evil.com\.127.0.0.1/   (backslash)
 
 # Protocol confusion
@@ -389,7 +390,7 @@ https://allowlisted-domain.com → HTTP 301 → http://169.254.169.254/
 
 # Case variation / URL encoding
 http://Localhost/
-http://<EMAIL-REDACTED>/
+http://127.0.0.1%2F@evil.com/
 ```
 
 ### App-layer input-encoding bypass (filter sees one thing, fetcher another)
@@ -417,7 +418,7 @@ Full-read SSRF via this path-confusion reaches cloud-credential endpoints the di
 ### Schema/Protocol Bypasses
 ```
 # When only http/https allowed but implementation is loose
-http://169.254.169.254:<EMAIL-REDACTED>/
+http://169.254.169.254:80@evil.com/
 //169.254.169.254/
 ```
 
@@ -484,7 +485,7 @@ The following real, verified bug-bounty / coordinated-disclosure cases extend th
 
 5. **Concrete CMS — SSRF mitigation bypass via DNS rebinding → AWS IAM keys** ([H1 #1369312](https://hackerone.com/reports/1369312))
     - Subclass: DNS rebinding SSRF → AWS metadata SSRF (IMDSv1)
-    - Payload: file-upload-from-URL feature; attacker DNS server alternated `A` records between `1.2.3.4` (public) and `169.254.169.254`; needed 2-3 requests to win the race between validation and fetch; final request retrieved IAM role credentials
+    - Payload: file-upload-from-URL feature; attacker DNS server alternated `A` records between `192.0.2.4` (public) and `169.254.169.254`; needed 2-3 requests to win the race between validation and fetch; final request retrieved IAM role credentials
     - Root cause: validated hostname by resolving once; download path re-resolved DNS without pinning the validated IP
     - Year: 2021 — fixed in 8.5.7 / 9.0.1
 
@@ -507,6 +508,23 @@ The following real, verified bug-bounty / coordinated-disclosure cases extend th
     - Year: 2023-2024 — **$15,000 total** across 3 reports
 
 ---
+
+## 上传型 SSRF：AVI 容器 + m3u8 逐段回读（2026-11 增补，源 `SurrealSky/srcPython`）
+
+只允许上传 `.avi` 的站，可以通过**文本流内嵌 m3u8** 把它变成盲读文件的管道：
+
+1. 构造 AVI：`RIFF` 头正常，在文本流（`strh`/`strf` 之后的 data chunk）里塞一段 `#EXTM3U`
+2. 播放列表指向目标内部的 `file://` 路径（或 `http://127.0.0.1:<port>/...`）
+3. 用 `#EXT-X-BYTERANGE:<len>@<offset>` 把文件切成一段一段
+4. 服务端转码/预览时逐段读取 → 通过**返回的分片数量、时长、报错**判断每段是否有内容
+
+**为什么有效**：上传校验看的是容器头（MIME/魔术字节），转码器认的是内部播放列表。校验面和消费面看的不是同一个东西。
+
+**判读信号**（没有直接回显时）：转码成功但时长异常 = 段落可读；某段 404/超时 = 该偏移不可读；`#EXT-X-BYTERANGE` 越界通常报不同的 ffmpeg 错误码 —— 拿错误码差分就能做**盲读 oracle**。
+
+**同族面**：任何"上传媒体 → 服务端 ffmpeg/PlayKit 转码"的站。常见于短视频、在线教育、CMS 附件预览、IM 图片/视频压缩。只要能控制播放列表，`file://`、`http://169.254.169.254/`、内网地址都能进。
+
+**前置探测**：`/etc/ffmpeg` 类配置不可读时，先用一个**必然存在**的文件（`file:///etc/hostname`）做正对照，确认 oracle 有效，再逐段扫目标文件。没有正对照就别下结论。
 
 ## Related Skills & Chains
 

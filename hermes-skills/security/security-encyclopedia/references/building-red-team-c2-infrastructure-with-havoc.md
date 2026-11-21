@@ -94,10 +94,10 @@ Teamserver {
 
 Operators {
     user "operator1" {
-        Password = "<REDACTED>"
+        Password = "Str0ngP@ssw0rd!"
     }
     user "operator2" {
-        Password = "<REDACTED>"
+        Password = "An0th3rP@ss!"
     }
 }
 

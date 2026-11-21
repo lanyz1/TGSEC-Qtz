@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/partial-phone-oracle/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/partial-phone-oracle/SKILL.md on 2026-10-21 -->
+
 ---
 name: partial-phone-oracle
 description: >-
@@ -13,6 +15,9 @@ description: >-
 version: 1.0.0
 case: psagot_20260914
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/partial-phone-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/partial-phone-oracle/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/partial-phone-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/partial-phone-oracle/…')`，不要相对 `references/legacy/` 解析。
 
@@ -41,7 +46,7 @@ GET /V2/json2/user/verify?TZ=024958977&method=OTP
 
 # 触发方式2：密码重置接口
 POST /api/password/reset
-{"email": "<EMAIL-REDACTED>"}
+{"email": "user@example.com"}
 → {"message": "重置链接已发至手机 ****7191"}
 
 # 触发方式3：登录成功后页面显示

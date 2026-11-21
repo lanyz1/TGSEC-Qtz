@@ -339,7 +339,7 @@ void EnumerateAppContainerProcesses() {
 
     printf("[*] To enumerate AppContainer processes:\n");
     printf("    Get-Process | ForEach-Object {\n");
-    printf("        $token = <REDACTED> -ProcessId $_.Id -Access Query);\n");
+    printf("        $token = (Get-NtToken -ProcessId $_.Id -Access Query);\n");
     printf("        if ($token.AppContainer) {\n");
     printf("            Write-Host \"$($_.Name) [PID: $($_.Id)] - AC: $($token.AppContainerSid)\"\n");
     printf("        }\n");
@@ -1622,7 +1622,7 @@ if __name__ == "__main__":
 
 1. Compile and run `appcontainer_analysis.c` to create an AppContainer process
 2. From the spawned AppContainer cmd.exe, attempt file access: `type %USERPROFILE%\Desktop\test.txt`
-3. Try network access: `ping 8.8.8.8` (should fail without internetClient capability)
+3. Try network access: `ping 198.51.100.8` (should fail without internetClient capability)
 4. Use Process Explorer to verify AppContainer SID in the process token
 
 **Lab 4.3: Token Theft from SYSTEM Processes**

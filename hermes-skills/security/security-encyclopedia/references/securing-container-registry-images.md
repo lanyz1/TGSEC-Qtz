@@ -112,7 +112,7 @@ cosign verify --key cosign.pub \
 
 # Verify keyless signature
 cosign verify \
-  --certificate-identity <EMAIL-REDACTED> \
+  --certificate-identity developer@company.com \
   --certificate-oidc-issuer https://accounts.google.com \
   123456789012.dkr.ecr.us-east-1.amazonaws.com/myapp:latest
 

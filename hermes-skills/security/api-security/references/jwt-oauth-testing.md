@@ -66,7 +66,7 @@ new_token = jwt.encode(payload, 'secret', algorithm='HS256')
 ```text
 1. redirect_uri 操控
    正常: https://app.com/callback?code=AUTH_CODE
-   攻击: https://app.com/<EMAIL-REDACTED>?code=AUTH_CODE
+   攻击: https://app.com/callback@evil.com?code=AUTH_CODE
          https://evil.com/?redirect=https://app.com/callback?code=AUTH_CODE
          开放重定向 + redirect_uri: https://app.com/callback?redirect=https://evil.com
 

@@ -66,7 +66,7 @@ pipx install coercer            # https://github.com/p0dalirius/Coercer
 Use Certipy to find enabled, vulnerable templates and confirm a web-enrollment endpoint:
 
 ```bash
-certipy find -u <EMAIL-REDACTED> -p 'Password123!' -dc-ip 10.0.0.10 -vulnerable -enabled -stdout
+certipy find -u attacker@corp.local -p 'Password123!' -dc-ip 10.0.0.10 -vulnerable -enabled -stdout
 ```
 
 Look for `ESC8` in the output and note the CA's web-enrollment URL (e.g., `http://ca01.corp.local/certsrv/certfnsh.asp`).

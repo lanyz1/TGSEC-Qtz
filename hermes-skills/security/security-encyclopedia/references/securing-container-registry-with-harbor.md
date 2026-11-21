@@ -37,7 +37,7 @@ expose:
     enabled: true
     certSource: secret
     secret:
-      <REDACTED> harbor-tls
+      secretName: harbor-tls
       notarySecretName: harbor-tls
   ingress:
     hosts:

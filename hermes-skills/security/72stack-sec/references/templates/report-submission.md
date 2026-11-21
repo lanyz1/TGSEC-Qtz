@@ -85,7 +85,7 @@ POST /api/login HTTP/1.1
 Host: target.com
 Content-Type: application/json
 
-{"email":"<EMAIL-REDACTED>","password":"<已脱敏>"}
+{"email":"hunter+a@example.com","password":"<已脱敏>"}
 
 响应：
 

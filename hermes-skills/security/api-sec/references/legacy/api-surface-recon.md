@@ -1,11 +1,16 @@
 <!-- archived from /root/.hermes/skills/security/api-surface-recon/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/api-surface-recon/SKILL.md on 2026-10-21 -->
+
 ---
 name: api-surface-recon
 description: "Use when mapping a hardened API before attacking it."
 version: 1.1.0
 tags: [recon, api, spa, traversal, ssrf, gin, fastapi, bfla, user-enumeration]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/api-surface-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/api-surface-recon/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/api-surface-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/api-surface-recon/…')`，不要相对 `references/legacy/` 解析。
 
@@ -283,3 +288,10 @@ do there credits, counts or persists, so drop the economics angle (view / like /
 - **Never name a helper function after a stdlib module you call inside it.** `def http(...)` shadows `http.client`, and
   the failure surfaces late and misleadingly (`'function' object has no attribute 'client'`) long after the probe logic
   looks correct. Name request helpers `req()` / `post_json()`; check your own imports before blaming the target.
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [Procedure](references/split-01-procedure.md)
+- [Pitfalls](references/split-02-pitfalls.md)

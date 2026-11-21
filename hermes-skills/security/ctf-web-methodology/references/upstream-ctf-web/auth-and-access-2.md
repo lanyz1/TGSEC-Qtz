@@ -74,7 +74,7 @@ Session key: K = H(0)   # attacker knows this
 
 ```text
 username: x' || 1 == 1 LET newitem = MERGE(u, {'role':'admin'}) RETURN newitem //
-password: <REDACTED>
+password: anything
 ```
 
 **Key insight:** NoSQL databases each have their own injection grammar. AQL's `MERGE` creates a new document inheriting the found record's fields, bypassing any ACL that only checks persistent storage. Always use parameterised bind variables.

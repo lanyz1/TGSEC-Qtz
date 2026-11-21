@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/humanize-automation/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/humanize-automation/SKILL.md on 2026-10-21 -->
+
 ---
 name: humanize-automation
 description: Human-like mouse, keyboard and scroll behavior for behavioral bot bypass.
@@ -14,6 +16,9 @@ related_skills:
   - stealth-browser-launch
   - tls-fingerprint-impersonation
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/humanize-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/humanize-automation/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/humanize-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/humanize-automation/…')`，不要相对 `references/legacy/` 解析。
 
@@ -45,7 +50,7 @@ page = browser.new_page()
 page.goto("https://target.com/login")
 
 # All interactions are automatically humanized
-page.locator("#email").fill("<EMAIL-REDACTED>")     # per-character timing
+page.locator("#email").fill("user@example.com")     # per-character timing
 page.locator("#password").fill("password123")       # with thinking pauses
 page.locator("button[type=submit]").click()         # Bézier curve movement
 browser.close()
@@ -136,7 +141,7 @@ config = resolve_config("default")
 patch_page(page, config)
 
 # All interactions now humanized
-page.locator("#email").fill("<EMAIL-REDACTED>")
+page.locator("#email").fill("user@example.com")
 ```
 
 ## Behavioral Parameters Reference

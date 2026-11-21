@@ -42,7 +42,7 @@ frida-ps -U  # List processes on USB-connected device
 **For non-jailbroken devices (authorized testing):**
 ```bash
 # Patch IPA with Frida gadget
-objection patchipa --source target.ipa --codesign-signature "Apple Development: <EMAIL-REDACTED>"
+objection patchipa --source target.ipa --codesign-signature "Apple Development: test@example.com"
 
 # Install patched IPA
 ideviceinstaller -i target-patched.ipa

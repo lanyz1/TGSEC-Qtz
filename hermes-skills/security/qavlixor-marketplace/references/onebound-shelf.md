@@ -38,7 +38,7 @@ item_search 按关键词返回会混入兼容配件/竞品（BIGTREETECH/Crealit
 - 已入库的杂牌要清理：按 storeId 查商品 → title 不匹配品牌的删（先删 productImage/productVariant 子表）
 
 ## 拓竹案例（2026-08-11 已落地）
-- 店铺：**Nova Print Studio**（nova-print-studio，self_operated，登录邮箱 <EMAIL-REDACTED> + 统一密码）
+- 店铺：**Nova Print Studio**（nova-print-studio，self_operated，登录邮箱 novaprintstudio@qavlixor.com + 统一密码）
 - 分类：新增"3D打印机"（父类 active；可再挂"整机/耗材"子类 parentSlug）
 - 关键词：bambu lab 3d printer / filament / ams / p1s / a1 / x1c / a1 mini / pla / petg / abs
 - 定价：速卖通美元价 ×1.5（markup=1.5，minImages=4）

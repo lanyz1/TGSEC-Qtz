@@ -22,11 +22,11 @@ ib.ecmarkets.com.au → 200  (Umi.js SPA — real IB portal!)
 
 ```javascript
 // Token is in cookie, NOT localStorage
-var token = <REDACTED>;]+)/)[1];
+var token = document.cookie.match(/token=([^;]+)/)[1];
 // → eyJhbGciOiJSUzI1NiJ9...  (JWT)
 
 // Decode payload:
-// {"id":1073981,"loginName":"<EMAIL-REDACTED>",
+// {"id":1073981,"loginName":"13555838888@163.com",
 //  "name":"东刘","expire":1787577639078,
 //  "platform":"IB","readOnly":false,
 //  "scope":["IB","WEB_CLIENT"]}
@@ -318,7 +318,7 @@ Cloudflare + ASP.NET Core + Vue.js 2 SPA. The `/api/Public/Login` endpoint:
 - Response includes Cloudflare headers + ASP.NET `X-Powered-By`
 
 ### Source IPs
-Behind CloudFront AWS: `18.135.148.246` and `16.61.121.89` (London region, EC2 t3/type). Direct HTTP access returns AWS 401. Database ports (MySQL 3306, PostgreSQL 5432, Redis 6379, MongoDB 27017) nmap-show as OPEN but AWS security groups block direct connections. Only ports 80/443 respond to external traffic.
+Behind CloudFront AWS: `192.0.2.246` and `198.51.100.89` (London region, EC2 t3/type). Direct HTTP access returns AWS 401. Database ports (MySQL 3306, PostgreSQL 5432, Redis 6379, MongoDB 27017) nmap-show as OPEN but AWS security groups block direct connections. Only ports 80/443 respond to external traffic.
 
 ### Commission/API Fuzzing Summary
 | API | Result |
@@ -384,15 +384,15 @@ document.cookie.match(/token=([^;]+)/)[1]
   "uid": "CN29331658",          // User-facing UID
   "nickName": "Nickname",
   "invitationCode": "4KZP2",    // Invite code for referrals
-  "loginName": "<EMAIL-REDACTED>",
+  "loginName": "13555838888@163.com",
   "isReadOnly": false,
   "registerStatus": 2,
   "registerType": 2,
   "kycStatus": 3,
   "hasPassword": 1,
   "inviteCodeStatus": 1,
-  "phone": "<PHONE-REDACTED>",
-  "email": "<EMAIL-REDACTED>",
+  "phone": "13555838888",
+  "email": "13555838888@163.com",
   "lastname": "刘",
   "firstname": "东",
   "parentAgentUserId": null,    // IB tree parent

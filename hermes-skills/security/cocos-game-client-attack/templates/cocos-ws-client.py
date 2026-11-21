@@ -5,7 +5,7 @@ Adapt the CONFIG block per target (keys/cmd numbers recovered from the client bu
 
 Envelope : {"cmd": int, "jsonStr": b64(iv12 + AESGCM(ct+tag))}
 Auth     : HMAC_SHA256(AUTH_SECRET, f"{APP_ID}\n{ts_ms}\n{nonce}")
-Login    : RegistClient cmd, sign = md5("machineCode=..&userName=..&wxOpenID=..&sjOpenID=..&password=<REDACTED>")
+Login    : RegistClient cmd, sign = md5("machineCode=..&userName=..&wxOpenID=..&sjOpenID=..&password=..&key=..")
 """
 import asyncio, base64, hashlib, hmac, json, os, time, uuid
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -127,7 +127,7 @@ async def kill_switch_scan(cands, good_cmd, good_resp_cmd, login_kwargs):
 if __name__ == "__main__":
     async def demo():
         cli = await TwClient().connect()
-        resp = await cli.login(sj="<EMAIL-REDACTED>", password="<REDACTED>")
+        resp = await cli.login(sj="user@example.com", password="REPLACE_ME")
         print("login ik:", resp.get("ik", [None])[0], "player:", resp.get("playerIndex"))
         await cli.close()
     asyncio.run(demo())

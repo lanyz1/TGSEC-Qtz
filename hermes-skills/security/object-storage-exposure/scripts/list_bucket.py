@@ -85,7 +85,7 @@ def main():
             if not trunc:
                 print("[done] %d objects -> %s" % (total, out), file=sys.stderr)
                 return 0
-            token = <REDACTED>, "NextContinuationToken")
+            token = first_text(root, "NextContinuationToken")
             if not token:
                 print("[!] truncated but no continuation token; stopping", file=sys.stderr)
                 return 4

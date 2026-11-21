@@ -4,7 +4,7 @@
 停机令下,本地重生源(systemd 单元 disable --now + keeper 目录 mv 隔离 + 子孙树 TERM)全切干净,
 复扫 0 命中、端口已闭。**几分钟后同一颗进程又活了**。
 
-## 实录时间线(2026-10-22,本机 <IP-REDACTED>)
+## 实录时间线(2026-10-22,本机 203.0.113.155)
 
 | 时刻(UTC) | 事件 |
 |---|---|
@@ -23,14 +23,14 @@ for p in 1791576 1791577; do
   echo "--- $p"; ls -l /proc/$p/exe /proc/$p/cwd
   tr '\0' '\n' < /proc/$p/environ | grep -E 'SSH_CONNECTION|VGLD_ID|PATH='
 done
-# → SSH_CONNECTION=<IP-REDACTED> 30534 <IP-REDACTED> 22
+# → SSH_CONNECTION=198.51.100.166 30534 203.0.113.155 22
 
 # 2. 秒级对齐启动时刻与登录记录
 ps -o pid,ppid,lstart,cmd -p 1791576,1791577
 # → bash  1791576 PPID=1  Thu Oct 22 22:55:41 2026
 # → 1791577 PPID=1791576   Thu Oct 22 22:55:41 2026
-grep -aE 'Accepted (password|publickey)' /var/log/auth.log | grep <IP-REDACTED> | tail
-# → 22:55:40.667 sshd[1791510]: Accepted password for root from <IP-REDACTED> port 30534
+grep -aE 'Accepted (password|publickey)' /var/log/auth.log | grep 198.51.100.166 | tail
+# → 22:55:40.667 sshd[1791510]: Accepted password for root from 198.51.100.166 port 30534
 # 一秒之差 = 该 SSH 会话 exec 出来的
 
 # 3. 是否周期性补件
@@ -57,7 +57,7 @@ PID 1791577  PPID 1791576  exe=/usr/bin/ipv4_addrconf
 - `/usr/bin/ipv4_addrconf` → `~/stop_sweep/quarantine/ipv4_addrconf.bin`
   md5 `a6a7adf8952e0d93cf7ff16d7e9e2ac5`,21,169,696 B,mtime Oct 20 09:36,ELF 64-bit static stripped;
   `strings` 见 `System.Text.Json` token reader / `CancellationToken` 等 ⇒ **.NET self-contained 单文件**;
-  fds 含多个 `memfd: (deleted)`,常驻 TLS 外连 `203.0.113.108:443`(AWS 新加坡)。
+  fds 含多个 `memfd: (deleted)`,常驻 TLS 外连 `198.51.100.108:443`(AWS 新加坡)。
 - `/root/.cache/.vgld-48aae1dc/`(watch.sh 5s 轮询 + watch.pid)→ `~/stop_sweep/quarantine/`
   watch.sh 逻辑:遍历 `/proc/*/exe` 找 `$CLIENT`,按 `/proc/<pid>/environ` 里有没有 `VGLD_ID=<id>`
   区分"自己人",掉了就 `cd $(dirname $CLIENT) && $CLIENT &` 拉起来。
@@ -68,7 +68,7 @@ PID 1791577  PPID 1791576  exe=/usr/bin/ipv4_addrconf
 ## 归因纪律(本役被纠正)
 
 第一轮报告我写了"这是植入体 / 不是你装的就是有人在这台 VPS 上留了东西",
-老板回:**「<IP-REDACTED> 是我在另外一台服务器 ssh 连接」**。
+老板回:**「198.51.100.166 是我在另外一台服务器 ssh 连接」**。
 
 => 同网段(`/24`)、自有 fleet 的 IP,**先按老板自己的部署机处理**;
 报告只写客观事实"<IP> 在 <时刻> 用 root 密码登录并把进程拉起",

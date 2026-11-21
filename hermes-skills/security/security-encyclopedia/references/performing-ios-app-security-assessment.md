@@ -69,7 +69,7 @@ frida-ps -U
 frida -U -f com.target.app --no-pause
 
 # For non-jailbroken device: patch IPA with Frida Gadget
-objection patchipa --source target.ipa --codesign-signature "Apple Development: <EMAIL-REDACTED>"
+objection patchipa --source target.ipa --codesign-signature "Apple Development: tester@example.com"
 
 # Install patched IPA
 ideviceinstaller -i target-patched.ipa

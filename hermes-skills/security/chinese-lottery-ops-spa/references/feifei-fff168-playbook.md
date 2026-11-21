@@ -1,6 +1,6 @@
 # Playbook · 菲菲/fff168 计划室运营 SPA
 
-**Target sample:** `http://202.95.8.69/` · 证书 SAN `fff168.cc`,`qqq168.cc`,`www.*`  
+**Target sample:** `http://203.0.113.69/` · 证书 SAN `fff168.cc`,`qqq168.cc`,`www.*`  
 **Title:** 菲菲团队 · 运营版  
 **Date:** 2026-09-24  
 **Stack:** nginx · PHP/8.1.29 · 单页内联 JS · MySQL · CF 前置可选
@@ -32,7 +32,7 @@ DEV=$(python3 -c 'import uuid;print(uuid.uuid4().hex)')
 curl -sk -c $JAR -b $JAR -X POST http://IP/api/auth/register.php \
   -H "Content-Type: application/json" \
   -H "X-CSRF-Token: $CSRF" -H "X-FF-Device-ID: $DEV" \
-  --data-binary '{"username":"zz1","password":"Test@123456","phone":"<PHONE-REDACTED>"}'
+  --data-binary '{"username":"zz1","password":"Test@123456","phone":"13900000000"}'
 # 窗口期: ok=true role=member membership_active +30d
 # 后期同 IP: REGISTRATION_VERIFICATION_UNAVAILABLE | TOO_FREQUENT
 ```

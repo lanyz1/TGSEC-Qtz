@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/hunt-rce/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/hunt-rce/SKILL.md on 2026-10-21 -->
+
 ---
 name: hunt-rce
 description: "Hunting skill for rce vulnerabilities. Built from 67 public bug bounty reports. Use when hunting rce on any target."
@@ -9,6 +11,9 @@ license: MIT
 category: redteam
 tags: [rce, hunt, redteam]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/hunt-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-rce/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-rce/…')`，不要相对 `references/legacy/` 解析。
 
@@ -516,3 +521,22 @@ All 3 tests verify the skill is properly structured and ready for use.
 - **`hunt-aspnet`** — ASP.NET ViewState deserialization is a giant RCE class behind a known `__VIEWSTATE` parameter. Chain primitive: machineKey recovery (or leaked `<machineKey>` from `web.config` disclosure) → `ysoserial.net -p ViewState -g TypeConfuseDelegate` → RCE as `IIS APPPOOL\<name>`.
 - **`security-arsenal`** — Reach for the deserialization payload tree (ysoserial Java gadget chains, ysoserial.net for .NET ViewState/BinaryFormatter, Python pickle `__reduce__`, Ruby Marshal, PHP `phar://` metadata, Node `node-serialize` IIFE) the moment you have a sink that accepts serialized bytes.
 - **`triage-validation`** — Apply the Pre-Severity Gate before claiming Critical. A "blind RCE" that turns out to be file-write-only with no execution path is not RCE; a sandboxed eval that can't reach `os` is at best Medium SSTI. Prove `whoami`/OOB DNS callback with a unique marker before writing the report.
+
+## 壳层新增（2026-11-21 同步）
+
+> 完整原文（含完整 CVE 表 / 变体矩阵 / 命令全集）：`skill_view(name='hunt-rce', file_path='references/full.md')`
+<!-- split-index -->
+## Section index
+- [When to Use](references/split-01-when-to-use.md)
+- [Crown Jewel Targets](references/split-02-crown-jewel-targets.md)
+- [Attack Surface Signals](references/split-03-attack-surface-signals.md)
+- [Step-by-Step Hunting Methodology](references/split-04-step-by-step-hunting-methodology.md)
+- [Payload & Detection Patterns](references/split-05-payload-detection-patterns.md)
+- [Common Root Causes](references/split-06-common-root-causes.md)
+- [Bypass Techniques](references/split-07-bypass-techniques.md)
+- [Gate 0 Validation](references/split-08-gate-0-validation.md)
+- [Real Impact Examples](references/split-09-real-impact-examples.md)
+- [Chains & Compositions (Senior Hunting)](references/split-10-chains-compositions-senior-hunting.md)
+- [Verification](references/split-11-verification.md)
+- [Pitfalls](references/split-12-pitfalls.md)
+- [Related Skills & Chains](references/split-13-related-skills-chains.md)

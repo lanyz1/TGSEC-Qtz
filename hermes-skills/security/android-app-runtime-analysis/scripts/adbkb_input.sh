@@ -2,7 +2,7 @@
 # ADBKeyboard 文本输入封装 —— 给 Flutter/自绘 UI 输入文字的唯一可靠方式
 # 用法:
 #   bash adbkb_input.sh install [apk路径]
-#   bash adbkb_input.sh type "<PHONE-REDACTED>"          # 当前已聚焦的输入框
+#   bash adbkb_input.sh type "13379701960"          # 当前已聚焦的输入框
 #   bash adbkb_input.sh tap-type 540 1034 "779"     # 先点坐标聚焦再输入
 #
 # 背景: `adb shell input text` / `input keyevent` / 界面"粘贴"按钮 / 宿主剪贴板同步

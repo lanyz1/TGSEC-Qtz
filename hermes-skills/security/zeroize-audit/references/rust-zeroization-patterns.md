@@ -76,7 +76,7 @@ impl Zeroize for ManualZeroizeToken {
 }
 
 fn example() {
-    let token = <REDACTED> { bytes: vec![0x42; 32] };
+    let token = ManualZeroizeToken { bytes: vec![0x42; 32] };
     // token drops here — zeroize() is NEVER called
 }
 ```
@@ -195,7 +195,7 @@ type RawBytes = Vec<u8>;  // type alias — does NOT implement ZeroizeOnDrop
 
 pub struct ApiSecret {
     secret: Vec<u8>,
-    token: <REDACTED>,
+    token: RawBytes,
 }
 
 // BAD: From<RawBytes> converts secret into a plain Vec with no zeroing

@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/padbuster-padding-oracle/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/padbuster-padding-oracle/SKILL.md on 2026-10-21 -->
+
 ---
 name: padbuster-padding-oracle
 description: 使用 PadBuster 进行 Padding Oracle 攻击。当发现 Web 应用使用 CBC 模式加密且存在 Padding Oracle 漏洞时使用。PadBuster 可自动解密密文和伪造任意明文对应的合法密文…
@@ -7,6 +9,9 @@ metadata:
   tags: "padbuster,padding oracle,CBC,加密,解密,Cookie伪造,AES,DES,密文,token"
   category: "tool"
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/padbuster-padding-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/padbuster-padding-oracle/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/padbuster-padding-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/padbuster-padding-oracle/…')`，不要相对 `references/legacy/` 解析。
 
@@ -24,7 +29,7 @@ Padding Oracle 漏洞出现在使用 CBC 模式块加密（AES-CBC/DES-CBC）的
 
 ```bash
 # 解密 URL 参数中的密文（Base64 编码，AES-128）
-padbuster "http://target/api?token=<REDACTED>" "ENCRYPTED_VALUE" 16 -encoding 0
+padbuster "http://target/api?token=ENCRYPTED_VALUE" "ENCRYPTED_VALUE" 16 -encoding 0
 
 # 解密 Cookie 中的密文
 padbuster "http://target/" "BASE64_CIPHER" 16 \

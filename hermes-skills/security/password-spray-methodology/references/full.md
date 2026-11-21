@@ -170,6 +170,7 @@ The Smart Lockout math guarantee (1 < 10) doubles as an active-attacker detector
 | **curl** | Manual spray probes, lockout tests | `curl --max-time 30 --connect-timeout 10 -sk -u "user:pass" https://TARGET/endpoint` |
 | **Python** | Custom spray script with state file + JSON parsing | See `m365-entra-attack` for ROPC template |
 | **MailSniper** | Post-compromise GAL extraction from OWA | Amplifies spray list after first valid cred |
+| **legba** | Rust 单二进制多协议喷扫（HTTP basic/form、SMB、SSH、RDP、FTP、LDAP、MSSQL…），插件式；带 YAML recipe、限速/抖动、会话续跑，另出 REST API 与 MCP server（可直接被 agent 调用） | `legba http.basic --username admin --password words.txt --target https://T/`；插件名单 `legba --list-plugins` |
 | **hydra** | HTTP form spray (legacy — prefer Burp Intruder) | `hydra -L users.txt -P passwords.txt http-post-form` |
 
 ---

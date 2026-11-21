@@ -2144,7 +2144,7 @@ void handle_client(SOCKET client_sock) {
     // plain "char buffer[128]" local will be ABOVE a "handler_t handler"
     // local - overflow goes UP toward the cookie, AWAY from handler.
     //
-    // But /GS cannot reorder struct members (C standard §6.7.2.1 guarantees
+    // But /GS cannot reorder struct members (C standard §203.0.113.1 guarantees
     // order). In struct request, 'data' is at offset 0 and 'handler' is at
     // offset 128. Overflow of data[128] goes directly into handler.
     //
@@ -5061,7 +5061,7 @@ is a Write-What-Where primitive (no stack corruption needed).
 
 ### Key Takeaways
 
-1. **Stack cookies are bypassable through multiple vectors**: Information leaks (format string -> cookie recovery), struct-based function pointer overwrites (C standard §6.7.2.1 guarantees member order, `/GS` does NOT reorder struct internals), exception-based bypasses (cookie checked at `ret`, not at exception), and Write-What-Where primitives (target globals, never touch the cookie)
+1. **Stack cookies are bypassable through multiple vectors**: Information leaks (format string -> cookie recovery), struct-based function pointer overwrites (C standard §203.0.113.1 guarantees member order, `/GS` does NOT reorder struct internals), exception-based bypasses (cookie checked at `ret`, not at exception), and Write-What-Where primitives (target globals, never touch the cookie)
 2. **`/GS` variable reordering has a critical blind spot**: While `/GS` moves arrays to higher stack addresses (next to the cookie), it cannot reorder **struct members** — the C standard requires preserved declaration order. Placing a buffer and function pointer in the same struct creates an exploitable layout that `/GS` cannot fix
 3. **CET shadow stacks completely block return address hijacking**: Not "makes it harder" — **impossible**. The shadow stack is a hardware-protected copy of return addresses. Every `RET` compares both copies; mismatch -> `#CP` exception -> kernel kills the process via `__fastfail` -> exit code `0x80000003` (STATUS_BREAKPOINT). No user-mode recovery. This is why data-only and indirect `CALL` attacks are the modern approach
 4. **CFG is coarse-grained — proven empirically**: MSVC CFG (`/guard:cf`) checks "is the target ANY valid function entry point?" — NOT "should THIS call site call THAT function." We proved this: redirecting `safe_handler` -> `dangerous_handler` passes CFG because `dangerous_handler` is a valid function. Only `dangerous_handler+4` (mid-function) is blocked with `0x80000003`. Fine-grained CFI (Clang `-fsanitize=cfi`) validates type signatures and would block this
@@ -9316,7 +9316,7 @@ Get-CimInstance Win32_Processor | Select-Object Name
 
 # Check if enabled (via CR4 register bit 20)
 # In kernel debugger:
-windbg -k net:port=50000,key=1.2.3.4
+windbg -k net:port=50000,key=192.0.2.4
 
 r cr4
 # If bit 20 (0x100000) is set -> SMEP enabled
@@ -10359,7 +10359,7 @@ if os.name != "nt":
                       SeIncreaseWorkingSetPrivilege (disabled)
 
   SYSTEM PID:         4
-  SYSTEM Token:       <REDACTED> kernel read primitive]
+  SYSTEM Token:       [requires kernel read primitive]
 
   Phase 2: Attack Simulation
   ──────────────────────────
@@ -10371,14 +10371,14 @@ if os.name != "nt":
 
   With VBS + KDP (if token is KDP-protected):
     1. Same kernel R/W primitive
-    2. Read SYSTEM Token: <REDACTED> (VBS allows reads from VTL 0)
+    2. Read SYSTEM Token: succeeds (VBS allows reads from VTL 0)
     3. Attempt overwrite: BLOCKED by hypervisor
     4. Result: BSOD (KDP violation) -
 
   With VBS but WITHOUT KDP on Token:
     1. Same kernel R/W primitive
-    2. Read SYSTEM Token: <REDACTED>
-    3. Overwrite current Token: <REDACTED> (Token not KDP-registered!)
+    2. Read SYSTEM Token: succeeds
+    3. Overwrite current Token: SUCCEEDS (Token not KDP-registered!)
     4. Result: Current process is SYSTEM +
     This is exactly what CVE-2024-21338 exploited!
 """)
@@ -10792,7 +10792,7 @@ def main():
     local_check()
 
     if args.target and args.user and args.password:
-        <REDACTED>, args.user, args.password)
+        remote_check(args.target, args.user, args.password)
 
 if __name__ == "__main__":
     main()
@@ -13792,7 +13792,7 @@ bcdedit /debug on
 bcdedit /dbgsettings net hostip:192.168.1.100 port:50000
 
 # Connect WinDbg
-windbg -k net:port=50000,key=1.2.3.4
+windbg -k net:port=50000,key=192.0.2.4
 
 # In WinDbg:
 .symfix

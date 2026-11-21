@@ -89,7 +89,7 @@
 | 接口对 IP / 手机号 / 设备做单位时间频率限制 | 否则被短信轰炸 | 用 Burp Repeater 连发 100 次同一手机号请求，看是否仍每条都发 |
 | 高并发下不能绕过频率限制 | 简单计数器有竞态 | 用 Burp Turbo Intruder `concurrentConnections=30` 同时发，看是否突破限频（8.逻辑漏洞.pdf page_00016） |
 | 不依赖 Cookie / JSESSIONID 来记"已发送" | 删 cookie 即重置 | 抓包删 Cookie 后 replay 看是否能再次成功 |
-| 手机号字段严格 trim + 长度校验 | `<PHONE-REDACTED> ` (尾部空格)、`+86`、`/r/n` 等可绕过 | 提交 `phone=<PHONE-REDACTED> `、`phone=8613888888888`、`phone=<PHONE-REDACTED>\r\n` 测试 |
+| 手机号字段严格 trim + 长度校验 | `13888888888 ` (尾部空格)、`+86`、`/r/n` 等可绕过 | 提交 `phone=13888888888 `、`phone=8613888888888`、`phone=13888888888\r\n` 测试 |
 | 拒绝超长手机号被网关自动截断 | `138888888889` 12 位被截前 11 位仍发出 | 抓包提交 12 位号码，看是否仍下发短信 |
 | 验证码不可在响应里 echo | 8.逻辑漏洞.pdf page_00020 | 搜索响应体里是否包含与短信一致的数字 |
 | 同一验证码不可多次使用 | 否则可重放 | 输入正确码，重复 submit N 次看是否成功 |
@@ -241,7 +241,7 @@
 | Item | why | verify |
 |---|---|---|
 | 跳转参数走白名单或仅 path | 否则任意 URL 跳转钓鱼 | `?url=https://evil.com` 看是否跳转 |
-| 校验需覆盖编码绕过 | `?`、`@`、`/`、`#`、子域名、畸形 URL、IP 直连等多种手法（逻辑漏洞checklist.pdf page_00015） | 提交 `https://<EMAIL-REDACTED>`、`https://target.com.evil.com`、`https://evil.com/?target.com`、`https://evil.com#target.com`、`https://[::1]/`、`https://0x7f000001/` |
+| 校验需覆盖编码绕过 | `?`、`@`、`/`、`#`、子域名、畸形 URL、IP 直连等多种手法（逻辑漏洞checklist.pdf page_00015） | 提交 `https://target.com@evil.com`、`https://target.com.evil.com`、`https://evil.com/?target.com`、`https://evil.com#target.com`、`https://[::1]/`、`https://0x7f000001/` |
 | OAuth 回调地址绑定到客户端而非用户输入 | 否则任意回调可拿 token | 改 `redirect_uri=evil.com` 看是否颁发 |
 | Webhook 回调签名 + 时间戳 + IP 白名单 | 否则可伪造支付/订阅事件 | 本地伪造回调直接 POST 给 `/webhook/*` |
 | 第三方账户接口未授权 | 逻辑漏洞checklist.pdf page_00007 第三方系统未授权 | 删 cookie 访问 /third/api/* |

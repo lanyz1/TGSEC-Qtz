@@ -35,7 +35,7 @@ def list_keys(base, prefix):
         nxt = root.find(NS + 'NextContinuationToken')
         if nxt is None:
             break
-        token = <REDACTED>
+        token = nxt.text
     return keys
 
 

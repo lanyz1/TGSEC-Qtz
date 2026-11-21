@@ -163,7 +163,7 @@ fly -t target get-pipeline -p PIPELINE_NAME -j | \
 
 # 过滤 Git 类型 Resource
 fly -t target get-pipeline -p PIPELINE_NAME -j | \
-  jq '.resources[] | select(.type=="git") | {name: .name, uri: .source.uri, private_key: <REDACTED>, username: .source.username, password: .source.password}'
+  jq '.resources[] | select(.type=="git") | {name: .name, uri: .source.uri, private_key: .source.private_key, username: .source.username, password: .source.password}'
 
 # 过滤 S3 类型 Resource
 fly -t target get-pipeline -p PIPELINE_NAME -j | \

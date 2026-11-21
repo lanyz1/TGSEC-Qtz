@@ -36,7 +36,7 @@ csv.field_size_limit(10 ** 9)
 RE_MOBILE = re.compile(r'1[3-9][0-9]{9}')
 RE_FULL = re.compile(r'^1[3-9][0-9]{9}$')
 RE_MASK = re.compile(r'^1(\d{2})\*+(\d{2,4})$')      # 159*****820 / 136****7200
-RE_WAYBILL_PREFIX = re.compile(r'[A-Z]{2,8}$')       # ★JDVE<PHONE-REDACTED> ⇒ 京东运单号, 必剔
+RE_WAYBILL_PREFIX = re.compile(r'[A-Z]{2,8}$')       # ★JDVE13001042417 ⇒ 京东运单号, 必剔
 
 
 def load_pool(path):

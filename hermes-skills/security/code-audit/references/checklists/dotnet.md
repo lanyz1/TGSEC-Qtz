@@ -121,7 +121,7 @@
 
 **易漏场景**:
 - `HttpClient.GetAsync(userUrl)` 无白名单限制
-- URL 白名单基于 `Uri.Host` 字符串比较，`http://<EMAIL-REDACTED>` 绕过
+- URL 白名单基于 `Uri.Host` 字符串比较，`http://evil.com@allowed.com` 绕过
 - 仅校验非 `127.0.0.1`，遗漏 `169.254.169.254`（云元数据）/ `0.0.0.0` / IPv6 `::1`
 - `WebClient.DownloadFile` 跟随 302 重定向到内网地址
 

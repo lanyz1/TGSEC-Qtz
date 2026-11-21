@@ -59,7 +59,7 @@ cd opencti-docker
 
 # Generate required secrets (UUID v4 for tokens, base64 for app secret)
 cat > .env <<EOF
-OPENCTI_ADMIN_EMAIL=<EMAIL-REDACTED>
+OPENCTI_ADMIN_EMAIL=admin@opencti.local
 OPENCTI_ADMIN_PASSWORD=$(openssl rand -hex 16)
 OPENCTI_ADMIN_TOKEN=$(cat /proc/sys/kernel/random/uuid)
 OPENCTI_BASE_URL=http://localhost:8080

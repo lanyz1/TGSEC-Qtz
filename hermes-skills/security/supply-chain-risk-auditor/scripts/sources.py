@@ -517,7 +517,7 @@ def github_repo(http: Http, repo_id: str, token: str | None) -> dict:
         raise RepoIdentifierError(f"cannot parse owner/repo from {repo_id}")
     headers = {"Accept": "application/vnd.github+json"}
     if token:
-        <REDACTED>"Authorization"] = f"Bearer {token}"
+        headers["Authorization"] = f"Bearer {token}"
     doc = http.get_json(f"https://api.github.com/repos/{owner_repo}", headers=headers)
     return {
         "owner_repo": owner_repo,

@@ -230,7 +230,7 @@ Generate compliance report:
 GDPR COMPLIANCE ASSESSMENT REPORT
 ===================================
 Organization: XYZ Corp | Assessment Date: 2026-08-24
-Assessor: Jane Smith, CIPP/E | DPO: <EMAIL-REDACTED>
+Assessor: Jane Smith, CIPP/E | DPO: dpo@xyzcorp.com
 
 EXECUTIVE SUMMARY
 ━━━━━━━━━━━━━━━━━

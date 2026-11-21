@@ -44,7 +44,7 @@ class EntraOAuthAuditor:
     def __init__(self, tenant_id, client_id, client_secret):
         self.tenant_id = tenant_id
         self.base_url = "https://graph.microsoft.com/v1.0"
-        self.token = <REDACTED>, client_secret)
+        self.token = self._get_token(client_id, client_secret)
         self.headers = {"Authorization": f"Bearer {self.token}"}
 
     def _get_token(self, client_id, client_secret):

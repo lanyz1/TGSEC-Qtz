@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/hunt-mass-assignment/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/hunt-mass-assignment/SKILL.md on 2026-10-21 -->
+
 ---
 name: hunt-mass-assignment
 description: Hunt mass assignment via sensitive field injection and ORM framework exploitation.
@@ -15,6 +17,9 @@ related_skills:
   - hunt-idor
   - hunt-write-gap
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/hunt-mass-assignment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-mass-assignment/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-mass-assignment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-mass-assignment/…')`，不要相对 `references/legacy/` 解析。
 
@@ -110,7 +115,7 @@ requests.patch("https://target.com/api/profile/", json={
 
 # Laravel Eloquent — forceFill bypass
 requests.post("https://target.com/api/users", json={
-    "name": "test", "email": "<EMAIL-REDACTED>",
+    "name": "test", "email": "test@test.com",
     "is_admin": 1, "role": "admin"
 })
 

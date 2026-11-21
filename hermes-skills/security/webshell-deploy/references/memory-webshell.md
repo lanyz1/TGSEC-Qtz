@@ -1,5 +1,7 @@
 # Java 内存马（Memory Webshell）
 
+> 工具选型/探测马/MCP 驱动/防守方三判据 → 见 `security/java-memshell-toolchain/SKILL.md`（2026-10 增量）。本页是手写反射注册的教科书版。
+
 内存马不写入文件，完全驻留在 JVM 内存中，重启后消失。适用于文件系统受监控或无写权限的场景。
 
 ## Table of Contents

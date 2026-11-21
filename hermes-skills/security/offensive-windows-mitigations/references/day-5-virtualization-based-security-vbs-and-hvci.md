@@ -644,7 +644,7 @@ Get-CimInstance Win32_Processor | Select-Object Name
 
 # Check if enabled (via CR4 register bit 20)
 # In kernel debugger:
-windbg -k net:port=50000,key=1.2.3.4
+windbg -k net:port=50000,key=192.0.2.4
 
 r cr4
 # If bit 20 (0x100000) is set -> SMEP enabled
@@ -1687,7 +1687,7 @@ if os.name != "nt":
                       SeIncreaseWorkingSetPrivilege (disabled)
 
   SYSTEM PID:         4
-  SYSTEM Token:       <REDACTED> kernel read primitive]
+  SYSTEM Token:       [requires kernel read primitive]
 
   Phase 2: Attack Simulation
   ──────────────────────────
@@ -1699,14 +1699,14 @@ if os.name != "nt":
 
   With VBS + KDP (if token is KDP-protected):
     1. Same kernel R/W primitive
-    2. Read SYSTEM Token: <REDACTED> (VBS allows reads from VTL 0)
+    2. Read SYSTEM Token: succeeds (VBS allows reads from VTL 0)
     3. Attempt overwrite: BLOCKED by hypervisor
     4. Result: BSOD (KDP violation) -
 
   With VBS but WITHOUT KDP on Token:
     1. Same kernel R/W primitive
-    2. Read SYSTEM Token: <REDACTED>
-    3. Overwrite current Token: <REDACTED> (Token not KDP-registered!)
+    2. Read SYSTEM Token: succeeds
+    3. Overwrite current Token: SUCCEEDS (Token not KDP-registered!)
     4. Result: Current process is SYSTEM +
     This is exactly what CVE-2024-21338 exploited!
 """)
@@ -2120,7 +2120,7 @@ def main():
     local_check()
 
     if args.target and args.user and args.password:
-        <REDACTED>, args.user, args.password)
+        remote_check(args.target, args.user, args.password)
 
 if __name__ == "__main__":
     main()

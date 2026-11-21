@@ -233,7 +233,7 @@ $sureBackupJob = Get-VSBJob -Name "Tier1-RestoreTest"
 # Verify last restore test completed successfully
 $lastSession = Get-VSBSession -Job $sureBackupJob -Last
 if ($lastSession.Result -ne "Success") {
-    Send-MailMessage -To "<EMAIL-REDACTED>" `
+    Send-MailMessage -To "backup-team@company.com" `
         -Subject "ALERT: SureBackup verification failed" `
         -Body "Tier 1 restore test failed. Last result: $($lastSession.Result)" `
         -SmtpServer "smtp.company.com"

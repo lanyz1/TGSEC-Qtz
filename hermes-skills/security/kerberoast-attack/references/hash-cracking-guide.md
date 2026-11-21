@@ -589,12 +589,12 @@ hashcat -m 18200 asrep.txt -a 0 cracked_passwords.txt -r best64.rule -O -w 3
 # hashcat brain server（中心化去重）
 # Server:
 hashcat --brain-server --brain-host=0.0.0.0 --brain-port=13743 \
-  --brain-password=<REDACTED>
+  --brain-password=SecretBrainPass
 
 # Client (多台):
 hashcat -m 13100 h.txt wordlist.txt -O -w 3 \
   --brain-client --brain-host=SERVER_IP --brain-port=13743 \
-  --brain-password=<REDACTED>
+  --brain-password=SecretBrainPass
 
 # 手动分片（无 brain server 时）
 # 机器 1:

@@ -123,7 +123,7 @@ Proofpoint Email Protection is a cloud-native secure email gateway (SEG) that ac
 
 ### Step 3: Deploy Email Authentication
 - Configure DKIM signing through Proofpoint for outbound messages
-- Set DMARC policy to monitor mode initially: `v=DMARC1; p=none; rua=mailto:<EMAIL-REDACTED>`
+- Set DMARC policy to monitor mode initially: `v=DMARC1; p=none; rua=mailto:dmarc@company.com`
 - Enable inbound DMARC enforcement to reject spoofed messages
 - Configure anti-spoofing rules for executive impersonation protection
 

@@ -34,7 +34,7 @@ Domain-based Message Authentication, Reporting and Conformance (DMARC) is the co
 
 ### DMARC Record Anatomy
 ```
-v=DMARC1; p=quarantine; pct=25; rua=mailto:<EMAIL-REDACTED>; ruf=mailto:<EMAIL-REDACTED>; adkim=r; aspf=r; fo=1
+v=DMARC1; p=quarantine; pct=25; rua=mailto:dmarc-agg@company.com; ruf=mailto:dmarc-forensic@company.com; adkim=r; aspf=r; fo=1
 ```
 - **p**: Policy for organizational domain
 - **sp**: Policy for subdomains
@@ -67,7 +67,7 @@ v=DMARC1; p=quarantine; pct=25; rua=mailto:<EMAIL-REDACTED>; ruf=mailto:<EMAIL-R
 - Test with MX Toolbox or dmarcian SPF/DKIM validators
 
 ### Step 3: Deploy DMARC in Monitoring Mode (Week 4-6)
-- Publish initial DMARC record: `v=DMARC1; p=none; rua=mailto:<EMAIL-REDACTED>; fo=1`
+- Publish initial DMARC record: `v=DMARC1; p=none; rua=mailto:dmarc@company.com; fo=1`
 - Wait 1-2 weeks to collect representative aggregate reports
 - Analyze reports to identify unauthorized senders and alignment failures
 - Fix SPF/DKIM for all legitimate sources showing failures

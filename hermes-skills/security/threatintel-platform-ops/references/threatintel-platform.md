@@ -22,7 +22,7 @@ git clone https://github.com/MISP/misp-docker && cd misp-docker
 cp template.env .env          # 仓库根目录实测存在 template.env 与 docker-compose.yml
 docker compose pull           # 用官方预构建镜像，不必 build
 docker compose up  -d
-# 默认入口 http://localhost  <EMAIL-REDACTED> / admin   ← 首次登录后立刻改
+# 默认入口 http://localhost  admin@admin.test / admin   ← 首次登录后立刻改
 ```
 
 - `.env` 关键项（官方 README 实测列出）：`MYSQL_HOST/USER/PASSWORD/DATABASE`（密码必须是字母数字，含特殊字符要改 config 文件）、`MISP_MODULES_FQDN=http://misp-modules`、`SMTP_PORT`、`NUM_WORKERS_*`。
@@ -30,7 +30,7 @@ docker compose up  -d
 - 同类仓库别混用：`MISP/misp-docker`（394★，master，官方 production ready，MISP 与 misp-modules 拆两个镜像）；`harvard-itsecurity/docker-misp`（174★，活跃社区版）。**未验证**：网上流传的手写 `docker run misp/misp-docker ...` 组合，本机只核对了仓库文件存在性与 README 命令，未实际起容器。
 - REST 鉴权：`Authorization: <API_KEY>`（MISP 惯例，本机未连服务器复测）；共享前先建 sharing group 并定 TLP。
 
-## 2. PyMISP 真实用法【实测：2.5.34.4 安装 + 方法签名 + 离线对象构造】
+## 2. PyMISP 真实用法【实测：198.51.100.4 安装 + 方法签名 + 离线对象构造】
 
 ```python
 from pymisp import PyMISP, MISPEvent, MISPAttribute, MISPObject
@@ -39,7 +39,7 @@ misp = PyMISP('https://misp.local', 'API_KEY', ssl=False)   # ssl 参数实测�
 # 建 event + 属性：必须用 MISPEvent().add_attribute(type, value, **kwargs)
 e = MISPEvent()
 e.info = 'IR-2026-001 C2 IOC'; e.distribution = 0; e.threat_level_id = 2
-e.add_attribute('ip-dst', '185.220.101.50', to_ids=True, comment='C2')   # 实测返回 MISPAttribute
+e.add_attribute('ip-dst', '203.0.113.50', to_ids=True, comment='C2')   # 实测返回 MISPAttribute
 e.add_attribute('domain', 'evil.example.com')
 e.add_tag('tlp:amber')                     # 实测返回 MISPTag
 e = misp.add_event(e)                      # 在线时返回带 id/uuid 的事件
@@ -55,16 +55,16 @@ o = MISPObject('file'); o.add_attribute('filename', 'x.exe')   # 实测可构造
 批量导入与 galaxy【均为实测存在的方法；在线行为未复测】：
 
 ```python
-misp.freetext(e, '1.2.3.4 evil.example.com', adhereToWarninglists=True)  # 自由文本抽 IOC，warninglist 挡公共域名
+misp.freetext(e, '192.0.2.4 evil.example.com', adhereToWarninglists=True)  # 自由文本抽 IOC，warninglist 挡公共域名
 misp.upload_stix(e, open('bundle.json', 'rb'))                            # STIX 导入
 misp.feeds(); misp.enable_feed(fid); misp.fetch_feed(fid); misp.fetch_all_feeds()
 misp.load_default_feeds()          # 首装灌默认 feed，量大，注意配额
 misp.tag(e, 'misp-galaxy:mitre-attack-pattern="Command and Scripting Interpreter - T1059"')
 cid = misp.search_galaxy_clusters(...)          # 先查 cluster id，别硬编码名称（misp-galaxy 会变）
 misp.attach_galaxy_cluster(e, cid, local=False) # 签名实测：attach_galaxy_cluster(misp_entity, galaxy_cluster, local=False)
-misp.search(controller='attributes', value='185.220.101.50', type_attribute='ip-dst', to_ids=True, pythonify=True)
+misp.search(controller='attributes', value='203.0.113.50', type_attribute='ip-dst', to_ids=True, pythonify=True)
 misp.search(controller='events', tags=['tlp:amber'], published=True)
-misp.attribute_exists('ip-dst', '1.2.3.4'); misp.publish(e); misp.add_sighting(sighting)
+misp.attribute_exists('ip-dst', '192.0.2.4'); misp.publish(e); misp.add_sighting(sighting)
 ```
 
 ## 3. TAXII 2.1 采集【实测：MITRE ATT&CK 公共源全链路跑通】
@@ -96,7 +96,7 @@ Pitfalls【实测】：① 必须带 `Accept: application/taxii+json;version=2.1
 
 ```python
 from stix2 import Indicator, Malware, Bundle, parse
-ind = Indicator(name='C2 IP', pattern="[ipv4-addr:value = '185.220.101.50']", pattern_type='stix',
+ind = Indicator(name='C2 IP', pattern="[ipv4-addr:value = '203.0.113.50']", pattern_type='stix',
                 valid_from='2026-09-01T00:00:00Z', labels=['malicious-activity'],
                 indicator_types=['malicious-activity'])
 raw  = Bundle(objects=[ind, Malware(name='Emotet', is_family=True)]).serialize(pretty=True)
@@ -165,10 +165,10 @@ def norm(t, v):
     if t == 'sha256': v = v.lower()
     return (t, v)
 seen = set(); out = []
-for t, val in [('ip','185.220.101.50'), ('ip','185.220.101.50'), ('domain','Evil.Example.com.')]:
+for t, val in [('ip','203.0.113.50'), ('ip','203.0.113.50'), ('domain','Evil.Example.com.')]:
     k = norm(t, val)
     if k not in seen: seen.add(k); out.append(k)
-print(out)   # [('ip','185.220.101.50'), ('domain','evil.example.com')]
+print(out)   # [('ip','203.0.113.50'), ('domain','evil.example.com')]
 ```
 
 ## 7. APT 归因方法与真实数据源 API
@@ -184,7 +184,7 @@ print(out)   # [('ip','185.220.101.50'), ('domain','evil.example.com')]
 ```bash
 # VirusTotal v3（端点与 header 名实测：无 key → 401「X-Apikey header is missing」）
 curl -s -H "x-apikey: $VT_KEY" https://www.virustotal.com/api/v3/files/<sha256>
-curl -s -H "x-apikey: $VT_KEY" https://www.virustotal.com/api/v3/ip_addresses/185.220.101.50
+curl -s -H "x-apikey: $VT_KEY" https://www.virustotal.com/api/v3/ip_addresses/203.0.113.50
 curl -s -H "x-apikey: $VT_KEY" https://www.virustotal.com/api/v3/domains/evil.example.com
 # MITRE ATT&CK：TAXII 2.1（见 §3）或 https://github.com/mitre-attack/attack-stix-data
 # Malpedia（恶意软件家族关联）：https://malpedia.caad.fkie.fraunhofer.de/  —— API 细节【未验证】

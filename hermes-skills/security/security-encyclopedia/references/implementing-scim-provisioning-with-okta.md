@@ -171,7 +171,7 @@ def list_users():
     filter_param = request.args.get("filter", "")
     start_index = int(request.args.get("startIndex", 1))
     count = int(request.args.get("count", 100))
-    # Parse filter: userName eq "<EMAIL-REDACTED>"
+    # Parse filter: userName eq "john@example.com"
     # Query database with filter
     return jsonify({
         "schemas": ["urn:ietf:params:scim:api:messages:2.0:ListResponse"],

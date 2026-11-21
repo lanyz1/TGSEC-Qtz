@@ -1033,7 +1033,7 @@ If you have a registrant email, search "every domain registered by this email":
 ```bash
 # DomainTools (paid)
 curl -sk -H "X-API-Username: ..." -H "X-API-Key: ..." \
-  "https://api.domaintools.com/v1/reverse-whois/?terms=<EMAIL-REDACTED>"
+  "https://api.domaintools.com/v1/reverse-whois/?terms=admin@target.example"
 ```
 
 This finds adjacent corporate assets (subsidiary domains, brand variations, employee personal projects on corp email).
@@ -1098,7 +1098,7 @@ Each discovered tenancy is a separate attack surface (own credentials, own MFA p
 
 **Autodiscover-as-confirmation pattern:**
 
-`autodiscover.<domain>` resolving to Microsoft IP space (`40.96.0.0/13`, `52.96.0.0/14`, `13.107.0.0/16`) is **definitive proof** of M365 Exchange Online tenancy — even when MX records are obscured by Mimecast/Proofpoint/Barracuda inbound filtering. Probe:
+`autodiscover.<domain>` resolving to Microsoft IP space (`192.0.2.0/13`, `203.0.113.0/14`, `198.51.100.0/16`) is **definitive proof** of M365 Exchange Online tenancy — even when MX records are obscured by Mimecast/Proofpoint/Barracuda inbound filtering. Probe:
 
 ```powershell
 Resolve-DnsName "autodiscover.$D" -Type A | Select Name,IPAddress

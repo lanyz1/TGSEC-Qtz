@@ -74,7 +74,7 @@ Validate whether usernames exist via the GetCredentialType / autologon endpoints
 
 ```powershell
 # Supply a list of candidate UPNs to test existence
-Invoke-AADIntUserEnumerationAsOutsider -UserName "<EMAIL-REDACTED>"
+Invoke-AADIntUserEnumerationAsOutsider -UserName "user1@target.com"
 # Or pipe many:
 Get-Content .\users.txt | Invoke-AADIntUserEnumerationAsOutsider
 ```

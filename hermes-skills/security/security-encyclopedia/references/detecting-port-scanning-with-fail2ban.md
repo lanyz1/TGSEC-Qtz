@@ -47,8 +47,8 @@ maxretry = 5
 banaction = iptables-multiport
 banaction_allports = iptables-allports
 # Email notifications
-destemail = <EMAIL-REDACTED>
-sender = <EMAIL-REDACTED>
+destemail = security@example.com
+sender = fail2ban@example.com
 mta = sendmail
 action = %(action_mwl)s
 
@@ -272,7 +272,7 @@ SCRIPT
 chmod +x /usr/local/bin/fail2ban-report.sh
 
 # Schedule daily report
-echo "0 8 * * * root /usr/local/bin/fail2ban-report.sh | mail -s 'Fail2ban Report' <EMAIL-REDACTED>" | sudo tee /etc/cron.d/fail2ban-report
+echo "0 8 * * * root /usr/local/bin/fail2ban-report.sh | mail -s 'Fail2ban Report' security@example.com" | sudo tee /etc/cron.d/fail2ban-report
 
 # Persist iptables rules across reboots
 sudo apt install iptables-persistent
@@ -346,7 +346,7 @@ sudo netfilter-persistent save
 ### Top 5 Banned IPs
 | IP Address | Jail | Ban Count | First Seen | Last Seen |
 |------------|------|-----------|------------|-----------|
-| 45.33.32.156 | portscan | 12 | 00:15 | 23:47 |
+| 192.0.2.156 | portscan | 12 | 00:15 | 23:47 |
 | 198.51.100.23 | http-scan | 8 | 02:30 | 18:22 |
 | 203.0.113.100 | sshd | 6 | 05:12 | 21:33 |
 ```

@@ -29,7 +29,7 @@ IDOR（Insecure Direct Object Reference）是最常见的业务逻辑漏洞类�
 | **UUIDv1** | `?id=xxxxxxxx-xxxx-1xxx-...` | **时间戳+MAC可预测，反推创建时间**（见6.2）|
 | 顺序UUID/雪花ID | `?id=...` | 位结构分解，发现单调递增规律（见6.3）|
 | 文件名 | `?file=report.pdf` | 路径遍历+枚举文件名 |
-| 邮箱/手机号 | `?email=<EMAIL-REDACTED>` | 遍历/爆破邮箱 |
+| 邮箱/手机号 | `?email=user@x.com` | 遍历/爆破邮箱 |
 | 用户名 | `/profile/admin` | 用户名枚举 |
 | 订单号/流水号 | `?order=202401010001` | 订单号规则猜测（日期+序号）|
 | Hash ID | `?id=abc123xyz` | Hashids解码、salt爆破（见6.5）|
@@ -90,7 +90,7 @@ Cookie: session=user_a_session
 # JSON API
 POST /api/user/profile HTTP/1.1
 Cookie: session=user_a_session
-{"user_id": 2, "email": "<EMAIL-REDACTED>"}
+{"user_id": 2, "email": "attacker@evil.com"}
 ```
 
 ### 2.3 垂直越权测试
@@ -347,7 +347,7 @@ POST /reset-password?token=xxx&new_password=yyy
 # token可预测（时间戳/短随机）
 
 # 验证码：4位可枚举、未绑定手机、爆破
-POST /verify-code {"phone":"<PHONE-REDACTED>","code":"123456"}
+POST /verify-code {"phone":"13800138000","code":"123456"}
 ```
 
 ### 5.3 WebSocket IDOR
@@ -495,7 +495,7 @@ X-Workspace-ID: ws1 → ws2
 a.target.com → b.target.com（cookie可能不隔离）
 
 # JWT claim篡改（配合签名绕过）
-{"sub":"<EMAIL-REDACTED>","tenant":"competitor"}
+{"sub":"victim@corp.com","tenant":"competitor"}
 
 # 搜索/导出跨租户
 GET /api/search?q=*&tenant_id=other

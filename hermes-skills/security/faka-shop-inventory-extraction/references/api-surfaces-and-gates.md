@@ -29,7 +29,7 @@ Auth = `app_id` (user id) + `sign`. Sign = non-empty scalar fields except `sign`
 
 ## ACG 5.x — client crypto and endpoints
 
-- `Secret = <REDACTED> — computed client-side, sent as the `Secret` header.
+- `Secret = MD5(Date.now().toString())` — computed client-side, sent as the `Secret` header.
 - Request body: AES-CBC, key = iv = `Secret[:16]`, base64.
 - `Signature = md5(<sorted k=v joined by &> + "&key=***" + Secret)`.
 - **Responses AES-encrypted with the `Secret` response header** (fall back to the request secret).

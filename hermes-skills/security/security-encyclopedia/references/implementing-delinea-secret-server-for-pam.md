@@ -130,7 +130,7 @@ $creds = @{
     password = $env:SS_ADMIN_PASSWORD
     grant_type = "password"
 }
-$token = <REDACTED> "$baseUrl/oauth2/token" -Method POST -Body $creds).access_token
+$token = (Invoke-RestMethod "$baseUrl/oauth2/token" -Method POST -Body $creds).access_token
 $headers = @{ Authorization = "Bearer $token" }
 
 # Create folder structure for organizing secrets

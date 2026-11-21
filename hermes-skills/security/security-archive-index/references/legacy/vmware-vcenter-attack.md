@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/vmware-vcenter-attack/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/vmware-vcenter-attack/SKILL.md on 2026-10-21 -->
+
 ---
 name: vmware-vcenter-attack
 description: VMware vSphere / vCenter Server external attack matrix — version fingerprinting, the high-impact CVE chain (CVE-2021-21972 vRealize unauth file upload, CVE-2021-21985 vSAN plugin RCE, CVE-2022-22954 Workspace ONE SSTI, CVE-2023-20887 Aria RCE, CVE-2024-37085 ESXi AD bypass, CVE-2023-34048 vCenter DCERPC OOB write APT-exploited), default credentials, SSO configuration disclosure, vmdir LDAP enumeration, ESXi Open SLP RCE history. ONLY for vCenter / Workspace ONE / Aria instances exposed to the internet — internal-network vCenter is out of scope per the external-only boundary. Use when recon shows port 443 with vCenter banner, `/ui` redirect, `/websso/SAML2/Metadata`, or VMware product fingerprints.
@@ -9,6 +11,9 @@ license: MIT
 category: redteam
 tags: [vmware, vcenter, attack, redteam]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/vmware-vcenter-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/vmware-vcenter-attack/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/vmware-vcenter-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/vmware-vcenter-attack/…')`，不要相对 `references/legacy/` 解析。
 
@@ -118,14 +123,14 @@ Confirmed RCE requires the unique `$CANARY` reflected in-band plus `uid=` output
 
 | Product | Default user | Default password |
 |---|---|---|
-| vCenter 6.x | `<EMAIL-REDACTED>` | `<set-during-install>` |
+| vCenter 6.x | `administrator@vsphere.local` | `<set-during-install>` |
 | vCenter Appliance root | `root` | `vmware` (legacy) or `<set>` |
 | ESXi root | `root` | `<blank>` or `vmware` |
 | vCenter Server Appliance Mgmt (5480) | `root` | `<set-during-install>` |
 | Aria Operations | `admin` | `vmware` (legacy) |
 | Workspace ONE | `admin` | `<set>` |
 
-⚠ **Do not spray vCenter — `<EMAIL-REDACTED>` has VERY low lockout threshold** (often 3 attempts → 60s lockout, configurable to permanent). One attempt with high-confidence guess only. Use creds discovered in breach corpora.
+⚠ **Do not spray vCenter — `administrator@vsphere.local` has VERY low lockout threshold** (often 3 attempts → 60s lockout, configurable to permanent). One attempt with high-confidence guess only. Use creds discovered in breach corpora.
 
 ---
 
@@ -153,7 +158,7 @@ curl --max-time 30 --connect-timeout 10 -skI "https://$TARGET/mob"
 # 200 → MOB exposed → can browse VMs, hosts, datastores, sessions without credentials in some misconfigs
 
 # Auth'd MOB lets you walk the entire vSphere tree:
-curl --max-time 30 --connect-timeout 10 -sk -u '<EMAIL-REDACTED>:<pw>' "https://$TARGET/mob/?moid=ServiceInstance&doPath=content"
+curl --max-time 30 --connect-timeout 10 -sk -u 'administrator@vsphere.local:<pw>' "https://$TARGET/mob/?moid=ServiceInstance&doPath=content"
 ```
 
 ---
@@ -162,7 +167,7 @@ curl --max-time 30 --connect-timeout 10 -sk -u '<EMAIL-REDACTED>:<pw>' "https://
 
 ```bash
 # Get session token
-curl --max-time 30 --connect-timeout 10 -sk -X POST -u '<EMAIL-REDACTED>:<pw>' "https://$TARGET/api/session"
+curl --max-time 30 --connect-timeout 10 -sk -X POST -u 'user@vsphere.local:<pw>' "https://$TARGET/api/session"
 # Returns: "<session-token>"
 
 # List VMs
@@ -227,7 +232,7 @@ curl --max-time 30 --connect-timeout 10 -sk "https://$TARGET/vco-controlcenter/a
 
 - Excessive 404s on `/ui/vropspluginui/*` — IDS signature
 - POST to `/sdk` from non-management IP
-- `<EMAIL-REDACTED>` auth failures
+- `administrator@vsphere.local` auth failures
 - TLS handshake fingerprint changes
 - Plugin upload to vRealize endpoint
 
@@ -290,7 +295,7 @@ All tests verify vCenter attack readiness.
 - **Post-exploitation assumed** — vCenter attacks typically require initial foothold. The finding is what you can do ONCE inside, not how you got there.
 - **ESXi vs vCenter confusion** — vCenter manages ESXi hosts. Attacking vCenter gives you the whole cluster. Attacking one ESXi host gives you one box.
 - **VM escape complexity** — VM escape from a guest to the hypervisor is extremely difficult. Focus on vCenter credential theft first, VM escape second.
-- **SSO domain administrator** — vCenter SSO `<EMAIL-REDACTED>` has unlimited power. This account is the primary target.
+- **SSO domain administrator** — vCenter SSO `administrator@vsphere.local` has unlimited power. This account is the primary target.
 - **Log insight / vRealize** — vCenter add-ons (Log Insight, vRealize Operations) have their own CVEs. Don't stop at the vCenter web UI.
 
 
@@ -298,10 +303,10 @@ All tests verify vCenter attack readiness.
 
 ## Related Skills & Chains
 
-- **`hunt-saml`** — vCenter Workspace ONE / VMware Identity Manager publishes SAML SP metadata at `/SAAS/API/1.0/GET/metadata/idp.xml` and consumes assertions at predictable ACS URLs. Chain primitive: vCenter SAML SP metadata reachable → IdP fingerprinted → `hunt-saml` XSW1-XSW8 against the federating IdP → forged assertion with `userPrincipalName=<EMAIL-REDACTED>` → SP-impersonation as vCenter admin → full virtualization-plane takeover.
+- **`hunt-saml`** — vCenter Workspace ONE / VMware Identity Manager publishes SAML SP metadata at `/SAAS/API/1.0/GET/metadata/idp.xml` and consumes assertions at predictable ACS URLs. Chain primitive: vCenter SAML SP metadata reachable → IdP fingerprinted → `hunt-saml` XSW1-XSW8 against the federating IdP → forged assertion with `userPrincipalName=administrator@vsphere.local` → SP-impersonation as vCenter admin → full virtualization-plane takeover.
 - **`hunt-rce`** — VMware's high-impact CVE catalog (CVE-2021-21972, CVE-2021-21985, CVE-2022-22954, CVE-2023-20887) is almost entirely pre-auth RCE. Chain primitive: vCenter version fingerprint via SSL banner or `/ui/login` body → confirm patch level missing → `hunt-rce` deserialization/SSTI gadget from the matching CVE PoC → `root` on vCenter appliance → API-token mint → cluster-wide VM control.
 - **`enterprise-vpn-attack`** — VPN compromise + vCenter on internal-only is a natural post-VPN pivot, but external-only engagement scope sometimes forbids it. Chain primitive: VPN appliance CVE → foothold inside corp network → if scope permits, `vmware-vcenter-attack` becomes reachable on internal-only vCenter → datacenter takeover.
-- **`m365-entra-attack`** — Some VMware deployments federate vCenter SSO to Entra. Chain primitive: vCenter SSO discovery → AuthURL points to `login.microsoftonline.com` → `m365-entra-attack` Entra ATO on `<EMAIL-REDACTED>` synced identity → SAML assertion → vCenter admin without ever brute-forcing vCenter SSO.
+- **`m365-entra-attack`** — Some VMware deployments federate vCenter SSO to Entra. Chain primitive: vCenter SSO discovery → AuthURL points to `login.microsoftonline.com` → `m365-entra-attack` Entra ATO on `administrator@vsphere.local` synced identity → SAML assertion → vCenter admin without ever brute-forcing vCenter SSO.
 - **`mid-engagement-ir-detection`** — VMware vSAN/vCenter alerting is sensitive; expect SOC to patch or block within hours of detection. Chain primitive: confirmed vCenter CVE → run `mid-engagement-ir-detection` baseline capture BEFORE attempting exploitation → if response patterns change mid-test, capture the SOC-patched state as a SECOND finding (defensive-action observed). Package both via `redteam-report-template`.
 
 ---
@@ -399,3 +404,31 @@ These are the load-bearing public references for every CVE called out in the mat
 - **Mandiant UNC3886 reporting:** Google Cloud Threat Intelligence has the deepest published forensic trail on long-tail vCenter zero-day exploitation. Pair with the `mid-engagement-ir-detection` skill when working a target where vCenter is reachable.
 
 The pattern across every entry above: **VMware management-plane CVEs are pre-auth, network-reachable, and mass-exploited within days of patch.** When external recon surfaces any of these products at a current-minus-one patch level, that is a Critical finding worth a same-day callout in the deliverable — not a Medium info-disclosure.
+
+## 壳层新增（2026-11-21 同步）
+
+> 完整原文（含完整 CVE 表 / 变体矩阵 / 命令全集）：`skill_view(name='vmware-vcenter-attack', file_path='references/full.md')`
+<!-- split-index -->
+## Section index
+- [When to use](references/split-01-when-to-use.md)
+- [Step 1 — Version fingerprinting](references/split-02-step-1-version-fingerprinting.md)
+- [Step 2 — CVE matrix (external-exploitable, sorted by historical impact)](references/split-03-step-2-cve-matrix-external-exploitable-s.md)
+- [Step 3 — CVE-2021-21972 probe (still common on stale appliances)](references/split-04-step-3-cve-2021-21972-probe-still-common.md)
+- [Step 4 — CVE-2022-22954 (Workspace ONE SSTI) probe](references/split-05-step-4-cve-2022-22954-workspace-one-ssti.md)
+- [Step 5 — Default credentials (frequently still valid on lab/staging vCenters)](references/split-06-step-5-default-credentials-frequently-st.md)
+- [Step 6 — SSO / vmdir LDAP enumeration](references/split-07-step-6-sso-vmdir-ldap-enumeration.md)
+- [Step 7 — Managed Object Browser (MOB) — frequently leaks data](references/split-08-step-7-managed-object-browser-mob-freque.md)
+- [Step 8 — vSphere REST API enumeration (post-cred)](references/split-09-step-8-vsphere-rest-api-enumeration-post.md)
+- [Step 9 — Workspace ONE Access specific paths](references/split-10-step-9-workspace-one-access-specific-pat.md)
+- [Step 10 — Aria / vRealize specific paths](references/split-11-step-10-aria-vrealize-specific-paths.md)
+- [Tooling](references/split-12-tooling.md)
+- [Detection patterns (what defenders/SOC will see)](references/split-13-detection-patterns-what-defenders-soc-wi.md)
+- [External-only boundary check](references/split-14-external-only-boundary-check.md)
+- [Severity scoring guidance (red-team deliverable context)](references/split-15-severity-scoring-guidance-red-team-deliv.md)
+- [Anti-patterns](references/split-16-anti-patterns.md)
+- [Bridge to neighboring skills](references/split-17-bridge-to-neighboring-skills.md)
+- [Verification](references/split-18-verification.md)
+- [Pitfalls](references/split-19-pitfalls.md)
+- [Related Skills & Chains](references/split-20-related-skills-chains.md)
+- [Disclosed CVEs & coordinated-disclosure citations](references/split-21-disclosed-cves-coordinated-disclosure-ci.md)
+- [Key meta-references (cross-CVE)](references/split-22-key-meta-references-cross-cve.md)

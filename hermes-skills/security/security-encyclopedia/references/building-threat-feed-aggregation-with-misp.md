@@ -59,7 +59,7 @@ services:
       - MYSQL_DATABASE=misp
       - MYSQL_USER=misp
       - MYSQL_PASSWORD=misp_db_password_change_me
-      - MISP_ADMIN_EMAIL=<EMAIL-REDACTED>
+      - MISP_ADMIN_EMAIL=admin@organization.com
       - MISP_ADMIN_PASSPHRASE=admin_password_change_me
       - MISP_BASEURL=https://misp.organization.com
       - POSTFIX_RELAY_HOST=smtp.organization.com

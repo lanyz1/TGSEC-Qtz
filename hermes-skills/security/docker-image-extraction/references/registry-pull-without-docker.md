@@ -17,7 +17,7 @@ r = requests.get("https://hub.docker.com/v2/repositories/asdmd007/wallet/tags?pa
 
 ```python
 r = requests.get("https://auth.docker.io/token?service=registry.docker.io&scope=repository:asdmd007/wallet:pull", proxies=PROXY, timeout=30)
-token = <REDACTED>"token"]
+token = r.json()["token"]
 ```
 
 ## 3. manifest(⚠ 可能是 OCI index)

@@ -167,7 +167,7 @@ Double-click an element.
 Clear and type text into input.
 
 ```bash
---cdp 9222 fill @e1 "<EMAIL-REDACTED>"
+--cdp 9222 fill @e1 "john@example.com"
 --cdp 9222 fill @e1 "text with spaces"
 ```
 
@@ -352,7 +352,7 @@ Alternative to refs when you know specific text/attributes.
 ### By role
 ```bash
 --cdp 9222 find role button click --name "Submit"
---cdp 9222 find role textbox fill --name "Email" "<EMAIL-REDACTED>"
+--cdp 9222 find role textbox fill --name "Email" "user@test.com"
 ```
 
 ### By text
@@ -363,7 +363,7 @@ Alternative to refs when you know specific text/attributes.
 
 ### By label
 ```bash
---cdp 9222 find label "Email" fill "<EMAIL-REDACTED>"
+--cdp 9222 find label "Email" fill "user@test.com"
 ```
 
 ### By placeholder
@@ -564,7 +564,7 @@ Set media preferences.
 sleep 2
 --cdp 9222 snapshot -i
 # Output: textbox "Email" [ref=e1], textbox "Password" [ref=e2], button "Submit" [ref=e3]
---cdp 9222 fill @e1 "<EMAIL-REDACTED>"
+--cdp 9222 fill @e1 "user@example.com"
 --cdp 9222 fill @e2 "password123"
 --cdp 9222 click @e3
 sleep 2
@@ -576,7 +576,7 @@ sleep 2
 .\bin\agent-browser.cmd --cdp 9222 open https://example.com/form
 Start-Sleep -Seconds 2
 .\bin\agent-browser.cmd --cdp 9222 snapshot -i
-.\bin\agent-browser.cmd --cdp 9222 fill @e1 "<EMAIL-REDACTED>"
+.\bin\agent-browser.cmd --cdp 9222 fill @e1 "user@example.com"
 .\bin\agent-browser.cmd --cdp 9222 fill @e2 "password123"
 .\bin\agent-browser.cmd --cdp 9222 click @e3
 Start-Sleep -Seconds 2

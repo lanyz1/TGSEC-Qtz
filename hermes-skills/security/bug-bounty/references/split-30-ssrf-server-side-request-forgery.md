@@ -18,7 +18,7 @@
 | IPv6-mapped | `http://[::ffff:127.0.0.1]/` | IPv4-mapped IPv6 |
 | Redirect chain | `http://attacker.com/302->http://[REDACTED_IP]` | Check each hop |
 | DNS rebinding | Register domain resolving to 127.0.0.1 | First check = external, fetch = internal |
-| URL encoding | `http://<EMAIL-REDACTED>` | Parser confusion |
+| URL encoding | `http://127.0.0.1%2523@attacker.com` | Parser confusion |
 | Enclosed alphanumeric | `http://①②⑦.⓪.⓪.①` | Unicode numerals |
 | Protocol smuggling | `gopher://127.0.0.1:6379/_INFO` | Redis/other protocols |
 

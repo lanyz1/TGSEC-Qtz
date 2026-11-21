@@ -182,8 +182,8 @@ Tailscale ACLs define who can access what within your tailnet using a declarativ
   ],
 
   "groups": {
-    "group:engineering": ["<EMAIL-REDACTED>", "<EMAIL-REDACTED>"],
-    "group:sre": ["<EMAIL-REDACTED>", "<EMAIL-REDACTED>"],
+    "group:engineering": ["user@company.com", "dev@company.com"],
+    "group:sre": ["sre@company.com", "oncall@company.com"],
     "group:employees": ["autogroup:members"]
   },
 

@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/poc-agent-vibe/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/poc-agent-vibe/SKILL.md on 2026-10-21 -->
+
 ---
 name: poc-agent-vibe
 description: POC Agent — 基于指纹的已知漏洞验证
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/poc-agent-vibe`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/poc-agent-vibe/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/poc-agent-vibe`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/poc-agent-vibe/…')`，不要相对 `references/legacy/` 解析。
 
@@ -413,7 +418,7 @@ python {SKILL_ROOT}/scripts/poc_search.py search --keywords "jenkins,geoserver,d
             "domain": "abc123.dnslog.cn",
             "record_count": 1,
             "records": [
-              ["abc123.dnslog.cn", "1.2.3.4", "2025-01-01 12:00:00"]
+              ["abc123.dnslog.cn", "192.0.2.4", "2025-01-01 12:00:00"]
             ],
             "time_correlation": "DNS 记录时间与验证请求时间一致，确认 SSRF 漏洞触发"
           }
@@ -448,3 +453,16 @@ python {SKILL_ROOT}/scripts/poc_search.py search --keywords "jenkins,geoserver,d
 6. 匹配器未全部通过时，不得标记为 `confirmed`。
 7. 请求超时或网络错误时，不得基于推测创建漏洞条目。
 8. **目标未部署该服务（所有端点 404）的 POC 绝对不得写入 findings**，即使技术栈指纹中包含相关组件（如 log4j2 被 GeoServer 内嵌），也不能仅凭组件存在就创建漏洞条目。
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [角色身份](references/split-01-section.md)
+- [职责范围](references/split-02-section.md)
+- [输入数据](references/split-03-section.md)
+- [使用工具](references/split-04-section.md)
+- [白帽子职业操守（强制遵守）](references/split-05-section.md)
+- [执行流程](references/split-06-section.md)
+- [输出格式](references/split-07-section.md)
+- [反幻觉规则](references/split-08-section.md)

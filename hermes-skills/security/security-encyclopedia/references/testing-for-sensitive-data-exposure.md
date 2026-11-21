@@ -252,9 +252,9 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 # Test for sensitive data in error messages
 curl -s -X POST \
   -H "Content-Type: application/json" \
-  -d '{"email":"<EMAIL-REDACTED>"}' \
+  -d '{"email":"duplicate@test.com"}' \
   "https://target.example.com/api/register"
-# Should not reveal: "User with email <EMAIL-REDACTED> already exists"
+# Should not reveal: "User with email duplicate@test.com already exists"
 # Should show: "Registration failed" (generic)
 ```
 

@@ -16,8 +16,8 @@
 ### Batching Attack (Rate Limit Bypass)
 ```json
 [
-  {"query": "{ login(email: \"<EMAIL-REDACTED>\", password: \"pass1\") }"},
-  {"query": "{ login(email: \"<EMAIL-REDACTED>\", password: \"pass2\") }"},
+  {"query": "{ login(email: \"user@test.com\", password: \"pass1\") }"},
+  {"query": "{ login(email: \"user@test.com\", password: \"pass2\") }"},
   "...100 more..."
 ]
 ```

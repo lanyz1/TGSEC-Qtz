@@ -94,6 +94,6 @@ ReClaude does NOT use a text-file `model_provider` setting. Instead:
   "sk": "sk-...",
   "device_id": 35762,
   "gateway_url": "https://www.reclaude.ai",
-  "user_email": "<EMAIL-REDACTED>"
+  "user_email": "fan54251@163.com"
 }
 ```

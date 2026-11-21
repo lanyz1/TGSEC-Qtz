@@ -330,7 +330,7 @@ for grant in data.get('value',[]):
 # Azure AD 完整枚举
 
 # 认证
-roadrecon auth -u <EMAIL-REDACTED> -p 'password'
+roadrecon auth -u user@target.com -p 'password'
 roadrecon auth --access-token $AT    # 使用已有 Token
 roadrecon auth --prt-cookie <cookie> # 使用 PRT
 
@@ -350,7 +350,7 @@ roadrecon gui
 Import-Module .\GraphRunner.ps1
 
 # 认证
-$token = <REDACTED>
+$token = Get-GraphTokenDeviceCode
 
 # 枚举
 Invoke-DumpApps -Tokens $token

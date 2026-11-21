@@ -140,7 +140,7 @@ def race_condition_test():
     headers = {"Authorization": "Bearer <token>"}
     payload = {
         "name": "测试用户",
-        "id_number": "<IDCARD-REDACTED>",
+        "id_number": "11010119900101003X",
         "bank_card": "6222021234567890123"
     }
     

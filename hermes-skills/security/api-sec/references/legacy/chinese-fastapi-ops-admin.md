@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/chinese-fastapi-ops-admin/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/chinese-fastapi-ops-admin/SKILL.md on 2026-10-21 -->
+
 ---
 name: chinese-fastapi-ops-admin
 description: "Use for FG/听雨 FastAPI ops admins and sibling Douyin dumps."
@@ -7,6 +9,9 @@ version: 1.0.9
 tags: [fastapi, openapi, fg-accounting, telegram-admin, tingyu, douyin, license]
 related_skills: [cdn-origin-tracing, python-basehttp-panel, chinese-tg-bookkeeping-bot]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/chinese-fastapi-ops-admin`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/chinese-fastapi-ops-admin/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/chinese-fastapi-ops-admin`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/chinese-fastapi-ops-admin/…')`，不要相对 `references/legacy/` 解析。
 
@@ -127,7 +132,7 @@ Don't use for: kitjit2 `book*`/`day_xb.php` (PHP+CF); BaseHTTP `Server: BaseHTTP
 - **cookie 过期：** 旧 TOTP 码窗口外 **400**；HIT JSON 若 cookie 被 `…` 截断，从 brute **log 原文**捞完整 `session=` 再验 config 200。验不过整轮重爆。
 - **log_filename 可写 /opt/tgapps ≠ root。** 日志污染 sitecustomize/authorized_keys 不是 shell。探完 **必须 restore** 原 config+restart，别留坏路径弄挂业务。
 - **root 深挖别回流弱密长喷。** SSH fail2ban RST 后停；Longalpha/招财猫 类 AI 编程 bot（`/cwd` `/sessions` `/mode`）常 **只认 creator admin**，普用户私聊无回、进管理群易被踢 — 不当主 RCE 面。换干净写 gadget / 读 settings.json|.env|admin.db 真读链，不磨姐妹账密字典。
-- **消息保存文件夹 / Webhook：** 转发类配置里是 **微信 chatroom id** 或企微 `key=`，不是 OS 路径；企微 webhook 可发消息 ≠ SSRF 打本机。cuican/new-x `password=<REDACTED> 常 **面板脱敏**（`ljx888...`），不当完整口令。
+- **消息保存文件夹 / Webhook：** 转发类配置里是 **微信 chatroom id** 或企微 `key=`，不是 OS 路径；企微 webhook 可发消息 ≠ SSRF 打本机。cuican/new-x `password=`/`deepseek_key=` 常 **面板脱敏**（`ljx888...`），不当完整口令。
 - **wallets= 路径：** 聪明钱 ini 可指文件，但 **不把文件内容打进 journal**；别指望 wallets/core_wallets/token_file 当 LFI 读盘。
 
 ## Verification

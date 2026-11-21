@@ -83,7 +83,7 @@ edusrc挖掘技巧总结 一： 对于新人刚开设挖edusrc的时候需要花
 
 ### 贵州电网heapdump泄露
 
-heapdump泄露 资产关联性: 地址: http://119.23.19.84:9001//actuator/heapdump 将次文件下载，使用heapdump_tool.jar对其内容进行查找 找到redis数据库的连接密码和host信息 任意文件下载 漏洞地址： https://admin.charge.gapsd.com/api/account/shop/download/?Access-token=<REDACTED> 过程及证明截图: XSS跨站脚本攻击 ①xss 漏洞地址: https://admin.charge.gapsd.com/ap
+heapdump泄露 资产关联性: 地址: http://192.0.2.84:9001//actuator/heapdump 将次文件下载，使用heapdump_tool.jar对其内容进行查找 找到redis数据库的连接密码和host信息 任意文件下载 漏洞地址： https://admin.charge.gapsd.com/api/account/shop/download/?Access-token=1&Client-digest=1&filePath=1 过程及证明截图: XSS跨站脚本攻击 ①xss 漏洞地址: https://admin.charge.gapsd.com/ap
 
 ## 实战 Payload 集（32 条去重）
 
@@ -116,10 +116,10 @@ onload="cors();">
 ```
 https://github.com/Ridter/redis-rce.git
 http://xx.xxx.xxx.xxx:8312/admin/login/index
-http://119.23.19.84:9001//actuator/heapdump
+http://192.0.2.84:9001//actuator/heapdump
 http://xxx.com/Admin/Login.aspx]
 https://feedback.mcd.com.cn/index.php/admin/login
-http://121.37.96.101:8080/admin
+http://192.0.2.101:8080/admin
 http://0-sec.org/index.php/Admin/Wx/subscribereply/l/en/random
 https://www.0-sec.org/admin/?a=html&art=<sCrIpT>alert(ian)<%2FsCrIpT>&m
 http://www.0-sec.org/index.php?s=/admin/tagurl/addtagurl

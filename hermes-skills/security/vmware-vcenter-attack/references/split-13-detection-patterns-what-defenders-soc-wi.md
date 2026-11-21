@@ -2,7 +2,7 @@
 
 - Excessive 404s on `/ui/vropspluginui/*` — IDS signature
 - POST to `/sdk` from non-management IP
-- `<EMAIL-REDACTED>` auth failures
+- `administrator@vsphere.local` auth failures
 - TLS handshake fingerprint changes
 - Plugin upload to vRealize endpoint
 

@@ -22,10 +22,10 @@ MAIN_JS = """
 /* build: 2026-09-01 */
 const API_BASE = "/prod-api";
 const appid = "a8f3c1e0b7d29f45";
-const appSecret = "<REDACTED>";
+const appSecret = "9f8e7d6c5b4a39281706f5e4d3c2b1a0";
 const jwtSecret = "MySuperSecretJwtSigningKey2026";
 const aesKey = "1234567890abcdef";
-const db = "jdbc:mysql://10.20.30.40:3306/admin_db?user=root&password=<REDACTED>";
+const db = "jdbc:mysql://10.20.30.40:3306/admin_db?user=root&password=R00t%40123";
 const oss = "LTAI_REDACTED";
 const internal = "http://admin.control.internal:8080/api";
 const sign = (o) => md5(encodeURI(JSON.stringify(o)) + appSecret);
@@ -114,7 +114,7 @@ class H(BaseHTTPRequestHandler):
             return self._send(200, json.dumps({"_links": {"env": {}, "heapdump": {}, "mappings": {}}}), "application/json")
         if p == "/actuator/httptrace":
             return self._send(200, json.dumps({"traces": [{"request": {"uri": "/prod-api/system/user/export",
-                     "headers": {"authorization": ["Bearer <BEARER-REDACTED>"]}}}]}), "application/json")
+                     "headers": {"authorization": ["Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiJ9.sig"]}}}]}), "application/json")
         if p == "/robots.txt":
             return self._send(200, ROBOTS, "text/plain")
         if p == "/prod-api/system/user/list":

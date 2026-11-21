@@ -338,7 +338,7 @@ detection:
       - 'kerberos::list'
       - 'lsadump'
       - 'privilege::debug'
-      - 'token:<REDACTED>'
+      - 'token::elevate'
       - 'crypto::certificates'
 ```
 

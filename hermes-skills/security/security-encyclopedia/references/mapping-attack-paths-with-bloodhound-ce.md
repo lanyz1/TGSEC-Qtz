@@ -103,7 +103,7 @@ Run AzureHound `list` with credentials, a JWT, or a refresh token, writing a sin
 
 ```bash
 # Username/password (where allowed by CA/MFA policy)
-./azurehound list -u "<EMAIL-REDACTED>" -p "$PASSWORD" -t "corp.com" -o entra.json
+./azurehound list -u "user@corp.com" -p "$PASSWORD" -t "corp.com" -o entra.json
 
 # Using a previously acquired JWT (e.g., from roadtx / device-code phishing)
 ./azurehound list --jwt "$JWT" -o entra.json

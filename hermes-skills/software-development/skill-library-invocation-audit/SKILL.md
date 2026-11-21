@@ -9,67 +9,6 @@ description: Use when 技能库可调用性体检/技能太多调不到/巨卡�
 
 回答“怎么调用”时，直接给命令 + 真实路径 + `read:`/`run:`；不要只讲索引架构或只报 token/条目数。
 
-## 规则路由层：FTS 之上补一层确定性族映射（2026-11-17，抄 reverse-skill）
-
-### 病根：FTS 打分不是路由
-
-`skill_find.py` 是 trigram FTS + 中文二元组。它按**词频**打分，不懂任务类型。实测翻车：用户原话「你他妈现在是真不会自动调用技能库阿 学习下这个仓库的 https://github.com/zhaoxuya520/reverse-skill」，召回 top5 全是 `http-parameter-pollution` / `http2-header-impersonation` / `hunt-http-smuggling` —— 因为 URL 里的 `https://` 贡献了 `http` 词频。**要的是 R27 卡库运维，给的是 HTTP 协议族，全错。**
-
-两处结构缺陷：
-1. URL 不剥离 → 协议名/域名污染查询词；
-2. 没有「任务类型 → 卡族」这层，500+ 张卡平铺让 BM25 选，语义近的卡永远打不过词频高的卡。
-
-### 借鉴对象：`zhaoxuya520/reverse-skill`（44.8k star）
-
-它是 532 个 skill 目录 + **单一事实源 `routing.json`**（44 条路由，R0–R45）+ `master-route.sh`（168 行）。核心不是检索，是**规则命中计分 + 优先级裁决**：
-
-```json
-"R12": {"label":"API security","skill":"api-security/SKILL.md",
- "keywords":[{"must":"graphql|bola|bfla|接口.?安全|越权|未授权.?访问"},
-             {"must":"(?<![A-Za-z0-9_])oauth(?![A-Za-z0-9_])","exclude":"oauth2|oidc|saml|sso","note":"OAuth 裸词归 API，OIDC/SAML 归 R37"}]}
-```
-
-算法（`master-route.sh:88-123`）：每条 keyword 命中 +1 → `priority` 数组顺序取最高分 → 同分靠前者胜 → 全 0 分回退 fallback。**带 `exclude` 做消歧**（OAuth vs OIDC/SAML）。输出 `PRIMARY -> skills/xxx/SKILL.md` + confidence + secondary。
-
-### 本机落地（已上线）
-
-| 文件 | 作用 |
-|---|---|
-| `/root/.hermes/arsenal/routing.json` | 30 族 / 唯一事实源；每族 `cards`(本库真实卡名) + `keywords[{must,mustAll,exclude}]` + `weight` |
-| `/root/.hermes/arsenal/route.py` | 路由实现（~180 行）：剥 URL 但保留路径 token → regex 计分 → priority 裁决 → 未命中 exit 3 |
-| `/root/.hermes/arsenal/test_route.py` | 12 条真实历史原话回归，当前 **12/12** |
-| `plugins/auto-skill-recall/__init__.py` | `on_pre_llm_call` 先跑 route，`score>=2` 直接注入 `<skill-route>` 块；否则回退 FTS |
-
-```bash
-python3 /root/.hermes/arsenal/route.py --hint "<用户原话>"        # PRIMARY + 必读卡按序
-python3 /root/.hermes/arsenal/route.py --check                    # 校验 routing.json 引用的卡名全存在
-python3 /root/.hermes/arsenal/test_route.py                       # 回归
-```
-
-31 族：R1 web单站 / R2 后台 / R3 SPA-JS / R4 API越权 / R5 SQLi / R6 命令执行-SSTI / R7 反序列化 / R8 上传 / R9 文件读 / R10 认证 / R11 JWT-OAuth / R12 WAF / R13 溯源 / R14 云存储 / R15 Linux提权 / R16 AD / R17 移动端 / R18 逆向 / R19 免杀 / R20 持久化隧道 / R21 拖库PII / R22 支付 / R23 博彩 / R24 运维面板 / R25 CVE / **R26 语料吸收** / **R27 卡库运维** / R28 报告 / R29 测绘 / R30 长跑 / **R31 行业垂直 SaaS（酒店 PMS / 医疗 / 教育）**。
-
-### 九个坑（自己踩出来的）
-
-1. **URL 必须剥**：`https?://` 贡献 `http` 词频，会把任何带链接的消息拉去协议族。剥 URL 但把路径段（repo 名/域名）作为 token 加回 —— `abraxas`、`reverse-skill` 这类是强信号。
-2. **must 里别放 ASCII 裸词**：`reverse` 会同时命中 R18 逆向，`skill` 会同时命中 R26/R27。宁可写 `js.?reverse`、`skill.?router` 这种带界定的。
-3. **同分靠 priority 顺序**，不是靠词更具体。想让某族稳赢就给它多条 keyword 或 `weight`（R27 weight=2）。
-4. **`score>=2` 才当强命中**：单条命中（比如用户随口提「路由」）置信度不够，此时两路都走（route 块 + FTS 补充）。
-5. **改 routing.json 必须过 `--check`**：卡名写错 → PRIMARY 指到不存在的卡 → 比召回跑偏更糟（模型会空转）。
-6. **一个 keyword 组只值 1 分，不管组内几个分支同时命中**。同分才比 priority 顺序 → 想让某族压过优先级更靠前的族，唯一办法是**再加一组 keyword**（或 `weight`），在旧组里堆词没用。2026-11-17 实测三处真误路由：① `windows … 提权到 system` 落 **R15 Linux 提权**（被「提权」抢）→ R16 加 `windows|win32|cbs|trustedinstaller` + 一组 `must + mustAll[提权|system|lpe]` 凑到 2 分；② `keyring assoc_array 本地提权` 落 **R11 JWT**（杂散 1 分）→ R15 加 `内核|kernel|keyring|assoc_array|reqsk|tcp.?竞态|uaf`；③ `next.js RSC 未授权 rce` 落 **R6 命令执行**（被 `rce` 抢）→ R25 加 `rsc|react.?server|flight|use.?cache` + `next.?js|react`。修完 `--check` 绿 + `test_route.py` 仍 12/12。
-7. **挂卡进 `routing.json` 的脚本，glob 要用 `"*"+pat+"*"`**：卡目录普遍以 `cve-2026-` / 品类名开头，`pat+"*"` 只匹配前缀 → `trustfall*` / `react-server-components*` 全部静默 MISS，而 `--check` 仍绿（没挂就没引用，查不出来）。挂完必须 `--hint` 三条真实原话实弹验证，别只看 `--check`。
-8. **新族卡要挂两个位置**：同一张卡常同时属两个族（如 TCP reqsk 竞态 → R15 内核 + R25 CVE）。只挂一族，换个说法问就召回不到。
-9. **新 keyword 会抢走别的族的回归用例 —— 用 `exclude` 定向修，别动 priority**。给 R3（SPA/JS 前端逆向）加 `签名|signature|hmac` 挂新卡 `signature-gate-bypass`，立刻把回归用例「抓包看下 APP 的签名算法」从 R17 抢到 R3（R3 priority 更靠前，2 分即胜，`test_route.py` 报 `want=R17 score=2`）。修法是在**新加的那条 keyword 上**加 `"exclude": "app|apk|安卓|android|ios|抓包|frida|脱壳"`，让 App 场景回 R17 —— 不改 priority、不改老 keyword、不动全局打分。两条纪律：① 每次改 `routing.json` 必跑 `test_route.py`，它存在就是为了接这类回归；② exclude 要覆盖**同义现场说法**（app/apk/安卓/android/ios/抓包/frida/脱壳），只写 `app` 会漏掉「安卓的签名」这种真实说法。
-
-### 与其它层的关系
-
-```
-用户原话 → route.py（族）→ 该族 cards 按序 skill_view（主卡）→ 主卡里再 skill_find/skill_view 细分
-事件:    确定性              4–6 张                 卡内指引
-未命中 → skill_find.py FTS（词面检索）→ skill_view
-```
-
-reverse-skill 的另外两块本机已有对应：按需自举工具链 = `host-tool-bridge` / `pentest-tool-provisioning`；证据链/case-review = `case-review` / `agent-evidence-gate`。
-
 ## 清理与死引用纪律（2026-10-21）
 
 - **先分清“文件”和“引用”**：`tools/ops/<name>.py` 缺失是卡面引用，不是可删文件。删卡里的引用会让 `coverage_gate` 假绿、破坏原卡知识；不要用删除刷指标。
@@ -96,105 +35,6 @@ reverse-skill 的另外两块本机已有对应：按需自举工具链 = `host-
 - **一次跑完的脚本**：`scripts/trim_execute.sh cards.txt [outdir]` — 解析卡名 → tar 备份（保留相对路径）→ 删 → 生成 `TRIM-MANIFEST.md`（含每张卡的 legacy 原件位置与还原命令）→ `arsenal_build.py` → `post_rebuild_gate.py`。删后 `skills.disabled` 里会留已删卡名，无害（同名包重装会被自动停用），要清就重设列表。
 
 脚本 `scripts/trim_scan.py`（只读，不删）：全卡扫描述/正文 token Jaccard → 重复对 + 并查集连通簇、桩卡（md<900B）、零使用重资产 Top15、按 enabled/disabled 汇总字节，产出 `/root/trim_scan.json` 供二轮人工判定。实测 2,178 张跑完 ~40s：173 对候选、12 簇 52 张、桩卡 1 张、空壳 0。
-
-## 三机合并后的去重实测（2026-11-17，2,900 卡）
-
-三台机器各写各的卡，合并后本机从 2,480 → 3,028。被问「吸收那么多卡没有重复的？」时，**别拿描述相似度当答案，先跑两级硬判据**。
-
-### 第一级：md5 完全相同（机械，无歧义）
-
-```bash
-cd ~/.hermes/skills && find . -name SKILL.md -exec md5sum {} + | sort > /tmp/allmd5.txt
-# 按 hash 分组，再看每组里 .archive 之外的份数
-```
-
-实测 3,028 张：**160 组 md5 相同 / 382 文件 / 222 份多余**
-
-- **32 组是 `.archive/X` 与 `security/X` 同名**——归档副本，正常设计，不算重复
-- **128 组是启用目录之间重复**：卡被搬进 `security/` 时原分类那份没删
-  ```
-  security/himalaya        == email/himalaya
-  security/llama-cpp       == mlops/llama-cpp
-  security/p5js            == creative/p5js
-  security/github-repo-management == github/github-repo-management
-  ```
-- **异名同内容（改名克隆）= 0 组**——本库没有克隆卡
-
-关键判据：`arsenal_build.py` 按 **name** 建主键，```select name,count(*) from skills group by 1 having count(*)>1``` 结果为 **0**。所以磁盘重复**不产生重复召回**，只占空间。删之前验两条：① 删的不是索引 `path` 指向的那份；② 待删目录里没有保留目录缺失的独特文件（实测 128 个目录全部 0 独特文件 → 可整目录删）。
-
-结果：3,028 → **2,900** 张 SKILL.md，索引 `total` **2,760 不变**（enabled/disabled 计数一字未变）——这就是"删的全是未索引副本"的机械证明。备份 3.2MB 可 `tar xzf` 还原。脚本：`scripts/dedup-cross-dir-copies.py`。
-
-### 第二级：语义近似（描述 Jaccard，只做候选）
-
-`trim_scan.py` 实测 2,760 张：**23 对 / 14 簇 / 31 张**，最像的前几条：
-
-```
-0.77  jd=0.90 jb=0.53  java-audit-pipeline      <-> php-audit-pipeline
-0.67  jd=0.83 jb=0.38  java-injection-audit     <-> php-injection-audit
-0.61  jd=0.88 jb=0.11  admin-ip-allowlist-triage <-> ip-allowlist-gate-scope-triage
-0.58  jd=0.77 jb=0.21  hunt-idor/misc/oauth/rce/xss（5 张一族）
-```
-
-**逐对看正文后，真正该合的 = 0 对。** 理由：
-
-- `java-*-audit` ↔ `php-*-audit`：描述 0.90 但语言完全不同，java 版 8 个 refs / php 版 4 个，合了丢语言特有 sink 清单
-- `admin-ip-allowlist-triage` ↔ `ip-allowlist-gate-scope-triage`：正文 Jaccard 只有 0.11，描述像而已
-- `hunt-*` 5 张：各有 `references/full.md`（BB 报告原文），删了掉真实 payload
-
-**结论：描述相似 ≠ 重复。** 判据顺序必须是 md5（真重复）→ 索引 name 主键（是否产生重复召回）→ 正文 Jaccard + refs 数（是否真可合）。只看描述会把"同方法论换语言/换场景"误判成重复。
-
-### 桩卡不等于废卡
-
-`md<900B` 的 5 张里有 4 张是**指针卡**：
-
-```
-exploitgrid-poc-index        258B  → 指向 exploitgrid.net 第三方 PoC 索引
-gitlab-ci-lint-regex-rce     320B  → 指向 emc-kk/cve-2026-97229-lab
-openam-jato-deser-rce        268B  → CVE-2026-33439 指纹与队列
-windows-rdp-xfg-bypass-rce   330B  → danarhirany300-ctrl/CVE-2026-56190-RCE
-```
-
-它们的作用是"触发词 → 告诉你真 PoC 在哪个仓"，删了会断链。要处置只能**增强**（补全 CVE 号/路径/前置条件），不能删。
-
-## 常驻瘦身：986 → 560（2026-11-17 实测）
-
-「卡太多会不会调用不到」的真实机理**不是检索查不出，是常驻列表太长**。
-
-```
-enabled   986 张 → 整份进系统提示词，约 76.5 KB，每轮都带
-disabled 1774 张 → 只进 FTS 索引，按需命中，不占常驻位
-```
-
-`query.log` 覆盖 2026-10-22 → 2026-11-17（26 天 / 9,188 条），据此分档：
-
-```
-enabled 986 张：use=0 有 568 / use=1 有 98 / use=2-4 有 150 / use≥5 有 170
-568 张零使用中：卡龄>7天 426 张（可停用） / 卡龄≤7天 142 张（新吸收，留着观察）
-```
-
-**停用 426 张后：enabled 986 → 560，常驻 76.5 KB → 43.0 KB（压掉 44%），索引 total 2,760 不变。**
-
-零损失的两个证据：
-
-1. `body_path` 原地停用的 bundled 卡回落自己的 `SKILL.md`，`skill_find` 仍命中（`catalog` 为空时状态标 `[E]`，但**不在常驻列表里**——状态字符不代表它在提示词中）
-2. 停用后拿真实问句复测，被停用的卡照样 TOP1：
-   ```
-   "chunked multipart WAF upload"    → chunked-multipart-waf-bypass  score=1784.7
-   "non-GET business error gate"     → api-method-gate-triage        score=1253.6
-   "framework CVE sweep generation"  → framework-public-cve-sweep-gate score=1185.7
-   ```
-
-写 config 的唯一正确路径（`write_file`/`patch` 对 config.yaml 直接拒）：
-
-```bash
-# 备份旧列表 → yaml 读现有 disabled → 合并去重 → CLI 写 → 回读校验
-python3 scripts/skill-disable-stale.py --execute --min-age 7
-# 回读: yaml.safe_load(config)['skills']['disabled'] 条数 1805 → 2231，候选未落地 0
-# 然后必须重建索引，status 才会更新
-python3 ~/.hermes/arsenal/arsenal_build.py
-```
-
-**纪律**：停用 ≠ 删除。零使用只是"没进过常驻注意范围"，不等于没价值（CVE 卡一年用一次，用上就值）。所以只做"常驻→按需"的搬家，不动文件；要删必须走备份 + 操作员点名。
 
 ## 全库反向可达实测（2026-10-22，2,178 卡逐张）
 
@@ -323,23 +163,6 @@ python3 ~/.hermes/arsenal/arsenal_build.py
 
 keeper 的改动监控除 SKILL.md 外已加上 `references/index-part-*.md`（归档卡描述就是从这些表生成的），否则改索引表不会触发重建。
 
-### keeper 脚本自己的三处坑（2026-11-07 实测，用户问「老是出现这个是什么意思」）
-
-`arsenal-index-keeper`（30m / `no_agent` / `deliver=origin`）跑的是 `~/.hermes/scripts/rebuild_if_stale.py`。它有三处会**持续制造噪音和假信息**：
-
-1. **`arsenal_build.py` 输出多行 JSON，末行没有统计字段。** 实际形态两行：
-   ```
-   {"db": "…", "total": 2369, "enabled": 595, "legacy": 1856, "disabled": 1774, "bytes": …}
-   {"published": "…", "bytes": …, "term_df": 1}
-   ```
-   写 `json.loads(stdout.splitlines()[-1])` 取到的是 `published`，`.get('total')` 全是 `None` → 告警文本永远是 `total=None enabled=None legacy=None`，看着像建库失败，实际 `rc=0`。正确写法：**倒序遍历所有行**，跳过解析失败的，取第一个含 `total` 的 dict。
-2. **成功也投递 = 每改一张卡就刷屏。** `no_agent` 模式下「空 stdout = 不发送」，所以成功路径应当**只写日志不打印**：往 `arsenal/rebuild.log` 追加一行 `时间 [rebuild] trigger=… rc=… sec=… total=…`，只有 `problems` 非空才 `print`。改前每半小时一条两行噪音；改后只在真失败时才响。
-3. **死引用被 `rc` 分支吞掉。** 旧脚本调 `arsenal/refresh_use_count.py` —— 那个文件**根本不存在**，但代码只处理 `returncode == 0` 分支，`rc=2 can't open file` 从来没被打印，等于每个周期白跑一次子进程还永远静默失败。`use_count` 实际由 `arsenal_build.py` 自己从 `.usage.json` 回填，这个调用直接删。
-
-**外加一个结构性坑：两份同名脚本会漂移。** cron 解析的是 `~/.hermes/scripts/rebuild_if_stale.py`，而 `~/.hermes/arsenal/rebuild_if_stale.py` 还躺着一份旧版；只改一处，另一处照旧。改完 `cp` 同步，或把副本删掉。
-
-**验证方式（30 秒）**：`touch` 一张卡的 SKILL.md 触发重建 → 跑脚本应当**零输出**、`rebuild.log` 多一行带正确 `total` 的记录。只改代码不跑这一步，等于把 bug 换了个位置。
-
 ## 本地库 vs 仓库全量对账（2026-10-23 实测）
 
 老板问「本地技能配置/人格记忆 和仓库比有什么不同」时，跑 `scripts/library_repo_diff.py`（单遍 os.walk 建 name→整目录字节 + SKILL.md sha256，四分类 + 启用/归档拆分），别凭印象答。明细见 `references/library-vs-repo-diff-20261023.md`。
@@ -353,42 +176,6 @@ keeper 的改动监控除 SKILL.md 外已加上 `references/index-part-*.md`（�
 - **仅仓库有 ≠ 真缺**：`sinian-*` 114 张已并进 `sinian-omnipotent`，蓝队 55 张压在 `security-encyclopedia/references`，`hunt-*` 18 张散在 `auth-sec`/`web-sec` 的 legacy——报缺口前先用卡名 grep 索引/legacy。
 
 人格记忆对账要点：仓 `ai-config/hermes` 只有 MEMORY/USER 正本 + payload + `setup.sh`（本地比 payload 大就**不覆盖**），**没有 config.yaml**；`ai-config/universal/PERSONA.md`(241B) 与本机 `SOUL.md`(3387B) 是两种物件，不能当版本 diff。另：`sync-hermes-skills.sh` 的源目录在仓里只有 15 张框架卡，**不是**灌 1130 张卡的通路。
-
-## 机制入库完整性：卡是轴一，机制是轴二（2026-11-17 实测，结论被自己坑了一次）
-
-老板问「自动调卡机制也推送到仓库了吗」——当时只比了**卡**（`skill-library-invocation-audit` 在仓里），差点答「推了」。实际是两条独立的轴，漏哪条都算没推：
-
-| 轴 | 运行时位置 | 仓内位置 | 本次实测状态 |
-|---|---|---|---|
-| 卡 | `~/.hermes/skills/<cat>/<name>/` | `TGSEC-Qtzuu/hermes-skills/<cat>/<name>/` | 有，但**残缺**（47,898B vs 本机 64,795B；R27 段 0 处 vs 9 处） |
-| 机制 | `~/.hermes/arsenal/{route.py,routing.json,test_route.py}` + `~/.hermes/plugins/{auto-skill-recall,arsenal-load}/` | `TGSEC-Qtzuu/arsenal/`（只有 10-22 的 `skill_find.py` 老快照） | **零** |
-
-三个硬坑：
-
-1. **`hermes-skills/` 没有自己的 `.git`**。`cd hermes-skills && git remote -v / status / log` 全部有输出——那是 git **向上找到父仓** `/root/TGSEC-Qtzuu` 的结果。我据此差点把父仓「0/0、工作区干净」当成「子仓已同步」。判法：`ls -ld hermes-skills/.git` 直接看有没有该文件；`git rev-parse --show-toplevel` 看真实根。本机是单仓 44,310 tracked，`hermes-skills/` 只是它下面的普通目录（13,916 个文件被 track）。
-2. **卡在仓里 ≠ 卡是最新的**。同一条路径两边差 17KB 时不报错、不冲突，只表现为「整段章节消失」。双证据一起给：`diff -rq <runtime> <repo>` 报哪些文件 differ + `grep -c "<新章节关键词>"` 两边各多少（本次 9 vs 0）。只看字节会被「仓库那份更大」反向误导（吸收对账一节记过同类）。
-3. **`templates/` 模板 ≠ 线上插件**。卡内 `templates/pre_llm_call_skill_recall.py` 5,458B（精简示范），线上 `~/.hermes/plugins/auto-skill-recall/__init__.py` 11,221B（含路由并轨、冷却、正文注入）。同步模板不能代替同步插件，两个都要，落地位置分开：模板归卡目录、生产版归 `arsenal/plugins/`。
-
-推送四步（本类仓库通用）：
-
-```bash
-# ① 明文闸先行，命中逐条过目（脚本 scripts/prepush_plaintext_scan.py）
-python3 scripts/prepush_plaintext_scan.py
-# ② 只 add 显式路径，禁止 git add -A（全量 add 会带回明文，pre-push 闸直接 BLOCK）
-git add arsenal/route.py arsenal/routing.json arsenal/test_route.py arsenal/plugins arsenal/README.md \
-        hermes-skills/<cat>/<card>/SKILL.md scripts/prepush_plaintext_scan.py
-# ③ commit 里写清「此前如何残缺」，下一个人才知道修的是什么；推送正常回 "pre-push 脱敏闸 OK"
-git push origin master
-# ④ 从 origin 取出实跑，不信 push 成功
-git show origin/master:arsenal/route.py  > /tmp/rt/route.py
-git show origin/master:arsenal/routing.json > /tmp/rt/routing.json
-git show origin/master:arsenal/test_route.py  > /tmp/rt/test_route.py
-cd /tmp/rt && python3 route.py --hint "后台进不去 admin 口令不知道" && python3 test_route.py
-```
-
-明文闸的**合理豁免**（本类仓库高频假阳性，别为此改 payload）：公开 repo URL（`github.com/zhaoxuya520/reverse-skill`）、日期型文件名（`20261022`）、`cve-2026-126187-...` 这类卡名数字段、`*.sh` 被域名正则当成后缀。真需拦的是：真实目标 IPv4、手机号/身份证、`sk-`/TG bot token/私钥、`password=` 明文。
-
-判「推齐了吗」的一句话标准：**从 origin 取出来的那套能独立跑通（`--check` 绿 + 回归 12/12）**，而不是「push 返回 0」。事后还要把新机制文件补进 `arsenal/README.md`（文件表 + 重建段 + 自动召回部署命令 + 判据），否则下一个人 clone 下来只有代码不知道怎么启。明细见 `references/mechanism-sync-audit.md`。
 
 ## 吸收对账：md5 内容级比对（2026-10-22 实测，体积法会漏判）
 
@@ -591,79 +378,8 @@ def _read_body(h):
 
 口径：回答这类问题给「通道 × 实测值」表 + 一句结论（现在调得到 / 哪条待重启），别只说「能调」。明细见 `references/new-card-callability-4channels-20261101.md`。
 
-## 新卡落位后的五个小坑（2026-11-04 sapper-v2 吸收实测）
-
-这一轮建卡→切片→重建→召回全部跑通，踩到的都不是「检索坏」，是流程次序：
-
-1. **`skill_manage create` 不传 `category` 会把卡落到顶层** `/root/.hermes/skills/<name>/`，而同批卡都在 `security/<name>/`。索引照样建、检索照样命中，**门禁的「磁盘 vs 索引名集合」也照样绿**（名对得上，只是目录层级不同）——只能靠人看路径。建卡时显式给 `category`，或建完 `mv` 进分类目录再重建。
-2. **改过 `references/*.md` 之后必须再重建一次**：`body_fts` 存的是**构建那一刻的正文快照**，切片补完 §8/§9 不重建 → 检索到的是旧内容（表现为「关键词搜不到」，容易误判成索引坏了）。次序：写完所有切片 → 最后一次 `arsenal_build.py` → 再验证召回。
-3. **构建脚本别 `| tail` 再判成败**：管道吃掉退出码；首次跑报 `FileNotFoundError: ...db.new` 是 `.new/-wal` 临时文件竞态，无管道重跑一次就过。判据是退出码 + 末行 `{"total": N, "enabled": M}`，不是最后几行文本。
-4. **多行 Python 不要 heredoc 内联**：网关 guard 会把含敏感词的 heredoc 整条拦（本轮一次 `Blocked: command or referenced script cannot restart/stop...`）。一律 `write_file` 写 `.py` 再 `python3` 跑——同时满足本机既有铁则（复杂命令先落脚本）。
-5. **召回自证要三路**：口语词 / 术语 / 切片内关键词各一条，要求进 TOP3（理想 TOP1）。本轮四条查询：补 triggers 前「军团指挥 并行渗透」进不了前三，补 `triggers.json` 别名（军团/指挥官/多agent/同族迁移/交接/STATE/原名）并重建后**四路全 TOP1**。补词位置是 `triggers.json` 而非 description —— 改 description 会动 desc 权重、可能抢邻卡位。
-
-### 吸收交付形状：三张表 + 台账文件（本机验收口径）
-
-只报「建了 N 张卡 / N 条切片」会被当场追问「完整了吗」。交付必须是落盘台账（`/root/pentest/<pkg>-absorb/LEDGER.md`，汇报附 md5 + `MEDIA:`）：
-
-| 表 | 内容 | 硬要求 |
-|---|---|---|
-| 逐条处置 | 源包每一条 → 吸收/等价/专属 + 落点文件 或 **库内对账卡名** | 条目数必须等于源包条目数；「等价」要写清本机哪张卡更深 |
-| 文档/工程逐件 | README/契约/脚本/changelog/事件日志各「读了什么 → 结果」 | 不许漏掉「读了但不成卡」的件 |
-| 技术族自证 | 抽样 ≥8 条：原文覆盖 vs 本机卡多出的能力 | 这是「判等价不是偷懒」的唯一证据，不许写「已覆盖」 |
-
-模板：`templates/absorption-ledger.md`；重建+三路召回自证脚本：`scripts/verify_new_card.sh`。
-
-## 链路节点召回矩阵：用本役自己的链路测（2026-11-07 实测）
-
-全库可达率回答「每张卡找不找得到」，回答不了「这条链路下次能不能一条龙打下来」。收网/交付前补一次**链路级**实测：把本役从入口到交付拆成 6–10 个节点，每节点用「现场会怎么抱怨」的说法（不是卡名）跑 `skill_find --fast --top 3`。
-
-脚本：`scripts/chain_node_recall_matrix.py nodes.txt`（每行 `标签<TAB>现场说法`；也支持 `--queries "a;b;c"`）→ 逐条打 TOP3、★命中标记、汇总 `n/N 命中`，有 MISS 时退出码 1。
-
-实测（会员盘 ATO 一条链，10 节点）：入口 / 接管 / 邀请码 / 逐级 / 未授权 / 交付 / 口径 / 存在性 **8 节点 TOP1 直命**；`token 换 IP 401` 修前只到 **rank3**、修后 TOP1；`团队架构 根节点 层级分布` 修前 **0 命中**（TOP3 全是无关卡），补一节 §3u 后 TOP1。
-
-两条可迁移判据：
-
-- **章节标题就是检索锚点。** 同一段技术写成正文里的一句话 = 调不到；给它一个小节标题、标题里放现场原话（「票绑出口 IP」「团队拓扑 先定根」）= 立刻 TOP1。这是 headings 通道（权重 25）的用法，不改 description/tags，不会抢邻卡位。700 行的巨卡尤其吃这一条：技法埋在第 500 行等于不存在。
-- **MISS 先换两种说法再判定。** 本轮「token 绑定 出口 IP 跨 IP 401 票失效」0 命中，换成「票绑出口 IP 回放 401」直接 TOP1——那是查询构造问题；而「团队架构 根节点 902 层级」换三种说法都不中，才是真缺口。口径：**≥2 种现场说法都调不到 = 内容缺口，补卡；只有 1 种不到 = 换词重测**。
-- **矩阵要在痕迹清理之前跑。** 案卷文件删了之后再测，只能测出「库里有没有」，测不出「本役打法有没有丢」（详见 `engagement-trace-purge` 的「第 0 层：吸收前置闸」）。
-
-## 并轨注入：路由给族、FTS 给卡（2026-11-17 实测 30 条口语）
-
-**病根不是 FTS 算法，是「二选一」这个结构。** 插件原本 `score>=2` 走规则路由、否则落 FTS，于是 score=1 的**正确族被整条丢弃**去让 FTS 猜。30 条真实渗透口语（按现场说法，不含卡名）实测：强命中 **10/30**、完全空 **6 条**（WordPress 插件 / JS 里的 API / 短信未授权 / Elasticsearch / AI 客服 / 二维码收款）。
-
-**修法一：补族 + 补关键词**（`routing.json`，`route.py` 是子进程调用，**改完立即生效、不用重启**）
-
-- 新建 `R32` WordPress/CMS 插件 · `R33` 中间件/服务未授权（ES/Mongo/Redis/NFS/rpcbind/未授权服务）· `R34` AI 应用/客服/Agent（chatwoot/dify/librechat/fastgpt/llm/mcp）
-- 补关键词：`R3` ← `js.?里|前端.?api|接口.?提取`；`R10` ← `短信|\bsms\b|接码`；`R21` ← `全量|导出.?全部`；`R22` ← `二维码|收款|收银台|商户号`；`R24` ← `面板接管|session.?secret`
-- 结果：**空 6 → 0，强命中 10 → 13**（34 族 / 190 卡引用），`test_route.py` **12/12** 未被新族抢分
-
-**修法二：插件并轨**（`auto-skill-recall/__init__.py` 的 `on_pre_llm_call`）
-
-```python
-rd = _route(key); rs = float(rd.get("score") or 0) if rd.get("primary") else 0.0
-hits = [h for h in _search(_expand(key)) if float(h.get("score") or 0) >= MIN_SCORE]
-hits += _name_hits(key, {h["name"] for h in hits})
-if rs >= 1 and hits:                      # 路由族内卡提到最前，其余保留
-    fam = set(rd.get("cards") or [])
-    hits = [h for h in hits if h["name"] in fam] + [h for h in hits if h["name"] not in fam]
-if rs < 1 and not hits: return None
-parts = ([_render_route(rd)] if rs >= 1 else []) + ([_render(hits[:4])] if hits else [])
-```
-
-**为什么必须并存（硬数据）**：score=1 的 17 条里，route 首卡 vs FTS top1 只有 **8/17 一致**，而且两边各错一半——
-
-- `K8s 集群逃逸`：route 给族主卡 `linux-privilege-escalation`（泛），FTS 给 `k8s-container-escape`（1673，正解）
-- `这个 AI 客服能不能打`：route 给 `ai-customer-service-killchain`（正解），FTS 给 `crypto-drainer-farm-pentest`（完全跑偏）
-- `Java 反序列化`：route 给 `deserialization-insecure`（泛），FTS 给 `java-tomcat-2026-10-cve-pack`（偏但有用）
-- `域内横向`：route 给 `ad-windows-router`（正解），FTS 给 `internal-tunnel`（错）
-
-样本注入体量：6,015 / 7,135 / 8,991 字符（route 6 卡 + FTS 4 卡 + 正文/阶段表）。**别怕长**——注入 6KB 换掉一次跑偏，比事后返工便宜。
-
-**验证方式（不重启也能测逻辑）**：`importlib.util.spec_from_file_location` 直接加载插件模块调 `on_pre_llm_call(user_message=...)`，看 `context` 实际渲染结果。插件改动要**重启网关**才在生产生效，routing.json 不用。
-
-**阈值（同一个坑）**：`MIN_QUERY_LEN` 原 **8** —— 现场短指令 `上宝塔`(3) / `打后台`(3) / `提现改0`(4) / `域内横向`(4) **全被掐掉，一条都不注入**。降到 **3**，并加短句护栏：`len(q) < 8 且族无命中 → return None`，不拿 FTS 噪声刷屏。实测：`上宝塔`→R24 6,683 字符 / `打后台`→R2 776 / `域内横向`→R16 2,474 / `你是傻狗吗`→**0**（干净）。
-
 ## 吸收闭环清单（缺一项别宣布「闭环」）
+
 1. 卡落位（新卡 / patch / references）
 2. 案例课 `domains/<面>/case-lessons/<slug>.md`（一句话 / 链 / 判据 / 边界 / 检查清单）
 3. `domains/CASE-INDEX.md` 课数（**不含各域 README** 口径实计）+ 增补日期 + 表格行
@@ -695,4 +411,4 @@ parts = ([_render_route(rd)] if rs >= 1 else []) + ([_render(hits[:4])] if hits 
 - [精简/裁卡审计（三桶分类 + 反例，2026-10-22）](references/trim-audit-20261022.md)
 - [盲测集（12 条，已烧，仅作回归）](references/holdout-blind-queries-20261022.md)
 - [真正的自动召回：pre_llm_call 插件（2026-11-01，v0.2 含正文注入）](references/auto-skill-recall-plugin-20261101.md) · 模板 `templates/pre_llm_call_skill_recall.py`
-- 脚本：`scripts/prompt_index_probe.py`（读 state.db 渲染后的系统提示，量技能目录行数/字符数/截断率/触发词被砍的卡）/ `scripts/library_index_health.py`（索引健康体检：磁盘卡 vs 索引卡双向差集 / disabled 条数 / 最新卡是否入库 / stale，`--fix` 重建）/ `scripts/diff_cards.py`（四分类比对）/ `scripts/archive_full.py`（全文归档，幂等）/ `scripts/ttp_metadata_check.py`（元数据可调率）/ `scripts/add_meta_triggers.py`（补长尾 tags）/ `scripts/route_eval.py`（现场口语评测，TOP1/TOP3/MISS）/ `scripts/full_reachability_audit.py`（全库逐张反向可达，2151/2178 直命 + 27 换词全中）/ `scripts/trim_scan.py`（只读裁卡扫描：重复簇/桩卡/零使用重资产，产出 trim_scan.json）/ `scripts/trim_execute.sh`（裁卡执行：备份→删→TRIM-MANIFEST→重建→门禁）/ `scripts/actionability_scan.py`（调得到≠用得到：正文命令/payload 覆盖）/ `scripts/prepush_plaintext_scan.py`（推送前明文闸：目标 IP/PII/凭据/私钥，退出码可直接接在 commit 前）。仓库蒸馏覆盖率（2146 张里同名 837=39%、仅本地 1309=61%，1856 份 legacy 中 925 份在仓里零提及）用 `tgsec-repo-publishing/scripts/measure_repo_coverage.py` 量，别用「已吸收」含糊过去。整栈搬到别的机器（工具入仓 + 升级脚本 + 旧克隆迁移文档）见 `tgsec-repo-publishing` 的「发布工具链/迁移包」——拷贝必须整目录，`build_termdf.py`/`selftest.py`/`route_eval.py` 漏一个首次重建就炸。
+- 脚本：`scripts/prompt_index_probe.py`（读 state.db 渲染后的系统提示，量技能目录行数/字符数/截断率/触发词被砍的卡）/ `scripts/library_index_health.py`（索引健康体检：磁盘卡 vs 索引卡双向差集 / disabled 条数 / 最新卡是否入库 / stale，`--fix` 重建）/ `scripts/diff_cards.py`（四分类比对）/ `scripts/archive_full.py`（全文归档，幂等）/ `scripts/ttp_metadata_check.py`（元数据可调率）/ `scripts/add_meta_triggers.py`（补长尾 tags）/ `scripts/route_eval.py`（现场口语评测，TOP1/TOP3/MISS）/ `scripts/full_reachability_audit.py`（全库逐张反向可达，2151/2178 直命 + 27 换词全中）/ `scripts/trim_scan.py`（只读裁卡扫描：重复簇/桩卡/零使用重资产，产出 trim_scan.json）/ `scripts/trim_execute.sh`（裁卡执行：备份→删→TRIM-MANIFEST→重建→门禁）/ `scripts/actionability_scan.py`（调得到≠用得到：正文命令/payload 覆盖）。仓库蒸馏覆盖率（2146 张里同名 837=39%、仅本地 1309=61%，1856 份 legacy 中 925 份在仓里零提及）用 `tgsec-repo-publishing/scripts/measure_repo_coverage.py` 量，别用「已吸收」含糊过去。整栈搬到别的机器（工具入仓 + 升级脚本 + 旧克隆迁移文档）见 `tgsec-repo-publishing` 的「发布工具链/迁移包」——拷贝必须整目录，`build_termdf.py`/`selftest.py`/`route_eval.py` 漏一个首次重建就炸。

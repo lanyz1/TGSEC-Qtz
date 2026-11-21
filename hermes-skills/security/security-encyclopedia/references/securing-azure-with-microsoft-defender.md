@@ -147,7 +147,7 @@ az security automation create \
 # Configure email notifications
 az security contact create \
   --name default \
-  --email "<EMAIL-REDACTED>" \
+  --email "soc-team@company.com" \
   --alert-notifications "on" \
   --alerts-to-admins "on"
 ```

@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/vishing-testing/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/vishing-testing/SKILL.md on 2026-10-21 -->
+
 ---
 name: vishing-testing
 description: 📞 电话诈骗与Vishing测试 (Vishing Testing)
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/vishing-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/vishing-testing/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/vishing-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/vishing-testing/…')`，不要相对 `references/legacy/` 解析。
 
@@ -163,7 +168,7 @@ exten => _X.,1,NoOp(拨出呼叫)
 EOF
 
 # 发起呼叫
-asterisk -rx 'channel originate SIP/trunk-provider/<PHONE-REDACTED> application echo'
+asterisk -rx 'channel originate SIP/trunk-provider/13800138000 application echo'
 ```
 
 ### 4. 语音分析与社会工程评估

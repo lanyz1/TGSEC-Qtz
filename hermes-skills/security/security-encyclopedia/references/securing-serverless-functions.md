@@ -61,7 +61,7 @@ aws iam put-role-policy \
       {
         "Effect": "Allow",
         "Action": ["secretsmanager:GetSecretValue"],
-        "Resource": "arn:aws:secretsmanager:us-east-1:123456789012:secret:<REDACTED>"
+        "Resource": "arn:aws:secretsmanager:us-east-1:123456789012:secret:order-api-key-*"
       }
     ]
   }'
@@ -88,7 +88,7 @@ def get_secret(secret_name):
 
     client = boto3.client('secretsmanager')
     response = client.get_secret_value(SecretId=secret_name)
-    secret = <REDACTED>'SecretString'])
+    secret = json.loads(response['SecretString'])
     _secret_cache[secret_name] = secret
     return secret
 

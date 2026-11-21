@@ -28,7 +28,7 @@
 - WebSocket `wss://lo.cweubis96s.com/ws`，消息 `[2B len][2B CRC-16(0x70B1)][4B ts秒][msgpack]`
 - 响应不对称：ASCII `"00000000"`(8字节) + msgpack body
 - 关键字段：app=RummyVIP=19(或YonoGames=17)；language=数字id(EN=2)；client_uuid=deviceid；code=""；bwss=0；dinfo='{"gid":"","sid":"","oper":""}'
-- LoginType：Guest=1、WX=2、ACCOUNT=4、REGISTER=5、TOKEN=<REDACTED>
+- LoginType：Guest=1、WX=2、ACCOUNT=4、REGISTER=5、TOKEN=6、APILOGIN=7、PHONE_REGIS=8、PHONE=9、GOOGLE=10、APPLE=11、FB=12、HUAWEI=13、OTPLESS=14
 - **卡点**：游客登录被禁，spcode 209 + "auth fail"（通用 Login fail）；所有 appId 均 auth fail；手机号/三方登录需真实凭证
 
 ## 关键结论

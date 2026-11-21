@@ -53,7 +53,7 @@ producer = Identity(
     name="ACME Threat Intel Team",
     identity_class="organization",
     sectors=["technology"],
-    contact_information="<EMAIL-REDACTED>"
+    contact_information="threatintel@acme.example.com"
 )
 
 # Create a malware object

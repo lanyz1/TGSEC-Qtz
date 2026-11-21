@@ -20,7 +20,7 @@ Treat every discovery as a typed asset in a graph, not a free-floating string.
 
 Every asset carries:
 - `type` — one of the 29 above.
-- `key` — unique dedup id (typed prefix, e.g. `sub:api.example.com`, `email:<EMAIL-REDACTED>`).
+- `key` — unique dedup id (typed prefix, e.g. `sub:api.example.com`, `email:alice@example.com`).
 - `value` — the actual string/object.
 - `sources[]` — every source that confirmed this asset (deduplicated).
 - `confidence` — TENTATIVE / FIRM / CONFIRMED.

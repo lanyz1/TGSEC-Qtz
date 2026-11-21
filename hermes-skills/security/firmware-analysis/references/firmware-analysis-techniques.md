@@ -142,7 +142,7 @@ dd if=DIR850L_REVB.bin bs=1 skip=$((0x1A0094)) of=dir.squashfs
 https://<api-host>/pf/<deviceId>/<token>
 ```
 
-其中 token 由设备本地计算，例如：`token = <REDACTED> || STATIC_KEY)` 的大写十六进制表示。
+其中 token 由设备本地计算，例如：`token = MD5(deviceId || STATIC_KEY)` 的大写十六进制表示。
 
 ### 提取流程
 

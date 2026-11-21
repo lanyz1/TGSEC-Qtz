@@ -171,7 +171,7 @@ const userSlice = createSlice({
 ```jsx
 // 🔴 Next.js getServerSideProps 泄露
 export async function getServerSideProps() {
-    const apiKey = <REDACTED>;
+    const apiKey = process.env.API_KEY;
     const data = await fetchData(apiKey);
 
     return {
@@ -184,7 +184,7 @@ export async function getServerSideProps() {
 
 // 🟢 安全: 只传递必要数据
 export async function getServerSideProps() {
-    const apiKey = <REDACTED>;
+    const apiKey = process.env.API_KEY;
     const data = await fetchData(apiKey);
 
     return {
@@ -298,14 +298,14 @@ const sensitiveData = shallowRef(null);  // 不会深度追踪
 // 🔴 nuxt.config.js 暴露敏感配置
 export default {
     publicRuntimeConfig: {
-        apiKey: <REDACTED>  // 🔴 会暴露到客户端
+        apiKey: process.env.API_KEY  // 🔴 会暴露到客户端
     }
 };
 
 // 🟢 安全: 使用 privateRuntimeConfig
 export default {
     privateRuntimeConfig: {
-        apiKey: <REDACTED>  // 只在服务端可用
+        apiKey: process.env.API_KEY  // 只在服务端可用
     },
     publicRuntimeConfig: {
         apiUrl: process.env.API_URL  // 公开信息
@@ -582,7 +582,7 @@ NEXT_PUBLIC_SECRET=xxx        // NEXT_PUBLIC_ 前缀会暴露
 
 // 🟢 安全: 敏感变量不使用公开前缀
 // .env
-API_KEY=<REDACTED>            // 不会暴露
+API_KEY=secret_key            // 不会暴露
 NEXT_PUBLIC_API_URL=https://api.example.com  // 公开信息可以
 ```
 

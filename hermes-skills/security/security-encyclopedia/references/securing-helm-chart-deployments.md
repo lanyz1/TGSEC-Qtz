@@ -33,7 +33,7 @@ Helm is the Kubernetes package manager. Securing Helm deployments requires valid
 gpg --full-generate-key
 
 # Package and sign chart
-helm package ./mychart --sign --key "<EMAIL-REDACTED>" --keyring ~/.gnupg/pubring.gpg
+helm package ./mychart --sign --key "helm-signing@example.com" --keyring ~/.gnupg/pubring.gpg
 
 # Verify chart signature
 helm verify mychart-0.1.0.tgz --keyring ~/.gnupg/pubring.gpg

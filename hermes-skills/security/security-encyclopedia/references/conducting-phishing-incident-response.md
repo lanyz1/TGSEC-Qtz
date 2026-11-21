@@ -99,7 +99,7 @@ DKIM:            FAIL (signature invalid)
 DMARC:           FAIL (policy: none - no enforcement)
 Received:        from mail.attacker-infra[.]net [45.33.x.x]
 X-Originating-IP: 45.33.x.x
-Message-ID:      <<EMAIL-REDACTED>>
+Message-ID:      <random@attacker-infra.net>
 ```
 
 Classification criteria:
@@ -167,14 +167,14 @@ Execute containment actions based on impact assessment:
 ```powershell
 # Microsoft 365: Revoke sessions and reset password
 Connect-AzureAD
-Revoke-AzureADUserAllRefreshToken -ObjectId "<EMAIL-REDACTED>"
-Set-AzureADUserPassword -ObjectId "<EMAIL-REDACTED>" -ForceChangePasswordNextLogin $true
+Revoke-AzureADUserAllRefreshToken -ObjectId "user@corp.com"
+Set-AzureADUserPassword -ObjectId "user@corp.com" -ForceChangePasswordNextLogin $true
 
 # Check for mailbox forwarding rules
-Get-InboxRule -Mailbox "<EMAIL-REDACTED>" | Where-Object {$_.ForwardTo -or $_.RedirectTo}
+Get-InboxRule -Mailbox "user@corp.com" | Where-Object {$_.ForwardTo -or $_.RedirectTo}
 
 # Remove suspicious forwarding rules
-Remove-InboxRule -Mailbox "<EMAIL-REDACTED>" -Identity "Rule Name"
+Remove-InboxRule -Mailbox "user@corp.com" -Identity "Rule Name"
 ```
 
 ### Step 5: Eradicate and Recover
@@ -245,7 +245,7 @@ PHISHING INCIDENT RESPONSE REPORT
 ===================================
 Incident:          INC-2025-1602
 Date Reported:     2025-11-16T09:15:00Z
-Reported By:       <EMAIL-REDACTED>
+Reported By:       jdoe@corp.example.com
 Classification:    Credential Phishing (AiTM)
 
 EMAIL ANALYSIS

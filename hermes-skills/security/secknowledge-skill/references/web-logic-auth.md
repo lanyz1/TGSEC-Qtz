@@ -204,7 +204,7 @@ Layer 4 支付验证: 回调金额=订单金额; 严格状态机; 全链路审�
 
 ```http
 POST /sendSmsCode HTTP/1.1
-phone=<PHONE-REDACTED>
+phone=13888888888
 
 # 响应中直接包含验证码
 {"code":0,"data":{"verifyCode":"123456"}}

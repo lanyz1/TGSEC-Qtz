@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/offensive-race-condition/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/offensive-race-condition/SKILL.md on 2026-10-21 -->
+
 ---
 name: offensive-race-condition
 description: "Race condition (TOCTOU) testing checklist: identifying timing windows, Burp Suite Turbo Intruder, Last-Byte sync technique, rate limit bypass, double-spend attacks, and concurrent request exploitation. Use for web app race condition testing or bug bounty time-of-check-to-time-of-use bugs."
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-race-condition`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-race-condition/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-race-condition`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-race-condition/…')`，不要相对 `references/legacy/` 解析。
 
@@ -712,8 +717,8 @@ Common in email change functionality:
 
 1. Setup:
    ```
-   Account A: Attacker --> <EMAIL-REDACTED>
-   Account B: Victim --> <EMAIL-REDACTED>
+   Account A: Attacker --> attacker@email.com
+   Account B: Victim --> victim@email.com
    ```
 2. When application updates email in database before confirmation
 3. Send parallel requests changing email between attacker and victim addresses

@@ -13,7 +13,7 @@
 
 ## 2. 海外主服 IP 被 WAF 针对(关键架构约束)
 
-- 同样的 token:主服(192.0.2.73,海外)调 user/info 全部 code=100;沪0(国内)正常
+- 同样的 token:主服(203.0.113.73,海外)调 user/info 全部 code=100;沪0(国内)正常
 - **网络请求必须在国内采集机执行,主服只做编排/落盘**。所有批量补拉走"主服 paramiko → 沪0 执行 → 结果回传"
 
 ## 3. orch8b 补漏架构(主服编排 + 8 台并行)
@@ -30,7 +30,7 @@ worker(shard):窗口 = [now-(shard%rounds+1)*30min, now-shard%rounds*30min)
 ```
 
 - cron `5,35 * * * *`(30min 间隔,单实例锁 /tmp/orch8b.lock 防重入)
-- seen 持久化增量:`/tmp/bk8_seen_<shard>.json` 为 **dict {token: <REDACTED>,加载时裁剪 >6h(旧 list 格式=过期池直接丢弃);只查新 token → 每轮几分钟
+- seen 持久化增量:`/tmp/bk8_seen_<shard>.json` 为 **dict {token: login_time}**,加载时裁剪 >6h(旧 list 格式=过期池直接丢弃);只查新 token → 每轮几分钟
 - 分发线程池 4 并发(8 台 ~30s);窗口 rounds=4(覆盖 2h,每窗 2 台并行)
 - 效果:首轮全量 40 家/57 项目;之后每 30min 增量轮 5-13 家。残余 = 报名后永不登录企业(物理边界,无解)
 

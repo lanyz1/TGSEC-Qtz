@@ -18,7 +18,7 @@ SellerAccountSettings 40+ 处 data-i18n(5 卡标题/表单标签/按钮/3 个密
 
 ## 环境坑复现
 - dev 反复崩(本周 8 次,Jest worker/EPIPE/未知):用户访问时崩 → 先 `process poll` 看进程再 `netstat` 清端口重启。用户已确认"崩了自动重启"。
-- **误操作 404 排查**:`/seller/account（<EMAIL-REDACTED>）` 全角括号邮箱路径 404 是用户复制粘贴带入,不是 bug——先看 dev 日志 `GET ... 404` 的 URL 再判断。
+- **误操作 404 排查**:`/seller/account（demo-view@example.com）` 全角括号邮箱路径 404 是用户复制粘贴带入,不是 bug——先看 dev 日志 `GET ... 404` 的 URL 再判断。
 - **prisma generate 双轨方案**:见 SKILL.md 环境坑(新 make-dev-schema.mjs 方案替代旧 sed 方法)。
 
 ## S15 类目行压缩布局与截断修复(commit 6112f67 + 64c0d8d)
@@ -33,6 +33,6 @@ SellerAccountSettings 40+ 处 data-i18n(5 卡标题/表单标签/按钮/3 个密
 批量生成测试数据(运费模板/售后工单)时"库里 count=5 但页面显示 0"的排查:
 1. **先 node 直查 prisma 确认数据在库**(`afterSaleCase.count()` / `findMany`),排除渲染层问题。
 2. **页面 SSR 层确认 afterSaleCases 为空数组**(浏览器 fetch 页面 HTML 看 KPI 数字,别只看视觉)。
-3. **查 resolveSellerStore(currentEmail()) 解析出的店铺**:demo 卖家账号(<EMAIL-REDACTED>)的 SellerAccount→Store 关联是"**演示查看店铺**"(cmsb0n9ys0004upd4g4p7bjoj),而售后/运费模板历史数据全在旧店"北线好物店"名下 → `where: {storeName: scope.storeName}` 查"演示查看店铺"自然 0 条。**根因 = 数据归属店铺错误,不是查询/渲染 bug**。
+3. **查 resolveSellerStore(currentEmail()) 解析出的店铺**:demo 卖家账号(demo-view@example.com)的 SellerAccount→Store 关联是"**演示查看店铺**"(cmsb0n9ys0004upd4g4p7bjoj),而售后/运费模板历史数据全在旧店"北线好物店"名下 → `where: {storeName: scope.storeName}` 查"演示查看店铺"自然 0 条。**根因 = 数据归属店铺错误,不是查询/渲染 bug**。
 4. **修法**:数据插到当前账号实际归属的店铺名下(O-DEMO-O1~O5 订单正是"演示查看店铺"的,关联它们),或把已有数据 UPDATE 到正确 storeName。
 5. **教训:侧栏显示"北线好物店 S-3002"是客户端 account API 的另一数据源,服务端 resolveSellerStore 才是页面查询真源——两者可能不一致,排查先查服务端 scope 解析结果**。运费模板同理:写 `Store.shippingTemplatesJson` 必须写对 storeId(演示查看店铺),写旧店页面空。

@@ -49,7 +49,7 @@ if (auth.mode === 'oauth') {
   opts.defaultHeaders['anthropic-beta'] = OAUTH_BETA;
 } else {
   // Standard API key mode
-  opts.apiKey = <REDACTED>;
+  opts.apiKey = auth.token;
 }
 ```
 

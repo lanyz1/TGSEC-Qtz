@@ -17,7 +17,7 @@ import json, os, sys, time, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 API = "https://api.doumvips.com"   # 换成目标 API 基址
-TOKEN = <REDACTED> if len(sys.argv) > 4 else ""
+TOKEN = sys.argv[4] if len(sys.argv) > 4 else ""
 START, END = int(sys.argv[1]), int(sys.argv[2])
 OUT = sys.argv[3]
 WORKERS = int(sys.argv[5]) if len(sys.argv) > 5 else 8

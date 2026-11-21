@@ -119,7 +119,7 @@ Google Workspace provides advanced phishing and malware protection through the A
 ### Step 6: Configure Email Authentication
 - Publish SPF record: `v=spf1 include:_spf.google.com ~all`
 - Enable DKIM signing in Admin Console > Apps > Google Workspace > Gmail > Authenticate email
-- Configure DMARC with monitoring: `v=DMARC1; p=none; rua=mailto:<EMAIL-REDACTED>`
+- Configure DMARC with monitoring: `v=DMARC1; p=none; rua=mailto:dmarc@company.com`
 - Progress DMARC to enforcement per organizational readiness
 
 ## Tools & Resources

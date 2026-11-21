@@ -119,7 +119,7 @@ Swagger 未授权
 
 ```python
 R(u, "/assets/js/backend/index.js")                              # FastAdmin(TP5) 特征
-R(u, "/index.php/api/ems/send", "email=<EMAIL-REDACTED>&event=register")  # FastAdmin 未授权 Ems(账号存在性 oracle)
+R(u, "/index.php/api/ems/send", "email=t@t.com&event=register")  # FastAdmin 未授权 Ems(账号存在性 oracle)
 R(u, "/swagger-ui.html"); R(u, "/swagger-resources")             # springfox
 R(u, "/v3/api-docs"); R(u, "/actuator/env"); R(u, "/actuator/health")
 R(u, "/druid/index.html")                                        # Druid 监控台(中台常见)

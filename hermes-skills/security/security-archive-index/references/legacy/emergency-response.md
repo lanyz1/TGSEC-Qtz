@@ -10,6 +10,7 @@ metadata:
 
 > 归档卡：原目录 `/root/.hermes/skills/security/emergency-response`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/emergency-response/…')`，不要相对 `references/legacy/` 解析。
 
+
 # 应急响应方法论
 
 > Linux + Windows 双平台入侵排查操作手册。按阶段推进，每步产出明确结论后再进入下一步。

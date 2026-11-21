@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/tikflow-prod-ops/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/tikflow-prod-ops/SKILL.md on 2026-10-21 -->
+
 ---
 name: tikflow-prod-ops
 description: >-
@@ -8,6 +10,9 @@ owned: true
 tier: ops
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/tikflow-prod-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tikflow-prod-ops/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/tikflow-prod-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tikflow-prod-ops/…')`，不要相对 `references/legacy/` 解析。
 
@@ -91,8 +96,8 @@ const user = await p.$transaction(async (tx) => {
 
 ## 测试账号（生产库，勿乱动）
 
-- `<EMAIL-REDACTED>`（ADMIN）/ `<EMAIL-REDACTED>`（测试）
-- `<EMAIL-REDACTED>`（测试账号，余额 5000，密码在会话记录——再建新号走上面流程）
+- `admin@tikflow.dev`（ADMIN）/ `demo@tikflow.dev`（测试）
+- `tk201cb0@tikflow.dev`（测试账号，余额 5000，密码在会话记录——再建新号走上面流程）
 
 ## 相关
 

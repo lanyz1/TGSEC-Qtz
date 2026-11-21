@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/phishing-infrastructure/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/phishing-infrastructure/SKILL.md on 2026-10-21 -->
+
 ---
 name: phishing-infrastructure
 description: ⚙️ 钓鱼基础设施搭建 (Phishing Infrastructure)
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/phishing-infrastructure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/phishing-infrastructure/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/phishing-infrastructure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/phishing-infrastructure/…')`，不要相对 `references/legacy/` 解析。
 
@@ -100,10 +105,10 @@ chown opendkim:opendkim /etc/opendkim/keys/default.private
 # phish-domain.com  TXT "v=spf1 mx ip4:YOUR_IP ~all"
 
 # DMARC 记录
-# _dmarc.phish-domain.com  TXT "v=DMARC1; p=none; rua=mailto:<EMAIL-REDACTED>"
+# _dmarc.phish-domain.com  TXT "v=DMARC1; p=none; rua=mailto:admin@phish-domain.com"
 
 # 发送测试邮件
-echo "This is a test phishing email" | mail -s "Test" -r "<EMAIL-REDACTED>" <EMAIL-REDACTED>
+echo "This is a test phishing email" | mail -s "Test" -r "security@phish-domain.com" target@victim.com
 ```
 
 ### 3. 反向代理钓鱼 (Modlishka)

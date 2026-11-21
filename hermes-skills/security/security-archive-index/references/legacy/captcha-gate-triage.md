@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/captcha-gate-triage/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/captcha-gate-triage/SKILL.md on 2026-10-21 -->
+
 ---
 name: captcha-gate-triage
 description: Use when 登录/注册被验证码/人机闸门挡住. 先判离线/降级模式免浏览器打穿, 再上浏览器.
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/captcha-gate-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/captcha-gate-triage/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/captcha-gate-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/captcha-gate-triage/…')`，不要相对 `references/legacy/` 解析。
 
@@ -35,7 +40,7 @@ curl -sk 'https://<目标>/<captcha-act>' \
 1. **产品开源就直接读 policy 源码,数校验函数的调用点** —— 调用点数量 = 被保护的路径数;顺带确认 OAuth 注册路径是否同过这堵墙(同过 = 无 OAuth 旁路)。
 2. **第三方登录开关用活体探针判,不看开关名/按钮**:逐个打 `GET /api/v1/auth/oauth/<provider>/start` —— 启用回 302 到供应商 authorize(带 `client_id`/`scope`/`state`),未启用回 `OAUTH_DISABLED` 类文案。
 3. **解析歧义排查清单**(逐条实测,现代实现多数已封):
-   - `<EMAIL-REDACTED>@attacker.com` 双 `@`:实现用 `strings.Cut(email,"@")`(切第一个)再拒「域内含 @」⇒ **封死**;用 `LastIndex`/取最后一段 ⇒ 可绕。**读实现,别猜**。
+   - `a@qq.com@attacker.com` 双 `@`:实现用 `strings.Cut(email,"@")`(切第一个)再拒「域内含 @」⇒ **封死**;用 `LastIndex`/取最后一段 ⇒ 可绕。**读实现,别猜**。
    - 大小写/尾点/空白归一化(`ToLower` + `TrimRight(".")`)基本是标准动作 ⇒ 无隙。
    - `*.` 只通配子域、前缀为精确匹配 ⇒ punycode/homoglyph 无效(且域名还必须能被对方 MTA 投递)。
 4. 结论:白名单域墙通常**硬**。时间花在「搞到白名单域真邮箱」上,别在解析上钻牛角尖。

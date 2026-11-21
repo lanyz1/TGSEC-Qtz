@@ -77,7 +77,7 @@ Privacy Review:    Completed — compliant with acceptable use policy
 Query comprehensive activity for the subject:
 
 ```spl
-index=* (user="jsmith" OR src_user="jsmith" OR sender="<EMAIL-REDACTED>"
+index=* (user="jsmith" OR src_user="jsmith" OR sender="jsmith@company.com"
          OR SubjectUserName="jsmith")
 earliest="2024-03-01" latest=now
 | eval event_category = case(
@@ -100,7 +100,7 @@ earliest="2024-03-01" latest=now
 
 ```spl
 index=o365 sourcetype="o365:management:activity" Operation IN ("FileDownloaded", "FileSynced")
-UserId="<EMAIL-REDACTED>" earliest=-30d
+UserId="jsmith@company.com" earliest=-30d
 | stats count AS downloads, sum(eval(if(isnotnull(FileSize), FileSize, 0))) AS total_bytes,
         dc(SourceFileName) AS unique_files
   by UserId, SiteUrl, _time
@@ -129,7 +129,7 @@ index=sysmon EventCode=1 Computer="WORKSTATION-JSMITH"
 
 ```spl
 index=email sourcetype="o365:messageTrace"
-SenderAddress="<EMAIL-REDACTED>"
+SenderAddress="jsmith@company.com"
 | eval is_external = if(match(RecipientAddress, "@company\.com$"), 0, 1)
 | eval has_attachment = if(isnotnull(AttachmentName), 1, 0)
 | stats count AS total_emails,

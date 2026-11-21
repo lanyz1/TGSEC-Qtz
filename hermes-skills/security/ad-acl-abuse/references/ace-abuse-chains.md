@@ -481,8 +481,8 @@ python3 psexec.py ./Administrator:"$LAPS_PASS"@TARGET_PC
 
 ```cypher
 // 查找所有到 Domain Admins 的最短 ACE 路径
-MATCH p=shortestPath((u:User)-[r*1..]->(g:Group {name:"DOMAIN <EMAIL-REDACTED>"}))
-WHERE u.name <> "<EMAIL-REDACTED>"
+MATCH p=shortestPath((u:User)-[r*1..]->(g:Group {name:"DOMAIN ADMINS@CORP.LOCAL"}))
+WHERE u.name <> "ADMINISTRATOR@CORP.LOCAL"
 AND ALL(rel IN relationships(p) WHERE type(rel) IN [
     'GenericAll', 'GenericWrite', 'WriteDacl', 'WriteOwner',
     'Owns', 'ForceChangePassword', 'AddMember', 'AllExtendedRights'
@@ -562,7 +562,7 @@ RETURN p
 
 // GPO 链接到的 OU 及其包含的计算机
 MATCH (g:GPO)-[:GpLink]->(ou:OU)-[:Contains*1..]->(c:Computer)
-WHERE g.name = "<EMAIL-REDACTED>"
+WHERE g.name = "TARGET_GPO@CORP.LOCAL"
 RETURN g, ou, c
 ```
 

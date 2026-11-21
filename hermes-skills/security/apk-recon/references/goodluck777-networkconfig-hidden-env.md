@@ -72,14 +72,14 @@ def ark_request(host, key, endpoint, payload):
 ```
 /APK_Download/.git/config:
   [remote "origin"]
-    url = <EMAIL-REDACTED>:IGS-ARCADE-DIVISION-RD5/SGC_Deployment.git
+    url = git@github.com:IGS-ARCADE-DIVISION-RD5/SGC_Deployment.git
     promisor = true
 
 /APK_Download/.git/packed-refs:
   → TW/JP/MY/SG/TH 各区域分支
 
 /APK_Download/.git/logs/HEAD:
-  → 开发者邮箱 <EMAIL-REDACTED>
+  → 开发者邮箱 panther2024@panther2024deMac-mini.local
 ```
 
 ## 前端硬编码密钥（h5 bundle）

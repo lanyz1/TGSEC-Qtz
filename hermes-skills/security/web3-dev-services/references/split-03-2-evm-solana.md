@@ -17,7 +17,7 @@ import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
 /// @title 自定义ERC-20代币 — 含销毁/投票/黑名单/交易限制/反巨鲸
-/// @custom:security-contact <EMAIL-REDACTED>
+/// @custom:security-contact audit@example.com
 contract CustomToken is ERC20, ERC20Burnable, ERC20Permit, Ownable, ReentrancyGuard {
     // === 状态变量 ===
     uint256 public constant MAX_SUPPLY = 1_000_000_000 * 10**18; // 10亿
@@ -610,7 +610,7 @@ pub mod custom_token {
                 authority: ctx.accounts.authority.to_account_info(),
             },
         );
-        token:<REDACTED>, initial_supply)?;
+        token::mint_to(cpi_ctx, initial_supply)?;
 
         token_data.total_supply = initial_supply;
         Ok(())
@@ -637,7 +637,7 @@ pub mod custom_token {
                     authority: ctx.accounts.authority.to_account_info(),
                 },
             );
-            token:<REDACTED>, fee_amount)?;
+            token::transfer(cpi_ctx, fee_amount)?;
         }
 
         // 转剩余
@@ -649,7 +649,7 @@ pub mod custom_token {
                 authority: ctx.accounts.authority.to_account_info(),
             },
         );
-        token:<REDACTED>, transfer_amount)?;
+        token::transfer(cpi_ctx, transfer_amount)?;
 
         emit!(TransferEvent {
             from: ctx.accounts.authority.key(),
@@ -692,7 +692,7 @@ pub struct InitializeToken<'info> {
         init,
         payer = authority,
         token::mint = mint,
-        token:<REDACTED> = authority,
+        token::authority = authority,
     )]
     pub token_account: Account<'info, TokenAccount>,
 

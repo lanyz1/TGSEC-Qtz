@@ -99,7 +99,7 @@ aws ec2 modify-instance-attribute --instance-id i-0abc123 \
 **Azure Containment:**
 ```powershell
 # Disable compromised user
-Set-AzureADUser -ObjectId "<EMAIL-REDACTED>" -AccountEnabled $false
+Set-AzureADUser -ObjectId "user@tenant.onmicrosoft.com" -AccountEnabled $false
 
 # Revoke all sessions
 Revoke-AzureADUserAllRefreshToken -ObjectId "user-object-id"

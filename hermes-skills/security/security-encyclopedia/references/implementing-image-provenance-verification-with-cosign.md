@@ -110,7 +110,7 @@ cosign sign ghcr.io/myorg/myapp:v1.0.0 \
 ```bash
 # Verify by email identity
 cosign verify ghcr.io/myorg/myapp:v1.0.0 \
-  --certificate-identity=<EMAIL-REDACTED> \
+  --certificate-identity=builder@example.com \
   --certificate-oidc-issuer=https://accounts.google.com
 
 # Verify by GitHub Actions workflow
@@ -284,14 +284,14 @@ spec:
 
 ```bash
 # Search Rekor for image signatures
-rekor-cli search --email <EMAIL-REDACTED>
+rekor-cli search --email builder@example.com
 
 # Get specific entry
 rekor-cli get --uuid <entry-uuid>
 
 # Verify entry inclusion
 cosign verify ghcr.io/myorg/myapp:v1.0.0 \
-  --certificate-identity=<EMAIL-REDACTED> \
+  --certificate-identity=builder@example.com \
   --certificate-oidc-issuer=https://accounts.google.com
 ```
 

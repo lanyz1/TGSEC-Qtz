@@ -20,7 +20,7 @@
 2. https://attacker.com/target.com          → 路径包含
 3. https://attacker.com?u=https://target.com → 查询参数包含
 4. https://attacker.com#target.com          → hash包含
-5. https://<EMAIL-REDACTED>          → @前为userinfo，host是attacker.com
+5. https://target.com@attacker.com          → @前为userinfo，host是attacker.com
 6. https://target.com.evil.com              → 前缀匹配
 7. https://target.comm.attacker.com         → 前缀+后缀字符
 8. IDN同形字（homograph）：punycode校验与显示不一致

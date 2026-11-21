@@ -1,4 +1,4 @@
-# 卖家账号全量删除 runbook（2026-08-11 <EMAIL-REDACTED> / Tourwin Store 实测）
+# 卖家账号全量删除 runbook（2026-08-11 3040063959@qq.com / Tourwin Store 实测）
 
 用户要求"删掉某卖家账号所有信息，可重新注册"时按此执行。
 

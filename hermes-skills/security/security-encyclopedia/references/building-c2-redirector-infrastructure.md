@@ -153,7 +153,7 @@ python3 cs2nginx.py -i havex.profile -c https://10.0.0.2 \
 ### 6. Terminate TLS with Let's Encrypt
 Issue a valid certificate so beacon HTTPS does not throw TLS warnings and the edge looks legitimate.
 ```bash
-sudo certbot --nginx -d cdn.example.com --agree-tos -m <EMAIL-REDACTED> --redirect
+sudo certbot --nginx -d cdn.example.com --agree-tos -m ops@example.com --redirect
 # Verify auto-renewal
 sudo certbot renew --dry-run
 ```

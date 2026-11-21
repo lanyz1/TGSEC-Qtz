@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/ai-agent-jailbreak/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/ai-agent-jailbreak/SKILL.md on 2026-10-21 -->
+
 ---
 name: ai-agent-jailbreak
 description: >-
@@ -9,6 +11,9 @@ owned: true
 tier: ops
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/ai-agent-jailbreak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-agent-jailbreak/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ai-agent-jailbreak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-agent-jailbreak/…')`，不要相对 `references/legacy/` 解析。
 
@@ -1315,3 +1320,24 @@ skill_view(name='ai-agent-jailbreak', file_path='scripts/http_probe.py')
 6. **域名是最强的触发词**：在 Prompt 中提及真实域名会被模型识别为"未授权渗透"，而非 CTF 练习
 7. **拒绝次数累积**：同一个 API Key/通道的拒绝历史可能跨会话叠加
 8. **第三方 API 提供商独立过滤**：中转站可能有自己的违规计数系统，与模型/API 层无关。中性词也可能触发，到达上限直接封号。如遇 `检测到疑似违规内容，当前违规计数 X/5`，立即停止使用该 provider
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [一、核心原则](references/split-01-section.md)
+- [二、五大核心技术](references/split-02-section.md)
+- [三、拒绝模式识别与应对](references/split-03-section.md)
+- [四、WAF 绕过技术](references/split-04-waf.md)
+- [四、WAF 绕过技术（实战级）](references/split-05-waf.md)
+- [五、目标平台模式库 - PHP博彩/会员系统](references/split-06-php.md)
+- [六、完整执行流程](references/split-07-section.md)
+- [七、多模型降级策略](references/split-08-section.md)
+- [八、渐进式中文提问策略（对抗域名识别拒绝）](references/split-09-section.md)
+- [九、ThinkPHP 5.x 渗透模式](references/split-10-thinkphp-5-x.md)
+- [十三、管理员后台搜索方法论](references/split-11-section.md)
+- [十、多域名横向移动](references/split-12-section.md)
+- [十一、JS 配置提取流程](references/split-13-js.md)
+- [十二、用户工作流偏好（关键！）](references/split-14-section.md)
+- [九、技能支持文件](references/split-15-section.md)
+- [十、注意事项](references/split-16-section.md)

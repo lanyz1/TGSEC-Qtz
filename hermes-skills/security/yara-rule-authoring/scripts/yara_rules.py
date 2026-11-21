@@ -652,7 +652,7 @@ COMMON_SEQUENCES = (
     b"HTTP",
 )
 
-# One hex token: <REDACTED> byte, nibble wildcard, literal byte, jump, or grouping.
+# One hex token: wildcard byte, nibble wildcard, literal byte, jump, or grouping.
 _HEX_TOKEN_RE = re.compile(r"\?\?|[0-9A-Fa-f]\?|\?[0-9A-Fa-f]|[0-9A-Fa-f]{2}|\[[^\]]*\]|[()|]")
 
 

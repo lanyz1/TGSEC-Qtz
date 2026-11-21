@@ -3,8 +3,8 @@
 # SecurityTrails(API key)
 curl -s "https://api.securitytrails.com/v1/domain/target.com/subdomains" -H "APIKEY: <key>" | jq '.subdomains[]'
 # VirusTotal
-curl "https://www.virustotal.com/vtapi/v2/domain/report?apikey=<REDACTED>" | jq '.subdomains[]'
+curl "https://www.virustotal.com/vtapi/v2/domain/report?apikey=KEY&domain=target.com" | jq '.subdomains[]'
 # 同 IP 旁站
-curl "https://api.hackertarget.com/reverseiplookup/?q=1.2.3.4"
+curl "https://api.hackertarget.com/reverseiplookup/?q=192.0.2.4"
 ```
 

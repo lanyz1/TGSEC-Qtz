@@ -176,8 +176,8 @@ Search for all recipients of the same phishing email in Splunk:
 
 ```spl
 index=email sourcetype="o365:messageTrace"
-(SenderAddress="<EMAIL-REDACTED>" OR Subject="Urgent: Password Reset Required"
- OR MessageId="<<EMAIL-REDACTED>>")
+(SenderAddress="attacker@evil-domain.com" OR Subject="Urgent: Password Reset Required"
+ OR MessageId="<phishing-message-id@evil.com>")
 earliest=-7d
 | stats count by RecipientAddress, DeliveryStatus, MessageTraceId
 | sort - count
@@ -196,7 +196,7 @@ params = {
     "$top": 100
 }
 response = requests.get(
-    "https://graph.microsoft.com/v1.0/users/<EMAIL-REDACTED>/messages",
+    "https://graph.microsoft.com/v1.0/users/admin@company.com/messages",
     headers=headers, params=params
 )
 messages = response.json()["value"]
@@ -231,7 +231,7 @@ index=proxy dest="evil-login.example.com" http_method=POST earliest=-7d
 # Microsoft 365 Compliance Search and Purge
 New-ComplianceSearch -Name "Phishing_Purge_2024_0315" `
     -ExchangeLocation All `
-    -ContentMatchQuery '(From:<EMAIL-REDACTED>) AND (Subject:"Urgent: Password Reset Required")'
+    -ContentMatchQuery '(From:attacker@evil-domain.com) AND (Subject:"Urgent: Password Reset Required")'
 
 Start-ComplianceSearch -Identity "Phishing_Purge_2024_0315"
 
@@ -249,7 +249,7 @@ New-ComplianceSearchAction -SearchName "Phishing_Purge_2024_0315" -Purge -PurgeT
 
 ```powershell
 # Force password reset for impacted users
-$impactedUsers = @("<EMAIL-REDACTED>", "<EMAIL-REDACTED>")
+$impactedUsers = @("user1@company.com", "user2@company.com")
 foreach ($user in $impactedUsers) {
     Set-MsolUserPassword -UserPrincipalName $user -ForceChangePassword $true
     Revoke-AzureADUserAllRefreshToken -ObjectId (Get-AzureADUser -ObjectId $user).ObjectId

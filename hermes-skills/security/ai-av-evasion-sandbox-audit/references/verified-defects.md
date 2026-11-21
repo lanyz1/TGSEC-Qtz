@@ -49,7 +49,7 @@
 | 模块 | 结果 |
 |---|---|
 | `apk-evasion.py` | 能跑,但**只输出 16 个 .java 代码模板** + 写死的“检测结论”,**不动 APK**。`detect_environment()` 自认 `is_sandbox=True,  # Placeholder - would run actual detection`,连 indicators 都是硬编码字符串 |
-| `apk-packer.py` | **完全不可用**:`line 2323 self.aes_key = <REDACTED> → `AttributeError: type object 'AESGCMEncryptor' has no attribute 'generate_key'`,启动即崩,连 APK 都没读 |
+| `apk-packer.py` | **完全不可用**:`line 2323 self.aes_key = AESGCMEncryptor.generate_key()` → `AttributeError: type object 'AESGCMEncryptor' has no attribute 'generate_key'`,启动即崩,连 APK 都没读 |
 | `apk-obfuscator.py` | **三处独立缺陷,产物从未生成过**:① `--all` → `_split_string` line 1629 `random.randint(2, min(8, len(remaining)))` 剩 1 字符时 `randint(2,1)` → `ValueError: empty range for randrange() (2, 2, 0)`;**数学上必然发生** ② 相对路径输出 → line 2226 `os.makedirs(os.path.dirname('obf2.apk')='')` → `FileNotFoundError: ''` ③ 绝对路径 + 去掉 constant-blind 后走到回编译 → `RuntimeError: apktool rebuild failed`,手工复现(注释 `_cleanup` 保留现场)拿到真实错误——同一个 `smali/d0/c.smali` 里 **4 类缺陷**:`[19,4] Invalid register: v-1. Must be between v0 and v15` / `[28,4] Invalid register: v-2` / `[16,4] This method requires at least 2 registers, for the method parameters` / `[32,4] There is already a label with that name.` → 注入代码的**寄存器分配无边界检查**(算出负号、` .registers` 声明数不够)+ **标签不查重** → apktool 拒绝编译 |
 
 但请注意:apk-obfuscator 的**前半段是真工作的**——apktool 反编译成功、提取并 AES 加密 3098 个字符串常量、控制流混淆应用到 2248 个文件。它死在“把混淆结果写回合法 smali”这一步(寄存器分配没做边界检查)。这是本包唯一“半成品但方向真实”的模块。

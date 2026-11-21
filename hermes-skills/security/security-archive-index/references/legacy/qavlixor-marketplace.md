@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/qavlixor-marketplace/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/qavlixor-marketplace/SKILL.md on 2026-10-21 -->
+
 ---
 name: qavlixor-marketplace
 description: >-
@@ -8,6 +10,9 @@ owned: true
 tier: general
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-marketplace`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-marketplace/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-marketplace`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-marketplace/…')`，不要相对 `references/legacy/` 解析。
 
@@ -101,7 +106,7 @@ pack: survey-skill
 
 ### 5. 验证
 - 语言切换真源 = **localStorage**（客户端）+ cookie（SSR）：验证中英须用页面右上角 LanguageSwitcher 点击，直接 document.cookie 不触发（坑 #36）
-- 登录：卖家 <EMAIL-REDACTED> / 管理端 <EMAIL-REDACTED>（密码见 docs/internal-test-accounts.txt）
+- 登录：卖家 demo-view@example.com / 管理端 root.admin@globalmart.test（密码见 docs/internal-test-accounts.txt）
 - 每次改代码后写 `docs/ops-log/YYYY-MM-DD-操作日志.md` + 完成单元自动 commit（不 push）
 
 ### 6. 用户删除型需求
@@ -172,8 +177,8 @@ pack: survey-skill
 
 ### 13. 上线前全员测试体系（2026-08-07，生产已建）
 3 个线下员工分工测试（买家端/卖家端/管理端），QA 账号全部 **@qavlixor.test 测试域**隔离（与真实商家数据完全隔离，测完整体禁用）：
-- 买家：`qa-buyer-1/2/<EMAIL-REDACTED>`（密码 `QaTest!2026`，管理端代充 200 USDT 各）
-- 卖家：`<EMAIL-REDACTED>`（approved + 店铺"QA测试店铺" + SellerWallet 500）
+- 买家：`qa-buyer-1/2/3@qavlixor.test`（密码 `QaTest!2026`，管理端代充 200 USDT 各）
+- 卖家：`qa-seller-1@qavlixor.test`（approved + 店铺"QA测试店铺" + SellerWallet 500）
 - 管理端：7 角色现有账号（新密码在用户桌面《Qavlixor管理密码.txt》，勿写入 docs）
 - **【最终版·用户要求逐按钮颗粒度】504 条逐项测试用例**（C-01~C-200 买家 / S-01~S-167 卖家 / A-01~A-137 管理端）在 **docs/qa/** 四个文件（总览与分工/买家端/卖家端/管理端，桌面同步一份给员工用）。**用户 2026-08-07 明确纠正过粗版方案"太粗糙"——测试方案必须覆盖每个按钮/输入框/下拉/弹窗/二次确认/禁用态/空态/错误提示/状态机边界/权限隔离/跨端联动，每条含【步骤】+【预期】+ 边界，不能写"测试某页"这种粒度**。编制方法论（子代理提取三端交互清单 → 逐按钮转用例）见 `references/qa-test-cases-2026-08.md`
 - **测试红线**：提现只申请小额且管理端一律【驳回】不真打款；买家充值走收银台流程、财务确认由管理端模拟；不碰真实商家（星桥优选店等）数据；破坏性操作（删店/批量删品）禁止
@@ -225,9 +230,9 @@ pack: survey-skill
 - **根因**：通知铃铛（卖家/管理端 NotificationBell）count = **7 天内通知总数（不区分已读）**且**无已读 API/字段** → 点开面板、看完通知角标永不减。chat 消息体系（买家/卖家导航 ChatUnreadBadge）已读链路本来就正常（readAt 口径 + 15s 轮询 + ChatWorkspace 打开会话/收到对方消息即 POST read）
 - **排查三步**：① count 口径是否区分已读（grep notifications-recent 的 count 计算）② 已读 API/字段是否存在 ③ 前端打开/点击是否调已读。**角标分三类语义**：已读类（chat/通知——点击应减）、待办类（nav-counts 的订单/售后/审核队列——处理完才减，语义正确勿改成已读）
 - **通知已读体系修复模式**（commit f7ca07d）：schema NotificationMessage 加 `readAt DateTime?` → 已读 API `POST /api/notifications/read`（updateMany where recipientEmail + channel=in_app + readAt null）→ notifications-recent（seller+admin 两个文件）count 改 `!row.readAt` → NotificationBell 打开面板即调已读 API + `setCount(0)` 本地立即清零（不等 60s 轮询）→ 通知中心页（/seller/notifications）进入即 updateMany 已读 → **新建 /admin/notifications 通知中心**（原铃铛"查看全部"指向 404 页；复用 SellerNotificationList **纯展示组件** tabs/items 由服务端传入，admin/seller 通用）
-- 验证：DB 插一条测试通知 → 登录 → notifications-recent count=1 → POST read 200 → count=0；chat 同理（unread 10→9）；测完清理测试通知（deleteMany title 前缀）\n- **【2026-08-08 用户截图反馈】待办类角标口径：draft 草稿不计入待审核**：管理端侧栏「商户审核」角标显示 2 且永不减——原口径 `status notIn [approved, rejected]` 把**16 天未提交资料的草稿商户**（<EMAIL-REDACTED>）也算待审核。修复（commit befae60）：admin nav-counts sellers + 总览 KPI 两处改 `status: \"submitted\"` only（列表页 cnStatus 此前已正确显示\"草稿\"）。**通用模式：`notIn[终态]` 不等于\"待办\"——凡有草稿/未提交中间态的口径必须显式白名单**（submitted/submitted_for_review），grep 全局 `notIn.*approved` 或 `in.*draft` 排查；KPI 卡/角标/列表计数三处口径要逐一核对
+- 验证：DB 插一条测试通知 → 登录 → notifications-recent count=1 → POST read 200 → count=0；chat 同理（unread 10→9）；测完清理测试通知（deleteMany title 前缀）\n- **【2026-08-08 用户截图反馈】待办类角标口径：draft 草稿不计入待审核**：管理端侧栏「商户审核」角标显示 2 且永不减——原口径 `status notIn [approved, rejected]` 把**16 天未提交资料的草稿商户**（2581339376@qq.com）也算待审核。修复（commit befae60）：admin nav-counts sellers + 总览 KPI 两处改 `status: \"submitted\"` only（列表页 cnStatus 此前已正确显示\"草稿\"）。**通用模式：`notIn[终态]` 不等于\"待办\"——凡有草稿/未提交中间态的口径必须显式白名单**（submitted/submitted_for_review），grep 全局 `notIn.*approved` 或 `in.*draft` 排查；KPI 卡/角标/列表计数三处口径要逐一核对
 - **【2026-08-08 用户反馈】卖家端售后工单角标恒 0 = 状态枚举中英双轨**：nav-counts 售后口径原查 `status: \"商家处理中\"`（中文），但生产 afterSaleCase.status **中英双轨**（有\"已退款/已关闭/商家处理中\"中文值，也有 `seller_reviewing`/`seller_refund`/`seller_approved` 英文枚举）→ 英文状态的工单永远查不到 → 角标恒 0。修复（commit ecb10b4）：口径改 `status: { notIn: [\"已退款\", \"已关闭\", \"refunded\", \"closed\"] }`（未完结都提醒；>99 显示 99+ 的红色角标渲染层本就有，与订单同款）。**通用模式：状态枚举查询/筛选前先 `groupBy` 查生产实际分布**（本项目状态值中英文混存不止一处——afterSaleCase.status、orderStatus 也有中文镜像历史），别假设枚举是单一语种；角标类问题排查顺序 = 渲染层有无 badgeKey/计数（有）→ 口径查询是否命中实际数据（groupBy 对照）→ 修复口径
-- **【2026-08-08 第二轮·用户报\"还没修复完\"】售后角标根因在脏数据：storeName 存了邮箱**——口径修对后仍有未完结售后单（A-1783266060100-9136）查不到：其 `storeName` 是**卖家邮箱**（`<EMAIL-REDACTED>`）而非店铺名（\"星桥优选店\"）→ 按店铺名查恒 0（买家申请创建的源头代码是对的 `storeName: order.store.name`，脏数据是历史旧代码遗留）。**修复（commit cd35f87+b44b4a0）**：① nav-counts 与卖家售后列表（app/seller/aftersales/page.tsx）改**按订单归属兜底**：先查该店全部订单 orderNo 集合 → `OR: [{ storeName: 店名 }, { orderId: { in: 店订单 } }]`（双口径并集，未来脏数据也免疫）② 存量脏数据修复脚本（未完结售后单逐条对齐订单店铺名）③ scope 可能为 null 的 tsc 处理。**通用教训：归属类查询（按店名/按邮箱）先 `groupBy storeName` 对照真实数据分布——本项目 storeName 字段有\"店名/邮箱/乱值\"三种形态**；用户报\"还没修复\"时先验证数据侧（groupBy 实际分布）而非只改代码口径
+- **【2026-08-08 第二轮·用户报\"还没修复完\"】售后角标根因在脏数据：storeName 存了邮箱**——口径修对后仍有未完结售后单（A-1783266060100-9136）查不到：其 `storeName` 是**卖家邮箱**（`seller01@qavlixor.com`）而非店铺名（\"星桥优选店\"）→ 按店铺名查恒 0（买家申请创建的源头代码是对的 `storeName: order.store.name`，脏数据是历史旧代码遗留）。**修复（commit cd35f87+b44b4a0）**：① nav-counts 与卖家售后列表（app/seller/aftersales/page.tsx）改**按订单归属兜底**：先查该店全部订单 orderNo 集合 → `OR: [{ storeName: 店名 }, { orderId: { in: 店订单 } }]`（双口径并集，未来脏数据也免疫）② 存量脏数据修复脚本（未完结售后单逐条对齐订单店铺名）③ scope 可能为 null 的 tsc 处理。**通用教训：归属类查询（按店名/按邮箱）先 `groupBy storeName` 对照真实数据分布——本项目 storeName 字段有\"店名/邮箱/乱值\"三种形态**；用户报\"还没修复\"时先验证数据侧（groupBy 实际分布）而非只改代码口径
 
 ### 18. 批量生成/大列表渲染提速模式（2026-08-08 用户反馈"勾选店铺多后跳转/点击操作都很慢"）
 校验订单批量生成（/api/test-orders + /admin/test-orders）两处慢的根因与修复（commit 71ae825）：
@@ -627,7 +632,7 @@ sync-content-i18n.mjs（每小时 cron 机翻）
 - `references/security-audit-buyer-2026-08.md` — 买家端安全审计完整缺陷清单（严重度/位置/场景/修复）
 - `references/pitfalls.md` — 坑库：@url 链接 404、datetime-local 时区、admin 铃铛 API、dev 崩溃恢复、AdminUser/权限表、买家余额闭环（BuyerWallet/充值/提现/管理端审核）、货币 USDT 化根因、**$transaction catch 陷阱**、新表接入后 KPI 漏计扫描、逻辑缺陷检查清单
 - `references/translation-system-map.md` — **翻译体系全景图**（2026-08-09 盘点定稿）：四层翻译机制（静态键/发品即翻/live-dict 写入即翻/cron sync）清单与挂钩点、翻译通道入口表、UiTranslation 词典手动补条模式、**Product.specs 产品参数翻译缺口**（唯一真缺口，修复三处）、生产 crontab 全貌 + sed 编辑坑
-- `references/production-deploy.md` — **生产部署全流程**（2026-08 首次实战）：SSH root@202.95.1.135:**12125**（标准 22 全拒，别试）、密码在 `~/.ssh/deploy_pw`、paramiko 连接、备份→git archive→sftp→解压→db push→build→pm2 restart；**cssnano "Unexpected '/'" 构建失败排障**（dev 永不报、二分定位、根因=CSS 注释块长中文+括号→改写纯 ASCII 修）
+- `references/production-deploy.md` — **生产部署全流程**（2026-08 首次实战）：SSH root@203.0.113.135:**12125**（标准 22 全拒，别试）、密码在 `~/.ssh/deploy_pw`、paramiko 连接、备份→git archive→sftp→解压→db push→build→pm2 restart；**cssnano "Unexpected '/'" 构建失败排障**（dev 永不报、二分定位、根因=CSS 注释块长中文+括号→改写纯 ASCII 修）
 
 ### 22.13 部署提速：为什么慢 + fast-deploy.sh（2026-08-08 用户"怎么感觉部署生产变慢了"）
 - **慢的根因（实测一轮部署 ~3 分钟，构建只占 14s）**：① 构建轮询写死 `sleep 60 + 每 20s 查一次`（构建 14s 却等 ~1 分钟）② 二次 restart 固定 `sleep 20 + 15`（不管服务是否就绪）③ tar 未压缩上传 15MB ④ 多步 SSH 往返（上传/轮询/restart 各 1 个会话）
@@ -647,7 +652,7 @@ sync-content-i18n.mjs（每小时 cron 机翻）
    - **通用模式：表头/列头里的"条件按钮"（如清除/批量操作）别用 absolute 悬在 grid 上方——放标题行或工具栏**；CSS 改动后要清理 patch 残留（本次 replacement 尾部遗留旧属性块，需二次 patch 删净）
 
 ## 生产部署速查（详见 references/production-deploy.md）
-- 连接：python paramiko，`root@202.95.1.135:12125`，密码 `~/.ssh/deploy_pw`（22 端口连接级拒绝是常态，直接上 12125）
+- 连接：python paramiko，`root@203.0.113.135:12125`，密码 `~/.ssh/deploy_pw`（22 端口连接级拒绝是常态，直接上 12125）
 - 顺序：备份(dev.db+.env*)→ `git archive` 打包 → SFTP 上传 → `tar xf` 覆盖（保留 .env*/node_modules/.next-build）→ `pnpm install` → `prisma generate && db push`（PG，新表纯新增）→ `pnpm run build` → `pm2 restart tiktok-marketplace` → 健康检查 → 操作日志
 - **cssnano 构建失败坑**：`Unexpected '/'` 只出现在生产 build（dev 不压缩 CSS），postcss.parse 全过但 cssnano 挂 = 某 CSS 注释块含长中文/括号/`*` 连写触发老解析器把 `/` 当选择器组合符；用 `node_modules/.pnpm/postcss@8.4.31` + `next/dist/compiled/cssnano-simple` 对 CSS 二分定位，修复=注释改纯 ASCII
 - **服务器脚本要放项目目录跑**（/tmp 下 require 不到 node_modules）；paramiko 复杂命令写文件传上去执行
@@ -655,4 +660,13 @@ sync-content-i18n.mjs（每小时 cron 机翻）
 - **【2026-08-07 重大坑】生产 pm2 进程 DATABASE_URL 被 .env.local 覆盖 → 全部 Prisma 查询静默失败**：Next.js 加载 .env.local 优先于 .env；生产 .env.local 第 1 行（**带 UTF-8 BOM**）历史遗留 `DATABASE_URL="file:./dev.db"`（sqlite）→ pm2 的 next start 进程 DATABASE_URL=sqlite → provider=postgresql 的 Prisma **所有查询初始化失败**。**症状**：界面/页面看起来正常（API 的 prisma 调用全被 `.catch(() => null)` 静默降级——如登录 staff findUnique 失败 fallthrough 硬编码分支），但 `pm2 logs` 有 `prisma:error ... the URL must start with the protocol postgresql://`；改动登录逻辑后行为不变 = 大概率 DB 全挂。**修复**：删 .env.local 的 DATABASE_URL 行（生产 DB 配置只留 .env）→ pm2 restart。**BOM 陷阱**：`sed -i '/^DATABASE_URL=/d'` 匹配不到 BOM 行（grep -c 仍 1）——先 `sed -i '1s/^\xEF\xBB\xBF//'` 去 BOM 再删行。同根因两面：脚本层已修 loadEnvFiles（.env 覆盖），Next 进程层靠删行
 - **【2026-08-07】服务器 build 缓存坑**：tar 解压更新代码后 build，产物可能仍含旧逻辑（Next webpack 增量缓存误判文件未变——曾出现 login 改动在源码/产物 grep 都在但运行时行为旧）。**排障顺序**：grep 服务器源码（tar 是否覆盖）→ grep .next-build 产物（编译是否含新分支）→ 仍不对就 `rm -rf .next-build` 全量重建（29.7s）+ pm2 restart。用 `ls -la` 看产物/BUILD_ID 时间戳与进程启动时间对得上才可信。**【2026-08-08 补充】进程跑旧产物/UI 没上线的完整验证法见 references/production-deploy.md「验证 UI 中文文案（SSR HTML 抓取法）」+「部署后进程跑旧产物（时间戳对照法）」**：组件中文文案 grep chunk 会落空（压缩/转义）——用登录态 node 脚本抓 SSR HTML 验证；`ps next-server 启动时间` vs `BUILD_ID 时间戳`（产物时间 > 进程时间 = 旧产物，再 restart）；同一 build 内 API 新但前端 chunk 旧 = 增量缓存 bug，UI 必须 SSR/浏览器实测
 - **【2026-08-08 重大坑】gitignore 误伤 app/api/ 路由 → 生产永远旧版**：`.gitignore` 的 `uploads/` 误匹配 `app/api/uploads/` 目录 → 上传路由**从不进 git → 不进 archive → 生产一直是旧文件**（豁免修复只存在本地 git，生产永远拿不到——症状：豁免"已修+部署"后生产仍 403「商户入驻尚未审核通过」）。**修复**：gitignore 精确化（`uploads/` → `/uploads/`，只挡根目录存储）+ `git add -f app/api/uploads/route.ts`。**通用教训：改完 API 部署前必须验证 tar 包内容**：`tar tf qav-deploy.tar | grep <目标文件>`；排查信号：服务器源码时间戳很旧 + `git ls-files` 无该文件 = gitignore 误伤。详见 references/production-deploy.md「gitignore 误伤 API 路由」
-- **真实上线收尾清单（2026-08-07 已全部执行，详见 references/real-launch-2026-08.md）**：①买家充值接真实核验（原"提交即到账"= 无限套现后门，见第 11 节，端到端实测通过）②AdminUser 密码迁移（7 角色随机强密码哈希入库，登录表优先 + 硬编码迁移期回退；密码已交付桌面 txt）③生产清理（30 校验单级联删 Shipment→OrderItem→PaymentTransaction→Order；4 个 demo 账号 updateMany status=disabled；nginx server_name 清旧 IP 后 `nginx -s reload`）④商品盘点（6995 全审核通过 0 占位 0 零价 = 健康）⑤Cloudflare 源站保护**已执行**（iptables 仅 CF IP 段放行 80/443 + 持久化）——**IP 直连 202.95.1.135 已断，访问一律走 https://qavlixor.com/**（买家端）/ seller.qavlixor.com / admin.qavlixor.com；SSH 12125 不受影响
+- **真实上线收尾清单（2026-08-07 已全部执行，详见 references/real-launch-2026-08.md）**：①买家充值接真实核验（原"提交即到账"= 无限套现后门，见第 11 节，端到端实测通过）②AdminUser 密码迁移（7 角色随机强密码哈希入库，登录表优先 + 硬编码迁移期回退；密码已交付桌面 txt）③生产清理（30 校验单级联删 Shipment→OrderItem→PaymentTransaction→Order；4 个 demo 账号 updateMany status=disabled；nginx server_name 清旧 IP 后 `nginx -s reload`）④商品盘点（6995 全审核通过 0 占位 0 零价 = 健康）⑤Cloudflare 源站保护**已执行**（iptables 仅 CF IP 段放行 80/443 + 持久化）——**IP 直连 203.0.113.135 已断，访问一律走 https://qavlixor.com/**（买家端）/ seller.qavlixor.com / admin.qavlixor.com；SSH 12125 不受影响
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [新坑速查 → 详见 refs/（按日期归档）](references/split-01-refs.md)
+- [触发条件](references/split-02-section.md)
+- [核心流程](references/split-03-section.md)
+- [生产部署速查（详见 references/production-deploy.md）](references/split-04-references-production-deploy-md.md)

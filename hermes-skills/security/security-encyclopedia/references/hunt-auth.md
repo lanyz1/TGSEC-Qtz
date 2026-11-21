@@ -68,7 +68,7 @@ eyJhbGciOiJub25lIn0.PAYLOAD.
 ## ATO Attack Paths (Priority Order)
 1. **Password reset poisoning**: `POST /forgot-password` with `X-Forwarded-Host: attacker.com` -> reset link sent to attacker
 2. **Reset token in Referer leak**: reset page loads external analytics -> full Referer with token leaked
-3. **Email change without re-auth**: `PUT /api/user/email {"new_email": "<EMAIL-REDACTED>"}` without current_password
+3. **Email change without re-auth**: `PUT /api/user/email {"new_email": "attacker@evil.com"}` without current_password
 4. **Session fixation**: set session cookie before auth -> persists after login
 5. **IDOR -> ATO chain**: `PATCH /api/users/{victim_uid}` with attacker session -> change victim email -> reset password
 

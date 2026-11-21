@@ -160,16 +160,16 @@ When a token theft event is detected, follow this response procedure:
 # Step 5a: Revoke all refresh tokens for the compromised user
 # Microsoft Graph PowerShell
 Connect-MgGraph -Scopes "User.ReadWrite.All"
-Revoke-MgUserSignInSession -UserId "<EMAIL-REDACTED>"
+Revoke-MgUserSignInSession -UserId "user@contoso.com"
 
 # Step 5b: Force password reset
-Update-MgUser -UserId "<EMAIL-REDACTED>" -PasswordProfile @{
+Update-MgUser -UserId "user@contoso.com" -PasswordProfile @{
     ForceChangePasswordNextSignIn = $true
 }
 
 # Step 5c: Review and revoke OAuth app consent grants
 # Check for malicious app consent (common post-compromise persistence)
-Get-MgUserOauth2PermissionGrant -UserId "<EMAIL-REDACTED>" |
+Get-MgUserOauth2PermissionGrant -UserId "user@contoso.com" |
     Select-Object ClientId, ConsentType, Scope
 
 # Remove suspicious OAuth grants
@@ -180,7 +180,7 @@ Get-MgServicePrincipal -Filter "displayName eq 'Suspicious App'" |
     Select-Object AppId, DisplayName, SignInAudience
 
 # Step 5e: Check for mail forwarding rules (common post-compromise action)
-Get-MgUserMailFolderRule -UserId "<EMAIL-REDACTED>" -MailFolderId "Inbox" |
+Get-MgUserMailFolderRule -UserId "user@contoso.com" -MailFolderId "Inbox" |
     Where-Object { $_.Actions.ForwardTo -ne $null -or $_.Actions.RedirectTo -ne $null }
 ```
 

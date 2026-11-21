@@ -22,7 +22,7 @@
 - 真实登录请求(从页面 hook XHR 抓到):
   ```
   POST https://qyapi.umi6.com/api/login/account
-  body: {"terminal":4,"account":"<PHONE-REDACTED>","password":"<编码值>","scene":1}
+  body: {"terminal":4,"account":"17835909317","password":"<编码值>","scene":1}
   ```
 - **curl 直接发明文 password 全部报 `{"code":0,"msg":"输入值解析错误"}`**,页面登录却成功
 - 前端 JS 里出现 `password?unescape(encodeURIComponent(s.password)` 线索 → 高度怀疑密码字段被前端编码(未完全还原;可能还涉及 axios transformRequest)
@@ -46,7 +46,7 @@
 ```python
 # 登录(若还原编码后):
 POST https://qyapi.umi6.com/api/login/account
-{"terminal":4,"account":"<PHONE-REDACTED>","password":<编码>,"scene":1}
+{"terminal":4,"account":"17835909317","password":<编码>,"scene":1}
 # 业务(新):
 GET https://znapi.umi6.com/api/v1/system/...  (需 token)
 ```

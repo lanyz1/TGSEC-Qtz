@@ -173,7 +173,7 @@ gcloud asset analyze-iam-policy \
 # Check what resources a specific user can access
 gcloud asset analyze-iam-policy \
   --organization=ORG_ID \
-  --identity="user:<EMAIL-REDACTED>" \
+  --identity="user:developer@company.com" \
   --format="table(accessControlLists.resources.fullResourceName, accessControlLists.accesses.role)"
 
 # Check who can perform a specific action
@@ -229,15 +229,15 @@ Compile findings and implement recommended permission reductions.
 ```bash
 # Remove primitive role and replace with predefined role
 gcloud projects remove-iam-policy-binding PROJECT_ID \
-  --member="user:<EMAIL-REDACTED>" \
+  --member="user:developer@company.com" \
   --role="roles/editor"
 
 gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:<EMAIL-REDACTED>" \
+  --member="user:developer@company.com" \
   --role="roles/compute.viewer"
 
 gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:<EMAIL-REDACTED>" \
+  --member="user:developer@company.com" \
   --role="roles/storage.objectViewer"
 
 # Delete unused service account keys
@@ -301,7 +301,7 @@ IAM BINDING SUMMARY:
 
 CRITICAL FINDINGS:
 [IAM-001] Service Account with Owner Role
-  SA: <EMAIL-REDACTED>
+  SA: admin-sa@prod-project.iam.gserviceaccount.com
   Role: roles/owner on project prod-project
   User-Managed Keys: 3 (oldest: 14 months)
   Remediation: Replace with specific predefined roles, delete old keys

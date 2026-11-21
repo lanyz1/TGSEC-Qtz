@@ -225,7 +225,7 @@ const fakeEnv = {
 dslVmCode();
 
 // 获取导出
-const token = <REDACTED>'fy'].getToken({});
+const token = fakeEnv.AWSCInner._modules['fy'].getToken({});
 ```
 
 ---

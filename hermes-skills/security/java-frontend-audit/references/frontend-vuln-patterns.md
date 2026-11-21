@@ -162,7 +162,7 @@ request.getRequestDispatcher(request.getParameter("page")).forward(request, resp
 //evil.com                     协议相对 URL
 /\evil.com                     反斜线被视为路径分隔符
 %2F%2Fevil.com                 URL 编码绕过
-http://<EMAIL-REDACTED>    @ 符号（trusted 变为 userinfo）
+http://trusted.com@evil.com    @ 符号（trusted 变为 userinfo）
 http://trusted.com.evil.com    子域名混淆
 http://evil.com?trusted.com    查询参数混淆
 ```

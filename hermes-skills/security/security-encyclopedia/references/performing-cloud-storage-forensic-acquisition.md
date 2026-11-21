@@ -260,12 +260,12 @@ def analyze_onedrive_sync_engine(db_path: str) -> list:
 
 ```text
 $ python3 cloud_forensic_acquire.py --provider google-drive --auth /tokens/gdrive_token.json \
-    --user <EMAIL-REDACTED> --output /acquisition/gdrive
+    --user jsmith@corporate.com --output /acquisition/gdrive
 
 Cloud Storage Forensic Acquisition Tool v3.2
 ==============================================
 Provider:    Google Drive
-Account:     <EMAIL-REDACTED>
+Account:     jsmith@corporate.com
 Start Time:  2024-01-19 08:00:15 UTC
 Auth Method: Admin SDK (domain-wide delegation)
 
@@ -301,8 +301,8 @@ Timestamp (UTC)          | Action           | File                              
 
 --- Sharing Analysis ---
 Files Shared Externally:
-  /My Drive/Finance/Q4_Report.xlsm     → <EMAIL-REDACTED> (2024-01-16 03:10 UTC)
-  /My Drive/HR/employee_list_full.csv   → <EMAIL-REDACTED> (2024-01-16 03:12 UTC)
+  /My Drive/Finance/Q4_Report.xlsm     → j.smith.personal8842@protonmail.com (2024-01-16 03:10 UTC)
+  /My Drive/HR/employee_list_full.csv   → j.smith.personal8842@protonmail.com (2024-01-16 03:12 UTC)
   /My Drive/IT/network_diagram_v3.vsdx  → anonymous (link sharing, 2024-01-16 03:15 UTC)
 
 --- Revision History (Suspicious) ---

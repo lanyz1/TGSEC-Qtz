@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/webapp-rebuild-from-recon/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/webapp-rebuild-from-recon/SKILL.md on 2026-10-21 -->
+
 ---
 name: webapp-rebuild-from-recon
 description: "重建丢失源码的Web应用: 源码包+架构+API文档。触发: 恢复源码, 源码丢了, 复刻系统, 一模一样。"
@@ -8,6 +10,9 @@ license: MIT
 platforms: [windows, linux, macos]
 
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/webapp-rebuild-from-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/webapp-rebuild-from-recon/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/webapp-rebuild-from-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/webapp-rebuild-from-recon/…')`，不要相对 `references/legacy/` 解析。
 
@@ -284,3 +289,20 @@ vendor chunk  → 导出名→真 API 名 两级表回填
 5. **换树必做状态/配置对拍（缺失即 fail-open）**：旧程序写过的每个状态文件与新树指向逐个对拍（真身名/大小/内容骨架 vs 新树配置的路径与期望形状）。读不到文件通常不报错而是**读成空** ⇒ 「读列表判权限」的闸门恒真（授权名册缺失 = 对全网开放），同族还波及收藏、监控关键词与广播/群发。兼容层两条铁律：**路径只回落不迁移、形状只兼容不搬动**，标量类型也保。
 
 降级映射（新层没有等价状态时）必须在注释与汇报里**写明语义不一致**，不得计入一比一。
+
+## 壳层新增（2026-11-21 同步）
+
+> 完整原文（含完整 CVE 表 / 变体矩阵 / 命令全集）：`skill_view(name='webapp-rebuild-from-recon', file_path='references/full.md')`
+<!-- split-index -->
+## Section index
+- [When to Use](references/split-01-when-to-use.md)
+- [工作流](references/split-02-section.md)
+- [环境准备(Windows)](references/split-03-windows.md)
+- [Pitfalls(实测)](references/split-04-pitfalls.md)
+- [Verification](references/split-05-verification.md)
+- [References](references/split-06-references.md)
+- [外部库增量（2026-10-11 分享包）](references/split-07-2026-10-11.md)
+- [Pitfalls](references/split-08-pitfalls.md)
+- [前端工程重建（只有 dist 时：反编译回 `.vue` 工程）](references/split-09-dist-vue.md)
+- [交付形态（重建工程的最后一公里）](references/split-10-section.md)
+- [老版本功能/UI 装回新代码树：对齐口径与覆盖计数](references/split-11-ui.md)

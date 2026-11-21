@@ -151,7 +151,7 @@ def main():
         if not is_addr(addr):
             continue
         print(f'   {name:14s} {addr}  code={code_len(addr)}  '
-              f'native={native(addr)}  token=<REDACTED>, addr)}')
+              f'native={native(addr)}  token={token_bal(a.vvv, addr)}')
 
     print()
     print('=' * 68)

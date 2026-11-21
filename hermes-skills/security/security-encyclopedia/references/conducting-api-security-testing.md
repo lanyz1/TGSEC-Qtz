@@ -45,7 +45,7 @@ Test authentication mechanisms for weaknesses:
 - **JWT analysis**: Decode the JWT and inspect claims (sub, exp, iss, aud, role). Test:
   - Algorithm confusion: Change `alg` to `none` and remove the signature
   - Key confusion: Change `alg` from RS256 to HS256 and sign with the public key
-  - Weak secret: <REDACTED> the HMAC secret with `hashcat -m 16500 jwt.txt wordlist.txt`
+  - Weak secret: Brute-force the HMAC secret with `hashcat -m 16500 jwt.txt wordlist.txt`
   - Token expiration: Verify tokens expire and cannot be used after expiration
   - Claim tampering: Modify role, userId, or permission claims and re-sign
 - **OAuth 2.0 testing**: Check for redirect_uri manipulation, authorization code reuse, token leakage in Referer headers, and missing state parameter (CSRF)

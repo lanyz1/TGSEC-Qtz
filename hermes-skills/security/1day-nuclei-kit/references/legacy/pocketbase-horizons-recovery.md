@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/pocketbase-horizons-recovery/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/pocketbase-horizons-recovery/SKILL.md on 2026-10-21 -->
+
 ---
 name: pocketbase-horizons-recovery
 description: >-
@@ -7,6 +9,9 @@ description: >-
  集合规则误配（匿名读/登录写）、403 绕过与 BOLA/Mass Assignment 补测、安装向导锁定判断。
  在用户提到 PocketBase、/hcgi/platform、Horizons、safepayflow 类栈，或超管/_superusers 时使用。
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/pocketbase-horizons-recovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/pocketbase-horizons-recovery/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/pocketbase-horizons-recovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/pocketbase-horizons-recovery/…')`，不要相对 `references/legacy/` 解析。
 
@@ -122,7 +127,7 @@ print('Modified payload:', new_payload)
 # 检查超管集合是否可写（已锁定 = 安全）
 curl -sk https://<目标>/hcgi/platform/api/collections/_superusers/records \
  -X POST -H 'Content-Type: application/json' \
- -d '{"email":"<EMAIL-REDACTED>","password":"Test@12345","passwordConfirm":"Test@12345"}' \
+ -d '{"email":"test@test.com","password":"Test@12345","passwordConfirm":"Test@12345"}' \
  | python3 -m json.tool
 # 返回 "Only superusers" = 已锁定（正常）
 # 返回 201 = 未锁定（严重漏洞）

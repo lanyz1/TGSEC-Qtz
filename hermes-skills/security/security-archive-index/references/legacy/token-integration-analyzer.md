@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/token-integration-analyzer/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/token-integration-analyzer/SKILL.md on 2026-10-21 -->
+
 ---
 name: token-integration-analyzer
 description: >-
@@ -11,6 +13,9 @@ description: >-
 owned: true
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/token-integration-analyzer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/token-integration-analyzer/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/token-integration-analyzer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/token-integration-analyzer/…')`，不要相对 `references/legacy/` 解析。
 
@@ -155,11 +160,11 @@ Medium Issues: 4
 ## 1. GENERAL CONSIDERATIONS
 
 ✓ Contract audited by CertiK (June 2023)
-✓ Team contactable via <EMAIL-REDACTED>
+✓ Team contactable via security@project.com
 ✗ No security mailing list for critical announcements
 
 **Risk:** Users won't be notified of critical issues
-**Action:** Set up <EMAIL-REDACTED> mailing list
+**Action:** Set up security@project.com mailing list
 
 ---
 

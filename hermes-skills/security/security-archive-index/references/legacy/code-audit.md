@@ -58,6 +58,7 @@ exclude_patterns:
 
 > 归档卡：原目录 `/root/.hermes/skills/security/code-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/code-audit/…')`，不要相对 `references/legacy/` 解析。
 
+
 # Code Audit Skill
 
 > 专业代码安全审计技能 | Professional Code Security Audit

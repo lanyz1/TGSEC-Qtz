@@ -26,7 +26,7 @@ gcloud compute disks snapshot disk-1 --zone=us-central1-a
 # 云审计日志采集
 aws cloudtrail lookup-events --lookup-attributes AttributeKey=Username,AttributeValue=admin --start-time 2026-06-27
 az monitor activity-log list --start-time 2026-06-27
-gcloud logging read 'protoPayload.authenticationInfo.principalEmail="<EMAIL-REDACTED>"' --limit=1000
+gcloud logging read 'protoPayload.authenticationInfo.principalEmail="admin@corp.com"' --limit=1000
 
 # 响应动作
 # 轮换泄露的AK/SK（立即生效，勿只禁用IAM用户）

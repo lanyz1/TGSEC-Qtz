@@ -227,7 +227,7 @@ pip install git-filter-repo
 # Create expressions file for secrets to remove
 cat > /tmp/expressions.txt << 'EOF'
 regex:AKIA[0-9A-Z]{16}==>REDACTED_AWS_KEY
-regex:(?i)password\s*=\s*"[^"]*"==>password="<REDACTED>"
+regex:(?i)password\s*=\s*"[^"]*"==>password="REDACTED"
 EOF
 
 git filter-repo --replace-text /tmp/expressions.txt --force
@@ -295,21 +295,21 @@ NEW FINDINGS (blocking):
   [1] AWS Access Key ID
       Rule: aws-access-key-id
       File: src/config/aws.py:23
-      Commit: a1b2c3d (2026-02-22, <EMAIL-REDACTED>)
+      Commit: a1b2c3d (2026-02-22, dev@company.com)
       Secret: AKIA...REDACTED
       Entropy: 3.8
 
   [2] GitHub Personal Access Token
       Rule: github-pat
       File: scripts/deploy.sh:15
-      Commit: d4e5f6g (2026-02-21, <EMAIL-REDACTED>)
+      Commit: d4e5f6g (2026-02-21, ops@company.com)
       Secret: ghp_...REDACTED
       Entropy: 4.2
 
   [3] Internal API Token
       Rule: internal-api-token
       File: src/services/auth.py:89
-      Commit: h7i8j9k (2026-02-20, <EMAIL-REDACTED>)
+      Commit: h7i8j9k (2026-02-20, dev@company.com)
 
 QUALITY GATE: FAILED (3 new findings)
 Action: Rotate exposed credentials immediately.

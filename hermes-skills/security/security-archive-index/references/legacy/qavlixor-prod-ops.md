@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/qavlixor-prod-ops/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/qavlixor-prod-ops/SKILL.md on 2026-10-21 -->
+
 ---
 name: qavlixor-prod-ops
 description: >-
@@ -8,6 +10,9 @@ owned: true
 tier: ops
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-prod-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-prod-ops/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-prod-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-prod-ops/…')`，不要相对 `references/legacy/` 解析。
 
@@ -24,7 +29,7 @@ pack: survey-skill
 # qavlixor 生产运维与部署验证
 
 ## 连接信息
-- SSH: `root@202.95.1.135:12125`(密码见 `%LOCALAPPDATA%\Temp\_run_q_*.py` 明文;勿禁 root 密码)
+- SSH: `root@203.0.113.135:12125`(密码见 `%LOCALAPPDATA%\Temp\_run_q_*.py` 明文;勿禁 root 密码)
 - 应用目录: `/www/tiktok`(**不是** /root/qavlixor)
 - 构建产物: `/www/tiktok/.next-build`(**不是** .next;deploy 用 .next-build 再切)
 - 端口: 4 实例 3000-3003(CF 回源 localhost:3003)
@@ -54,7 +59,7 @@ unset PYTHONPATH && "$LOCALAPPDATA/Temp/_qav_env/Scripts/python.exe" scripts/dep
 ## 已知坑
 - **★改价格必须双表同步**:页面/SSR 价格优先读 `ProductOperationMetric."skuItemsJson"`(上架快照),只改 `ProductVariant.price` 页面不变!两表都要改,再 bump CatalogVersion(psql: `INSERT INTO "CatalogVersion"(id,version,"updatedAt") VALUES(1,1,now()) ON CONFLICT(id) DO UPDATE SET version="CatalogVersion".version+1,"updatedAt"=now()`)。jsonb 改价: `jsonb_agg(CASE WHEN item->>'sku'='x' THEN item||'{"price":N}'::jsonb ELSE item END) FROM jsonb_array_elements("skuItemsJson") item`
 - CF 缓存旧版 → 外部 curl/浏览器验证不可靠,用服务器本地 curl 或产物 grep
-- 管理端/admin 登录密码非种子(生产改过),测试用 <EMAIL-REDACTED> / QaTest!2026(卖家)
+- 管理端/admin 登录密码非种子(生产改过),测试用 qa-seller-1@qavlixor.test / QaTest!2026(卖家)
 - db push --accept-data-loss 静默失败 → 加列用 psql ALTER TABLE
 - 卖家登录 API 需 `role:"seller"` 参数
 - 部署耗时 88-140s,等 "✅ 部署完成"

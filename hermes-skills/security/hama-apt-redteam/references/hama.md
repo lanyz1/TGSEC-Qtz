@@ -1223,7 +1223,7 @@ NoSQL注入深度：
 │   ├── 反斜杠（Windows）：http://127.0.0.1\@evil.com
 │   ├── URL编码：http://127.0.0.%31
 │   ├── Unicode规范化：http://ⓔⓧⓐⓜⓟⓛⓔ.ⓒⓞⓜ
-│   └── 端口绕过：http://127.0.0.1:<EMAIL-REDACTED>
+│   └── 端口绕过：http://127.0.0.1:80%2523@evil.com
 ├── 重定向绕过
 │   ├── 白名单URL→302/307重定向到内网
 │   ├── 利用短链服务重定向
@@ -1241,7 +1241,7 @@ NoSQL注入深度：
     ├── Azure：http://169.254.169.254/metadata/instance
     │   ├── 需要Header：Metadata: true
     │   └── /identity/oauth2/token→Managed Identity Token
-    ├── 阿里云：http://100.100.100.200/latest/meta-data/
+    ├── 阿里云：http://198.51.100.200/latest/meta-data/
     ├── 腾讯云：http://metadata.tencentyun.com/latest/meta-data/
     ├── DigitalOcean：http://169.254.169.254/metadata/v1/
     ├── Oracle Cloud：http://169.254.169.254/opc/v2/
@@ -1942,7 +1942,7 @@ C:\Tools\python311\python.exe C:\Tools\sqlmap\sqlmap.py %*
 ```
 云元数据：
   - AWS: http://169.254.169.254/latest/meta-data/
-  - 阿里云: http://100.100.100.200/latest/meta-data/
+  - 阿里云: http://198.51.100.200/latest/meta-data/
   - 腾讯云: http://metadata.tencentyun.com/latest/meta-data/
 
 Kubernetes:
@@ -2442,7 +2442,7 @@ Mutation滥用：
 邮件钓鱼进阶：
 ├── 目标研究
 │   ├── 组织架构分析（领英/企业官网/招聘信息）
-│   ├── 邮件格式推断（<EMAIL-REDACTED>）
+│   ├── 邮件格式推断（firstname.lastname@corp.com）
 │   ├── 社交关系图谱
 │   └── 近期事件/项目/热点话题
 │

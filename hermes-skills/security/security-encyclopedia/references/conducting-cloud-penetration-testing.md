@@ -51,7 +51,7 @@ OUT OF SCOPE:
   - Physical infrastructure or hypervisor attacks
   - Social engineering of AWS support
 
-EMERGENCY CONTACT: <EMAIL-REDACTED>, +1-555-0199
+EMERGENCY CONTACT: security-ops@company.com, +1-555-0199
 ```
 
 ### Step 2: Reconnaissance and Cloud Enumeration

@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/pyinstaller-exe-re/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/pyinstaller-exe-re/SKILL.md on 2026-10-21 -->
+
 ---
 name: pyinstaller-exe-re
 description: >-
@@ -8,6 +10,9 @@ owned: true
 tier: ops
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/pyinstaller-exe-re`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/pyinstaller-exe-re/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/pyinstaller-exe-re`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/pyinstaller-exe-re/…')`，不要相对 `references/legacy/` 解析。
 
@@ -251,7 +256,7 @@ PyInstaller.__main__.run([
 
 ```python
 def main():
-    save_config(token="<REDACTED>", remember_card=False, card="")  # 预写 license 保证状态完整
+    save_config(token="CTF-BYPASS", remember_card=False, card="")  # 预写 license 保证状态完整
     ensure_runtime_files()                       # 复制 payload → %LOCALAPPDATA%/<品牌>/
     if not CORE.exists(): return
     proc = subprocess.Popen([str(CORE)], cwd=str(APP_DIR))  # 直接拉起内层主程序

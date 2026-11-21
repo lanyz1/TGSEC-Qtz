@@ -2,7 +2,7 @@
 
 ```bash
 # Get session token
-curl --max-time 30 --connect-timeout 10 -sk -X POST -u '<EMAIL-REDACTED>:<pw>' "https://$TARGET/api/session"
+curl --max-time 30 --connect-timeout 10 -sk -X POST -u 'user@vsphere.local:<pw>' "https://$TARGET/api/session"
 # Returns: "<session-token>"
 
 # List VMs

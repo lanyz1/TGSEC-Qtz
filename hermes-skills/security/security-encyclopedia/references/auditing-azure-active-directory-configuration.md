@@ -65,7 +65,7 @@ az rest --method GET \
 # List all privileged role assignments using Graph API
 az rest --method GET \
   --url "https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments?\$expand=principal" \
-  --query "value[*].{Role:roleDefinitionId, Principal:principal.displayName, PrincipalType:<EMAIL-REDACTED>}" \
+  --query "value[*].{Role:roleDefinitionId, Principal:principal.displayName, PrincipalType:principal.@odata.type}" \
   -o table
 
 # Check for users with multiple admin roles

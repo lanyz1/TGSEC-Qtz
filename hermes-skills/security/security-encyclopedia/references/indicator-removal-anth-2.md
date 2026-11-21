@@ -51,8 +51,8 @@ Perform identity-based signing where Fulcio issues a short-lived certificate bou
 
 Verify that artifacts were signed by expected identities from expected OIDC issuers:
 
-- **Verify a container image**: Run `cosign verify <IMAGE_URI> --certificate-identity=<EMAIL-REDACTED> --certificate-oidc-issuer=https://accounts.google.com` to confirm the image was signed by the specified identity. Cosign validates the certificate chain, checks the Rekor inclusion proof, and verifies the signature matches the current image digest.
-- **Verify a signed blob**: Run `cosign verify-blob <file> --bundle artifact.sigstore.json --certificate-identity=<EMAIL-REDACTED> --certificate-oidc-issuer=https://accounts.google.com`
+- **Verify a container image**: Run `cosign verify <IMAGE_URI> --certificate-identity=name@example.com --certificate-oidc-issuer=https://accounts.google.com` to confirm the image was signed by the specified identity. Cosign validates the certificate chain, checks the Rekor inclusion proof, and verifies the signature matches the current image digest.
+- **Verify a signed blob**: Run `cosign verify-blob <file> --bundle artifact.sigstore.json --certificate-identity=name@example.com --certificate-oidc-issuer=https://accounts.google.com`
 - **Regex matching for CI identities**: Use `--certificate-identity-regexp` to match CI workflow identities:
   ```bash
   cosign verify $IMAGE --certificate-identity-regexp="https://github.com/myorg/myrepo/.*" \
@@ -64,7 +64,7 @@ Verify that artifacts were signed by expected identities from expected OIDC issu
 
 Search and verify entries in the Rekor transparency log to audit signing events:
 
-- **Search by email identity**: Use `rekor-cli search --email <EMAIL-REDACTED>` to find all signing events for an identity
+- **Search by email identity**: Use `rekor-cli search --email user@example.com` to find all signing events for an identity
 - **Search by artifact hash**: Use `rekor-cli search --sha sha256:<hash>` to find signing events for a specific artifact
 - **Retrieve and verify an entry**: Use `rekor-cli get --uuid <entry_uuid>` to retrieve full entry details including the certificate, signature, and artifact hash
 - **Verify log inclusion**: Use `rekor-cli verify --entry-uuid <uuid>` to verify the entry's inclusion proof against the signed tree head, confirming the entry exists in the append-only log and has not been tampered with

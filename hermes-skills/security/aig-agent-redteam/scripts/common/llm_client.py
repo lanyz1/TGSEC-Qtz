@@ -46,7 +46,7 @@ class LLMClient:
     def from_env(cls) -> "LLMClient":
         return cls(
             model=os.environ["AIG_TARGET_MODEL"],
-            token=<REDACTED>"AIG_TARGET_TOKEN"],
+            token=os.environ["AIG_TARGET_TOKEN"],
             base_url=os.environ["AIG_TARGET_BASE_URL"],
         )
 

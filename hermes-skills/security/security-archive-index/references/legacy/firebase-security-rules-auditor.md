@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/firebase-security-rules-auditor/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/firebase-security-rules-auditor/SKILL.md on 2026-10-21 -->
+
 ---
 name: firebase-security-rules-auditor
 description: >-
@@ -12,6 +14,9 @@ description: >-
 owned: true
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/firebase-security-rules-auditor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/firebase-security-rules-auditor/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/firebase-security-rules-auditor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/firebase-security-rules-auditor/…')`，不要相对 `references/legacy/` 解析。
 
@@ -67,7 +72,7 @@ operations to bypass it.
 
 The admin bootstrapping process is limited in this app. If the rules use a
 single hardcoded admin email (e.g., checking request.auth.token.email ==
-'<EMAIL-REDACTED>'), this should NOT count against the score as long as:
+'admin@example.com'), this should NOT count against the score as long as:
 
 - email_verified is also checked (request.auth.token.email_verified == true).
 - It is implemented in a way that does not allow additional admins to add

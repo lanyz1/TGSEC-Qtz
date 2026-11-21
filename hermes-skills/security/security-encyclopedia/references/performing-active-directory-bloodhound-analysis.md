@@ -118,12 +118,12 @@ sudo neo4j start
 MATCH (n:Group) WHERE n.name =~ '(?i).*domain admins.*' RETURN n
 
 -- Shortest path from owned user to Domain Admin
-MATCH p=shortestPath((u:User {owned:true})-[*1..]->(g:Group {name:'DOMAIN <EMAIL-REDACTED>'}))
+MATCH p=shortestPath((u:User {owned:true})-[*1..]->(g:Group {name:'DOMAIN ADMINS@CORP.LOCAL'}))
 RETURN p
 
 -- Find Kerberoastable users with path to DA
 MATCH (u:User {hasspn:true})
-MATCH p=shortestPath((u)-[*1..]->(g:Group {name:'DOMAIN <EMAIL-REDACTED>'}))
+MATCH p=shortestPath((u)-[*1..]->(g:Group {name:'DOMAIN ADMINS@CORP.LOCAL'}))
 RETURN p
 
 -- Find AS-REP Roastable users
@@ -135,7 +135,7 @@ MATCH p2=(n1)-[:MemberOf|GetChangesAll*1..]->(u)
 RETURN n1.name
 
 -- Find computers where Domain Users are local admin
-MATCH p=(m:Group {name:'DOMAIN <EMAIL-REDACTED>'})-[:AdminTo]->(c:Computer) RETURN p
+MATCH p=(m:Group {name:'DOMAIN USERS@CORP.LOCAL'})-[:AdminTo]->(c:Computer) RETURN p
 
 -- Find unconstrained delegation computers
 MATCH (c:Computer {unconstraineddelegation:true}) RETURN c.name

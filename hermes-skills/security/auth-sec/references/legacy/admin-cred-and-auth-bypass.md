@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/admin-cred-and-auth-bypass/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/admin-cred-and-auth-bypass/SKILL.md on 2026-10-21 -->
+
 ---
 name: admin-cred-and-auth-bypass
 description: "admin管理后台打不进去时用:凭据产地14类+登录绕过13族,非弱口令爆破。"
@@ -11,6 +13,9 @@ metadata:
     tags: [pentest, admin-panel, credential-acquisition, auth-bypass, default-credentials, jwt, actuator, cwe-306, cwe-862, surveyengine-absorbed]
     related_skills: [admin-console-discovery, sensitive-dir-credential-hunt, heapdump-credential-hunter, jwt-attacks, frontend-auth-bypass, reset-token-disclosure-ato, api-authz-idor-testing, middleware-unauth-family, cn-admin-framework-pentest, spring-boot-api-pentest, admin-backdoor-persistence, credential-stuffing, vcs-repo-exposure, vendor-doc-default-credentials, server-getshell-playbook]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/admin-cred-and-auth-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/admin-cred-and-auth-bypass/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/admin-cred-and-auth-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/admin-cred-and-auth-bypass/…')`，不要相对 `references/legacy/` 解析。
 
@@ -417,3 +422,19 @@ python3 scripts/vuln_admin_site.py 8899 spa      # 未知路径一律 200 兜底
 | `references/credential-source-matrix.md` | 14 类凭据产地 × 精确路径 × 实测命令 × 拿到后怎么用 |
 | `references/session-token-replay-from-db-backup.md` | **会话 token 直接复用**:用户表里的 `token` 列(无 TTL/无绑定/改密不失效)→ 从备份库/Parquet 取出即后台直登;含"已修复"逐入口复测矩阵、菜单口路由取证、legacy 库弱口令≠现网账号、客户端硬编码签名盐复算 |
 | `references/bypass-matrix-path-method-header.md` | 401/403 路径·动词·头 全矩阵 + 限流绕过 |
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [When to Use](references/split-01-when-to-use.md)
+- [0. 心法(先立规矩,再谈技术)](references/split-02-0.md)
+- [1. 攻击面 × 漏洞形态 总矩阵](references/split-03-1.md)
+- [2. 凭据产地 14 类](references/split-04-2-14.md)
+- [3. 登录绕过 13 族](references/split-05-3-13.md)
+- [4. 国内后台框架专项(默认值 = 第一顺位)](references/split-06-4.md)
+- [5. 执行决策树](references/split-07-5.md)
+- [6. 工具](references/split-08-6.md)
+- [7. Pitfalls](references/split-09-7-pitfalls.md)
+- [8. Verification](references/split-10-8-verification.md)
+- [支持文件](references/split-11-section.md)

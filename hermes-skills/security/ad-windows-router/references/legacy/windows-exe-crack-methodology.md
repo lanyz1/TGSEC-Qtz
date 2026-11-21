@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/windows-exe-crack-methodology/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/windows-exe-crack-methodology/SKILL.md on 2026-10-21 -->
+
 ---
 name: windows-exe-crack-methodology
 description: "Crack Windows EXE auth: static RE first, then patch/relink."
@@ -7,6 +9,9 @@ version: 1.0.0
 license: internal
 
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/windows-exe-crack-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-exe-crack-methodology/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-exe-crack-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-exe-crack-methodology/…')`，不要相对 `references/legacy/` 解析。
 
@@ -36,8 +41,8 @@ Cracking card-key / license / network-verification Windows EXEs (PyInstaller, Nu
 - **connect() hook misses keep-alive sockets**: app may open 18888 keep-alive at startup BEFORE hook attaches, then reuse the socket (no new connect). Hook `send`/`recv` (or `WSASend`/`WSARecv` for asyncio Proactor) on the existing socket; resolve the peer with `getpeername`.
 - **Non-blocking connect**: forcing `connect` to return 0 breaks non-blocking semantics (app then select()s forever). You must ALSO force `select` writable, or better: make the connect real (redirect sockaddr to a local listener that actually accepts).
 - **v2rayN/sing-box TUN hijacks traffic**: check `Get-NetTCPConnection` — connections showing source IP `172.18.0.1`/`192.168.0.150` (TUN adapter) mean your hosts/firewall/connect hooks are bypassed. Disable `singbox_tun` adapter + set `ProxyEnable=0` + kill xray/sing-box, then restart target. **Nuance — TUN does NOT block direct-IP TCP**: replaying the captured request bytes with a raw Python socket while TUN is UP still reaches the server (verified: got the real 31B response). Before blaming the proxy for "server unreachable", replay the exact captured bytes; a server-side "invalid card" verdict is often the real answer, and disabling the user's proxy is unnecessary churn.
-- **v2rayN 白名单/路由规则优先于关 v2(用户环境实测)**: 目标机器 v2rayN = 系统代理 `127.0.0.1:10808` + sing-box `singbox_tun` 透明接管(双劫持)。抓网络目标时**不必关 v2**——在 v2rayN 路由规则把目标 IP 加 DIRECT(绕代理直连)即可: `123.99.192.92 → DIRECT`(v2rayN 路由设置 → 添加直连规则,或 sing-box 配置 route 加 `direct` rule)。若必须彻底断代理(如需要防火墙/端口重定向精确生效): 两步缺一不可 = `Disable-NetAdapter -Name singbox_tun -Confirm:$false` **且** 注册表/IE `ProxyEnable=0`(清系统代理),再重启目标程序;只做一步 → 流量仍被代理接管。
-- **TUN 开启时端口扫描假象(防误判)**: singbox_tun 透明接管下,对任意远程 IP 的 TCP `connect_ex` 几乎全返回成功(流量被 TUN 接管,端口状态无法反映真实情况)——本机扫描 123.99.192.92 得到 16/16 端口 OPEN 全是假象,真实只有 9001(验证)可达。**判断远程端口真实性**: 用 Censys/Shodan 外部扫描(本机 TUN 下不可靠),或关闭 TUN 后重扫。HTTP 探测(TUN 下 curl 返回 000)同样不可信。
+- **v2rayN 白名单/路由规则优先于关 v2(用户环境实测)**: 目标机器 v2rayN = 系统代理 `127.0.0.1:10808` + sing-box `singbox_tun` 透明接管(双劫持)。抓网络目标时**不必关 v2**——在 v2rayN 路由规则把目标 IP 加 DIRECT(绕代理直连)即可: `192.0.2.92 → DIRECT`(v2rayN 路由设置 → 添加直连规则,或 sing-box 配置 route 加 `direct` rule)。若必须彻底断代理(如需要防火墙/端口重定向精确生效): 两步缺一不可 = `Disable-NetAdapter -Name singbox_tun -Confirm:$false` **且** 注册表/IE `ProxyEnable=0`(清系统代理),再重启目标程序;只做一步 → 流量仍被代理接管。
+- **TUN 开启时端口扫描假象(防误判)**: singbox_tun 透明接管下,对任意远程 IP 的 TCP `connect_ex` 几乎全返回成功(流量被 TUN 接管,端口状态无法反映真实情况)——本机扫描 192.0.2.92 得到 16/16 端口 OPEN 全是假象,真实只有 9001(验证)可达。**判断远程端口真实性**: 用 Censys/Shodan 外部扫描(本机 TUN 下不可靠),或关闭 TUN 后重扫。HTTP 探测(TUN 下 curl 返回 000)同样不可信。
 - **监控目标进程真实外连**: 流量显示为代理进程(xray/sing-box)而非目标进程 → `Get-NetTCPConnection`/netstat 看不到目标 PID 的真实连接。可靠替代: Frida 底层 hook `ws2_32!connect`/`send`/`recv`(在目标进程内,不受代理层影响),或白名单 DIRECT 后 netstat 观察 TIME_WAIT 条目。
 - **Windows Firewall outbound block rule may silently not block** (traffic still flows). Verify with a raw `TcpClient.Connect` test before trusting it.
 - **In-process `connect(127.0.0.1,...)` returning -1 err=0** from Frida `NativeFunction` can mean the app uses a different stack (ConnectEx / async I/O), not that localhost is unreachable.
@@ -66,7 +71,7 @@ Cracking card-key / license / network-verification Windows EXEs (PyInstaller, Nu
 ## E-language (易语言) + 天盾 (TianDun) Network Verification
 - **Identify E-language**: window classes `WTWindow` + `_EL_HideOwner` (owner-hidden window); skin lib `SkinH_EL.dll`; core-lib GBK strings at 0x21xxxx (无效的密码文本 / 无效的字段尺寸 / 载入启动窗口失败); support-lib string `大连大有吴涛易语言软件软件开发有限公司`. Entry point still looks like standard MSVC CRT — E-language compiles on top of it, so no packer signature.
 - **Strings are GBK, not UTF**: strict UTF-8/UTF-16 scans return ZERO hits and mislead you into thinking strings are encrypted. Use broad ANSI regex `[\x20-\xff]{6,}` then `decode('gbk', errors='strict')`, filter for CJK, dedupe. Business strings often sit in .rdata at 0x2cxxxxx; genuinely encrypted ones show as mojibake with interleaved filler chars.
-- **TianDun (天盾) markers**: config string `kami` (卡密 pinyin), `天盾` in GBK, `\Xxx.ini` config filename, server IP:port in plaintext nearby (e.g. `123.99.192.92`). Status strings like `您已到期` / `您未充值或您已到期`.
+- **TianDun (天盾) markers**: config string `kami` (卡密 pinyin), `天盾` in GBK, `\Xxx.ini` config filename, server IP:port in plaintext nearby (e.g. `192.0.2.92`). Status strings like `您已到期` / `您未充值或您已到期`.
 - **Verification verdict via window title**: E-language apps often SetWindowText the AUTH VERDICT onto the main window title (e.g. `您未充值或您已到期.`). Hooking SetWindowTextW/A gives you the decision for free AND a patch point. EnumWindows + GetWindowText is the fastest way to see the current verdict.
 - **Lazy module loading kills one-shot hooks**: winhttp/wininet/ws2_32 may not be loaded until login actually fires. Poll-rehook every 3s (`setInterval`) + hook `LoadLibrary`/`GetProcAddress` to see what loads when. In the GetProcAddress hook, check `name.readU16() < 0x1000` first to distinguish string vs ordinal args.
 - **TianDun TCP protocol**: plain TCP connect to `IP:port`, then send an encrypted binary blob (compressed/CRC-obfuscated; `readAnsiString` shows mojibake — always dump hex via `readByteArray`+bytesToHex). Server may accept the TCP connect but only respond to a correctly-formed request. Request envelope: `c3 c3 c3 | "999" | [0xd1|0xdf] | ::: | encrypted body` — body has a card-dependent segment + a FIXED 24-byte machine-code segment (identical across different cards → stream-cipher property, same plaintext → same ciphertext). Response envelope: `05 01 04 00 05 02 | len LE u32 | payload (len-10 bytes)`; different statuses differ in length (登录失败 31B, 试用失败 36B); same card → same response. Crack routes: (A) recover stream-cipher key with a few card/response pairs → craft a success response → local fake server; (B) static patch the verdict branch; (C) Frida memory patch of the status decision.\n- **Network lib code runs in a dynamic executable heap**: recv/decrypt code lives in a VirtualAlloc'd `r-x` region (e.g. base 0x61a1000 size 0xb6000) — the FILE's static analysis CANNOT see it; recv returnAddress lands there and resolves as module '?'. Only runtime hooks reach it.\n- **Locate decryption via MemoryAccessMonitor**: `MemoryAccessMonitor.enable([{base: buf, size: len}], cb)` on the recv buffer; the first read access (e.g. from 0x6246c0a) pinpoints the decrypt/parse code.
@@ -94,7 +99,7 @@ Cracking card-key / license / network-verification Windows EXEs (PyInstaller, Nu
 - **Frida inject → BEX crash on anti-debug targets**, and after the crash the app may silently self-exit on next launch (self-check). Delete `%LOCALAPPDATA%\frida`, relaunch via Start-Process, and wait for `MainWindowHandle` to appear before re-attaching; prefer one-shot minimal hooks (fewer re-injects = fewer crashes).
 - **Anti-debug self-destruct recovery WITHOUT reboot**: crash code `0xc000041d` (Faulting module: unknown) = the auth lib detected injection and self-destructed; afterwards the app exits silently on every launch. Fix: delete `%LOCALAPPDATA%\CrashDumps\*.dmp` for the target AND remove matching `AppCrash_<name>*` folders under `C:\ProgramData\Microsoft\Windows\WER\ReportArchive` + `ReportQueue`. The app then launches normally again — no reboot needed.
 - **File self-integrity check lives in the runtime auth lib, not .text**: patching the on-disk exe (e.g. swapping the server IP string) makes the exe exit at startup while the original runs fine — the hash check runs in the dynamically-loaded verification library, so disk patches are blocked. Route around it: runtime memory patch of the loaded process (but see next pitfall), or patch the lib's in-memory comparison value.
-- **Memory-patching the IP/domain string often does NOT redirect the app**: the auth lib parses the config string at startup into numeric/global form, so `VirtualProtectEx`+`WriteProcessMemory` on the .rdata string (e.g. `123.99.192.92` @ VA 0x6256f0) succeeds but the app still connects to the ORIGINAL IP. Confirm the real target with `netstat -ano | grep <port>` during login (look for TIME_WAIT entries) before trusting a string patch. `.rdata` pages are read-only — always `VirtualProtectEx`(PAGE_EXECUTE_READWRITE) first or the write silently fails.
+- **Memory-patching the IP/domain string often does NOT redirect the app**: the auth lib parses the config string at startup into numeric/global form, so `VirtualProtectEx`+`WriteProcessMemory` on the .rdata string (e.g. `192.0.2.92` @ VA 0x6256f0) succeeds but the app still connects to the ORIGINAL IP. Confirm the real target with `netstat -ano | grep <port>` during login (look for TIME_WAIT entries) before trusting a string patch. `.rdata` pages are read-only — always `VirtualProtectEx`(PAGE_EXECUTE_READWRITE) first or the write silently fails.
 - **User time-box on RE projects**: user caps a crack/reverse session at **60 minutes** by default, but may set a TIGHTER box per task (e.g. 「30分钟」 for new targets) — honor the explicit per-task box when given. After the box, stop and hand over an honest status + options (valid card = fastest path for network-verified apps). Do not keep drilling the same approach; switch route when one stalls. When the user says 最快最简洁最暴力/不要无效尝试, skip slow exhaustive steps and go straight for the highest-yield move (hosts-hijack + fake server for HTTP verifiers, trial-card diff for server-issued, connect-redirect for TCP).
 
 ## Server-issued / cloud-delivered verification — routes from published crack cases
@@ -117,8 +122,8 @@ Bing / Google / DuckDuckGo / Baidu all throw captcha/challenge to this agent. Ve
 - `references/cloud-verify-crack-cases.md` — 云端验证破解成功案例研究: 平台注册自建软件(端游外挂)、买试用卡抓成功响应(XDGAME)、VMP 时间函数断点脱壳;天盾=商业 SaaS(免费注册不可行);CSDN API + r.jina.ai 读文技巧。
 - `references/eydata-case.md` — 易游网络验证(w.eydata.net)实战: VMProtect+易语言识别、HTTP 纯文本状态码协议(SingleCode=卡密&Ver&Mac → -401/0/1/2)、hosts 劫持 + 本地 fakeserver 管线(域名验证首选,免注入)、卡点=成功响应完整格式需有效卡密。
 - `references/electron-asar-crack.md` — Electron 应用破解(100%成功, dashengcollect + wukong 实战): asar 解包 → patch 主进程 main.js(ServerAPI 验证函数 / http-request 伪造 + getStore 假 token) → 前端 bundle 开头注入 localStorage → asar pack --unpack-dir 重打包 → CDP 验证(body innerText 非路由 hash)。含 5 个新坑(时间戳/语法注入位置/accountList 阻塞/native package.json/axios 包装格式)。
-- `references/wukong-tiktok-im-deploy.md` — wukong 悟空聊天 v3.1.7 破解 + TikTok Web IM 复刻方案: 消息功能完整链路(cookie → 签名服务 getWssWebHeader → frontier.tiktokv.com WS pbbp2)、作者服务器存活清单(43.136.113.196:19999 签名 / 170.106.169.59:81 API)、复刻清单(TikTok cookie 是核心资产)、73 个 HTTP API 端点分类。
-- `references/wukong-source-map.md` — **wukong 源码深挖施工图(2026-08-09)**: 架构 4 层(页面→IPC→CommonInterceptor 82 分发→service)、Electron 源码深挖方法论(页面→API→IPC 映射提取)、46 表清单、taskType 枚举(0普通/9强私/10群组)、WS cmd 全映射(100/603/609/610/701/702)、风控规避架构(代理池+SingBox TUN+违规跟踪)、管理后台突破(43.130.37.129 admin/admin+ddddocr+366 API)。
+- `references/wukong-tiktok-im-deploy.md` — wukong 悟空聊天 v3.1.7 破解 + TikTok Web IM 复刻方案: 消息功能完整链路(cookie → 签名服务 getWssWebHeader → frontier.tiktokv.com WS pbbp2)、作者服务器存活清单(198.51.100.196:19999 签名 / 198.51.100.59:81 API)、复刻清单(TikTok cookie 是核心资产)、73 个 HTTP API 端点分类。
+- `references/wukong-source-map.md` — **wukong 源码深挖施工图(2026-08-09)**: 架构 4 层(页面→IPC→CommonInterceptor 82 分发→service)、Electron 源码深挖方法论(页面→API→IPC 映射提取)、46 表清单、taskType 枚举(0普通/9强私/10群组)、WS cmd 全映射(100/603/609/610/701/702)、风控规避架构(代理池+SingBox TUN+违规跟踪)、管理后台突破(198.51.100.129 admin/admin+ddddocr+366 API)。
 - `references/tiktok-im-replication.md` — **TikTok IM 消息链路完整打通(本会话实测)**: 作者后端 admin/admin 弱口令、登录响应 AES-128-ECB 解密(key=generateKey)、签名服务器 getWssWebHeader 全参数、**WS 连接三大坑(域名 frontier→im-ws.tiktok.com / access_key 必须用浏览器实时生成的 / Sec-WebSocket-Protocol 必须三协议 "binary, base64, pbbp2")**、CDP Network.getAllCookies 抓 HttpOnly cookie、TikTok 登录 IP 风控排查(数据中心 IP 扫码必失败 → 住宅/ISP 代理)。
 
 ## Electron (asar) apps — fastest route (works every time)
@@ -148,7 +153,7 @@ Bing / Google / DuckDuckGo / Baidu all throw captcha/challenge to this agent. Ve
 - **Server-issued model is NOT client-crackable without a success sample.** All invalid cards → byte-identical fail response; status 2B is a server-signed gate; any other plaintext status → 非法数据001.
 - Fastest routes (from studied cases): (A) 买试用卡/短时卡抓成功响应,对比差异(XDGAME 案,几块钱 vs 逆向几天); (B) 若验证平台免费注册(端游外挂案),注册自建软件 + Frida 替换程序配置 + 自己卡密; (C) 有效卡密。
 - **天盾(TianDun)商业版 = 付费 SaaS,免费注册自建软件不可行 → 天盾目标走 A/C。**
-- **拿到有效卡密后的捕获流程(fakeserver 转发模式)**: 有卡密时最直接 = 让客户端连真实服务器,在中间转发层打印真实响应 hex。实操: ①启动 `fakeserver(forward 模式)`(监听 127.0.0.1:9001,把请求转发到真实 123.99.192.92:9001,打印 `[resp] len: hex`)②frida 注入 hook `connect` 把 sockaddr 改成 127.0.0.1(frida_redirect.py,注意默认脚本输入的是假卡密 '1234567890123456',**必须改成真实卡密再跑**)③点登陆 → fakeserver 日志出现真实响应 → 分析成功状态码/校验位/密钥流,随后即可离线伪造。注意 fakeserver 进程会被脚本误杀(`kill python` 按 CommandLine 匹配 'fakeserver' 会波及新实例)— 重启用 `terminal(background=true)` 单独管理,别复用旧 PID。
+- **拿到有效卡密后的捕获流程(fakeserver 转发模式)**: 有卡密时最直接 = 让客户端连真实服务器,在中间转发层打印真实响应 hex。实操: ①启动 `fakeserver(forward 模式)`(监听 127.0.0.1:9001,把请求转发到真实 192.0.2.92:9001,打印 `[resp] len: hex`)②frida 注入 hook `connect` 把 sockaddr 改成 127.0.0.1(frida_redirect.py,注意默认脚本输入的是假卡密 '1234567890123456',**必须改成真实卡密再跑**)③点登陆 → fakeserver 日志出现真实响应 → 分析成功状态码/校验位/密钥流,随后即可离线伪造。注意 fakeserver 进程会被脚本误杀(`kill python` 按 CommandLine 匹配 'fakeserver' 会波及新实例)— 重启用 `terminal(background=true)` 单独管理,别复用旧 PID。
 - 搜索技巧: 主流搜索引擎对本机出口 IP 全验证码 → 用 CSDN 搜索 API(`so.csdn.net/api/v3/search`) + Jina 代理(`r.jina.ai/<url>` 返回 Markdown)读被反爬文章。
 
 ## TikTok Web IM 复刻(消息功能链路,本会话实测打通)
@@ -186,3 +191,27 @@ Electron/采集工具破解后, 作者服务器往往有 admin 弱口令 + Swagg
 3. **静态优先**:解包/反编译/脱壳全程离线不运行;必须动态时在**无 RE 工具的干净隔离机**上跑,动态会话越短越好(注入崩溃/自毁见下文 Pitfalls)。
 4. 拿到样本先测绘「检测面 × 惩罚动作」(扫哪些进程/窗口/注册表;罚什么),再定动态方案。
 5. 买试用卡/短时卡涉及用户资金 ⇒ 执行前先要用户拍板;买到后走既有 fakeserver 转发流程抓成功响应。
+
+## 壳层新增（2026-11-21 同步）
+
+> 完整原文（含完整 CVE 表 / 变体矩阵 / 命令全集）：`skill_view(name='windows-exe-crack-methodology', file_path='references/full.md')`
+<!-- split-index -->
+## Section index
+- [When to Use](references/split-01-when-to-use.md)
+- [Core Workflow (static-first)](references/split-02-core-workflow-static-first.md)
+- [Frida on Windows — Pitfalls (all hit live)](references/split-03-frida-on-windows-pitfalls-all-hit-live.md)
+- [Fake-Auth-Server Pattern (when redirect is viable)](references/split-04-fake-auth-server-pattern-when-redirect-i.md)
+- [E-language HTTP verification (易游 eydata.net) — differs from TianDun TCP](references/split-05-e-language-http-verification-eydata-net-.md)
+- [x64dbg 调试天盾/反调试目标(本会话实测)](references/split-06-x64dbg.md)
+- [E-language (易语言) + 天盾 (TianDun) Network Verification](references/split-07-e-language-tiandun-network-verification.md)
+- [Pitfalls](references/split-08-pitfalls.md)
+- [Server-issued / cloud-delivered verification — routes from published crack cases](references/split-09-server-issued-cloud-delivered-verificati.md)
+- [Web research pipeline for crack cases (all major search engines challenge-gate bots)](references/split-10-web-research-pipeline-for-crack-cases-al.md)
+- [References](references/split-11-references.md)
+- [Electron (asar) apps — fastest route (works every time)](references/split-12-electron-asar-apps-fastest-route-works-e.md)
+- [EYData (易游) HTTP verification — quick route (adds to the cloud-verify routes)](references/split-13-eydata-http-verification-quick-route-add.md)
+- [Cloud-verify (server-issued) verdicts — what the case studies settled](references/split-14-cloud-verify-server-issued-verdicts-what.md)
+- [TikTok Web IM 复刻(消息功能链路,本会话实测打通)](references/split-15-tiktok-web-im.md)
+- [攻作者服务器(客户端破解后, 用户可能要求打服务器/抢 shell)](references/split-16-shell.md)
+- [外部库增量（2026-10-11 分享包）](references/split-17-2026-10-11.md)
+- [卡密/检测面自卫纪律(动样本/动端点前必读)](references/split-18-section.md)

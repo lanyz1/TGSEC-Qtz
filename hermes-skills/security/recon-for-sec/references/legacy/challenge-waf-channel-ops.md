@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/challenge-waf-channel-ops/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/challenge-waf-channel-ops/SKILL.md on 2026-10-21 -->
+
 ---
 name: challenge-waf-channel-ops
 description: Use when 打 JS 挑战型 WAF(ACW/CF 质询)挡住时. 通道矩阵+浏览器取数与投递.
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/challenge-waf-channel-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/challenge-waf-channel-ops/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/challenge-waf-channel-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/challenge-waf-channel-ops/…')`，不要相对 `references/legacy/` 解析。
 
@@ -160,3 +165,19 @@ Whitelabel 403 / {"status":403,"error":"Forbidden"}
 - `references/pass-channel-recipes.md` —— 可复制配方（导航读 / 导航车辆+Fetch 改写 / **信封通道（Python 加密＋页面投递＋Python 解密）** / cookie 罐 / 票据语义 / 求解器提取 / 假 oracle 清单）。
 - `scripts/acw_ticket_http.py` —— **票 + 纯 HTTP 回放器**：吃「`path<TAB>票<TAB>method`」清单，逐条打印真响应并自动标 ★ACW（票失效）。铸票仍由浏览器做，脚本头注释写了步骤与两条铁律。
 - `scripts/cdp_fetch.py` —— **浏览器上下文 fetch 客户端**（过挑战后打受保护端点）：`cdp_fetch.py METHOD PATH [BODY|@file] [CTYPE|-] [HEADERS_JSON|-]`；自动 redirect-follow 并回显 final URL、二进制响应落盘 `*.bin`。前置 = headless Chrome(CDP) 已停在目标域。
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [触发指纹](references/split-01-section.md)
+- [0. 铁律](references/split-02-0.md)
+- [1. 通道矩阵（按性价比选）](references/split-03-1.md)
+- [2. 改写回执 = 自证（每次必打）](references/split-04-2.md)
+- [3. 两种假 oracle（别把噪声当成果）](references/split-05-3-oracle.md)
+- [4. 求解器资产优先级](references/split-06-4.md)
+- [5. CDP 驱动纪律](references/split-07-5-cdp.md)
+- [6. 客户端白名单 ≠ 服务端放行面](references/split-08-6.md)
+- [7. 侦察纪律](references/split-09-7.md)
+- [8. 批量扫路径：逐路径 doc 导航，别用页内 fetch 扫](references/split-10-8-doc-fetch.md)
+- [9. 拦截分层 = 免鉴权面的判决依据](references/split-11-9.md)

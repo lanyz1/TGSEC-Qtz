@@ -10,7 +10,7 @@
 - 解密：`AESGCM(P_AK).decrypt(base64前12字节=IV, 后=密文)`，key 用 UTF-8 编码（TextEncoder）
 
 ## 资金 API 端点（/v1/ 前缀，sendPayServer 自动附 uid+token）
-- GET 带 `?uid=&token=<REDACTED> body form-urlencoded
+- GET 带 `?uid=&token=&lang=`，POST body form-urlencoded
 - `user/balance`（充值渠道，参数 cat/coin/paypop）、`order/pay`（在线支付，参数 amount/id/title）、`order/bank`（银行转账，参数 id/amount/utrnum/pic）
 - `draw/alltypes`（提现，dcoin/typelist min100 max50000）、`draw/order`、`kyc/bind`（cat/account/cnic）、`user/editCard`（id/cardnum/cnic）
 - `index/uploadFile`（参数 uid/img/token，需 CENT-SIGN 头 md5(img[:100]+serverTime+uid)）

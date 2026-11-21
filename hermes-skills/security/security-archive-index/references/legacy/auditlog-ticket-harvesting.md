@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/auditlog-ticket-harvesting/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/auditlog-ticket-harvesting/SKILL.md on 2026-10-21 -->
+
 ---
 name: auditlog-ticket-harvesting
 description: "审计日志活票收割: 无鉴权审计接口明文记 ST/JWT, TTL 内换票。触发: 审计日志, 活票, auditlog。"
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/auditlog-ticket-harvesting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/auditlog-ticket-harvesting/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/auditlog-ticket-harvesting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/auditlog-ticket-harvesting/…')`，不要相对 `references/legacy/` 解析。
 
@@ -19,7 +24,7 @@ description: "审计日志活票收割: 无鉴权审计接口明文记 ST/JWT, T
 3. **提取明文票**(正则):
    - `serviceTicket=([0-9a-f]{32})` — 门户 ST,TTL ≈ 4-5 小时
    - `"token":"([0-9a-f]{32,})"` — 跳转临时 token
-   - `token=<REDACTED>,})` — JWT,TTL 通常 12h(解码 payload 看 exp/iss/sub/org 确认结构)
+   - `token=([A-Za-z0-9_\-\.]{40,})` — JWT,TTL 通常 12h(解码 payload 看 exp/iss/sub/org 确认结构)
 4. **立即在 TTL 内换票**:
    - 门户换票:`POST /proxy/portal/user/login` body **必须表单编码**(`application/x-www-form-urlencoded`),JSON 会报"缺少参数:serviceTicket" 400
    - 换票响应:`{"token": "...", "authority": [...]}` = 成功;`登录失败,请刷新界面或联系管理员` = 票过期

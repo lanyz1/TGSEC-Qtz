@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/dsl-vm-reverse/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/dsl-vm-reverse/SKILL.md on 2026-10-21 -->
+
 ---
 name: dsl-vm-reverse
 description: 逆向基于 JavaScript 实现的自定义 WASM 虚拟机/风控引擎：VM 识别、Opcode 提取分类、运行时捕获、状态码还原。触发关键词：DSL VM、虚拟机逆向、风控引擎、WASM 逆向。
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/dsl-vm-reverse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/dsl-vm-reverse/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/dsl-vm-reverse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/dsl-vm-reverse/…')`，不要相对 `references/legacy/` 解析。
 
@@ -230,7 +235,7 @@ const fakeEnv = {
 dslVmCode();
 
 // 获取导出
-const token = <REDACTED>'fy'].getToken({});
+const token = fakeEnv.AWSCInner._modules['fy'].getToken({});
 ```
 
 ---

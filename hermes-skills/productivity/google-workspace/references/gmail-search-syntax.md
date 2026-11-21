@@ -14,9 +14,9 @@ Standard Gmail search operators work in the `query` argument.
 | `in:drafts` | `in:drafts` | Drafts |
 | `in:trash` | `in:trash` | Trash |
 | `in:anywhere` | `in:anywhere` | All mail including spam/trash |
-| `from:` | `from:<EMAIL-REDACTED>` | Sender |
-| `to:` | `to:<EMAIL-REDACTED>` | Recipient |
-| `cc:` | `cc:<EMAIL-REDACTED>` | CC recipient |
+| `from:` | `from:alice@example.com` | Sender |
+| `to:` | `to:bob@example.com` | Recipient |
+| `cc:` | `cc:team@example.com` | CC recipient |
 | `subject:` | `subject:invoice` | Subject contains |
 | `label:` | `label:work` | Has label |
 | `has:attachment` | `has:attachment` | Has attachments |
@@ -50,7 +50,7 @@ Standard Gmail search operators work in the `query` argument.
 is:unread newer_than:1d
 
 # Emails with PDF attachments from a specific sender
-from:<EMAIL-REDACTED> has:attachment filename:pdf
+from:accounting@company.com has:attachment filename:pdf
 
 # Important unread emails (not promotions/social)
 is:unread -category:promotions -category:social

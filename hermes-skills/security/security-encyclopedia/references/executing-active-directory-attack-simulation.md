@@ -132,7 +132,7 @@ Chain discovered attack paths to escalate from low-privilege user to Domain Admi
 
 **ID**: AD-002
 **Severity**: Critical (CVSS 9.1)
-**Affected Object**: <EMAIL-REDACTED> (Service Account)
+**Affected Object**: SVC-SQL@corp.example.com (Service Account)
 **Attack Technique**: MITRE ATT&CK T1558.003 - Kerberoasting
 
 **Description**:

@@ -1,10 +1,15 @@
 <!-- archived from /root/.hermes/skills/security/active-directory-lateral-movement/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/active-directory-lateral-movement/SKILL.md on 2026-10-21 -->
+
 ---
 name: active-directory-lateral-movement
 description: >-
   Active Directory 内网渗透与横向移动深度手册。覆盖域信息侦察(BloodHound/PowerView/ADModule)、Kerberos攻击矩阵(AS-REP Roasting/Kerberoasting/Golden/Silver/Diamond/Sapphire Ticket/S4U委派)、NTLM中继(ntlmrelayx/PetitPotam/cross-protocol)、凭据传递(Pass-the-Hash/Pass-the-Ticket/Overpass-the-Hash)、横向移动(WMI/PsExec/WinRM/DCOM)、ACL滥用与DCSync、ADCS证书服务攻击(ESC1-8/Shadow Credentials)、2026最新技术(noPac/KrbRelayUp/CVE-2022-26923)、检测防御与自动化SOP。用于内网渗透、域控接管、横向移动评估场景。
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/active-directory-lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/active-directory-lateral-movement/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/active-directory-lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/active-directory-lateral-movement/…')`，不要相对 `references/legacy/` 解析。
 
@@ -1191,3 +1196,21 @@ if __name__ == '__main__':
 - **补丁状态**：2026 大量环境已修补 noPac/Certifried，但 ADCS ESC 与 ACL 滥用仍是普遍问题，需结合 BloodHound 实际分析
 - **与免杀联动**：LSASS dump/横向移动工具受 EDR 监控，实际操作需结合 `sinian-omnipotent` 域A免杀技术规避
 - **跨域/跨林**：本技能聚焦单域，跨域/跨林信任攻击(SID History 注入/External Trust 滥用)需额外分析 SID Filtering 配置
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [0. RELATED ROUTING](references/split-01-0-related-routing.md)
+- [1. 核心概念与攻击生命周期](references/split-02-1.md)
+- [2. 域信息侦察与枚举](references/split-03-2.md)
+- [3. 初始立足与凭据获取](references/split-04-3.md)
+- [4. Kerberos 攻击矩阵](references/split-05-4-kerberos.md)
+- [5. NTLM 中继攻击](references/split-06-5-ntlm.md)
+- [6. 凭据传递与横向移动](references/split-07-6.md)
+- [7. ACL 滥用与权限提升](references/split-08-7-acl.md)
+- [8. ADCS 证书服务攻击](references/split-09-8-adcs.md)
+- [9. 2026 最新技术与对抗演进](references/split-10-9-2026.md)
+- [10. 检测与防御](references/split-11-10.md)
+- [11. 自动化工具链与实战 SOP](references/split-12-11-sop.md)
+- [12. 注意事项](references/split-13-12.md)

@@ -28,4 +28,4 @@
 - 翻译键复用 `ui.cn.1`（订单号）/`ui.cn.2`（下单时间）/`ui.fix.4`（返回订单列表）
 - 实测：英文界面返回链接/标签均跟随（键机制），提示框 `rgb(245,245,247)` + 12px 圆角
 
-**注意**：买家端登录测试用 <EMAIL-REDACTED>（密码见 QA 记录），订单详情页 URL `/account/orders/{orderNo}`。
+**注意**：买家端登录测试用 qa-buyer-1@qavlixor.test（密码见 QA 记录），订单详情页 URL `/account/orders/{orderNo}`。

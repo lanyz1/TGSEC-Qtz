@@ -103,13 +103,13 @@ api.suishouzj.com 全路径返回 500"服务器内部错误"(不是 404)= 有统
 - CVE-2026-1107(路径穿越任意文件读,CVSS 9.8): 1.7.5 已修补(viewfile 参数被忽略,返回登录状态配置)
 
 ## 子域/关联资产
-- admin.suishouzj.com + www.suishouzj.com + api.suishouzj.com 同 IP 47.102.211.82
-- suishouzj.com 主域 106.14.83.175(不同 IP)
+- admin.suishouzj.com + www.suishouzj.com + api.suishouzj.com 同 IP 198.51.100.82
+- suishouzj.com 主域 192.0.2.175(不同 IP)
 - kazuji.com → Cloudflare(品牌域名)
-- 公司域名 shdexuan.com → 47.90.164.246(已过期)
-- www 站邮箱 <EMAIL-REDACTED> → 关联域名 dx-xinjie.cn(已死,域名失效)
+- 公司域名 shdexuan.com → 198.51.100.246(已过期)
+- www 站邮箱 kefu@dx-xinjie.cn → 关联域名 dx-xinjie.cn(已死,域名失效)
 - 手法: 公司名 → 关联域名枚举(shdexuan.com),品牌词 → kazuji.com,站内邮箱域名 → dx-xinjie.cn
-- InternetDB API(免 key): `https://internetdb.shodan.io/<ip>` → 真实开放端口(避 TUN 假象,47.102.211.82 只有 80)
+- InternetDB API(免 key): `https://internetdb.shodan.io/<ip>` → 真实开放端口(避 TUN 假象,198.51.100.82 只有 80)
 - **TUN 端口层假象详解(白名单也不解决)**: v2rayN 白名单 direct 生效后 HTTP 层真实(目标 80 返回真实 403 WAF),但**系统 socket 直连/走 10808 SOCKS5 的端口探测仍全假 OPEN**(含 3306/6379/22/3389,SSH banner `OpenSSH_7.4` 也是假的——阿里云新机不可能装 7.4)。白名单只影响 v2rayN 内部 HTTP 路由,系统 socket 仍被 sing-box TUN 接管 → **端口真实状态只能靠 InternetDB**(从扫描历史取数,不经过本机网络)
 
 ## RCE 矩阵系统性测试结果(2026-08-15, 按 rce-encyclopedia 打法)
@@ -132,7 +132,7 @@ api.suishouzj.com 全路径返回 500"服务器内部错误"(不是 404)= 有统
 
 ## 线索细扣(用户要求: 钥匙自己找,别等用户给)
 - 泄露值变线索: admin_id=1021 / order_id=251338 / 手机尾号 0062 → 试 admin_id 当用户名(全不存在)、密码格式推断(拼音缩写+数字 wyx159789)
-- 关联域名: www 站邮箱 <EMAIL-REDACTED> → 新域名枚举(MX/DNS/证书)—— 域名可能已死但手法通用
+- 关联域名: www 站邮箱 kefu@dx-xinjie.cn → 新域名枚举(MX/DNS/证书)—— 域名可能已死但手法通用
 - 密码格式分析: wyx159789 = 汪一潇(wyx)+数字 → 同公司密码可能同格式(但 admin 锁定无法验证)
 - 工商/招聘渠道查员工名单: 天眼查/爱企查/企查查/BOSS 全反爬(JS 渲染),CDP 环境坏(pydantic_core 损坏)未能提取 → 渠道待解决
 

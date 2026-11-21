@@ -114,14 +114,14 @@ Confirmed RCE requires the unique `$CANARY` reflected in-band plus `uid=` output
 
 | Product | Default user | Default password |
 |---|---|---|
-| vCenter 6.x | `<EMAIL-REDACTED>` | `<set-during-install>` |
+| vCenter 6.x | `administrator@vsphere.local` | `<set-during-install>` |
 | vCenter Appliance root | `root` | `vmware` (legacy) or `<set>` |
 | ESXi root | `root` | `<blank>` or `vmware` |
 | vCenter Server Appliance Mgmt (5480) | `root` | `<set-during-install>` |
 | Aria Operations | `admin` | `vmware` (legacy) |
 | Workspace ONE | `admin` | `<set>` |
 
-⚠ **Do not spray vCenter — `<EMAIL-REDACTED>` has VERY low lockout threshold** (often 3 attempts → 60s lockout, configurable to permanent). One attempt with high-confidence guess only. Use creds discovered in breach corpora.
+⚠ **Do not spray vCenter — `administrator@vsphere.local` has VERY low lockout threshold** (often 3 attempts → 60s lockout, configurable to permanent). One attempt with high-confidence guess only. Use creds discovered in breach corpora.
 
 ---
 
@@ -149,7 +149,7 @@ curl --max-time 30 --connect-timeout 10 -skI "https://$TARGET/mob"
 # 200 → MOB exposed → can browse VMs, hosts, datastores, sessions without credentials in some misconfigs
 
 # Auth'd MOB lets you walk the entire vSphere tree:
-curl --max-time 30 --connect-timeout 10 -sk -u '<EMAIL-REDACTED>:<pw>' "https://$TARGET/mob/?moid=ServiceInstance&doPath=content"
+curl --max-time 30 --connect-timeout 10 -sk -u 'administrator@vsphere.local:<pw>' "https://$TARGET/mob/?moid=ServiceInstance&doPath=content"
 ```
 
 ---
@@ -158,7 +158,7 @@ curl --max-time 30 --connect-timeout 10 -sk -u '<EMAIL-REDACTED>:<pw>' "https://
 
 ```bash
 # Get session token
-curl --max-time 30 --connect-timeout 10 -sk -X POST -u '<EMAIL-REDACTED>:<pw>' "https://$TARGET/api/session"
+curl --max-time 30 --connect-timeout 10 -sk -X POST -u 'user@vsphere.local:<pw>' "https://$TARGET/api/session"
 # Returns: "<session-token>"
 
 # List VMs
@@ -223,7 +223,7 @@ curl --max-time 30 --connect-timeout 10 -sk "https://$TARGET/vco-controlcenter/a
 
 - Excessive 404s on `/ui/vropspluginui/*` — IDS signature
 - POST to `/sdk` from non-management IP
-- `<EMAIL-REDACTED>` auth failures
+- `administrator@vsphere.local` auth failures
 - TLS handshake fingerprint changes
 - Plugin upload to vRealize endpoint
 
@@ -286,7 +286,7 @@ All tests verify vCenter attack readiness.
 - **Post-exploitation assumed** — vCenter attacks typically require initial foothold. The finding is what you can do ONCE inside, not how you got there.
 - **ESXi vs vCenter confusion** — vCenter manages ESXi hosts. Attacking vCenter gives you the whole cluster. Attacking one ESXi host gives you one box.
 - **VM escape complexity** — VM escape from a guest to the hypervisor is extremely difficult. Focus on vCenter credential theft first, VM escape second.
-- **SSO domain administrator** — vCenter SSO `<EMAIL-REDACTED>` has unlimited power. This account is the primary target.
+- **SSO domain administrator** — vCenter SSO `administrator@vsphere.local` has unlimited power. This account is the primary target.
 - **Log insight / vRealize** — vCenter add-ons (Log Insight, vRealize Operations) have their own CVEs. Don't stop at the vCenter web UI.
 
 
@@ -294,10 +294,10 @@ All tests verify vCenter attack readiness.
 
 ## Related Skills & Chains
 
-- **`hunt-saml`** — vCenter Workspace ONE / VMware Identity Manager publishes SAML SP metadata at `/SAAS/API/1.0/GET/metadata/idp.xml` and consumes assertions at predictable ACS URLs. Chain primitive: vCenter SAML SP metadata reachable → IdP fingerprinted → `hunt-saml` XSW1-XSW8 against the federating IdP → forged assertion with `userPrincipalName=<EMAIL-REDACTED>` → SP-impersonation as vCenter admin → full virtualization-plane takeover.
+- **`hunt-saml`** — vCenter Workspace ONE / VMware Identity Manager publishes SAML SP metadata at `/SAAS/API/1.0/GET/metadata/idp.xml` and consumes assertions at predictable ACS URLs. Chain primitive: vCenter SAML SP metadata reachable → IdP fingerprinted → `hunt-saml` XSW1-XSW8 against the federating IdP → forged assertion with `userPrincipalName=administrator@vsphere.local` → SP-impersonation as vCenter admin → full virtualization-plane takeover.
 - **`hunt-rce`** — VMware's high-impact CVE catalog (CVE-2021-21972, CVE-2021-21985, CVE-2022-22954, CVE-2023-20887) is almost entirely pre-auth RCE. Chain primitive: vCenter version fingerprint via SSL banner or `/ui/login` body → confirm patch level missing → `hunt-rce` deserialization/SSTI gadget from the matching CVE PoC → `root` on vCenter appliance → API-token mint → cluster-wide VM control.
 - **`enterprise-vpn-attack`** — VPN compromise + vCenter on internal-only is a natural post-VPN pivot, but external-only engagement scope sometimes forbids it. Chain primitive: VPN appliance CVE → foothold inside corp network → if scope permits, `vmware-vcenter-attack` becomes reachable on internal-only vCenter → datacenter takeover.
-- **`m365-entra-attack`** — Some VMware deployments federate vCenter SSO to Entra. Chain primitive: vCenter SSO discovery → AuthURL points to `login.microsoftonline.com` → `m365-entra-attack` Entra ATO on `<EMAIL-REDACTED>` synced identity → SAML assertion → vCenter admin without ever brute-forcing vCenter SSO.
+- **`m365-entra-attack`** — Some VMware deployments federate vCenter SSO to Entra. Chain primitive: vCenter SSO discovery → AuthURL points to `login.microsoftonline.com` → `m365-entra-attack` Entra ATO on `administrator@vsphere.local` synced identity → SAML assertion → vCenter admin without ever brute-forcing vCenter SSO.
 - **`mid-engagement-ir-detection`** — VMware vSAN/vCenter alerting is sensitive; expect SOC to patch or block within hours of detection. Chain primitive: confirmed vCenter CVE → run `mid-engagement-ir-detection` baseline capture BEFORE attempting exploitation → if response patterns change mid-test, capture the SOC-patched state as a SECOND finding (defensive-action observed). Package both via `redteam-report-template`.
 
 ---

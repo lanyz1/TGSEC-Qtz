@@ -103,7 +103,7 @@ if secrets.compare_digest(user_bytes, stored_bytes):
 ```python
 # VULNERABLE: Predictable
 import random
-token = <REDACTED>, 2**128)
+token = random.randint(0, 2**128)
 
 # SAFE: Cryptographically secure
 import secrets

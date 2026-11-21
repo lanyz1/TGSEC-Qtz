@@ -311,7 +311,7 @@ resource "boundary_credential_store_vault" "vault" {
   name        = "vault-store"
   scope_id    = boundary_scope.production.id
   address     = "https://vault.example.com:8200"
-  token       = <REDACTED>
+  token       = var.vault_token
   namespace   = "production"
 }
 

@@ -15,7 +15,7 @@
 5. **多构建发现**:某些 404 响应里 build ID 变成 `57MACX2if8m7PYuQ82vem`(旧构建),且旧构建 `/_next/static/57MACX2if8m7PYuQ82vem/_buildManifest.js` 可访问,内含 `__routerFilterStatic:{numItems:168}` → 旧版路由总数 168。首页 `/_next/static/2WNfSv75iF8ZX-a4b5HJv/_buildManifest.js` 反而只有 `/_app` `/_error`(App Router 路由不写在 pages manifest 里)。
 6. **API 存在性判定**:GET `/api/auth/login` → 405(存在,POST-only);GET `/api/auth/register` → 405;POST `{}` → 401/400 业务错误。POST 枚举发现 `/api/email-verification/send`(200 可发信)、`/api/sms-verification/send`(400 用途无效)、`/api/uploads`(401 需认证)、`/api/contact`(400 参数校验)。
 7. **OTP 锁定阈值**:发一次验证码,连续提交错误码 111111→222222→... 第 6 次(100005)返回 `验证码错误次数过多,请重新获取` → **5 次锁定,6 位数字暴力不可行**。验证码绑定邮箱(用 A 邮箱 code 注册 B 邮箱 → `邮箱验证码不正确`);purpose 枚举仅 `register` 有效;发送接口无限速(可邮箱轰炸)。
-8. **子域后台**:nslookup 猜解 `admin/seller/www` 命中;`admin.qavlixor.com/admin` → 307 → `/admin/login?next=/admin`(主域 `/admin` 404);`seller.qavlixor.com/seller` → 307 → `/seller/login`。admin 登录页 `defaultEmail` 为空,但 seller 登录页预填 `<EMAIL-REDACTED>` 测试账号。同一 `/api/auth/login` 用 `role` 参数区分 buyer/seller/admin。
+8. **子域后台**:nslookup 猜解 `admin/seller/www` 命中;`admin.qavlixor.com/admin` → 307 → `/admin/login?next=/admin`(主域 `/admin` 404);`seller.qavlixor.com/seller` → 307 → `/seller/login`。admin 登录页 `defaultEmail` 为空,但 seller 登录页预填 `seller@qavlixor.com` 测试账号。同一 `/api/auth/login` 用 `role` 参数区分 buyer/seller/admin。
 
 ## 复现要点
 

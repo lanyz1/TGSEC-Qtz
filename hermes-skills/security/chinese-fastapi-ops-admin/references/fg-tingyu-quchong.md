@@ -1,6 +1,6 @@
 # FG / 听雨 sibling fingerprints (2026-09-29)
 
-Lock-face example: `fg.hg888.cyou` A=`38.22.235.24` (NetLab/Cogent HK, **no CDN**). nginx/1.22.1.
+Lock-face example: `fg.hg888.cyou` A=`203.0.113.24` (NetLab/Cogent HK, **no CDN**). nginx/1.22.1.
 
 ## Reverse-IP / crt (do this even with no CDN)
 
@@ -10,12 +10,12 @@ curl -sS 'https://crt.sh/?q=%25.operator-apex&output=json'
 openssl s_client -connect ORIGIN:443 -servername HOST  # SAN/CN per vhost
 ```
 
-Observed on `38.22.235.24`:
+Observed on `203.0.113.24`:
 - `fg.hg888.cyou` / `sp.tingyu28.vip` — **same FG 0.7.0** (sp cert still `CN=fg.hg888.cyou`)
 - `bot.tingyu28.vip` — **separate cert CN=bot…**, separate FastAPI
 
 crt `%.tingyu28.vip` extra (other IPs, same ops family):
-`kami` 38.92.9.57 · `quchong`/`hs` 64.90.3.94 · `tingyu28.vip` 154.37.220.186 · `ty` 追剧无关 · `dbq` 443 timeout
+`kami` 192.0.2.57 · `quchong`/`hs` 203.0.113.94 · `tingyu28.vip` 192.0.2.186 · `ty` 追剧无关 · `dbq` 443 timeout
 
 nginx **routes on Host, not SNI**. Verified 2026-09-29:
 - `Host: bot.tingyu28.vip` (full FQDN) on origin IP → bot app even if SNI=`fg.hg888.cyou` or `invalid.local`.
@@ -74,7 +74,7 @@ POST /xiaohongshu.php  action=check_xhs_exist keys=JSON  # READ ONLY
 # do NOT call action=save_selected / save_xhs_selected (writes DB)
 POST /source_lookup.php?action=lookup  JSON {rows:[{dy_num,uid,secuid}]}
   → {status, token, hit_input_total, miss_total, source_total}
-GET  /source_lookup.php?action=export&token=<REDACTED>
+GET  /source_lookup.php?action=export&token=TOK&type=all|miss|source
 GET  /xiaohongshu.php?export_xhs=1   # CSV header, may be 0 rows
 ```
 
@@ -105,13 +105,13 @@ Refresh `POST /api/auth/refresh` (也 `/api/v1/auth/refresh` `/api/v1/agent/auth
 
 ## 宝塔面板 infrastructure (kami + quchong)
 
-Both `38.92.9.57` (kami) and `64.90.3.94` (quchong) run BT Panel:
+Both `192.0.2.57` (kami) and `203.0.113.94` (quchong) run BT Panel:
 
 - **:888** nginx — kami **403 Forbidden** (phpMyAdmin, IP whitelist); quchong **404**. HTTP only, no TLS. IP bypass headers all fail: `X-Real-IP` / `X-Forwarded-For` / `X-Client-IP` / `X-Originating-IP` / `True-Client-IP` / `Client-IP` / `Forwarded: for=` — all still 403/404.
-- **:8889** TLS nginx — **宝塔面板随机安全入口**. All paths return **404**. Certificate chain: `C=CN, O=58.63.83.179, CN=58.63.83.179` signed by `O=宝塔面板, CN=宝塔面板`. Both machines share the same BT cert (same ops deployment). `58.63.83.179` (original install IP) is offline — all ports timeout, Shodan no info.
+- **:8889** TLS nginx — **宝塔面板随机安全入口**. All paths return **404**. Certificate chain: `C=CN, O=192.0.2.179, CN=192.0.2.179` signed by `O=宝塔面板, CN=宝塔面板`. Both machines share the same BT cert (same ops deployment). `192.0.2.179` (original install IP) is offline — all ports timeout, Shodan no info.
 - Random entry brute: 80+ custom paths (btpanel/baota/admin/tingyu/kami/manage/control/jinru/guanli + BT defaults) all 404. BT default format `/[a-z0-9]{8}` = 36^8 ≈ 2.8T — **not brutable**. BT CVE paths (`/api/data`, `/userLogin`, `/safe/index`, etc.) all 404.
 - nmap service version identifies :8889 as `ssl/http Ajenti` — **misidentification**, it's BT Panel.
-- FG origin `38.22.235.24` has **no BT panel** — ports 8000-9000 all closed.
+- FG origin `203.0.113.24` has **no BT panel** — ports 8000-9000 all closed.
 
 ### kami FTP (Pure-FTPd)
 
@@ -120,7 +120,7 @@ Port 21 open. Banner: `Welcome to Pure-FTPd [privsep] [TLS]`, 50 user limit, no 
 
 ### sp.tingyu28.vip
 
-DNS → `38.22.235.24` (same as FG). TLS cert still `CN=fg.hg888.cyou` (no sp SAN). Login page HTML identical to FG (only CSS link Host differs). OpenAPI identical FG 0.7.0. **Shares 429 rate limit with FG** — spray on sp while FG is in 429 window still gets 429. Same FastAPI process, Host alias only.
+DNS → `203.0.113.24` (same as FG). TLS cert still `CN=fg.hg888.cyou` (no sp SAN). Login page HTML identical to FG (only CSS link Host differs). OpenAPI identical FG 0.7.0. **Shares 429 rate limit with FG** — spray on sp while FG is in 429 window still gets 429. Same FastAPI process, Host alias only.
 
 ### Tor NEWNYM 429 bypass (tested on FG login)
 
@@ -132,7 +132,7 @@ Tor SOCKS `127.0.0.1:9050` + ControlPort `9051` (no auth). NEWNYM every 3 attemp
 
 ## hg888.cyou CRT sisters (not live from this egress)
 
-crt `%.hg888.cyou`: `ag24/gx24/gxjc/zl24` A=`23.26.201.225` (Ace Data Centers). Ping/80/443 timeout, nmap no open ports — treat as dead/walled, don't loop. `24/agjc/jc/xt24/xtjc/zljc` no A. apex no A/MX.
+crt `%.hg888.cyou`: `ag24/gx24/gxjc/zl24` A=`192.0.2.225` (Ace Data Centers). Ping/80/443 timeout, nmap no open ports — treat as dead/walled, don't loop. `24/agjc/jc/xt24/xtjc/zljc` no A. apex no A/MX.
 
 SSH banners (fingerprint only): FG+task `OpenSSH 9.2p1 Debian-2`（无 `+deb12uN`，Debian 修 CVE-2024-6387 从 `9.2p1-2+deb12u3` 起 — **版本可能未打 ≠ 开打**；64 位公开利用≈砸站，不跑）；quchong+kami `Debian-2+deb12u6`。本机/`id_rsa`+别家战役钥 Permission denied 就停，不喷 password。sundapp 钥不动。
 

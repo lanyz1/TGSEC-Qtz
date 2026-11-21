@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/monitoring/95306-data-collection-ops/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/monitoring/95306-data-collection-ops/SKILL.md on 2026-10-21 -->
+
 ---
 name: 95306-data-collection-ops
 description: 95306数据池/菜单B/bot运维与菜单样式对齐, 触发词 95306 菜单B 菜单样式 补漏 采集机 采集端 机队体检 代码漂移 数据池 bot 面板对齐 计数口径 家数对不上 池内 平台
@@ -7,11 +9,14 @@ description: 95306数据池/菜单B/bot运维与菜单样式对齐, 触发词 95
 
 > 归档卡：原目录 `/root/.hermes/skills/monitoring/95306-data-collection-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/monitoring/95306-data-collection-ops/…')`，不要相对 `references/legacy/` 解析。
 
+
+> 归档卡：原目录 `/root/.hermes/skills/monitoring/95306-data-collection-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/monitoring/95306-data-collection-ops/…')`，不要相对 `references/legacy/` 解析。
+
 # 95306 数据采集/补漏/展示系统运维
 
-12台国内采集机(SHARD 0-11)→ 主服 `192.0.2.92`(`ssh -i ~/.ssh/v6_master_key -p 12971`;旧卡写的 192.0.2.73 **实测已不通,勿再用**):/data_pool → pix_bot_server 菜单B。
+12台国内采集机(SHARD 0-11)→ 主服 `198.51.100.92`(`ssh -i ~/.ssh/v6_master_key -p 12971`;旧卡写的 203.0.113.73 **实测已不通,勿再用**):/data_pool → pix_bot_server 菜单B。
 
-**★编队名单唯一权威 = 主控 `/opt/v6/jumpers.json`**(`collectors[]` = `{shard,name,ip,port,pwd}`;`conf/master.ini` 的 `jumpers` 键指向它)。**一律现读,不按记忆/旧卡写死** —— 台会换机、名会换(曾见 杭州 sh1 → 宁波 sh1)、**端口有非标**(宁波 `192.0.2.20:25175`,其余 22)⇒ 逐台 ssh 必须按注册表里的 port 走,写死 22 会静默漏台。**读它只取 name/ip/port:`pwd` 字段是每台明文 root 口令(而 conf 注释却写「无凭据」)⇒ 一律不打印、不进报告**(实测 key 认证全通 ⇒ 可建议删 `pwd` + 文件收 600,动生产配置须用户点头)。`[relay] hosts` 是 8515 中继出口(4 台),**不是编队表**。现役快照(仅便利,以文件为准):沪0 `192.0.2.1` / 甬1 `192.0.2.20:25175` / 穗2 `192.0.2.8` / 蓉3 `192.0.2.11` / 沪4 `192.0.2.2` / 蓉5 `192.0.2.12` / 青6 `192.0.2.13` / 深7 `192.0.2.14` / 京8 `192.0.2.18` / 汉9 `192.0.2.15` / 蒙10 `192.0.2.6` / 源11 `192.0.2.16`。
+**★编队名单唯一权威 = 主控 `/opt/v6/jumpers.json`**(`collectors[]` = `{shard,name,ip,port,pwd}`;`conf/master.ini` 的 `jumpers` 键指向它)。**一律现读,不按记忆/旧卡写死** —— 台会换机、名会换(曾见 杭州 sh1 → 宁波 sh1)、**端口有非标**(宁波 `198.51.100.208:25175`,其余 22)⇒ 逐台 ssh 必须按注册表里的 port 走,写死 22 会静默漏台。**读它只取 name/ip/port:`pwd` 字段是每台明文 root 口令(而 conf 注释却写「无凭据」)⇒ 一律不打印、不进报告**(实测 key 认证全通 ⇒ 可建议删 `pwd` + 文件收 600,动生产配置须用户点头)。`[relay] hosts` 是 8515 中继出口(4 台),**不是编队表**。现役快照(仅便利,以文件为准):沪0 `198.51.100.178` / 甬1 `198.51.100.208:25175` / 穗2 `203.0.113.124` / 蓉3 `192.0.2.60` / 沪4 `203.0.113.134` / 蓉5 `198.51.100.230` / 青6 `198.51.100.212` / 深7 `203.0.113.62` / 京8 `192.0.2.230` / 汉9 `203.0.113.121` / 蒙10 `192.0.2.18` / 源11 `192.0.2.175`。
 
 ## 结构/静态体检三件套(改完代码必跑)
 
@@ -51,8 +56,8 @@ description: 95306数据池/菜单B/bot运维与菜单样式对齐, 触发词 95
 - **★ `--host <名>` 可单台试点,但同一台只能激活一次**:`do_activate` 的备份是 `cp -a 入口 .bak_<rel>` **覆盖式** ⇒ 重跑会把 launcher 自己盖进回滚位、毁掉 revert 链。正解 = **先单台 `--host` 试点 → 再对剩余台逐台 `--host`**(直接全量跑会把试点台再来一遍)。
 - **★ `master_deploy --activate` 按设计「已在跑就不重复起」**(判据 `v6m.py <job>`) ⇒ 不会自动重启 bot/priv/merge,**也不会误造双 bot 409**。要不要主动重启,先按目录差分定「旧内存进程到底丢了什么」:`diff -rq 旧树/<dir> 新树/<dir>` 逐目录比。`bot/` 不 import `master/`,且 cron 活(orch/gapgen/backfill/relay/accel/bk_worker)**每次现调** ⇒ 这些变了也**无需重启任何常驻**;只有 `bot/` 或 `merge.py` 真变、或用户明确要「进程指纹对齐新树」才动,且**动前先拿用户点头**(铁律:杀/重启运行中进程须获同意),kill 与 start 分两个 exec。
 - **★ 回滚位必须当场核**:`readlink /opt/v6/current.prev`(→上一棵树)+ `/opt/v6/v6m.py` launcher md5 + `/opt/v6/cron.bak.<ts>` + 采集机 `/opt/v6/collector.py.bak_<rel>`(mtime 应为**原始入口的时间**;被覆盖=该台 activate 跑过两次)。回滚 = `master_deploy.py --rollback --yes` / `fleet_deploy.py --rel <旧rel> --activate --yes`(旧树仍在 `/opt/v6_rel/`)。
-- **★ 数据面「零新写」先按轮次解释再判故障**:采集端 **360s/轮**,轮间空窗正常(刚激活那分钟的万级写入是首轮突发,别拿来当基线)。健康判据用自报+现场:12 台 `--verify` 的 `active` + **`NRestarts=0`**、`/data_pool/health.json` 每台 `✅ 正常 / waf ok / warn_streak 0`、`find /data_pool -newermt '-6 minutes' | wc -l`、`tail /tmp/orch8b_cron.log`、`gapgen` 的「缺口:在网项目 N / 缺企业 / 缺账号」。**bot 活体 = 进程 `State: S` + 持留 `ESTAB → 149.154.166.110:443`(TG DC 长轮询 fd)** —— 只看日志 mtime 或 CPU 增量会误判(长轮询零 CPU 属正常)。
-- **★ 换树后 bot 不会自动对齐,必须重启才对齐**:launcher `/opt/v6/v6m.py` 的 `find_tree()` = `realpath(HERE/current)` 软链优先,找不到 `master/` 就 **退 1 不进重启循环、不猜路径**;再 `sys.path.insert(0, tree)` + `runpy.run_module` ⇒ **进程启动那一刻的 `current` 决定它加载哪棵树**,事后换软链对已在跑的进程无效(模块已导入)。重启纪律:`pkill -TERM -f "v6m[.]py bot"`(**方括号防自匹配**,一处 TERM 会连带 wrapper+flock+python 三 pid 全退、flock 释放 `/tmp/v6_bot.lock`)→ 核「残留 0」→ **换另一个 exec** 起:`cd /opt/v6 && V6_CONF_EXTRA=/opt/v6/secret.ini setsid nohup flock -n /tmp/v6_bot.lock python3 -u /opt/v6/v6m.py bot >> /opt/v6/pixbot.log 2>&1 </dev/null &` → 复核需**同时**满足:新 pid 已出 + `ss -tnp` 持留 `ESTAB → 149.154.166.110:443` + 新日志段内 `conflict|409|terminated by other` 计数 **0** + `State: S`/6 线程。成功启动只打两行(`[bot] 按钮层已接线…` / `[bot] 线程启动:sub/health/gaps/data/watch`),**不推上线公告**(用户硬要求)。
+- **★ 数据面「零新写」先按轮次解释再判故障**:采集端 **360s/轮**,轮间空窗正常(刚激活那分钟的万级写入是首轮突发,别拿来当基线)。健康判据用自报+现场:12 台 `--verify` 的 `active` + **`NRestarts=0`**、`/data_pool/health.json` 每台 `✅ 正常 / waf ok / warn_streak 0`、`find /data_pool -newermt '-6 minutes' | wc -l`、`tail /tmp/orch8b_cron.log`、`gapgen` 的「缺口:在网项目 N / 缺企业 / 缺账号」。**bot 活体 = 进程 `State: S` + 持留 `ESTAB → 192.0.2.110:443`(TG DC 长轮询 fd)** —— 只看日志 mtime 或 CPU 增量会误判(长轮询零 CPU 属正常)。
+- **★ 换树后 bot 不会自动对齐,必须重启才对齐**:launcher `/opt/v6/v6m.py` 的 `find_tree()` = `realpath(HERE/current)` 软链优先,找不到 `master/` 就 **退 1 不进重启循环、不猜路径**;再 `sys.path.insert(0, tree)` + `runpy.run_module` ⇒ **进程启动那一刻的 `current` 决定它加载哪棵树**,事后换软链对已在跑的进程无效(模块已导入)。重启纪律:`pkill -TERM -f "v6m[.]py bot"`(**方括号防自匹配**,一处 TERM 会连带 wrapper+flock+python 三 pid 全退、flock 释放 `/tmp/v6_bot.lock`)→ 核「残留 0」→ **换另一个 exec** 起:`cd /opt/v6 && V6_CONF_EXTRA=/opt/v6/secret.ini setsid nohup flock -n /tmp/v6_bot.lock python3 -u /opt/v6/v6m.py bot >> /opt/v6/pixbot.log 2>&1 </dev/null &` → 复核需**同时**满足:新 pid 已出 + `ss -tnp` 持留 `ESTAB → 192.0.2.110:443` + 新日志段内 `conflict|409|terminated by other` 计数 **0** + `State: S`/6 线程。成功启动只打两行(`[bot] 按钮层已接线…` / `[bot] 线程启动:sub/health/gaps/data/watch`),**不推上线公告**(用户硬要求)。
 
 ## 参考文件
 
@@ -351,7 +356,7 @@ C.try_fetch_bids(st, targets, None)         # 竞价记录
   - 收官实证(2026-10-04,`v` 树 + 不设任何环境变量的默认路径,**手跑轮 + 常驻 daemon 腿双证**):手跑轮 `[merge 10:07:06] 拉取完成：12/12 台`;常驻 daemon 自跑 `[merge 10:13:04] 拉取完成：12/12 台`(daemon 腿才真算生产路径)。`/data_raw/上海` mtime 08:24 → **10:05**(3815 文件)、heartbeat 冻在 `round 154/16:23(BJ)` → **`round 170/stage=done/18:03:43(BJ)`**;归档 645MB → 82MB 且 `gzip -t` 通过。**池健康机队 12/12 `✅ 正常`(滞后 2–4 分钟)**;`health.json` 里另 9 条告警全是历史目录(`8515_arch/95306_full/xa79_flip/杭州/上海3/*冗余`)—— 老 `merger.py:13` `NON_MACHINE_DIRS` 同口径 ⇒ **既有噪声非回归**,不动(要清是独立诉求)。
   - 完整对照表、取证命令与遗留任务归属表见 `references/replacement-scope-and-legacy-task-audit.md`;割接机制 / 受管块 / 工装自证反控 / 换常驻进程的三层壳写法见 skill `monitoring-pipeline-ops` 的 `references/fleet-cutover-entry-tree-symlink.md`(后半)。
 - **★主控 crontab 面必须全量取回再判归属(按记忆对拍必错)**:实测 **19 行有效 + 1 DISABLED**,而凭记忆只得 11 条。漏掉的逐条已定性:4 条 `hf_pull.py`(原始大表拉取腿——产物目录 `/data_raw/95306_full` 在新树全库 grep **零命中** ⇒ 新树压根不读它,保留**不是缺口、也无双写冲突**)/ `fetch_8515_inc.py` / `link8515.py`(**写 pack_map 企业级链接,与 `master/writer.py` 重叠 ⇒ 列 pending 交用户拍板**,不自行定去留)/ `arch8515.py`(8515 原始行存档)/ `security_watch.py`(SSH 告警 + 文件完整性,独立运维件,不碰) / `merge_daemon_fast.sh`(merger 守护壳 → `master_daemon.sh`)。取回逐字原文:`ssh <主控> 'crontab -l | base64 -w0'` → 本地 `base64 -d`(多行输出会被日志/换行搅坏)。
-- **主控进程面**:老常驻 4 进程族(`merger.py` 由 `merge_daemon_fast.sh` 守护 / `orch8b.py` / `priv_loop.py` / `pix_bot_server.py`)+ `security_watch.py`;一条角色 `pgrep -f` 常命中 **2–3 个进程**(`bash -lc … setsid nohup …` 启动壳 + `flock` 包装 + 真进程)⇒ 停要全停、清点按角色点名看 `ps -eo pid,etimes,args`。主控 SSH 地址**以当次实测连通为准**(历史记录里出现过 `192.0.2.73` 与 `192.0.2.92`,同端口 12971),别按记忆写死。
+- **主控进程面**:老常驻 4 进程族(`merger.py` 由 `merge_daemon_fast.sh` 守护 / `orch8b.py` / `priv_loop.py` / `pix_bot_server.py`)+ `security_watch.py`;一条角色 `pgrep -f` 常命中 **2–3 个进程**(`bash -lc … setsid nohup …` 启动壳 + `flock` 包装 + 真进程)⇒ 停要全停、清点按角色点名看 `ps -eo pid,etimes,args`。主控 SSH 地址**以当次实测连通为准**(历史记录里出现过 `203.0.113.73` 与 `198.51.100.92`,同端口 12971),别按记忆写死。
 
 ## ★答「采集端(机队)现在正常吗」= 四层证据,不许拍胸脯
 
@@ -397,7 +402,7 @@ C.try_fetch_bids(st, targets, None)         # 竞价记录
    - **`范围=<…>` 字段(09-15 起)**:EVID 行尾带计数窗口标签,实测全 12 台均 `范围=今09-15`(sh8-11 此前 tail 无日期过滤的多日窗问题已被标注字段覆盖);跨台比大小前先确认该字段同为当日。
 
 12. **EVID 行的计数窗口对 sh8-11 是「多日」,跨台比大小必先取当日(09-13 16:5x 实证)**:monitor 里 EVID 的老 8 台走 `journalctl --since today`(**当日**),但 sh8-11 走 `tail -20000 /opt/v6/v6_run.log`(无日期过滤) → 其日志跨 09-09→当日(实测 sh8 首行 `[09-09 01:38:53]`),EVID 于是混入前几日。实测对照:sh8 EVID`入队=37 榨干=13` 而**当日实为 11/7**;sh9 `78/38`→**12/8**;sh10 `25/5`→**12/0**;sh11 `57/34`→**12/8**。⇒ ①别用 EVID 直接断言「新4台入队/榨干显著高于老8台」,那是计数窗假象(当日全 12 台同量级:入队 11–13、榨干 6–9);②跨机对比/写报告一律重跑当日-only 口径:老8台 `journalctl -u v6collector --no-pager --since today`、sh8-11 `tail -60000 /opt/v6/v6_run.log | grep -aE '\[MM-DD '` 再 grep `drain 入队|榨干队列|跳过(分片)`(技巧:`grep -c` 对空串会算 1,必须 `echo "$E" | grep -ac`,否则空窗误报 1)。
-   - **真积压只在 `set(all)-set(done)` 非空时才算**,且要区分「冷却挡住的积压」:09-13 16:44 实测仅 sh10 乌兰察布 PEND=21(11 个企业键:hy2024712/GK8685/zzhk01(3)/LUFAGONGSI/a<PHONE-REDACTED>(5)/xionggang1985(3)…),同时其**当日榨干=0**、日志满屏 `🧊 冷却升级(whsentie 第83次/liujie00777 第83次/yjh_248248 第21次): 冻结到次日 09-15 00:10(北京)` ⇒ 属 §8 账号级冻结 + §10「drain 段冷却整体 break」,不是 drain 故障,解冻后自动补榨;其余 11 台 PEND=0(全榨干)。
+   - **真积压只在 `set(all)-set(done)` 非空时才算**,且要区分「冷却挡住的积压」:09-13 16:44 实测仅 sh10 乌兰察布 PEND=21(11 个企业键:hy2024712/GK8685/zzhk01(3)/LUFAGONGSI/a13784980346(5)/xionggang1985(3)…),同时其**当日榨干=0**、日志满屏 `🧊 冷却升级(whsentie 第83次/liujie00777 第83次/yjh_248248 第21次): 冻结到次日 09-15 00:10(北京)` ⇒ 属 §8 账号级冻结 + §10「drain 段冷却整体 break」,不是 drain 故障,解冻后自动补榨;其余 11 台 PEND=0(全榨干)。
    - 顺带:**sh10 的 `候选N=1382`(当日)不是新票**,是同一批票在冻结期每轮重生的 churn(§6/§8 判据:识别 0 + SEEN 不动)。
 
 13. **心跳 mtime 恒新鲜 = 监控盲区;判「循环卡死」必须看载荷 ts(09-13 fix6 已修)**:`heartbeat.json` 的 mtime 由推送器每 ~30s 无条件覆盖 → **主循环卡死时 mtime 仍新鲜,`hb_age` 恒正常**(实测成都2 sh5:主循环 18:52:39 起停摆 15.6min,期间 hb_age 一直 -49s,SSH_OK 照报)。真信号 = 载荷里的 `"ts"`(采集机墙钟 CST=UTC+8,主循环最后进展时刻):`loop = now(CST) - ts`,>1800s 才可疑。`verify_drain_monitor.py` fix6 起每行输出 `|loop=Ns|`,实现=主服侧一次 `date +%s; for n in 12台: cat /data_raw/<台名>/heartbeat.json` 批量取 ts(主服 UTC → `calendar.timegm(ts) - 8h` 再减 now);实测 sh5 1113s / sh0 698s(长轮中) vs 正常台 12-321s。
@@ -422,11 +427,11 @@ C.try_fetch_bids(st, targets, None)         # 竞价记录
    - **`范围=今09-15` 对 sh8-11 已核实可信(09-15 16:5x)**:monitor EVID 的 sh8-11 入队/榨干(9/4、15/5、9/5、12/5)与本机当日-only sweep 逐台一致 ⇒ §12 的「多日窗」隐患已被该字段覆盖;但 **`gap` 核查仍须分日志源**(老 8 台 journalctl,sh8-11 只落 `/opt/v6/v6_run.log`,只查 journalctl 会把新 4 台静默算成「无 gap」)。
    - **09-15 17:0x 复测(识别侧推进 / 入队·榨干 0 新增)**:全 12 台 SEEN 8661→**8680**(+19),来源 5 台 `识别>0`——sh2 `[16:59:47] 识别 1`、sh5 `[16:59:52] 识别 4`、sh7 `[16:59:14] 识别 4`(以上三行在 monitor 窗内),sh4 `[16:54:45] 识别 5`、sh8 `[16:55:04] 识别 5`(窗口外,靠 SEEN 803→808 / 443→448 证实);逐台 SEEN 增量与「识别」数严格吻合 = 真落账。入队/榨干本窗 0 新增(末次入队仍 sh6 `16:40:59`、末次榨干仍 sh0 `13:31:04`,PEND 70 不动)。参见 references/2026-09-15-drain-verify-round-1706.md。
    - **判「本窗有无识别」不能只读 monitor 窗(新坑,09-15 17:0x 实测)**:monitor 逐台只取 `tail -30` 条噪声过滤行,而 `🧊 冷却升级` 4s 一条的机器(sh0/sh8/sh9 尤甚)会让窗口实际只覆盖 **1–2 分钟**,`识别 N`/`轮询完成` 行极易被挤出 ⇒ 只读窗会把「有落账」误判成静默。**双口径**:① 逐台 SEEN 与上轮快照做 delta(≥1 且与识别数吻合即真落账);② 定向 grep 复跑:`journalctl -u v6collector --since today | grep -aE '轮询完成|识别 [1-9]' | tail -3`(脚本模板 `D:\tmp\_win_1706.py`)。另:纯 idle 判据 =「识别 0 + **SEEN 冻结** + 入队/榨干/末次入队三项不变」,**不是「候选 0」**(候选行每轮必现且恒 >0 = 存量重扫)。
-   - **09-15 18:5x 复测(sh11 本日第 2 条端到端链 + ★cron 副本漂移坑)**:sh11 河源 `[18:52:55] 候选 45(new_t 171) → proc 40` → `[18:53:22] ↳ drain 入队 hyk1314 1 项目` → `[18:53:41] 轮询完成, 目标 41, 新企业包件 1, 识别 2`。交叉核对(18:51 快照 → 18:56 实测):入队 18→19、末次入队 18:38:10→**18:53:22**、DRAIN 19→20、SEEN 467→469(=识别 2),state 尾 key 实锤 `hyk1314`(ent=重庆仪悦再生资源回收有限公司, all=1, done=[])。该机当日入队链:17:33:38/17:33:57/17:34:09/17:34:34 → 18:38:10(A<PHONE-REDACTED>) → 18:53:22(hyk1314)。**榨干侧仍停摆**:全队当日榨干 59 零新增、227 个 drain key 的 `done` 全空,与 §15 的 `_in_cooldown()` break 结论一致,非 drain 回归。12 台分布(18:56-18:57 实测):`sh0 21/528 · sh1 19/1040 · sh2 19/1089 · sh3 21/1053 · sh4 18/819 · sh5 17/782 · sh6 20/817 · sh7 17/788 · sh8 17/456 · sh9 20/478 · sh10 18/472 · sh11 20/469`(DRAIN 合计 **227** / SEEN 合计 **8791**)。产物 `D:\tmp\drain_evid_1853_sh11.md`、`D:\tmp\_sh11_evid_1854.py`、轻量 state sweep `D:\tmp\_state_sweep_1858.py`(只读 state/heartbeat,秒级,免跑 `journalctl --since today`)。
+   - **09-15 18:5x 复测(sh11 本日第 2 条端到端链 + ★cron 副本漂移坑)**:sh11 河源 `[18:52:55] 候选 45(new_t 171) → proc 40` → `[18:53:22] ↳ drain 入队 hyk1314 1 项目` → `[18:53:41] 轮询完成, 目标 41, 新企业包件 1, 识别 2`。交叉核对(18:51 快照 → 18:56 实测):入队 18→19、末次入队 18:38:10→**18:53:22**、DRAIN 19→20、SEEN 467→469(=识别 2),state 尾 key 实锤 `hyk1314`(ent=重庆仪悦再生资源回收有限公司, all=1, done=[])。该机当日入队链:17:33:38/17:33:57/17:34:09/17:34:34 → 18:38:10(A17876881023) → 18:53:22(hyk1314)。**榨干侧仍停摆**:全队当日榨干 59 零新增、227 个 drain key 的 `done` 全空,与 §15 的 `_in_cooldown()` break 结论一致,非 drain 回归。12 台分布(18:56-18:57 实测):`sh0 21/528 · sh1 19/1040 · sh2 19/1089 · sh3 21/1053 · sh4 18/819 · sh5 17/782 · sh6 20/817 · sh7 17/788 · sh8 17/456 · sh9 20/478 · sh10 18/472 · sh11 20/469`(DRAIN 合计 **227** / SEEN 合计 **8791**)。产物 `D:\tmp\drain_evid_1853_sh11.md`、`D:\tmp\_sh11_evid_1854.py`、轻量 state sweep `D:\tmp\_state_sweep_1858.py`(只读 state/heartbeat,秒级,免跑 `journalctl --since today`)。
    - **09-15 19:2x 复测(5 台窗内新入队 + 3 台识别落账 / PEND 涨到 160)**:入队原文 sh5 `[19:13:58] ↳ drain 入队 hnls158 6 项目`(紧接 `[19:14:06] 轮询完成, 目标 36, 新企业包件 6, 识别 1`)、sh8 `[19:18:34] ↳ drain 入队 xianzxzj0307 11 项目`(`[19:18:52] 目标 54, 新企业包件 11, 识别 1`)、sh0 `[19:23:35] TY132456_ 1`(`[19:23:58] 目标 109, 新企业包件 1, 识别 1`,SEEN 528→529 严格吻合)、sh1 `[19:23:56] TY132456_ 1`、sh11 `[19:29:46] TY132456_ 1`;同键 `TY132456_` 20min 内跨 sh0/sh1/sh11 三台入队 = §15 主证据口径(账号级二次分片确已移除)。当日常口径 12 台:入队 203 / 榨干 59(零增长:末次榨干 sh0 13:31:04、sh10 12:55:39,其余 08:39–08:43)/ DRAIN 条目 230 / **PEND=89 条目 160 包件**(17:25 才 79 → 2h 翻倍),全 12 台 `cooldown_until` 冻结(日志 `冻结到次日 09-16 00:10(北京)` / `09-17 00:10`,sh0 当日各 4308 / 2459 行)⇒ 榨干停摆仍归因 `_in_cooldown()` 闸门,非 drain 回归。逐台分布(19:24-19:29 实测 DRAIN条目/PEND包件):`sh0 22/10 · sh1 19/11 · sh2 19/10 · sh3 21/11 · sh4 18/8 · sh5 18/15 · sh6 20/27 · sh7 17/9 · sh8 18/22 · sh9 20/14 · sh10 18/8 · sh11 20/15`;SEEN 合计 8793。详见 references/2026-09-15-drain-verify-round-1925.md。
    - **09-15 19:3x 复测(同键 `TY132456_` 跨 8 台入队 = 二次分片已去的最强实证)**:19:24 后又 6 台新入队——sh2 `[19:26:54] yangminghao 1`、sh7 `[19:26:56] TY132456_ 1`、sh3 `[19:27:18] TY132456_ 1`、sh6 `[19:28:56] TY132456_ 1`、sh5 `[19:30:30] TY132456_ 1`、sh10 `[19:34:27] TY132456_ 1`(19:31 monitor 快照尚不含 sh10 这条,须靠 19:34 定向探针),每台 13–23s 后 `轮询完成, 目标 N, 新企业包件 1, 识别 1` 落账;`TY132456_` 于 19:23:35–19:34:27 跨 **sh0/sh1/sh3/sh5/sh6/sh7/sh10/sh11 共 8 台**入队 ⇒ §15 主证据口径再次命中。SEEN 合计 8793→**8801**,逐台增量与识别数吻合。当日入队 203→**209**、DRAIN 条目 230→**237**;榨干仍 59 零增长、PEND 160→**167 包件 / 96 条目**(末次榨干 sh0 13:31:04、sh2 13:31:52、sh10 12:55:39,其余 08:39–08:43)⇒ 停摆仍归因 `_in_cooldown()` 闸门。12/12 `SSH_OK`,hb_age 235–266s、loop 330–518s。判读姿势复用:`monitor_last_output.txt`(19:31,12 行 33495 字符)先落解析(`D:\tmp\_vdm_cur_1931.py`),再跑 19:34 定向探针(`D:\tmp\_vdm_evid_1932.py`)拿「19:24 后入队原文 + 识别>0 行 + LAST_PZHU」——**monitor 快照永远是上一轮的,最新入队只在探针里**。详见 references/2026-09-15-drain-verify-round-1934.md。
    - **09-15 19:4x 复测(同键跨 10 台 = 二次分片已去的又一实证 / 榨干仍 59 零增长)**:上轮 19:34 报告后仅 2 台新入队——sh8 `[19:35:45] ↳ drain 入队 TY132456_ 1 项目` → `[19:36:08] 轮询完成, 目标 54, 新企业包件 1, 识别 1`(SEEN 457→458)、sh9 `[19:35:41] ↳ drain 入队 TY132456_ 1 项目` → `[19:36:04] 目标 48, 新企业包件 1, 识别 1`(SEEN 478→479);`TY132456_` 当日累计跨 **10 台**(sh0/sh1/sh3/sh5/sh6/sh7/sh8/sh9/sh10/sh11)入队 ⇒ §15 主证据口径再命中。账本 delta(19:34→19:46):DRAIN 237→**240**、PEND 96/167→**99 条目/170 包件**、SEEN 8801→**8804**、当日入队 209→**211**、当日榨干 **59→59(零)**(末次榨干 sh0 13:31:04、sh2 13:31:52、sh10 12:55:39,其余 08:39:56–08:42:41);逐台 PEND 最大 sh6 `11/28`、sh8 `8/23`。12/12 `SSH_OK`,hb_age 488–514s、loop 569–727s(**判「8 台」= cron prompt 旧注释,机队恒 12 台 SHARD0-11**)。判读要点:monitor 快照恒为上一轮,本轮 sh8/sh9 两条在快照里只体现为 `末次入队` 时间戳前移 ⇒ **必须按「自上次报告时点起」的窗口跑定向探针**(模板 `D:\tmp\_vdm_evid_1944.py` + 汇总 `D:\tmp\_vdm_agg_1946.py`;**`execute_code` 在 cron 下被审批护栏拦住,须落 .py 用 terminal 跑**)。详见 references/2026-09-15-drain-verify-round-1946.md。
-   - **09-15 19:5x 复测(新键 `A<PHONE-REDACTED>` 同窗跨 2 台 + sh8 存量重扫识别 / 榨干仍 59 零增长)**:19:46 报告后本窗新事件——sh10 乌兰察布 `[19:51:34] drain 入队 A<PHONE-REDACTED> 2 项目` → `[19:51:57] 轮询完成, 目标 44, 新企业包件 2, 识别 2, 重试队列 0, 死票 0`;sh9 武汉 `[19:52:25] drain 入队 A<PHONE-REDACTED> 2 项目` → `[19:52:47] 目标 48, 新企业包件 2, 识别 2`(51s 内两台各自认领同键 = §15 主证据口径,继 `TY132456_`(10 台)后第二个跨机键;落账延迟 23s/22s);sh8 上海3 `[19:51:11] 目标 54, 新企业包件 0, 识别 1`(存量 drain 条目重扫落账,SEEN 458→459,非新票)。账本 delta(19:46→19:55):DRAIN 240→**242**、SEEN 8804→**8809**(+5 恰等于 3 台识别 1/2/2 之和)、当日入队 211→**213**、当日榨干 **59→59(零)**。12/12 `SSH_OK`、hb_age 197–228s、loop 277–423s。**★坑:cron 的 `monitor_last_output.txt` 与紧接着的实测值逐台完全一致(同一次 monitor 快照),不能当「上一轮」基线做 delta** —— 基线须用上一次**已交付报告**的表格(cron/output/e93ac7f7b11a/2026-09-15_HH-MM-SS.md 或 session_search 取上一轮 assistant 消息),否则会把本窗新事件误判成「无变化」。模板 D:/tmp/_vdm_evid_1954.py + 逐台对比 D:/tmp/_vdm_delta_1957.py。详见 references/2026-09-15-drain-verify-round-1955.md。
+   - **09-15 19:5x 复测(新键 `A17876881023` 同窗跨 2 台 + sh8 存量重扫识别 / 榨干仍 59 零增长)**:19:46 报告后本窗新事件——sh10 乌兰察布 `[19:51:34] drain 入队 A17876881023 2 项目` → `[19:51:57] 轮询完成, 目标 44, 新企业包件 2, 识别 2, 重试队列 0, 死票 0`;sh9 武汉 `[19:52:25] drain 入队 A17876881023 2 项目` → `[19:52:47] 目标 48, 新企业包件 2, 识别 2`(51s 内两台各自认领同键 = §15 主证据口径,继 `TY132456_`(10 台)后第二个跨机键;落账延迟 23s/22s);sh8 上海3 `[19:51:11] 目标 54, 新企业包件 0, 识别 1`(存量 drain 条目重扫落账,SEEN 458→459,非新票)。账本 delta(19:46→19:55):DRAIN 240→**242**、SEEN 8804→**8809**(+5 恰等于 3 台识别 1/2/2 之和)、当日入队 211→**213**、当日榨干 **59→59(零)**。12/12 `SSH_OK`、hb_age 197–228s、loop 277–423s。**★坑:cron 的 `monitor_last_output.txt` 与紧接着的实测值逐台完全一致(同一次 monitor 快照),不能当「上一轮」基线做 delta** —— 基线须用上一次**已交付报告**的表格(cron/output/e93ac7f7b11a/2026-09-15_HH-MM-SS.md 或 session_search 取上一轮 assistant 消息),否则会把本窗新事件误判成「无变化」。模板 D:/tmp/_vdm_evid_1954.py + 逐台对比 D:/tmp/_vdm_delta_1957.py。详见 references/2026-09-15-drain-verify-round-1955.md。
    - **★坑:`python x.py | tee out.txt | head -N` 会静默截断 out.txt**:head 读满 N 行退出 → tee 收 SIGPIPE 被杀,文件只剩前 N 行(实测本轮 sh10/sh11 丢失)且无任何报错。全量落盘直接 `> out.txt`,再另用 `sed -n` 分段读。
    - **★坑:改 `verify_drain_monitor.py` 必须同步覆盖 cron 实际执行的副本**。cron 只按 job 的 `monitor_script` 名解析到 `C:/Users/Administrator/AppData/Local/hermes/profiles/123/scripts/verify_drain_monitor.py`(errors.log 里有实执行路径),`D:\tmp\verify_drain_monitor.py` 仅是工作副本。实测 09-15:fix9/fix10(NEWTICKET 行 = 判「无新票」的唯一权威口径)18:14 只写在 D:\tmp,profiles 副本停在 09-14 23:34 ⇒ 18:16–18:51 各轮快照**根本没有 NEWTICKET 行**,每轮都得另写探针补数。改完必须 `cp` 到 profiles/123/scripts/ + 双方 `md5sum` 一致 + `python -m py_compile` 才算生效(09-15 18:58 已同步,md5=b0f4ca49ad2f2424f37f3fd733b2915d)。
 
@@ -465,8 +470,8 @@ C.try_fetch_bids(st, targets, None)         # 竞价记录
 
 用户说"把主控和跳板机的服务器信息整理一下 / 我要续费"时按此走:
 
-1. **先对上身份再取证**:"跳板机"在本项目是混用词——可能指 ①渗透跳板池 7 台(凭据见 skill `ip-ban-bypass`)②12 台采集机 ③**主控本体**。**主控 = `192.0.2.73:12971`(hostname `collector-master`,US San Jose,AS213802 Tianfeng)**,管线里主控↔采集机直连、**无独立跳板**;交付前用 IP 逐条对齐,别把主控写成"跳板机"(踩过)。
-2. **逐台实登只读取规格**:`nproc`/`free -m`/`df -h`/`lsb_release`/`uptime -s`/`/proc/net/dev` + 云元数据 `curl -s http://100.100.100.200/latest/meta-data/{instance-id,instance-type,region-id,zone-id}`。采集机 SSH 已 publickey-only ⇒ 用主控 `/root/.ssh/id_ed25519`;12 台清单与现行口令源是 `/opt/v6/jumpers.json`(桌面凭据单可能已过期)。
+1. **先对上身份再取证**:"跳板机"在本项目是混用词——可能指 ①渗透跳板池 7 台(凭据见 skill `ip-ban-bypass`)②12 台采集机 ③**主控本体**。**主控 = `203.0.113.73:12971`(hostname `jnjjn`,US San Jose,AS213802 Tianfeng)**,管线里主控↔采集机直连、**无独立跳板**;交付前用 IP 逐条对齐,别把主控写成"跳板机"(踩过)。
+2. **逐台实登只读取规格**:`nproc`/`free -m`/`df -h`/`lsb_release`/`uptime -s`/`/proc/net/dev` + 云元数据 `curl -s http://198.51.100.200/latest/meta-data/{instance-id,instance-type,region-id,zone-id}`。采集机 SSH 已 publickey-only ⇒ 用主控 `/root/.ssh/id_ed25519`;12 台清单与现行口令源是 `/opt/v6/jumpers.json`(桌面凭据单可能已过期)。
 3. **到期日读不到的如实说**:机内无 AKSK/RAM 角色 ⇒ 取不到 `ExpiredTime`;交付口径 = **`uptime -s` 开机时刻当账单周年** + **云实例 ID 交出去供控制台检索** + "去哪续",不要编到期日。
 4. **失联机也要给可检索身份**:阿里云 hostname 反推实例 ID、元数据取法、"到期停机"定性见 skill `monitoring-pipeline-ops`「机队实体台账、断供与到期诊断」。
 5. **断供与否按 `/data_raw/<机名>/` 最新 mtime 横比**:某台明显落后其余台 = 已断供,该时刻即断供起点 ⇒ 报出**漏采窗口**与该机分片覆盖面(`md5(proj)%12`),它是"比续费更急"的事项。
@@ -518,3 +523,33 @@ sftp 拉 /opt/v6/pix_bot_server.py → patch → python -m py_compile
 ## AI 数据助手(/ai)
 
 见 references/ai-query-assistant.md。
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [结构/静态体检三件套(改完代码必跑)](references/split-01-section.md)
+- [采集率读数(三口径,回答"采集率多少/有没有提高")](references/split-02-section.md)
+- [缺口「可采性」判定(别把口径差当漏采) + 审核状态口径](references/split-03-section.md)
+- [发布/割接链路(本机→主控→12台,逐步停手点)](references/split-04-12.md)
+- [参考文件](references/split-05-section.md)
+- [采集端改动与验证纪律（每次改采集端/名单必走）](references/split-06-section.md)
+- [缺口闭环的唯一杠杆](references/split-07-section.md)
+- [数据流与权威基准](references/split-08-section.md)
+- [⚠️ pack_map schema 契约(写前必读)](references/split-09-pack-map-schema.md)
+- [stage 判定(菜单B 分组)](references/split-10-stage-b.md)
+- [公告全文补拉](references/split-11-section.md)
+- [★ 漏采补采机制(手搓版现役 —— 用户问「现在的漏采补采机制是什么样」先读这份)](references/split-12-section.md)
+- [orch8b 补漏(手动触发/排障) ★老生产口径,割接后新链路见上节](references/split-13-orch8b.md)
+- [漏采判定与定向补采(用户问"是不是漏采了"时)](references/split-14-section.md)
+- [★ 报名名单缺口("企业 49/51"类)判定与账号映射修复](references/split-15-49-51.md)
+- [★ 手搓重写版(`D:\95306c`)与离线自测铁律](references/split-16-d-95306c.md)
+- [★答「采集端(机队)现在正常吗」= 四层证据,不许拍胸脯](references/split-17-section.md)
+- [通用部署坑(本系统多次踩)](references/split-18-section.md)
+- [菜单B 推送抖动取证(推送明细与表格"相位相反")](references/split-19-b.md)
+- [★ 冷却模型 / 产能诊断 / 外部报告裁定](references/split-20-section.md)
+- [机队实体台账 / 续费取证(用户说"续费"时)](references/split-21-section.md)
+- [★ 菜单/文案样式对齐(重写版 bot ↔ 老正本)](references/split-22-bot.md)
+- [★ 计数口径：行数 ≠ 家数（客户问「池内 19 / 平台 12」这类对不上时先读本卡）](references/split-23-19-12.md)
+- [bot 修改部署流程](references/split-24-bot.md)
+- [AI 数据助手(/ai)](references/split-25-ai-ai.md)

@@ -21,7 +21,7 @@ POST /reset-password?token=xxx&new_password=yyy
 # token可预测（时间戳/短随机）
 
 # 验证码：4位可枚举、未绑定手机、爆破
-POST /verify-code {"phone":"<PHONE-REDACTED>","code":"123456"}
+POST /verify-code {"phone":"13800138000","code":"123456"}
 ```
 
 ### 5.3 WebSocket IDOR

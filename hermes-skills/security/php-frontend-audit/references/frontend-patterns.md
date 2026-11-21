@@ -120,7 +120,7 @@ return redirect($request->input('next'));                        // 框架 redir
 | 协议相对 | `//evil.com` | `evil.com` | 跳转 |
 | 三斜线 | `///evil.com` | `null` | 部分浏览器跳转 |
 | 反斜线 | `\evil.com` | `null` | IE/Edge 跳转 |
-| 认证字段 | `https://<EMAIL-REDACTED>` | `evil.com` | 跳转 |
+| 认证字段 | `https://legit.com@evil.com` | `evil.com` | 跳转 |
 ### 3.3 安全白名单实现
 
 ```php

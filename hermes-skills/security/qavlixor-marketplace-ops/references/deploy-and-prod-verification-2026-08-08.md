@@ -59,4 +59,4 @@ console.log('含X:', html.includes('\u5f85\u53d1\u8d27')); // 中文用 \uXXXX �
 - 入驻豁免矩阵：uploads / email-verification(send contact) / application draft+submit 加 `allowUnapprovedSeller: true`；19 个业务 API（商品/资金/发货/提现）保持拦截。
 - 提现全局统一：最低 50 + 1.5%（0.75 起），前端弹窗文案+submit 校验+后端报错文案三处一致。
 - 资金记录点击式 tab（全部/充值/消费记录）。
-- QA 测试账号体系：qa-buyer-1/2/<EMAIL-REDACTED>（余额 200）+ <EMAIL-REDACTED>（QA测试店铺 approved，钱包 500），密码 QaTest!2026，测试完禁用。
+- QA 测试账号体系：qa-buyer-1/2/3@qavlixor.test（余额 200）+ qa-seller-1@qavlixor.test（QA测试店铺 approved，钱包 500），密码 QaTest!2026，测试完禁用。

@@ -23,7 +23,7 @@
   - `origin: <base-url>` — e.g. https://anndgbzg-368bfcom.xyz:6524
 - Missing any → OpenResty returns **402 Payment Required**
 - Source: Verified by comparing curl output with browser Network tab copy-as-cURL
-- Token: <REDACTED>
+- Token: localStorage.token
 - siteId: 100047
 - Live game data: WebSocket (wss://*.ruexjigbgpwl.com/vap/websocket/*), NOT HTTP
 - Test account: z147258369 / qwe123456

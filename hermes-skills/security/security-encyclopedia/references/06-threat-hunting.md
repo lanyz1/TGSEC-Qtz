@@ -60,7 +60,7 @@ Claude performs these extraction steps:
 | IPv6 | `2001:db8::1` |
 | Domain | `evil.example.com`, `evil[.]example[.]com` |
 | URL | `hxxp://evil.com/path`, `https://malicious[.]io/c2` |
-| Email | `<EMAIL-REDACTED>`, `phish[at]evil.com` |
+| Email | `attacker@evil.com`, `phish[at]evil.com` |
 | MD5 | 32 hex chars |
 | SHA1 | 40 hex chars |
 | SHA256 | 64 hex chars |

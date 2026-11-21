@@ -52,7 +52,7 @@ MATCH (n:User) WHERE n.admincount=true RETURN n
 **7. 查询攻击路径**
 _查询到域管理员的最短路径_
 ```
-MATCH p=shortestPath((n:User)-[*1..]->(m:Group)) WHERE m.name="DOMAIN <EMAIL-REDACTED>" RETURN p
+MATCH p=shortestPath((n:User)-[*1..]->(m:Group)) WHERE m.name="DOMAIN ADMINS@DOMAIN.COM" RETURN p
 ```
 
 **EDR 绕过变体：**

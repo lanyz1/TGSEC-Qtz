@@ -91,11 +91,11 @@ edusrc挖掘技巧总结 一： 对于新人刚开设挖edusrc的时候需要花
 
 ```
 https://github.com/Ridter/redis-rce.git
-http://202.193.24.122:9080/signin，然后在登录处输入账号admin
+http://192.0.2.122:9080/signin，然后在登录处输入账号admin
 https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories
 http://localhost/phpmyadmin4.8.5/index.php?db=test
 http://xx.xxx.xxx.xxx:8312/admin/login/index
-http://119.23.19.84:9001//actuator/heapdump
+http://192.0.2.84:9001//actuator/heapdump
 http://xxx.com/Admin/Login.aspx]
 ```
 
@@ -143,7 +143,7 @@ userId: 2b9a0888-18b6-4790-838a-fe7dea4d865f_8348
 Accept-Encoding: br, gzip, deflate
 Accept-Language: zh-Hans-CN;q=1
 token: 
-<REDACTED>
+eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJhdXRoMCIsImV4cCI6MTUzODM5NjAxMywidXNlcklkIjoiM
 mI5YTA4ODgtMThiNi00NzkwLTgzOGEtZmU3ZGVhNGQ4NjVmXzgzNDgiLCJkZXZpY2VJZCI6IjkyQjExNTgwLUJDM
 TEtNDBGQS1CRjFCLUJBM0EyQkQ1RkJCNCJ9.zYzs8nKtmM8gxK8Qz3zvh-i85Z5K641jkaV40l5
 POST /ccc-cmnsrv-channel-channelapp//order/prejud/querydetail HTTP/1.1
@@ -164,7 +164,7 @@ Accept: application/json, text/plain, /
 roleId: null
 locale: zh-CN
 Authorization: undefined
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.61
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/198.51.100.0 Safari/537.36 Edg/109.0.1518.61
 Content-Type: application/json;charset=UTF-8
 Origin: http://ehs.chemeng.tsinghua.edu.cn
 Referer: http://ehs.chemeng.tsinghua.edu.cn/lsms/getPassword
@@ -185,7 +185,7 @@ roleId: null
 locale: zh-CN 
 Authorization: undefined 
 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/5 37.36 
-(KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0 .1518.61 
+(KHTML, like Gecko) Chrome/198.51.100.0 Safari/537.36 Edg/109.0 .1518.61 
 Content-Type: application/json;charset=UTF-8 
 Origin: http://ehs.chemeng.tsinghua.edu.cn 
 Referer: http://ehs.chemeng.tsinghua.edu.cn/lsms/getPasswo rd 

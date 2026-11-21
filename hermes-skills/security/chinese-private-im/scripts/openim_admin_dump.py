@@ -6,7 +6,7 @@ import requests, urllib3, json, uuid, time, concurrent.futures as cf
 urllib3.disable_warnings()
 
 B = 'https://bcpou.com'                 # 目标 host
-SECRET = '<REDACTED>'                    # 默认值族: openIM123 / openIM123456 / OpenIM123456 / openim123456
+SECRET = 'openIM123'                    # 默认值族: openIM123 / openIM123456 / OpenIM123456 / openim123456
 ADMIN_ID = 'imAdmin'                    # userID 错报会直给: 'userID is error., adminUserID=[imAdmin]'
 OUT = '/root/openim_users_all.jsonl'
 

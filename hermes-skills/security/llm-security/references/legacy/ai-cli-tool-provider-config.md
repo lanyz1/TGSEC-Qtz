@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/ai-cli-tool-provider-config/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/ai-cli-tool-provider-config/SKILL.md on 2026-10-21 -->
+
 ---
 name: ai-cli-tool-provider-config
 description: >-
@@ -13,6 +15,9 @@ owned: true
 tier: general
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/ai-cli-tool-provider-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-cli-tool-provider-config/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ai-cli-tool-provider-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-cli-tool-provider-config/…')`，不要相对 `references/legacy/` 解析。
 
@@ -474,7 +479,7 @@ provider_id = f"ip-relay-{int(time.time()*1000)}"
 settings = {
     "env": {
         "ANTHROPIC_AUTH_TOKEN": "sk-e6e35...",
-        "ANTHROPIC_BASE_URL": "http://70.39.179.245:8080",
+        "ANTHROPIC_BASE_URL": "http://203.0.113.245:8080",
         "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-haiku-4-5-20251001",
         "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-4-8",
         "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5",
@@ -489,7 +494,7 @@ cursor.execute("""
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 """, (
     provider_id, "claude", "IP Relay",
-    json.dumps(settings), "http://70.39.179.245:8080",
+    json.dumps(settings), "http://203.0.113.245:8080",
     None, int(time.time() * 1000), 1, 0, 1.0
 ))
 
@@ -507,7 +512,7 @@ For users who don't use CC-Switch, just edit `~/.claude/settings.json`:
   "effortLevel": "xhigh",
   "env": {
     "ANTHROPIC_AUTH_TOKEN": "sk-...",
-    "ANTHROPIC_BASE_URL": "http://70.39.179.245:8080",
+    "ANTHROPIC_BASE_URL": "http://203.0.113.245:8080",
     "ANTHROPIC_MODEL": "claude-fable-5"
   }
 }
@@ -792,3 +797,22 @@ Stop-Process -Name cc-panes-daemon,cc-panes-web -Force   # orphans keep :18080 b
 - **`settings.json` vs `settings.local.json`** — both exist in `~/.claude/`.\n  `settings.local.json` holds permission allow-lists. The main `settings.json`\n  holds MCP servers and permission mode config.
 - **`state.json` persists across sessions** — a stale `state.json` from a previous daemon may show old port numbers. The new daemon overwrites it on start.\n- **`gateway.healthy: true` is a snapshot** — it means the last health check succeeded, not current. Check `last_check_at_ms` for recency.\n- **Daemon.log appends, never rotates** — look for the `已正常退出` (clean exit) timestamp to find where the old session ended.\n- **`dl.reclaude.ai` DNS failure is non-critical** — update checks fail but daemon proxy works fine.\n- **OAuth credentials in `~/.claude/.credentials.json` work only through the ReClaude daemon** — direct `--backend anthropic` with OAuth returns 401. The token is not directly portable to the Anthropic SDK.
 - **settings.json env overrides can break OAuth without CC-Switch** — stale `ANTHROPIC_MODEL` / `ANTHROPIC_BASE_URL` / `ANTHROPIC_DEFAULT_*` env vars in `~/.claude/settings.json` force all requests through a custom relay (fkcodex, aisz.mom, etc.). This is a simpler route to a custom provider than CC-Switch: just the `env` block in settings.json. **Recovery**: strip the env block, set model to `opus[1m]` or `claude-sonnet-4-6-20251002`, verify `.credentials.json` has valid OAuth, then run `claude auth status`. No CC-Switch DB queries needed.
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [Overview](references/split-01-overview.md)
+- [Standard Claude Code](references/split-02-standard-claude-code.md)
+- [ReClaude (forked Claude Code)](references/split-03-reclaude-forked-claude-code.md)
+- [CC-Switch (provider switcher)](references/split-04-cc-switch-provider-switcher.md)
+- [Codex CLI (on Windows)](references/split-05-codex-cli-on-windows.md)
+- [Reverting Modifications (Config Restoration)](references/split-06-reverting-modifications-config-restorati.md)
+- [Switching from Relay/Proxy to Official Provider (Claude Code)](references/split-07-switching-from-relay-proxy-to-official-p.md)
+- [IP Relay / Minimalist API Proxy Configuration](references/split-08-ip-relay-minimalist-api-proxy-configurat.md)
+- [Hermes Agent (custom provider)](references/split-09-hermes-agent-custom-provider.md)
+- [CC-Panes Launch Profiles — dual relay (two 中转, pick per session)](references/split-10-cc-panes-launch-profiles-dual-relay-two-.md)
+- [CC-Panes + non-Anthropic models (DeepSeek etc. via relay) — probe BEFORE configuring](references/split-11-cc-panes-non-anthropic-models-deepseek-e.md)
+- [CC-Panes process recovery (won't open / frozen window) — verified Aug 2026](references/split-12-cc-panes-process-recovery-won-t-open-fro.md)
+- [Quick Reference: Where is model_provider?](references/split-13-quick-reference-where-is-model-provider.md)
+- [Pitfalls](references/split-14-pitfalls.md)

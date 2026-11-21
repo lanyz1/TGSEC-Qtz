@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/redacted-pii-recovery/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/redacted-pii-recovery/SKILL.md on 2026-10-21 -->
+
 ---
 name: redacted-pii-recovery
 description: "脱敏手机号/虚拟转接号还原时用。形态判定→双校验交叉还原→自关联扩散。"
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/redacted-pii-recovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redacted-pii-recovery/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/redacted-pii-recovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redacted-pii-recovery/…')`，不要相对 `references/legacy/` 解析。
 
@@ -23,10 +28,10 @@ description: "脱敏手机号/虚拟转接号还原时用。形态判定→双�
 
 | 形态 | 样例 | 信息量 | 可否还原 |
 |---|---|---|---|
-| 完整明文 | `<PHONE-REDACTED>` | 全 | ✓ 直接可用 |
+| 完整明文 | `13309677222` | 全 | ✓ 直接可用 |
 | 掩码(前 3 后 3) | `136*****720` | 6 位 | ★★ 可交叉还原 |
 | 掩码(前 3 后 4) | `136****7200` | 7 位 | ★★ 更好 |
-| 虚拟转接号 | `<PHONE-REDACTED>-261` / `<PHONE-REDACTED>转647` | 0 | ✗ 必须查表 |
+| 虚拟转接号 | `16718190796-261` / `16727641691转647` | 0 | ✗ 必须查表 |
 | 全星号 / 空 | `********` | 0 | ✗ |
 
 **★ 坑 1:某些数据集把"11 位虚拟主号"统计成"明文手机号"。**
@@ -51,14 +56,14 @@ K11 采集进度表写"明文手机号 883,928",实测 **883,416 是虚拟转接
 ```
 
 - **复用率 ≫ 1 ⇒ 是号池,不可逆**。实战:299 个主号背 883,416 条 ⇒ 平均 **2,954 分机/主号**,
-  单号最高 `<PHONE-REDACTED>` 挂 **15,509 个分机**。
+  单号最高 `16718190796` 挂 **15,509 个分机**。
 - 复用率 ≈ 1 且主号落在普通号段 ⇒ 才可能是"真号当主号",值得逐个复核。
 
 **主号号段分布是运营商指纹**:全是同一运营商段(实战 167/171/186/131/130/132/170/156/166 = 全联通)
 ⇒ 企业向该运营商租的**一个**号池。
 
 **★ 关键性质**:分机号是平台**随机分配的路由 key**,与真号**无任何数学关系** ——
-`<PHONE-REDACTED>-261` 和 `-771` 背后是毫不相关的两个人。**只能查绑定表,不能算。**
+`16718190796-261` 和 `-771` 背后是毫不相关的两个人。**只能查绑定表,不能算。**
 
 **时效**:按阿里云 PLS 官方规则,隐私号绑定 **"订单完成后 7 天内有效"**,过期自动解绑回收。
 ⇒ **历史订单拨号验证是死路,不要去试**;只有极近期订单才可能还活着。
@@ -75,7 +80,7 @@ K11 采集进度表写"明文手机号 883,928",实测 **883,416 是虚拟转接
 
 ```
 s_tel     = 173*****909
-s_address = 北京北京市平谷区马坊镇早立庄村村委会<PHONE-REDACTED>蓝曦晨
+s_address = 北京北京市平谷区马坊镇早立庄村村委会17310167909蓝曦晨
                                          ↑ 内嵌真号
 ```
 
@@ -87,7 +92,7 @@ for 候选 in re.findall(r'1[3-9]\d{9}', 地址):
         → 确认还原
 ```
 
-**必须两端都验**。实战反例:掩码 `166*****567` vs 内嵌 `<PHONE-REDACTED>` —— 不匹配,
+**必须两端都验**。实战反例:掩码 `166*****567` vs 内嵌 `15331954278` —— 不匹配,
 那是"鑫淼缘服务社"的号,不是本人。只验单端会把人搞错。
 
 ---
@@ -163,3 +168,12 @@ idx[key] = {'明文': set(), '掩码': set(), '虚拟号': set()}
 - `references/k11-jxck-2026-09-case.md` — 353 万单实战全量数字与结论
 - `sensitive-dir-credential-hunt`、`userdata-grab` — 上游:先把数据搞到手
 - `ip-ban-bypass` — 打上游业务系统时的出口/风控绕过
+
+## 壳层新增（2026-11-21 同步）
+
+| 完整明文 | `<PHONE-REDACTED>` | 全 | ✓ 直接可用 |
+| 虚拟转接号 | `<PHONE-REDACTED>-261` / `<PHONE-REDACTED>转647` | 0 | ✗ 必须查表 |
+  单号最高 `<PHONE-REDACTED>` 挂 **15,509 个分机**。
+`<PHONE-REDACTED>-261` 和 `-771` 背后是毫不相关的两个人。**只能查绑定表,不能算。**
+s_address = 北京北京市平谷区马坊镇早立庄村村委会<PHONE-REDACTED>蓝曦晨
+**必须两端都验**。实战反例:掩码 `166*****567` vs 内嵌 `<PHONE-REDACTED>` —— 不匹配,

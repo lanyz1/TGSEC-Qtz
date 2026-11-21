@@ -30,7 +30,7 @@ getFundsSnapshot→getDepositOverview 的快照，**一处改全通**。
 
 ## 二、删号第二例：纯买家账号（无 SellerAccount）
 
-用户要求删 <EMAIL-REDACTED>（"连带营业执照"）——实测该账号**无 SellerAccount**（按
+用户要求删 3880981320@qq.com（"连带营业执照"）——实测该账号**无 SellerAccount**（按
 contactEmail/businessLicenseNumber/businessEntityName/店名全表搜均无），纯买家身份。
 
 ### 纯买家账号删除范围
@@ -44,7 +44,7 @@ SELECT id FROM "SellerAccount" WHERE "contactEmail"='<email>' OR "businessLicens
 SELECT id FROM "Store" WHERE name LIKE '%<前缀>%';
 ```
 
-## 三、删号/查库通用表名陷阱（第一例 <EMAIL-REDACTED> 踩坑）
+## 三、删号/查库通用表名陷阱（第一例 3040063959@qq.com 踩坑）
 - 表名≠model 名想当然：售后=`AfterSaleCase`（不是 AfterSale）、通知=`NotificationMessage`（不是 Notification）、
   `WalletRecharge` **无 userId 列**（只有 storeId/submittedByEmail）——按 userId 删报 42703。
 - 外键删除顺序：Store 删除被 `WalletRecharge_storeId_fkey` 阻塞 → 先清 WalletRecharge 再删 Store。

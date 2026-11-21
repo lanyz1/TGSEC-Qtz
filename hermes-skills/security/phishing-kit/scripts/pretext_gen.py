@@ -46,7 +46,7 @@ TEMPLATES = {
         "body": (
             "We received a request to reset your {service} password.\n"
             "If you did not make this request, please ignore this email.\n\n"
-            "Reset your password: <REDACTED>"
+            "Reset your password: {link}\n"
             "This link expires in 30 minutes.\n\n"
             "{service} Security Team"
         ),

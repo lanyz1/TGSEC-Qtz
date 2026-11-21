@@ -477,7 +477,7 @@
 ## 53. 聊天已读/未读硬编码中文 + QA 实测账号（本会话收尾）
 - **已读/未读**：ChatWindow 消息时间戳 `mt += read ? " · 已读" : " · 未读"` 是**硬编码中文**（切西语仍"已读"）→ 改 `getTranslation(currentClientLanguage(), "chat.read"/"chat.unread")`（键×7 已有，`chat.read`/`chat.unread` 都存在；需补 `import { getTranslation, currentClientLanguage } from "@/lib/translations"`）。
 - **通用排查**：客户端组件里"时间戳/回执后缀/单位"这类拼接在字符串里的文案最容易漏翻译——`mt +=` 拼中文后缀 = 硬编码残留典型；grep `+= "` 或 `· ` 中文后缀。
-- **QA 实测账号（用户提供，2026-08-09 确认可用）**：买家端 `<EMAIL-REDACTED> / Ht123123`（此前 memory 记录"qa-buyer-1 密码失效"已过时——**登录自动化验证用这个**）；卖家端 `<EMAIL-REDACTED> / QaTest!2026`（同店 FLYYYYYY测试店铺）。浏览器实测翻译/头像/会话类反馈：登录后切语言看结果，比代码层推断快且准。
+- **QA 实测账号（用户提供，2026-08-09 确认可用）**：买家端 `qa-buyer-1@qavlixor.test / Ht123123`（此前 memory 记录"qa-buyer-1 密码失效"已过时——**登录自动化验证用这个**）；卖家端 `qa-seller-1@qavlixor.test / QaTest!2026`（同店 FLYYYYYY测试店铺）。浏览器实测翻译/头像/会话类反馈：登录后切语言看结果，比代码层推断快且准。
 - **实测确认**：英文→西语一次切换，会话列表/商品卡片/消息正文/买家发的商品名消息**全部即时翻译**（#49 修复生效）——之前"不翻译/需重复切"对用户侧的最终答案是**强刷清词典缓存**（localStorage `qav-dynamic-dict-v1`）+ 一次切语言。
 - **会话复用验证**（#50 后续）：生产两会话 contextId 不同（PD2608091319112949 vs PD2608090554005079）= 两个不同商品，复用条件过严实证；同店复用修复后新咨询进现有会话，已有重复会话保留不动。
 
@@ -676,9 +676,9 @@
 - **通用**：同一组件按角色/状态分多个渲染分支时，**新能力（头像/跳转/翻译/徽标）必须所有分支同步**——#48 修了买家端视角，卖家端视角漏 = 用户报\"另一侧不显示\"。排查\"一侧正常一侧不正常\"先看分支条件（role 判断 / else 分支），别重查数据链路（数据两边共用，正常）。
 
 ## 70. 聊天买家名显示邮箱（卖家对话框显示 buyerEmail 而非真实名 + 无名字占位拍板 🎮）
-- **症状**：卖家端对话列表/对话框顶部买家\"明明有名字\"（User.displayName 如 \"Notto Mio\"）却显示邮箱（<EMAIL-REDACTED>）。用户拍板：\"改成显示买家名字好一点，没名字的再显示🎮\"。
+- **症状**：卖家端对话列表/对话框顶部买家\"明明有名字\"（User.displayName 如 \"Notto Mio\"）却显示邮箱（qa-buyer-1@qavlixor.test）。用户拍板：\"改成显示买家名字好一点，没名字的再显示🎮\"。
 - **根因（两层）**：
-  1. **存量数据**：早期创建会话时 buyerName 兜底存了 `normalizedEmail`（生产实测：`buyerName: \"<EMAIL-REDACTED>\"`、`\"<EMAIL-REDACTED>\"` 全是邮箱；部分是真名 \"Salad\"）——`peerNameFor` 的 seller 分支 `row.buyerName || row.buyerEmail` 直接用了邮箱。创建处（297 行）其实已优先 `displayName`，问题在**存量行**。
+  1. **存量数据**：早期创建会话时 buyerName 兜底存了 `normalizedEmail`（生产实测：`buyerName: \"3992957717@qq.com\"`、`\"qa-buyer-2@qavlixor.test\"` 全是邮箱；部分是真名 \"Salad\"）——`peerNameFor` 的 seller 分支 `row.buyerName || row.buyerEmail` 直接用了邮箱。创建处（297 行）其实已优先 `displayName`，问题在**存量行**。
   2. **窗口头部用原始字段**：ChatWindow `const peerName = role === \"buyer\" ? conversation.store : conversation.buyer`——用 `conversation.buyer`（mapConversation 168 行 `row.buyerName || row.buyerEmail`），**不是列表用的 peerName**（API 计算好值）——列表已改但窗口没变。
 - **修复（三处，commit 链）**：
   1. `getChatConversationList`（lib/message-repository.ts ~583）：buyer join 查询从 `select: { email, avatarUrl }` **扩展加 `displayName`** → 建 `nameByBuyer` map → `peerName`（seller 视角）= `nameByBuyer.get(buyerEmail) || (buyerName 非邮箱 ? buyerName : null) || (seller_support ? \"平台客服\" : \"🎮\")`（**不再 fallback 到 email**）

@@ -10,7 +10,7 @@
 # 注册探测（看是否需要邀请码/实名/绑卡）
 curl -sk "https://TARGET/app-api/member/auth/register" \
   -X POST -H "Content-Type: application/json" \
-  -d '{"mobile":"<PHONE-REDACTED>","password":"Test123456"}' | python3 -m json.tool
+  -d '{"mobile":"13800000001","password":"Test123456"}' | python3 -m json.tool
 
 # 支付渠道探测
 curl -sk "https://TARGET/app-api/pay/channel/list" \
@@ -449,7 +449,7 @@ grep -oE "LobbyHubMethods[^]]{0,2000}" CDK.js   # 100+ 方法:CreatePlayer/GetPl
 
 ## References
 
-- `references/rtg-fairgo-case.md` — FairGo 案例:RTG LobbyCore 架构、CDK.js 方法清单、SignalR 协议细节、源站发现(190.4.90.11 IIS)
+- `references/rtg-fairgo-case.md` — FairGo 案例:RTG LobbyCore 架构、CDK.js 方法清单、SignalR 协议细节、源站发现(192.0.2.11 IIS)
 - `references/rtg-login-and-cashier.md` — **RTG 登录绕过 + 收银台数据面:CDK.logIn 10 参数高层 API 绕过 ProduceSessionID、登录后 GetPlayerBalances/GetAccountInfo(密码哈希)/GetCashierSettings(RTGPID+HashedPassword+CashierSessionID)/GetAvailableCouponsInfo 全通、Router.ashx 收银台入口、源站防火墙限制**
 - `references/fairgo-signup-bff-case.md` — FairGo 注册体系:signup 子域、BFF API、错误驱动字段枚举、预检接口、PhoneNumber 校验坑
 - `references/casino-batch-10-sites.md` — 10 站点批量侦察结果:各站技术栈/保护/WAF 行为/分级
@@ -510,7 +510,7 @@ signup.xxx.com(BFF 注册)  cdk/play.xxx.com(游戏/核心)  api.xxx.com
 - 抓主页 JS 里的 baseURL/环境变量/子域(CSP 头也泄露子域)
 - 找注册/登录跳转子域(`/signup` 302 → signup.xxx.com)
 - 常见白标商:RTG(RealTime Gaming, LobbyCore)、Softech、包网(见 gambling-platform-risk-control)
-- 平台 CDN 常暴露版本号(如 LobbyCore 26.07.0.26.7.0.11)
+- 平台 CDN 常暴露版本号(如 LobbyCore 203.0.113.26.7.0.11)
 
 ### 2. 注册流程攻破(核心入口)
 

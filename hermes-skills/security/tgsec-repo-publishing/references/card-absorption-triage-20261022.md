@@ -26,7 +26,7 @@ thinkphp 6 张（本机 6 张同类）· 验证码 OCR 10 张（已有 10 张）
 
 ## 收后闭环实测
 
-1. 安装：33 张 → `~/.hermes/skills/security`，安装前 grep `secret|private_key|pwd=<REDACTED> 命中 0。
+1. 安装：33 张 → `~/.hermes/skills/security`，安装前 grep `secret|private_key|pwd=|apikey` 命中 0。
 2. 重建：`{"total": 2204, "enabled": 430, "disabled": 1774, "legacy": 1856}`；门禁 `GATE OK（full） 2204/2204 · 30/30 · 94/96 · 96/96 · MISS 0 · 标题 8/8 · 正文 7/8`。
 3. 抽测 8 条口语查询（鲸发卡 / NFS 2049 / SockJS STOMP / TokenPay / noVNC / DART…）→ 7 条 TOP3 命中；未中的 `发卡站 未售卡密 提取` TOP1 是同族 `acg-faka-pentest`，新卡在前五。
 4. 落仓：`web-attack 12 / recon 8 / gambling-pentest 5 / other 8`，commit `bd0bc76a` 已推；`git grep '154\.219\.'` 与主机名均为 0。

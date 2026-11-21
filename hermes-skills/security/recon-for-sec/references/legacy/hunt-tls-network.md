@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/hunt-tls-network/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/hunt-tls-network/SKILL.md on 2026-10-21 -->
+
 ---
 name: hunt-tls-network
 description: "Hunt TLS/SSL and DNS misconfigurations — missing HSTS (downgrade attack), weak cipher suites, expired/invalid certificates, mTLS bypass, missing SPF/DKIM/DMARC (email spoofing), DNS Zone Transfer (AXFR), dangling CNAME subdomain takeover, CAA records. Most of these are Info/Low on their own — this skill is opinionated about which findings actually pay (spoofable DMARC with delivered-to-inbox proof, AXFR returning internal hosts, dangling-CNAME takeover) versus which get rejected as best-practice noise (missing CAA, missing HSTS with no MitM position). Use during recon to find infrastructure weaknesses, and to TRIAGE them honestly before reporting."
@@ -9,6 +11,9 @@ license: MIT
 category: redteam
 tags: [tls, network, hunt, redteam]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/hunt-tls-network`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-tls-network/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-tls-network`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-tls-network/…')`，不要相对 `references/legacy/` 解析。
 
@@ -23,7 +28,7 @@ Most findings in this class are **Info/Low and routinely rejected** as "best-pra
 
 **What actually pays in this class (in order):**
 - **Dangling-CNAME / dangling-A subdomain takeover** — you control content on `target.com` subdomain. Real impact, real bounty. (Owned in depth by `hunt-subdomain`; covered here for the TLS/DNS recon angle.)
-- **Spoofable DMARC, proven by delivered-to-inbox email** — not "p=none exists" but an actual mail from `<EMAIL-REDACTED>` landing in a real inbox with a passing/none DMARC verdict in the headers.
+- **Spoofable DMARC, proven by delivered-to-inbox email** — not "p=none exists" but an actual mail from `ceo@target.com` landing in a real inbox with a passing/none DMARC verdict in the headers.
 - **DNS AXFR returning internal hosts** — full internal hostname/IP map. Concrete recon value, often Medium.
 - **mTLS / client-cert bypass on an internal service** — reaching authenticated-only functionality without the cert. Real auth bypass = High.
 - **Exploited TLS weakness with a working decrypt/MitM PoC** — almost never achievable remotely in 2024-2026 against a patched stack; see Phase 1 caveats.
@@ -162,7 +167,7 @@ Do not report "missing DMARC = email spoofing" from `dig` output alone. DMARC `p
 ```bash
 # PROOF: send a spoofed mail and confirm INBOX delivery (use a tester account you own)
 # Use an account on the receiver the program actually uses (check their MX: dig MX $TARGET)
-swaks --to <EMAIL-REDACTED> \
+swaks --to your-tester@gmail.com \
       --from "CEO <ceo@$TARGET>" \
       --header "Subject: [TEST] DMARC spoof PoC for $TARGET" \
       --body "Authorized bug-bounty test. Spoofed from-domain: $TARGET" \

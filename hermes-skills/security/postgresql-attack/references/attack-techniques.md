@@ -550,7 +550,7 @@ COPY (SELECT '') TO PROGRAM 'id';
 CREATE EXTENSION IF NOT EXISTS dblink;
 
 -- 测试连接
-SELECT dblink_connect('conn1', 'host=INTERNAL_HOST port=5432 user=postgres password=<REDACTED> dbname=postgres');
+SELECT dblink_connect('conn1', 'host=INTERNAL_HOST port=5432 user=postgres password=postgres dbname=postgres');
 
 -- 执行远程查询
 SELECT * FROM dblink('conn1', 'SELECT usename, passwd FROM pg_shadow') AS t(usename text, passwd text);

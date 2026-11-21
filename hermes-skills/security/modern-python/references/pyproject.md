@@ -15,7 +15,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
 authors = [
-    { name = "Your Name", email = "<EMAIL-REDACTED>" }
+    { name = "Your Name", email = "you@example.com" }
 ]
 classifiers = [
     "Development Status :: 4 - Beta",

@@ -76,7 +76,7 @@ Create a service account with no role bindings (permission-less), generate a key
 gcloud iam service-accounts create svc-billing-export \
   --display-name="billing-export"
 gcloud iam service-accounts keys create decoy-key.json \
-  --iam-account=<EMAIL-REDACTED>   # plant this key
+  --iam-account=svc-billing-export@PROJECT.iam.gserviceaccount.com   # plant this key
 gsutil mb -b on gs://acme-finance-exports-2026
 ```
 Create a log-based metric + alerting policy in Cloud Monitoring that triggers on any audit-log entry where the principal is the decoy service account or the resource is the honey bucket.

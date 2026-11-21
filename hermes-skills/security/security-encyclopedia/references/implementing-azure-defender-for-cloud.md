@@ -151,7 +151,7 @@ Configure alert notifications and automated response workflows.
 # Create security contact for alert notifications
 az security contact create \
   --name "SecurityTeam" \
-  --email "<EMAIL-REDACTED>" \
+  --email "security-ops@company.com" \
   --phone "+1-555-0199" \
   --alert-notifications on \
   --alerts-to-admins on

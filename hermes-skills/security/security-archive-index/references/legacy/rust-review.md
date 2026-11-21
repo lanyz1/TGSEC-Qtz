@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/rust-review/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/rust-review/SKILL.md on 2026-10-21 -->
+
 ---
 name: rust-review
 description: >-
@@ -10,6 +12,9 @@ description: >-
 owned: true
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/rust-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/rust-review/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/rust-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/rust-review/…')`，不要相对 `references/legacy/` 解析。
 
@@ -535,3 +540,23 @@ Authoritative schema: `agents/rust-review-worker.md` ("Finding File Format"). Th
 Authoritative: `prompts/clusters/manifest.json`. 37 bug classes live in `always`-gated clusters (so the cluster always runs); of those, 35 always fire and 2 — `adversarial-trait` (TRAITADV) and `closure-panic` (CLOSUREPANIC) in `logic-correctness` — additionally carry `requires: has_unsafe`, so they only fire when `has_unsafe=true`. 69 bug classes across all clusters when every conditional gate is enabled. The `memory-safety` cluster is gated on `has_unsafe` (all its bug classes require `unsafe`); PATHJOIN and TOCTOU are gated behind `has_fs_io` via `input-os-safety`, and PACKEDREF lives in the conditional `layout-safety` cluster (`has_packed_repr`); PTREXPOSE stays always-on via the `info-disclosure` cluster. `unsafe-boundary` and `concurrency-locking` are fully consolidated (their sub-prompts are not re-read at runtime).
 
 ---
+
+## 壳层新增（2026-11-21 同步）
+
+> 完整原文（含完整 CVE 表 / 变体矩阵 / 命令全集）：`skill_view(name='rust-review', file_path='references/full.md')`
+<!-- split-index -->
+## Section index
+- [When to Use](references/split-01-when-to-use.md)
+- [When NOT to Use](references/split-02-when-not-to-use.md)
+- [Subagents](references/split-03-subagents.md)
+- [Architecture](references/split-04-architecture.md)
+- [Orchestration Phases](references/split-05-orchestration-phases.md)
+- [Finding Frontmatter Stages](references/split-06-finding-frontmatter-stages.md)
+- [Bug Classes](references/split-07-bug-classes.md)
+- [Success Criteria](references/split-08-success-criteria.md)
+- [真源](references/split-09-section.md)
+- [外部库增量（2026-10-11 分享包）](references/split-10-2026-10-11.md)
+- [Rationalizations to Reject](references/split-11-rationalizations-to-reject.md)
+- [Orchestration Workflow](references/split-12-orchestration-workflow.md)
+- [Finding file frontmatter — three stages](references/split-13-finding-file-frontmatter-three-stages.md)
+- [Bug classes / clusters](references/split-14-bug-classes-clusters.md)

@@ -467,7 +467,7 @@ let query: [String: Any] = [
 ```swift
 // 漏洞: 未验证 URL 来源
 func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
-    let token = <REDACTED>"token"]
+    let token = url.queryParameters["token"]
     authenticateUser(with: token)  // 攻击者可伪造 URL
     return true
 }

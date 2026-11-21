@@ -884,7 +884,7 @@ rg -n "password\s*[:=]|secret\s*[:=]|api_key\s*[:=]|token\s*[:=]" --glob "*.rb" 
 rg -n "[A-Z_]+\s*=\s*['\"][^'\"]{8,}['\"]" --glob "*.rb"
 
 # 查找配置文件中的硬编码
-rg -n "password:<REDACTED>" --glob "*.yml" | grep -v "<%= "
+rg -n "password:|secret:|key:|token:" --glob "*.yml" | grep -v "<%= "
 ```
 
 ---

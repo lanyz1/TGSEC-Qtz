@@ -29,7 +29,7 @@ Cookie: session=user_a_session
 # JSON API
 POST /api/user/profile HTTP/1.1
 Cookie: session=user_a_session
-{"user_id": 2, "email": "<EMAIL-REDACTED>"}
+{"user_id": 2, "email": "attacker@evil.com"}
 ```
 
 ### 2.3 垂直越权测试

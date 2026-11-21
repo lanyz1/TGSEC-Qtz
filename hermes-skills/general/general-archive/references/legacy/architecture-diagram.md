@@ -1,10 +1,12 @@
 <!-- archived from /root/.hermes/skills/creative/architecture-diagram/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/creative/architecture-diagram/SKILL.md on 2026-10-21 -->
+
 ---
 name: architecture-diagram
 description: "Dark-themed SVG architecture/cloud/infra diagrams as HTML."
 version: 1.0.0
-author: Cocoon AI (<EMAIL-REDACTED>), ported by Hermes Agent
+author: Cocoon AI (hello@cocoon-ai.com), ported by Hermes Agent
 license: MIT
 dependencies: []
 platforms: [linux, macos, windows]
@@ -13,6 +15,9 @@ metadata:
     tags: [architecture, diagrams, SVG, HTML, visualization, infrastructure, cloud]
     related_skills: [concept-diagrams, excalidraw]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/creative/architecture-diagram`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/architecture-diagram/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/creative/architecture-diagram`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/architecture-diagram/…')`，不要相对 `references/legacy/` 解析。
 

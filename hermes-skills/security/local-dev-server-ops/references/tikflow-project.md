@@ -12,13 +12,13 @@ Next.js 14 (App Router) · TS · Prisma 5.22 (dev=SQLite / prod=PostgreSQL) · T
 ## 命令 (在 Desktop\touliu)
 - dev: `PORT=3001 npx next dev -p 3001` (3000 常被 Qavlixor 占用; 日志在 .claude/devserver.log)
 - `npm run db:push` / `db:seed` / `npm test` (vitest) / `build` / `start`
-- 种子账号: 超管 <EMAIL-REDACTED> / admin12345 · 用户 <EMAIL-REDACTED> / demo12345
+- 种子账号: 超管 admin@tikflow.dev / admin12345 · 用户 demo@tikflow.dev / demo12345
 
 ## 功能
 自助注册+多语言 · TikTok 账号绑定监控(粉丝/播放/点赞/评论/收藏) · 对标 dou+ 5步投流向导(目标/受众/预算/版位/确认) · 模拟投放引擎(cpmFactor, instrumentation 定时 tick) · 钱包(PayPal/USDT TRC20/Stripe Visa 真实网关, env 门控, PAYMENT_SANDBOX) · 超管控制台(用户/计划/提现管理+Excel 导出代投) · 提现人工审核(冻结→驳回退款)
 
 ## 生产 (2026-08-08 状态)
-- 服务器 137.220.199.164 (Debian 12, SSH 端口 22860; 与既有站 globalcross-bordershop.com 外科式共存)
+- 服务器 203.0.113.164 (Debian 12, SSH 端口 22860; 与既有站 globalcross-bordershop.com 外科式共存)
 - 域名 tikforads.com + www → Let's Encrypt 证书 (到期 2026-09-08, certbot 自动续期 + nginx reload hook)
 - pm2 进程 `tikflow` (PORT=3000, next start) · 运行目录 /www/wwwroot/tikflow · nginx vhost tikflow.conf (80域名→301 HTTPS, 80裸IP→反代, 443→反代)
 - 更新代码: 本机 `git archive` → SFTP → 解压 → `npm ci` → `npm run build` → `pm2 restart tikflow`

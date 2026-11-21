@@ -87,7 +87,7 @@ RETURN u.name, u.description
 ### 2.7 Computers Where Domain Users Are Local Admin
 
 ```cypher
-MATCH p=(g:Group {name:"DOMAIN <EMAIL-REDACTED>"})-[:AdminTo]->(c:Computer)
+MATCH p=(g:Group {name:"DOMAIN USERS@DOMAIN.COM"})-[:AdminTo]->(c:Computer)
 RETURN c.name
 ```
 
@@ -126,7 +126,7 @@ lowpriv_user
 ```
 
 ```cypher
-MATCH p=(u:User {name:"<EMAIL-REDACTED>"})-[:MemberOf*1..5]->(g:Group {name:"DOMAIN <EMAIL-REDACTED>"})
+MATCH p=(u:User {name:"LOWPRIV@DOMAIN.COM"})-[:MemberOf*1..5]->(g:Group {name:"DOMAIN ADMINS@DOMAIN.COM"})
 RETURN p
 ```
 
@@ -183,8 +183,8 @@ RETURN u.name, u.description
 
 ```cypher
 MATCH p=allShortestPaths((a)-[r*1..7]->(b))
-WHERE a.name = "<EMAIL-REDACTED>"
-AND b.name = "DOMAIN <EMAIL-REDACTED>"
+WHERE a.name = "LOWPRIV@DOMAIN.COM"
+AND b.name = "DOMAIN ADMINS@DOMAIN.COM"
 AND ALL(rel IN relationships(p) WHERE type(rel) IN
   ["GenericAll","GenericWrite","WriteDacl","WriteOwner","ForceChangePassword",
    "AddMember","MemberOf","AdminTo","HasSession","CanRDP","CanPSRemote"])
@@ -234,7 +234,7 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 
 ```cypher
 # Mark compromised user
-MATCH (u:User {name:"<EMAIL-REDACTED>"})
+MATCH (u:User {name:"COMPROMISED@DOMAIN.COM"})
 SET u.owned = true
 RETURN u.name
 ```

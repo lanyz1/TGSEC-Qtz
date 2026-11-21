@@ -38,7 +38,7 @@
 
 - 服务端(page.tsx)只查一次近 60 天已付款订单明细(`{t,c,u,g}` 序列化数组),`DashboardRangeHost`(客户端)本地聚合 今日/7/14/30 天销售额/订单数/客户数+环比
 - SalesLineChart 改**受控组件**(range + onRangeChange 从父级传),与 KPI 共用 range 联动
-- 本地 dev.db schema 过期会导致 TransformError → 测试前 `npx prisma db push`;本地无测试账号时直接生产验证(<EMAIL-REDACTED> / QaTest!2026)
+- 本地 dev.db schema 过期会导致 TransformError → 测试前 `npx prisma db push`;本地无测试账号时直接生产验证(qa-seller-1@qavlixor.test / QaTest!2026)
 
 ## 钱包口径终态(校验单计入资金)
 

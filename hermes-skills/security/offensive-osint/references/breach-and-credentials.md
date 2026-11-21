@@ -19,7 +19,7 @@ The web UI wraps a **public, unauthenticated JSON API**. Hit it directly:
 curl -sk -m 30 "https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-domain?domain=target.com" | jq .
 
 # By email (single-account check)
-curl -sk -m 30 "https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-email?email=<EMAIL-REDACTED>" | jq .
+curl -sk -m 30 "https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-email?email=alice@target.com" | jq .
 
 # By URL (when target's app is the breach victim)
 curl -sk -m 30 "https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-url?url=https://app.target.com" | jq .
@@ -88,14 +88,14 @@ Evidence pack: tenant GUID + breach count + 3+ legacy URLs from corpus + autodis
 Given a `(first_name, last_name, domain)`, generate these 8 candidate addresses for breach pre-hits, phishing list curation, and downstream enrichment. Mark as **TENTATIVE** confidence until corroborated.
 
 ```
-{first}.{last}@{domain}        # <EMAIL-REDACTED>
-{first}{last}@{domain}         # <EMAIL-REDACTED>
-{first}@{domain}               # <EMAIL-REDACTED>
-{first[0]}{last}@{domain}      # <EMAIL-REDACTED>
-{first}.{last[0]}@{domain}     # <EMAIL-REDACTED>
-{last}@{domain}                # <EMAIL-REDACTED>
-{first}_{last}@{domain}        # <EMAIL-REDACTED>
-{first}-{last}@{domain}        # <EMAIL-REDACTED>
+{first}.{last}@{domain}        # john.doe@example.com
+{first}{last}@{domain}         # johndoe@example.com
+{first}@{domain}               # john@example.com
+{first[0]}{last}@{domain}      # jdoe@example.com
+{first}.{last[0]}@{domain}     # john.d@example.com
+{last}@{domain}                # doe@example.com
+{first}_{last}@{domain}        # john_doe@example.com
+{first}-{last}@{domain}        # john-doe@example.com
 ```
 
 Lowercase before lookup. Strip diacritics for ASCII fallback. If the org uses a known pattern (e.g., Hunter.io shows `{first}.{last}` is dominant), prioritize that one and mark FIRM.
@@ -122,7 +122,7 @@ Six parallel sources, dedup at the end:
 ```regex
 ^[0-9]+$
 ```
-(Discards garbage like `<EMAIL-REDACTED>` from random tokens.)
+(Discards garbage like `12345@example.com` from random tokens.)
 
 ---
 

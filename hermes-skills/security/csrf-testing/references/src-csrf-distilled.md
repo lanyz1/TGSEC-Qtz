@@ -31,7 +31,7 @@
 
 ### 同济大学2
 
-/ 同济大学 时间 单位 作者 等级 Rank 2022-05-21 16:51:52 同济大学  (/list/firm/3760) fengx1a0 (/profile/12658/) 低危 0 无描述 ... 同济大学存在 csrf 漏洞可以对密码进行恶意修改  http://study-info.tongji.edu.cn/  这里测试账号为 <EMAIL-REDACTED>  密码 qweasd123  （ 1 ）登录后修改密码设定一个新密码然后抓包  （ 2 ）发送到 burp 自带的 csrf 的工具  （ 3 ）然后复制放到公网形成 html 文件，诱导用户点击就可以恶意修改
+/ 同济大学 时间 单位 作者 等级 Rank 2022-05-21 16:51:52 同济大学  (/list/firm/3760) fengx1a0 (/profile/12658/) 低危 0 无描述 ... 同济大学存在 csrf 漏洞可以对密码进行恶意修改  http://study-info.tongji.edu.cn/  这里测试账号为 1075728582@qq.com  密码 qweasd123  （ 1 ）登录后修改密码设定一个新密码然后抓包  （ 2 ）发送到 burp 自带的 csrf 的工具  （ 3 ）然后复制放到公网形成 html 文件，诱导用户点击就可以恶意修改
 
 ### 上海交通大学-存在逻辑缺陷-2
 
@@ -39,7 +39,7 @@
 
 ### 同济大学2 (1)
 
-/ 同济大学 时间 单位 作者 等级 Rank 2022-05-21 16:51:52 同济大学 (/list/firm/3760) fengx1a0 (/profile/12658/) 低危 0 无描述... 同济大学存在csrf漏洞可以对密码进行恶意修改  http://study-info.tongji.edu.cn/  这里测试账号为<EMAIL-REDACTED>  密码qweasd123  （1）登录后修改密码设定一个新密码然后抓包  （2）发送到burp自带的csrf的工具  （3）然后复制放到公网形成html文件，诱导用户点击就可以恶意修改密码 fcmit.cc / fcmi
+/ 同济大学 时间 单位 作者 等级 Rank 2022-05-21 16:51:52 同济大学 (/list/firm/3760) fengx1a0 (/profile/12658/) 低危 0 无描述... 同济大学存在csrf漏洞可以对密码进行恶意修改  http://study-info.tongji.edu.cn/  这里测试账号为1075728582@qq.com  密码qweasd123  （1）登录后修改密码设定一个新密码然后抓包  （2）发送到burp自带的csrf的工具  （3）然后复制放到公网形成html文件，诱导用户点击就可以恶意修改密码 fcmit.cc / fcmi
 
 ### 上海交通大学 (1)
 
@@ -63,7 +63,7 @@
 
 ### 同济大学2
 
-/ 同济大学 时间 单位 作者 等级 Rank 2022-05-21 16:51:52 同济大学  (/list/firm/3760) fengx1a0 (/profile/12658/) 低危 0 无描述 ... 同济大学存在 csrf 漏洞可以对密码进行恶意修改  http://study-info.tongji.edu.cn/  这里测试账号为 <EMAIL-REDACTED>  密码 qweasd123  （ 1 ）登录后修改密码设定一个新密码然后抓包  （ 2 ）发送到 burp 自带的 csrf 的工具  （ 3 ）然后复制放到公网形成 html 文件，诱导用户点击就可以恶意修改
+/ 同济大学 时间 单位 作者 等级 Rank 2022-05-21 16:51:52 同济大学  (/list/firm/3760) fengx1a0 (/profile/12658/) 低危 0 无描述 ... 同济大学存在 csrf 漏洞可以对密码进行恶意修改  http://study-info.tongji.edu.cn/  这里测试账号为 1075728582@qq.com  密码 qweasd123  （ 1 ）登录后修改密码设定一个新密码然后抓包  （ 2 ）发送到 burp 自带的 csrf 的工具  （ 3 ）然后复制放到公网形成 html 文件，诱导用户点击就可以恶意修改
 
 ### 基础漏洞csrf挖掘
 
@@ -71,7 +71,7 @@
 
 ### 同济大学2 (1)
 
-/ 同济大学 时间 单位 作者 等级 Rank 2022-05-21 16:51:52 同济大学 (/list/firm/3760) fengx1a0 (/profile/12658/) 低危 0 无描述... 同济大学存在csrf漏洞可以对密码进行恶意修改  http://study-info.tongji.edu.cn/  这里测试账号为<EMAIL-REDACTED>  密码qweasd123  （1）登录后修改密码设定一个新密码然后抓包  （2）发送到burp自带的csrf的工具  （3）然后复制放到公网形成html文件，诱导用户点击就可以恶意修改密码 fcmit.cc / fcmi
+/ 同济大学 时间 单位 作者 等级 Rank 2022-05-21 16:51:52 同济大学 (/list/firm/3760) fengx1a0 (/profile/12658/) 低危 0 无描述... 同济大学存在csrf漏洞可以对密码进行恶意修改  http://study-info.tongji.edu.cn/  这里测试账号为1075728582@qq.com  密码qweasd123  （1）登录后修改密码设定一个新密码然后抓包  （2）发送到burp自带的csrf的工具  （3）然后复制放到公网形成html文件，诱导用户点击就可以恶意修改密码 fcmit.cc / fcmi
 
 ### XDCMS 1.0 csrf漏洞
 

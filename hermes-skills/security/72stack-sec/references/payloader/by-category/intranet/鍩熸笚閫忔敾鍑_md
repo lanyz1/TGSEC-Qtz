@@ -16,7 +16,7 @@ _利用ACL错误配置进行域权限提升_
 **BloodHound分析**
 > 查询到域管理员的最短路径
 ```
-MATCH p=shortestPath((n:User)-[*1..]->(m:Group)) WHERE m.name="DOMAIN <EMAIL-REDACTED>" RETURN p
+MATCH p=shortestPath((n:User)-[*1..]->(m:Group)) WHERE m.name="DOMAIN ADMINS@DOMAIN.COM" RETURN p
 ```
 
 **查找WriteDACL**

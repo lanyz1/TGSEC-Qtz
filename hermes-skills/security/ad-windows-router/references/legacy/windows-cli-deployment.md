@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/windows-cli-deployment/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/windows-cli-deployment/SKILL.md on 2026-10-21 -->
+
 ---
 name: windows-cli-deployment
 description: >-
@@ -10,6 +12,9 @@ owned: true
 tier: general
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/windows-cli-deployment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-cli-deployment/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-cli-deployment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-cli-deployment/…')`，不要相对 `references/legacy/` 解析。
 
@@ -987,3 +992,31 @@ cd "$env:LOCALAPPDATA\hermes\hermes-agent"; $i=0; do { $i++; git fetch origin 2>
 - Windows batch files: CRLF line endings are mandatory. write_file may write LF-only line endings. Use .replace('\n', '\r\n') on the content string, but ONLY on actual newlines use raw strings to prevent \n in paths from being replaced.
 - **Always validate workflow injection with a fake project first.** Before pointing a multi-agent workflow at real code, create a small dummy project with obvious intentional vulnerabilities. This verifies the injection technique works without risking sensitive data exposure. Dummy project pattern: a tiny Express/Node.js app (5-6 files) with hardcoded credentials, SQL injection, eval(), weak JWT secrets, and path traversal — obvious enough for any audit to find within 2 minutes.
 - **WorkflowTool validation is real, not a bypass.** When you tell Claude Code to "Restore the dynamic workflow" or "Run this workflow", Claude reads and validates the workflow file's actual content. It inspects `export const meta` phases, each `agent()` call, and judges whether the workflow's behavior matches what you described. Malicious or obfuscated workflows are refused. The standalone `wf-engine.mjs` tool exists specifically to bypass this validation by calling the API directly (outside of Claude Code).
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [Problem](references/split-01-problem.md)
+- [Workaround: Python execute_code as Surrogate Shell](references/split-02-workaround-python-execute-code-as-surrog.md)
+- [Patching Node.js CLI Tools for Windows](references/split-03-patching-node-js-cli-tools-for-windows.md)
+- [Python Sandbox Caveats](references/split-04-python-sandbox-caveats.md)
+- [Python Venv Isolation (PYTHONPATH Pollution)](references/split-05-python-venv-isolation-pythonpath-polluti.md)
+- [Styling Preference: Simplified Step-by-Step](references/split-06-styling-preference-simplified-step-by-st.md)
+- [CC Switch — Claude Code Proxy Management](references/split-07-cc-switch-claude-code-proxy-management.md)
+- [User Interaction Style Preference: Delegate-and-Execute](references/split-08-user-interaction-style-preference-delega.md)
+- [Knowledge-Generation Workflow (No File Needed)](references/split-09-knowledge-generation-workflow-no-file-ne.md)
+- [Claude Code WorkflowTool Validation](references/split-10-claude-code-workflowtool-validation.md)
+- [Anthropic SDK Proxy Configuration](references/split-11-anthropic-sdk-proxy-configuration.md)
+- [Final Package Deliverable](references/split-12-final-package-deliverable.md)
+- [Verification Checklist](references/split-13-verification-checklist.md)
+- [Running Multi-Agent Workflows (Timeout Considerations)](references/split-14-running-multi-agent-workflows-timeout-co.md)
+- [Direct API Call Pattern (No wf-engine)](references/split-15-direct-api-call-pattern-no-wf-engine.md)
+- [Proxy Balance Management](references/split-16-proxy-balance-management.md)
+- [Critical Correction: All "Breakthroughs" Were Sonnet-4-6, NOT Fable 5](references/split-17-critical-correction-all-breakthroughs-we.md)
+- [Real Session Deliverable](references/split-18-real-session-deliverable.md)
+- [Typical Toolchain](references/split-19-typical-toolchain.md)
+- [MCP FastMCP Server Deployment on Windows](references/split-20-mcp-fastmcp-server-deployment-on-windows.md)
+- [Rust / Tauri Desktop App Deployment on Windows](references/split-21-rust-tauri-desktop-app-deployment-on-win.md)
+- [Hermes Agent 安装（Windows + 中国网络）](references/split-22-hermes-agent-windows.md)
+- [Pitfalls](references/split-23-pitfalls.md)

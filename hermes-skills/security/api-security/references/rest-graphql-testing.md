@@ -60,7 +60,7 @@ GET /graphql?query=mutation+{+deleteUser(id:1)+}
 {"username": {"$gt": ""}, "password": {"$ne": ""}}
 
 // 批量赋值
-{"email": "<EMAIL-REDACTED>", "role": "admin", "isAdmin": true}
+{"email": "user@example.com", "role": "admin", "isAdmin": true}
 
 // 参数污染
 GET /api/users?role=user&role=admin

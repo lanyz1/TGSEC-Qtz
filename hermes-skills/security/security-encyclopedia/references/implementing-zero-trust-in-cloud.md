@@ -65,7 +65,7 @@ gcloud iap web enable --resource-type=app-engine
 # Set IAP access policy requiring specific user group
 gcloud iap web add-iam-policy-binding \
   --resource-type=app-engine \
-  --member="group:<EMAIL-REDACTED>" \
+  --member="group:engineering@company.com" \
   --role="roles/iap.httpsResourceAccessor"
 
 # Create Access Level requiring corporate device and MFA

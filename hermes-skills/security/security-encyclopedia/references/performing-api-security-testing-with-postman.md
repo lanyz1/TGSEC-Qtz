@@ -36,7 +36,7 @@ Create Postman environments for multi-role testing:
     "values": [
         {"key": "base_url", "value": "https://target-api.example.com/api/v1"},
         {"key": "auth_token", "value": ""},
-        {"key": "user_email", "value": "<EMAIL-REDACTED>"},
+        {"key": "user_email", "value": "regular@test.com"},
         {"key": "user_password", "value": "TestPass123!"},
         {"key": "user_id", "value": ""},
         {"key": "other_user_id", "value": "1002"},
@@ -66,7 +66,7 @@ if (!pm.environment.get("auth_token") || pm.environment.get("token_expired")) {
 
     pm.sendRequest(loginRequest, (err, res) => {
         if (!err && res.code === 200) {
-            const token = <REDACTED>;
+            const token = res.json().access_token;
             pm.environment.set("auth_token", token);
             pm.environment.set("user_id", res.json().user.id);
         }

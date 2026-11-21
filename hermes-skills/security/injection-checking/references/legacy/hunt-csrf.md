@@ -1,11 +1,16 @@
 <!-- archived from /root/.hermes/skills/security/hunt-csrf/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/hunt-csrf/SKILL.md on 2026-10-21 -->
+
 ---
 name: hunt-csrf
 description: Hunting skill for csrf vulnerabilities. Built from 15 public bug bounty reports including modern variants — SameSite=Lax sibling-subdomain bypass (Argo CD CVE-2024-22424), GraphQL mutations-via-GET (GitLab $3,370), framework-wide CSRF middleware disabled (Stripe Dashboard $5,000), path-traversal CSRF-token bypass (GitHub Enterprise CVE-2022-23732 $10k), Origin-omission bypass (TikTok $2,500), OAuth-state null-byte (Streamlabs), WebSocket CSRF / CSWSH (Coda), default-SameSite email-change → ATO (YoYo Games $400), social-account-link CSRF (HackerOne), JSON-CSRF via text/plain on email-change (TikTok $500). Use when hunting modern CSRF — heavy emphasis on chain-to-ATO patterns.
 sources: github, hackerone_public, bugcrowd_public, github_security_advisories
 report_count: 18
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/hunt-csrf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-csrf/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-csrf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-csrf/…')`，不要相对 `references/legacy/` 解析。
 
@@ -181,7 +186,7 @@ fetch('/api/heartbeat', {method: 'POST', body: JSON.stringify(data)})
 # Capture a valid request, then replay without token
 curl -s -X POST https://target.com/settings/email \
   -H "Cookie: session=YOUR_SESSION" \
-  -d "email=<EMAIL-REDACTED>" \
+  -d "email=attacker@evil.com" \
   -v 2>&1 | grep -E "HTTP|location|error"
 ```
 
@@ -194,7 +199,7 @@ TOKEN_A=$(curl -s https://target.com/settings -H "Cookie: session=SESSION_A" \
 # Use token A in session B's request
 curl -s -X POST https://target.com/settings/update \
   -H "Cookie: session=SESSION_B" \
-  -d "authenticity_token=$TOKEN_A&email=<EMAIL-REDACTED>" \
+  -d "authenticity_token=$TOKEN_A&email=test@test.com" \
   -v
 ```
 

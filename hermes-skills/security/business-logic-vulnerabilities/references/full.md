@@ -45,7 +45,7 @@ Or: Change email to victim's email → no verification → account claim
 2. Change your email address (account settings)
 3. Reuse old password reset token → does it still work for old email?
 
-Or: Request reset for <EMAIL-REDACTED>
+Or: Request reset for victim@target.com
     Token sent to victim but check: does URL reveal predictable token pattern?
 ```
 

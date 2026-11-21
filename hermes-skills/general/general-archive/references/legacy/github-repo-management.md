@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/github/github-repo-management/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/github/github-repo-management/SKILL.md on 2026-10-21 -->
+
 ---
 name: github-repo-management
 description: "Clone/create/fork repos; manage remotes, releases."
@@ -12,6 +14,9 @@ metadata:
     tags: [GitHub, Repositories, Git, Releases, Secrets, Configuration]
     related_skills: [github-auth, github-pr-workflow, github-issues]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/github/github-repo-management`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/github/github-repo-management/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/github/github-repo-management`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/github/github-repo-management/…')`，不要相对 `references/legacy/` 解析。
 
@@ -76,7 +81,7 @@ git clone --depth 1 https://github.com/owner/repo-name.git
 git clone --branch develop https://github.com/owner/repo-name.git
 
 # Clone via SSH (if SSH is configured)
-git clone <EMAIL-REDACTED>:owner/repo-name.git
+git clone git@github.com:owner/repo-name.git
 ```
 
 **With gh (shorthand):**

@@ -62,7 +62,7 @@ def solve_teo_challenge(js_body):
 
 - The integer constants change periodically — re-solve if cookies stop working.
 - Once set, cookies persist for the session (~hours).
-- Include WAF cookies **alongside** the JWT Bearer token: <REDACTED> __tst_status=...; EO_Bot_Ssid=...`
+- Include WAF cookies **alongside** the JWT Bearer token: `Cookie: __tst_status=...; EO_Bot_Ssid=...`
 - If the challenge format changes (different obfuscation pattern), the regex extraction
   will need updating — but the core structure (array rotation + integer sum) has been
   stable across multiple observations.

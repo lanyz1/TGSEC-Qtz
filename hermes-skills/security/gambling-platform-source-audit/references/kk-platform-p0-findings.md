@@ -78,7 +78,7 @@ X-CDN-CACHE 原值未破解(4 位暴力未命中)。
 - 支付:Anony(app_id=10323, secret `7cca1de2...a3857`)、OKPay(28981/`9VfkToq...027a`)、KKPay(6883/`815b6338...b19e`)、DLPay(197/`a6a7ef14...f34`)
 - PG:`A-d2336c4a-5c5b-4d22-bb9d-130e3ae3ef3b`/`cd83524852ed481f90063da9801ec685` @api.pg-bo.net;备用 `I-fe2e2ca2f67f40a6986e530299dcf789`/`02793f8a4ddb43b9b1a353e5b33b1621` @api.pg-bo.me(tools/linshi.php 泄露)
 - PP 新:`NEQ4T6BQxYs59G4X`;EVO:`whe9yko0hnxoynkw`/`821d71789ad01ba8ce7a75b004092d9e`;JILI:`5a815acbb8f2428582f2a7bfb90e5d53818d4857`;FC:`QIDN`/`Pp2se4PMYineD99H`;EEAI:`anony`/`sCmzUWxEfcudh85z`;JDB:`ad3e7de6f801e1b9`+iv`672caa06773748b8`;CQ9 token 截断 `eyJhbG...7JFI`;XINGLI 104/`oyu6urogc4absqg50zwp`
-- tools/ 泄露:真实用户 token `<REDACTED>`(apics.php)、测试域名 `mymy.nmzh.me`、服务器 IP `47.238.7.23:10002` + 后台 `admin_yongfa.nmzh.me`(index1.php 注释)、真实用户 initData(hash=7a71f0c7...,用户 7218198067/np358)(1.php)
+- tools/ 泄露:真实用户 token `A8713A4747E0B3E726A0029329EFF29BD880672F`(apics.php)、测试域名 `mymy.nmzh.me`、服务器 IP `192.0.2.23:10002` + 后台 `admin_yongfa.nmzh.me`(index1.php 注释)、真实用户 initData(hash=7a71f0c7...,用户 7218198067/np358)(1.php)
 
 ## 安全基线(做对的部分,审计时直接排除)
 

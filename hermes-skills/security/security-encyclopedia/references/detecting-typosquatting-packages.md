@@ -85,7 +85,7 @@ curl -s 'https://registry.npmjs.org/-/v1/search?text=not:unstable&popularity=1.0
 
 # crates.io: top crates by downloads
 curl -s 'https://crates.io/api/v1/crates?sort=downloads&per_page=100' \
-  -H 'User-Agent: typosquat-screen (<EMAIL-REDACTED>)' -o crates-top.json
+  -H 'User-Agent: typosquat-screen (security@example.com)' -o crates-top.json
 ```
 
 ### Step 2: Generate candidate squats with the standard mutation primitives

@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/offensive-osint/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/offensive-osint/SKILL.md on 2026-10-21 -->
+
 ---
 name: offensive-osint
 description: "Operational arsenal for authorized external red-team and bug-bounty recon. Concrete probes, wordlists, regexes, dorks, curl one-liners for: subdomain enum, GraphQL/Swagger/REST discovery, identity fabric (Entra/Okta/ADFS/Google/SAML/M365 deep — Teams/SharePoint/OneDrive), cloud bucket enum (S3/GCS/Azure), CDN/WAF bypass, origin discovery, vendor fingerprinting (Citrix/F5/Pulse/Fortinet/PaloAlto/Cisco/VMware), CI/CD exposure, 48-pattern secret-scan catalog (AWS/GCP/GitHub/Stripe/Slack/Anthropic/OpenAI/Atlassian/DataDog/npm/PyPI), Postman workspaces, breach correlation (HudsonRock/HIBP/DeHashed/IntelX), TLS/JA3 audit, certificate transparency, JS endpoint extraction, package registry leaks, mobile/APK recon, sat imagery, sector-specific recon (healthcare DICOM, finance SWIFT, ICS/SCADA Modbus/BACnet). Detail content in 15 modular reference files, loaded on demand. Use for any authorized recon: scoping, asset discovery, attack-path mapping, secret triage, severity scoring."
@@ -134,6 +136,9 @@ triggers:
   - prior disclosures
   - bug bounty reference
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-osint`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-osint/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-osint`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-osint/…')`，不要相对 `references/legacy/` 解析。
 
@@ -401,3 +406,24 @@ Drop these prompts into a fresh Claude session to verify the skill loads correct
 - **`hunt-subdomain`** — When this skill's subdomain enumeration finds stale CNAMEs. Workflow primitive: subdomains discovered via §27 / `references/recon-stack.md` get auto-routed to `hunt-subdomain` for takeover validation.
 - **`hunt-cloud-misconfig`** — When this skill's cloud-bucket enum surfaces listable buckets / Firebase / actuator endpoints. Workflow primitive: §39 attack-path hints (listable bucket, /actuator/env, open Elasticsearch) hand off to `hunt-cloud-misconfig` for exploitation.
 - **`m365-entra-attack`** / **`okta-attack`** — When identity-fabric fingerprinting finds Entra/Okta. Workflow primitive: `references/identity-fabric.md` fingerprints the IdP; matched platform skill (loaded by `hunt-dispatch`) takes over for active enumeration.
+
+## 壳层新增（2026-11-21 同步）
+
+> 完整原文（含完整 CVE 表 / 变体矩阵 / 命令全集）：`skill_view(name='offensive-osint', file_path='references/full.md')`
+<!-- split-index -->
+## Section index
+- [0. When to use / When NOT](references/split-01-0-when-to-use-when-not.md)
+- [1. Authorization & Legal Posture](references/split-02-1-authorization-legal-posture.md)
+- [2. Confidence Levels](references/split-03-2-confidence-levels.md)
+- [3. Output Format Conventions](references/split-04-3-output-format-conventions.md)
+- [4. Source Hygiene & Citations](references/split-05-4-source-hygiene-citations.md)
+- [5. Do NOT](references/split-06-5-do-not.md)
+- [6. General OSINT (curated tool refs)](references/split-07-6-general-osint-curated-tool-refs.md)
+- [How to use this skill](references/split-08-how-to-use-this-skill.md)
+- [References Index](references/split-09-references-index.md)
+- [20. Endpoint Interest Score — 0–100 rubric](references/split-10-20-endpoint-interest-score-0-100-rubric.md)
+- [21. Mobile App Ownership Confidence — 0–100 rubric](references/split-11-21-mobile-app-ownership-confidence-0-100.md)
+- [39. Attack-Path Hint Patterns](references/split-12-39-attack-path-hint-patterns.md)
+- [49. Skill Self-Test](references/split-13-49-skill-self-test.md)
+- [50. Changelog](references/split-14-50-changelog.md)
+- [Related Skills & Chains](references/split-15-related-skills-chains.md)

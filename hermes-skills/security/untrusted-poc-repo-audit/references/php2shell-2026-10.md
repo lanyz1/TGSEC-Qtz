@@ -51,3 +51,10 @@
 - 临时缓解按官方：内存上限、请求体上限；`memory_limit=-1` 必须配 cgroup/容器上限，别裸奔。
 - 加固：`session.upload_progress=Off`（不用时）、`allow_url_include=Off`、session 目录移出 webroot、webroot 不可写、删除 PEAR、FPM 只听 Unix socket。
 - 检测：慢速 multipart + `PHP_SESSION_UPLOAD_PROGRESS`、LFI 指向 `sess_*`、`pearcmd.php` 的 `config-create`、`p2s_*.php` 落盘、UA 含 `<?php`、外部直连 FPM 9000、FPM worker 频繁 502/重启。
+
+## 2026-11-01 追加：`ACD421/PHP`（php2shell-zeros）与这批包不同
+
+- 是同一研究线的**第二部（存活缺陷）**，不是 CVE-2026-109618/19 的复刻；14 条 finding，4 条 9.8。
+- 与上面几个"lab-only、要预置 session/固定地址"的包不同：**本机实测 `php2shell.py --local --php /usr/bin/php --chain zero4` 在 Debian PHP 8.3.6 上一次成功，命令真执行（写出 marker 文件）**。
+- 远程仍要 sink + gadget；但 `sessgap`（session 处理器错配）是**任何版本**都能打的配置类 bug。
+- 详见卡：`php-var-destroy-uaf-rce` / `php-session-handler-gap-rce` / `php-core-dos-toctou-2026` / `nativephp-bridge-rce`。

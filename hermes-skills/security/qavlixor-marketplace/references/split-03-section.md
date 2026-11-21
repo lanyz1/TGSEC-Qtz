@@ -34,7 +34,7 @@
 
 ### 5. 验证
 - 语言切换真源 = **localStorage**（客户端）+ cookie（SSR）：验证中英须用页面右上角 LanguageSwitcher 点击，直接 document.cookie 不触发（坑 #36）
-- 登录：卖家 <EMAIL-REDACTED> / 管理端 <EMAIL-REDACTED>（密码见 docs/internal-test-accounts.txt）
+- 登录：卖家 demo-view@example.com / 管理端 root.admin@globalmart.test（密码见 docs/internal-test-accounts.txt）
 - 每次改代码后写 `docs/ops-log/YYYY-MM-DD-操作日志.md` + 完成单元自动 commit（不 push）
 
 ### 6. 用户删除型需求
@@ -105,8 +105,8 @@
 
 ### 13. 上线前全员测试体系（2026-08-07，生产已建）
 3 个线下员工分工测试（买家端/卖家端/管理端），QA 账号全部 **@qavlixor.test 测试域**隔离（与真实商家数据完全隔离，测完整体禁用）：
-- 买家：`qa-buyer-1/2/<EMAIL-REDACTED>`（密码 `QaTest!2026`，管理端代充 200 USDT 各）
-- 卖家：`<EMAIL-REDACTED>`（approved + 店铺"QA测试店铺" + SellerWallet 500）
+- 买家：`qa-buyer-1/2/3@qavlixor.test`（密码 `QaTest!2026`，管理端代充 200 USDT 各）
+- 卖家：`qa-seller-1@qavlixor.test`（approved + 店铺"QA测试店铺" + SellerWallet 500）
 - 管理端：7 角色现有账号（新密码在用户桌面《Qavlixor管理密码.txt》，勿写入 docs）
 - **【最终版·用户要求逐按钮颗粒度】504 条逐项测试用例**（C-01~C-200 买家 / S-01~S-167 卖家 / A-01~A-137 管理端）在 **docs/qa/** 四个文件（总览与分工/买家端/卖家端/管理端，桌面同步一份给员工用）。**用户 2026-08-07 明确纠正过粗版方案"太粗糙"——测试方案必须覆盖每个按钮/输入框/下拉/弹窗/二次确认/禁用态/空态/错误提示/状态机边界/权限隔离/跨端联动，每条含【步骤】+【预期】+ 边界，不能写"测试某页"这种粒度**。编制方法论（子代理提取三端交互清单 → 逐按钮转用例）见 `references/qa-test-cases-2026-08.md`
 - **测试红线**：提现只申请小额且管理端一律【驳回】不真打款；买家充值走收银台流程、财务确认由管理端模拟；不碰真实商家（星桥优选店等）数据；破坏性操作（删店/批量删品）禁止
@@ -158,9 +158,9 @@
 - **根因**：通知铃铛（卖家/管理端 NotificationBell）count = **7 天内通知总数（不区分已读）**且**无已读 API/字段** → 点开面板、看完通知角标永不减。chat 消息体系（买家/卖家导航 ChatUnreadBadge）已读链路本来就正常（readAt 口径 + 15s 轮询 + ChatWorkspace 打开会话/收到对方消息即 POST read）
 - **排查三步**：① count 口径是否区分已读（grep notifications-recent 的 count 计算）② 已读 API/字段是否存在 ③ 前端打开/点击是否调已读。**角标分三类语义**：已读类（chat/通知——点击应减）、待办类（nav-counts 的订单/售后/审核队列——处理完才减，语义正确勿改成已读）
 - **通知已读体系修复模式**（commit f7ca07d）：schema NotificationMessage 加 `readAt DateTime?` → 已读 API `POST /api/notifications/read`（updateMany where recipientEmail + channel=in_app + readAt null）→ notifications-recent（seller+admin 两个文件）count 改 `!row.readAt` → NotificationBell 打开面板即调已读 API + `setCount(0)` 本地立即清零（不等 60s 轮询）→ 通知中心页（/seller/notifications）进入即 updateMany 已读 → **新建 /admin/notifications 通知中心**（原铃铛"查看全部"指向 404 页；复用 SellerNotificationList **纯展示组件** tabs/items 由服务端传入，admin/seller 通用）
-- 验证：DB 插一条测试通知 → 登录 → notifications-recent count=1 → POST read 200 → count=0；chat 同理（unread 10→9）；测完清理测试通知（deleteMany title 前缀）\n- **【2026-08-08 用户截图反馈】待办类角标口径：draft 草稿不计入待审核**：管理端侧栏「商户审核」角标显示 2 且永不减——原口径 `status notIn [approved, rejected]` 把**16 天未提交资料的草稿商户**（<EMAIL-REDACTED>）也算待审核。修复（commit befae60）：admin nav-counts sellers + 总览 KPI 两处改 `status: \"submitted\"` only（列表页 cnStatus 此前已正确显示\"草稿\"）。**通用模式：`notIn[终态]` 不等于\"待办\"——凡有草稿/未提交中间态的口径必须显式白名单**（submitted/submitted_for_review），grep 全局 `notIn.*approved` 或 `in.*draft` 排查；KPI 卡/角标/列表计数三处口径要逐一核对
+- 验证：DB 插一条测试通知 → 登录 → notifications-recent count=1 → POST read 200 → count=0；chat 同理（unread 10→9）；测完清理测试通知（deleteMany title 前缀）\n- **【2026-08-08 用户截图反馈】待办类角标口径：draft 草稿不计入待审核**：管理端侧栏「商户审核」角标显示 2 且永不减——原口径 `status notIn [approved, rejected]` 把**16 天未提交资料的草稿商户**（2581339376@qq.com）也算待审核。修复（commit befae60）：admin nav-counts sellers + 总览 KPI 两处改 `status: \"submitted\"` only（列表页 cnStatus 此前已正确显示\"草稿\"）。**通用模式：`notIn[终态]` 不等于\"待办\"——凡有草稿/未提交中间态的口径必须显式白名单**（submitted/submitted_for_review），grep 全局 `notIn.*approved` 或 `in.*draft` 排查；KPI 卡/角标/列表计数三处口径要逐一核对
 - **【2026-08-08 用户反馈】卖家端售后工单角标恒 0 = 状态枚举中英双轨**：nav-counts 售后口径原查 `status: \"商家处理中\"`（中文），但生产 afterSaleCase.status **中英双轨**（有\"已退款/已关闭/商家处理中\"中文值，也有 `seller_reviewing`/`seller_refund`/`seller_approved` 英文枚举）→ 英文状态的工单永远查不到 → 角标恒 0。修复（commit ecb10b4）：口径改 `status: { notIn: [\"已退款\", \"已关闭\", \"refunded\", \"closed\"] }`（未完结都提醒；>99 显示 99+ 的红色角标渲染层本就有，与订单同款）。**通用模式：状态枚举查询/筛选前先 `groupBy` 查生产实际分布**（本项目状态值中英文混存不止一处——afterSaleCase.status、orderStatus 也有中文镜像历史），别假设枚举是单一语种；角标类问题排查顺序 = 渲染层有无 badgeKey/计数（有）→ 口径查询是否命中实际数据（groupBy 对照）→ 修复口径
-- **【2026-08-08 第二轮·用户报\"还没修复完\"】售后角标根因在脏数据：storeName 存了邮箱**——口径修对后仍有未完结售后单（A-1783266060100-9136）查不到：其 `storeName` 是**卖家邮箱**（`<EMAIL-REDACTED>`）而非店铺名（\"星桥优选店\"）→ 按店铺名查恒 0（买家申请创建的源头代码是对的 `storeName: order.store.name`，脏数据是历史旧代码遗留）。**修复（commit cd35f87+b44b4a0）**：① nav-counts 与卖家售后列表（app/seller/aftersales/page.tsx）改**按订单归属兜底**：先查该店全部订单 orderNo 集合 → `OR: [{ storeName: 店名 }, { orderId: { in: 店订单 } }]`（双口径并集，未来脏数据也免疫）② 存量脏数据修复脚本（未完结售后单逐条对齐订单店铺名）③ scope 可能为 null 的 tsc 处理。**通用教训：归属类查询（按店名/按邮箱）先 `groupBy storeName` 对照真实数据分布——本项目 storeName 字段有\"店名/邮箱/乱值\"三种形态**；用户报\"还没修复\"时先验证数据侧（groupBy 实际分布）而非只改代码口径
+- **【2026-08-08 第二轮·用户报\"还没修复完\"】售后角标根因在脏数据：storeName 存了邮箱**——口径修对后仍有未完结售后单（A-1783266060100-9136）查不到：其 `storeName` 是**卖家邮箱**（`seller01@qavlixor.com`）而非店铺名（\"星桥优选店\"）→ 按店铺名查恒 0（买家申请创建的源头代码是对的 `storeName: order.store.name`，脏数据是历史旧代码遗留）。**修复（commit cd35f87+b44b4a0）**：① nav-counts 与卖家售后列表（app/seller/aftersales/page.tsx）改**按订单归属兜底**：先查该店全部订单 orderNo 集合 → `OR: [{ storeName: 店名 }, { orderId: { in: 店订单 } }]`（双口径并集，未来脏数据也免疫）② 存量脏数据修复脚本（未完结售后单逐条对齐订单店铺名）③ scope 可能为 null 的 tsc 处理。**通用教训：归属类查询（按店名/按邮箱）先 `groupBy storeName` 对照真实数据分布——本项目 storeName 字段有\"店名/邮箱/乱值\"三种形态**；用户报\"还没修复\"时先验证数据侧（groupBy 实际分布）而非只改代码口径
 
 ### 18. 批量生成/大列表渲染提速模式（2026-08-08 用户反馈"勾选店铺多后跳转/点击操作都很慢"）
 校验订单批量生成（/api/test-orders + /admin/test-orders）两处慢的根因与修复（commit 71ae825）：
@@ -560,7 +560,7 @@ sync-content-i18n.mjs（每小时 cron 机翻）
 - `references/security-audit-buyer-2026-08.md` — 买家端安全审计完整缺陷清单（严重度/位置/场景/修复）
 - `references/pitfalls.md` — 坑库：@url 链接 404、datetime-local 时区、admin 铃铛 API、dev 崩溃恢复、AdminUser/权限表、买家余额闭环（BuyerWallet/充值/提现/管理端审核）、货币 USDT 化根因、**$transaction catch 陷阱**、新表接入后 KPI 漏计扫描、逻辑缺陷检查清单
 - `references/translation-system-map.md` — **翻译体系全景图**（2026-08-09 盘点定稿）：四层翻译机制（静态键/发品即翻/live-dict 写入即翻/cron sync）清单与挂钩点、翻译通道入口表、UiTranslation 词典手动补条模式、**Product.specs 产品参数翻译缺口**（唯一真缺口，修复三处）、生产 crontab 全貌 + sed 编辑坑
-- `references/production-deploy.md` — **生产部署全流程**（2026-08 首次实战）：SSH root@202.95.1.135:**12125**（标准 22 全拒，别试）、密码在 `~/.ssh/deploy_pw`、paramiko 连接、备份→git archive→sftp→解压→db push→build→pm2 restart；**cssnano "Unexpected '/'" 构建失败排障**（dev 永不报、二分定位、根因=CSS 注释块长中文+括号→改写纯 ASCII 修）
+- `references/production-deploy.md` — **生产部署全流程**（2026-08 首次实战）：SSH root@203.0.113.135:**12125**（标准 22 全拒，别试）、密码在 `~/.ssh/deploy_pw`、paramiko 连接、备份→git archive→sftp→解压→db push→build→pm2 restart；**cssnano "Unexpected '/'" 构建失败排障**（dev 永不报、二分定位、根因=CSS 注释块长中文+括号→改写纯 ASCII 修）
 
 ### 22.13 部署提速：为什么慢 + fast-deploy.sh（2026-08-08 用户"怎么感觉部署生产变慢了"）
 - **慢的根因（实测一轮部署 ~3 分钟，构建只占 14s）**：① 构建轮询写死 `sleep 60 + 每 20s 查一次`（构建 14s 却等 ~1 分钟）② 二次 restart 固定 `sleep 20 + 15`（不管服务是否就绪）③ tar 未压缩上传 15MB ④ 多步 SSH 往返（上传/轮询/restart 各 1 个会话）

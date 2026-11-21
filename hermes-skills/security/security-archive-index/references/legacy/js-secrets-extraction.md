@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/js-secrets-extraction/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/js-secrets-extraction/SKILL.md on 2026-10-21 -->
+
 ---
 name: js-secrets-extraction
 description: "Analyze JS bundles and source maps for hardcoded secrets, API keys, JWTs, and internal endpoints"
@@ -9,6 +11,9 @@ license: MIT
 category: recon
 tags: [js, secrets, API-key, jwt, source-map, recon]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/js-secrets-extraction`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/js-secrets-extraction/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/js-secrets-extraction`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/js-secrets-extraction/…')`，不要相对 `references/legacy/` 解析。
 
@@ -200,7 +205,7 @@ grep -Eo '["\x60]/api/v1/[a-zA-Z0-9_\-/]+["\x60]' /tmp/*.js
 # Test Firebase API key
 curl --max-time 30 --connect-timeout 10 -s "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=AIza..."
 # Test Supabase anon key
-curl --max-time 30 --connect-timeout 10 -s "https://PROJECT.supabase.co/rest/v1/users?limit=1" -H "apikey: <REDACTED>" -H "Authorization: Bearer ANON_KEY"
+curl --max-time 30 --connect-timeout 10 -s "https://PROJECT.supabase.co/rest/v1/users?limit=1" -H "apikey: ANON_KEY" -H "Authorization: Bearer ANON_KEY"
 ```
 
 ### Phase 5 — Source Map Exploitation

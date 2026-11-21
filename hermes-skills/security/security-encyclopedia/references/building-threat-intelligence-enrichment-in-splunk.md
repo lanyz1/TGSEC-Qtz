@@ -110,7 +110,7 @@ class OTXFeedInput(Script):
 
     def stream_events(self, inputs, ew):
         for input_name, input_item in inputs.inputs.items():
-            api_key = <REDACTED>"api_key"]
+            api_key = input_item["api_key"]
             pulse_days = int(input_item.get("pulse_days", 30))
 
             headers = {"X-OTX-API-KEY": api_key}

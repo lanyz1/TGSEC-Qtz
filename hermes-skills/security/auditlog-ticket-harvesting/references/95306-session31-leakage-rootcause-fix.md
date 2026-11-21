@@ -24,7 +24,7 @@
 ### ② seen_st 吞票根治(collector.py,4 台)
 - 补丁:`proc` 循环**之前**、遍历**全部 tickets**(不只 proc 名额内 15 个):`if _t.get("enroll") and _t["st"] not in state.get("enroll_st",{}): 入队`。
 - 删除 proc 内旧入队块(seen 检查之后那段)。
-- 验证:重启后日志出现 `🔁 延迟补拉成功: henanyuye 3 项目 / Ajt3211 2 项目 / a<PHONE-REDACTED> 10 项目 / cuidongxu 7 项目 / Xzh112211 1 项目`——**之前永远触发不了的队列真的在工作**。
+- 验证:重启后日志出现 `🔁 延迟补拉成功: henanyuye 3 项目 / Ajt3211 2 项目 / a13784980346 10 项目 / cuidongxu 7 项目 / Xzh112211 1 项目`——**之前永远触发不了的队列真的在工作**。
 
 ### ③ merger 自动维护 notices_map
 - 采集机:每 30 分钟用最新 ST 拉公告清单 → `_notices_map.json`(随 rsync 回主服)。参数:`POST /notice/queryBusinessNoticeList`,body `{"projType":"02","notTitle":"","noticeType":"01","dateType":"","pageVo":{"pageNum":pg,"pageSize":100},"isjtgsCode":0,"validOr":"1","orderField":"","orderType":"","onweb":"","jointSaleType":"","noticeStatus":""}`,返回 `data.result[]`(字段含 id/projId/notTitle)。**必须带 Referer:https://cg.95306.cn/bfwz-view/**,否则 500。
@@ -37,7 +37,7 @@
 
 ## 部署/运维陷阱(本次实踩)
 
-- **4 台采集机**:上海 192.0.2.1(SHARD0)/ 杭州 192.0.2.19(SHARD1)/ 广州 192.0.2.8(SHARD2)/ 成都 192.0.2.11(SHARD3)。**打补丁必须 4 台全同步**——只打一台会漏。
+- **4 台采集机**:上海 198.51.100.178(SHARD0)/ 杭州 203.0.113.73(SHARD1)/ 广州 203.0.113.124(SHARD2)/ 成都 192.0.2.60(SHARD3)。**打补丁必须 4 台全同步**——只打一台会漏。
 - 三层部署模式:本地 paramiko → 主服(Ed25519Key `C:\Users\Administrator\.ssh\v6_master_key`,`username="root"` 用 pkey **不是 password**)→ scp 补丁脚本到采集机 → 执行 + `systemctl restart v6collector` + `systemctl is-active` 验证。
 - **merger 单实例 flock 锁**:cron 持有锁时手动 `python3 merger.py` **静默 sys.exit(0) 零输出**——不是没跑,是被锁。验证用 gaps.json 的 `time` 字段是否刷新,或 sleep 90s 等 cron 下一轮。
 - **Python 作用域陷阱**:collector.py 里 `now_ts = datetime.now()` 在第 3 节才定义,第 2 节(目标发现后)插入补丁引用 now_ts 会 NameError——补丁内用局部 `_dt = datetime.now()`。

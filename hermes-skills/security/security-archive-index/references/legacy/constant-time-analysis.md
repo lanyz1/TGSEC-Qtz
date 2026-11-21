@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/constant-time-analysis/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/constant-time-analysis/SKILL.md on 2026-10-21 -->
+
 ---
 name: constant-time-analysis
 description: >-
@@ -11,6 +13,9 @@ owned: true
 tier: ops
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/constant-time-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/constant-time-analysis/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/constant-time-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/constant-time-analysis/…')`，不要相对 `references/legacy/` 解析。
 
@@ -169,7 +174,7 @@ State the verdict and the data flow that justifies it for every flagged item. A 
 
 **Weak-RNG and encoding findings ask a different question.** For `Math.random`, `mt_rand`, `random.randint`, `System.Random` and `base64_encode`, no operand is secret, so "does an operand depend on a secret?" does not resolve them. Ask instead what the result is used for: seeding a nonce or key is a true positive, jittering a retry delay is not. These are reported by a regex scan over the source rather than from bytecode, so they are attributed to `<source>` with a line number instead of to the enclosing function — except in PHP, where they carry the function.
 
-**Comparison and lookup findings have their own question, and their own fix.** For an early-exit comparison, ask whether either side is secret: <REDACTED> an authentication tag, MAC, or password hash is a true positive, comparing a public protocol header is not. For a table lookup, ask whether the *index* is secret — the array's contents do not matter, only what selects the element. Both are exploitable as written, so a confirmed one needs the language's constant-time primitive rather than a rewrite of the loop:
+**Comparison and lookup findings have their own question, and their own fix.** For an early-exit comparison, ask whether either side is secret: comparing an authentication tag, MAC, or password hash is a true positive, comparing a public protocol header is not. For a table lookup, ask whether the *index* is secret — the array's contents do not matter, only what selects the element. Both are exploitable as written, so a confirmed one needs the language's constant-time primitive rather than a rewrite of the loop:
 
 | Language | Constant-time comparison |
 | -------- | ------------------------ |

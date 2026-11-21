@@ -3,13 +3,13 @@
 
 用法:
   # 主跑
-  python3 ssh_multi_source_ip.py --host 1.2.3.4 --port 2026 \
+  python3 ssh_multi_source_ip.py --host 192.0.2.4 --port 2026 \
       --users root,ubuntu,admin --pwfile /tmp/pw.txt \
-      --ips 203.0.113.149,<IP-REDACTED> --conc-per-ip 6 --per-min 0 \
+      --ips 192.0.2.149,198.51.100.14 --conc-per-ip 6 --per-min 0 \
       --hit /tmp/ssh_hit.txt --unknown /tmp/ssh_unknown.txt
   # 补测全部不确定结果（同一轮结束后必跑）
-  python3 ssh_multi_source_ip.py --host 1.2.3.4 --port 2026 --users x \
-      --ips 203.0.113.149,<IP-REDACTED> --repass /tmp/ssh_unknown.txt \
+  python3 ssh_multi_source_ip.py --host 192.0.2.4 --port 2026 --users x \
+      --ips 192.0.2.149,198.51.100.14 --repass /tmp/ssh_unknown.txt \
       --pwfile /dev/null
 
 要点:

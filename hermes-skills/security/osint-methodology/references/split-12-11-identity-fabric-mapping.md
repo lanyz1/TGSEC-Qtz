@@ -97,7 +97,7 @@ Beyond plain Entra fingerprinting, M365 exposes a wider attack surface that's wo
 **OneDrive personal site enumeration:**
 
 - Per-user OneDrive URL: `https://<target-stem>-my.sharepoint.com/personal/<user_email_with_underscore>/Documents/`.
-- Replace `@` with `_` and `.` with `_` in the email (e.g., `<EMAIL-REDACTED>` → `alice_acme_com`).
+- Replace `@` with `_` and `.` with `_` in the email (e.g., `alice@acme.com` → `alice_acme_com`).
 - Authenticated probe; useful for confirming whether the OneDrive personal site has been provisioned (which itself is a presence indicator).
 
 **M365 OAuth client_id discovery:**

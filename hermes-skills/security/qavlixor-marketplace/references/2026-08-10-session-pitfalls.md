@@ -138,12 +138,12 @@
 - **占位功能模式**：卖家登录页 forgotPassword 原只有 `setNote("重置密码邮件将发送…")`——**无 API 调用**（用户"点击有提示但收不到邮件"=功能根本没实现）。教训：**"有提示但无效果"类 bug 先看函数体是否真的调了 API**——纯 setState 提示 = 占位。
 - **邮件配置找回**：生产 `.env.local` 邮件变量（EMAIL_FROM/SMTP_*）曾被覆盖丢失——**旧配置在服务器 `.env.backup.*` / `.env.local.bak-*` 系列里**（本次从 `.env.backup.20260701094400` 找回）：
   ```
-  EMAIL_FROM="<EMAIL-REDACTED>" / EMAIL_PROVIDER="smtp" / SMTP_HOST="smtp.zoho.com"
-  SMTP_PORT="465" / SMTP_USER="<EMAIL-REDACTED>" / SMTP_SECURE="true"
+  EMAIL_FROM="no-reply@qavlixor.com" / EMAIL_PROVIDER="smtp" / SMTP_HOST="smtp.zoho.com"
+  SMTP_PORT="465" / SMTP_USER="no-reply@qavlixor.com" / SMTP_SECURE="true"
   ```
   恢复姿势：`grep -E '^(EMAIL|SMTP)_' <备份> > /tmp/mailenv.txt` → 逐行 `grep -q "^${key}=" .env.local || echo "$line" >> .env.local`（**只补缺失键，不覆盖现有**）。**以后配置丢失先查备份系列，别让用户重配**。
 - **SMTP 连通测试**：`npx tsx` 脚本 `await sendEmail({to, subject, text})` → 返回 `{sent:true, provider:"smtp", providerRef:...}` 即通（Zoho 9s 左右）。
-- **忘记密码实现要点**：① User 加 `resetToken String?` + `resetTokenExpires DateTime?`（sha256(token) 存 hash，`randomBytes(24).toString("hex")` 作链接 token，30 分钟有效）；② POST `/api/auth/forgot-password`——**防枚举**（邮箱不存在也返回"已发送"）；`sendEmail` 返回 `!sent` 时 502（配置缺失要报错给前端，别静默）；③ POST `/api/auth/reset-password` 校验 token 后 `hashPassword`（`@/lib/password`）更新；④ 重置页 `/reset-password?token=<REDACTED> 必须包 Suspense**）；⑤ 登录页接入真实 API（校验邮箱格式 + loading/error/note 三态）。
+- **忘记密码实现要点**：① User 加 `resetToken String?` + `resetTokenExpires DateTime?`（sha256(token) 存 hash，`randomBytes(24).toString("hex")` 作链接 token，30 分钟有效）；② POST `/api/auth/forgot-password`——**防枚举**（邮箱不存在也返回"已发送"）；`sendEmail` 返回 `!sent` 时 502（配置缺失要报错给前端，别静默）；③ POST `/api/auth/reset-password` 校验 token 后 `hashPassword`（`@/lib/password`）更新；④ 重置页 `/reset-password?token=`（**useSearchParams 必须包 Suspense**）；⑤ 登录页接入真实 API（校验邮箱格式 + loading/error/note 三态）。
 - **★ Prisma Client 重新生成坑（本次实测踩到）**：schema 加字段后**服务器 Prisma Client 必须重新生成**——旧 Client 上 `update({ data: { resetToken } })` 静默失败（`catch(() => null)` 吞掉）→ API 返回 ok 但 token 未落库（**"接口成功但数据没写"=查 Prisma Client 版本**）。修复：`pnpm prisma generate` + **PM2 重启**（实例加载旧 Client 需重启才换新）；deploy.py 的 db push 已去掉 `--skip-generate`（以后 schema 变更部署自动 generate）。本地 tsc 过了不代表服务器 Client 新——**生成后必须重启实例再验证落库**。
 - **邮件恢复后注册验证邮件一并恢复正常**（同一套 email-provider/Zoho）。
 

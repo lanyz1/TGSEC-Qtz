@@ -181,7 +181,7 @@ for admin in admins:
 # 任何注册/发送OTP接口，都值得检查响应体
 curl -s -X POST "https://目标/api/Registration/SendAuthenticationEmail" \
   -H "Content-Type: application/json" \
-  -d '{"email":"<EMAIL-REDACTED>"}' | python3 -m json.tool
+  -d '{"email":"test@test.com"}' | python3 -m json.tool
 
 # 重点检查字段：
 # authKey, otp, code, token, key, auth, verification

@@ -101,13 +101,13 @@ gcloud iam service-accounts create web-app-sa \
   --project=my-gcp-project
 
 gcloud iam service-accounts add-iam-policy-binding \
-  <EMAIL-REDACTED> \
+  web-app-sa@my-gcp-project.iam.gserviceaccount.com \
   --role roles/storage.objectViewer \
   --member "serviceAccount:my-gcp-project.svc.id.goog[production/web-app-sa]"
 
 kubectl annotate serviceaccount web-app-sa \
   --namespace production \
-  iam.gke.io/gcp-service-account=<EMAIL-REDACTED>
+  iam.gke.io/gcp-service-account=web-app-sa@my-gcp-project.iam.gserviceaccount.com
 
 # AKS: Azure AD Workload Identity
 az identity create --name web-app-identity --resource-group production-rg

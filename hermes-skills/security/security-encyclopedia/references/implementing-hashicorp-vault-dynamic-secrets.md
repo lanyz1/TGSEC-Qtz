@@ -405,7 +405,7 @@ class VaultDynamicCredentialManager:
             role_id=self.role_id,
             secret_id=self.secret_id
         )
-        self.client.token = <REDACTED>"auth"]["client_token"]
+        self.client.token = response["auth"]["client_token"]
         self.logger.info("Authenticated to Vault via AppRole")
 
     def get_database_credentials(self, role="app-readonly"):

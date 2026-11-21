@@ -212,7 +212,7 @@ alerts = monitor.monitor_loop(interval=120, iterations=5)
 ```python
 class GitHubSecretMonitor:
     def __init__(self, github_token, org_keywords):
-        self.token = <REDACTED>
+        self.token = github_token
         self.keywords = org_keywords
         self.headers = {
             "Authorization": f"token {github_token}",

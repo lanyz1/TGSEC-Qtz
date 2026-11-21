@@ -61,13 +61,13 @@ python3 scripts/daifu_sign_probe.py ... --in header --extra-header AppKey=xxx  #
 ## 3. 家族指纹速查（本批 4 家）
 
 ### CKPLR 尊界BBCC（最完整，★★★★★）
-- **栈**：门户 `xxx.ckplr.com`（`/admin`，Vben Admin 5.5.9）+ 开放API `aaa.ckplr.com`（`/api/out/*`）+ 自研 Spring Boot；鉴权 **Sa-Token JWT-mixin**（非标准 JWT）；源站 `134.122.132.79`；底层下单到 20 台 **CRMEB-Java** 通道（ch=277~312）
+- **栈**：门户 `xxx.ckplr.com`（`/admin`，Vben Admin 5.5.9）+ 开放API `aaa.ckplr.com`（`/api/out/*`）+ 自研 Spring Boot；鉴权 **Sa-Token JWT-mixin**（非标准 JWT）；源站 `203.0.113.79`；底层下单到 20 台 **CRMEB-Java** 通道（ch=277~312）
 - **核心三点**：① `sing` 签名（见上表）② **无鉴权 GET** `/api/front/channel/{balance,subMch,syncBalance}` → 全部通道余额 + 支付宝子商户 appId/pid/邮箱 ③ 出金 `POST /api/front/channel/order/transfer {accountName,accountNo,accountType:"ACCOUNT",amount,bizNo,riskCode,sing}` → **真实发到支付宝**
 - **后台弱口链**：新商户默认 `123456` → AGENT 账号（有“查看所有商户”权）→ `/admin/merchant/page` **dump 全量 securityKey** → 开放API代付
 - **战果**：08-29 实出 32 笔 ¥10,710（orderStatus=3 + channelOrderNo 双重确认）；通道余额 ch285=51,429 / ch289=33,500
 - **Sa-Token 要点**：payload 含 `rnStr`（服务端 session key）⇒ **只拿 JWT secret 无法伪造，需同时控 Redis**；`alg=none` 被正确拒绝
 - **路径后缀鉴权绕过**：`Token无效` + `非法请求：/{path}` 反射 → 追加 `.json` / `.json%20` / `..json` / `.xml` / `.do` 跳 JWT filter（常 hit `Request method 'GET' is not supported`，需配正确方法）
-- **侧链**：`68.183.184.140:9090` Prometheus 未授权
+- **侧链**：`203.0.113.140:9090` Prometheus 未授权
 
 ### 天成 SCUI Pay-Member（★★★★★）
 - **栈**：商户台 `tsrnwa8b5.wj006.com` + 网关 `tiancheng/pay.wj006.com`（Go `/member` + Laravel `parter`）；**强制 socks5h**
@@ -81,7 +81,7 @@ python3 scripts/daifu_sign_probe.py ... --in header --extra-header AppKey=xxx  #
 
 ### YHPay 银河（博士代付）（★★★）
 - **栈**：`s3.yhpay999.com` 商户后台 `/yasuodfmchadmin/` + API `/yasuodfws/`（Spring Boot + Cloudflare）
-- **明文密钥泄露**：`appKey=o3N2zX0Zjm` / `appSecret=<REDACTED> / **GA 种子 `H53XP4PGJN3RUN2EC756UX2NSXK3ST4P`**（⇒ 可直接算 TOTP，无需短信/人）
+- **明文密钥泄露**：`appKey=o3N2zX0Zjm` / `appSecret=dee461764116ef57c16ad080d2006681` / **GA 种子 `H53XP4PGJN3RUN2EC756UX2NSXK3ST4P`**（⇒ 可直接算 TOTP，无需短信/人）
 - **攻破链**：login → 未绑 GA 时 `GET bindingGoogleTwoFactorValidate?aspm=<id>` 拿 `randomSecretKey` → 算 TOTP 绑定 → 拿 accessToken(24h) → `POST business/mch/apiinfo/reveal`（googleCode=TOTP）解掩码出明文密钥
 - **签名**：header `AppKey / Nonce(毫秒) / CurTime(秒) / CheckSum`，`CheckSum = md5(nonce+curTime+appSecret)` 32位小写；网关 `openapi/payout/v3/{create,query,balance}`、`openapi/payin/v3/{create,query}`
 - **卡点**：网关 `code 315 商户未设置IP白名单`；商户 token 无 IDOR（身份取 JWT 不认 body）；空账户订单=0

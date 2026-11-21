@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/reset-token-surface/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/reset-token-surface/SKILL.md on 2026-10-21 -->
+
 ---
 name: reset-token-surface
 category: authentication
@@ -24,6 +26,9 @@ metadata:
   version: "2.0"
   updated: "2026-09-04"
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/reset-token-surface`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/reset-token-surface/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/reset-token-surface`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/reset-token-surface/…')`，不要相对 `references/legacy/` 解析。
 
@@ -75,7 +80,7 @@ metadata:
 | # | 缺陷 | 特征 | 利用方式 |
 |---|------|------|----------|
 | E1 | 纯数字短码 | 4-6 位纯数字 | 直接爆破（10^4 ~ 10^6） |
-| E2 | 时间戳种子 | token = <REDACTED> + userId) | 知道请求时间可碰撞 |
+| E2 | 时间戳种子 | token = md5(timestamp + userId) | 知道请求时间可碰撞 |
 | E3 | 递增 ID | token = base64(autoIncrement) | 枚举相邻 ID |
 | E4 | 可预测 UUID | UUIDv1（含 MAC + 时间） | 知道 MAC 可推算 |
 | E5 | 固定前缀/后缀 | 所有 token 共享前 N 位 | 减少爆破空间 |
@@ -118,7 +123,7 @@ curl -sk "https://TARGET/password/reset" -o /dev/null -w '%{http_code}\n'
 # ── 测试重置请求是否返回 token（T4 响应体泄露）──
 curl -sk "https://TARGET/api/auth/forgot-password" \
   -X POST -H "Content-Type: application/json" \
-  -d '{"email":"<EMAIL-REDACTED>"}' | python3 -m json.tool
+  -d '{"email":"self@test.com"}' | python3 -m json.tool
 # 看 JSON 有无 token / code / resetToken 字段
 
 curl -sk "https://TARGET/api/v1/user/sendResetCode" \

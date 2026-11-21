@@ -11,6 +11,7 @@ platforms: [windows, linux, macos]
 
 > 归档卡：原目录 `/root/.hermes/skills/security/xunruicms-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xunruicms-recon/…')`，不要相对 `references/legacy/` 解析。
 
+
 # XunRuiCMS(迅睿CMS)系站点逆向
 
 迅睿CMS(基于 CodeIgniter 3.x)及其二开系统(典型: 长安COD货到付款商城)的识别、路由枚举、API 逆向方法论。前端为服务端渲染 HTML + 内联 Vue2, 业务 API 走 query-string 路由, 无独立 SPA bundle 可挖 —— 信息全在 HTML 内联 JS 与接口响应里。
@@ -118,6 +119,26 @@ GET /index.php?s=pro&c=show&m=index&id=N    # 200 且 >5KB = 商品页
 3. **验证矩阵**(按序): 商品页 slug/标准路由 200 → hits JSONP → **端到端下单**(跑 `scripts/e2e_buy_test.sh` 全自动)→ 后台登录搜订单号确认落库
 4. **演示打开(用户要求"谷歌浏览器打开"时)**: 直接 bash 调用 `"C:/Program Files/Google/Chrome/Application/chrome.exe" "url1" "url2"`(URL 加双引号, 可一次开多标签); **禁用 `cmd //c start chrome <url>`**——URL 里 `?s=admin&c=index&m=index` 的 `&` 会被 cmd 当命令分隔符截断成三段。登录成功的验证信号: 标签标题从"管理后台"变为"订单管理"(已跳转列表页)
 5. **打包交付**: `cd 上级目录 && tar -a -cf "桌面包.zip" rebuilt`, 复制 zip 到桌面; 汇报验证矩阵 + 交付路径 + 管理员账号
+
+## 11. 后台模板 RCE：`{code}` 标签绕过编译（CNVD-2026-22278，2026-11）
+
+迅睿后台拿到管理员后，**不用找上传，直接改模板**：
+
+`dayrui/Fcms/View.php` 处理自定义 `{code}` 标签时，流程是「提取标签内容 → 占位替换 → 编译模板 → 还原原始内容 → `require` 执行」。**标签内容不过滤、不转义、不进沙箱**，等于把 PHP 源码直接交给 `require`。
+
+打法：后台 → 模板管理 → 编辑任意模板 → 插入
+
+```
+{code}php代码{/code}
+```
+
+→ 访问渲染该模板的页面 → 代码执行。一句话即可。
+
+**前置**：需要管理员权限 + 可编辑模板。这不是未授权洞，别当 0day 吹。价值在**后渗透落地点**：比上传更容易过 WAF（内容是模板标签不是文件），且能写进缓存/骨架文件长期驻留。
+
+**同族**：所有「后台可编辑模板 + 模板引擎带自定义代码标签」的国产 CMS（迅睿、ThinkPHP 系、部分 Dedecms 分支）。判据：后台有没有"模板/视图/骨架"编辑入口，模板支持 `{code}`、`{php}`、`<?php` 一类标签。
+
+**清扫**：打完记得还原模板原文并清 `cache/` 与 `template/` 编译产物，否则页面一直报错。
 
 ## Pitfalls
 

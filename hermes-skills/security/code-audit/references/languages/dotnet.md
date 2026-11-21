@@ -476,8 +476,8 @@ new Random\(\)|Random\.Next
 
 ```csharp
 // 🔴 危险
-string connectionString = "Server=db;User=admin;Password=<REDACTED>";
-string apiKey = "<REDACTED>";
+string connectionString = "Server=db;User=admin;Password=secret123";
+string apiKey = "[REDACTED]";
 
 // 搜索模式
 password\s*=\s*[\"'][^\"']+[\"']|apikey\s*=\s*[\"']|secret\s*=\s*[\"']
@@ -645,7 +645,7 @@ return Ok(await context.Users.Select(u => new UserDto {
 // 🔴 危险: 敏感信息明文
 {
   "ConnectionStrings": {
-    "Default": "Server=db;User=admin;Password=<REDACTED>"
+    "Default": "Server=db;User=admin;Password=secret123"
   },
   "ApiKeys": {
     "Payment": "sk_live_xxx"

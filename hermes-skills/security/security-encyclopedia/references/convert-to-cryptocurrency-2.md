@@ -41,7 +41,7 @@ aws ce create-anomaly-subscription \
   --anomaly-subscription '{
     "SubscriptionName": "CryptoMiningAlert",
     "MonitorArnList": ["arn:aws:ce::123456789012:anomalymonitor/monitor-id"],
-    "Subscribers": [{"Address": "<EMAIL-REDACTED>", "Type": "EMAIL"}],
+    "Subscribers": [{"Address": "security@company.com", "Type": "EMAIL"}],
     "Threshold": 50.0,
     "Frequency": "IMMEDIATE"
   }'
@@ -282,7 +282,7 @@ Containment Time: 2025-02-23T14:41:00Z (18 minutes)
 
 INITIAL ACCESS:
   Vector: Exposed IAM access key in public GitHub repository
-  Credential: AKIA<REDACTED> (user: ci-deploy)
+  Credential: AKIA[REDACTED] (user: ci-deploy)
   First Malicious Activity: 2025-02-23T14:12:00Z
 
 IMPACT:
@@ -298,7 +298,7 @@ DETECTION SIGNALS:
   [14:23] GuardDuty: CryptoCurrency:EC2/BitcoinTool.B (HIGH) x 200
 
 CONTAINMENT ACTIONS:
-  [14:25] IAM access key AKIA<REDACTED> deactivated
+  [14:25] IAM access key AKIA[REDACTED] deactivated
   [14:30] CloudTrail re-enabled in all 8 regions
   [14:35] API termination protection disabled on 200 instances
   [14:41] All 200 instances terminated

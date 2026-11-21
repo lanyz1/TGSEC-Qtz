@@ -42,7 +42,7 @@ dig +short A autodiscover.target.example
 Resolve-DnsName "autodiscover.$D" -Type A | Select Name,IPAddress
 ```
 
-Microsoft Exchange Online IPs (truncated common ranges): `40.96.0.0/13`, `52.96.0.0/14`, `13.107.6.152/31`, `13.107.18.10/31`, `40.99.0.0/16`, `40.104.0.0/15`, `52.98.0.0/15`. Full list: [Office 365 URLs and IP address ranges](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges).
+Microsoft Exchange Online IPs (truncated common ranges): `192.0.2.0/13`, `203.0.113.0/14`, `203.0.113.152/31`, `198.51.100.10/31`, `198.51.100.0/16`, `192.0.2.0/15`, `192.0.2.0/15`. Full list: [Office 365 URLs and IP address ranges](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges).
 
 If `autodiscover.<domain>` lands in that space → `M365_CONFIRMED` even when nothing else does. Detectability: low (passive DNS).
 
@@ -203,9 +203,9 @@ foreach ($s in @("","-my","-admin")) {
 }
 ```
 
-**OneDrive personal site probe** (for a known email `<EMAIL-REDACTED>`):
+**OneDrive personal site probe** (for a known email `alice@acme.com`):
 ```bash
-USER_TOKEN=$(echo "<EMAIL-REDACTED>" | tr '@.' '__')
+USER_TOKEN=$(echo "alice@acme.com" | tr '@.' '__')
 STEM="acme"
 curl -sk -m 10 -I "https://${STEM}-my.sharepoint.com/personal/${USER_TOKEN}/Documents/" -w '%{http_code}\n'
 # 401 = exists; 404 = not provisioned

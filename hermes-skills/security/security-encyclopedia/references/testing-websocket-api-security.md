@@ -108,7 +108,7 @@ async def test_ws_authentication():
         results.append({"test": "Invalid token", "status": f"ERROR: {e}"})
 
     # Test 3: Connect with expired token
-    expired_token = "Bearer <BEARER-REDACTED>"
+    expired_token = "Bearer eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE2MDAwMDAwMDB9.expired"
     try:
         async with websockets.connect(WS_URL,
             extra_headers={"Authorization": expired_token}) as ws:

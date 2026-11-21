@@ -9,10 +9,10 @@
   python tel_shape_classify.py restore <csv> <tel_col> <addr_col> <name_col> [out.csv]
 
 约定电话字段值形如:
-  <PHONE-REDACTED>            完整明文
+  13309677222            完整明文
   136*****720            掩码(前3后3)
   136****7200            掩码(前3后4)
-  <PHONE-REDACTED>-261        虚拟转接号(分机以 '-' 或 '转' 连接)
+  16718190796-261        虚拟转接号(分机以 '-' 或 '转' 连接)
   ********               全星号
 """
 import csv, re, sys, collections

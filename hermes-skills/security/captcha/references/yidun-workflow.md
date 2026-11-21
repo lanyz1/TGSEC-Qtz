@@ -45,7 +45,7 @@ json_data = json.loads(re.findall(r'__JSONP_.*?_\d\((.*?)\)', response.text)[0])
 ```python
 bg = json_data['data']['bg'][0]
 front = json_data['data']['front'][0]
-token = <REDACTED>'data']['token']
+token = json_data['data']['token']
 ```
 
 ## 计算距离

@@ -10,6 +10,7 @@ metadata: {"author": "Tencent Zhuque Lab", "repo": "https://github.com/tencent/A
 
 > 归档卡：原目录 `/root/.hermes/skills/security/aig-agent-redteam`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/aig-agent-redteam/…')`，不要相对 `references/legacy/` 解析。
 
+
 # AIG Agent 蓝军安全演习
 
 本 skill 指导 Agent 对 AI 产品、Agent、MCP Server、Skill、代码与 AI 基础设施执行授权安全演习。核心方法是第一性原理蓝军测试：先建模目标能力和信任边界，再提出攻击假设，用最小无害验证确认风险，根据真实反馈自适应变异，最后生成带证据链的类渗透测试报告。

@@ -70,7 +70,7 @@ rg -n "SAML|AssertionConsumerService|Audience|Recipient|InResponseTo" --glob "*.
 - 刷新/设备码：旋转刷新令牌、绑定客户端，设备码轮询限频/验证码失效
 
 ## 验证步骤
-- 伪造 `redirect_uri=https://<EMAIL-REDACTED>` 看是否被接受
+- 伪造 `redirect_uri=https://attacker.com%2f..%2f@legit.com` 看是否被接受
 - 发送无/重复 `state`/`nonce` 的授权码流程，确认是否被拒绝
 - JWT 使用 `alg=none` 或 HS256+公钥作为密钥能否通过验证
 - 提供外部 `jku` 指向攻击者 JWKS，看服务器是否拉取

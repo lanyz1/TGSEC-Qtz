@@ -1,13 +1,13 @@
 # 跨机换血实账：SOUL + 技能库 + 启用状态（2026-10-23）
 
-两条 worker（`<IP-REDACTED>` / `<IP-REDACTED>`，下文记 `worker-b` / `worker-c`）的 bot 一直在用当天之前的库。
+两条 worker（`<IP-REDACTED>` / `<IP-REDACTED>`，下文记 `.31` / `.60`）的 bot 一直在用当天之前的库。
 目标：SOUL.md、技能库、启用状态、检索栈四项与案卷机一致。
 
 ## 起点探测
 
 ```
-worker-b: SOUL 667B  skills 2,205 卡 / 12,846 文件  arsenal.db 349M  gateway active  repo 4a6e3a25
-worker-c: SOUL 750B  skills 2,205 卡 / 12,851 文件  arsenal.db 352M  gateway active  repo 4a6e3a25
+.31: SOUL 667B  skills 2,205 卡 / 12,846 文件  arsenal.db 349M  gateway active  repo 4a6e3a25
+.60: SOUL 750B  skills 2,205 卡 / 12,851 文件  arsenal.db 352M  gateway active  repo 4a6e3a25
 案卷机: SOUL 3,387B  skills 2,206 卡(后续 2,209)  arsenal.db 351M
 ```
 
@@ -42,8 +42,8 @@ complete (SIGTERM propagates to child processes).
 只替换 `config.yaml` 顶层 `skills:` 段（`scripts/hermes_config_sync.py`，自动 `.bak-<ts>`）：
 
 ```
-OK disabled=1805 顶层键=6      # worker-b（保留它自己的 6 个顶层键）
-OK disabled=1805 顶层键=28     # worker-c（28 个键一个没动）
+OK disabled=1805 顶层键=6      # .31（保留它自己的 6 个顶层键）
+OK disabled=1805 顶层键=28     # .60（28 个键一个没动）
 ```
 
 重建后两台都是 `{"total": 2209, "enabled": 435, "disabled": 1774, "legacy": 1856}` —— 与案卷机同值。
@@ -54,9 +54,9 @@ OK disabled=1805 顶层键=28     # worker-c（28 个键一个没动）
 
 | 轮次 | 来源 | 收回内容 |
 |---|---|---|
-| 1 | worker-b | `security/dual-stack-auth-bridge-pentest`（SKILL 4,945B + references 3,095B）|
-| 2 | worker-c | `security-ops/selfhosted-auth-surface-triage`（5,868B + 2,585B）、`api-contract-mining/references/live-crypto-object-oracle.md`(7,420B)、`security/hardened-login-surface-pentest/references/otp-admin-gate-rate-limits.md`(5,972B) |
-| 3 | worker-b | `security/spa-auth-gate-bypass`（含 `references/dual-stack-php-laravel-case.md`）|
+| 1 | .31 | `security/dual-stack-auth-bridge-pentest`（SKILL 4,945B + references 3,095B）|
+| 2 | .60 | `security-ops/selfhosted-auth-surface-triage`（5,868B + 2,585B）、`api-contract-mining/references/live-crypto-object-oracle.md`(7,420B)、`security/hardened-login-surface-pentest/references/otp-admin-gate-rate-limits.md`(5,972B) |
+| 3 | .31 | `security/spa-auth-gate-bypass`（含 `references/dual-stack-php-laravel-case.md`）|
 
 做法：`comm -13 本地清单 远端清单` → `rsync --files-from=/tmp/only_remote.txt` 拉回，然后再推。
 **不用 `--delete`**，否则远端私有件会被抹。

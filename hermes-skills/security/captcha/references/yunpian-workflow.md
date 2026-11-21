@@ -53,7 +53,7 @@ headers 关键点：
 ```json
 {
   "browserInfo": [
-    {"key":"userAgent","value":"Mozilla/5.0 ... Chrome/145.0.0.0 Safari/537.36"},
+    {"key":"userAgent","value":"Mozilla/5.0 ... Chrome/203.0.113.0 Safari/537.36"},
     {"key":"language","value":"zh-CN"},
     {"key":"hardware_concurrency","value":16},
     {"key":"resolution","value":[1536,864]},
@@ -81,7 +81,7 @@ response = requests.get(get_url, headers=headers, cookies=cookies, params=params
 json_data = json.loads(re.findall(r'ypjsonp\((.*?)\)', response.text)[0])
 bg_url = json_data['data']['bg']
 front_url = json_data['data']['front']
-token = <REDACTED>'data']['token']
+token = json_data['data']['token']
 ```
 
 ## 计算距离

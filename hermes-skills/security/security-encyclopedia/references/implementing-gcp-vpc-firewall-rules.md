@@ -100,8 +100,8 @@ gcloud compute firewall-rules create allow-api-internal \
   --direction=INGRESS \
   --action=ALLOW \
   --rules=tcp:8080 \
-  --source-service-accounts=<EMAIL-REDACTED> \
-  --target-service-accounts=<EMAIL-REDACTED> \
+  --source-service-accounts=api-client@project.iam.gserviceaccount.com \
+  --target-service-accounts=api-server@project.iam.gserviceaccount.com \
   --priority=1000
 ```
 
@@ -126,7 +126,7 @@ gcloud compute firewall-rules create allow-google-apis \
   --direction=EGRESS \
   --action=ALLOW \
   --rules=tcp:443 \
-  --destination-ranges=199.36.153.4/30 \
+  --destination-ranges=203.0.113.4/30 \
   --priority=1000 \
   --description="Allow HTTPS to Google APIs restricted VIP"
 
@@ -136,7 +136,7 @@ gcloud compute firewall-rules create allow-dns-egress \
   --direction=EGRESS \
   --action=ALLOW \
   --rules=udp:53,tcp:53 \
-  --destination-ranges=169.254.169.254/32,8.8.8.8/32,8.8.4.4/32 \
+  --destination-ranges=169.254.169.254/32,198.51.100.8/32,198.51.100.4/32 \
   --priority=1000 \
   --description="Allow DNS resolution to metadata and Google DNS"
 

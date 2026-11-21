@@ -8,6 +8,7 @@ description: >-
 
 > 归档卡：原目录 `/root/.hermes/skills/security/websocket-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/websocket-security/…')`，不要相对 `references/legacy/` 解析。
 
+
 # SKILL: WebSocket Security
 
 > **AI LOAD INSTRUCTION**: This skill covers WebSocket protocol basics, cross-site WebSocket hijacking (CSWSH), practical tooling bridges, and common vulnerability classes. Apply only in **authorized** tests; treat tokens and message content as sensitive. For REST/GraphQL companion testing, cross-load **[api-sec](../api-sec/SKILL.md)** when present in the workspace.

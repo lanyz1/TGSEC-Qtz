@@ -654,7 +654,7 @@ let app = Router::new()
     .route("/api/transfer", post(transfer))
     .layer(CsrfLayer::new(config));
 
-async fn transfer(token: <REDACTED>, Json(req): Json<TransferRequest>) -> impl IntoResponse {
+async fn transfer(token: CsrfToken, Json(req): Json<TransferRequest>) -> impl IntoResponse {
     // token 自动验证
     do_transfer(&req.to, req.amount).await
 }

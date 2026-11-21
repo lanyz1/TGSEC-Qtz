@@ -1,15 +1,15 @@
-# EarningPlaner (4.193.188.121) 案例档案 — 2026-09-01 实战
+# EarningPlaner (198.51.100.121) 案例档案 — 2026-09-01 实战
 
 > 本文件是 SKILL.md 的实战细节补充。技能主文件含方法论；本文件含完整证据链、
 > 原始数据结构与可复现脚本要点。
 
 ## 1. 目标概况
 
-- 目标: `https://4.193.188.121/` → TLS CN 揭露真实域名 `earningplaner.com`
+- 目标: `https://198.51.100.121/` → TLS CN 揭露真实域名 `earningplaner.com`
 - 技术栈: Next.js (App Router) + nginx/1.24.0 (Ubuntu) + MongoDB 7.0.39
 - 端口: 22 (OpenSSH 9.6p1) / 80 / 443 / **27017 (MongoDB 公网暴露)**
 - 业务: 印度「建站服务商」("admin panels from ₹999")，实为灰产建站工厂
-- 工作目录: `/root/work/4.193.188.121/`（admin_data_full.json 全量 dump、
+- 工作目录: `/root/work/198.51.100.121/`（admin_data_full.json 全量 dump、
   chunks/、winstar_chunks/、ricto_chunks/、allo_chunks/、SUMMARY_REPORT.md）
 
 ## 2. 主站攻破链（完整证据）
@@ -24,23 +24,23 @@
 ### 2b. NoSQL 探测过程（失败→成功）
 1. `{"email":{"$ne":null},"password":{"$ne":null}}` → 500 `Illegal arguments:
    object, string` — bcrypt 报错，证明 password 直达 bcrypt.compare
-2. 时序枚举 12 邮箱 → `<EMAIL-REDACTED>` ~980ms vs 基线 640ms
+2. 时序枚举 12 邮箱 → `admin@earningplaner.com` ~980ms vs 基线 640ms
    **（假信号！）**
 3. 正确 oracle: `email={"$regex":"^X"}` + `password={}` →
    存在=500 / 不存在=401
-4. 逐字符提取 → **`<EMAIL-REDACTED>`**（不是时序暗示的 <EMAIL-REDACTED>！）
+4. 逐字符提取 → **`admin@admin.com`**（不是时序暗示的 admin@earningplaner.com！）
 5. 定向字典第 10 次命中: **`password123`** → roles:["all"] 超管
 
 ### 2c. JWT 会话
 - Cookie: `ep_admin=<JWT>; Secure; HttpOnly; SameSite=strict; Max-Age=86400`
-- payload: `{"email":"<EMAIL-REDACTED>","roles":["all"],"iat":...,"exp":...}`
+- payload: `{"email":"admin@admin.com","roles":["all"],"iat":...,"exp":...}`
 - alg:none 被拒（401）；222+ 弱密钥未中——HS256 secret 强
 
 ## 3. 主站资产（admin dump 全量）
 
 | 集合 | 端点 | 数量 | 内容 |
 |---|---|---|---|
-| admins | /api/admins | 2 | <EMAIL-REDACTED>(已破) + <EMAIL-REDACTED>(未破) |
+| admins | /api/admins | 2 | admin@admin.com(已破) + admin@earningplaner.com(未破) |
 | clients | /api/admin/clients | 25 | 姓名/手机(掩码)/邮箱/状态 |
 | projects | /api/admin/projects | 46 | 29 TG bot + 15 Web 站 + 2 worker 部署 |
 | revenue | /api/admin/revenue | 196 笔 | **₹439,050** (~$5,300) 支付流水 |
@@ -59,7 +59,7 @@
 | rictomarkets.com | 二元期权 | 注册打通；globalWinChance=25；结算引擎挂死（6 笔到期单永不结算） |
 | allyonogemmeapp.com | 赌博App分发 | /api/data 泄露 47 app CPA 推广码；/api/upload 401 |
 | poiyahealth.com | 医疗(正常站) | /auth/login 存在，默认凭据未中 |
-| megroww.in / paxswap.in / friendlv.com | 欺诈站 | 源站挂死 502/522；paxswap/friendlv DNS 直指 4.193.188.121 |
+| megroww.in / paxswap.in / friendlv.com | 欺诈站 | 源站挂死 502/522；paxswap/friendlv DNS 直指 198.51.100.121 |
 | bbfxai.com / ktzfx.com | 静态营销页 | TradingView widget，无 API |
 | workers.dev ×3 / pages.dev / duckdns | CF 部署 | 404/无内容 |
 
@@ -75,8 +75,8 @@
 - ricto payouts: EURUSD 85%（85% 赔付 × 25% 胜率 = 负期望庄家必赢）
 
 ### 4c. ricto 测试账号（保留）
-- `<EMAIL-REDACTED>` / `SecTest@2026`（virtual 10000, KYC PENDING）
-- 前账号 <EMAIL-REDACTED> 登录失败（疑似 tokenVersion 失效）
+- `sectest43097@proton.me` / `SecTest@2026`（virtual 10000, KYC PENDING）
+- 前账号 sectest9x@proton.me 登录失败（疑似 tokenVersion 失效）
 
 ## 5. TG bot 群探活结果（29 个）
 
@@ -115,5 +115,5 @@
 ## 8. 时间线
 
 2026-09-01: 侦察（sitemap/robots/nmap）→ NoSQL oracle 盲注 → 弱口令
-<EMAIL-REDACTED>/password123 → 全量 admin dump → 横向客户站群（同模板
+admin@admin.com/password123 → 全量 admin dump → 横向客户站群（同模板
 settings 泄露 + ricto 注册全链 + TG bot 探活）→ 战报落盘收尾。

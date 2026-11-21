@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/offensive-social-engineering/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/offensive-social-engineering/SKILL.md on 2026-10-21 -->
+
 ---
 name: offensive-social-engineering
 description: "Social engineering attack techniques beyond email phishing for authorized red team and physical penetration testing engagements. Covers pretexting methodology (persona creation, authority and urgency psychological triggers, rapport building), vishing (voice phishing via caller ID spoofing, IVR system exploitation, VoIP infrastructure setup with Twilio/Asterisk), smishing (SMS-based phishing, carrier gateway abuse, short code impersonation), physical social engineering (tailgating and piggybacking, RFID badge cloning with Proxmark3, lock picking and bypass, dumpster diving for sensitive documents), USB drop attacks (Rubber Ducky keystroke injection, Bash Bunny multi-vector payloads, O.MG cable covert implants, BadUSB firmware attacks), watering hole attack planning and execution, and OSINT-driven targeting (LinkedIn harvesting, organizational chart reconstruction, employee pattern analysis). Integrates with the Social Engineering Toolkit for attack automation, Proxmark3 for RFID/NFC cloning, USB Rubber Ducky and Bash Bunny for physical payload delivery, and BeEF for browser exploitation. Maps to MITRE ATT&CK T1598 (Phishing for Information), T1566 (Phishing), T1091 (Replication Through Removable Media), and T1189 (Drive-by Compromise). All techniques require explicit written authorization and defined rules of engagement."
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-social-engineering`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-social-engineering/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-social-engineering`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-social-engineering/…')`，不要相对 `references/legacy/` 解析。
 
@@ -469,7 +474,7 @@ Effective social engineering starts with intelligence gathering. The more you kn
 ```bash
 # LinkedIn scraping for employee enumeration
 # Use linkedin2username for email format derivation
-python3 linkedin2username.py -u <EMAIL-REDACTED> -c "TargetCorp" -s 1000
+python3 linkedin2username.py -u user@email.com -c "TargetCorp" -s 1000
 
 # theHarvester for multi-source OSINT
 theHarvester -d targetcorp.com -b all -l 500

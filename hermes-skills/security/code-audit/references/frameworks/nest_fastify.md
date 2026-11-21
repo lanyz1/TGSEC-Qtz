@@ -326,7 +326,7 @@ export class EventsGateway implements OnGatewayConnection {
 
   async handleConnection(client: Socket) {
     try {
-      const token = <REDACTED>;
+      const token = client.handshake.auth.token;
       const user = await this.authService.verify(token);
       client.data.user = user;
     } catch {

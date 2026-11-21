@@ -69,7 +69,7 @@ docker run --rm \
   -Dsonar.projectKey=target-project \
   -Dsonar.sources=. \
   -Dsonar.host.url=http://127.0.0.1:9000 \
-  -Dsonar.token=<REDACTED>
+  -Dsonar.token=SONAR_TOKEN
 ```
 
 扫描前先清理无效符号链接和明显无关目录，避免工具在 vendor、build、dist 中产生大量噪声。

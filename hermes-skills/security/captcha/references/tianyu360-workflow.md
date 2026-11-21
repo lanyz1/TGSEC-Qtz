@@ -60,7 +60,7 @@ body = {
 bg = json_data['data']['bg'][0]
 front = json_data['data']['front'][0]
 captcha_id = json_data['data']['captchaId']
-token = <REDACTED>'data']['token']
+token = json_data['data']['token']
 k = json_data['data']['k']
 ```
 

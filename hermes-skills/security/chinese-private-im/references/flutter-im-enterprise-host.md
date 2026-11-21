@@ -52,7 +52,7 @@
 隐私政策常见「湖北武汉即联达科技有限公司」→ crt/ICP 可能甩出 `jjld.cn`：
 - Druid：`/druid/login.html` 默认试 `admin/123456`（classpath 常带 `JJLD_8084`）
 - SPA 登录 JS：`{phone: name, password}` 调 `/adminLogin/submit`；UI「用户名」≠ 字段名
-- 弱口令命中例：`<PHONE-REDACTED>/111111`（编辑组账号可带超管角色）
+- 弱口令命中例：`13800000000/111111`（编辑组账号可带超管角色）
 - 用户列表：`POST /admin/userInfo/getList` body `{"pageNum":N,"pageSize":500}`
 - **分页坑**：`pageInfo.hasNextPage` 恒 false，但 `pages`/`total` 正确 → 按 `pages` 循环
 - 头像 CDN：`imgcdn.jjld.cn` / 路径 `xcx.jjld.cn/headImageUrl/...` 多为 COS 壳

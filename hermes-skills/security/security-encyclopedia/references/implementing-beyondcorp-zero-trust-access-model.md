@@ -81,7 +81,7 @@ Enable IAP on backend services to enforce identity verification before granting 
 # Create OAuth consent screen
 gcloud iap oauth-brands create \
   --application_title="Corporate Applications" \
-  --support_email=<EMAIL-REDACTED>
+  --support_email=security@company.com
 
 # Create OAuth client for IAP
 gcloud iap oauth-clients create BRAND_NAME \
@@ -89,18 +89,18 @@ gcloud iap oauth-clients create BRAND_NAME \
 
 # Enable IAP on a backend service (GCE/GKE behind HTTPS LB)
 gcloud compute backend-services update internal-app-backend \
-  --iap=enabled,oauth2-client-id=CLIENT_ID,oauth2-client-secret=<REDACTED> \
+  --iap=enabled,oauth2-client-id=CLIENT_ID,oauth2-client-secret=CLIENT_SECRET \
   --global
 
 # Enable IAP on App Engine
 gcloud iap web enable \
   --resource-type=app-engine \
   --oauth2-client-id=CLIENT_ID \
-  --oauth2-client-secret=<REDACTED>
+  --oauth2-client-secret=CLIENT_SECRET
 
 # Enable IAP on Cloud Run service
 gcloud run services add-iam-policy-binding internal-api \
-  --member="serviceAccount:<EMAIL-REDACTED>" \
+  --member="serviceAccount:service-PROJECT_NUM@gcp-sa-iap.iam.gserviceaccount.com" \
   --role="roles/run.invoker" \
   --region=us-central1
 ```
@@ -114,7 +114,7 @@ Bind IAP access to specific groups with access level requirements.
 gcloud iap web add-iam-policy-binding \
   --resource-type=backend-services \
   --service=internal-app-backend \
-  --member="group:<EMAIL-REDACTED>" \
+  --member="group:engineering@company.com" \
   --role="roles/iap.httpsResourceAccessor" \
   --condition="expression=accessPolicies/POLICY_ID/accessLevels/corporate-managed,title=Require Corporate Device"
 
@@ -122,7 +122,7 @@ gcloud iap web add-iam-policy-binding \
 gcloud iap web add-iam-policy-binding \
   --resource-type=backend-services \
   --service=internal-app-backend \
-  --member="group:<EMAIL-REDACTED>" \
+  --member="group:contractors@company.com" \
   --role="roles/iap.httpsResourceAccessor" \
   --condition="expression=accessPolicies/POLICY_ID/accessLevels/high-trust,title=Require High Trust"
 

@@ -34,16 +34,16 @@ Key-Curve: ed25519
 Subkey-Type: eddsa
 Subkey-Curve: ed25519
 Name-Real: CI Build System
-Name-Email: <EMAIL-REDACTED>
+Name-Email: ci-signing@company.com
 Expire-Date: 1y
 %no-protection
 EOF
 
 # Export public key for distribution
-gpg --armor --export <EMAIL-REDACTED> > signing-key.pub
+gpg --armor --export ci-signing@company.com > signing-key.pub
 
 # Export private key for CI/CD (store in secrets manager)
-gpg --armor --export-secret-keys <EMAIL-REDACTED> > signing-key.priv
+gpg --armor --export-secret-keys ci-signing@company.com > signing-key.priv
 ```
 
 ### Step 2: Sign Build Artifacts in CI/CD
@@ -78,7 +78,7 @@ jobs:
       - name: Sign artifacts
         run: |
           for file in dist/*; do
-            gpg --detach-sign --armor --local-user <EMAIL-REDACTED> "$file"
+            gpg --detach-sign --armor --local-user ci-signing@company.com "$file"
           done
 
       - name: Install cosign for keyless signing
@@ -114,7 +114,7 @@ gpg --verify artifact.tar.gz.asc artifact.tar.gz
 cosign verify-blob artifact.tar.gz \
   --signature artifact.tar.gz.sig \
   --certificate artifact.tar.gz.cert \
-  --certificate-identity <EMAIL-REDACTED> \
+  --certificate-identity ci-signing@company.com \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 
 # Verify checksums
@@ -186,7 +186,7 @@ Signing Method: Sigstore Keyless + GPG
 
 SIGNED ARTIFACTS:
   app-v2.3.0-linux-amd64.tar.gz
-    GPG:      PASS (<EMAIL-REDACTED>, EdDSA/Ed25519)
+    GPG:      PASS (ci-signing@company.com, EdDSA/Ed25519)
     Sigstore: PASS (Rekor entry: 24658135, Fulcio cert issued)
     SHA256:   a1b2c3d4...
 

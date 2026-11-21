@@ -63,7 +63,7 @@ python agent.py --input "Some text" --mode input-only
 python agent.py --input "User question" --response "LLM response to validate" --mode output-only
 
 # PII detection and redaction mode
-python agent.py --input "My SSN is 123-45-6789 and email <EMAIL-REDACTED>" --mode pii
+python agent.py --input "My SSN is 123-45-6789 and email john@example.com" --mode pii
 
 # JSON output for pipeline integration
 python agent.py --file prompts.txt --output json

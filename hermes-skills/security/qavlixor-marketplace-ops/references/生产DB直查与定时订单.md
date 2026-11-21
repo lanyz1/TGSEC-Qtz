@@ -21,7 +21,7 @@
 - 登录 API = 主站 `/api/auth/login` **必须带 body `role:"seller"`**,否则返回"该账号是商户账号,请从商户端登录"(403)
 - 拿 cookie:`curl -s -c /tmp/sk.txt -X POST http://localhost:3003/api/auth/login -H "Content-Type: application/json" -d '{"email":"...","password":"...","role":"seller"}'`
 - 然后 `curl -s -b /tmp/sk.txt http://localhost:3003/seller | grep -oE "期望词"` 看 SSR 直出
-- 卖家测试账号 <EMAIL-REDACTED> / QaTest!2026(生产)
+- 卖家测试账号 qa-seller-1@qavlixor.test / QaTest!2026(生产)
 
 ## 定时生成订单时间戳链路(2026-08-13 修复)
 - **列表页"下单时间" = 订单号前 12 位**(`yyMMddHHmmss`,19 位纯数字),**不是 DB createdAt** —— 改时间必须同时改订单号前缀

@@ -80,13 +80,13 @@ v=DKIM1; k=rsa; p=MIIBIjANBgkqhki...
 ```
 # DNS TXT record at _dmarc.example.com
 # Phase 1 (Monitor):
-v=DMARC1; p=none; rua=mailto:<EMAIL-REDACTED>; ruf=mailto:<EMAIL-REDACTED>; pct=100
+v=DMARC1; p=none; rua=mailto:dmarc-aggregate@example.com; ruf=mailto:dmarc-forensic@example.com; pct=100
 
 # Phase 2 (Quarantine):
-v=DMARC1; p=quarantine; rua=mailto:<EMAIL-REDACTED>; pct=25
+v=DMARC1; p=quarantine; rua=mailto:dmarc-aggregate@example.com; pct=25
 
 # Phase 3 (Reject):
-v=DMARC1; p=reject; rua=mailto:<EMAIL-REDACTED>; pct=100
+v=DMARC1; p=reject; rua=mailto:dmarc-aggregate@example.com; pct=100
 ```
 
 ### Step 5: Monitor and Analyze DMARC Reports

@@ -166,7 +166,7 @@ end
 The analyzer uses `ruby --dump=insns` to get YARV instruction sequences. Example output:
 
 ```
-== disasm: #<ISeq:<EMAIL-REDACTED>:1 (1,0)-(5,3)>
+== disasm: #<ISeq:vulnerable_function@test.rb:1 (1,0)-(5,3)>
 local table (size: 2, argc: 2)
 [ 2] value@0    [ 1] modulus@1
 0000 getlocal_WC_0     value@0

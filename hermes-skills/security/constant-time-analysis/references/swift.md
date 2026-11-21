@@ -189,12 +189,12 @@ func storeInKeychain(key: Data, account: String) -> Bool {
 
 ```swift
 // Branching on optionals
-if let secret = <REDACTED> {  // Introduces branch
+if let secret = maybeSecret {  // Introduces branch
     process(secret)
 }
 
 // Guard statements also branch
-guard let secret = <REDACTED> else { return }
+guard let secret = maybeSecret else { return }
 ```
 
 ### Pattern Matching

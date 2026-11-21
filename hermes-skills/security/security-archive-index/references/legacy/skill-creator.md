@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/skill-creator/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/skill-creator/SKILL.md on 2026-10-21 -->
+
 ---
 name: skill-creator
 description: >-
@@ -10,6 +12,9 @@ description: >-
 owned: true
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/skill-creator`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/skill-creator/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/skill-creator`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/skill-creator/…')`，不要相对 `references/legacy/` 解析。
 
@@ -503,3 +508,18 @@ Repeating one more time the core loop here for emphasis:
 Please add steps to your TodoList, if you have such a thing, to make sure you don't forget. If you're in Cowork, please specifically put "Create evals JSON and run `eval-viewer/generate_review.py` so human can review test cases" in your TodoList to make sure it happens.
 
 Good luck!
+
+## 壳层新增（2026-11-21 同步）
+
+> 完整原文（含完整 CVE 表 / 变体矩阵 / 命令全集）：`skill_view(name='skill-creator', file_path='references/full.md')`
+<!-- split-index -->
+## Section index
+- [Communicating with the user](references/split-01-communicating-with-the-user.md)
+- [Creating a skill](references/split-02-creating-a-skill.md)
+- [Running and evaluating test cases](references/split-03-running-and-evaluating-test-cases.md)
+- [Improving the skill](references/split-04-improving-the-skill.md)
+- [Advanced: Blind comparison](references/split-05-advanced-blind-comparison.md)
+- [Description Optimization](references/split-06-description-optimization.md)
+- [Claude.ai-specific instructions](references/split-07-claude-ai-specific-instructions.md)
+- [Cowork-Specific Instructions](references/split-08-cowork-specific-instructions.md)
+- [Reference files](references/split-09-reference-files.md)

@@ -33,7 +33,7 @@
 5. Referer为子域名 → 是否通过？（同站应通过）
 6. Referer为target.com.attacker.com → 是否通过？（前缀/包含匹配缺陷）
 7. Referer为attacker.com/target.com（路径含） → 是否通过？（包含匹配缺陷）
-8. Referer为<EMAIL-REDACTED> → 是否通过？（@解析host为attacker.com）
+8. Referer为target.com@attacker.com → 是否通过？（@解析host为attacker.com）
 9. Origin头为空/缺失时 → 是否通过？（仅当Origin存在时校验=伪造删除Origin）
 10. Origin为null → 是否通过？（iframe sandbox/srcdoc/data: URL）
 11. Origin与Host不匹配时是否拒绝？

@@ -9,7 +9,7 @@
   - 攻击链:免费注册 → `POST /api/wallet/recharge` 拿 externalRef → 不付款直接 `POST webhook` → 余额到账 → 提现。
   - 生产 `PAYMENT_SANDBOX=true`(未配凭证)时同样生效。
   - 修复:沙箱分支要求登录+订单归属校验;`NODE_ENV=production` 禁沙箱分支;`settleRecharge` 校验 `type==="RECHARGE"`(wallet.ts:81-96 目前无类型校验)。
-- **S2 生产超管弱口令**:部署文档种子账号 `<EMAIL-REDACTED> / admin12345`(DEPLOY.md + W15 部署记录),知道项目即可登超管台审提现。
+- **S2 生产超管弱口令**:部署文档种子账号 `admin@tikflow.dev / admin12345`(DEPLOY.md + W15 部署记录),知道项目即可登超管台审提现。
 - **S3 禁用用户会话失效**:`src/lib/auth/session.ts:28-31` `getSession()` 只验 JWT 不查 status(34-41 的 `getCurrentUser` 才查);全部 API 路由用 `getSession()` → 管理员禁用后 JWT 7 天内仍可充值/提现/建计划。
 
 ## 中

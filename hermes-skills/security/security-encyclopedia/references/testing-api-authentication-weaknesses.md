@@ -62,14 +62,14 @@ if "WWW-Authenticate" in resp.headers:
 
 # Test 3: Login and examine tokens
 login_resp = requests.post(f"{BASE_URL}/auth/login",
-    json={"username": "<EMAIL-REDACTED>", "password": "TestPass123!"})
+    json={"username": "testuser@example.com", "password": "TestPass123!"})
 
 if login_resp.status_code == 200:
     login_data = login_resp.json()
     # Check for JWT tokens
     for key in ["token", "access_token", "jwt", "id_token"]:
         if key in login_data:
-            token = <REDACTED>
+            token = login_data[key]
             if token.count('.') == 2:
                 auth_indicators["jwt_bearer"] = True
                 print(f"JWT found in response field: {key}")
@@ -335,8 +335,8 @@ for pwd in weak_passwords:
         print(f"[WEAK POLICY] Password accepted: '{pwd}'")
 
 # Test account enumeration via login response differences
-valid_email = "<EMAIL-REDACTED>"
-invalid_email = "<EMAIL-REDACTED>"
+valid_email = "testuser@example.com"
+invalid_email = "nonexistent_user_xyz@example.com"
 
 resp_valid = requests.post(f"{BASE_URL}/auth/login",
     json={"username": valid_email, "password": "wrongpassword"})
@@ -377,7 +377,7 @@ if resp_valid.text != resp_invalid.text or resp_valid.status_code != resp_invali
 **Approach**:
 1. Authenticate and capture the JWT: algorithm is HS256, expiration is 7 days, payload contains user role
 2. Test alg:none bypass: server rejects the token (secure)
-3. Brute force the HMAC secret: <REDACTED> the secret is "company-jwt-secret-2023" (found using hashcat with custom wordlist)
+3. Brute force the HMAC secret: discover the secret is "company-jwt-secret-2023" (found using hashcat with custom wordlist)
 4. Forge a JWT with admin role using the discovered secret: gain admin access to all endpoints
 5. Test token revocation: tokens remain valid after logout and password change (no blacklist)
 6. Test refresh token: refresh token has no expiration and can be reused indefinitely

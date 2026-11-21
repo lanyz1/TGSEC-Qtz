@@ -72,10 +72,10 @@ If the target has no bug bounty program but you found a real vulnerability durin
 
 ### 30.5 Cloud provider / SaaS-specific channels
 
-- AWS abuse: `<EMAIL-REDACTED>`. For exposed AWS keys: also notify the account owner if discoverable via WHOIS/contact.
-- GCP: `<EMAIL-REDACTED>`.
+- AWS abuse: `aws-security@amazon.com`. For exposed AWS keys: also notify the account owner if discoverable via WHOIS/contact.
+- GCP: `google-cloud-trust@google.com`.
 - Azure: Microsoft Security Response Center (MSRC) at `https://msrc.microsoft.com/`.
-- GitHub: secret-scanning auto-revokes most published secrets via GitHub's partner program; if you find one, the scanning is usually faster than manual disclosure but back-up notify GitHub at `<EMAIL-REDACTED>`.
+- GitHub: secret-scanning auto-revokes most published secrets via GitHub's partner program; if you find one, the scanning is usually faster than manual disclosure but back-up notify GitHub at `security@github.com`.
 - npm / PyPI / Docker Hub: each has an `abuse@` or `security@` channel; npm specifically auto-revokes leaked tokens via their secret scanner.
 
 ### 30.6 Things to avoid in reports

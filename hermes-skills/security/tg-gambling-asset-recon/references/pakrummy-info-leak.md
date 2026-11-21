@@ -26,7 +26,7 @@ WebSocket 登录消息必须附加 3 个字段，否则 spcode 209 param_nil：
 - 这些手机号持有者均参与「分享现金」活动（有现金 bonus 待提现），可直接用于社工/钓鱼/撞库
 
 ### 其他信息泄露
-- `{c:514}` 服务信息 → 泄露客服 URL、邮箱 <EMAIL-REDACTED>、官网 bdrummy.bet、全套社交账号（Telegram 频道/FB/IG/YouTube/WhatsApp）
+- `{c:514}` 服务信息 → 泄露客服 URL、邮箱 support@bdrummy.bet、官网 bdrummy.bet、全套社交账号（Telegram 频道/FB/IG/YouTube/WhatsApp）
 
 ### 资金面卡点（客观限制，非未尽力）
 - 提现 `{c:132}` / 提现银行支持 `{c:136}` → spcode 551 invalid_phone（需绑定手机，服务器端校验）

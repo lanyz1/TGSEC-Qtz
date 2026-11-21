@@ -2,13 +2,13 @@
 
 ## 现场量级
 - `grep -c 'Failed password' /var/log/auth.log` → 42,976 次
-- 头部来源：176.53.159.198 (3874)、176.53.159.197 (3793)、77.239.124.45/39/32 (各 ~2440)、109.160.32.44/42/180/159/156 (各 ~1989)、216.36.112.159
+- 头部来源：192.0.2.198 (3874)、198.51.100.197 (3793)、192.0.2.45/39/32 (各 ~2440)、203.0.113.44/42/180/159/156 (各 ~1989)、192.0.2.159
 - 加固前 `-P INPUT ACCEPT`：等于没防火墙；631 (CUPS) 对公网直接开着
 
 ## jail.local（可直接抄，改 ignoreip 网段）
 ```ini
 [DEFAULT]
-ignoreip = 127.0.0.1/8 ::1 <IP-REDACTED>/24 10.20.30.0/24
+ignoreip = 127.0.0.1/8 ::1 198.51.100.0/24 10.20.30.0/24
 bantime  = 24h
 findtime = 10m
 maxretry = 4
@@ -71,7 +71,7 @@ LogLevel VERBOSE
 [ 1] Anywhere                    ALLOW IN    10.20.30.0/24              # range-lab
 [ 2] 22/tcp                      LIMIT IN    Anywhere                   # ssh-ratelimit
 [ 3] 80/tcp                      ALLOW IN    Anywhere                   # nginx
-[ 4] 22/tcp                      ALLOW IN    <IP-REDACTED>/24           # fleet-ssh
+[ 4] 22/tcp                      ALLOW IN    198.51.100.0/24           # fleet-ssh
 [ 5] 22/tcp (v6)                 LIMIT IN    Anywhere (v6)
 [ 6] 80/tcp (v6)                 ALLOW IN    Anywhere (v6)
 ```
@@ -93,7 +93,7 @@ fail2ban-client status
   `- Jail list:  recidive, sshd, sshd-ddos
 fail2ban-client status sshd
   |- Currently banned: 12
-  `- Banned IP list: 109.160.32.140 216.36.112.159 176.53.159.198 ...
+  `- Banned IP list: 198.51.100.140 192.0.2.159 192.0.2.198 ...
 awk -v d="$(date -u -d '2 minutes ago' '+%b %e %H:%M')" '$0>=d' /var/log/auth.log | grep -c 'Failed password'
   0
 ```

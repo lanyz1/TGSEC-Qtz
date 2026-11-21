@@ -36,23 +36,23 @@ gcloud services enable iap.googleapis.com
 # Configure OAuth consent screen
 gcloud iap oauth-brands create \
   --application_title="Corporate Apps" \
-  --support_email=<EMAIL-REDACTED>
+  --support_email=security@company.com
 
 # Enable IAP on an App Engine application
 gcloud iap web enable \
   --resource-type=app-engine \
   --oauth2-client-id=CLIENT_ID \
-  --oauth2-client-secret=<REDACTED>
+  --oauth2-client-secret=CLIENT_SECRET
 
 # Enable IAP on a backend service (GCE/GKE)
 gcloud compute backend-services update BACKEND_SERVICE \
-  --iap=enabled,oauth2-client-id=CLIENT_ID,oauth2-client-secret=<REDACTED> \
+  --iap=enabled,oauth2-client-id=CLIENT_ID,oauth2-client-secret=CLIENT_SECRET \
   --global
 
 # Set IAP access policy (who can access)
 gcloud iap web add-iam-policy-binding \
   --resource-type=app-engine \
-  --member="group:<EMAIL-REDACTED>" \
+  --member="group:engineering@company.com" \
   --role="roles/iap.httpsResourceAccessor"
 
 # Configure access levels based on device and context

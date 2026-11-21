@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/productivity/airtable/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/productivity/airtable/SKILL.md on 2026-10-21 -->
+
 ---
 name: airtable
 description: Airtable REST API via curl. Records CRUD, filters, upserts.
@@ -15,6 +17,9 @@ metadata:
     tags: [Airtable, Productivity, Database, API]
     homepage: https://airtable.com/developers/web/api/introduction
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/productivity/airtable`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/airtable/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/productivity/airtable`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/airtable/…')`，不要相对 `references/legacy/` 解析。
 
@@ -109,7 +114,7 @@ curl -s "https://api.airtable.com/v0/$BASE_ID/$TABLE?filterByFormula=$ENC&maxRec
 ```
 
 Useful formula patterns:
-- Exact match: `{Email}='<EMAIL-REDACTED>'`
+- Exact match: `{Email}='user@example.com'`
 - Contains: `FIND('bug', LOWER({Title}))`
 - Multiple conditions: `AND({Status}='Todo', {Priority}='High')`
 - Or: `OR({Owner}='alice', {Owner}='bob')`
@@ -171,7 +176,7 @@ curl -s -X PATCH "https://api.airtable.com/v0/$BASE_ID/$TABLE" \
   -d '{
     "performUpsert": {"fieldsToMergeOn": ["Email"]},
     "records": [
-      {"fields": {"Email": "<EMAIL-REDACTED>", "Status": "Active"}}
+      {"fields": {"Email": "user@example.com", "Status": "Active"}}
     ]
   }' | python -m json.tool
 ```

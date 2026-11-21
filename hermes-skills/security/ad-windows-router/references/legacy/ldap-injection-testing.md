@@ -1,10 +1,15 @@
 <!-- archived from /root/.hermes/skills/security/ldap-injection-testing/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/ldap-injection-testing/SKILL.md on 2026-10-21 -->
+
 ---
 name: ldap-injection-testing
 description: LDAP注入深度测试与域渗透联动高级技能：RFC 4515过滤器语义深度、AND/OR注入、通配符滥用横向接管、认证绕过、RDN/过滤器混淆、盲注高效提取（二分/位运算OID/OAST外带）、非标准属性与AD专属属性利用、LDAPS/StartTLS/通道绑定与NTLM Relay、Spring Data LDAP/ldap3/ldapjs等框架注入差异、WAF绕过、LDAP注入→域枚举→Kerberoasting/noPac/gMSA→提权完整攻击链、2025-2026新CVE实战（CVE-2026-46619/CVE-2026-40459/CVE-2026-58222/CVE-2026-42568）、AI大模型辅助生成Payload与审计LDAP拼接代码
 version: 3.0.0
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/ldap-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ldap-injection-testing/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ldap-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ldap-injection-testing/…')`，不要相对 `references/legacy/` 解析。
 
@@ -24,7 +29,7 @@ LDAP（轻量级目录访问协议）注入与SQL注入同源（CWE-90：对LDAP
 - **OID扩展匹配**：`attr:oid:=value` 语法，AD位掩码（`:1.2.840.113556.1.4.803:`）、递归组成员（`:1.2.840.113556.1.4.1941:`）都是注入可操纵的语义
 - **LDAPS/StartTLS**：636端口的SSL/TLS封装与389端口的StartTLS升级，决定中间人/中继攻击面
 - **通道绑定/签名**：AD的LDAP安全加固（ADV190023），缺失时NTLM Relay to LDAP可通杀
-- **userPassword**：OCTET STRING类型，可用`octetStringOrderingMatch`（OID 2.5.13.18）按字节位运算盲注，这是v3.0新增的高效提取面
+- **userPassword**：OCTET STRING类型，可用`octetStringOrderingMatch`（OID 192.0.2.18）按字节位运算盲注，这是v3.0新增的高效提取面
 
 ### 攻击链全景（v3.0核心方法论）
 ```
@@ -109,8 +114,8 @@ base = "ou=" + input + ",dc=corp,dc=local"
 (userAccountControl:1.2.840.113556.1.4.803:=65536) # 值第17位为1（DONT_EXPIRE_PASSWORD）
 # 换成递归匹配OID → 深度组成员：
 (memberOf:1.2.840.113556.1.4.1941:=CN=Domain Admins,CN=Users,DC=corp,DC=local)
-# 换成排序OID → 按字节序比较（OID 2.5.13.18，见第五章5.3位运算提取）
-(userPassword:2.5.13.18:=\64\00\01\02...)
+# 换成排序OID → 按字节序比较（OID 192.0.2.18，见第五章5.3位运算提取）
+(userPassword:192.0.2.18:=\64\00\01\02...)
 ```
 
 **（3）实现差异：** 同一过滤器在不同服务器上解析结果不同（RFC实现偏差）：
@@ -445,12 +450,12 @@ USER=admin)(&(userPassword=ZZZZ*  → 负（前缀不符）
 
 ### 5.3 位运算提取（v3.0新增——octetStringOrderingMatch）
 
-`userPassword`是OCTET STRING，可对**字节**做`>=`排序比较（OID 2.5.13.18 逐位大端比较）：
+`userPassword`是OCTET STRING，可对**字节**做`>=`排序比较（OID 192.0.2.18 逐位大端比较）：
 ```
-# 过滤器中可用 属性:2.5.13.18:=<字节序列> 指定按字节序比较
-(userPassword:2.5.13.18:=\64\00\01\02)
-(userPassword:2.5.13.18:=\64\00)        # 前缀匹配
-(userPassword:2.5.13.18:=\64\00\01)     # 每多一个字节精确一位
+# 过滤器中可用 属性:192.0.2.18:=<字节序列> 指定按字节序比较
+(userPassword:192.0.2.18:=\64\00\01\02)
+(userPassword:192.0.2.18:=\64\00)        # 前缀匹配
+(userPassword:192.0.2.18:=\64\00\01)     # 每多一个字节精确一位
 # 盲注：构造前缀字节序列，逐字节扩展：
 # 第一字节二分0x00-0xFF（8次查询）→ 第二字节…（每字节8次，比字符集线性快一个量级）
 # 命中即知哈希/明文的前缀字节，用于复现哈希或密钥材料
@@ -858,7 +863,7 @@ username=admin)(&(userPassword=M*&password=x
 - [ ] 正负响应识别与注入确认
 - [ ] 逐字符prefix盲注
 - [ ] 二分法优化（>=排序比较）
-- [ ] 位运算字节提取（OID 2.5.13.18，见5.3）
+- [ ] 位运算字节提取（OID 192.0.2.18，见5.3）
 - [ ] OAST/OOB验证（无回显场景）
 - [ ] 脚本自动化（5.5节模板参数化）
 
@@ -908,3 +913,25 @@ username=admin)(&(userPassword=M*&password=x
 
 - 手法：`docs/playbooks/核心Web漏洞面作业手法.md`
 - 工具：`python3 tools/ops/core_web_surface_probe.py --help`
+
+## 壳层新增（2026-11-21 同步）
+
+> 完整原文（含完整 CVE 表 / 变体矩阵 / 命令全集）：`skill_view(name='ldap-injection-testing', file_path='references/full.md')`
+<!-- split-index -->
+## Section index
+- [概述](references/split-01-section.md)
+- [一、LDAP协议与过滤器语义深度](references/split-02-ldap.md)
+- [二、LDAP攻击面测绘](references/split-03-ldap.md)
+- [三、认证绕过与通配符滥用](references/split-04-section.md)
+- [四、信息枚举与非标准属性利用](references/split-05-section.md)
+- [五、LDAP盲注与高效数据提取](references/split-06-ldap.md)
+- [六、WAF与过滤器绕过](references/split-07-waf.md)
+- [七、协议与传输面：LDAPS/StartTLS/通道绑定/中继](references/split-08-ldaps-starttls.md)
+- [八、框架注入差异与代码审计](references/split-09-section.md)
+- [九、LDAP注入 → AD域渗透攻击链联动](references/split-10-ldap-ad.md)
+- [十、AI大模型结合的LDAP攻防（v3.0新增维度）](references/split-11-ai-ldap-v3-0.md)
+- [十一、工具链](references/split-12-section.md)
+- [十二、测试检查清单](references/split-13-section.md)
+- [十三、修复建议](references/split-14-section.md)
+- [十四、注意事项](references/split-15-section.md)
+- [真源](references/split-16-section.md)

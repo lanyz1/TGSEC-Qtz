@@ -19,7 +19,7 @@ with sync_playwright() as p:
     # Interact with elements
     page.click('text=Click Me')
     page.fill('#name', 'John Doe')
-    page.fill('#email', '<EMAIL-REDACTED>')
+    page.fill('#email', 'john@example.com')
 
     # Submit form
     page.click('button[type="submit"]')

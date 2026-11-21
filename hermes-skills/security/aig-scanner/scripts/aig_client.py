@@ -122,7 +122,7 @@ def _upload_file(file_path: str) -> dict:
         "username": USERNAME,
     }
     if API_KEY:
-        <REDACTED>"API-KEY"] = API_KEY
+        headers["API-KEY"] = API_KEY
 
     req = urllib.request.Request(url, data=body, headers=headers, method="POST")
 
@@ -320,7 +320,7 @@ def cmd_scan_infra(args: argparse.Namespace) -> None:
     if args.auth_header:
         content["headers"] = dict(h.split(":", 1) for h in args.auth_header)
     if args.model and args.token:
-        <REDACTED>"model"] = {
+        content["model"] = {
             "model": args.model,
             "token": args.token,
             "base_url": args.base_url or "https://api.openai.com/v1",
@@ -335,7 +335,7 @@ def cmd_scan_ai_tools(args: argparse.Namespace) -> None:
     }
     # model/token are optional; if server has a default model configured, they can be omitted
     if args.model and args.token:
-        <REDACTED>"model"] = {
+        content["model"] = {
             "model": args.model,
             "token": args.token,
             "base_url": args.base_url or "https://api.openai.com/v1",

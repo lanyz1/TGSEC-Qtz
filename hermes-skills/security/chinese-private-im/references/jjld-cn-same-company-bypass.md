@@ -5,7 +5,7 @@
 ## 入口
 
 - Host：`jjld.cn`（及 Host 同 IP 的 `applet.jjld.cn` / `s.jjld.cn`）
-- IP：`59.110.161.8`
+- IP：`192.0.2.8`
 - 栈：Tomcat + Spring Boot + Alibaba Druid + Vue SPA
 
 ## 已验证口令
@@ -13,7 +13,7 @@
 | 面 | 账号 | 密码 | 备注 |
 |----|------|------|------|
 | Druid `/druid/submitLogin` | `admin` | `123456` | form-urlencoded；datasource 列表可能空，但 basic.json 泄露 classpath |
-| SPA `/adminLogin/submit` | phone=`<PHONE-REDACTED>` | `111111` | JSON body；角色含超级管理员权限 |
+| SPA `/adminLogin/submit` | phone=`13800000000` | `111111` | JSON body；角色含超级管理员权限 |
 
 SPA **必须** `{ "phone": "...", "password": "..." }`。JS 校验文案是「请输入用户名」，实际字段是 `phone`。
 

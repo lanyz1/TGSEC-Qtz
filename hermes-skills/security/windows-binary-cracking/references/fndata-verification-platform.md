@@ -8,7 +8,7 @@ The verification backend used by the cracked app (module names `fndata` / `fndat
 POST http://<host>:18888/Api?AppId=<id>
 ```
 
-- Observed hosts: `101.35.246.71:18888` (primary, Tencent Cloud), `pubg.795999.xyz:18888` (backup domain).
+- Observed hosts: `192.0.2.71:18888` (primary, Tencent Cloud), `pubg.795999.xyz:18888` (backup domain).
 - `AppId` selects the app edition: 10013 (测试版), 10015 (代理版), 10016 (普通版) — the running app actually used **10015**, not the first URL found.
 - Probe: `POST /Api?AppId=10013` with empty body → `404 page not found` on GET; with headers + `{}` body → `{"Time":..., "Status":106, "Msg":"Token无效"}`.
 
@@ -21,7 +21,7 @@ Accept: application/json, text/plain, */*
 User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64)
 ```
 
-The hardcoded `Token: <REDACTED> in the binary is a **seed**, not the live token — server rejects it. Real token is fetched by `GetToken` first (captured live: `Token: <REDACTED>
+The hardcoded `Token: ST7UUAN0HTDQAUUVJZBED42LBNBYNK80` in the binary is a **seed**, not the live token — server rejects it. Real token is fetched by `GetToken` first (captured live: `Token: CTWJR8RKTG0SIDTIP1TMEWHXDRFMRBUT`).
 
 ## Request body (hybrid crypto)
 

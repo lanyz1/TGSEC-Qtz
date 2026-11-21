@@ -113,7 +113,7 @@ class AuthenticationProvider:
         self.token_expiry = 0
         self.auth_url = "https://target-api.example.com/api/v1/auth/login"
         self.credentials = {
-            "email": "<EMAIL-REDACTED>",
+            "email": "fuzzer@test.com",
             "password": "FuzzerPass123!"
         }
 

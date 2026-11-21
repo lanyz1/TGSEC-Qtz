@@ -105,7 +105,7 @@ for url, user, encrypted_pw in cursor.fetchall():
     ciphertext = encrypted_pw[15:-16]
     tag = encrypted_pw[-16:]
     cipher = AES.new(master_key, AES.MODE_GCM, nonce=nonce)
-    password = <REDACTED>, tag)
+    password = cipher.decrypt_and_verify(ciphertext, tag)
     print(f"{url}: {user}:{password.decode()}")
 ```
 

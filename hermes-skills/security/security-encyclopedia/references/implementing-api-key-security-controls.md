@@ -216,7 +216,7 @@ def require_api_key(required_scopes=None):
                 # Also check Authorization: Bearer <key>
                 auth_header = request.headers.get("Authorization", "")
                 if auth_header.startswith("Bearer "):
-                    api_key = <REDACTED>
+                    api_key = auth_header[7:]
 
             if not api_key:
                 return jsonify({"error": "missing_api_key"}), 401

@@ -106,7 +106,7 @@ ssh root@<host> "cd /root/.hermes/skills && find . -name SKILL.md -exec md5sum {
 ```
 
 - 远端只需传**卡片文件**，索引让它自己 `arsenal_build.py` 重建（别传 db，路径/版本容易对不上）
-- SSH 连不上先查“是不是同一台多宿主”：`hostname -I` 一次把全部 IP 吐出来。本次目标 203.0.113.149 死活连不上，实为同一台机器的另一网段地址（203.0.113.31:2222），rtt 0.28ms 就是线索——**别因为 22 被 filtered 就判定主机死**
+- SSH 连不上先查“是不是同一台多宿主”：`hostname -I` 一次把全部 IP 吐出来。本次目标 192.0.2.149 死活连不上，实为同一台机器的另一网段地址（192.0.2.31:2222），rtt 0.28ms 就是线索——**别因为 22 被 filtered 就判定主机死**
 - **对齐结论是快照，不是状态**：报「已全等」前当场重跑 md5 差集。两次报数之间别的会话/worker 还在写卡——上一轮报 2,227/2,227 全等，本轮重跑变 2,228 且缺 `host-implant-triage`，旧结论直接作废。交付一律给「卡数 + 缺/多/内容差三行」，别复述上一轮
 - **`git pull` 不代表技能库同步**：仓是 `domains/` 知识库，技能在 `~/.hermes/skills`，两条独立通道；仓齐看 `HEAD == origin/master` + `dirty=0`，库齐看 md5 三行 + 重建后的索引 `total`
 - **拿更新仓库的那几台当跳板 = 违纪**（2026-10-23 主人明令「我给你更新仓库的那3台服务器也不能当跳板机」）：不 `ssh -J` / 不 `ProxyJump` / 不起 SOCKS 与端口转发去连第三台；要连别的机器直连。自查 `grep -nE 'ProxyJump|ProxyCommand' ~/.ssh/config`、`pgrep -af 'autossh|chisel|frpc|ssh -[DLNR]'`
@@ -121,6 +121,22 @@ ssh root@<host> "cd /root/.hermes/skills && find . -name SKILL.md -exec md5sum {
 **常驻预算**（「卡太多调不到」的真病根不在检索、在提示词长度）：`enabled` 张数线性决定体积 —— 实测 986 张 = 76.5KB、560 张 = 43.0KB。改 `skills.disabled` 不用重启网关（`prompt_builder` 的 `cache_key` 含 `tuple(sorted(disabled))`，自动失效）；只有改插件代码 / `plugins.enabled` 才要重启。
 
 详见 `references/fleet-parity-and-absorption-audit.md`、`references/auto-recall-deployment-and-prompt-budget.md`。
+
+### 7.1 单仓对齐（本机 `~/.hermes/skills` ↔ `TGSEC-Qtzuu/hermes-skills`）
+
+「仓库和本地一致了吗」`git status` 答不了——它只报仓内改动，**不报「本机有、仓库没有」**。三段判定缺一不可：
+
+1. **口径按卡名，不按路径**：本机有顶层散卡（`skills/<name>/`）、仓库全分类目录（`hermes-skills/security/<name>/`）。路径比对实测把 557 张报成缺失（卡名口径真值 391）。对齐键 = `SKILL.md` 父目录 basename。
+2. **脱敏方向**：仓库侧已有 14 张被脱敏闸换成 RFC5737 段（`192.0.2.x`/`203.0.113.x`），本机留真值。盲 rsync 覆盖 = 把真 IP 推回仓。判据：diff 的 `-`（仓库）含 RFC5737 且 `+`（本地）同位置是真 IP ⇒ `repo_masked`，**保留仓库版**。
+3. **混合体不能一刀跳过**：`repo_masked` 里可能同时藏着实质新增——实测 `arsenal-closure-ops` 本地 11015B / 仓库 7693B，既含真 IP 又多 20 行内容，按 IP 跳过就永久丢失。判据是「剥掉 IP 行后是否还剩非 IP 行」，剩就走「取本地全文 → 按仓库已有映射换回脱敏 IP → 写仓库」，合并后应只剩 IP 行差异。
+
+**真密钥回显是打码的**：`AKIAS5...CTI4` 看着无害，磁盘上是完整 20 位真 AK。判据只有 `re.search(r'AKIA[0-9A-Z]{16}')` 或信脱敏闸报错，肉眼审查必漏。
+
+**push 成功不信 raw 回读**：private 仓 raw 匿名一律 404，**多个不同文件返回同一 md5 就是 404 的指纹**（不是「内容一致」）。改用 `git ls-remote origin refs/heads/master` 比 ref + `git cat-file -p HEAD:<path> | md5sum` 比内容，双证才算推上去了。
+
+**批量挖矿的 clone 副本不入库**：`gh-2026-batch*/` 每仓自带 `.git`，`git add` 会变成几十个 broken submodule。写 `.gitignore` + 在 domain `README.md` 指向抽取结果文档，副本留盘不入库。
+
+完整判定链、分类脚本骨架、IP 映射合并写法、六步执行顺序：`references/repo-vs-local-parity.md`。
 
 小批量审计（1–5 仓判「有没有吸收点」）、两套语料差值口径、逐仓处置台账：`references/github-skill-repo-absorption.md` §6。
 
@@ -144,6 +160,10 @@ ssh root@<host> "cd /root/.hermes/skills && find . -name SKILL.md -exec md5sum {
 - ❌ 把「要不要清原件/清残留」也当成待办拖着 —— 明确抛给主人一句话
 - ❌ 没问就 `git push`（公开仓 = 对外发布；「保持现状」连撤回也一并禁止）
 - ❌ 把上一轮的「已全等」当现状复述（库一直在长，报数前重跑差集）
+- ❌ 用 `git status` 或路径比对回答「仓库和本地一致了吗」——前者只报仓内改动（不报「本机有、仓库无」），后者层级不同必失真
+- ❌ 把仓库侧的脱敏版本 rsync 覆盖成本地真值——真 IP / 真 AK 直接进仓
+- ❌ 看见脱敏闸报 `AKIA` 就认定「那只是示例 key」——磁盘上可能是 20 位真 key，回显打码骗肉眼
+- ❌ 拿多个文件「同一个 md5」当内容一致——那是 private 仓 raw 404 的指纹
 - ❌ 认为「卡片同步完 = 自动调用生效」——缺插件层就是死通道，四要件要逐项验
 - ❌ 改完 `skills.disabled` 就去重启网关（cache_key 已含 disabled；本机重启等于杀自己这次会话）
 - ❌ `tail` 构建日志 / 写提交长消息时不避开 `gateway` 等敏感词（守卫扫内容，`exit 1` 且无 shell 报错就是它）

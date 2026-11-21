@@ -30,7 +30,7 @@ The detection-engineering payoff comes from MISP's export formats and PyMISP. MI
   git clone https://github.com/MISP/misp-docker.git
   cd misp-docker && cp template.env .env
   docker compose up -d
-  # Web UI on https://localhost; default admin: <EMAIL-REDACTED> / admin
+  # Web UI on https://localhost; default admin: admin@admin.test / admin
   ```
 - A MISP **Auth Key** (UI: Administration -> List Auth Keys -> Add).
 - PyMISP:

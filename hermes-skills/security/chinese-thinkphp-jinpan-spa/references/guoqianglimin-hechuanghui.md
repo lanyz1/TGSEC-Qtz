@@ -26,7 +26,7 @@ Loot：`/root/zhsjgabhs.top_pentest/`（`loot/HANDOFF.md` `STATUS.json` `USERS_P
 6. **虚拟盘 pay/casting** — 非印钞。
 7. **列表 IDOR** — fund/account/subscribe/id_card/personal 按 token 隔离。
 8. **team_distribution** — 仅本线下线完整 mobile（A 邀 B 可复现）；≠ 全站 dump。
-9. **ranking** — 脱敏号；**login lock oracle** — `<PHONE-REDACTED>`/`<PHONE-REDACTED>`/`<PHONE-REDACTED>`/`<PHONE-REDACTED>`。
+9. **ranking** — 脱敏号；**login lock oracle** — `13800138000`/`18888888888`/`19999999999`/`13999999999`。
 10. **transfer_out/in** — 无 `__token__`→参数缺失；有→「提交太频繁」；未形成稳定跨用户资金窃取。
 
 ## 已验证（上传 / Admin / 源站）
@@ -42,7 +42,7 @@ Loot：`/root/zhsjgabhs.top_pentest/`（`loot/HANDOFF.md` `STATUS.json` `USERS_P
 
 | 步 | 结果 |
 |----|------|
-| 源站 | `103.199.102.141` Host=`www.ytfg78c54x.top`；webroot=`/www/wwwroot/4e86r.top` |
+| 源站 | `203.0.113.141` Host=`www.ytfg78c54x.top`；webroot=`/www/wwwroot/4e86r.top` |
 | 装机链 | rogue MySQL + 合法 PHP `database.php`（坏数组会假成功） |
 | www shell | `/xchk.php`、`/upload/default/sh.php?k=z9` |
 | DF 绕过 | `/tmp/php-cgi-72.sock` **0666** → FCGI `sendmail_path=脚本` + `mail()` → www RCE |
@@ -50,7 +50,7 @@ Loot：`/root/zhsjgabhs.top_pentest/`（`loot/HANDOFF.md` `STATUS.json` `USERS_P
 | 全量用户 | `cloud_times_api_user` **191952** → `loot/db/users_full.csv` |
 | password2 | 源码硬编码；源站 `yr2xTc7Fs` ≠ 兄弟站；CDN/源站可分叉 |
 | 宝塔 | path `/f75da4d9` port `41465`；`default.pl`=字面 `********`；`a_pass`=`VEqELv5bbdapGHgU`；`database.db` 含 `BT-0x:`；41465 进程在听但 nginx 可 404 |
-| 注册回写 | 例 `<PHONE-REDACTED>` / id=`0000244317` / parent=1000 已入库（`888888` 线） |
+| 注册回写 | 例 `19901575353` / id=`0000244317` / parent=1000 已入库（`888888` 线） |
 | 同机 | `admin.zzhsbgct1726.top` 等共用业务库；宝塔另有库条目 `12311111` |
 
 Loot：`/root/zhsjgabhs.top_pentest/`（`HANDOFF.md`、`loot/db/`、`loot/privesc/`、`scripts/pwnkit_berdav_exact.sh`）

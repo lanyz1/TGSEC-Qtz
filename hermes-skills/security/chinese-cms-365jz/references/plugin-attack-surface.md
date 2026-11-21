@@ -60,7 +60,7 @@ POST /index.php?act=plugins&identifier=comment&mod=post
 username/email/msg/aid/rate(须带非空 Referer)
 ```
 - aid=is_numeric; **msg**=addslashes+TrimMsg+Html 路径; **username**=HtmlReplace 截断; **email**=filter_var。
-- filter_var 随 PHP 版本: 8.1.31 接受 `te'<EMAIL-REDACTED>`(单引号在 local-part)→ scjzgc 可注;monroe/588 常直接 `邮箱填写错误`。
+- filter_var 随 PHP 版本: 8.1.31 接受 `te'st@x.com`(单引号在 local-part)→ scjzgc 可注;monroe/588 常直接 `邮箱填写错误`。
 - **rate 源码无过滤**，进 INSERT: `…,'$rate','comment',…`。但请求层 `_loadMQ`/**addslashes 仍作用于 POST 值** → `5' or extractvalue…` 入库后变字面/成功 JSON，**无 XPATH 回显**（588/monroe 2026-09-22 复测全 success）。GBK `%bf%27` 同失败。
 - XFF→GetIP 拼 `ip='$ip'`：仅当 `config_feedback_time` 非空才走「按 IP 查上次评论」SELECT；空则 XFF 注入不触发。
 - 验证评论是否入库要看动态文章页，静态 redirect 不渲染。

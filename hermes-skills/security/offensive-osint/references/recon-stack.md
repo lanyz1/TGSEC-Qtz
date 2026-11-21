@@ -145,16 +145,16 @@ ffuf -u "https://target.example/FUZZ" -w raft-large-words.txt -mc 200,301,403 -t
 # Cymru bulk WHOIS (fastest; no rate-limit issues; no key required)
 echo -e "begin\nverbose\n8.8.8.8\n1.1.1.1\nend" | nc whois.cymru.com 43
 # Or one-shot:
-whois -h whois.cymru.com " -v 8.8.8.8"
+whois -h whois.cymru.com " -v 198.51.100.8"
 
 # RIPEstat (free; CORS-friendly; ~1 req/sec polite limit)
-curl -sk "https://stat.ripe.net/data/network-info/data.json?resource=8.8.8.8" | jq '.data'
+curl -sk "https://stat.ripe.net/data/network-info/data.json?resource=198.51.100.8" | jq '.data'
 
 # bgp.tools per-IP API (free; light rate-limit; requires UA)
-curl -sk -A "osint-recon/1.0 (<EMAIL-REDACTED>)" "https://bgp.tools/api/ip/8.8.8.8" | jq .
+curl -sk -A "osint-recon/1.0 (contact@example.com)" "https://bgp.tools/api/ip/198.51.100.8" | jq .
 
 # IPinfo Lite (free 50k req/month with free key)
-curl -sk "https://ipinfo.io/8.8.8.8?token=<key>" | jq .
+curl -sk "https://ipinfo.io/198.51.100.8?token=<key>" | jq .
 ```
 
 **Watch out:**

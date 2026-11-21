@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/re-kernel/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/re-kernel/SKILL.md on 2026-10-21 -->
+
 ---
 name: re-kernel
 description: >
@@ -19,6 +21,9 @@ description: >
   English triggers: kernel module, driver reversing, LKM, kext, rootkit, GKI, seL4, capability system, capDL, Fuchsia, Zircon, handle, driver framework, FIDL, FreeBSD, KLD, SYSINIT, linker set, illumos, Solaris, DDI, dev_ops, cb_ops, OpenBSD, KARL, autoconf, pledge, NetBSD, kmod, Genode, session, quota, MINIX, reincarnation server, grant, 9P, Plan 9, namespace, HelenOS, fibril, DDF, Redox, scheme, Haiku, device node, z/OS, TCB, SRB, cross-memory, IBM i, single-level storage, OpenVMS, AST, QIO, unikernel, Unikraft, MirageOS.
 capabilities: [kernel-analysis]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/re-kernel`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-kernel/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-kernel`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-kernel/…')`，不要相对 `references/legacy/` 解析。
 
@@ -179,3 +184,16 @@ capabilities: [kernel-analysis]
 - **hook 手法只盯着老几样**：现代落点包括 operation 结构、ftrace、kprobes、inline text——"syscall table 没被 hook"不等于内核干净
 - **内核态操作没有隔离**：加载/触发内核代码可能直接宕机（Windows 蓝屏）；一切在调试 VM + 快照内做（[[re-sandbox]] 最高原则）
 - 各平台特有的坑见对应分支（[[windows-kernel]] / [[linux-kernel]] / [[macos-kernel]] / [[android-kernel]]）
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [平台差异（不是同义替换）](references/split-01-section.md)
+- [失败模式决策表（本技能的主入口）](references/split-02-section.md)
+- [操作步骤（跨平台通用主线）](references/split-03-section.md)
+- [平台分支（references）](references/split-04-references.md)
+- [何时使用 / 何时不用](references/split-05-section.md)
+- [工具准备（按平台，细节见各分支）](references/split-06-section.md)
+- [跨域联合](references/split-07-section.md)
+- [常见坑与陷阱（跨平台共性）](references/split-08-section.md)

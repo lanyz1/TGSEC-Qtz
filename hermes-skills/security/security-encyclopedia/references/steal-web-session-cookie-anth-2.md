@@ -666,20 +666,20 @@ Credential Stuffing:       1
 Behavioral Anomalies:      47
 
 HIGH-RISK ACCOUNTS
-[CRITICAL] <EMAIL-REDACTED>     Score: 92
+[CRITICAL] j.smith@corp.com     Score: 92
   - Impossible travel: Chicago -> Moscow (7,876 km in 0.5h)
   - Password spray target followed by successful login
   - New device and browser fingerprint
   - Off-hours access to SharePoint and email
   Action: Account suspended, SOC investigation initiated
 
-[HIGH] <EMAIL-REDACTED>       Score: 67
+[HIGH] m.johnson@corp.com       Score: 67
   - Login from new country (Brazil)
   - New source IP not matching VPN ranges
   - Access to HR application outside normal pattern
   Action: MFA re-enrollment required, manager notified
 
-[MEDIUM] <EMAIL-REDACTED>    Score: 38
+[MEDIUM] a.williams@corp.com    Score: 38
   - Weekend login at 03:00 UTC
   - New device (Linux, typically Windows user)
   Action: Step-up authentication applied
@@ -689,7 +689,7 @@ Password Spray Campaign #1:
   Source:            185.220.101.x/24 (Tor exit node)
   Targeted Users:    247
   Success Rate:      0.8% (2 accounts compromised)
-  Compromised:       <EMAIL-REDACTED>, <EMAIL-REDACTED>
+  Compromised:       j.smith@corp.com, r.davis@corp.com
   Duration:          45 minutes
   Pattern:           2 attempts per user, 3-second interval
 ```

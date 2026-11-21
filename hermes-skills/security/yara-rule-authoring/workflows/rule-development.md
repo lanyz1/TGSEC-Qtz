@@ -185,7 +185,7 @@ rule {CATEGORY}_{PLATFORM}_{FAMILY}_{VARIANT}_{DATE}
 {
     meta:
         description = "Detects {WHAT} via {HOW}"
-        author = "Your Name <<EMAIL-REDACTED>>"
+        author = "Your Name <email@example.com>"
         reference = "{URL to analysis or report}"
         date = "{YYYY-MM-DD}"
         modified = "{YYYY-MM-DD}"

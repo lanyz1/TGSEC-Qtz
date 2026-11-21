@@ -114,7 +114,7 @@ Identify the technologies, frameworks, and services used by the target:
 **Approach**:
 1. Enumerate 147 subdomains via Amass and crt.sh, including staging.techcorp.io, jenkins.techcorp.io, and vpn.techcorp.io
 2. Shodan reveals a forgotten Elasticsearch instance on port 9200 with no authentication exposed to the internet
-3. theHarvester collects 89 employee email addresses, revealing the format <EMAIL-REDACTED>
+3. theHarvester collects 89 employee email addresses, revealing the format first.last@techcorp.io
 4. GitHub search discovers a former developer's public repository containing a `.env` file with AWS access keys
 5. LinkedIn analysis reveals the company uses Okta for SSO, Jira for project management, and AWS for hosting
 6. Google dorking finds a directory listing on docs.techcorp.io exposing internal architecture diagrams

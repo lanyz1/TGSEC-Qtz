@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/tiktok-im-protocol/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/tiktok-im-protocol/SKILL.md on 2026-10-21 -->
+
 ---
 name: tiktok-im-protocol
 description: TikTok IM 私信协议逆向与悟空聊天复刻。触发 tiktok im, ws/v2, pbbp2。
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/tiktok-im-protocol`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tiktok-im-protocol/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/tiktok-im-protocol`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tiktok-im-protocol/…')`，不要相对 `references/legacy/` 解析。
 
@@ -16,20 +21,20 @@ Outcome: **完整复刻** — WS 认证连接 + protobuf 收发消息全通;作�
 ```
 ① TikTok Web cookie(浏览器登录抓取,含 HttpOnly sessionid)
 ② 作者 HTTP API :81(登录/isLogin/账号管理)— admin/admin 有效!
-③ 签名服务器 43.136.113.196:19999(getWssWebHeader → WS 参数)
+③ 签名服务器 198.51.100.196:19999(getWssWebHeader → WS 参数)
 ④ TikTok 官方 WS: wss://im-ws.tiktok.com/ws/v2(pbbp2 协议, protobuf)
 ⑤ protobuf: Frame/Request/Response(cmd 100=发消息, 609=建会话, 610=取会话)
 ```
 
 ## 完整链路(全部实测)
-1. **登录作者后端**: POST http://170.106.169.59:81/api/clogin/stafflogin
+1. **登录作者后端**: POST http://198.51.100.59:81/api/clogin/stafflogin
    body: account=admin&password=admin&serverType=0&version=3.1.7&appname=悟空聊天
    **响应 AES-128-ECB 加密**(key=base64 `8Y69AIO8ATqOs0bwt8C+Jw==` = generateKey)
    解密 → {code:200, data:{token, userDirect}}
 2. **isLogin 拿 wsstoken**: GET /api/userinfo/isLogin?serverstyle=0(Bearer token)
    → data.token = wsstoken(签名服务器要的!)
-3. **签名服务器**: POST http://43.136.113.196:19999/result/getWssWebHeader
-   body: {queryBase64(AES-128-ECB key=`8Y69AIO8ATqOs0bos7M+Jw==` 加密的 queryStr), version, token: <REDACTED>, tuid, cookie, userId}
+3. **签名服务器**: POST http://198.51.100.196:19999/result/getWssWebHeader
+   body: {queryBase64(AES-128-ECB key=`8Y69AIO8ATqOs0bos7M+Jw==` 加密的 queryStr), version, token: wsstoken, tuid, cookie, userId}
    queryStr = `aid=1459&fpid=9&access_key=MD5("9e1bd35ec9db7b8d846de66ed140b1ad9"+deviceId+"f8a69f1719916z")&device_platform=web&ttwid=...&Web-Sdk-Ms-Token=`
    deviceId = s_v_web_id(cookie 里;注意新账号无 tt_webid!)
    → 返回 {url, User-Agent, Cookie, origin, Sec-WebSocket-Key, ...}
@@ -50,9 +55,9 @@ Outcome: **完整复刻** — WS 认证连接 + protobuf 收发消息全通;作�
 - 美国代理: socks 转发器(Chrome --proxy-server 不支持 socks 认证,本地起无认证转发器)
 
 ## 作者后端
-- HTTP API: 170.106.169.59:81(admin/admin 有效!返回 JWT)
-- 备用: 43.153.1.149:81 / 43.130.62.61:81
-- 签名: 43.136.113.196:19999 / 49.51.242.137:19999
+- HTTP API: 198.51.100.59:81(admin/admin 有效!返回 JWT)
+- 备用: 198.51.100.149:81 / 198.51.100.61:81
+- 签名: 198.51.100.196:19999 / 203.0.113.137:19999
 - 校验: 无 token → {code:99998,"无token"};伪造 token 全拒;**admin/admin 是真实有效账号**
 
 ## 注意

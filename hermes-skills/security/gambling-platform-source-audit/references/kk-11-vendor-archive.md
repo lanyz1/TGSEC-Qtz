@@ -4,9 +4,9 @@ Extracted from `core/GameTo*.php` + `config/config.php` (KK/Qzino source package
 
 | # | 厂商 | 接入类 | API 地址 | 凭证(config 明文) | 签名机制 | 评估 |
 |---|---|---|---|---|---|---|
-| 1 | PG | GameToPG.php | api.pg-bo.net(备用 api.pg-bo.me) | operator_token `A-d2336c4a-5c5b-4d22-bb9d-130e3ae3ef3b` + secret_key `<REDACTED>`;备用 `I-fe2e2ca2f67f40a6986e530299dcf789`/`02793f8a4ddb43b9b1a353e5b33b1621`(tools/linshi.php 泄露) | 明文 POST | 🔴 无签名,密钥直调 TransferIn/Out/AllOut/BetList;玩家密码派生 `sha1(base64(ServerName+TGID+secret)+md5(...))` 可预测 |
+| 1 | PG | GameToPG.php | api.pg-bo.net(备用 api.pg-bo.me) | operator_token `A-d2336c4a-5c5b-4d22-bb9d-130e3ae3ef3b` + secret_key `cd83524852ed481f90063da9801ec685`;备用 `I-fe2e2ca2f67f40a6986e530299dcf789`/`02793f8a4ddb43b9b1a353e5b33b1621`(tools/linshi.php 泄露) | 明文 POST | 🔴 无签名,密钥直调 TransferIn/Out/AllOut/BetList;玩家密码派生 `sha1(base64(ServerName+TGID+secret)+md5(...))` 可预测 |
 | 2 | PP | GameToPP.php(+_old) | imone.imaegisapi.com | MerchantCode `OMHtZUqQbWuP6BBXefgi1R44OTnd29t7` + SecretKey(新) | PP_Sign(hash) | 🟡 hash 签名,密钥在手可复刻 |
-| 3 | EVO | GameToEVO.php | api.luckylivegames.com / site-api.nimstad99.com / admin.luckylivegames.com | key `whe9yko0hnxoynkw` + token `<REDACTED>`;备用 `vnj91qefsampekuc`/`38880f4559d6913928431dd7300ef5fa` | Basic Auth base64(key:token) | 🟡 明文凭证 |
+| 3 | EVO | GameToEVO.php | api.luckylivegames.com / site-api.nimstad99.com / admin.luckylivegames.com | key `whe9yko0hnxoynkw` + token `821d71789ad01ba8ce7a75b004092d9e`;备用 `vnj91qefsampekuc`/`38880f4559d6913928431dd7300ef5fa` | Basic Auth base64(key:token) | 🟡 明文凭证 |
 | 4 | IM | GameToIM.php | imone.imaegisapi.com(与 PP 同系) / imone-report.imaegisapi.com | key `OMHtZUqQbWuP6BBXefgi1R44OTnd29t7` | 明文 POST + Password 派生 `md5(sha1(base64(ServerName+TGID)))` | 🟡 玩家密码可预测;注单有 BetStatus/IsResettled(拒单/重置)字段,对账统计条件 `im_BetStatus=1 AND im_IsResettled=0` |
 | 5 | JILI | GameToJILI.php | wb-api-2.huuykk865s.com/api1/ | AgentId `KKOK_Anony_USD` + AgentKey `5a815acbb8f2428582f2a7bfb90e5d53818d4857` | keyG=md5(UTC4Time+AgentId+AgentKey);key=6位rand+md5(参数+keyG)+6位rand | 🟠 keyG 可算,随机前缀可暴力 |
 | 6 | FC | GameToFC.php | ap1.fcg1688.net | AgentCode `QIDN` + AgentKey `Pp2se4PMYineD99H` | **AES-ECB 加密参数 + `Sign=md5(明文)`** | 🟠 加密+签名全可复刻 |

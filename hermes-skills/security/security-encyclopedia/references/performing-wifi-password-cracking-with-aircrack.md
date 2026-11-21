@@ -169,7 +169,7 @@ Channel: 6
 
 Handshake Capture: Successful (Method: Client deauthentication)
 Cracking Result: PASSWORD FOUND
-Password: <REDACTED> securely]
+Password: [documented securely]
 Time to Crack: 3 minutes 47 seconds (rockyou.txt, hashcat GPU)
 
 Recommendation: Change to a passphrase of 15+ characters with mixed case,
@@ -240,12 +240,12 @@ sha256sum handshake_capture-01.cap > evidence_hashes.txt
 ### Findings
 
 **Finding 1: Weak Guest-WiFi Password (High)**
-- Password: "<REDACTED>" (cracked via dictionary in 47 seconds)
+- Password: "Welcome2024!" (cracked via dictionary in 47 seconds)
 - Present in rockyou.txt top 100,000 entries
 - Shared among all visitors with no rotation policy
 
 **Finding 2: Trivial IoT-WiFi Password (Critical)**
-- Password: "<REDACTED>" (cracked in 12 seconds)
+- Password: "iot12345" (cracked in 12 seconds)
 - Default-pattern password providing access to IoT device network
 - No network segmentation between IoT-WiFi and corporate resources
 

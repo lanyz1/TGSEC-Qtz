@@ -89,7 +89,7 @@ Every rule MUST have:
 ```yara
 meta:
     description = "Detects X malware via Y unique feature"
-    author = "Your Name <<EMAIL-REDACTED>>"  // OR "@twitter_handle"
+    author = "Your Name <email@example.com>"  // OR "@twitter_handle"
     reference = "https://analysis-report-url.com"
     date = "2025-01-29"
 ```

@@ -5,18 +5,18 @@
 # 依赖: asar_extracted/dist-electron/proto/im_proto.js + asar_extracted/node_modules(ws, socks-proxy-agent)
 
 # 前置: 登录作者后端拿 token
-POST http://170.106.169.59:81/api/clogin/stafflogin
+POST http://198.51.100.59:81/api/clogin/stafflogin
 Content-Type: application/x-www-form-urlencoded
 account=admin&password=admin&serverType=0&version=3.1.7&appname=悟空聊天
 # 响应 AES-128-ECB 解密(key: 8Y69AIO8ATqOs0bwt8C+Jw==) -> {code:200, data:{token}}
 
 # isLogin 拿 wsstoken
-GET http://170.106.169.59:81/api/userinfo/isLogin?serverstyle=0
+GET http://198.51.100.59:81/api/userinfo/isLogin?serverstyle=0
 Authorization: Bearer <token>
-# -> data.token = <REDACTED>
+# -> data.token = wsstoken
 
 # 签名服务器拿 WS 参数
-POST http://43.136.113.196:19999/result/getWssWebHeader
+POST http://198.51.100.196:19999/result/getWssWebHeader
 {
   "queryBase64": AES-128-ECB(key 8Y69AIO8ATqOs0bos7M+Jw==).encrypt(queryStr),
   "version": "3.1.7",

@@ -19,8 +19,8 @@
 | 11 | Response manipulation | Change `{"status":"fail"}` to `{"status":"success"}` in proxy |
 | 12 | Verification code in response | SMS/email code returned in API response |
 | 13 | Parallel session reset | Start reset for A, complete with B's session |
-| 14 | Email/phone parameter pollution | `email=<EMAIL-REDACTED>&email=<EMAIL-REDACTED>` |
-| 15 | Unicode normalization | `<EMAIL-REDACTED>` vs `<EMAIL-REDACTED>` vs Unicode confusables |
+| 14 | Email/phone parameter pollution | `email=victim@x.com&email=attacker@x.com` |
+| 15 | Unicode normalization | `admin@target.com` vs `ADMIN@target.com` vs Unicode confusables |
 | 16 | SQL injection in reset | Email field injectable in reset query |
 | 17 | IDOR on reset endpoint | Change user ID in reset confirmation request |
 | 18 | Cross-protocol reset | Mobile API doesn't validate same token as web |
@@ -51,8 +51,8 @@
 | 14 | Code not bound to phone/email | Use code sent to phone A on account B |
 | 15 | Code doesn't expire | Old codes remain valid |
 | 16 | Null byte in phone number | `+1234567890%00` bypasses dedup but delivers to same number |
-| 17 | Case sensitivity | Email: `<EMAIL-REDACTED>` vs `<EMAIL-REDACTED>` |
-| 18 | Space/encoding in identifier | `<EMAIL-REDACTED>` vs `<EMAIL-REDACTED> ` (trailing space) |
+| 17 | Case sensitivity | Email: `Admin@X.com` vs `admin@x.com` |
+| 18 | Space/encoding in identifier | `user@x.com` vs `user@x.com ` (trailing space) |
 | 19 | Concurrent requests | Race condition: send verify before captcha loads |
 | 20 | Third-party captcha bypass | Misconfigured reCAPTCHA site key allows any domain |
 

@@ -42,7 +42,7 @@
 **检测方法:**
 ```http
 POST /sendSmsCode HTTP/1.1
-phone=<PHONE-REDACTED>
+phone=13888888888
 
 # 检查响应:
 {"code":0,"data":{"verifyCode":"123456"}}  ← 泄露点

@@ -64,7 +64,7 @@
 ## 10. 操作备忘
 - 生产 .next 实际在 `/www/tiktok/.next-build`(不是 .next); BUILD_ID 时间戳验证部署版本。
 - 验证部署产物: `grep -rl "中文原文" /www/tiktok/.next-build/server/chunks/*.js`(中文/键名在压缩产物里保留)。
-- 卖家登录 API: `/api/auth/login` body 须带 `"role":"seller"`(默认 buyer 报"请从商户端登录")。管理端 <EMAIL-REDACTED> 生产密码未知(种子 401, 勿试)。
-- QA 卖家: <EMAIL-REDACTED> / QaTest!2026, 店=EchoSaila(99 校验单)。
-- 4 校验店店主: Livvy Home=<EMAIL-REDACTED>(173) / FlyGlobal=<EMAIL-REDACTED>(420) / EchoSaila=qa-seller-1(99) / Nestwell Home=<EMAIL-REDACTED>(1)。
+- 卖家登录 API: `/api/auth/login` body 须带 `"role":"seller"`(默认 buyer 报"请从商户端登录")。管理端 root.admin@globalmart.test 生产密码未知(种子 401, 勿试)。
+- QA 卖家: qa-seller-1@qavlixor.test / QaTest!2026, 店=EchoSaila(99 校验单)。
+- 4 校验店店主: Livvy Home=3125748770@qq.com(173) / FlyGlobal=1595535079@qq.com(420) / EchoSaila=qa-seller-1(99) / Nestwell Home=nestwell@qavlixor.com(1)。
 - KPI "昨天"= 独立单日窗口(today0-1d → today0, 环比前天), RangeKey="today"|"yesterday"|7|14|30; 折线图不支持单日, 昨天时图表显示近 7 天。KPI 5 个日期筛选按钮翻译键 `seller.dashboard.range{Today,Yesterday,7,14,30}` ×6 语言(data-i18n 挂按钮)。

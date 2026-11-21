@@ -71,7 +71,7 @@ import requests
 
 fake_ocr_result = {
     "name": "张三",
-    "id_number": "<IDCARD-REDACTED>",
+    "id_number": "11010119900101003X",
     "gender": "男",
     "nation": "汉",
     "birth": "1990-01-01",

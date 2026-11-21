@@ -29,7 +29,7 @@
 # 用途: 查询江西省学籍信息，验证身份真实性
 
 # 基本查询
-curl "http://hpmod.xin/api/sgk/江西学籍.php?msg=<IDCARD-REDACTED>"
+curl "http://hpmod.xin/api/sgk/江西学籍.php?msg=11010119900101003X"
 
 # 批量查询（配合身份证号生成器）
 for id in $(cat id_list.txt); do
@@ -80,8 +80,8 @@ done
 # 用途: 获取IP地址的地理位置信息
 
 # 基本查询
-curl "http://hpmod.xin/api/sgk/ip定位.php?ip=8.8.8.8"
-curl "http://hpmod.xin/api/sgk/ip定位.php?ip=114.114.114.114"
+curl "http://hpmod.xin/api/sgk/ip定位.php?ip=198.51.100.8"
+curl "http://hpmod.xin/api/sgk/ip定位.php?ip=203.0.113.114"
 
 # 批量查询
 for ip in $(cat ip_list.txt); do
@@ -105,7 +105,7 @@ done
 # 用途: 模糊查询与姓名+身份证关联的常用号码（手机号等）
 
 # 基本查询
-curl "http://hpmod.xin/api/sgk/国政模糊常用号.php?name=张三&sfz=<IDCARD-REDACTED>"
+curl "http://hpmod.xin/api/sgk/国政模糊常用号.php?name=张三&sfz=11010119900101003X"
 
 # 批量查询
 while IFS= read -r line; do
@@ -132,7 +132,7 @@ done < name_id_pairs.txt
 # 用途: 验证姓名+身份证号二要素是否匹配（权威数据源）
 
 # 基本查询
-curl "http://hpmod.xin/api/sgk/单次二要素.php?xm=张三&sfz=<IDCARD-REDACTED>"
+curl "http://hpmod.xin/api/sgk/单次二要素.php?xm=张三&sfz=11010119900101003X"
 
 # 批量验证
 while IFS= read -r line; do
@@ -159,9 +159,9 @@ done < test_identities.txt
 # 用途: 综合信息查询，涵盖多种数据源
 
 # 基本查询
-curl "http://ysjk.6kai.cc/zh2.php?cx=<IDCARD-REDACTED>"
+curl "http://ysjk.6kai.cc/zh2.php?cx=11010119900101003X"
 curl "http://ysjk.6kai.cc/zh2.php?cx=张三"
-curl "http://ysjk.6kai.cc/zh2.php?cx=<PHONE-REDACTED>"
+curl "http://ysjk.6kai.cc/zh2.php?cx=13800138000"
 
 # 批量查询
 for query in $(cat query_list.txt); do
@@ -404,16 +404,16 @@ if __name__ == "__main__":
     # 单身份链式查询
     result = chain.full_identity_chain(
         name="张三",
-        id_card="<IDCARD-REDACTED>",
-        ip="114.114.114.114"
+        id_card="11010119900101003X",
+        ip="203.0.113.114"
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
     
     # 批量身份验证
     identities = [
-        {"name": "张三", "id_card": "<IDCARD-REDACTED>"},
-        {"name": "李四", "id_card": "<IDCARD-REDACTED>"},
-        {"name": "王五", "id_card": "<IDCARD-REDACTED>"},
+        {"name": "张三", "id_card": "11010119900101003X"},
+        {"name": "李四", "id_card": "11010119900101004X"},
+        {"name": "王五", "id_card": "11010119900101005X"},
     ]
     batch_results = chain.batch_identity_validation(identities)
 ```

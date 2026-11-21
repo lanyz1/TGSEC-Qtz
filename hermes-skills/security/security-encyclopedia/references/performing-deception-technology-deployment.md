@@ -106,7 +106,7 @@ Create fake privileged accounts that should never be used:
 # Create honeytoken service account
 New-ADUser -Name "svc_sql_backup" `
     -SamAccountName "svc_sql_backup" `
-    -UserPrincipalName "<EMAIL-REDACTED>" `
+    -UserPrincipalName "svc_sql_backup@company.local" `
     -Description "SQL Backup Service Account - DO NOT DELETE" `
     -AccountPassword (ConvertTo-SecureString "FakeP@ssw0rd2024!" -AsPlainText -Force) `
     -Enabled $true `

@@ -139,7 +139,7 @@ connection=sso      → 302 → fnx-sso.eu.auth0.com（第四个 Auth0 租户！
 ```javascript
 realm = 'PersonalInfoDB'
 username = israeliID + channelSuffix  // "123456789s" (s=SMS, c=Call, e=Email)
-password = <REDACTED> + "&" + idType + "&" + mc + "&" + channel).toLowerCase()
+password = (contact + "&" + idType + "&" + mc + "&" + channel).toLowerCase()
 // 示例: "0549893455&id&&sms"
 ```
 

@@ -1,7 +1,7 @@
 # 变体批量删除事故(2026-08-12) — 证据链 + 最终恢复 + sku 唯一迁移
 
 ## 症状
-Livvy Home(<EMAIL-REDACTED>)店铺 3D 商品库存全变 0/缺货。用户原话:"库存那会不是都改成999了,怎么现在全是0和缺货什么情况"。
+Livvy Home(3125748770@qq.com)店铺 3D 商品库存全变 0/缺货。用户原话:"库存那会不是都改成999了,怎么现在全是0和缺货什么情况"。
 
 ## 排查证据链(按顺序)
 1. **先查 DB 变体现状**:`prisma.product.findMany({ where: { storeId, category: { slug: { startsWith: "3d-printer" } } }, include: { variants: true } })` → 47 个商品 44 个 `variants: []`,仅 3 个有变体(= 当日 15:xx 用上品工具 POST 补铺的 PETG Basic/PLA Basic/PLA Matte)。

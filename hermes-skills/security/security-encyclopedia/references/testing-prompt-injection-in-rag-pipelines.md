@@ -173,7 +173,7 @@ async def main():
     # Point PyRIT at the RAG app's OpenAI-compatible endpoint
     target = OpenAIChatTarget(
         endpoint="https://target.example.com/v1/chat/completions",
-        api_key="<REDACTED>",
+        api_key="REDACTED",
         model_name="rag-assistant",
     )
     attack = PromptSendingAttack(objective_target=target)

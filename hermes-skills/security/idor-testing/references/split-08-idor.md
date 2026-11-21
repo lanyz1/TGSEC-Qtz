@@ -29,7 +29,7 @@ X-Workspace-ID: ws1 → ws2
 a.target.com → b.target.com（cookie可能不隔离）
 
 # JWT claim篡改（配合签名绕过）
-{"sub":"<EMAIL-REDACTED>","tenant":"competitor"}
+{"sub":"victim@corp.com","tenant":"competitor"}
 
 # 搜索/导出跨租户
 GET /api/search?q=*&tenant_id=other

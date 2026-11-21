@@ -8,6 +8,7 @@ description: >-
 
 > 归档卡：原目录 `/root/.hermes/skills/security/open-redirect`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/open-redirect/…')`，不要相对 `references/legacy/` 解析。
 
+
 # SKILL: Open Redirect — Expert Attack Playbook
 
 > **AI LOAD INSTRUCTION**: Open redirect techniques. Covers parameter-based redirects, JavaScript sinks, filter bypass, and chaining with phishing, CSRF Referer bypass, OAuth token theft, and SSRF. Often underrated but critical for phishing and as a building block in multi-step exploit chains.

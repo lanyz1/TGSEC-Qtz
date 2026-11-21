@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/hunt-session/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/hunt-session/SKILL.md on 2026-10-21 -->
+
 ---
 name: hunt-session
 description: "Hunt Session Management vulnerabilities — session fixation (no regeneration on login), insufficient invalidation on logout / password-change / email-change, predictable or low-entropy session IDs, JWT-as-session with no exp/revocation, refresh-token rotation/reuse-detection gaps, OAuth/SSO session linkage, device-bound-session (DBSC) downgrade, and cookie attribute issues (Secure/HttpOnly/SameSite/__Host-). Validate with TWO real sessions (attacker A + victim B), body-diff every 200, and OOB confirmation for theft chains. Medium to Critical (fixation→admin hijack, no-invalidation→persistent ATO)."
@@ -9,6 +11,9 @@ license: MIT
 category: redteam
 tags: [session, hunt, redteam]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/hunt-session`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-session/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-session`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-session/…')`，不要相对 `references/legacy/` 解析。
 
@@ -307,3 +312,11 @@ All 3 tests verify the skill is properly structured and ready for use.
 - **Session ID in URL** — `?sessionid=xxx` leaks via Referer header. Demonstrate Referer leakage to a third-party domain.
 - **Missing HttpOnly without XSS** — HttpOnly missing is a defense-in-depth issue, not a vulnerability without demonstrated XSS.
 - **Session timeout too long** — long session timeout is a policy issue, not a bug (unless combined with physical access or shared device scenario).
+
+## 壳层新增（2026-11-21 同步）
+
+  -d "username=attacker@example.com&password=CorrectHorse1" -o /dev/null
+  -d '{"email":"attacker@example.com","password":"CorrectHorse1"}' -o /dev/null
+  -d '{"email":"victim@example.com","password":"OldPass!1"}' -o /dev/null
+  -d '{"email":"victim@example.com","password":"OldPass!1"}' -o /dev/null
+  -d '{"email":"victim@example.com","password":"OldPass!1"}' | jq -r '.refresh_token')

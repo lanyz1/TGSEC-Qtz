@@ -15,7 +15,7 @@ Use these when chaining open redirect into OAuth code theft:
 | Double URL encoding | `%252F%252F` | Decodes to `//` after double decode |
 | Backslash | `https://target.com\@evil.com` | Some parsers normalize `\` to `/` |
 | Missing protocol | `//evil.com` | Protocol-relative |
-| @-trick | `https://<EMAIL-REDACTED>` | target.com becomes username |
+| @-trick | `https://target.com@evil.com` | target.com becomes username |
 | Protocol-relative | `///evil.com` | Triple slash |
 | Tab/newline injection | `//evil%[EXAMPLE_DOMAIN]` | Whitespace in hostname |
 | Fragment trick | `https://evil.com#target.com` | Fragment misleads validation |

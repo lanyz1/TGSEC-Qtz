@@ -174,7 +174,7 @@ from Cryptodome.Cipher import AES
 def decrypt_with_derived_key(s_bytes, wrapped_nonce, ciphertext, aes_nonce, tag, nonce_len=16):
     secret_hash = hashlib.sha256(s_bytes).digest()
     session_nonce = bytes(a ^ b for a, b in zip(wrapped_nonce, secret_hash[:nonce_len]))
-    aes_key = <REDACTED> + session_nonce).digest()
+    aes_key = hashlib.sha256(s_bytes + session_nonce).digest()
     cipher = AES.new(aes_key, AES.MODE_GCM, nonce=aes_nonce)
     return cipher.decrypt_and_verify(ciphertext, tag)
 ```

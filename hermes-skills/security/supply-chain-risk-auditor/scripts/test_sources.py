@@ -37,8 +37,8 @@ from sources import (
     ("raw", "expected"),
     [
         ("git+https://github.com/a/b.git", "github.com/a/b"),
-        ("<EMAIL-REDACTED>:a/b.git", "github.com/a/b"),
-        ("ssh://<EMAIL-REDACTED>/a/b", "github.com/a/b"),
+        ("git@github.com:a/b.git", "github.com/a/b"),
+        ("ssh://git@github.com/a/b", "github.com/a/b"),
         ("a/b", "github.com/a/b"),
         ("github:a/b", "github.com/a/b"),
         ("gitlab:a/b", "gitlab.com/a/b"),

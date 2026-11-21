@@ -269,7 +269,7 @@ aws macie2 enable-organization-admin-account \
 ```bash
 # From the administrator account
 aws macie2 create-member \
-  --account '{"accountId": "222222222222", "email": "<EMAIL-REDACTED>"}'
+  --account '{"accountId": "222222222222", "email": "security@example.com"}'
 ```
 
 ## Monitoring Macie Operations

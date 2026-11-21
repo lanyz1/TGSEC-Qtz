@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/autonomous-ai-agents/claude-code/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/autonomous-ai-agents/claude-code/SKILL.md on 2026-10-21 -->
+
 ---
 name: claude-code
 description: "Delegate coding to Claude Code CLI (features, PRs)."
@@ -12,6 +14,9 @@ metadata:
     tags: [Coding-Agent, Claude, Anthropic, Code-Review, Refactoring, PTY, Automation]
     related_skills: [codex, hermes-agent, opencode]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/autonomous-ai-agents/claude-code`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/autonomous-ai-agents/claude-code/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/autonomous-ai-agents/claude-code`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/autonomous-ai-agents/claude-code/…')`，不要相对 `references/legacy/` 解析。
 
@@ -747,3 +752,28 @@ Use `/context` in interactive mode to see a colored grid of context usage. Key t
 8. **Report results to user** — after completion, summarize what Claude did and what changed
 9. **Don't kill slow sessions** — Claude may be doing multi-step work; check progress instead
 10. **Use `--allowedTools`** — restrict capabilities to what the task actually needs
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [Prerequisites](references/split-01-prerequisites.md)
+- [Two Orchestration Modes](references/split-02-two-orchestration-modes.md)
+- [PTY Dialog Handling (CRITICAL for Interactive Mode)](references/split-03-pty-dialog-handling-critical-for-interac.md)
+- [CLI Subcommands](references/split-04-cli-subcommands.md)
+- [Print Mode Deep Dive](references/split-05-print-mode-deep-dive.md)
+- [Complete CLI Flags Reference](references/split-06-complete-cli-flags-reference.md)
+- [Settings & Configuration](references/split-07-settings-configuration.md)
+- [Interactive Session: Slash Commands](references/split-08-interactive-session-slash-commands.md)
+- [Interactive Session: Keyboard Shortcuts](references/split-09-interactive-session-keyboard-shortcuts.md)
+- [PR Review Pattern](references/split-10-pr-review-pattern.md)
+- [Parallel Claude Instances](references/split-11-parallel-claude-instances.md)
+- [CLAUDE.md — Project Context File](references/split-12-claude-md-project-context-file.md)
+- [Custom Subagents](references/split-13-custom-subagents.md)
+- [Hooks — Automation on Events](references/split-14-hooks-automation-on-events.md)
+- [MCP Integration](references/split-15-mcp-integration.md)
+- [Monitoring Interactive Sessions](references/split-16-monitoring-interactive-sessions.md)
+- [Environment Variables](references/split-17-environment-variables.md)
+- [Cost & Performance Tips](references/split-18-cost-performance-tips.md)
+- [Pitfalls & Gotchas](references/split-19-pitfalls-gotchas.md)
+- [Rules for Hermes Agents](references/split-20-rules-for-hermes-agents.md)

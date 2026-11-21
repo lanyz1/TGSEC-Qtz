@@ -49,7 +49,7 @@ Body:
 ## 审计日志票提取(活票产地)
 
 - `funcId=auditlog` + condition `{"operation_function":{"like":"%公告报名%"}}` 或 `{"operation_details":{"like":"%redirectEnrollUrl%"}}`。
-- 正则:`serviceTicket=([0-9a-f]{32})`、`inviteTenderid=([0-9a-f]+)[^"]*token=<REDACTED>
+- 正则:`serviceTicket=([0-9a-f]{32})`、`inviteTenderid=([0-9a-f]+)[^"]*token=([A-Za-z0-9_\-\.]+)`。
 - bid 跳转 = skipJoinPage 系(招投标/采购); bfwz 竞卖 = redirectEnrollUrl(返回带 ST 的 bfwz-view URL)。
 - 审计最新记录即最新票源: 供应商全天报名 → 票持续产生(凌晨 00:41、早晨 06:03 都有)。
 

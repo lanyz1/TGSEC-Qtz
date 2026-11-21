@@ -396,7 +396,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/alerting
     "alert_type": "dos_attack_l7",
     "enabled": true,
     "mechanisms": {
-      "email": [{"id": "<EMAIL-REDACTED>"}],
+      "email": [{"id": "soc@example.com"}],
       "webhooks": [{"id": "webhook-id"}]
     },
     "filters": {

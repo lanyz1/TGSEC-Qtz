@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/offensive-fuzzing-course/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/offensive-fuzzing-course/SKILL.md on 2026-10-21 -->
+
 ---
 name: offensive-fuzzing-course
 description: "Week 2 of the exploit development curriculum. Covers fuzzing methodology: target selection, corpus generation, coverage-guided fuzzing with AFL++/libFuzzer, structured fuzzing, and triage/deduplication. Use when setting up fuzz campaigns, selecting harness strategies, or triaging fuzzer output."
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-fuzzing-course`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-fuzzing-course/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-fuzzing-course`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-fuzzing-course/…')`，不要相对 `references/legacy/` 解析。
 
@@ -2109,3 +2114,23 @@ tar czf corpus_archive/with_symlink.tar.gz /tmp/symlink_test 2>/dev/null || true
 Next week, you'll learn patch diffing - analyzing security updates to understand what was fixed and discovering variant vulnerabilities. You'll see how fuzzing discoveries lead to patches, and how analyzing those patches can reveal additional bugs.
 
 <!-- Written by AnotherOne from @Pwn3rzs Telegram channel -->
+
+## 壳层新增（2026-11-21 同步）
+
+> 完整原文（含完整 CVE 表 / 变体矩阵 / 命令全集）：`skill_view(name='offensive-fuzzing-course', file_path='references/full.md')`
+<!-- split-index -->
+## Section index
+- [Metadata](references/split-01-metadata.md)
+- [Description](references/split-02-description.md)
+- [Trigger Phrases](references/split-03-trigger-phrases.md)
+- [Instructions for Claude](references/split-04-instructions-for-claude.md)
+- [Full Methodology](references/split-05-full-methodology.md)
+- [Overview](references/split-06-overview.md)
+- [Day 1: Introduction to Fuzzing](references/split-07-day-1-introduction-to-fuzzing.md)
+- [Day 2: Continue Fuzzing with `AFL++`](references/split-08-day-2-continue-fuzzing-with-afl.md)
+- [Day 3: Introduction to Google FuzzTest](references/split-09-day-3-introduction-to-google-fuzztest.md)
+- [Day 4: Introduction to `Honggfuzz`](references/split-10-day-4-introduction-to-honggfuzz.md)
+- [Day 5: Introduction to `Syzkaller`](references/split-11-day-5-introduction-to-syzkaller.md)
+- [Day 6: Crash Analysis and Exploitability Assessment](references/split-12-day-6-crash-analysis-and-exploitability-.md)
+- [Day 7: Fuzzing Harness Development and Real-World Campaigns](references/split-13-day-7-fuzzing-harness-development-and-re.md)
+- [Week 2 Capstone Project: The Fuzzing Campaign](references/split-14-week-2-capstone-project-the-fuzzing-camp.md)

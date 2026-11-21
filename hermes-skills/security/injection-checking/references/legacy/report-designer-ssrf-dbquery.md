@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/report-designer-ssrf-dbquery/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/report-designer-ssrf-dbquery/SKILL.md on 2026-10-21 -->
+
 ---
 name: report-designer-ssrf-dbquery
 description: >-
@@ -12,6 +14,9 @@ description: >-
   connectionString、dbType、http proxy SSRF、
   禁止连接系统数据库、Keyword not supported port。
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/report-designer-ssrf-dbquery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/report-designer-ssrf-dbquery/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/report-designer-ssrf-dbquery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/report-designer-ssrf-dbquery/…')`，不要相对 `references/legacy/` 解析。
 
@@ -55,7 +60,7 @@ curl -X POST http://target/api/auth/login \
 # 自注册（如果开放）
 curl -X POST http://target/api/auth/register \
   -H "Content-Type: application/json" \
-  -d '{"username":"probe","password":"probe123","email":"<EMAIL-REDACTED>"}'
+  -d '{"username":"probe","password":"probe123","email":"p@p.com"}'
 ```
 
 ### 2.2 SSRF — HTTP 代理

@@ -399,7 +399,7 @@ app.get('/ping', async (ctx) => {
 const jwt = require('jsonwebtoken');
 
 app.use(async (ctx, next) => {
-    const token = <REDACTED>;
+    const token = ctx.headers.authorization;
     const decoded = jwt.decode(token);  // ❌ High: 未验证签名
     ctx.state.user = decoded;
     await next();

@@ -72,7 +72,7 @@ description: Use AI/LLM-based reasoning with Sherlock, theHarvester, and SpiderF
    ```bash
    curl -s -H "hibp-api-key: ${HIBP_KEY}" \
      -H "User-Agent: OSINT-Correlation-Skill" \
-     "https://haveibeenpwned.com/api/v3/breachedaccount/<EMAIL-REDACTED>" \
+     "https://haveibeenpwned.com/api/v3/breachedaccount/target@example.com" \
      -o /tmp/osint/breach-results.json
    ```
 
@@ -152,7 +152,7 @@ description: Use AI/LLM-based reasoning with Sherlock, theHarvester, and SpiderF
    import json, os
    from openai import OpenAI  # or anthropic, ollama, etc.
 
-   client = OpenAI(api_key=<REDACTED>"OPENAI_API_KEY"])
+   client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 
    with open("/tmp/osint/normalized-findings.json") as f:
        findings = json.load(f)

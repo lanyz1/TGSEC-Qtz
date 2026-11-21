@@ -94,7 +94,7 @@ cat > data.json << EOF
 {
   "full_name": "John Doe",
   "date_of_birth": "01/15/1990",
-  "email": "<EMAIL-REDACTED>",
+  "email": "john@example.com",
   "email_newsletter": true,
   "preferred_contact": "email"
 }
@@ -128,7 +128,7 @@ writer.update_page_form_field_values(
     {
         "full_name": "John Doe",
         "date_of_birth": "01/15/1990",
-        "email": "<EMAIL-REDACTED>",
+        "email": "john@example.com",
         "email_newsletter": "/Yes",  # Checkbox value
         "preferred_contact": "/email"  # Radio value
     }
@@ -315,7 +315,7 @@ writer.update_page_form_field_values(
     writer.pages[0],
     {
         "name_page1": "John Doe",
-        "email_page1": "<EMAIL-REDACTED>"
+        "email_page1": "john@example.com"
     }
 )
 
@@ -485,7 +485,7 @@ def fill_form_safe(template_path, data, output_path):
 # Usage
 success = fill_form_safe(
     "template.pdf",
-    {"name": "John", "email": "<EMAIL-REDACTED>"},
+    {"name": "John", "email": "john@example.com"},
     "filled.pdf"
 )
 
@@ -559,7 +559,7 @@ def prepare_form_data(raw_data):
 # Usage
 raw_input = {
     "name": "Jane Smith",
-    "email": "<EMAIL-REDACTED>",
+    "email": "jane@example.com",
     "is_student": True,
     "student_id": "12345",
     "school": "State University",

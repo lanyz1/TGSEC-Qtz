@@ -207,30 +207,30 @@ def test_bulk_idor(base_url, token, my_id, victim_ids):
 
 | 标识符 | 示例 | 可枚举性 |
 |--------|------|----------|
-| 邮箱 | `<EMAIL-REDACTED>` | 社工/泄露库 |
-| 手机号 | `<PHONE-REDACTED>` | 遍历号段 |
+| 邮箱 | `victim@test.com` | 社工/泄露库 |
+| 手机号 | `13800138001` | 遍历号段 |
 | 用户名 | `john_doe` | 公开列表/搜索 |
 | 工号/学号 | `EMP-2024-001` | 有规律，可猜测 |
 | 订单号 | `ORD-20260101-001` | 时间+序号 |
-| 身份证号 | `<IDCARD-REDACTED>` | 社工 |
+| 身份证号 | `110101200001011234` | 社工 |
 
 ### 枚举手法
 
 ```bash
 # 邮箱枚举（通过注册/密码重置的不同响应推断）
-POST /api/register {"email":"<EMAIL-REDACTED>"} → "邮箱已存在" = 有效
-POST /api/register {"email":"<EMAIL-REDACTED>"}  → "注册成功" = 无效
+POST /api/register {"email":"test@test.com"} → "邮箱已存在" = 有效
+POST /api/register {"email":"xxx@test.com"}  → "注册成功" = 无效
 
 # 手机号枚举
-POST /api/check-phone {"phone":"<PHONE-REDACTED>"} → {"exists": true}
-POST /api/check-phone {"phone":"<PHONE-REDACTED>"} → {"exists": false}
+POST /api/check-phone {"phone":"13800138001"} → {"exists": true}
+POST /api/check-phone {"phone":"13800138002"} → {"exists": false}
 
 # 用户名 → 个人资料
 GET /api/profile/john_doe → 返回他人完整资料
 GET /api/profile/admin    → 管理员资料
 
 # 密码重置越权
-POST /api/reset-password {"email":"<EMAIL-REDACTED>"}
+POST /api/reset-password {"email":"victim@test.com"}
 # 如果重置链接/验证码发到攻击者可见的地方 → 接管账户
 ```
 
@@ -259,7 +259,7 @@ GET /api/users/1/?format=api → 带 HTML 的 API 浏览器（信息泄露）
 
 # 过滤器参数
 GET /api/users/?role=admin   → 过滤管理员
-GET /api/users/?email=<EMAIL-REDACTED> → 按邮箱查
+GET /api/users/?email=admin@test.com → 按邮箱查
 ```
 
 ### Laravel
@@ -324,7 +324,7 @@ Authorization: Bearer <A_TOKEN>
 
 ```
 HTTP/1.1 200 OK
-{"id":1002, "name":"B用户", "email":"<EMAIL-REDACTED>", "phone":"138xxxx"}
+{"id":1002, "name":"B用户", "email":"b@test.com", "phone":"138xxxx"}
 ```
 
 ### 证明
@@ -332,7 +332,7 @@ HTTP/1.1 200 OK
 - 请求中使用 A 的 token (uid=1001)
 - 请求的路径是 B 的 ID (1002)
 - 响应返回了 B 的个人数据（姓名、邮箱、手机号）
-- 确认非自己数据：A 的邮箱是 <EMAIL-REDACTED>，响应中是 <EMAIL-REDACTED>
+- 确认非自己数据：A 的邮箱是 a@test.com，响应中是 b@test.com
 ```
 
 ### 证据质量检查清单

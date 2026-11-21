@@ -84,6 +84,41 @@ headers, trace, timing), not just the message. "Framework 404 body" vs "200 with
 the difference between "route does not exist" and "route exists, you are unauthenticated" —
 guessing wrong there wastes entire sessions.
 
+### Laravel APP_DEBUG stack-leak (type-error trigger, 2026-11)
+
+Send an array where a string is expected to a POST JSON endpoint
+(`{"phone":["13800000000"]}`). With `Accept: application/json` the 500 returns structured
+`{"message","exception","file","line","trace"}`; without it, an HTML page embedding a markdown
+stack card (`const markdown = '...'`). One such 500 yields, for free:
+
+- framework + PHP version (`Laravel 12.57.0`, `PHP 8.3.36`) → version-anchored CVE triage
+  (TokenGuard etc.);
+- the app's own domain (error-card header, e.g. `api.<sibling>.com`) — often a domain you didn't
+  know the build used;
+- absolute server paths per frame: `/www/wwwroot/<real-ip>_<port>/app/...` → **real origin IP**
+  (behind CDN/proxy) + BT-panel site-port naming convention + app dir layout;
+- controller/helper/middleware class names per triggered frame (map the codebase without a shell).
+
+Route-existence discrimination (turns the same page into a route enumerator):
+
+- unknown route → **plain nginx 404** (bare `<center><h1>404` body);
+- known route, wrong method → **styled** "An Error Occurred: Method Not Allowed" page.
+  So GET-fuzz a wordlist × prefixes and classify `405/500 = route exists`, `nginx-404 = absent`.
+
+Caveats:
+
+- APP_DEBUG=true does NOT mean every endpoint dumps a trace: some 500s return a bare "Server
+  Error" page with no stack (exceptions raised mid-response/paginator path). Trigger the error
+  in a different controller before concluding debug is off.
+- Ignition UI routes (`/_ignition/*`), `/_debugbar/*`, `/telescope/*`, `/.env` can be 404/502 at
+  the nginx layer while APP_DEBUG is on — the API-side stack leak is then the only working channel.
+- The BT webroot path leaks `<origin-ip>_<port>`; expect that origin to be whitelist-gated
+  (80/443/8888 filtered from outside) — value is attribution + DB-server discovery, not direct connect.
+- Self-scoped endpoints (`/api/user/info` ignoring an injected `id`) hide here too: verify by
+  probing 30–100 distinct ids and counting distinct returned uids, before concluding IDOR.
+
+Full probe transcript: `references/laravel-appdebug-stack-leak-2026-11.md`.
+
 ## Source-disclosure endpoints (`debug_<name>`)
 
 Some FastAPI/Flask admin builds ship a **debug route that returns file contents as JSON** - no
@@ -165,6 +200,8 @@ translation switch. Practical notes:
 - A "config leak" whose payload is only a DSN (`sqlsrv:Database=...;Server=...`) with no credential.
 - Your own request parameters echoed back in a debug page, mistaken for server-side config.
 - A SPA/debug console page returned with HTTP 200, mistaken for a successful exploit.
+- **A Go service answering `HTTP 200` with a JSON 404 body** — `{"error":{"code":404,"message":"Cannot GET /debug/pprof/"}}` and `{"msg":"Cannot GET /metrics","status":404}` are extremely common. `curl -w '%{http_code}'` shows **200** and a `/debug/pprof/` or `/metrics` sweep lights up every port as "open". Always read the body: a real pprof index is an HTML table of profiles, expvar is `{"cmdline":[...],"memstats":{...}}`, Prometheus metrics start with `# HELP`. Any `Cannot GET`/`Cannot POST` line = route does not exist.
+- A SPA fallback also returns 200 index.html for every nonexistent path. Probe with a content-signature assertion (expected key in body, expected content-type), never the status code alone.
 - A function *name* inside a source window read as an executed call site.
 - **A command-substitution payload (`$(id)`, backticks, `${...}`) that your OWN shell expanded
   before the request left the machine.** It shows up in the target's business data looking exactly

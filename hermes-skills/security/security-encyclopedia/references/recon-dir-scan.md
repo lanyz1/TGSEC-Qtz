@@ -314,7 +314,7 @@ ffuf -w wordlist.txt -u https://target.com/FUZZ \
 
 ```bash
 # Basic auth
-ffuf -w wordlist.txt -u https://user:<EMAIL-REDACTED>/FUZZ
+ffuf -w wordlist.txt -u https://user:pass@target.com/FUZZ
 
 # Header-based auth
 ffuf -w wordlist.txt -u https://target.com/FUZZ \

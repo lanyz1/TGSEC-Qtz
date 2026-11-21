@@ -12,7 +12,7 @@
 
 ### S2. 硬编码管理员演示账号生产可登录（默认凭证）
 - 位置：`lib/auth-model.ts:22-116`（7 个 admin 明文密码）+ `app/api/auth/login/route.ts:40-49, 69-74`
-- 问题：<EMAIL-REDACTED> 等 admin 账号密码写死源码，登录路由无 NODE_ENV/开关禁用；root 权限 "all"（finance/arbitration/改余额全含）。AdminUser 禁用检查只对已建行员工生效，demo 邮箱无行时直接放行。
+- 问题：root.admin@globalmart.test 等 admin 账号密码写死源码，登录路由无 NODE_ENV/开关禁用；root 权限 "all"（finance/arbitration/改余额全含）。AdminUser 禁用检查只对已建行员工生效，demo 邮箱无行时直接放行。
 - 场景：能读到源码/部署包的人用已知密码登录全权限后台。
 - 修复：生产移除 demo 分支或随机密码+env 注入；管理员走真实 AdminUser 表。
 

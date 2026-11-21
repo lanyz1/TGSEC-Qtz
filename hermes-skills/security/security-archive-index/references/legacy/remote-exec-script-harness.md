@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/remote-exec-script-harness/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/remote-exec-script-harness/SKILL.md on 2026-10-21 -->
+
 ---
 name: remote-exec-script-harness
 description: "跳板机远程执行脚本的引号/超时/落盘纪律。"
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/remote-exec-script-harness`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/remote-exec-script-harness/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/remote-exec-script-harness`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/remote-exec-script-harness/…')`，不要相对 `references/legacy/` 解析。
 
@@ -401,14 +406,14 @@ body = open("/tmp/v.txt", encoding="utf-8", errors="replace").read()
 ## 5. ★ 枚举循环的输出粘连会伪造「命中」与错误命名(枚举/采证类脚本通用)
 把「打印名 + 查询」串成一条无换行的管道,且**无解析时不输出任何东西**时,各项会**粘成一行**:
 ```bash
-for s in $SUBS; do printf '%s ' $s.x; dig +short A $s.x @1.1.1.1 | tr '\n' ','; done   # ✗ 空解析项全粘一起
+for s in $SUBS; do printf '%s ' $s.x; dig +short A $s.x @198.51.100.1 | tr '\n' ','; done   # ✗ 空解析项全粘一起
 ```
 症状:回显里出现**一坨把几十个子域连成一串**的行,而其中的 IP 只属于某一个子域 ⇒
 你会把它读成「这些都解析了」、或把 IP 配错到另一个名字上(**错误命名会一路带进报告**),
 「命中 N」也会虚高(实际是行数而不是项数)。
 ⇒ **每一项固定一行**,并只打印真有结果的行:
 ```bash
-for s in $SUBS; do ip=$(dig +short A $s.x @1.1.1.1 | head -2 | tr '\n' ','); [ -n "$ip" ] && echo "$s.x -> $ip"; done
+for s in $SUBS; do ip=$(dig +short A $s.x @198.51.100.1 | head -2 | tr '\n' ','); [ -n "$ip" ] && echo "$s.x -> $ip"; done
 ```
 ⇒ 更稳的形态:**远端原样落文件(每项一行),回显只打汇总,本机再解析**(见 §4)。
 
@@ -487,3 +492,19 @@ cd <工作目录> && timeout 90 python3 -u /tmp/fix.py 2>&1 | head -12
 - `references/jump-host-toolchain-setup.md` —— 跳板机侧装包(PEP668)、装真浏览器(dl.google.com 的 Chrome deb + xvfb-run + `channel="chrome"`)、长任务日志与拉回产物
 - `references/harness-session-log-2026-09.md` —— 本骨架两轮实战的全部报错现场与修法
 - 跨卡:`operator-attribution` —— 跨域主体归属与运营方自有基建溯源(枚举/采证口径与本骨架共用)
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [0. 选型:重活放在离目标最近的一跳(先定架构,再写脚本)](references/split-01-0.md)
+- [骨架形态](references/split-02-section.md)
+- [四个必踩的坑(全部实测)](references/split-03-section.md)
+- [4.1 ★ 大产物不回传:远端先聚合,只拉小结果](references/split-04-4-1.md)
+- [curl 通用探测片段](references/split-05-curl.md)
+- [其他纪律](references/split-06-section.md)
+- [顺手把跳板机本身当情报源(拿到就先读一遍,别只当出口用)](references/split-07-section.md)
+- [5. ★ 枚举循环的输出粘连会伪造「命中」与错误命名(枚举/采证类脚本通用)](references/split-08-5.md)
+- [5.1 ★ 批量凭据扫描必须自证「命令真的执行了」—— 否则整批「全否」是假阴性](references/split-09-5-1.md)
+- [6. ★ 长期「零产出」的脚本:先复现,再单变量对照(别把静默异常读成「目标没数据」)](references/split-10-6.md)
+- [参考](references/split-11-section.md)

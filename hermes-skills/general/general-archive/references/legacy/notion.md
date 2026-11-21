@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/productivity/notion/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/productivity/notion/SKILL.md on 2026-10-21 -->
+
 ---
 name: notion
 description: "Notion API + ntn CLI: pages, databases, markdown, Workers."
@@ -14,6 +16,9 @@ metadata:
     tags: [Notion, Productivity, Notes, Database, API, CLI, Workers]
     homepage: https://developers.notion.com
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/productivity/notion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/notion/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/productivity/notion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/notion/…')`，不要相对 `references/legacy/` 解析。
 
@@ -318,7 +323,7 @@ Common property formats for database items:
 - **Checkbox:** `{"checkbox": true}`
 - **Number:** `{"number": 42}`
 - **URL:** `{"url": "https://..."}`
-- **Email:** `{"email": "<EMAIL-REDACTED>"}`
+- **Email:** `{"email": "user@example.com"}`
 - **Relation:** `{"relation": [{"id": "page_id"}]}`
 
 ## API Version 2025-09-03 — Databases vs Data Sources

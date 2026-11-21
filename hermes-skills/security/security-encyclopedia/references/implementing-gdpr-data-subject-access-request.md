@@ -98,7 +98,7 @@ engine = DSARWorkflowEngine(config_path="dsar_config.json")
 # Register a new DSAR
 request = engine.register_dsar(
     requester_name="Jane Smith",
-    requester_email="<EMAIL-REDACTED>",
+    requester_email="jane.smith@example.com",
     request_channel="email",
     request_text="I would like a copy of all personal data you hold about me.",
     identity_docs=["passport_verified"],
@@ -119,13 +119,13 @@ pii_engine = PIIDiscoveryEngine()
 # Scan structured data (database)
 db_results = pii_engine.scan_database(
     connection_string="postgresql://[REDACTED]localhost/appdb",
-    search_identifiers={"email": "<EMAIL-REDACTED>", "name": "Jane Smith"},
+    search_identifiers={"email": "jane.smith@example.com", "name": "Jane Smith"},
 )
 
 # Scan unstructured data (files, logs)
 file_results = pii_engine.scan_files(
     directories=["/var/log/app", "/data/exports", "/data/documents"],
-    search_identifiers={"email": "<EMAIL-REDACTED>", "name": "Jane Smith"},
+    search_identifiers={"email": "jane.smith@example.com", "name": "Jane Smith"},
 )
 
 # Scan with NER for contextual PII detection
@@ -151,7 +151,7 @@ mapper = DataMapper(data_inventory_path="data_inventory.json")
 # Map PII to Article 15 categories
 mapped_data = mapper.map_to_article15(
     pii_records=all_pii,
-    data_subject_id="<EMAIL-REDACTED>",
+    data_subject_id="jane.smith@example.com",
 )
 
 # Output includes processing purposes, recipients, retention for each data category
@@ -256,7 +256,7 @@ gen = DSARResponseGenerator(template_dir="templates/")
 # 1. Intake
 req = engine.register_dsar(
     requester_name="John Doe",
-    requester_email="<EMAIL-REDACTED>",
+    requester_email="john.doe@example.com",
     request_channel="web_form",
     request_text="Please provide all my data under GDPR Article 15.",
     identity_docs=["email_verified", "account_match"],
@@ -264,7 +264,7 @@ req = engine.register_dsar(
 
 # 2. Discover
 results = pii.full_scan(
-    search_identifiers={"email": "<EMAIL-REDACTED>"},
+    search_identifiers={"email": "john.doe@example.com"},
     sources=["database", "files", "logs"],
 )
 
@@ -288,7 +288,7 @@ from agent import PIIPatternMatcher
 matcher = PIIPatternMatcher()
 
 # Test individual patterns
-test_text = "Contact <EMAIL-REDACTED> or call +44 20 7946 0958. SSN: 123-45-6789"
+test_text = "Contact jane.smith@example.com or call +44 20 7946 0958. SSN: 123-45-6789"
 matches = matcher.scan_text(test_text)
 for m in matches:
     print(f"  [{m['type']}] '{m['value']}' (confidence: {m['confidence']})")

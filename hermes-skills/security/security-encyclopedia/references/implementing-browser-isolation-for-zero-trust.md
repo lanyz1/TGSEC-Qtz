@@ -253,7 +253,7 @@ Integrate with SIEM for security event correlation.
 ```python
 # Create an isolation session
 session = engine.create_isolation_session(
-    user_id="<EMAIL-REDACTED>",
+    user_id="jsmith@acme.com",
     user_groups=["engineering", "contractors"],
     device_posture={
         "os": "Windows 11",
@@ -277,7 +277,7 @@ for event in events:
 
 # Generate session audit report
 audit = engine.generate_session_audit(
-    user_id="<EMAIL-REDACTED>",
+    user_id="jsmith@acme.com",
     date_range=("2026-03-01", "2026-03-19"),
 )
 print(f"Total sessions: {audit['total_sessions']}")
@@ -331,7 +331,7 @@ zt_policy = engine.create_zero_trust_integration(
 
 # Evaluate a request against all policies
 decision = engine.evaluate_access_request(
-    user_id="<EMAIL-REDACTED>",
+    user_id="contractor@vendor.com",
     user_groups=["contractors"],
     device_posture={"managed": False, "edr_running": False},
     target_url="https://sensitive-app.acme.com/dashboard",
@@ -367,7 +367,7 @@ engine.add_isolation_policy(
 
 # Test against a phishing URL
 result = engine.evaluate_access_request(
-    user_id="<EMAIL-REDACTED>",
+    user_id="user@acme.com",
     target_url="https://micr0soft-login.phishing.com/auth",
     referrer="https://mail.google.com",
     user_risk_level="low",

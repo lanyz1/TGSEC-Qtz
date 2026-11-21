@@ -142,13 +142,13 @@ p= userInput  // 安全
 ```javascript
 // 危险: 不安全的session配置
 app.use(session({
-    secret: '<REDACTED> cat',  // 弱密钥
+    secret: 'keyboard cat',  // 弱密钥
     cookie: { secure: false }  // 不安全
 }));
 
 // 安全配置
 app.use(session({
-    secret: <REDACTED>,
+    secret: process.env.SESSION_SECRET,
     name: 'sessionId',  // 更改默认名称
     cookie: {
         secure: true,

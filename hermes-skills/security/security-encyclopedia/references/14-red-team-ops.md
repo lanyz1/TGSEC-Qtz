@@ -288,7 +288,7 @@ As part of our ongoing security improvements, all employees must update their
 passwords by [date]. Please click the link below to verify your identity and
 reset your password:
 
-<REDACTED> Link]
+[Phishing Link]
 
 If you did not receive this email or have questions, contact the IT Help Desk
 at x4444.

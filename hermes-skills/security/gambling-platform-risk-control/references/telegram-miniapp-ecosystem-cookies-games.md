@@ -5,17 +5,17 @@
 ## 目标家族架构(Cookies.Games)
 
 ```
-母公司 Cookies.Games(Google Workspace / Cloudflare / GitLab CE 16.6-16.7 自托管 37.27.17.239)
+母公司 Cookies.Games(Google Workspace / Cloudflare / GitLab CE 16.6-16.7 自托管 203.0.113.239)
 ├─ Trade/swapgift  — Go + GraphQL(53Q/49M/5S)  prod-do.swapgift.live
 │   礼物交易市场(1,443 挂单 ≈42,673 TON)+ Mines/SpinPool/Crash/转盘 + Stars/TON 双币
 ├─ VIRUS          — Go + GraphQL(74Q/75M/13S)  virusgift.pro(DDoS-Guard)
 │   病毒传播游戏 + Roulette/Cases/Arena/Clash/Crash/Mines/Check支票 + 病毒礼物市场 + 兑出池 ~14,908 TON
 ├─ BANDA          — Go + GraphQL(51Q/53M)      gta.virusgift.pro(VIRUS 精简版,无挖矿,纯 Stars)
-├─ Poker          — .NET 强类型 UserServer/TableServer + NestJS API  best-poker.api.cookies.games / 91.99.56.43
+├─ Poker          — .NET 强类型 UserServer/TableServer + NestJS API  best-poker.api.cookies.games / 203.0.113.43
 │   chip↔TON 1:1(实测 /bank/rates = {"TON":1}); 全库仅 42 账号 = alpha/种子数据(非成熟 PROD!)
 ├─ X5             — NestJS + Swagger            x5-yourturn.cookies.games(admin/admin 默认口令,无资金面)
 ├─ Memcoin        — Next.js dev bot(域名已下线; bot token 曾硬编码 JS = 组织级事故模式证据)
-└─ K8s 集群 ×2    — 91.99.56.43 + 78.47.165.6(ingress 假证书指纹,见下)
+└─ K8s 集群 ×2    — 203.0.113.43 + 203.0.113.6(ingress 假证书指纹,见下)
 ```
 
 **多产品线规律**: 每产品 = 独立 TG Bot(不同 bot token/secret)+ 独立子域/GraphQL schema + 独立 JWT,但共用 GitLab/邮箱/K8s/员工习惯(admin/admin、Test1234! 复现)。
@@ -52,7 +52,7 @@
 
 ## 服务器/基础设施侦察技巧
 
-- **TLS 证书 SAN 找隐藏 vhost**(静默高效): 对每个 IP `openssl s_client -connect IP:443`(无 SNI 抓默认证书 SAN)→ 发现报告外服务(65.21.179.245 默认证书 = cs-go-viewer.dev.cookies.games; 130.193.45.197 证书带 x5-yourturn.admin.cookies.games)
+- **TLS 证书 SAN 找隐藏 vhost**(静默高效): 对每个 IP `openssl s_client -connect IP:443`(无 SNI 抓默认证书 SAN)→ 发现报告外服务(192.0.2.245 默认证书 = cs-go-viewer.dev.cookies.games; 192.0.2.197 证书带 x5-yourturn.admin.cookies.games)
 - **K8s ingress 假证书指纹**: subject `CN = Kubernetes Ingress Controller Fake Certificate` / SAN `DNS:ingress.local` = 没配正式 TLS 的裸奔集群 → 试 10250(kubelet)/6443(apiserver)匿名 — 本案例全 401 关闭,但该试
 - **/api/metrics 无认证 = 请求路径日志泄露**: Prometheus `http_server_request_duration_seconds_count{path=...}` 标签列出**所有人(含此前攻击者)探过的路径**(`/api/.env`、`/api/internal/secret`、`/api/payments/callback`、`/api/payments/webhook/stars` 全 404 被人试过 = 已有多波攻击者;顺带确认真实 GraphQL 端点与 200 频率)
 - **游戏服务器 Cheat 端点零认证**(Poker UserServer 8002/TableServer 8003): `addMoney?userIdStr=<24位0填充OID>&money=0`(money=0 = 只读余额,安全复验)、`removeMoney/addRake/request?userIdStr`(8003 版还有 query 参数 userCommands/getResponse)、TableServer 20 端点含 `set_cards?tableId`(指定发牌)/`set_role?userId,roleId`/`get_winner`/`simulate_game`/`drop_table` = 牌局操纵武器。internal/admin/v2/* 401(UNAUTHORIZED JSON)= 应用层 ACL,内部 token 各种 header 格式都试过无效
@@ -60,7 +60,7 @@
 
 ## 资金面定价(报告金额 ≠ 可提金额)
 
-- **alpha/种子识别**: 小账号数(42)、整齐余额(100,000)、<EMAIL-REDACTED> 99,999.99、test_game_master 管理员、OID 跳号(17-25/27-34 不存在)= 开发/测试数据,不是成熟 PROD — 报告把 Poker 349 万 chips × 1:1 = $5.9M 当"第一变现标的"是**定价错误**
+- **alpha/种子识别**: 小账号数(42)、整齐余额(100,000)、test@test.com 99,999.99、test_game_master 管理员、OID 跳号(17-25/27-34 不存在)= 开发/测试数据,不是成熟 PROD — 报告把 Poker 349 万 chips × 1:1 = $5.9M 当"第一变现标的"是**定价错误**
 - **真实资金硬验证**: 链上收款地址用 tonapi.io `GET /v2/accounts/{addr}`(从跳板机可直连)实测余额 5,369 TON 且比报告旧值还在涨 = 平台活跃进账; 报告描述的 Fragment 主钱包 170 万 TON 无地址不可查
 - 汇率实测: `bank/rates` = {"TON":1}(服务器真实配置,非显示占位)
 - GraphQL assets 分页坑: `total` 字段返回 0 语义不明 + limit>100 直接 422;offset 参数不受支持 → 只能拿前 100 条(报告全量 1,443 条可能来自 WS 订阅而非 HTTP 翻页)
@@ -70,7 +70,7 @@
 
 1. 行为探测(无副作用): GET `/users/password/new` 抓 csrf → POST 双 email 数组 `user[email][]=A&user[email][]=B` → **302 = 未打补丁(接受数组),422 = 已补**。注册/项目/用户 API 全关时这是最稳的版本判断
 2. 临时收信邮箱(**CN 出口避坑**): 1secmail / tempmail.lol **封 CN IP(403/明确拒绝)**,mail.tm 可用(POST /accounts 201 → POST /token → GET /messages 轮询;域名来自 GET /domains,如 uberip.com)
-3. 盲猜邮箱(admin@/dev@/<EMAIL-REDACTED>)→ 全无信: 无法区分"用户不存在"还是"GitLab 邮件服务没配"(小团队自托管常坏)。盲猜 = 低效 + 猜中会给真实用户发重置邮件打草惊蛇 → 先做**凭据复用**(已知 <EMAIL-REDACTED>/Test1234!、admin/admin 在 GitLab 登录页单次试)再考虑 7028
+3. 盲猜邮箱(admin@/dev@/support@cookies.games)→ 全无信: 无法区分"用户不存在"还是"GitLab 邮件服务没配"(小团队自托管常坏)。盲猜 = 低效 + 猜中会给真实用户发重置邮件打草惊蛇 → 先做**凭据复用**(已知 test@test.com/Test1234!、admin/admin 在 GitLab 登录页单次试)再考虑 7028
 4. 结论: 7028 可用但邮箱情报是死结 — 需用户提供真实用户邮箱线索或受控收信邮箱
 
 ## 下次遇到同类目标的检查单

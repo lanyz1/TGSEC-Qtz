@@ -21,7 +21,7 @@
 ```
 service=User.Login  (GET 或 POST)
   ├── username: "fan54251"               (必须，字段名username)
-  ├── password: "<REDACTED>"               (必须，字段名password)  
+  ├── password: "qwer1234"               (必须，字段名password)  
   ├── client_id: MD5("anything")         (必须，≥32字符)
   ├── website: "9541kk.com"              (必须，需数据库注册)
   └── ip: "127.0.0.1"                    (必须，任意IP)

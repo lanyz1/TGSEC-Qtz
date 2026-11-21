@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/tampermonkey-spa-automation/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/tampermonkey-spa-automation/SKILL.md on 2026-10-21 -->
+
 ---
 name: tampermonkey-spa-automation
 description: >-
@@ -10,6 +12,9 @@ owned: true
 tier: ops
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/tampermonkey-spa-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tampermonkey-spa-automation/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/tampermonkey-spa-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tampermonkey-spa-automation/…')`，不要相对 `references/legacy/` 解析。
 
@@ -124,7 +129,7 @@ Umi.js (Ant Group's React framework) SPAs have non-standard auth:
 
 **Token in Cookie**: JWT stored in cookie named `token`, NOT localStorage:
 ```javascript
-var token = <REDACTED>;]+)/)[1];
+var token = document.cookie.match(/token=([^;]+)/)[1];
 ```
 
 **Custom Header Format**: Token sent as custom header, not Bearer:

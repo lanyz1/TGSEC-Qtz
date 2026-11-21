@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/threatintel-platform-ops/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/threatintel-platform-ops/SKILL.md on 2026-10-21 -->
+
 ---
 name: threatintel-platform-ops
 description: "Use when 搭情报平台/狩猎:MISP、TAXII、IOC生命周期、SOAR。"
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/threatintel-platform-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/threatintel-platform-ops/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/threatintel-platform-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/threatintel-platform-ops/…')`，不要相对 `references/legacy/` 解析。
 
@@ -24,7 +29,7 @@ description: "Use when 搭情报平台/狩猎:MISP、TAXII、IOC生命周期、S
 ## 工作流
 
 1. **定盘子**：MISP 存 IOC 与共享；OpenCTI 做图谱与关联；TheHive/Cortex 收案与富化；Shuffle 做编排。
-2. **起平台**：MISP 用官方 `MISP/misp-docker`（`cp template.env .env` → `docker compose pull/up -d`，默认 `<EMAIL-REDACTED>/admin`，首登即改）；OpenCTI 用 `OpenCTI-Platform/docker`（`cp .env.sample .env`）；TheHive 5 用 `StrangeBeeCorp/docker`，别用 TheHive 3 时代的 `docker run thehiveproject/thehive`（仓库已 archived）。
+2. **起平台**：MISP 用官方 `MISP/misp-docker`（`cp template.env .env` → `docker compose pull/up -d`，默认 `admin@admin.test/admin`，首登即改）；OpenCTI 用 `OpenCTI-Platform/docker`（`cp .env.sample .env`）；TheHive 5 用 `StrangeBeeCorp/docker`，别用 TheHive 3 时代的 `docker run thehiveproject/thehive`（仓库已 archived）。
 3. **接源**：低频 feed 用 MISP feed（`enable_feed/fetch_feed`），带鉴权的源走 connector；TAXII 2.1 用 `taxii2-client` 的 v21 客户端按 `added_after` 增量拉。
 4. **治理**：入库前用 warninglist 挡公共域名/CDN，按 `(type, 归一化值)` 去重，设 `valid_until`/衰减模型，退役要同步下发通道删除。
 5. **承接到狩猎**：把 IOC/假设置成 Splunk/Elastic 查询，命中即转检测规则（Sigma），并把结果回写案件 task log。
@@ -35,7 +40,7 @@ description: "Use when 搭情报平台/狩猎:MISP、TAXII、IOC生命周期、S
 ```bash
 # MISP（官方 docker 编排）
 git clone https://github.com/MISP/misp-docker && cd misp-docker && cp template.env .env
-docker compose pull && docker compose up -d      # 默认 http://localhost  <EMAIL-REDACTED> / admin
+docker compose pull && docker compose up -d      # 默认 http://localhost  admin@admin.test / admin
 
 # 免鉴权情报源（实测可用）
 curl -sL -o feodo.txt  https://feodotracker.abuse.ch/downloads/ipblocklist.txt   # C2 IP 逐行
@@ -55,11 +60,11 @@ git clone https://github.com/Shuffle/Shuffle && cd Shuffle && docker compose up 
 from pymisp import PyMISP, MISPEvent, MISPAttribute
 misp = PyMISP('https://misp.local', 'API_KEY', ssl=False)
 e = MISPEvent(); e.info = 'IR-2026-001 IOC'; e.distribution = 0
-e.add_attribute('ip-dst', '185.220.101.50', to_ids=True); e.add_tag('tlp:amber')
+e.add_attribute('ip-dst', '203.0.113.50', to_ids=True); e.add_tag('tlp:amber')
 e = misp.add_event(e)
 a = MISPAttribute(); a.type = 'sha256'; a.value = 'a'*64
 misp.add_attribute(e, a, break_on_duplicate=True)     # 默认 True=重复报错；False=更新
-misp.freetext(e, '1.2.3.4 evil.example.com', adhereToWarninglists=True)
+misp.freetext(e, '192.0.2.4 evil.example.com', adhereToWarninglists=True)
 misp.attach_galaxy_cluster(e, cluster_id)             # galaxy cluster id 用 search_galaxy_clusters 查
 
 from taxii2client.v21 import Server

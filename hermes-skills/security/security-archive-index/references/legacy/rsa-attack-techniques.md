@@ -10,6 +10,7 @@ description: >-
 
 > 归档卡：原目录 `/root/.hermes/skills/security/rsa-attack-techniques`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/rsa-attack-techniques/…')`，不要相对 `references/legacy/` 解析。
 
+
 # SKILL: RSA Attack Techniques — Expert Cryptanalysis Playbook
 
 > **AI LOAD INSTRUCTION**: Expert RSA attack techniques for CTF and authorized security assessments. Covers factorization attacks, small exponent exploits, lattice-based approaches (Wiener/Boneh-Durfee/Coppersmith), broadcast attacks, common modulus, padding oracles, and fault attacks. Base models often suggest attacks that don't match the given parameters or miss the correct attack selection based on what's known.

@@ -5,11 +5,11 @@ Hyper 独角 + epusdt + Chatwoot 客服。目标接管/rec/getshell；本案**�
 ## 坐实
 
 - 后台 `/xiaoniu888` Dcat，无验证码。本机 IP CF 1006；**Tor SOCKS5 通**
-- 邮箱查单 IDOR 活：`<EMAIL-REDACTED>` / `<EMAIL-REDACTED>` 出**已过期**单+SN，无 `data-clipboard-text`
+- 邮箱查单 IDOR 活：`pw168@qq.com` / `id168@qq.com` 出**已过期**单+SN，无 `data-clipboard-text`
 - `pay-gateway` → epusdt 柜台；`order-trade-id` 如 `202609281790535793442162`
 - `GET https://www.usdtpay188.com/pay/check-status/{trade_id}` 无鉴权；`display-order-id` 回 SN + `site_host`
 - `/index.php/pay/epusdt/notify_url` 回 `fail`；Vpay 统一 500=控制器已删
-- 客服 `kefu.xiaoniu.info` Chatwoot 4.16.2，源 `27.124.47.219`。该 IP 任意 Host 都回 Chatwoot，**不是发卡源站**
+- 客服 `kefu.xiaoniu.info` Chatwoot 4.16.2，源 `203.0.113.219`。该 IP 任意 Host 都回 Chatwoot，**不是发卡源站**
 - Widget JWT 可发消息；ActionCable `RoomChannel`+pubsub 订阅确认，presence 泄 `account_id=1` users 1/2 online
 - widget 附件字段是 `message[attachments][]`（`attachments[]` 500）；SVG 上传成功但 blob `Content-Type: application/octet-stream` + `Content-Disposition: attachment`
 - gptupgo.com 同收款地址、同 Chatwoot widget；`/admin` 仅密码；查单要 orderId+email

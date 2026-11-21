@@ -299,7 +299,7 @@ nghttp -nv https://target/ -H "x-test: $(python3 -c 'print("A"*10000)')"
 for i in $(seq 1 50); do
   curl -s "https://target/api/forgot" \
     -H "X-Forwarded-For: 10.0.$((RANDOM%255)).$((RANDOM%255))" \
-    -d 'email=<EMAIL-REDACTED>' \
+    -d 'email=victim@example.com' \
     -o /dev/null -w '%{http_code}\n'
 done
 # 没有 429 = 限速可绕。停在 50 次足够证明，绝不真做满 1000+

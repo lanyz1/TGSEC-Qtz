@@ -21,7 +21,7 @@ rule SUSP_CRX_HighRiskPermissionCombo
 {
     meta:
         description = "Detects Chrome extensions with dangerous permission combinations that enable data exfiltration"
-        author = "YARA Skill Example <<EMAIL-REDACTED>>"
+        author = "YARA Skill Example <yara-authoring@example.com>"
         reference = "https://developer.chrome.com/docs/extensions/reference/permissions-list"
         date = "2025-01-29"
         score = 70
@@ -52,7 +52,7 @@ rule SUSP_CRX_DebuggerPermission
 {
     meta:
         description = "Detects Chrome extensions requesting debugger permission - can modify any page and intercept traffic"
-        author = "YARA Skill Example <<EMAIL-REDACTED>>"
+        author = "YARA Skill Example <yara-authoring@example.com>"
         reference = "https://developer.chrome.com/docs/extensions/reference/api/debugger"
         date = "2025-01-29"
         score = 80
@@ -75,7 +75,7 @@ rule SUSP_CRX_DataExfilPotential
 {
     meta:
         description = "Detects Chrome extensions with permissions enabling credential/data theft"
-        author = "YARA Skill Example <<EMAIL-REDACTED>>"
+        author = "YARA Skill Example <yara-authoring@example.com>"
         reference = "https://example.com/crx-threat-research"
         date = "2025-01-29"
         score = 60
@@ -116,7 +116,7 @@ rule SUSP_CRX_PermhashCluster
 {
     meta:
         description = "Detects extensions matching known malicious permission profile hash cluster"
-        author = "YARA Skill Example <<EMAIL-REDACTED>>"
+        author = "YARA Skill Example <yara-authoring@example.com>"
         reference = "https://example.com/crx-permhash-research"
         date = "2025-01-29"
         score = 50

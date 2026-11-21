@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/offensive-waf-bypass/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/offensive-waf-bypass/SKILL.md on 2026-10-21 -->
+
 ---
 name: offensive-waf-bypass
 description: "WAF bypass techniques checklist: encoding bypass (URL/HTML/Unicode/double encoding), case variation, comment injection, HTTP header manipulation, chunked encoding, IP rotation, timing attacks, and payload obfuscation per WAF vendor. Use when WAF is blocking payloads during web app tests."
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-waf-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-waf-bypass/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-waf-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-waf-bypass/…')`，不要相对 `references/legacy/` 解析。
 
@@ -657,9 +662,9 @@ SNI spoofing is a technique to bypass web filters that rely solely or primarily 
     4. The HTTP `Host` header in the encrypted request can still be set to the desired target hostname.
   - **Example (`curl`)**:
     ```bash
-    # Request to IP 151.101.194.133, no SNI sent.
+    # Request to IP 203.0.113.133, no SNI sent.
     # Spoofed Host header: compass-test.global.ssl.fastly.net
-    curl --insecure -v -H "Host: compass-test.global.ssl.fastly.net" https://151.101.194.133/index.html
+    curl --insecure -v -H "Host: compass-test.global.ssl.fastly.net" https://203.0.113.133/index.html
     ```
   - **Impact**: This can bypass WAFs/proxies that rely on the presence of SNI for policy enforcement or domain fronting detection (which compares SNI to `Host` header).
     - Explicit proxies might block direct IP connections in `CONNECT` requests if configured to do so.
@@ -824,3 +829,20 @@ Combine multiple techniques for more effective bypassing:
 8. Use ML-generated payloads that evade signature detection
 9. Align TLS/JA3 with real browsers and switch to HTTP/3 where inspection is weaker
 10. Pivot to origin when feasible; fall back to stealth browser automation with humanization
+
+## 壳层新增（2026-11-21 同步）
+
+> 完整原文（含完整 CVE 表 / 变体矩阵 / 命令全集）：`skill_view(name='offensive-waf-bypass', file_path='references/full.md')`
+<!-- split-index -->
+## Section index
+- [Metadata](references/split-01-metadata.md)
+- [Description](references/split-02-description.md)
+- [Trigger Phrases](references/split-03-trigger-phrases.md)
+- [Instructions for Claude](references/split-04-instructions-for-claude.md)
+- [Full Methodology](references/split-05-full-methodology.md)
+- [WAF Overview](references/split-06-waf-overview.md)
+- [Popular WAFs](references/split-07-popular-wafs.md)
+- [Detection Methods](references/split-08-detection-methods.md)
+- [Bypass Techniques](references/split-09-bypass-techniques.md)
+- [Recommended Tools](references/split-10-recommended-tools.md)
+- [WAF Bypass Chaining](references/split-11-waf-bypass-chaining.md)

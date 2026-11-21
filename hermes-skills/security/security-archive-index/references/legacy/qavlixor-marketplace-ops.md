@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/qavlixor-marketplace-ops/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/qavlixor-marketplace-ops/SKILL.md on 2026-10-21 -->
+
 ---
 name: qavlixor-marketplace-ops
 description: >-
@@ -8,6 +10,9 @@ owned: true
 tier: general
 pack: survey-skill
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-marketplace-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-marketplace-ops/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-marketplace-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-marketplace-ops/…')`，不要相对 `references/legacy/` 解析。
 
@@ -23,7 +28,7 @@ pack: survey-skill
 
 # Qavlixor Marketplace 项目运维
 
-跨境商城独立站(买/卖/后台)。Next.js 15.5.21 + Prisma 6.18 + PostgreSQL(生产已迁)。本地 dev :3000;线上 202.95.1.135(PM2 4 实例,archive 部署,无远程 git 绝不 push)。★真源 = `D:\跨境商城\qavlixor-marketplace`。
+跨境商城独立站(买/卖/后台)。Next.js 15.5.21 + Prisma 6.18 + PostgreSQL(生产已迁)。本地 dev :3000;线上 203.0.113.135(PM2 4 实例,archive 部署,无远程 git 绝不 push)。★真源 = `D:\跨境商城\qavlixor-marketplace`。
 
 ## 定时生成订单 / 时区一致性 / 生产psql(2026-08-13)
 > 详见 `references/定时生成订单与时区一致性.md`。
@@ -123,7 +128,7 @@ pack: survey-skill
 ## 看图工具(2026-08-04 起,用户约定"本会话统一走 API 看图")
 - **Hermes vision toolset 已启用但 `auxiliary.vision.provider: auto` 静默失效**——auto 需要 OPENROUTER_API_KEY 或 GOOGLE_API_KEY,都没有时工具不加载(browser_console 等仍可用,但 vision_analyze 类工具消失)。工具变更需 `/reset` 新会话才生效,mid-conversation 改配置无效。
 - **现成方案(当前会话内直接可用)**:脚本 `D:\跨境商城\会话产物\临时脚本\vision-api.py`——读图发 gpt-5.5,key 自动从 `~/.cc-switch/cc-switch.db` 的 My Codex222 provider 读(**勿硬编码、勿回显**)。用法:`python vision-api.py <图片路径> [问题]`。**注意 MSYS 路径坑:传脚本路径用 `cd 到脚本目录 && python vision-api.py ...`,直接 `/d/...` 会被吞成 `d\...`**。完整方案文档在 `D:\跨境商城\会话产物\视觉看图API方案.md`(桌面也有副本:视觉看图API方案.md + vision-api.py)。
-- **中转可用性(2026-08-04 实测)**:fkcodex.com(www.fkcodex.com)两个 key 对 /v1/models 和 chat/completions 均 **403**(失效/被禁);70.39.179.245:8080 **503**(暂不可用);**api.aisz.mom(My Codex222)可用**,gpt-5.4/5.5/5.6-sol 均支持视觉。配置写 Hermes:`auxiliary.vision.{provider=custom:mycodex, model=gpt-5.5, base_url=https://api.aisz.mom/v1, api_key}`。
+- **中转可用性(2026-08-04 实测)**:fkcodex.com(www.fkcodex.com)两个 key 对 /v1/models 和 chat/completions 均 **403**(失效/被禁);203.0.113.245:8080 **503**(暂不可用);**api.aisz.mom(My Codex222)可用**,gpt-5.4/5.5/5.6-sol 均支持视觉。配置写 Hermes:`auxiliary.vision.{provider=custom:mycodex, model=gpt-5.5, base_url=https://api.aisz.mom/v1, api_key}`。
 - 403 vs 401 判别:403=key 存在但端点/模型被禁或 IP 限制;401=key 无效。测 key 用 `urllib` 直发带图请求验证,别只看 /v1/models。
 
 ## 验证流程(改样式后必做)
@@ -134,7 +139,7 @@ pack: survey-skill
 5. **React 合成事件坑(2026-08-06 S15 实测)**:JS `dispatchEvent(new MouseEvent('click'))` 对 React `onClick` 处理函数**不触发**(React 只认浏览器真实事件)——点 AppleSelect 菜单项等自定义组件选项时,要么用 `browser_click`(真实点击路径,先 browser_snapshot 拿 ref),要么用 `mousedown+mouseup+click` 三连 dispatch 模拟。反之,`input` 的 `value` 修改(填表单)需要 React setter 才能触发 onChange:`Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set.call(el, v)` + `dispatchEvent(new Event('input',{bubbles:true}))`。
 
 ## 红线(硬性)
-- 生产部署 202.95.1.135:**每次当次点名授权**,上一次授权不延续;绝不 push。
+- 生产部署 203.0.113.135:**每次当次点名授权**,上一次授权不延续;绝不 push。
 - 完成一个单元自动 git commit(不逐次问),但 **C 阶段逐页用户确认制** — 用户确认页面 OK 后才 commit + ops-log。
 - 每次改动写 `docs/ops-log/YYYY-MM-DD-操作日志.md`(一天一文件,同天追加;规范见 ops-log/README.md)。
 - 禁读/回显密钥(`~/.claude/settings.json` 的 ANTHROPIC_AUTH_TOKEN 等)、禁凭证/token 入 memory、禁碰真实账号(<EMAIL-REDACTED>)、禁改测试账号密码。
@@ -356,7 +361,7 @@ with open("qav-deploy.tar.gz","wb") as f:
 
 ## 2026-08-13 实录(管理端未登录隐藏侧边栏/域名隔离/客服翻译全覆盖)
 - **管理端未登录不显示侧边栏(commit a232a33,用户\"未登录的时候看不到左侧栏\")**:根因 = **middleware matcher 只有 `/admin/:path*`,没有单独的 `/admin` 根路径**——Next.js matcher 里 `/admin/:path*` 不匹配 `/admin` 本身 → 未登录访问 /admin 绕过 middleware 守卫 → AdminLayout 渲染 PortalShell(侧边栏)+ 页面内 IdentityGuard 嵌入式登录(截图场景)。三层修复:① middleware matcher 补 `\"/admin\"`(和 `\"/seller\"` 同理,两处一起补);② AdminLayout 兜底 `if (!email && pathname !== \"/admin/login\") redirect(\"/admin/login\")`(**注意 `/admin/login` 自身在 layout 内,必须排除防死循环**);③ **PortalShell 加 `bare` prop**——未登录 admin 时只渲染 `<div className=\"portal-bare\">{children}</div>`(无侧边栏/顶栏),AdminLayout `bare={!email}`。验证:未登录 /admin → URL=/admin/login + `hasSidebar:false`。**教训:middleware matcher 的 `:path*` 段不匹配根路径,涉及 `/xxx` 根路径的守卫必须显式加 `\"/xxx\"` 项**。
-- **管理端域名隔离(commit a211076,用户\"单独从域名中隔离出来,不要用/admin,被攻击可能性大\")**:**前置确认**:生产 nginx server_name **已含 admin.qavlixor.com** + DNS(Cloudflare)已解析到 202.95.1.135 + 证书正常——`curl https://admin.qavlixor.com/admin/login` 200 即通道就绪,无需动 nginx。**代码层隔离 = middleware host 守卫**:`pathname.startsWith(\"/admin\")` 且 `host` 不是 `admin.qavlixor.com`(或 localhost/127.0.0.1/*.local 本地开发)→ `return new NextResponse(\"Not Found\", { status: 404 })`。部署后 qavlixor.com/admin **404 彻底隐藏**,管理端入口 = https://admin.qavlixor.com(登录/后台全走此域名;nginx proxy_set_header Host 透传原始 host,middleware 能拿到)。**规则:① 域名隔离先验 DNS/nginx/证书三件套(子域名解析=Cloudflare 代理、server_name 含该域名)再写代码;② /admin 隔离后 cookie 作用域=admin 域名,天然更安全;③ 通知用户旧书签 qavlixor.com/admin 失效**。验证:主站 /admin 404 + admin 域名登录页 200 无侧边栏 + root 登录进后台。
+- **管理端域名隔离(commit a211076,用户\"单独从域名中隔离出来,不要用/admin,被攻击可能性大\")**:**前置确认**:生产 nginx server_name **已含 admin.qavlixor.com** + DNS(Cloudflare)已解析到 203.0.113.135 + 证书正常——`curl https://admin.qavlixor.com/admin/login` 200 即通道就绪,无需动 nginx。**代码层隔离 = middleware host 守卫**:`pathname.startsWith(\"/admin\")` 且 `host` 不是 `admin.qavlixor.com`(或 localhost/127.0.0.1/*.local 本地开发)→ `return new NextResponse(\"Not Found\", { status: 404 })`。部署后 qavlixor.com/admin **404 彻底隐藏**,管理端入口 = https://admin.qavlixor.com(登录/后台全走此域名;nginx proxy_set_header Host 透传原始 host,middleware 能拿到)。**规则:① 域名隔离先验 DNS/nginx/证书三件套(子域名解析=Cloudflare 代理、server_name 含该域名)再写代码;② /admin 隔离后 cookie 作用域=admin 域名,天然更安全;③ 通知用户旧书签 qavlixor.com/admin 失效**。验证:主站 /admin 404 + admin 域名登录页 200 无侧边栏 + root 登录进后台。
 - **客服系统翻译全覆盖(commit ffc4f16,用户\"全部纳入翻译系统,检查无遗漏,毫秒级切换\")**:**17 个新键 6 语言**——chat.agentPrefix(当前客服:)/pin/unpin/markUnread/deleteConv/convActions/deleteConfirm(`{name}` 占位,前端 `getTranslation().replace(\"{name}\", peerName)`,不用原生 confirm 字符串)/supportEmpty + admin.roles.agentOnly/agentOnlyHint/supportNickname/nicknameHint/save/saveDenied/rootNote/super/disabled。**检查方法 = python 扫描组件中文**(双引号字符串 + JSX 文本节点两个正则)+ 比对 translations.ts 计数,`chat.supportEmpty` 等键在组件里已 `data-i18n` 引用但 translations.ts 0 命中=键缺失(显示键名泄漏)。**毫秒级切换验证 = 生产 UiTranslation 表 `findMany({where:{source:{in:keys}}})` 必须 0 条**(LanguageSync 没生成 dynamic 覆盖,代码静态键生效,切语言零网络)。
 - **⚠️ 插键脚本语言错位+漏逗号双事故(2026-08-13 第三次踩,重犯)**:**值数组顺序 `[zh,en,es,fr,pt,ru]` 与锚点索引错配** → es 区插成英文值;且插入 block 行尾**漏逗号** → TS1005。**正确模式**:① 插前 `grep -n '\"锚点键\"'` 看 6 个出现位置的真实值(机翻可能改过值,如 admin.note.label 实际是 \"Staff console\" 不是想当然的 \"Staff backend\");② **值数组索引显式映射区序**(es→idx2, fr→3, pt→4, ru→5, zh→0, en→1),别按数组顺序猜;③ **block 每行行尾带 `,`**;④ **从后往前插**(锚点位置排序 descend)防行号偏移;⑤ 插完 `grep -c '\"新键\"'` = 6 + **抽查每个语言区实际值**(python 正则提取打印)+ tsc EXIT 0。**修复误插 = `git checkout <commit>^ -- lib/translations.ts` 回滚整个文件重插,别手工删**(手工删易破坏对象结构)。**教训:插键脚本写完先 dry-run 打印抽查值确认语言映射,再落盘**。
 - **生产 admin 密码修正(2026-08-13 实测)**:skill 旧记录\"6 角色密码 Gm2026@<角色>\"在生产**实测 401**(service.admin/risk.admin 均\"账号或密码不正确\",用户可能改过);<EMAIL-REDACTED>/Gm2026@root 仍有效。**验证登录先查 AdminUser 表或直接 curl,别按种子密码假设;isAgentOnly 验证用临时账号法(sha256 格式密码,测完删)**。
@@ -419,3 +424,59 @@ with open("qav-deploy.tar.gz","wb") as f:
 - `references/deploy-and-prod-verification-2026-08-08.md` — 生产部署四步清单 + 三大事故实录（DB 静默挂/.env.local BOM、gitignore 误伤 API 路由、build 未完成 restart）+ 角标/通知已读体系 + DynamicText 半译 + 余额支付模式 + 生产验证脚本模式。
 - `references/translation-system-2026-08-09.md` — 翻译体系全景（静态键/i18nJson/UiTranslation/report-miss实时兜底/live-dict写入即翻/cron/词典缓存 7 层机制）+ ⚠️getTranslation SSR 固化切语言不更新（data-i18n+语言监听+LanguageSync自动refresh三件套）+ 售后 actor 中文标签坑 + 翻译键号占用坑 + 并发规范 + tar 自我包含事故 + 17TRACK JSON 乱码 + 售后证据 CDN 白名单。
 - `scripts/admin-i18n-verify.py` — 管理端批量 i18n 验证脚本:① 页面 data-i18n* 键 zh/en 双区存在性(MISSING_ZH/EN,防键名泄漏);② JSX 裸中文文本节点漏标探针;③ 表达式位 JS 串字面量中文补扫(EXPR_HITS,供人工按豁免清单分类)。用法见脚本 docstring。
+
+## 壳层新增（2026-11-21 同步）
+
+<!-- split-index -->
+## Section index
+- [定时生成订单 / 时区一致性 / 生产psql(2026-08-13)](references/split-01-psql-2026-08-13.md)
+- [资金中心待结算明细(2026-08-14)](references/split-02-2026-08-14.md)
+- [★翻译铁律(用户 2026-08-14 明令,所有任务适用)](references/split-03-2026-08-14.md)
+- [AI生图批量场景图 / 产品图册(2026-08-13)](references/split-04-ai-2026-08-13.md)
+- [客服系统 / 域名隔离 / 翻译键(2026-08-13)](references/split-05-2026-08-13.md)
+- [售后状态归一 / 订单时间线发货节点(2026-08-13)](references/split-06-2026-08-13.md)
+- [支付受限页 / 翻译键完整性(2026-08-13)](references/split-07-2026-08-13.md)
+- [待售后状态规则 / 已发货锁定 / 支付官方logo(2026-08-13)](references/split-08-logo-2026-08-13.md)
+- [卖家端侧边栏红点 / nav-counts badgeKey(2026-08-13)](references/split-09-nav-counts-badgekey-2026-08-13.md)
+- [厂家报价单生成(2026-08-13)](references/split-10-2026-08-13.md)
+- [卖家端订单锁死 / 生产验证技巧(2026-08-13)](references/split-11-2026-08-13.md)
+- [角色权限页 / 支付品牌图标(2026-08-13)](references/split-12-2026-08-13.md)
+- [接手第一件事](references/split-13-section.md)
+- [环境坑](references/split-14-section.md)
+- [CSS 架构坑(app/globals.css — 最重要,改了不生效先查这)](references/split-15-css-app-globals-css.md)
+- [AppleSelect 下拉替换(原生 select → 苹果风白面板,2026-08-05 首轮 9 文件 21 个)](references/split-16-appleselect-select-2026-08-05-9-21.md)
+- [设计 token](references/split-17-token.md)
+- [看图工具(2026-08-04 起,用户约定"本会话统一走 API 看图")](references/split-18-2026-08-04-api.md)
+- [验证流程(改样式后必做)](references/split-19-section.md)
+- [红线(硬性)](references/split-20-section.md)
+- [卖家端\"删 UI 元素\"工作流(2026-08-06 多次出现)](references/split-21-ui-2026-08-06.md)
+- [代码史山清理(2026-08-04 首轮,commit faf6d98)](references/split-22-2026-08-04-commit-faf6d98.md)
+- [批量脚本纪律与翻译键坑(2026-08-06 实测,两次踩)](references/split-23-2026-08-06.md)
+- [管理端批量 i18n 落地模式(2026-08-06 第三轮,6 页 102 键 zh/en 双区,可复用)](references/split-24-i18n-2026-08-06-6-102-zh-en.md)
+- [卖家端审核流模式(2026-08-06 落地,可复用)](references/split-25-2026-08-06.md)
+- [用户工作流偏好(苹果风收尾阶段)](references/split-26-section.md)
+- [本地上品工具(卖家本地自动上架,2026-08-12 状态)](references/split-27-2026-08-12.md)
+- [2026-08-12 下午实录(身份卡闪烁/批量统一设值/翻页/类目路径)](references/split-28-2026-08-12.md)
+- [2026-08-12 晚实录(编辑页主售价双层根因/无头Chrome验证/同类bug排查)](references/split-29-2026-08-12-chrome-bug.md)
+- [2026-08-12 深夜实录(桌面素材模板更新/3品补铺/店铺归属澄清)](references/split-30-2026-08-12-3.md)
+- [2026-08-12 深夜补实录(翻译回退根因/公司名称语义/上品工具重试与切换店铺)](references/split-31-2026-08-12.md)
+- [生产部署与验证（2026-08-08 实测，多轮踩坑后固化）](references/split-32-2026-08-08.md)
+- [部署中断 → crash loop 恢复流程（2026-08-10 实录）](references/split-33-crash-loop-2026-08-10.md)
+- [PM2 多实例进程内缓存不同步 → "改了刷新不变"(2026-08-12 实测,重大)](references/split-34-pm2-2026-08-12.md)
+- [2026-08-12 收官实录(批量订单时间格式/超管账号)](references/split-35-2026-08-12.md)
+- [2026-08-13 实录(批量订单上限/工作台KPI日期筛选/钱包同步)](references/split-36-2026-08-13-kpi.md)
+- [2026-08-13 凌晨实录(客服系统独立/买家资金记录删除)](references/split-37-2026-08-13.md)
+- [2026-08-13 卖家端会话管理(置顶/标未读/删除,commit 7eced81)](references/split-38-2026-08-13-commit-7eced81.md)
+- [2026-08-13 实录(商品详情SKU下主副图/客服聊天系统优化)](references/split-39-2026-08-13-sku.md)
+- [2026-08-13 实录(客服端/agent + 客服身份 + 头像统一 + 入口独立)](references/split-40-2026-08-13-agent.md)
+- [2026-08-13 实录(纯客服账号权限隔离,commit ffee733 + b7f1b6e)](references/split-41-2026-08-13-commit-ffee733-b7f1b6e.md)
+- [2026-08-13 补实录(普通用户灰色默认头像,commit 049bd68)](references/split-42-2026-08-13-commit-049bd68.md)
+- [2026-08-13 实录(管理端未登录隐藏侧边栏/域名隔离/客服翻译全覆盖)](references/split-43-2026-08-13.md)
+- [2026-08-13 实录(角色权限页UI方案A,commit f9d22cd + 8559e34)](references/split-44-2026-08-13-ui-a-commit-f9d22cd-8559e34.md)
+- [Next.js 动态段冲突 → 全站 500（2026-08-11 实录，重大）](references/split-45-next-js-500-2026-08-11.md)
+- [买家支付链路规则（2026-08-11 多 bug 修复实录）](references/split-46-2026-08-11-bug.md)
+- [卖家端草稿回填模式（2026-08-11 实录）](references/split-47-2026-08-11.md)
+- [邮件配置恢复（2026-08-10 实录）](references/split-48-2026-08-10.md)
+- [服务器 522 / "全部404"事故排查（2026-08-10 实录，非攻击判定）](references/split-49-522-404-2026-08-10.md)
+- [2026-08-11 下半场实录（翻译/精度/表单/性能/通知/客服）](references/split-50-2026-08-11.md)
+- [参考资料](references/split-51-section.md)

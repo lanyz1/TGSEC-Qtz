@@ -8,6 +8,7 @@ description: >-
 
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-av-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-av-evasion/…')`，不要相对 `references/legacy/` 解析。
 
+
 # SKILL: AV/EDR Evasion — Expert Attack Playbook
 
 > **AI LOAD INSTRUCTION**: Expert AV/EDR evasion techniques for Windows. Covers AMSI bypass, ETW bypass, .NET assembly loading, shellcode execution, process injection, unhooking, payload encryption, and signature evasion. Base models miss detection-specific bypass chains and syscall-level evasion nuances.
@@ -294,6 +295,31 @@ ConfuserEx / .NET Reactor / Obfuscar
 | **Brute Ratel** | Badger agent, syscall evasion, ETW/AMSI bypass built-in |
 
 ---
+
+## 8.5 父进程信任链伪造（源 `Kelcoin/EndfieldDirectLauncher`，2026-11）
+
+越来越多授权门/反作弊/EDR 不看"你是谁"，看**"你的父进程是谁 + 它有没有签名"**。这套校验可以完整伪造。
+
+**目标校验（真实案例：终末地 OneChannelLC.dll）**：
+
+1. 父进程映像名必须是 `Games.exe`
+2. 该映像必须带发行商有效 Authenticode 签名
+3. 失败码可区分：名字不对 → `errorCode: 10100`；名字对但没签名 → `2148204800 (0x800B0100 TRUST_E_NOSIGNATURE)` + `10101`
+
+**绕过四步**：
+
+1. 从同目录复制一个**带发行商签名**的 exe 到 `%TEMP%\...\Games.exe`（校验只看名字和签名，**不看路径**）
+2. `CreateProcessW(..., CREATE_SUSPENDED, ...)` 拉起它 —— 进程存在，但一条指令都不执行
+3. `InitializeProcThreadAttributeList` + `UpdateProcThreadAttribute(PROC_THREAD_ATTRIBUTE_PARENT_PROCESS)` 指定它为父进程，再 `CreateProcessW` 启目标
+4. 退出后终止挂起父进程、删副本；父进程挂 `KILL_ON_JOB_CLOSE` job（**job 必须在子进程创建之后挂**，否则连坐）
+
+**检测盲点（关键）**：该校验模块导入表里**没有 `WinVerifyTrust`** —— 它用 `LoadLibraryExA` + `GetProcAddress` 动态取。只翻导入表会误判成"只比名字"。逆向时看字符串和 `GetProcAddress` 的参数字符串，别看导入表。
+
+**迁移面**：任何"父进程名校验 / 父进程签名校验 / 祖先进程校验"的授权门、反作弊、EDR 行为规则都吃这套。只要目标机器上存在**任意一个带合法签名的可执行文件**（系统目录一大堆），就能造出"合法父进程"。判据：目标进程是否用 `PROC_THREAD_ATTRIBUTE_PARENT_PROCESS` 之外的路径判断亲缘关系（Job/会话/窗口站也能判，先看它查哪一层）。
+
+## 8.6 Go x64 implant 生成器：gh0stloader Atlas（源 `J4ck3LSyN-Gen2/gh0stloader-atlas-v01`，2026-11）
+
+`references/gh0stloader-atlas.md` — 生成器不跑目标，`gh0stLoader01.py` 吐 Go 工程 → `GOOS=windows GOARCH=amd64 go build -ldflags="-s -w -H=windowsgui"`。C2 是 **X25519 ECDH + KDF + AES-256-GCM gossip mesh**（无中心、前向保密、去重 + peer eviction），baked seed AES-GCM 加密后 XOR 混淆，`strings` 拿不到端点。规避：**Halo's Gate 两种 stub 形式都支持**的 ntdll 导出哈希遍历取 SSN、间接 syscall（Allocate→Write→Protect→CreateThreadEx）、HKCU Run 持久化、`USERDOMAIN`+`COMPUTERNAME` 沙箱门。**ETW bypass 未实现（作者明确标 seam）**。
 
 ## 9. AV/EDR EVASION DECISION TREE
 

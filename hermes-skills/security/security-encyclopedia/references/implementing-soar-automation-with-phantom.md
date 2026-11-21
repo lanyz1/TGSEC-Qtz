@@ -93,7 +93,7 @@ Set up integrations with security tools via SOAR Apps:
   "asset_name": "ad_prod",
   "configuration": {
     "server": "dc01.company.com",
-    "username": "<EMAIL-REDACTED>",
+    "username": "soar_service@company.com",
     "password": "SERVICE_ACCOUNT_PASSWORD",
     "ssl": true
   }

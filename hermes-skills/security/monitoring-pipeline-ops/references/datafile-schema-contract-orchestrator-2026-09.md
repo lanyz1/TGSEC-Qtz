@@ -29,7 +29,7 @@
 ps 进程数 > 0 → log 出现本轮进度 → 结果文件 mtime 更新 → 消费端字段能读到
 
 ## 附带运维修复(同批实证)
-- 增量 seen 文件:改 `{token: <REDACTED> dict + 加载时裁剪 >6h;旧纯 list 格式 = 过期池直接弃
+- 增量 seen 文件:改 `{token: login_time}` dict + 加载时裁剪 >6h;旧纯 list 格式 = 过期池直接弃
 - 串行分发改 ThreadPoolExecutor(4 并发):8 台 ~2min → ~30s;注意 BOXES 三元组配 enumerate 解包(lambda 取 4 项 IndexError)
 - bot.log 轮转:apt install logrotate + /etc/logrotate.d/pixbot(daily/50M/**copytruncate**——进程持 fd 必须 copytruncate)
 - 采集机 SSH 封禁会自动恢复:先 ssh 探测再让用户去控制台放行

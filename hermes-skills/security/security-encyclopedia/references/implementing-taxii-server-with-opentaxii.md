@@ -70,7 +70,7 @@ taxii_data = {
     "discovery": {
         "title": "Threat Intelligence TAXII Server",
         "description": "TAXII 2.1 server for sharing CTI indicators",
-        "contact": "<EMAIL-REDACTED>",
+        "contact": "soc@organization.com",
         "default": "https://taxii.organization.com/api/",
         "api_roots": ["https://taxii.organization.com/api/"]
     },

@@ -52,7 +52,7 @@ services:
     image: opencti/platform:6.4.4
     environment:
       - APP__PORT=8080
-      - APP__ADMIN__EMAIL=<EMAIL-REDACTED>
+      - APP__ADMIN__EMAIL=admin@opencti.io
       - APP__ADMIN__PASSWORD=ChangeMeNow
       - APP__ADMIN__TOKEN=your-admin-token-uuid
       - ELASTICSEARCH__URL=http://elasticsearch:9200

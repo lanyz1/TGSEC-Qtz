@@ -226,7 +226,7 @@ key = response['Plaintext']
 # HashiCorp Vault
 import hvac
 client = hvac.Client(url='https://vault.example.com')
-secret = <REDACTED>'myapp/config')
+secret = client.secrets.kv.read_secret_version(path='myapp/config')
 key = secret['data']['data']['encryption_key']
 ```
 

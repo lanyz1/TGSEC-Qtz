@@ -20,7 +20,7 @@ router.refresh()/新请求命中 B/C/D 返回 60s 内旧 catalog → 旧值。
 ## 本地端到端复现(2026-08-12 实测)
 1. `pnpm db:gen:dev && pnpm dev`;缺列先 `pnpm db:push:dev`
 2. 改一个测试商品 variants 为 9999/9999(记录原值,测完恢复)
-3. curl 登录卖家账号(本地 <EMAIL-REDACTED> / Demo@2026view):
+3. curl 登录卖家账号(本地 demo-view@example.com / Demo@2026view):
    `POST /api/auth/login {role:'seller',email,password}` -c cookie
 4. `PATCH /api/seller/products/<id>` body `{skuItems:[{sku,price,stock:0},{sku,price,stock:9999}]}`
    → 返回 inventory:9999 = 正常;node 直查 DB 已落库 = 代码逻辑无 bug

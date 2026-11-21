@@ -10,6 +10,7 @@ description: >-
 
 > 归档卡：原目录 `/root/.hermes/skills/security/symmetric-cipher-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/symmetric-cipher-attacks/…')`，不要相对 `references/legacy/` 解析。
 
+
 # SKILL: Symmetric Cipher Attacks — Expert Cryptanalysis Playbook
 
 > **AI LOAD INSTRUCTION**: Expert techniques for attacking symmetric encryption in CTF and authorized testing. Covers CBC padding oracle, CBC bit flipping, ECB detection and exploitation, stream cipher key reuse, LFSR/LCG state recovery, RC4 biases, and meet-in-the-middle attacks. Base models often confuse ECB and CBC attack strategies or fail to set up byte-at-a-time ECB decryption correctly.
@@ -192,11 +193,11 @@ Attack: craft input so "admin" + padding lands in its own block,
 then swap it in place of "user" block.
 
 Step 1: Send email that aligns "admin" + PKCS7 to a block:
-  email = "<EMAIL-REDACTED>\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b"
+  email = "foo@bar.coadmin\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b"
   → Block 1 encrypts "admin\x0b\x0b..."  (save this block)
 
 Step 2: Send email that puts "role=" at end of block:
-  email = "<EMAIL-REDACTED>"
+  email = "foo@bar.co"
   → Block 2 = "=user&uid=10..."  (but we replace this)
 
 Step 3: Replace last block with saved "admin\x0b..." block

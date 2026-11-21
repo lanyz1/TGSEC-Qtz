@@ -1,6 +1,6 @@
 # Source-Map → Source → Credential-Lake Chain（ELD/teledash 全家桶实证，2026-08-29）
 
-双面板 FastAPI 站（teledash + board，46.8.176.216）从无凭据到 admin 的完整链。原计划并入 SKILL.md §6a，因写入门槛暂存此处。
+双面板 FastAPI 站（teledash + board，203.0.113.216）从无凭据到 admin 的完整链。原计划并入 SKILL.md §6a，因写入门槛暂存此处。
 
 ## 1. openapi.json 全开 = 任务表
 - 先拉 spec（91KB / 60 paths），再对**每个声明 BearerAuth 的端点做无 Token 实测**。
@@ -18,7 +18,7 @@
 
 ## 4. 凭据复用打登录
 - 127 组 → 两套系统 login 批量试 → teledash 1 账号 + board 11 账号命中。
-- `<EMAIL-REDACTED>` = **role=admin**（JWT payload 解码确认）。按 role 分级使用 token。
+- `bbyuldashev@gmail.com` = **role=admin**（JWT payload 解码确认）。按 role 分级使用 token。
 
 ## 5. admin token → 全量导出
 contacts 12,100 / messages 75,000（89MB）/ drivers 2,356 / companies 534 / tasks 3,900 / inspections 3,015 / users 59（含工资字段）。

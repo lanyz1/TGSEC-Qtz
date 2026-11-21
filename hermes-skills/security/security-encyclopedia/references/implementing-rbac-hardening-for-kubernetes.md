@@ -214,7 +214,7 @@ kubectl get pods --all-namespaces -o json | jq -r '
 kubectl krew install rbac-lookup
 
 # View RBAC for a specific user
-kubectl rbac-lookup <EMAIL-REDACTED>
+kubectl rbac-lookup developer@company.com
 
 # View all RBAC bindings wide format
 kubectl rbac-lookup --kind user -o wide

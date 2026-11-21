@@ -99,7 +99,7 @@ EOF
 - **Intent 注入**：`PendingIntent`、`getParcelableExtra` 反序列化 Intent 不当 → 越权操作
 ```bash
 # 深链触发测试
-adb shell am start -W -a android.intent.action.VIEW -d "myapp://auth?token=<REDACTED>"
+adb shell am start -W -a android.intent.action.VIEW -d "myapp://auth?token=ATTACKER_TOKEN"
 adb shell am start -W -a android.intent.action.VIEW -d "myapp://payment?amount=9999"
 # 未校验来源/参数 → 可能直接处理支付/转账等敏感动作
 

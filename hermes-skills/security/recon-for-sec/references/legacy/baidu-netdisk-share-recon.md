@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/baidu-netdisk-share-recon/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/baidu-netdisk-share-recon/SKILL.md on 2026-10-21 -->
+
 ---
 name: baidu-netdisk-share-recon
 description: "百度网盘分享链接侦察:提取分享人身份+文件清单。触发 百度网盘/提取码。"
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/baidu-netdisk-share-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/baidu-netdisk-share-recon/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/baidu-netdisk-share-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/baidu-netdisk-share-recon/…')`，不要相对 `references/legacy/` 解析。
 
@@ -22,7 +27,7 @@ description: "百度网盘分享链接侦察:提取分享人身份+文件清单�
 |---|---|
 | `surl` | 分享短码。URL `/s/1yNDV6LG-UTwx5IuvHga_aQ` 里，**去掉紧跟 `/s/` 的那个 `1`**，剩 `yNDV6LG-UTwx5IuvHga_aQ` |
 | `share_uk` | 分享者数字 ID（如 3817221014） |
-| `shareid` | 该次分享的 ID（如 <PHONE-REDACTED>），**与 share_uk 强绑定** |
+| `shareid` | 该次分享的 ID（如 13088400234），**与 share_uk 强绑定** |
 | `BDCLND` | 输对提取码后服务端下发的 cookie（值 = `randsk` 的 url-decode） |
 | `fs_id` | 文件在网盘内的唯一 ID |
 | `bdstoken` | 登录态令牌，未登录为空 |
@@ -35,7 +40,7 @@ description: "百度网盘分享链接侦察:提取分享人身份+文件清单�
 
 ```bash
 curl -sL -m 40 -c cj.txt -b cj.txt \
-  -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' \
+  -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/203.0.113.0 Safari/537.36' \
   -H 'Accept-Language: zh-CN,zh;q=0.9' \
   'https://pan.baidu.com/share/init?surl=<SURL>&pwd=<PWD>' -o share.html
 ```
@@ -45,7 +50,7 @@ curl -sL -m 40 -c cj.txt -b cj.txt \
 页面里找 `locals.mset({...})`（**不是** `yunData`），关键字段：
 
 ```json
-{"share_uk":"3817221014","shareid":<PHONE-REDACTED>,"linkusername":"微**优惠",
+{"share_uk":"3817221014","shareid":13088400234,"linkusername":"微**优惠",
  "owner_vip_level":4,"owner_vip_type":2,"sharetype":0,"loginstate":0}
 ```
 

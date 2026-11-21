@@ -13,7 +13,7 @@
 
 ### 1. 邮箱订单查询 IDOR（Critical）
 - `/search-order-by-email` 无 `search_pwd` 保护
-- `<EMAIL-REDACTED>` 命中 5 个订单（2 已完成 + 3 待支付）
+- `1111@qq.com` 命中 5 个订单（2 已完成 + 3 待支付）
 - 已完成订单 `3WWGU9TINN5ONN8V`（¥120，香港ID×20）直接泄露 20 个苹果ID完整凭据
 - 已完成订单 `8Q4S0MLHHKQ8WUQN`（¥6，香港ID×1）泄露 1 个
 - 卡密格式：`邮箱\t密码\t密保1\t密保2\t密保3\t生日`
@@ -39,12 +39,12 @@
 
 ## Cloudflare 绕过
 - crt.sh 发现 14 个子域名
-- `www.iospifa.com` → `64.90.20.159`（非 CF 代理）
-- `pay.iospifa.com` → `64.90.20.159`（同上）
-- `test.iospifa.com` → `154.44.31.60`（独立测试服务器）
-- 源 IP 64.90.20.159：SSH(22) + HTTP(80) + HTTPS(443)，Ubuntu + Nginx + OpenSSH 9.6p1
-- 源 IP 154.44.31.60：SSH(22) only，OpenSSH 8.9p1
-- 直连验证：`curl -sk https://64.90.20.159/ -H 'Host: iospifa.com'` → 200
+- `www.iospifa.com` → `198.51.100.159`（非 CF 代理）
+- `pay.iospifa.com` → `198.51.100.159`（同上）
+- `test.iospifa.com` → `192.0.2.60`（独立测试服务器）
+- 源 IP 198.51.100.159：SSH(22) + HTTP(80) + HTTPS(443)，Ubuntu + Nginx + OpenSSH 9.6p1
+- 源 IP 192.0.2.60：SSH(22) only，OpenSSH 8.9p1
+- 直连验证：`curl -sk https://198.51.100.159/ -H 'Host: iospifa.com'` → 200
 
 ## 子域名（crt.sh）
 `pay` `upay` `usdt` `shop` `test` `test2` `wiki` `mycamden` `papajon-pizza` `1` `2`

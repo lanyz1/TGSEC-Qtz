@@ -1,7 +1,7 @@
 # Qavlixor 生产部署（2026-08-06 首次实战）
 
 ## 服务器连接（关键）
-- `root@202.95.1.135`，**SSH 端口 12125**（22/2222/22000/1022 全被安全策略拒绝——Connection closed/Error reading SSH protocol banner，不要浪费时间试标准端口）
+- `root@203.0.113.135`，**SSH 端口 12125**（22/2222/22000/1022 全被安全策略拒绝——Connection closed/Error reading SSH protocol banner，不要浪费时间试标准端口）
 - 密码：`~/.ssh/deploy_pw` 明文文件（本机已有），无 sshpass → 用 **python paramiko** 连接最稳
 - 服务器环境：node v22.23.0、pnpm 11.5.3、PG 127.0.0.1:5432（qavlixor_prod）、磁盘 68G 空闲、**服务器无 git**（archive 部署正确）
 - PM2：应用名 `tiktok-marketplace`，4 fork 实例（3000-3003）
@@ -61,13 +61,13 @@ UI 键翻译（translations.ts）是**客户端 LanguageSync 处理 data-i18n**�
   grep -rlE 'بحث عن المنتجات' /www/tiktok/.next-build/static/chunks/ | head -1   # 阿语
   ```
   全部命中 = 语言包已编译进客户端 chunk，线上切换语言即生效。
-- **本机浏览器/curl 访问线上 202.95.1.135 HTTP 可能 000 空响应**（服务器对本机出口 IP 的来源限制——部署全程都这样，80 TCP 通但空响应；SSH 12125 不受影响）。**判断部署成功一律以服务器本地为准**：`curl 127.0.0.1:3000/` 200 + 自环 `curl http://202.95.1.135/` 200 + `pm2 list` 4 实例 online + bundle grep 命中。别把本机访问被拒误判为部署失败。
+- **本机浏览器/curl 访问线上 203.0.113.135 HTTP 可能 000 空响应**（服务器对本机出口 IP 的来源限制——部署全程都这样，80 TCP 通但空响应；SSH 12125 不受影响）。**判断部署成功一律以服务器本地为准**：`curl 127.0.0.1:3000/` 200 + 自环 `curl http://203.0.113.135/` 200 + `pm2 list` 4 实例 online + bundle grep 命中。别把本机访问被拒误判为部署失败。
 
 ## 验证 UI 中文文案（SSR HTML 抓取法，2026-08-08 余额支付部署实战）
 **与上面语言包验证相反**：组件里的中文文案（如结算页"余额支付"）grep static chunks **会落空**（webpack 压缩/unicode 转义/拆 chunk——原文和 `\u4f59\u989d` 转义形式都查不到）——**这不是部署失败**。可靠验证 = **登录态 node 脚本抓 SSR HTML**：
 ```js
 // /www/tiktok/verify-ssr.cjs（登录 → GET 目标页 → 检查 HTML）
-const l = await fetch(B + '/api/auth/login', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email:'<EMAIL-REDACTED>', password:'QaTest!2026', role:'buyer'})});
+const l = await fetch(B + '/api/auth/login', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email:'qa-buyer-1@qavlixor.test', password:'QaTest!2026', role:'buyer'})});
 const cookie = l.headers.get('set-cookie')?.split(';')[0] || '';
 const page = await fetch(B + '/checkout?product=<id>&sku=<sku>&qty=1', { headers: { cookie } });
 const html = await page.text();

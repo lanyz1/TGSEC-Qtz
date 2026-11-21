@@ -118,7 +118,7 @@ curl -X GET https://api.target.com/api/v1/admin/users \
 
 # Test session invalidation after logout
 TOKEN=$(curl -s -X POST https://api.target.com/api/v1/auth/login \
-  -d '{"email":"<EMAIL-REDACTED>","password":"pass"}' | jq -r '.token')
+  -d '{"email":"test@test.com","password":"pass"}' | jq -r '.token')
 
 # Logout
 curl -X POST https://api.target.com/api/v1/auth/logout \

@@ -127,7 +127,7 @@ adb forward tcp:40310 tcp:40310
 http://127.0.0.1:40310/getcuid?secret=0&mcmdf=inapp_&callback=test_deviceid_callback
 http://127.0.0.1:6259/getcuid?secret=0&mcmdf=inapp_&callback=test_deviceid_callback
 http://127.0.0.1:7777/getcuid?callback=test_deviceid_callback
-http://127.0.0.1:40310/getapplist?secret=<REDACTED>
+http://127.0.0.1:40310/getapplist?secret=0&mcmdf=inapp_baidu_bdgjs&callback=_box_jsonp506
 ```
 危害：该本地端口**无调用者身份验证**且监听 `0.0.0.0` 时，同一局域网/网页 JS 借浏览器可达 → 远程读设备信息/静默装包。同类本地 HTTP 服务（NanoHTTPD）走 `webview-deeplink-bridge`。
 

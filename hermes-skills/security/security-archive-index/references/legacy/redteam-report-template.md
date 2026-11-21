@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/redteam-report-template/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/redteam-report-template/SKILL.md on 2026-10-21 -->
+
 ---
 name: redteam-report-template
 description: Client-facing red-team deliverable format — codifies the Subject / Observations / Description / Impact / Recommendation / PoC structure used for external red-team engagements (not bug-bounty platform reports). Different audience, different tone, different cadence. Built from an authorized engagement deliverable where 14 findings were packaged into a 52KB MD + 2.2MB DOCX with 16 embedded screenshots. Use when the engagement is "external red team for an enterprise client" (not H1/Bugcrowd/Intigriti), when generating the final report, when the client has specified a custom report format, or when packaging findings into DOCX/PDF.
@@ -9,6 +11,9 @@ license: MIT
 category: redteam
 tags: [report, template, redteam]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/redteam-report-template`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-report-template/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/redteam-report-template`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-report-template/…')`，不要相对 `references/legacy/` 解析。
 
@@ -107,7 +112,7 @@ If a finding was confirmed and then stopped working, that is almost always a CLI
 
 ### 2. Don't hedge in the Impact section
 Bad: "An attacker could potentially be able to access user data, which may lead to..."
-Good: "An attacker reads any user's profile data. Demonstrated on test user `<EMAIL-REDACTED>` at 14:22 IST."
+Good: "An attacker reads any user's profile data. Demonstrated on test user `victim@target.com` at 14:22 IST."
 
 ### 3. Don't generic-CIA the impact
 Bad: "Loss of confidentiality and integrity of customer data"

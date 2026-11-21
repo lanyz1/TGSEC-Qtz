@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/bb-methodology/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/bb-methodology/SKILL.md on 2026-10-21 -->
+
 ---
 name: bb-methodology
 description: Use at the START of any bug bounty hunting session, when switching targets, or when feeling lost about what to do next. Master orchestrator that combines the 5-phase non-linear hunting workflow with the critical thinking framework (developer psychology, anomaly detection, What-If experiments). Routes to all other skills based on current hunting phase. Also use when asking "what should I do next" or "where am I in the process."
@@ -9,6 +11,9 @@ license: MIT
 category: redteam
 tags: [bug-bounty, methodology, recon, redteam]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/bb-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/bb-methodology/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/bb-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/bb-methodology/…')`，不要相对 `references/legacy/` 解析。
 
@@ -451,7 +456,7 @@ A bypass claim requires response **body** differential, not just status code.
 - Always diff the body side-by-side before claiming bypass: `diff <(curl ... baseline) <(curl ... bypass)`.
 - Status-code-only claims (e.g. "Host header X gave 200 instead of 403") are the most common rejected-as-N/A category on bug bounty platforms.
 
-**Lesson from an authorized engagement:** `Host: target.example:<EMAIL-REDACTED>` returned HTTP 200 instead of the baseline 403. Looked like a Host-header bypass. But the body was byte-identical (8341 bytes both) — the AWS ELB normalised the Host to `target.example:80`, dropping the `@evil` portion. Not a bypass.
+**Lesson from an authorized engagement:** `Host: target.example:80@evil.example.com` returned HTTP 200 instead of the baseline 403. Looked like a Host-header bypass. But the body was byte-identical (8341 bytes both) — the AWS ELB normalised the Host to `target.example:80`, dropping the `@evil` portion. Not a bypass.
 
 ### Statistical-Sample Rule (for timing-based claims)
 
@@ -600,3 +605,17 @@ The discipline rules in this file — OOB Gate, Marker Discipline, Body-Diff Rul
 
 Verified across Phase 2D's hardened-lab campaign: 8/8 discipline rules fired correctly against fake-bug-shaped behavior (URL echo dressed as XSS, word collision dressed as reflection, status-code-only "bypasses" with byte-identical bodies, 200-OK leak-claims with no actual leak data). Validation rates fall sharply when these rules get skipped. The friction is the feature — if a rule feels obstructive, that's it doing its job. The findings it kills are the half that would have come back N/A anyway.
 - **`evidence-hygiene`** — When Phase 5 is collecting PoC screenshots / HARs. Workflow primitive: before any cookie / PII appears in a screenshot, hand off to `evidence-hygiene` for the redaction protocol.
+
+## 壳层新增（2026-11-21 同步）
+
+## 全文导航（已拆分）
+主卡保留前 3 节；其余 7 节在 `references/full.md`：
+- PART 2: WORKFLOW (What to Do)
+- PART 3: NAVIGATION & TIMING
+- PART 4: METHODOLOGY DISCIPLINE (False-Positive Prevention)
+- Verification
+- 2026 Field Additions (from The-XSS-Rat guide)
+- Related Skills & Chains
+- Operator Notes
+加载：`skill_view(name='bb-methodology', file_path='references/full.md')`
+> 全文较大（26506 字符），已分 3 片：`references/parts/index.md`（每片约 12KB）。整包仍可读 `references/full.md`。

@@ -137,7 +137,7 @@ CONTAINMENT - Endpoint Isolation via CrowdStrike:
 6. Verify containment: Host should show "Contained" status badge
 
 CONTAINMENT - Block C2 Domain at DNS:
-1. SSH to DNS server: ssh <EMAIL-REDACTED>
+1. SSH to DNS server: ssh admin@dns-primary.corp.local
 2. Add to block zone: echo "zone evil.com { type master; file /etc/bind/db.sinkhole; };" >> /etc/bind/named.conf.local
 3. Reload DNS: rndc reload
 4. Verify: dig @dns-primary evil.com (should resolve to sinkhole IP 10.0.0.99)
@@ -213,7 +213,7 @@ Version:          2.1
 Owner:            SOC Manager
 Last Reviewed:    2025-11-01
 Next Review:      2026-02-01
-Trigger:          Phishing email reported via <EMAIL-REDACTED> or phish button
+Trigger:          Phishing email reported via abuse@corp.com or phish button
 
 RACI MATRIX
 Activity                    | SOC L1 | SOC L2 | IR Lead | Legal | Comms

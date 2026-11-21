@@ -19,7 +19,7 @@ nav-counts API 数据源(`app/api/seller/nav-counts/route.ts`):
 ## 造数验证模式(红点类功能)
 生产插入测试数据 → 无头刷新看红点 → **按标记清理**:
 - 通知:`templateKey: 'test_badge'` 标记,清理 `deleteMany({ templateKey: { in: [...] } })`
-- 消息:用固定 senderEmail 标记(`<EMAIL-REDACTED>`),清理按 senderEmail;会话可复用已有买家会话(不用新建),删消息即可
+- 消息:用固定 senderEmail 标记(`badge-test-buyer@qavlixor.test`),清理按 senderEmail;会话可复用已有买家会话(不用新建),删消息即可
 - 无头断言:登录 → 抓 `.qx-console-sidebar` 内所有 `a > em` 的文本映射到导航项文本
 
 ## 踩坑(prisma 字段)

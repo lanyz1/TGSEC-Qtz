@@ -293,7 +293,7 @@ $ python3 pst_analyzer.py /analysis/pst_output /analysis/email_report
 
 PST Forensic Analysis Report
 ==============================
-Source: jsmith_archive.pst (<EMAIL-REDACTED>)
+Source: jsmith_archive.pst (john.smith@corporate.com)
 Date Range: 2023-06-01 to 2024-01-18
 
 --- Mailbox Statistics ---
@@ -306,11 +306,11 @@ Date Range: 2023-06-01 to 2024-01-18
 --- Phishing / Suspicious Emails ---
 Email #8923
   Date:        2024-01-15 14:30:22 UTC
-  From:        "IT Support" <<EMAIL-REDACTED>>
-  To:          <EMAIL-REDACTED>
+  From:        "IT Support" <it-support@c0rporate-help.com>
+  To:          john.smith@corporate.com
   Subject:     Urgent: Password Reset Required
   Headers:
-    Return-Path:    <EMAIL-REDACTED>
+    Return-Path:    bounce@mail-relay.c0rporate-help.com
     X-Originating-IP: 203.0.113.55
     Received:       from mail-relay.c0rporate-help.com (203.0.113.55)
     SPF:            FAIL (domain c0rporate-help.com)
@@ -324,8 +324,8 @@ Email #8923
 --- Data Exfiltration Indicators ---
 Email #9102
   Date:        2024-01-16 03:15:45 UTC
-  From:        <EMAIL-REDACTED>
-  To:          <EMAIL-REDACTED>
+  From:        john.smith@corporate.com
+  To:          j.smith.personal8842@protonmail.com
   Subject:     (no subject)
   Attachments:
     - archive_part1.7z (24.5 MB) - encrypted
@@ -333,8 +333,8 @@ Email #9102
 
 Email #9103
   Date:        2024-01-16 03:18:22 UTC
-  From:        <EMAIL-REDACTED>
-  To:          <EMAIL-REDACTED>
+  From:        john.smith@corporate.com
+  To:          j.smith.personal8842@protonmail.com
   Subject:     Re:
   Attachments:
     - archive_part3.7z (18.2 MB) - encrypted

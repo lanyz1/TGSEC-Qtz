@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/hunt-forgot-password/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/hunt-forgot-password/SKILL.md on 2026-10-21 -->
+
 ---
 name: hunt-forgot-password
 description: "Hunt Forgot Password / Account Recovery Authentication Flaws — 5 distinct patterns: (1) username enumeration via different responses for valid vs invalid email, (2) reset token exposed directly in the API response body, (3) reset token not invalidated after use (replay), (4) password reset link works from a different IP/browser (no binding), (5) no rate limit on the reset request endpoint. These are the standalone recovery-flow broken-auth primitives — distinct from reset-email host-header poisoning (hunt-host-header) and the full ATO chain (hunt-ato owns password-reset as an ATO path; prove the primitive here, chain it there). Detection: trace the full forgot-password flow from request to token to use; check response diffs between valid/invalid emails; test token replay after consumption. Medium to High (enumeration=Medium, token-reuse=High, account-takeover=Critical when chained to known-email)."
@@ -9,13 +11,16 @@ report_count: 6
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-forgot-password`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-forgot-password/…')`，不要相对 `references/legacy/` 解析。
 
+
+> 归档卡：原目录 `/root/.hermes/skills/security/hunt-forgot-password`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-forgot-password/…')`，不要相对 `references/legacy/` 解析。
+
 ## Autonomous Testing Priority
 
 **Start with username enumeration — it's the fastest win and gates the rest.**
 
 **Pattern 1 — Username enumeration (response difference for valid vs invalid email):**
-1. POST to the forgot-password endpoint with a clearly invalid email (e.g. `<EMAIL-REDACTED>`) — record the response body, status code, and length
-2. POST with an email you know exists (or try common patterns like `<EMAIL-REDACTED>`, `<EMAIL-REDACTED>`, `<EMAIL-REDACTED>`)
+1. POST to the forgot-password endpoint with a clearly invalid email (e.g. `nonexistent@fakedomain12345.com`) — record the response body, status code, and length
+2. POST with an email you know exists (or try common patterns like `admin@target.com`, `test@target.com`, `user@target.com`)
 3. Compare responses: different message ("Email sent" vs "Email not found"), different HTTP status, or meaningfully different body length = username enumeration confirmed
 4. Proof: enumeration is confirmed when the two responses differ measurably (baseline vs probe) in message text, status code, or body length
 
@@ -77,7 +82,7 @@ An uncapped reset endpoint enables:
 
 JSON API 的密码重置端点：同字段塞两个邮箱（`\n` 分隔）：
 ```json
-{"action":"reset-password", "email":"<EMAIL-REDACTED>\<EMAIL-REDACTED>"}
+{"action":"reset-password", "email":"accA@mail.com\naccB@mail.com"}
 ```
 - 结果：**两个邮箱都会收到重置链接**（@SirBagoza 实战，经 @ethical_h4ck3r_ 2026-09-17）。
 - 意义：邮件地址注入/账户混同；对只取首值校验、却对整串发信的实现命中率最高。

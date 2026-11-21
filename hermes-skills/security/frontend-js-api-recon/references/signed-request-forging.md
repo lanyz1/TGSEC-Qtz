@@ -25,9 +25,7 @@ hashes = dict(re.findall(r'(\d{1,4}):"([0-9a-f]{8})"',             seg))  # 42:"
 ## 3. 签名算法复刻（实测典型形态）
 ```js
 const rn="<X-Api-Key>", nn="<HMAC secret>", sn="1.0.0",
-      on="-----BEGIN PRIVATE KEY-----
-<REDACTED>
------END PRIVATE KEY-----";
+      on="-----BEGIN PRIVATE KEY----- <JS里明文硬编码的RSA私钥> -----END PRIVATE KEY-----";
 function an(t){const e=Date.now(), r=fn(t.data), n=un(), i=`${t.url}`;
   t.headers["X-Api-Version"]=sn; t.headers["X-Api-Key"]=rn; t.headers["X-Api-Timestamp"]=e;
   t.headers["X-Api-Nonce"]=n; t.headers["X-Api-Signature-Params"]=r.keys.join(",");

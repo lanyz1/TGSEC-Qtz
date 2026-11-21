@@ -413,7 +413,7 @@ class ProcessAnomalyDetector:
         """Fetch current values from historian API."""
         headers = {}
         if self.api_key:
-            <REDACTED>"Authorization"] = f"Bearer {self.api_key}"
+            headers["Authorization"] = f"Bearer {self.api_key}"
 
         tag_list = list(self.variables.keys())
         params = {"tags": ",".join(tag_list), "count": 1}

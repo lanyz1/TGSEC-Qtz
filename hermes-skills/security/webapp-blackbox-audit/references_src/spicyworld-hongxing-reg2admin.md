@@ -1,20 +1,20 @@
-# Case: 135.181.123.182 — SpicyWorld + 红杏(hongxingqq) 生态 — 注册即管理员 (CWE-862/BFLA)
+# Case: 203.0.113.182 — SpicyWorld + 红杏(hongxingqq) 生态 — 注册即管理员 (CWE-862/BFLA)
 
-日期: 2026-08-30~31 · 入口: http://135.181.123.182:3001/login (TG 账单 Bot 后台, Next.js 14, 未破)
-扩展面: 同机多端口 + 同运营者 Hetzner 第二台 (65.21.19.36) + App API (test-api.hongxingqq.org)
+日期: 2026-08-30~31 · 入口: http://203.0.113.182:3001/login (TG 账单 Bot 后台, Next.js 14, 未破)
+扩展面: 同机多端口 + 同运营者 Hetzner 第二台 (192.0.2.36) + App API (test-api.hongxingqq.org)
 
 ## 拓扑速查
 
 ```
-135.181.123.182 (Hetzner)
+203.0.113.182 (Hetzner)
 ├─ :3000/:3001 + :8082/:8083  "守财之奴" TG 群账单机器人后台 (Next.js 14, 单密码 admin_token cookie) — 未破
 │   └─ /day_xxb?chat_id=&date=  未鉴权群账单日报 (无数据)
 ├─ :9001/:8086/:3005  SpicyWorld 影视平台 (refine+Mantine SPA / Go API / Next 前台)
 ├─ :3004  LiveKit 直播 demo — /live/api/create_stream|create_ingress|list_rooms 全未鉴权
 └─ :443   nginx 占位 (Traefik 默认证书)
 
-65.21.19.36 (Hetzner)   红杏前台 :3000, spw-api 上游 :8090 (bearer 服务端失效), :3306 受保护
-107.148.60.198          红杏 App API (APISIX) — /api/auth/* /api/me/* /api/admin/*
+192.0.2.36 (Hetzner)   红杏前台 :3000, spw-api 上游 :8090 (bearer 服务端失效), :3306 受保护
+198.51.100.198          红杏 App API (APISIX) — /api/auth/* /api/me/* /api/admin/*
 ```
 
 ## 核心链: 开放注册 → 普通 token 直通 /admin/*
@@ -28,7 +28,7 @@
 ## 管理路由形状: 从 admin SPA bundle 提取, 不靠猜
 
 ```bash
-curl -s http://135.181.123.182:9001/assets/index-B1jaUH1S.js -o /tmp/spw_bundle.js
+curl -s http://203.0.113.182:9001/assets/index-B1jaUH1S.js -o /tmp/spw_bundle.js
 grep -o '/api/v1/admin/[a-zA-Z_/{}:.-]*' /tmp/spw_bundle.js | sort -u
 ```
 
@@ -52,7 +52,7 @@ grep -o '/api/v1/admin/[a-zA-Z_/{}:.-]*' /tmp/spw_bundle.js | sort -u
 2. 失败 → 用 vault 凭据 login。响应格式各异: Go 是 `{"code":0,"data":{"access_token"}}`, Node 直接 `{"token":...}`。
 3. 返回 `user not found` / `invalid credentials` → 直接 re-register 拿新 user_id, 并同步更新 vault, 避免下个会话拿失效凭据。
 
-本次实测: <EMAIL-REDACTED> (id 43) / <EMAIL-REDACTED> (id 41) 均为 re-register 产物; 上一会话的 sectesthx3/hx4 已被清理。
+本次实测: secadmin@t.tt (id 43) / secadmin2@t.tt (id 41) 均为 re-register 产物; 上一会话的 sectesthx3/hx4 已被清理。
 
 ## 证据卫生
 
@@ -63,4 +63,4 @@ grep -o '/api/v1/admin/[a-zA-Z_/{}:.-]*' /tmp/spw_bundle.js | sort -u
 
 - 账单 Bot 后台单密码 (常数时间比较, 时序无差异; Next.js CVE-2025-29927 middleware bypass 无效)
 - 红杏 JWT HS256 强密钥 (常见密钥字典未中)
-- 65.21.19.36:3306 MySQL (banner 空, 白名单), spw-api :8090 bearer (服务端 401)
+- 192.0.2.36:3306 MySQL (banner 空, 白名单), spw-api :8090 bearer (服务端 401)

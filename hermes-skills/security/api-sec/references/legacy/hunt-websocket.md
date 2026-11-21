@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/hunt-websocket/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/hunt-websocket/SKILL.md on 2026-10-21 -->
+
 ---
 name: hunt-websocket
 description: "Hunt WebSocket vulnerabilities — Cross-Site WebSocket Hijacking (CSWSH), missing/weak Origin validation on the WS handshake, no per-message authentication, message tampering, socket.io namespace/room authorization bypass, and handshake-layer Upgrade smuggling. Use when target has WebSocket endpoints (ws:// or wss://), socket.io / SignalR / Phoenix Channels, real-time features, chat, live dashboards, notifications, or trading platforms."
@@ -12,11 +14,14 @@ tags: [websocket, hunt, redteam]
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-websocket`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-websocket/…')`，不要相对 `references/legacy/` 解析。
 
+
+> 归档卡：原目录 `/root/.hermes/skills/security/hunt-websocket`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-websocket/…')`，不要相对 `references/legacy/` 解析。
+
 # HUNT-WEBSOCKET — WebSocket Security
 
 ## Crown Jewel Targets
 
-CSWSH (Cross-Site WebSocket Hijacking) with a cookie-authenticated handshake and no CSRF/per-connection token = <REDACTED> (real-time exfil of any logged-in victim's data).
+CSWSH (Cross-Site WebSocket Hijacking) with a cookie-authenticated handshake and no CSRF/per-connection token = High–Critical (real-time exfil of any logged-in victim's data).
 
 **Highest-value chains:**
 - **CSWSH → data exfil / ATO** — handshake authenticates via ambient cookie, no CSRF token, Origin not enforced → attacker page opens WS as the victim and streams their messages/PII/tokens. If the stream carries a session/refresh/CSRF token, this escalates to ATO.

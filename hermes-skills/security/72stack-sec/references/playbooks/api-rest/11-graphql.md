@@ -402,18 +402,18 @@ _批量暴力破解_
 ```
 # 批量密码尝试
 mutation {
-  attempt1: login(email: "<EMAIL-REDACTED>", password: "password1") { token }
-  attempt2: login(email: "<EMAIL-REDACTED>", password: "password2") { token }
-  attempt3: login(email: "<EMAIL-REDACTED>", password: "password3") { token }
-  attempt4: login(email: "<EMAIL-REDACTED>", password: "password4") { token }
-  attempt5: login(email: "<EMAIL-REDACTED>", password: "password5") { token }
+  attempt1: login(email: "admin@test.com", password: "password1") { token }
+  attempt2: login(email: "admin@test.com", password: "password2") { token }
+  attempt3: login(email: "admin@test.com", password: "password3") { token }
+  attempt4: login(email: "admin@test.com", password: "password4") { token }
+  attempt5: login(email: "admin@test.com", password: "password5") { token }
 }
 
 # 枚举用户
 query {
-  check1: userExists(email: "<EMAIL-REDACTED>")
-  check2: userExists(email: "<EMAIL-REDACTED>")
-  check3: userExists(email: "<EMAIL-REDACTED>")
+  check1: userExists(email: "admin@test.com")
+  check2: userExists(email: "root@test.com")
+  check3: userExists(email: "test@test.com")
 }
 ```
 

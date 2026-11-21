@@ -598,7 +598,7 @@ jwt\.decode\s*\((?!.*verify)|algorithms.*none|jwt\.sign.*null
 
 // 漏洞示例
 app.get('/admin', (req, res) => {
-    const token = <REDACTED>;
+    const token = req.headers.authorization;
     const decoded = jwt.decode(token);  // ❌ High: 未验证签名
     if (decoded.role === 'admin') {
         res.send('Admin panel');
@@ -609,7 +609,7 @@ app.get('/admin', (req, res) => {
 eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJyb2xlIjoiYWRtaW4ifQ.
 
 // 安全修复
-const secret = <REDACTED>;
+const secret = process.env.JWT_SECRET;
 try {
     const decoded = jwt.verify(token, secret, {
         algorithms: ['HS256']  // ✓ 明确指定算法
@@ -623,10 +623,10 @@ try {
 
 // 密钥安全
 // ❌ 硬编码密钥
-const SECRET = '<REDACTED>';
+const SECRET = 'my-secret-key-123';
 
 // ✓ 环境变量 + 强密钥
-const SECRET = <REDACTED>;  // 至少32字节随机
+const SECRET = process.env.JWT_SECRET;  // 至少32字节随机
 ```
 
 ---
@@ -741,7 +741,7 @@ app.post('/login', async (req, res) => {
     try {
         const user = await authenticate(req.body);
         console.log('Login:', req.body);  // ❌ Low: 密码记录到日志
-        res.json({ token: <REDACTED> });
+        res.json({ token: user.token });
     } catch (err) {
         res.status(500).json({ error: err.stack });  // ❌ Medium: 堆栈泄露
     }

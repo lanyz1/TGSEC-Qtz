@@ -10,6 +10,7 @@ metadata:
 
 > 归档卡：原目录 `/root/.hermes/skills/security/network-poisoning-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/network-poisoning-attack/…')`，不要相对 `references/legacy/` 解析。
 
+
 # 网络层投毒与欺骗攻击
 
 通过污染网络层协议（ARP、DHCP、DNS、WPAD 等）实现中间人定位或强制认证触发，是 NTLM relay 攻击最常用的前置步骤。

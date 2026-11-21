@@ -31,7 +31,7 @@
 宽松校验模式与Payload：
 1. 前缀匹配 startsWith("https://target.com"):
    https://target.com.attacker.com/callback
-   https://<EMAIL-REDACTED>/callback
+   https://target.com@attacker.com/callback
 2. 后缀匹配 endsWith("target.com/callback"):
    https://attacker.com/target.com/callback   （攻击者托管该路径读取?code=）
 3. 子域通配过宽 /^https:\/\/.*\.target\.com$/:

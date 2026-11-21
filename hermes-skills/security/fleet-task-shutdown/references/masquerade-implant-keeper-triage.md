@@ -3,13 +3,13 @@
 停机/收网时最容易被漏掉的一类"任务进程":它不叫 spray/scan/watch,名字像系统组件,
 还带 systemd 单元 + 用户态守护双保活。单个 kill 必然白干,必须按"先摘单元 → 隔离 keeper → 再杀 client"的顺序。
 
-## 实测样本(2026-10-22,本机 <IP-REDACTED>)
+## 实测样本(2026-10-22,本机 203.0.113.155)
 
 ```
 /usr/bin/ipv4_addrconf          21MB 静态 strip ELF,伪装系统网络组件
   fd 8/9/10 -> /memfd: (deleted)          运行时解密,磁盘上看不到载荷
   1/2      -> /tmp/ipv4_addrconf.log      日志故意丢 /tmp,不在 /var/log
-  ESTAB    <IP-REDACTED>:39900 -> 203.0.113.108:443   (AWS 新加坡,C2/monitor)
+  ESTAB    203.0.113.155:39900 -> 198.51.100.108:443   (AWS 新加坡,C2/monitor)
   /proc/<pid>/environ 含 VGLD_ID=vgld-48aae1dc         自愈标记
 /etc/systemd/system/vgld-48aae1dc.service   Description=Vigil client watchdog
   Restart=always / RestartSec=5 / KillMode=process / ExecStart=/bin/sh <watch.sh>

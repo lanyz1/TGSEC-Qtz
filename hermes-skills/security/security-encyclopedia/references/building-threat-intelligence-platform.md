@@ -85,7 +85,7 @@ services:
     ports:
       - "8443:443"
     environment:
-      - MISP_ADMIN_EMAIL=<EMAIL-REDACTED>
+      - MISP_ADMIN_EMAIL=admin@tip.local
       - MISP_BASEURL=https://localhost:8443
     volumes:
       - misp-data:/var/www/MISP/app/files
@@ -95,7 +95,7 @@ services:
     image: opencti/platform:6.4.4
     environment:
       - APP__PORT=8080
-      - APP__ADMIN__EMAIL=<EMAIL-REDACTED>
+      - APP__ADMIN__EMAIL=admin@tip.local
       - APP__ADMIN__PASSWORD=TIPAdminPassword
       - APP__ADMIN__TOKEN=tip-opencti-token-uuid
       - ELASTICSEARCH__URL=http://elasticsearch:9200

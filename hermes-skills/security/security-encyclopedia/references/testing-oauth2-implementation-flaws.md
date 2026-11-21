@@ -74,7 +74,7 @@ REDIRECT_BYPASS_PAYLOADS = [
     REDIRECT_URI,                                          # Legitimate
     "https://evil.com",                                    # Different domain
     "https://app.example.com.evil.com/callback",          # Subdomain of attacker
-    "https://<EMAIL-REDACTED>/callback",          # URL authority confusion
+    "https://app.example.com@evil.com/callback",          # URL authority confusion
     f"{REDIRECT_URI}/../../../evil.com",                  # Path traversal
     f"{REDIRECT_URI}?next=https://evil.com",              # Parameter injection
     f"{REDIRECT_URI}#https://evil.com",                   # Fragment injection

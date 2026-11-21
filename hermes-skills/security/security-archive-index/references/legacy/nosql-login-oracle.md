@@ -1,9 +1,14 @@
 <!-- archived from /root/.hermes/skills/security/nosql-login-oracle/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/nosql-login-oracle/SKILL.md on 2026-10-21 -->
+
 ---
 name: nosql-login-oracle
 description: Mongoose+bcrypt 登录口的类型冲突 oracle 与灰产建站工厂横向打法。
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/nosql-login-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nosql-login-oracle/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/nosql-login-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nosql-login-oracle/…')`，不要相对 `references/legacy/` 解析。
 
@@ -12,7 +17,7 @@ description: Mongoose+bcrypt 登录口的类型冲突 oracle 与灰产建站工�
 > **AI LOAD INSTRUCTION**: 两个互补主题。Part A 是 Mongoose+bcrypt 登录端点的
 > 500/401 用户枚举 oracle（比时序侧信道可靠）；Part B 是攻破小开发商主控 CRM 后
 > 横向其客户站群（灰产建站工厂画像）的完整方法论。来源：2026-09-01
-> earningplaner.com (4.193.188.121) 实战，全程实证。
+> earningplaner.com (198.51.100.121) 实战，全程实证。
 
 ---
 
@@ -66,14 +71,14 @@ print("FINAL:", known)
 1. **只污染 email 不够**：`{"email":{"$ne":null}}` + password 留字符串 →
    存在/不存在都返回 401（密码比较失败早退），oracle 不存在。**必须让
    password 本身成为类型冲突值**（`{}` 最稳，`$ne`/`$gt` 也行）。
-2. **时序侧信道会骗你**：本例时序先给出 `<EMAIL-REDACTED>` 假信号
+2. **时序侧信道会骗你**：本例时序先给出 `admin@earningplaner.com` 假信号
    （~980ms vs 基线 640ms，疑似噪声/慢哈希路径），oracle 才纠正真值为
-   `<EMAIL-REDACTED>`。并发负载下时序基线漂移，response-code oracle 优先。
+   `admin@admin.com`。并发负载下时序基线漂移，response-code oracle 优先。
 3. **Mongoose Cast 错误是二次确认**：`User validation failed: inviteCode:
    Cast to string failed for value "{'$ne': null}"` 说明操作符值已到达
    schema 层 —— 注入活着，即使该字段不是直接注入点。
-4. **真邮箱可能是开发者默认命名**：提取出 `<EMAIL-REDACTED>` 而非
-   `<EMAIL-REDACTED>`。拿到真值后立即接小定向字典（本例 `password123`
+4. **真邮箱可能是开发者默认命名**：提取出 `admin@admin.com` 而非
+   `admin@target.com`。拿到真值后立即接小定向字典（本例 `password123`
    第 10 次命中）—— 弱口令优先级铁律。
 5. **失效条件**：框架层 cast（对象直接 400/422）；bcrypt 前有预校验；
    Pydantic 严格类型栈（FastAPI）天然免疫。PHP/Node 老栈高发。
@@ -180,3 +185,10 @@ print("FINAL:", known)
 - `security/api-recon-and-docs` — JS chunk 端点提取
 - `security/business-logic-testing` — 结算/胜率类业务缺陷
 - `research/pentest-lessons` — 历史战报经验库（含本案例同类条目）
+
+## 壳层新增（2026-11-21 同步）
+
+2. **时序侧信道会骗你**：本例时序先给出 `<EMAIL-REDACTED>` 假信号
+   `<EMAIL-REDACTED>`。并发负载下时序基线漂移，response-code oracle 优先。
+4. **真邮箱可能是开发者默认命名**：提取出 `<EMAIL-REDACTED>` 而非
+   `<EMAIL-REDACTED>`。拿到真值后立即接小定向字典（本例 `password123`

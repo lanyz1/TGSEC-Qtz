@@ -364,7 +364,7 @@ cd <deploy>/jailbreak-fable
 D:\node.exe -e "
 import('@anthropic-ai/sdk').then(mod => {
   const client = new mod.default({
-    apiKey: <REDACTED> || 'test',
+    apiKey: process.env.ANTHROPIC_API_KEY || 'test',
     baseURL: process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com'
   });
   return client.messages.create({

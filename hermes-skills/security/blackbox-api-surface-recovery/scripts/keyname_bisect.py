@@ -7,7 +7,7 @@ once; if the "missing" message disappears, bisect the set to isolate the exact k
 Usage:
   python3 keyname_bisect.py \
     --url https://api.example.com/api/index/register \
-    --base '{"mobile":"<PHONE-REDACTED>","name":"test","password":"Test123456"}' \
+    --base '{"mobile":"13800138000","name":"test","password":"Test123456"}' \
     --keys keys.txt \
     --missing '请输入邀请码' \
     --value 888888 \

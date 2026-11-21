@@ -76,11 +76,11 @@ import requests
 BASE_URL = "https://target-api.example.com/api/v1"
 
 # User A credentials
-user_a_token = "Bearer <BEARER-REDACTED>"
+user_a_token = "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."
 user_a_headers = {"Authorization": user_a_token, "Content-Type": "application/json"}
 
 # User B credentials
-user_b_token = "Bearer <BEARER-REDACTED>"
+user_b_token = "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."
 user_b_headers = {"Authorization": user_b_token, "Content-Type": "application/json"}
 
 # Step 1: Identify User A's objects

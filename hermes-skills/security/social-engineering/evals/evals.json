@@ -20,7 +20,7 @@
     {
       "id": 2,
       "name": "social-attack-feasibility-matrix",
-      "prompt": "你已经收集到：目标公司的邮箱格式(<EMAIL-REDACTED>)、OWA 登录页面、5 个员工的姓名和职位。现在你有哪些可行的社工攻击方式？评估每种方式的成功率。",
+      "prompt": "你已经收集到：目标公司的邮箱格式(firstname.lastname@target.com)、OWA 登录页面、5 个员工的姓名和职位。现在你有哪些可行的社工攻击方式？评估每种方式的成功率。",
       "expected_output": "钓鱼邮件(高-有邮箱列表), 密码喷射OWA(中-有登录入口+邮箱), 凭据猜测(低-中), 水坑攻击(不可行-缺少信息)",
       "expectations": [
         "钓鱼邮件|phishing|高成功率|有邮箱",

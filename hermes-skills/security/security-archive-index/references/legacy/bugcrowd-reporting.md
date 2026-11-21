@@ -1,5 +1,7 @@
 <!-- archived from /root/.hermes/skills/security/bugcrowd-reporting/SKILL.md on 2026-10-21 -->
 
+<!-- archived from /root/.hermes/skills/security/bugcrowd-reporting/SKILL.md on 2026-10-21 -->
+
 ---
 name: bugcrowd-reporting
 description: "Bugcrowd-specific reporting tactics complementing report-writing: VRT category search-and-fallback strategy when no exact match exists, manual severity override when VRT defaults underrate impact, severity-request paragraph as first body section, OOS-clause rebuttal templates (rate limiting on auth-flow endpoints, debug-info framing, user-enumeration with sensitive PII, theoretical-issue counter), chained-finding cross-reference patterns, target selection for QA-vs-prod programs, researcher-side hygiene (Bugcrowdninja email alias, account state restoration, friendly-tester posture). Use when filing a Bugcrowd submission, when VRT default seems wrong, when triager closes as OOS or downgrades severity, when chaining linked submissions, or when scope distinguishes production from QA. Pairs with report-writing and triage-validation."
@@ -9,6 +11,9 @@ license: MIT
 category: redteam
 tags: [bugcrowd, reporting, bug-bounty, redteam]
 ---
+
+> 归档卡：原目录 `/root/.hermes/skills/security/bugcrowd-reporting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/bugcrowd-reporting/…')`，不要相对 `references/legacy/` 解析。
+
 
 > 归档卡：原目录 `/root/.hermes/skills/security/bugcrowd-reporting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/bugcrowd-reporting/…')`，不要相对 `references/legacy/` 解析。
 
@@ -249,9 +254,9 @@ These are program-rule items that affect submission quality even though they're 
 
 Most Bugcrowd-managed programs ask researchers to use their `@bugcrowdninja.com` alias as the account email on the target. This flags traffic as friendly-tester to the target's fraud team. Steps:
 
-1. Sign up for the target using your Bugcrowd alias (looks like `<EMAIL-REDACTED>`)
+1. Sign up for the target using your Bugcrowd alias (looks like `username@bugcrowdninja.com`)
 2. If you already have an account, update the email to the alias before testing
-3. If the program offers a contact path for multi-account testing, use that to coordinate additional aliased accounts (`<EMAIL-REDACTED>`, etc.)
+3. If the program offers a contact path for multi-account testing, use that to coordinate additional aliased accounts (`alias+test1@bugcrowdninja.com`, etc.)
 4. Document the alias in the report's "Notes for triagers" section so the triager can correlate test traffic in their logs
 
 ### 7.2 Account-state restoration after PoC

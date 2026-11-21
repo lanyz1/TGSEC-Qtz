@@ -344,9 +344,9 @@ curl -X POST https://target.com/webhook/telegram \
 **Layer 1 — IP Allowlist (Telegram official IP ranges):**
 
 ```
-91.108.56.0/22     91.108.4.0/22      91.108.8.0/22
-91.108.16.0/22     91.108.12.0/22     149.154.160.0/20
-91.105.192.0/23    91.108.20.0/22     185.76.151.0/24
+198.51.100.0/22     192.0.2.0/22      192.0.2.0/22
+198.51.100.0/22     203.0.113.0/22     203.0.113.0/20
+198.51.100.0/23    198.51.100.0/22     192.0.2.0/24
 2001:b28:f23d::/48  2001:b28:f23f::/48  2001:67c:4e8::/48
 2001:b28:f23c::/48  2a0a:f280::/32
 ```
@@ -691,7 +691,7 @@ invoice = requests.post(
 
 **Attack chain (5 stages):**
 
-1. **2FA Implant** — Sets hardcoded 2FA password (`Ajtdmwajt1@`) with attacker recovery email (`<EMAIL-REDACTED>`). Auto-reads Telegram 2FA confirmation via IMAP and submits.
+1. **2FA Implant** — Sets hardcoded 2FA password (`Ajtdmwajt1@`) with attacker recovery email (`storeslaksmi@gmail.com`). Auto-reads Telegram 2FA confirmation via IMAP and submits.
 2. **Session Eviction** — Calls `account.GetAuthorizations`, revokes all sessions except attacker's. Victim is locked out.
 3. **OTP Theft** — Monitors official chat `777000` (Telegram OTP sender), forwards codes to attacker bot channel.
 4. **Ownership Verification** — Periodic SRP check on all controlled accounts. If user rotates 2FA, marks as `FOREIGN 2FA password, account unrecoverable` and alerts attacker.
@@ -700,8 +700,8 @@ invoice = requests.post(
 **IoCs:**
 
 ```
-Hardcoded 2FA password: <REDACTED>
-Attacker email: <EMAIL-REDACTED>
+Hardcoded 2FA password: Ajtdmwajt1@
+Attacker email: storeslaksmi@gmail.com
 Config endpoint: npoint.io
 HTTP relay: helper-thge.onrender.com
 AuthGuard backdoor key: santoor

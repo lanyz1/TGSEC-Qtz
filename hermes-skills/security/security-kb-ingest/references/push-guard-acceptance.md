@@ -25,7 +25,7 @@
 
 - **症状**：push 被拒，列 ≤5 处 + “`N more secrets detected`”；**迭代重推逐批暴露**（一轮修完再推，通常 2-3 轮清完）
 - **高发载体**：新收工具仓的**假 key 测试夹具**（keyhunter / js-analyser 类扫描器仓重灾）——Stripe `sk_live_/sk_test_`、OpenAI `sk-proj-`、Slack `xoxb-`、GitHub `ghp_`、AWS `AKIA`、New Relic `NRAK-`
-- **消毒器**：`scripts/gh013_sanitize.py`（本技能内；对 `git diff --name-only <base>..HEAD` 文件按族改写：`(sk|rk)_(live|test)_` → `前缀_REDACTED`（payload 短于 GH 下限即不匹配）；`sk-proj-/sk-ant-` → `前缀-EXAMPLE`；`gh[pousr]_`/`xox`/`AIza` → 同法；`AKIA<16+>` → `AKIAXXXXEXAMPLEKEY1` 或**规范为 canonical** `AKIA<REDACTED>`（最全球豁免））
+- **消毒器**：`scripts/gh013_sanitize.py`（本技能内；对 `git diff --name-only <base>..HEAD` 文件按族改写：`(sk|rk)_(live|test)_` → `前缀_REDACTED`（payload 短于 GH 下限即不匹配）；`sk-proj-/sk-ant-` → `前缀-EXAMPLE`；`gh[pousr]_`/`xox`/`AIza` → 同法；`AKIA<16+>` → `AKIAXXXXEXAMPLEKEY1` 或**规范为 canonical** `AKIA[REDACTED]`（最全球豁免））
 - **New Relic 特例**：别改测试值——用 `concat!("NRAK-", "AA…")`（Rust）或相邻字符串拼接拆分，源码不含连续格式即过、测试真值保留
 - **自家 guard 盲区**：`sk-` 正则带连字符，**漏 Stripe 下划线形 `sk_live_`**——家族表补 `(sk|rk)_(live|test)_`
 - **迭代纪律**：改完 → `git commit --amend --no-edit` → `git reflog expire --expire=now --all && git gc --prune=now` → `scan_push --full` 重跑 → 重推；未推提交可 `git reset --soft <base>` 压平
