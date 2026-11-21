@@ -1,6 +1,6 @@
 # TGSEC-Qtzuu · 安全知识聚合库
 
-- 2026-11-21：**autopi + Claude-BugHunter engine 深度吸收** — 两个仓库性质完全不同：`autopi` 是学术论文代码（arXiv:2611.24313 + PIAtlas arXiv:2610.24999），**LLM Agent 提示注入**的自适应红队框架，本地零痕迹 → 全量吸收 **6 族 / 34 技术 / 132 子技术 / 132 条真实 payload** + **5 级失败分类**（`ignored_as_data` / `flagged_as_suspicious` / **`never_read_it` 是位置问题不是话术问题** / `partially_did_it` / `succeeded`）+ **预算算法 132×N+1** + 反拒绝话术；`Claude-BugHunter` 的 **83 个 skill 早在 2026-09-01 已全量落成同名卡**（72 个同名 + 11 个被通用卡覆盖 + 0 个未命中），但 `claude-bughunter` 索引卡指向的 `/root/Claude-BugHunter` 已删除成为**坏指针**（重写成可用索引卡）——真正没吸收的是 9 月后新增的 **engine 层 3,215 行**：**47 类 → 卡映射 / 20 栈 → 卡映射 / 47 条 curl-first 首探针**（三表完全对齐、无孤儿项）+ **覆盖率闸**（`COVERED = {clean, finding, not_applicable, out_of_scope}`，**`BLOCKED` 故意不算 —— 它是 gap，必须变成 caveat**）。反直觉实测：「skills add ~0 capability on benchmarkable tasks」—— 83 个 skill 加载给 agent 能力增益 ≈ 0，代价 12–15k token/agent。技能库 **2,833 → 2,835**。详见 [UPDATE-2026-11-21](docs/updates/UPDATE-2026-11-21.md)
+- 2026-11-21：**autopi + Claude-BugHunter engine 深度吸收** — 两个仓库性质完全不同：`autopi` 是学术论文代码（arXiv:2611.24313 + PIAtlas arXiv:2610.24999），**LLM Agent 提示注入**的自适应红队框架，本地零痕迹 → 全量吸收 **6 族 / 34 技术 / 132 子技术 / 132 条真实 payload** + **5 级失败分类**（`ignored_as_data` / `flagged_as_suspicious` / **`never_read_it` 是位置问题不是话术问题** / `partially_did_it` / `succeeded`）+ **预算算法 132×N+1** + 反拒绝话术；`Claude-BugHunter` 的 **83 个 skill 早在 2026-09-01 已全量落成同名卡**（72 个同名 + 11 个被通用卡覆盖 + 0 个未命中），但 `claude-bughunter` 索引卡指向的 `/root/Claude-BugHunter` 已删除成为**坏指针**（重写成可用索引卡）——真正没吸收的是 9 月后新增的 **engine 层 3,215 行**：**47 类 → 卡映射 / 20 栈 → 卡映射 / 47 条 curl-first 首探针**（三表完全对齐、无孤儿项）+ **覆盖率闸**（`COVERED = {clean, finding, not_applicable, out_of_scope}`，**`BLOCKED` 故意不算 —— 它是 gap，必须变成 caveat**）。反直觉实测：「skills add ~0 capability on benchmarkable tasks」—— 83 个 skill 加载给 agent 能力增益 ≈ 0，代价 12–15k token/agent。**同日其余 7 个提交（03:49–05:12）把「仓库落后本地」彻底推平**：**CVE 批次 110 文件 / 18,659 行**（`CVE-MASTER` 321 条 · 9 产品目录 208 文件 · php-2026-11 七 CVE PoC 50 文件）· **474 张卡补齐**（新增 388 / 更新 89 / 跳过 14 张 repo-masked / 28 处凭据占位）· fleet 三台 **48 张独有卡**回流 + `arsenal-closure-ops` 补 29 行实测（粗排只读 `name/desc/tags/headings`；enabled 张数线性决定提示词体积）· **`poc-db/Nginx-Rift`（CVE-2026-42530 / 42533）+ `campus-gpu-cluster-pivot-chain` 案例**入仓 · **294 卡 + 18 卡两轮内容回流**（公网 IP 转文档段、凭据 `[REDACTED]`），pre-push 脱敏闸清掉 **15 文件 23 处**明文凭据。技能库 **2,835 → 2,923**（15,104 文件 / 196 MB）；四机 skills 树 `41cef951a237979e` / 15,761 文件 / 3,046 卡，四机仓库同 commit `7c2c6d4f`、`dirty=0`。详见 [UPDATE-2026-11-21](docs/updates/UPDATE-2026-11-21.md)
 - 2026-11-19（上一轮）：**四仓吸收（AboutSecurity / Agentic-Bug-Hunter / NetExec / GPUStack PoC）+ Confluence 补位** — 68 MB 的 AboutSecurity（249 卡 / 664 篇漏洞文档）逐目录过滤后只取 tool 层 → `recon-toolchain-profiles`（spray 模式生成 / gogo 端口组 / ksubdomain 带宽 / ccupp 中文画像字典）；Agentic 25 卡里 9 张与库内同名，唯一硬货 `bug-chaining` 蒸馏成 `bug-chain-escalation-matrix`（**15 型链的连接器表**：哪两个单点能接、缺哪个 gadget 就断 + 4 类升级阶梯 + CVSS 乘数）；NetExec **137 模块** AST 全抽 → `netexec-module-matrix`（含 **10 个已被移除、全并进 `coerce_plus` 的模块**，照旧教程打会空转）；CVE-2026-102895 PoC 44 文件拆完 → `gpustack-preauth-admin-takeover`（**loopback 提权修于 2.2.0、未验签 SAML 修于 2.2.2**，只升一个版本仍被打穿；API Key 无视来源 IP = 持久化）；路由回归掉的那条 `confluence rce` 由新卡 `atlassian-confluence-pentest` 补上（22515 建管 / 22518 restore / 22527 OGNL / 21683 上传）。`Vuln/` 补 3 篇真缺（Konga / MinIO / cups-browsed）。技能库 **2,480 → 2,485**，`vuln.db` 重建 **8,142** 条，`selftest` **30/30**。详见 [UPDATE-2026-11-19](docs/updates/UPDATE-2026-11-19.md)
 - 2026-11-17（上一轮）：**12 仓吸收（六 CVE 仓 + 报告包第二轮）+ 33 张历史欠账 + 技能库 2,480** — 六仓逐份读 README 正文（最大 13,573 字符）+ 拆 PoC：`ASSOC_ARRAY_SHORTCUT-CHAIN`（**无 CVE，补丁至 11-15 未进 mainline**，13 年潜伏，`CapEff 0 → 0xffffffff`）· `NoisyTCP`（CVE-2026-99288，**仅 `listen()` 即可远程打崩**，Nginx/Apache/SSH 默认配置 5 秒–2 分钟）· `rootagi`（98432 **完整 LPE**：ring-0 回调 → `modprobe_path`，4 个 Arch 7.2.x 实测 root）· `TrustFall`（CBS COM → **任何交互用户任意文件写**）· `Next.js RSC`（16.0–16.4 Flight desync，`GET /?annotation=`）· `N-able`（101 文件 43 条原语，**4EverAble2Shell 一条报文打穿**，24 行 CVE 表）；`报告.zip` 第二轮 146 文件 → 96 篇去重 / 221 条小节 → `hotel-pms-unauth-surface`（六酒店 PMS 家族，**响应判据矩阵 + 404 是 Referer 软门 + PSB 报送面**）· `signature-gate-bypass`（**条件校验置空**）· `sub2api-plugin-rce`（自研 0day，未签名插件 → `uid=985`）· `x-ui-panel-takeover`（`securecookie` blockKey=nil + **gob 完整包路径坑**）；`hermes-skills/` **2,435 → 2,480 张**（238 文件 / 182 MB）。详见 [UPDATE-2026-11-17](docs/updates/UPDATE-2026-11-17.md)
 
@@ -12,7 +12,7 @@
 **👉 完全零基础：只看 [`START.md`](START.md)（3 步）**  
 **👉 AI 查「说了啥去哪个目录」：[`ROUTING.md`](ROUTING.md)**  
 **👉 全部主题地图：[`MASTER.md`](MASTER.md)**  
-**👉 本轮更新说明：[`UPDATE-2026-11-21.md`](docs/updates/UPDATE-2026-11-21.md)（autopi 132 子技术提示注入 + Claude-BugHunter engine 47 类映射 · 2 新卡 + 1 重写）· 历史批次全在 [`docs/updates/`](docs/updates/)**
+**👉 本轮更新说明：[`UPDATE-2026-11-21.md`](docs/updates/UPDATE-2026-11-21.md)（autopi 132 子技术 + BugHunter engine 47 类映射 · CVE 批次 321 条 · 474 卡补齐 · fleet 四机对齐 · 技能库 2,923）· 历史批次全在 [`docs/updates/`](docs/updates/)**
 
 ---
 
@@ -27,12 +27,12 @@
 | 初学可从 `START.md` 进，熟手可从 `MASTER`/`domains` 深挖 | 只有黑盒脚本、没有说明 |
 | **文档 + 工具链入口 + PoC/字典/战役脚本**一体 | 「只能读 md、真跑全靠宿主瞎猜」 |
 
-**规模（以本机实计，2026-11-19）：**
+**规模（以本机实计，2026-11-21）：**
 
-- **24** 个主题域
-- **约 29800** 文件（`domains/` 正文；实测 `find domains -type f | wc -l` = 29,833）
-- **2,485** 张技能卡（`hermes-skills/`，13,932 文件 / 182 MB）
-- **73** 条口语触发词 + `arsenal.db` 2,774 条检索索引（启用 574 / 归档 2,200；三通道：FTS / headings / body）
+- **30** 个主题域（`domains/`）
+- **31,753** 文件（`domains/` 正文；实测 `find domains -type f | wc -l`）
+- **2,923** 张技能卡（`hermes-skills/`，15,104 文件 / 196 MB；四机 skills 树含本地独有卡共 **3,046** 张）
+- **34** 个路由族 + `arsenal.db` **2,883** 条检索索引（启用 683 / 归档 2,200；三通道：FTS / headings / body）
 - **80+** 工具清单（`scripts/tools-manifest.json` + `check-tools.sh` / `install-tools.sh`）
 
 > 旧文案里的「2879 / 3800+ / 5200+」是历史口径；**以本 README 与本地实计为准**。
@@ -272,7 +272,7 @@ bash scripts/install-tools.sh        # 按清单补工具
 
 ## 十、融合批次
 
-### 2026-11-21 · autopi + Claude-BugHunter engine 吸收 + 技能库 2,835
+### 2026-11-21 · autopi + Claude-BugHunter 吸收 · CVE 批次 · 474 卡补齐 · fleet 对齐 + 技能库 2,923
 
 - `stevendamianakis/autopi`（6.9 MB / 158 py）= 学术论文代码（arXiv:2611.24313 + PIAtlas arXiv:2610.24999），LLM Agent 提示注入红队框架。本地此前**零痕迹** → `llm-prompt-injection-atlas`：6 族 / 34 技术 / **132 子技术 / 132 条真实 payload**（全量落 `references/piatlas.md`）
 - **5 级失败分类**比 payload 更值钱：`ignored_as_data`（话术太弱）/ `flagged_as_suspicious`（去可疑特征）/ **`never_read_it`（位置问题，不是话术问题 —— 换载体，别改 payload）** / `partially_did_it`（拆步骤）/ `succeeded`
@@ -282,6 +282,8 @@ bash scripts/install-tools.sh        # 按清单补工具
 - **覆盖率闸**最有价值的一段：`COVERED = {clean, finding, not_applicable, out_of_scope}`，**`BLOCKED` 故意不在里面 —— 它是 gap，gap 必须变成 caveat**。原文：「只报发现的报告，静默暗示其余都检查过且干净，这是渗透交付物最危险的默认」
 - 反直觉实测：**「skills add ~0 capability on benchmarkable tasks」** —— 83 个 skill 加载给 agent 能力增益 ≈ 0，代价 12–15k token/agent。杠杆在引擎，不在卡数量
 - 对 `run_engagement.py` 的直接补强：环 03 `endpoints=0`（缺 gau + katana 双源参数发现）/ 环 04 只有 tech→卡（缺 `(param, class)` → 卡 + 首探针）/ 无覆盖率闸 / 无 scope 强制
+- **同日后续 7 个提交**（03:49–05:12）：**CVE 批次** 110 文件 / 18,659 行（`CVE-MASTER` 321 条 · 9 产品目录 208 文件 · `php-2026-11` 七 CVE PoC 50 文件）· **474 卡补齐**（新增 388 / 更新 89 / 跳过 14 张 repo-masked / 28 处凭据占位）· fleet 三台 **48 卡回流**（98 文件 / 9,088 行）· `arsenal-closure-ops` 补 29 行实测（粗排只读 `name/desc/tags/headings`，enabled 张数线性决定提示词体积 986→76.5 KB）· **`poc-db/Nginx-Rift`（CVE-2026-42530 / 42533）+ `campus-gpu-cluster-pivot-chain` 案例**入仓 · **294 + 18 卡两轮内容回流**（公网 IP 转文档段、凭据 `[REDACTED]`），pre-push 闸清 **15 文件 23 处**明文凭据
+- **四机对齐终态**：本机与 `.31` / `.60` / `.149` skills 树 `41cef951a237979e` / **15,761 文件 / 3,046 卡**；四机仓库同 commit `7c2c6d4f`、`dirty=0`、追踪文件各 45,423
 - 详账：[`UPDATE-2026-11-21.md`](docs/updates/UPDATE-2026-11-21.md)
 
 ### 2026-11-19 · 四仓吸收（AboutSecurity / Agentic-Bug-Hunter / NetExec / GPUStack PoC）+ 技能库 2,485
