@@ -235,7 +235,7 @@
 | slug | 一句话 | 课 | 全文 |
 |------|--------|----|------|
 | `mining-pool-group-luckypool` | 矿池团伙 LuckyPool.IO：NOMP 未授权面 · 19 池矩阵 · 心跳网关逆向 | `domains/gpu-ai-security/case-lessons/mining-pool-group-luckypool.md` | — |
-| `nju-jump-host-cluster-chain` | FRPS 未授权→家目录裸奔→身份链→sudo 双路径（打人再打集群） | `domains/gpu-ai-security/case-lessons/nju-jump-host-cluster-chain.md` | — |
+| `campus-gpu-cluster-pivot-chain` | FRPS 未授权→家目录裸奔→身份链→sudo 双路径（打人再打集群） | `domains/gpu-ai-security/case-lessons/campus-gpu-cluster-pivot-chain.md` | — |
 | `gpu-vps-cve-shortlist-2026q4` | GPU 推理栈 × VPS 面板 40+ CVE 短清单（KEV 15，情报未验） | `domains/gpu-ai-security/case-lessons/gpu-vps-cve-shortlist-2026q4.md` | — |
 | `tgbet6684-ruoyi-druid-fleet` | 78 机 RuoYi 白标集群：`.html` 后缀白名单绕过 + Druid 三步登录通杀 18 节点 | `domains/gambling-pentest/case-lessons/tgbet6684-ruoyi-druid-fleet.md` | — |
 | `dujiaoka-epusdt-channel-mismatch` | 独角数卡通道错配泄露 merchant_pem/sign → 伪造 notify 回调 0 元购 | `domains/business-logic/case-lessons/dujiaoka-epusdt-channel-mismatch.md` | — |
