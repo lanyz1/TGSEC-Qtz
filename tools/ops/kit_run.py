@@ -25,8 +25,12 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
-TOOLS = ROOT / ".claude/skills/pentest-redteam/scripts/tools"
-LEDGER = ROOT / ".claude/skills/pentest-redteam/scripts/case_ledger.py"
+SKILLS = next((d for d in (ROOT / ".claude/skills/security/pentest-redteam/scripts",
+                           ROOT / ".agents/skills/security/pentest-redteam/scripts",
+                           ROOT / ".claude/skills/pentest-redteam/scripts") if d.is_dir()),
+              ROOT / ".claude/skills/security/pentest-redteam/scripts")
+TOOLS = SKILLS / "tools"
+LEDGER = SKILLS / "case_ledger.py"
 WORKSPACE = Path(os.environ.get("TGSEC_CASES", "/root/cases"))
 OPS = Path(__file__).resolve().parent
 COMMON_WORDLIST = OPS / "wordlists" / "common.txt"

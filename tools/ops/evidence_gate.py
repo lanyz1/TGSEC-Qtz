@@ -11,7 +11,11 @@ from pathlib import Path
 from _case_gate import check as semantic_check
 
 ROOT = Path(__file__).resolve().parents[2]
-LEDGER = ROOT / ".claude/skills/pentest-redteam/scripts/case_ledger.py"
+LEDGER = next((p for p in (
+    ROOT / ".claude/skills/security/pentest-redteam/scripts/case_ledger.py",
+    ROOT / ".agents/skills/security/pentest-redteam/scripts/case_ledger.py",
+    ROOT / ".claude/skills/pentest-redteam/scripts/case_ledger.py") if p.exists()),
+    ROOT / ".claude/skills/security/pentest-redteam/scripts/case_ledger.py")
 
 
 def case_path(name: str) -> Path:

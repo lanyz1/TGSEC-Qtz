@@ -8,13 +8,26 @@ import os
 import sys
 from pathlib import Path
 
-TOOLS = Path(__file__).resolve().parents[2] / ".claude/skills/pentest-redteam/scripts/tools"
+ROOT = Path(__file__).resolve().parents[2]
+TOOLS_DIRS = [
+    ROOT / ".claude/skills/security/pentest-redteam/scripts/tools",
+    ROOT / ".agents/skills/security/pentest-redteam/scripts/tools",
+    ROOT / ".claude/skills/pentest-redteam/scripts/tools",
+]
 OPS = Path(__file__).resolve().parent
 
 
+def resolve(name):
+    for d in TOOLS_DIRS:
+        p = d / name
+        if p.exists():
+            return p
+    return None
+
+
 def run(target_name):
-    target = TOOLS / target_name
-    if not target.exists():
+    target = resolve(target_name)
+    if target is None:
         # Some compatibility entries point at real scripts in tools/ops itself.
         target = OPS / target_name
     if not target.exists():
