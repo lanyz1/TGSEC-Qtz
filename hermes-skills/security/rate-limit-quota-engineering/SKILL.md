@@ -2,7 +2,7 @@
 name: rate-limit-quota-engineering
 description: "Use when a per-IP rate cap throttles brute force."
 version: 1.0.0
-tags: [rate-limit, 429, quota, throughput, brute-force, enumeration, pacing, proxy-pool]
+tags: [rate-limit, 429, quota, throughput, brute-force, enumeration, pacing, proxy-pool, socks5, 电路隔离, isolate-socks-auth, tor, 配额绕过]
 ---
 
 # Rate-Limit Quota Engineering
@@ -158,6 +158,30 @@ With ~1,000–5,000 attempts per token, ordering decides success:
 
 A long clean run over one contiguous range is evidence *against* sequential issuance — record what
 range is exhausted and stop re-scanning it.
+
+## 5.5 Tor SOCKS5 认证凭据 = 一条独立电路 = 一个全新出口（配额绕过的杀手）
+
+当配额按 **TCP 源 IP** 计（`X-Forwarded-For` / `X-Real-IP` / `Client-IP` / `Forwarded` 四种头全部无效），
+换 header 是白费力气，必须换出口。比 NEWNYM 更轻的做法：
+
+```bash
+# 同一个 9050 端口，不同 SOCKS5 认证凭据 → Tor 分配独立电路 → 独立出口 IP
+curl --socks5-hostname u<rand>:<pwd>@127.0.0.1:9050 https://api.ipify.org
+```
+
+每次注册换一个随机 `u<rand>` 凭据，出口即变，配额彻底失效。实测：
+
+| 并发 | 速率 | load | 封禁 |
+|---|---|---|---|
+| 10 | 4.9/s | 18 | 0 |
+| 20 | 9.2–10/s | 18–30 | 0 |
+| 40 | 2.8/s（自伤） | 447 | CAPTCHA_ERROR 泛滥 |
+
+要点：
+- **混合架构**：验证码与读数据直连（快、不占配额），只有注册/登录走 Tor（每条链路只 1 次 Tor 往返）；
+- 并发不要超 20，40 时 Tor 自身崩，错误率反噬；
+- 凭据格式就是 `username:password`，Tor 支持 `IsolateSOCKSAuth`（默认开）—— 每凭据一条电路；
+- 判据：先打印 `api.ipify.org` 确认两个不同凭据出口不同，再开跑。
 
 ## 6. When the quota is genuinely the wall
 

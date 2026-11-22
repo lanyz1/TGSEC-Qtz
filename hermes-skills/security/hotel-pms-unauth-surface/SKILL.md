@@ -7,7 +7,7 @@ license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: [hotel, pms, crs, unauth, psb, foxhis, beyondh, wfpms, jintiane, zhuzhe, qtels, greencloud, multi-tenant]
+    tags: [hotel, pms, crs, unauth, psb, foxhis, beyondh, wfpms, jintiane, zhuzhe, qtels, greencloud, multi-tenant, oem-list, 短码, 备份环境, bak, 鉴权边界矩阵, 844, groupCode]
     related_skills: [signature-gate-bypass, api-authz-idor-testing, web-api-auth-surface-audit, spa-js-api-mapping]
 ---
 
@@ -129,6 +129,33 @@ curl -sS -k "https://<host>/WebXMS/specaction" \
 拿到一个有效 `groupCode` 后六条扩量路径：集团→门店、门店→集团、OEM 租户→母租户、
 直连库白标、共享 session、同底座互认。**同底座互认**是最常见的：金天鹅/住哲/云掌柜被实证同一底座，
 一套凭据可跨品牌用。
+
+### 5.3 品牌短码 oracle（金天鹅 `/group/oem-list`）
+
+```
+POST https://g.<domain>/r-jte/pms-biz/group/oem-list
+{"domainName":"<品牌短码>"}
+```
+
+→ 200 + 该 OEM 租户的 groupCode / 品牌信息；短码错回另一档文案。
+⇒ **不需要已知租户**的枚举 oracle：字典（品牌名 / 城市 / 拼音首字母）直接兑租户。
+配套：菜单配置项（`C00001108` / `C0000617` / `1_44`）里写着真实子应用路由 ——
+此时 404 多半是**路径猜错**，不是接口不存在，回去 read 菜单配置。
+
+### 5.4 鉴权边界矩阵（金天鹅实证：同一个后端，域间不同）
+
+| 业务域 | groupCode 校验 | 结果 |
+|---|---|---|
+| 会员域（会员列表等） | **不校验** | 任意集团的 ticket 可读**全平台**会员姓名 / 手机 / 证件号 |
+| 订单域 新版 `list-by-column` | 校验签名 | 跨租户失败 |
+| 订单域 旧版 `order/inhouse/list` | **不校验** | 跨租户落地住宿记录 |
+
+⇒ 判租户隔离必须**逐业务域**打，一个域的结果不能代表整套。新版堵了就看旧版端点。
+
+### 5.5 备份环境是常开的第二入口
+
+`bak-*` / `bak.g.*` / `bak-login.*` 域名实测全部存活：前端可加载、`oem.js` 里**硬编码生产 groupCode**、
+登录网关参数不全时 500（入口存在）。⇒ 主站加固后回头打备份域；备份域通常滞后一个版本（旧版端点全开）。
 
 ## 6. 硬编码密钥 / 客户端逆向
 

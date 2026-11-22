@@ -5,18 +5,16 @@
 这是 **TGSEC 安全知识聚合库**：按攻击面整理的授权渗透 / 挖洞资料 + 伞形技能路由 + 工具/PoC/字典入口。  
 给 **AI 和人**一起用（Grok / Claude / Cursor / Hermes / Codex…）。
 
-**规模体感：** 30 个主题域目录 · `domains/` **29,918** 文件（入库口径；本地实测 31,753 含未入库副本）· **2,923** 张技能卡（`hermes-skills/`，15,104 文件 / 196 MB；四机 skills 树含本地独有卡共 **3,046**）· **34** 个路由族 · **149** 实战课 · 80+ 工具清单。
+**规模体感：** 31 个主题域目录 · `domains/` **43,736** 文件（入库口径；本地实测 46,211 含未入库副本）· **2,930** 张技能卡（`hermes-skills/`，15,150 文件 / 196 MB）· **34** 个路由族 · **157** 实战课 · 80+ 工具清单。
 
 
-**本轮更新（2026-11-21）：**
+**本轮更新（2026-11-22）：**
 
-- 提示注入全表：132 子技术 / 132 条 payload + 引擎层 47 类 / 20 栈 / 47 条首探针
-- CVE 批次：321 条总表 + 9 个产品目录 208 文件 + php 七 CVE PoC
-- 474 张卡补齐（新增 388 / 更新 89）+ 三台独有 48 卡回流
-- Nginx-Rift PoC（42530 / 42533）+ GPU 跳板案例卡
-- 294 + 18 卡内容对齐仓库（公网 IP 转文档段、23 处凭据清掉）
-- 技能库 **2,923**（15,104 文件 / 196 MB），四机仓库同 commit、`dirty=0`
-- 详账：[`UPDATE-2026-11-21.md`](docs/updates/UPDATE-2026-11-21.md)，更早批次全在 [`docs/updates/`](docs/updates/)
+- 新增跨域案例域 `domains/case-lessons/`：12 案台账 + 5 份蒸馏（101 篇 / 21,275 行）
+- 新卡 `web-hash-direct-login`：日志泄口令哈希 → 哈希原串直登，免爆破扇出账号
+- 6 张卡补节：探针层口径勘误 / 酒店 PMS 鉴权边界 / Tor 出口工程 / uid 镜像 / 限速额度 / 齐全度对账
+- 规模：domains 43,736（入库）· 技能卡 2,930 / 15,150 文件 / 196 MB
+- 详账：[`UPDATE-2026-11-22.md`](docs/updates/UPDATE-2026-11-22.md)，更早批次全在 [`docs/updates/`](docs/updates/)
 
 ---
 
@@ -145,7 +143,8 @@ bash scripts/sync-hermes-skills.sh
 
 ### 最近融了啥
 
-**2026-10-12：** 0day 批 145 包（SQLite×14 / WordPress×13 / phpMyAdmin×10 / CakePHP×9 / gitea×8 …）+ AnyDesk AnyPwn + 工具/方法论提炼（署名清仓）— 详见 [UPDATE-2026-10-12.md](docs/updates/UPDATE-2026-10-12.md)。  
+**2026-11-22：** 跨域案例域 `domains/case-lessons/`（12 案台账 + 5 份蒸馏）+ 新卡 `web-hash-direct-login`（日志泄哈希直登）+ 6 卡补节 — 详见 [UPDATE-2026-11-22.md](docs/updates/UPDATE-2026-11-22.md)。  
+**2026-11-21：** 提示注入 132 子技术 + 引擎 47 类映射 · CVE 批 321 条 · 474 卡补齐 · fleet 四机对齐 — 详见 [UPDATE-2026-11-21.md](docs/updates/UPDATE-2026-11-21.md)。  
 **2026-10-06（L 批）：** 报告包（报告.zip）舰队报告吸收 — 14 案：r4z.lol 帝国 · GVA→AWS · SUNNIC · kachiho 预言机 · PrimeTools · Coruna-Lab · 143 农场 · MINER-HUNTER（22 课 + 18 目录）。  
 **2026-10-06（K 批）：** X 博主四账号吸收 — OOBdump FR30 · Mozilla VPN RCE($6k) · GraphQL→ES Painless($7k) · App Insights · CodeIgniter · 盲 RCE 预言机（6 卡 + 2 补强）。  
 **2026-10-06：** J 批 @cvebird 全量复核+最优吸收 — WP Comment2Shell/Click2Shell 双王卡 + 12 CVE harness + 16 工具卡（30 卡入库，+225 文件）。  
@@ -179,7 +178,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sync-agent-skills.ps1
 cd ~/security-suite && git pull && bash scripts/sync-agent-skills.sh
 ```
 
-看「这次更新了啥」：打开 `docs/updates/` 里最新的 `UPDATE-*.md`（现在是 [`UPDATE-2026-11-21.md`](docs/updates/UPDATE-2026-11-21.md)）。
+看「这次更新了啥」：打开 `docs/updates/` 里最新的 `UPDATE-*.md`（现在是 [`UPDATE-2026-11-22.md`](docs/updates/UPDATE-2026-11-22.md)）。
 
 ---
 

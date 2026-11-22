@@ -2,7 +2,7 @@
 name: multitenant-saas-tenant-enumeration
 description: "Use when white-label sites share one SaaS backend."
 version: 1.0.0
-tags: [saas, multi-tenant, attribution, kefu, openim, tenant, 站群, 白标]
+tags: [saas, multi-tenant, attribution, kefu, openim, tenant, 站群, 白标, uid镜像, jwt密钥复用, 同号越权, 镜像钥匙]
 platforms: [linux]
 ---
 
@@ -54,6 +54,27 @@ SaaS 的访客面永远比运营面松：访客注册接口几乎都开（要接
 - 每个租户的落地页域名 = N 个新目标（同形态 H5 + 同一套 KYC 面）
 - 坐席头像 `faceURL` 常指向自有对象存储 → `/object/*` 可能 302 到**代理端控制台**
 - 控制台 chunk 里有完整 API 契约 + 真实登录端点
+
+## uid 镜像钥匙：同密钥 + 各表从 1 编号 = 跨租户读全站
+
+多租户共用**同一套 JWT 验签密钥**、但用户表各自从 `id=1` 起编号时，会出现最贵的一类越权：
+
+```
+在租户 B（免邀请码、无短信校验）注册 → 得到 uid 626 的 token
+用该 token 打主站 /v1/user
+→ 返回主站 uid 626 的真实档案（姓名/手机/实名）
+```
+
+⇒ 只要能在**任意一个**租户拿到低门槛注册入口，就能逐号读取主站全量用户档案（uid 连续枚举即可）。
+这是「全量数据泄露」的根因级问题，等级接近 Critical，不是普通越权。
+
+**判据（三件套）**：
+1. 两个租户 token 互认（拿 A 的 token 打 B 的接口返回 200）；
+2. 同一个 id 在两个租户下返回**不同人**；
+3. 主站没有全局用户列表接口，但按 id 递增可刷。
+
+**报告写法**：不要说「JWT 密钥复用」就完了 —— 要写明「任意租户注册 → 读主站同号用户档案」，
+并给出实测映射（uid N 在两边的身份对照）。危害在于**入口门槛**：哪个租户注册最容易，整站就从那里破。
 
 ## 定性纪律（最容易写错的一条）
 

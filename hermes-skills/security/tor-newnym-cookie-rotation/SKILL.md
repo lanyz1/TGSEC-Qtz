@@ -1,6 +1,7 @@
 ---
 name: tor-newnym-cookie-rotation
 description: Use when rotating Tor exits. NEWNYM needs cookie.
+tags: [tor, newnym, socks5h, refuse-bare, torrc, 电路隔离, 出口轮换, control-cookie, anon-session, 预检]
 ---
 
 # Tor NEWNYM 出口轮换（限流绕过的前提）
@@ -42,6 +43,12 @@ SIGNAL NEWNYM           -> 250 OK
 - 先做 10 条已知错误口令的对照：应全部返回"账号或密码错误"，0 条限流。出现限流 = 轮换没生效，停。
 - 旧 runner 会占用同一出口额度，干扰新测量；开跑前 `pgrep -fa 'brute|spray'` 清场。
 - 报告口径：`真实校验数 / 总候选数 / 覆盖率`，不要拿 POST 次数当尝试次数。
+
+## 工程化封装（实例管理 / 会话层 / 预检）
+
+把 Tor 做成脚本可直接用的出口层（`tor_guard.sh` + `AnonSession` + `anon_check.py` 三层），
+含 `socks5h` 防 DNS 泄漏、`refuse_bare`、多实例端口分配、预检三问、批量升级存量脚本：
+`skill_view(name='tor-newnym-cookie-rotation', file_path='references/tor-guard-engineering.md')`
 
 ## 反例（真实踩坑）
 某次 10 路并发跑了 6,200 次"尝试"，全是限流响应；换成 cookie 认证后同目标 1.7 次/秒真实校验，前 10 条对照 0 限流。同一批字典重跑后结果完全不同——**先验证轮换，再谈字典**。

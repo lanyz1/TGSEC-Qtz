@@ -1,14 +1,12 @@
 # TGSEC-Qtzuu · 安全知识聚合库
 
-**本轮更新（2026-11-21）：**
+**本轮更新（2026-11-22）：**
 
-- 提示注入全表：132 子技术 / 132 条 payload + 引擎层 47 类 / 20 栈 / 47 条首探针
-- CVE 批次：321 条总表 + 9 个产品目录 208 文件 + php 七 CVE PoC
-- 474 张卡补齐（新增 388 / 更新 89）+ 三台独有 48 卡回流
-- Nginx-Rift PoC（42530 / 42533）+ GPU 跳板案例卡
-- 294 + 18 卡内容对齐仓库（公网 IP 转文档段、23 处凭据清掉）
-- 技能库 **2,923**（15,104 文件 / 196 MB），四机仓库同 commit、`dirty=0`
-- 详账：[`UPDATE-2026-11-21.md`](docs/updates/UPDATE-2026-11-21.md)，更早批次全在 [`docs/updates/`](docs/updates/)
+- 新增**跨域案例域** [`domains/case-lessons/`](domains/case-lessons/)：12 案台账 + 5 份蒸馏（101 篇 / 21,275 行），跨域整案放这里、单域片段仍在 `domains/*/case-lessons/`
+- 新卡 **`web-hash-direct-login`**：日志/回显泄口令哈希 → 哈希原串当口令直登，免爆破扇出全平台账号（含案例 references）
+- 6 张卡补节：`api-probe-layer-triage` E-1~E-5 口径勘误 · `hotel-pms-unauth-surface` §5.3-5.5 · `tor-newnym-cookie-rotation` 出口工程 references · `multitenant-saas-tenant-enumeration` uid 镜像 · `rate-limit-quota-engineering` §5.5 电路隔离 · `harvest-completeness-reconciliation` §2.5
+- 规模：`domains/` **43,736**（入库）· 技能卡 **2,930**（15,150 文件 / 196 MB）
+- 详账：[`UPDATE-2026-11-22.md`](docs/updates/UPDATE-2026-11-22.md)，更早批次全在 [`docs/updates/`](docs/updates/)
 
 > **@TGSEC社区 · @TGSEC-Qtzuu 整理**  
 > 面向 **AI + 人** 的授权安全知识库：渗透测试、挖洞、红队方法论，按**攻击面**组织，可直接丢给 Grok Build / Claude / Cursor / Hermes / Codex 等使用。
@@ -18,7 +16,7 @@
 **👉 完全零基础：只看 [`START.md`](START.md)（3 步）**  
 **👉 AI 查「说了啥去哪个目录」：[`ROUTING.md`](ROUTING.md)**  
 **👉 全部主题地图：[`MASTER.md`](MASTER.md)**  
-**👉 本轮更新说明：[`UPDATE-2026-11-21.md`](docs/updates/UPDATE-2026-11-21.md)（autopi 132 子技术 + BugHunter engine 47 类映射 · CVE 批次 321 条 · 474 卡补齐 · fleet 四机对齐 · 技能库 2,923）· 历史批次全在 [`docs/updates/`](docs/updates/)**
+**👉 本轮更新说明：[`UPDATE-2026-11-22.md`](docs/updates/UPDATE-2026-11-22.md)（跨域案例域 12 案 + 新卡 web-hash-direct-login + 6 卡补节 · 技能库 2,930）· 历史批次全在 [`docs/updates/`](docs/updates/)**
 
 ---
 
@@ -33,12 +31,13 @@
 | 初学可从 `START.md` 进，熟手可从 `MASTER`/`domains` 深挖 | 只有黑盒脚本、没有说明 |
 | **文档 + 工具链入口 + PoC/字典/战役脚本**一体 | 「只能读 md、真跑全靠宿主瞎猜」 |
 
-**规模（以本机实计，2026-11-21）：**
+**规模（以本机实计，2026-11-22）：**
 
-- **30** 个主题域（`domains/`）
-- **29,918** 文件（`domains/` 入库正文，`git ls-files domains`；本地实测 31,753，差额为未入库脚本副本与隐藏文件）
-- **2,923** 张技能卡（`hermes-skills/`，15,104 文件 / 196 MB；四机 skills 树含本地独有卡共 **3,046** 张）
+- **31** 个主题域（`domains/`，含跨域 `case-lessons/`）
+- **43,736** 文件（`domains/` 入库正文，`git ls-files domains`；本地实测 46,211，差额为未入库脚本副本与隐藏文件）
+- **2,930** 张技能卡（`hermes-skills/`，15,150 文件 / 196 MB）
 - **34** 个路由族 + `arsenal.db` **2,883** 条检索索引（启用 683 / 归档 2,200；三通道：FTS / headings / body）
+- **157** 份实战课（`domains/**/case-lessons/`，16 个 case-lessons 目录；跨域整案另见 `domains/case-lessons/`）
 - **80+** 工具清单（`scripts/tools-manifest.json` + `check-tools.sh` / `install-tools.sh`）
 
 > 旧文案里的「2879 / 3800+ / 5200+」是历史口径；**以本 README 与本地实计为准**。
@@ -155,12 +154,13 @@ scripts/
   sync-agent-skills.sh   Claude/Cursor/Codex/Gemini/agents/Hermes 一键技能
   sync-hermes-skills.sh  仅 Hermes
   check-tools.sh / install-tools.sh / tools-manifest.json
-domains/                 ★ 知识正文（按攻击面，~5200+ 文件）
+domains/                 ★ 知识正文（按攻击面，43,736 文件）
   recon/ web-injection/ web-attack/ api-security/ auth-security/
   file-vulns/ business-logic/ ad-attack/ windows-post/ linux-post/
   cloud-security/ mobile-security/ binary-pwn/ reverse-engineering/
   crypto-attacks/ llm-ai-security/ post-exp-tools/ malware-dfir/
   social-eng/ ctf/ 0day-exploits/ redteam-framework/ gambling-pentest/ other/
+  case-lessons/           跨域整案蒸馏（12 案台账 + 5 份 DISTILLED，区别于各域内单域 case-lessons）
   FUSION-6000.md / FUSION-20260908.md / FUSION-REPORT-20260908.md / FUSION-20260910-wechat4.md
 ```
 
@@ -241,6 +241,7 @@ Claude/Cursor 等：项目内 `.claude/skills/<name>/` 或先 `bash scripts/sync
 | exploitarium 产品 PoC 索引 | `domains/0day-exploits/EXPLOITARIUM-INDEX.md` |
 | 本地 POC 库查询（不灌 Skill） | `domains/0day-exploits/POC-PLATFORM-INDEX.md` |
 | 实战脱敏课 | `domains/*/case-lessons/` |
+| 跨域整案蒸馏（链+判据+口径） | `domains/case-lessons/`（INDEX 台账 + DISTILLED） |
 
 **思路：** 强身份业务优先 session/JWT/HMAC/无 auth 写接口与旁门；与正逻辑 Kill Chain **并行**。
 
@@ -278,15 +279,18 @@ bash scripts/install-tools.sh        # 按清单补工具
 
 ## 十、融合批次
 
-### 本轮：2026-11-21（技能库 2,923）
+### 本轮：2026-11-22（技能库 2,930）
 
-- **提示注入**：`llm-prompt-injection-atlas` —— 6 族 / 34 技术 / **132 子技术 + 132 条 payload**，5 级失败分类（`never_read_it` 是位置问题，换载体不改 payload），预算 `132×N+1`
-- **引擎层**：`cbh-engine-architecture` —— **47 类 / 20 栈 / 47 条首探针**，三表无孤儿；覆盖率闸里 `BLOCKED` 不算覆盖（gap 必须变 caveat）
-- **CVE 批次**：`CVE-MASTER` **321 条** + 9 个产品目录 **208 文件** + `php-2026-11` 七 CVE PoC 50 文件
-- **卡补齐**：**474 张**（新增 388 / 更新 89 / 跳过 14 张 repo-masked）；三台独有 **48 卡**回流
-- **PoC / 案例**：`poc-db/Nginx-Rift`（42530 / 42533）+ `campus-gpu-cluster-pivot-chain`
-- **内容对齐**：294 + 18 卡逐卡回流（公网 IP 转文档段、凭据 `[REDACTED]`），pre-push 清 15 文件 23 处明文凭据
-- **终态**：四机 skills 树 `41cef951a237979e` / 15,761 文件 / 3,046 卡；四机仓库同 commit、`dirty=0`
+- **新域 `domains/case-lessons/`**：跨域整案蒸馏，12 案台账（101 篇 / 21,275 行 / 496 代码块）→ 5 份 `DISTILLED.md` + `INDEX.md` + `ABSORPTION-LEDGER.md`；只进链结构/判据/统计口径/负结果，报告原文与 PII 不进仓
+- **新卡 `web-hash-direct-login`**：登录字段若接受 `md5(明文)`，任何泄过该哈希的接口（操作日志 `params`、错误回显）就是现成钥匙——三对齐验证（日志 md5 ↔ 已知明文 ↔ 登录字段）→ 抽样 200 页 → 批量直登
+- **补节 6 张**：
+  - `api-probe-layer-triage` E-1~E-5 口径勘误：500 不是「不可达」、401 vs 403 分属认证层/授权层、blanket-500 判后端崩、UA 矩阵（短 UA 全放行 vs 完整 Chrome UA 被源站 403）
+  - `hotel-pms-unauth-surface` §5.3 OEM 短码 oracle、§5.4 鉴权边界矩阵、§5.5 备份环境第二入口
+  - `tor-newnym-cookie-rotation` +`references/tor-guard-engineering.md`：socks5h / `SocksPolicy accept` / refuse_bare / 多实例 / 预检三问
+  - `multitenant-saas-tenant-enumeration` uid 镜像钥匙（同密钥 + 各表自 1 编号 → 跨租户直读）
+  - `rate-limit-quota-engineering` §5.5：Tor SOCKS5 凭据 = 独立电路（`IsolateSOCKSAuth`）
+  - `harvest-completeness-reconciliation` §2.5：缺口逐项定性 + 重试追回率 + 交付三件套
+- **终态**：`domains/` 43,736 入库（本地 46,211）· 技能卡 2,930 / 15,150 文件 / 196 MB
 
 > 历史批次不在 README 展开，见 [`docs/updates/`](docs/updates/) 与 `git log`。
 
@@ -307,7 +311,7 @@ bash scripts/bootstrap.sh --force    # 或 sync-agent-skills / sync-hermes-skill
 bash scripts/apply-arsenal-20261022.sh   # 幂等；重建索引 + 跑门禁
 ```
 
-**更新说明文件：** `docs/updates/UPDATE-YYYY-MM-DD.md`（最新：[`UPDATE-2026-11-21.md`](docs/updates/UPDATE-2026-11-21.md)）。README 只保留**最近一次**更新摘要，历史见该目录与 `git log`。
+**更新说明文件：** `docs/updates/UPDATE-YYYY-MM-DD.md`（最新：[`UPDATE-2026-11-22.md`](docs/updates/UPDATE-2026-11-22.md)）。README 只保留**最近一次**更新摘要，历史见该目录与 `git log`。
 
 **旧版技能库怎么覆盖：** [`docs/UPGRADE-20261022-ARSENAL.md`](docs/UPGRADE-20261022-ARSENAL.md)（含手工步骤、验收清单、回滚、9 条坑）。
 
