@@ -1,6 +1,6 @@
 ---
 name: etherpad-static-traversal-to-admin-rce
-description: Use when Etherpad (port 9001) is exposed: /static pre-auth traversal reads secrets to admin RCE.
+description: 'Use when Etherpad (port 9001) is exposed: /static pre-auth traversal reads secrets to admin RCE.'
 tags: [etherpad, path-traversal, preauth, file-read, rce, nodejs, cve-2026-114516]
 ---
 

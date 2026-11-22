@@ -1,6 +1,6 @@
 ---
 name: assoc-array-shortcut-chain-eop
-description: Use when Linux 本地提权: keyring assoc_array 短路链到 CAP.
+description: 'Use when Linux 本地提权: keyring assoc_array 短路链到 CAP.'
 tags: [linux, kernel, lpe, keyring, assoc_array, capability, no-cve]
 ---
 

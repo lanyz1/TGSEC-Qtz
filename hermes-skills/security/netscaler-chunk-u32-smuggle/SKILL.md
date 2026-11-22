@@ -1,6 +1,6 @@
 ---
 name: netscaler-chunk-u32-smuggle
-description: Use when Citrix NetScaler fronts HTTP: chunk-size u32 wrap causes request smuggling.
+description: 'Use when Citrix NetScaler fronts HTTP: chunk-size u32 wrap causes request smuggling.'
 tags: [netscaler, citrix, http-smuggling, chunked, preauth, nsppe, cve-2026-88773]
 ---
 
