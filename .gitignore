@@ -65,3 +65,9 @@ docs/learning/
 domains/0day-exploits/gh-2026-batch/
 domains/0day-exploits/gh-2026-batch2/
 
+# --- nomi-sec 本地 PoC 副本池（2026-11-22 追加）---
+# _auto-poc/ 是上游仓 clone 副本（492 CVE / 1.85G，持续增长），入库会撑爆仓库
+# 索引卡 poc-catalog/nomi-index/ 55M 已入库（每 CVE 一 md，含上游 repo 链接），台账 CSV 同入库
+# 需要副本时按索引卡里的 repo 链接重新 clone，或跑 /root/poc_clone_l3.py
+domains/0day-exploits/_auto-poc/
+
