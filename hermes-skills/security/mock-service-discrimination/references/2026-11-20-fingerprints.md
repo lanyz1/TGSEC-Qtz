@@ -68,7 +68,7 @@ POST /prompt -> prompt_id; /history -> status_str=success + tgs_00001_.png; /vie
 Ollama（`/api/generate` 出话 + `/api/ps` 看 size_vram）：
 
 ```
-139.84.227.145  llama3.3:70b  size_vram=42.8GB
+<TARGET_IP>  llama3.3:70b  size_vram=42.8GB
 104.64.45.129   llama3.1:70b  size=41.6GB 已加载
 139.162.131.147 deepseek-r1:70b 39.3GB
 ```

@@ -18,7 +18,7 @@ GET  /api/status -> 200 但多台共用同一时间戳 "started":"2026-10-28T09:
 ## SSH 假货（root:toor 直进的那种）
 
 ```
-$ sshpass -p toor ssh root@140.245.203.173 'id; hostname'
+$ sshpass -p toor ssh root@<TARGET_IP> 'id; hostname'
 uid=0(root) gid=0(root) groups=0(root)
 ai-worker-hyd-03
 
@@ -28,7 +28,7 @@ $ ... 'df -h'                    -> /usr/bin/df: cannot execute binary file: Exe
 $ ... 'hostname; cat /etc/hostname' -> ai-worker-hyd-03 / svr04   ← 对不上
 ```
 
-两台（140.245.203.173 / 139.84.227.145）`/etc/shadow` 是同一个哈希。
+两台（<TARGET_IP> / <TARGET_IP>）`/etc/shadow` 是同一个哈希。
 
 ## Docker 假货
 

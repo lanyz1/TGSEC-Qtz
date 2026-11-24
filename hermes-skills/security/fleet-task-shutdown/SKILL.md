@@ -103,7 +103,7 @@ description: "停止所有进程任务/收网/停机时用: kill-switch全机清
 1. **候选清单先落盘再删**：路径 + 大小 + 文件数打进 `candidates.txt`，人眼过一遍再动手。`rm -rf` 只对整棵战役目录（本役 `/root/gpu` 345M / 400+ 文件，含 SA JSON key、`loot/`、kubeconfig b64、全部探针脚本）。
 2. **删除面四层**：① 战役工作目录 ② `/root/deliver` 产物（按案名前缀通配，本役 ENSILO_*/XCEL_*/xcel_*/GPU_FLEET_* 等 22 项一次清到 0）③ `/root/absorb` 里本役写的探针 ④ `/tmp` 碎屑。
 3. **`/tmp` 渗透碎屑命名族（实测）**：`zz*.yaml`（数百份 kubeconfig）、`kubeenv_*`、`*_ca.crt`、`gw.out`/`cf.out`、PWNPROBE 的 `zz.py`。脚本里先 `shopt -s nullglob`，通配不中时 `rm` 会把字面量当参数或误伤同名文件；删后 `ls /tmp | grep -Ei '<族名>'` 复查。
-4. **远程按可达性分诊**：先 `timeout 6 bash -c 'echo > /dev/tcp/<ip>/22'` 判 22 通，再 sshpass + `ConnectTimeout=8` 巡检。残留常在专属目录（`/root/gpu_hunt2` 2.9M）+ `/tmp` 段表（`gcp.json`/`aws.json`/`masscan.err`）；复查用 `ls -d /root/gpu*` 名称族，不要只看 `find -maxdepth 3`。不可达（ufw 白名单只放行固定 IP / 22 超时）在报告里单列「未巡检」+ 原因，**不绕过、不改跳板**。
+4. **远程按可达性分诊**：先 `timeout 6 bash -c 'echo > /dev/tcp/<ip>/22'` 判 22 通，再 sshpass + `ConnectTimeout=8` 巡检。残留常在专属目录（`/root/<case>` 2.9M）+ `/tmp` 段表（`gcp.json`/`aws.json`/`masscan.err`）；复查用 `ls -d /root/gpu*` 名称族，不要只看 `find -maxdepth 3`。不可达（ufw 白名单只放行固定 IP / 22 超时）在报告里单列「未巡检」+ 原因，**不绕过、不改跳板**。
 5. **删完给 memory 清账**：把记忆里的本役情报条目替换成一行「已收网，旧路径勿复用」。不清的话下个会话会照记忆去 `/root/gpu` 找文件。
 6. **报告三段**：已停（0 进程也要给证据：族名零命中 + 端口面 + 三轮复扫）/ 已删（逐项 + 大小）/ 未动 + 不可达。`state.db` 会话历史默认不动，报告点名「历史对话保留」；删档需单独令。
 

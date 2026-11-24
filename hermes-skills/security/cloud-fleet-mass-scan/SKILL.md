@@ -94,7 +94,7 @@ curl -sk --max-time 40 --socks5-hostname 127.0.0.1:9050 \
   -o /dev/null -w '%{http_code}\n' https://TARGET:8888/api/status
 ```
 
-实测：52.51.65.79 直连全 filtered，Tor 出口回来 200，同一台 `up 121 days` 照样 root。
+实测：<TARGET_IP> 直连全 filtered，Tor 出口回来 200，同一台 `up 121 days` 照样 root。
 
 WebSocket 走 SOCKS 要装依赖，否则 websocket-client 抛 `Python Socks is needed for SOCKS proxying but is not available`：
 
