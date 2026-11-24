@@ -19,11 +19,16 @@
 | OT | OT/工控 | `ot-ics/OT-ICS-OPS.md` |
 | PW | 持久化·Win 用户层 | `persistence/PERSISTENCE-WIN-LINUX.md` |
 | PK | 持久化·Win 服务/内核 | `persistence/PERSISTENCE-WIN-KERNEL.md` |
+| KE | 内核提权与 exploit | `kernel-exploit/KERNEL-EXPLOIT.md` |
 | PL | 持久化·Linux | `persistence/PERSISTENCE-LINUX.md` |
 | C2 | C2 与隐蔽通道 | `c2-covert/C2-COVERT-CHANNELS.md` |
 | AF | 反取证与清场 | `anti-forensics/ANTI-FORENSICS-MANUAL.md` |
 | EX | 数据外带与影响 | `exfil-impact/EXFIL-AND-IMPACT.md` |
 | CO | 反制对抗 | `counter-ops/COUNTER-OPS.md` |
+| AS | 反沙箱与反自动化分析 | `anti-sandbox/ANTI-SANDBOX.md` |
+| WE | webshell 免杀与落地 | `webshell-evasion/WEBSHELL-EVASION.md` |
+| SA | SSH 攻击专项 | `ssh-attack/SSH-ATTACKS.md` |
+| SL | 源码与备份泄露 | `source-leak/SOURCE-LEAK.md` |
 | EN | 工程化编排 | `engineering/ENGINEERING-OPS.md` |
 | MS | 内存马 | `memory-shell/MEMORY-SHELL.md` |
 | DL | 交付与报告 | `delivery/DELIVERY-AND-REPORT.md` |
@@ -149,11 +154,11 @@ OS `§1.5`（邮箱 12 种）→ OS `§4.1`（名单→邮箱列表）→ IE `§
 
 ### 场景 3：已有一台 Windows 无权限（立足提权）
 
-CL `§0`（`whoami /priv` + nxc 三连）→ CO `§1`（EDR 四层指纹，先决定能不能动手）→ CL `§1.12`（SeImpersonate → PrintSpoofer/GodPotato 到 SYSTEM）→ CL `§1.1`–`§1.5`（lsass 四法 + lsassy 远程）→ CL `§1.6` `§1.7`（SAM/DPAPI 离线）→ CL `§5.1` `§5.3`（hashcat 模式 + 规则）→ CL `§3.8`（PTH）或 IP `§二`（中继）→ AD `§1.1`（BH 落地）→ PK `§1` `§3`（服务层持久化）+ PW `§1`（用户层备份）。
+CL `§0`（`whoami /priv` + nxc 三连）→ CO `§1`（EDR 四层指纹，先决定能不能动手）→ CL `§1.12`（SeImpersonate → PrintSpoofer/GodPotato 到 SYSTEM）→ CL `§1.1`–`§1.5`（lsass 四法 + lsassy 远程）→ CL `§1.6` `§1.7`（SAM/DPAPI 离线）→ CL `§5.1` `§5.3`（hashcat 模式 + 规则）→ CL `§3.8`（PTH）或 IP `§二`（中继）→ AD `§1.1`（BH 落地）→ PK `§1` `§3`（服务层持久化）+ PW `§1`（用户层备份）。用户层全堵死（PPL 开 + 无 SeDebug + EDR 过滤驱动在）时插 KE：KE `§1` `§2`（值不值得打 + 入口）→ KE `§9` `§11`（2024-21338 / CLFS）或 KE `§四`（BYOVD + kdu + 关 PPL dump lsass）。
 
 ### 场景 4：已有一台 Linux root（横向+持久化）
 
-CL `§4.1`（shadow 离线 + SSH key 复用）→ CL `§4.3`（配置文件明文凭据正则与判据）→ PL `§1` cron / `§2` systemd / `§3` ld.so.preload / `§5.1` authorized_keys（至少两条互不依赖，见 PL `§13.4`）→ C2 `§4.1` ligolo 或 `§4.3` ssh -R 建隧道 → CC `§16`（若在容器里，先判 `§17` 逃逸）→ PL `§14` 检测对照（自查留了几条日志）→ 清理：CL `§4.1` 的 `sed -i` 反向删除 + PL `§13.1` 文件隐藏。
+CL `§4.1`（shadow 离线 + SSH key 复用）→ CL `§4.3`（配置文件明文凭据正则与判据）→ 内核落版本窗口时 KE `§五`（DirtyPipe/PwnKit/Baron/overlayfs/eBPF）→ PL `§1` cron / `§2` systemd / `§3` ld.so.preload / `§5.1` authorized_keys（至少两条互不依赖，见 PL `§13.4`）→ C2 `§4.1` ligolo 或 `§4.3` ssh -R 建隧道 → CC `§16`（若在容器里，先判 `§17` 逃逸）→ PL `§14` 检测对照（自查留了几条日志）→ 清理：CL `§4.1` 的 `sed -i` 反向删除 + PL `§13.1` 文件隐藏。
 
 ### 场景 5：云环境（AWS / K8s）
 
@@ -252,3 +257,27 @@ graph LR
 |---|---|---|---|
 | AF | 目录列 36 节（含 `15–21` Linux 痕迹、`31–32` 清场清单、`33` 不可清除项） | `§14.2` | Windows 清场用 AF `§1`–`§14`；Linux 侧清理走 CL `§4.1`、PL `§13`；不可清除项用 AF `§4.3` + `§14` 可恢复性段 |
 | CC | 目录列 `15–19`（含提权到 cluster-admin、K8s 持久化） | `§17` | K8s 提权/持久化暂走 CC `§15` `§16` `§17` + PK `§16`（包管理器 hook 落 CI）；等补齐后改引第 18、19 节 |
+
+## E. 与老域的分工（避免"搜出来一堆不知看哪个"）
+
+全库同一主题会命中多处：老域多是**点状技巧**（10–120 行），本域是**面状作战卡**（550–2,450 行）。内容零重复（实测跨域重复段落 0），但要知道什么时候用哪个。
+
+| 你要的 | 去哪 | 实例 |
+|---|---|---|
+| 某个具体 CVE 的 PoC | `0day-exploits/<产品>/CVE-xxxx/` | 中位 73 KB，含 PoC 代码 |
+| 一条小技巧 / 绕过 | `web-attack`、`post-exp-tools`（10–50 行） | `php-webshell-stealth-trio` 46 行、`PEN-ssh` 112 行 |
+| **完整攻击链 + 判据 + 检测点** | **本域**（550–2,450 行） | `ssh-attack` 550 行、`webshell-evasion` 597 行 |
+| 方法论 / 流程 | `redteam-framework` | — |
+| 某个产品的利用 | `0day-exploits` 优先，本域 `edge-social` 补判据 | — |
+
+**同主题实测对比**
+
+| 主题 | 老域最深 | 本域 | 关系 |
+|---|---|---|---|
+| SSH | `linux-post/PEN-ssh.md` 112 行 | `ssh-attack` 550 行 | 互补（老域单点，本域全链） |
+| webshell | `web-attack/php-webshell-stealth-trio.md` 46 行 | `webshell-evasion` 597 行 | 互补 |
+| K8s | `cloud-security/cloud/k8s-*` 数目录 | `cloud-container` 2,450 行 | 老域偏场景，本域偏全流程 |
+| 数据库 | `post-exp-tools` 数文件 | `database-attack` 596 行 | 互补 |
+| 钓鱼 | `social-eng`（偏防御/调查） | `edge-social`（偏实施） | 互补 |
+
+**规则**：先用 `grep -i '<关键词>' ~/.dsh/tgsec-kb/INDEX.md` 看命中的路径，**路径在 `post-exp-ops/` 下就读本域**，在其它域下就是单点技巧。

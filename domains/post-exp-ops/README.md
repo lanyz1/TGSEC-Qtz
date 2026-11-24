@@ -1,8 +1,8 @@
 # post-exp-ops · 渗透全链条实战域
 
-**14 张卡 / 14,224 行 / 880 KB**。原库只在"破门"上厚（0day-exploits 313 产品、web-injection 1518 条 SQLi），凭据 0 条、横向 0 条、持久化 20%、反取证 0 条。本域补的是两端：**自己挖洞** + **进门之后**。
+**37 张卡 / 32,529 行 / 2.3 MB**。原库只在"破门"上厚（0day-exploits 313 产品、web-injection 1518 条 SQLi），凭据 0 条、横向 0 条、持久化 20%、反取证 0 条。本域补的是两端：**自己挖洞** + **进门之后**。
 
-## 本域结构（全 14 张）
+## 本域结构（全 43 张）
 
 | 子目录 | 卡 | 行数 | 覆盖 |
 |---|---|---|---|
@@ -12,12 +12,14 @@
 | `edge-social/` | EDGE-AND-SOCIAL.md | 1,056 | CitrixBleed 完整 PoC · 19781 · Ivanti 46805+21887 · FortiGate 13379·42475 · F5 1388·46747 · ASA 3187 · PAN-OS 3400 · **Exchange ProxyLogon/ProxyShell + EWP→DCSync** · Evilginx2 + phishlet · 社工四剧本 · BadUSB/RFID/无线 |
 | `web-advanced/` | WEB-ADVANCED-TECHNIQUES.md | 2,298 | 请求走私（CL.TE/TE.CL/TE.TE/H2 + raw socket 脚本）· 缓存投毒（14 unkeyed 头/12 后缀/6 家 CDN 规则）· 原型链（11 条 RCE 链）· 竞态（单包多请求）· 逻辑越权 12 变体 · JWT 6/OAuth 6/SAML XSW1-8 · 36 行检测表 · 26 行指纹表 |
 | `credential-lateral/` | CREDENTIAL-LATERAL-MANUAL.md | 1,508 | lsass 四法 · SAM/SECURITY/SYSTEM · DPAPI · cmdkey/vault · 浏览器/FileZilla/Xshell · 令牌窃取 · DCSync · NTDS · Kerberoast · AS-REP · GPP · LAPS · 委派 · ADCS · **五种横向** · RDP 劫持 · DCOM · PTH/PTT · Linux shadow · hashcat 43 处 |
+| `ssh-attack/` | SSH-ATTACKS.md | 550 | **46 手法**：banner 指纹 11 型 · 锁定策略探测（`MaxAuthTries`/fail2ban）· hydra/medusa/patator/nxc 四工具 · **20 条 SSH 弱口令表** · 私钥泄露 6 落点 · ssh2john + hashcat `22931/22951/22941/22911` · key 复用批量 · `authorized_keys` 反查 · RSA-1024 分解/共享素数 · 配置错误 9 项（`AuthorizedKeysCommand`/`ForceCommand`/`GatewayPorts`/X11/`ProxyCommand`/sshd_config 12 指令）· 5 个 CVE（regreSSHion 含利用门槛）· `-L/-R/-D/-w` 矩阵 + sshuttle · SSH 持久化 5 路 · auth.log 字段表 · fail2ban 绕过 · **10 行决策表** |
 | `ad-chain/` | AD-ATTACK-CHAIN.md | 769 | 侦察 6（BH 5 条 Cypher）· Kerberos 5 · 委派 4 · ACL 5（六权限 + 4 链）· **ADCS ESC1-8 全** · 域控 6（DCSync/NTDS 三通道/AdminSDHolder/SID History/DCShadow/Skeleton）· 横向 5 · 16 行检测表 · **3 条完整路径** |
 | `cloud-container/` | CLOUD-CONTAINER-OPS.md | 1,554 | IMDS 四云 · AWS 提权 10 路径 + 持久化 6 · Azure/Entra · K8s **8 种逃逸** + 5 种持久化 · 镜像与 CI-CD · Serverless · 审计字段对照 |
 | `ot-ics/` | OT-ICS-OPS.md | 487 | tcpdump 按功能码字节偏移抓包 · Zeek/Malcolm · **-sT/-sS 打死 PLC 四类机理** · **Modbus 读写 + DNP3 自拼链路帧（CRC 0xA6BC）+ snap7 plc_stop** · Profinet DCP · OPC UA · HMI 出厂口令 · OT→IT · 五级影响 · 厂商表 + 真 CVE · 3 条 Suricata 规则 |
 | `persistence/` | PERSISTENCE-WIN-LINUX.md | 600 | Windows 用户层 8：Run/RunOnce · 启动文件夹 · Winlogon · AppInit · IFEO · COM · 屏保 · 文件关联 |
 | `persistence/` | PERSISTENCE-WIN-KERNEL.md | 493 | 服务层 5 · 内核 4（驱动/BYOVD 3 样本/回调/bootkit 3 项目）· 其他 4 · 跨平台 3 · 16 行检测表 + Sysmon 配置 |
 | `persistence/` | PERSISTENCE-LINUX.md | 496 | **Linux 12 种**：cron · systemd · ld.so.preload（完整 so 源码）· PAM · SSH 四路 · 内核模块（完整 .ko）· rc.local · shell 注入 5 落点 · xinetd · RPATH · udev · MOTD |
+| `kernel-exploit/` | KERNEL-EXPLOIT.md | 593 | 值不值得打三笔账 · Win 入口 4（SeLoadDriver/设备 DACL/IOCTL fuzz/UAF 识别）· **6 个 CVE 全利用**（2024-21338 appid / 2023-29360 mskssrv / 2022-37969 CLFS / 2021-1732 win32k / 2020-0796 LPE / PrintNightmare 本地）· **BYOVD 三样本 + kdu + 关 PPL dump lsass** · Linux 7 CVE（DirtyPipe/PwnKit/Baron/DirtyCOW/overlayfs×2/eBPF）· KASLR/SMEP/SMAP 绕过 · 泄露源 · PatchGuard/HVCI · **Win 10 条 + Linux 8 条决策表** |
 | `c2-covert/` | C2-COVERT-CHANNELS.md | 1,483 | Sliver/Havoc/CS profile · DNS/ICMP/chisel/frp/wstunnel/DoH · **域前置 + 6 CDN 表** · Telegram/Gist/Discord/S3 队列 · ligolo-ng 全流程 · JA3 伪装 · SysWhispers3/unhooking/ETW · LOLBAS 6 条 |
 | `anti-forensics/` | ANTI-FORENSICS-MANUAL.md | 910 | Win 日志/Prefetch/Amcache/SRUM/USN/$MFT 双时间戳/RecentDocs/PSReadLine · Linux auth.log/wtmp/auditd/journal · 网络 JA3 · **30 项清场清单** · **10 项不可清除项** · 伪造误导 |
 | `exfil-impact/` | EXFIL-AND-IMPACT.md | 794 | 三平台 + 四类库定位 · P0-P4 优先级 · 打包分卷 · **10 条通道**（命令+带宽+可检性）· DLP 6 层 + NDR 7 项 · 勒索/DoS/供应链"证明型"· 证据链 7 要素 · 1GB 四档耗时 |
@@ -62,7 +64,7 @@ grep -rl '<关键词>' ~/.dsh/tgsec-kb/domains/post-exp-ops/   # 11→14 个文�
 | `memory-shell/` | MEMORY-SHELL.md | 913 | Java 七种（Filter/Servlet/Listener/Spring/Valve/Wrapper/Agent 完整类+注册代码）· 冰蝎/哥斯拉 + 流量特征 · .NET 三条路 · PHP 四条（`zend_execute_ex` 扩展全源码 + OPcache 投毒）· Node/Python · 检测（jcmd/arthas/actuator/MAT）· 判据：`FilterDef.getFilterClass()` ≠ 实例类名 |
 | `delivery/` | DELIVERY-AND-REPORT.md | 446 | 证据保全（头部块模板 + `ev` 封装器 + 哈希链 + RFC3161 + 可复现归档）· 4 张 mermaid 路径图 · 报告结构（三段摘要 + 九字段发现清单）· 复现脚本 + 7 种检测语句 · 时间线脚本 · 三类交付差异 · 10 条报废级错误 |
 
-**最终：18 张卡 / 16,446 行 / 1.1 MB**
+**最终：37 张卡 / 32,529 行 / 1.1 MB**
 
 ## 第二轮补遗（第 19-22 张）
 
@@ -73,7 +75,7 @@ grep -rl '<关键词>' ~/.dsh/tgsec-kb/domains/post-exp-ops/   # 11→14 个文�
 | `voip-print-iot/` | VOIP-PRINT-IOT.md | 550 | **SIP**：svmap/svwar/svcrack（`-t` 限速）· sipdump+sipcrack+hashcat -m 11400 · SIPp 泛洪 · REGISTER 劫持 · AMI Originate · FreeSWITCH CVE · TFTP option 66 · **打印机**：PRET pjl/ps/pcl + `FSUPLOAD`/`FSDOWNLOAD` · 打印任务窃取 · Scan-to-SMB 凭据 · **IoT**：RTSP 路径表 · ONVIF · 大华 CVE-2021-36260 · MQTT `#` 订阅 · CoAP/UPnP · NVR getConfig · 38 行工具表 |
 | `hardware-firmware/` | HARDWARE-FIRMWARE.md | 491 | SPI flash（`flashrom -p ch341a_spi`）· `binwalk -Me` / EMBA / FACT · squashfs/jffs2 改包 · **UEFI**：UEFITool / chipsec 写保护与 Secure Boot / DXE 植入点 / CosmicStrand·BlackLotus·ESPecter / flashrom 刷写 · **BMC/IPMI**：`ipmitool` 默认凭据 + 加账号 + SOL + cipher 0 绕过 · PCIe DMA（PCILeech）· UART/JTAG（JTAGulator + OpenOCD）· U-Boot 交互 |
 
-**最终：22 张卡 / 18,717 行 / 1.3 MB**
+**最终：37 张卡 / 32,529 行 / 1.3 MB**
 
 ## 第三轮补遗（第 23-28 张 · 手法级真空）
 
@@ -86,7 +88,7 @@ grep -rl '<关键词>' ~/.dsh/tgsec-kb/domains/post-exp-ops/   # 11→14 个文�
 | `virtualization-escape/` | VIRTUALIZATION-ESCAPE.md | 544 | 六类逃逸入口 · **VMware backdoor I/O port 0x5658 探测 C 代码** + vmtoolsd 插件注入 + vmdk/qcow2 离线改盘 + ESXi/vCenter 7 个 CVE · Hyper-V vmswitch/KVP/vmcompute · VBox `/dev/vboxuser` + 共享文件夹软链 · **KVM：VENOM `outb 0x3f5` 复现 / SLiRP ip_reass / 9p 软链写宿主 / 8 QMP `migrate "exec:sh"` / vsock CID 2** · 云侧信道 Mastik · 14 行工具表 |
 | `crypto-attack/` | CRYPTO-ATTACKS.md | 548 | **ECB oracle / CBC 字节翻转 / CBC Padding Oracle（padbuster 4 命令 + 手写脚本含 0x01 假阳复核）** · CTR nonce 重用 · **长度扩展（hashpump/hash_extender）** · MD5 碰撞 · **TLS 降级（POODLE/FREAK/LOGJAM + testssl 输出行）** · CRIME/BREACH · 弱随机/硬编码密钥 · **HMAC 时序攻击** · RSA 小指数/共模/Wiener + **ECDSA nonce 重用恢复私钥** · 14 类业务缺陷 + 14 个嗅探点 |
 
-**累计：28 张卡 / 22,357 行 / 1.6 MB**
+**累计：37 张卡 / 32,529 行 / 1.6 MB**
 
 ## 第四轮补遗（第 29-31 张 · 最后三类空白）
 
@@ -96,7 +98,7 @@ grep -rl '<关键词>' ~/.dsh/tgsec-kb/domains/post-exp-ops/   # 11→14 个文�
 | `rf-wireless/` | RF-WIRELESS.md | 540 | **17 行 SDR 硬件对比表**（RTL-SDR/HackRF/LimeSDR/BladeRF/USRP/Flipper/Proxmark3）· 433 OOK（URH 解调 + 滚动码判据）· LoRa JoinAccept（`openssl aes-128-ecb` 自证）· **Zigbee KillerBee + Touchlink 拆网** · Z-Wave S0 全 `0xAA` 解出 Network Key（Python 块）· **BLE `btlejack -c` 劫持** · **GPS 欺骗全链**（星历 → `gps-sdr-sim` → `hackrf_transfer -f 1575420000` + HDOP/C/N0 识破）· **WPA3 分水岭**（transition 走 PMKID / SAE-only 只能 dragondrain）· WPS PixieDust · `hostapd-mana` 完整 conf · `hostapd-wpe`→asleap · **srsRAN 4G + Attach Reject #15 降级** · osmocom-bb 2G · `hf mf autopwn` 克隆 · 50 行工具表 |
 | `legacy-platform/` | LEGACY-PLATFORM.md | 491 | **z/OS**：3270 指纹 · IBMUSER/SYS1 默认账号 · `RLIST SURROGAT`/`TESTAUTH`/APF 库写入/SYSPROC 劫持四板斧 · **内联 JCL 提权** · CECI `READNEXT` 拖库 + `SPOOLOPEN` 外带 · FTP `quote site filetype=jes` · **IBM i**：5250 + QSECOFR 15 组默认口令 · `CALL QSYS2.QCMDEXC` · jt400 CommandCall + 6 条侦察 SQL · `WRKLNK`/`CPYTOSTMF` + FTP `QUOTE RCMD` · **COBOL** 9 类缺陷 · **EBCDIC cp037 转码抓凭据** · MQ 1414 `MCAUSER('mqm')` 后门 · 医疗 DICOM/Orthanc/dcm4chee · SAP 默认密钥 · 工业 XP/2003 三条 msf 链 |
 
-**累计：31 张卡 / 23,978 行 / 1.8 MB**
+**累计：37 张卡 / 32,529 行 / 1.8 MB**
 
 ## 第五轮：可执行化改造（脚本 + 路由表）
 
@@ -120,3 +122,34 @@ grep -rl '<关键词>' ~/.dsh/tgsec-kb/domains/post-exp-ops/   # 11→14 个文�
 **脚本全部语法校验通过**：bash `-n` 5/5 OK，PowerShell Parser 5/5 OK（并补了 UTF-8 BOM）。
 
 **累计：32 张卡 + 9 个脚本 + 3 张索引表 / 24,500+ 行**
+
+## 第六轮补遗（第 33-34 张 · 全库审计出的最硬空白）
+
+审计方法：全库 grep 具体手法命中的文件数。结果 `内核提权 23 文件`、`反沙箱 28 文件`、`鱼叉 7`、`BadUSB 17`、`水坑 22`、`域前置 28` —— 六个薄弱点，其余都厚（ETW 3,895 / shellcode 555 / 横向 458 / GPO 426 / AMSI 225 / ADCS 197）。
+
+| 子目录 | 卡 | 行数 | 覆盖 |
+|---|---|---|---|
+| `kernel-exploit/` | KERNEL-EXPLOIT.md | 595 | **Windows**：CVE-2024-21338（appid.sys，IOCTL 0x22A018 + 完整 C harness）、29360、37969（CLFS）、1732（win32k）、SMBGhost 本地面、PrintNightmare 本地变体 · **BYOVD 全链**（RTCore64/gdrv/wsftprm + kdu 六用法 + 关 PPL → dump lsass）· **Linux**：Dirty Pipe、PwnKit、Baron Samedit、Dirty COW、overlayfs 2021-3493/2023-0386、eBPF 2021-3490 · KASLR/SMEP/SMAP 绕过 · PatchGuard/HVCI 拦截 · 10+8 条决策表 · **18 个真 CVE** |
+| `anti-sandbox/` | ANTI-SANDBOX.md | 549 | 环境指纹（CPU/内存/MAC 前缀/沙箱进程/主机名/启动时间）· 交互检测（鼠标/窗口/空闲/分辨率）· **延迟触发**（`NtDelayExecution`、`GetTickCount` vs `QueryPerformanceCounter` 识别时间加速、多次运行计数）· 网络规避（**Any.Run/Joe/CAPE 出口 IP 段**、域龄、GeoIP、DNS 伪造）· 反调试（DR0-DR7 硬件断点、`rdtsc` 时序）· 分阶段载荷 · **speakeasy 自测 + 15 项检查表** |
+
+**最终：37 张卡 / 32,529 行 / 2.2 MB**
+
+## 第七轮补遗（第 35-37 张 · 「拿第一把钥匙」这条链）
+
+审计方法：按"拿高价值权限"的六类产物逐个 grep —— webshell / ssh / 源码 / key / 用户信息 / 凭据 / 进内网。
+
+| 手法 | 补前命中 | 判断 |
+|---|---|---|
+| webshell 免杀 | **4** | 真空，上传后被杀是最高频失败点 |
+| SSH 配置错误 | **0** | 真空 |
+| SSH 爆破 | 5 | 极薄 |
+| 备份下载 | 9 | 薄 |
+| .git 泄露 | 15 | 薄 |
+
+| 子目录 | 卡 | 行数 | 覆盖 |
+|---|---|---|---|
+| `webshell-evasion/` | WEBSHELL-EVASION.md | 597 | 被杀原因对照表 · **PHP 8 项**（变量函数 / gzinflate+rot13 / 5 类回调 / 参数名派生 / `.user.ini` + `auto_prepend_file` 图片马 / 5 个可用样本）· **JSP/JSPX**（反射与 ProcessBuilder 双 exec / JSPX 无 `<%` / `defineClass` + JDK17 `MethodHandles.Lookup` / BCEL 失效边界 8u251）· **ASPX**（内联 / `Assembly.Load` / `.ashx` 三条后缀路 / XSLT `msxsl:script`）· **流量层**（冰蝎五特征改法 / 哥斯拉 XOR_BASE64 等价实现 / **AES-256-GCM PHP+Python 成对** / XFF·Referer·`_ga` 三通道 / offset 分片）· 云 WAF 绕法 · `MpCmdRun -DisableRemediation` 自测 · 11 项工具 |
+| `ssh-attack/` | SSH-ATTACKS.md | 550 | 46 手法：banner 11 型对照 · **先探 fail2ban 再定 bantime** · hydra 4 形态 + medusa/patator/nxc · **hashcat 22931/22951/22941/22911 模式对照**（错模式直接 Token length exception）· key 复用双层循环 · **9 项配置错误**（PermitRootLogin / AuthorizedKeysCommand 接管 / ForceCommand 绕过 / GatewayPorts / X11 / ProxyCommand / host key MITM）· **regreSSHion 门槛表**（版本 8.5p1–9.7p1 + glibc + 10k 并发 + 6–12h，判据是 sshd 崩溃不是回显）· libssh CVE-2018-10933 · sshuttle/-J/-R/-D · **硬判据：`Accepted publickey` 指纹不在 authorized_keys = 取钥被接管** |
+| `source-leak/` | SOURCE-LEAK.md | 550 | 41 手法：`.git` 三探针 + git-dumper + **手工 walk（`objects/<2>/<38>` zlib 验真、`pad==0` 补 8）** · `.svn` 两世代（`wc.db` → `pristine`）· 备份后缀矩阵 + **255 条字典 + 前 40 条** · 20 项配置文件（`.env` / `wp-config` / `.aws` / `.npmrc` / CI）· `.idea/dataSources.xml` / `.vscode/sftp.json` · **12 条密钥正则 + 国内 LTAI/AKID** · trufflehog 只信 `Verified==true` · JS bundle / APK / Docker 层取 key · 8 条验活命令 · **判据：首字节 + 与首页 sha256 比对，不看状态码** |
+
+**最终：37 张卡 / 32,529 行 / 2.3 MB**
