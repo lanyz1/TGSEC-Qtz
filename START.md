@@ -5,16 +5,16 @@
 这是 **TGSEC 安全知识聚合库**：按攻击面整理的授权渗透 / 挖洞资料 + 伞形技能路由 + 工具/PoC/字典入口。  
 给 **AI 和人**一起用（Grok / Claude / Cursor / Hermes / Codex…）。
 
-**规模体感：** 31 个主题域目录 · `domains/` **43,736** 文件（入库口径；本地实测 46,211 含未入库副本）· **2,930** 张技能卡（`hermes-skills/`，15,150 文件 / 196 MB）· **34** 个路由族 · **157** 实战课 · 80+ 工具清单。
+**规模体感：** 32 个主题域目录 · `domains/` **43,741** 文件（入库口径；本地实测 46,350 含未入库副本）· **2,933** 张技能卡（`hermes-skills/`，15,157 文件 / 196 MB）· **34** 个路由族 · **147** 实战课 · 80+ 工具清单。
 
 
-**本轮更新（2026-11-22）：**
+**本轮更新（2026-11-25）：**
 
-- 新增跨域案例域 `domains/case-lessons/`：12 案台账 + 5 份蒸馏（101 篇 / 21,275 行）
-- 新卡 `web-hash-direct-login`：日志泄口令哈希 → 哈希原串直登，免爆破扇出账号
-- 6 张卡补节：探针层口径勘误 / 酒店 PMS 鉴权边界 / Tor 出口工程 / uid 镜像 / 限速额度 / 齐全度对账
-- 规模：domains 43,736（入库）· 技能卡 2,930 / 15,150 文件 / 196 MB
-- 详账：[`UPDATE-2026-11-22.md`](docs/updates/UPDATE-2026-11-22.md)，更早批次全在 [`docs/updates/`](docs/updates/)
+- 新卡 `freetype-shz-oob-write`：FreeType `Ins_SHZ` 越界写 → 复合字形 hinting 劫持控制流（含补丁差分 + 扫描器）
+- 新卡 `minecraft-resource-pack-rce`：服务端资源包 144 组字体 + RCON `actionbar` 逐 face 触发
+- 补记上批：后渗透 37 卡 + GeoServer 五 CVE 链；10 卡 YAML 修、12 卡脱敏
+- 规模：domains 43,741（入库）· 技能卡 2,933 / 15,157 文件 / 196 MB
+- 详账：[`UPDATE-2026-11-25.md`](docs/updates/UPDATE-2026-11-25.md)，更早批次全在 [`docs/updates/`](docs/updates/)
 
 ---
 
@@ -143,6 +143,7 @@ bash scripts/sync-hermes-skills.sh
 
 ### 最近融了啥
 
+**2026-11-25：** FreeType `Ins_SHZ` 越界写卡（补丁差分 + Win64 原语 + 扫描器）+ Minecraft 资源包字体投递卡（144 face / RCON 触发）— 详见 [UPDATE-2026-11-25.md](docs/updates/UPDATE-2026-11-25.md)。  
 **2026-11-22：** 跨域案例域 `domains/case-lessons/`（12 案台账 + 5 份蒸馏）+ 新卡 `web-hash-direct-login`（日志泄哈希直登）+ 6 卡补节 — 详见 [UPDATE-2026-11-22.md](docs/updates/UPDATE-2026-11-22.md)。  
 **2026-11-21：** 提示注入 132 子技术 + 引擎 47 类映射 · CVE 批 321 条 · 474 卡补齐 · fleet 四机对齐 — 详见 [UPDATE-2026-11-21.md](docs/updates/UPDATE-2026-11-21.md)。  
 **2026-10-06（L 批）：** 报告包（报告.zip）舰队报告吸收 — 14 案：r4z.lol 帝国 · GVA→AWS · SUNNIC · kachiho 预言机 · PrimeTools · Coruna-Lab · 143 农场 · MINER-HUNTER（22 课 + 18 目录）。  
@@ -178,7 +179,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sync-agent-skills.ps1
 cd ~/security-suite && git pull && bash scripts/sync-agent-skills.sh
 ```
 
-看「这次更新了啥」：打开 `docs/updates/` 里最新的 `UPDATE-*.md`（现在是 [`UPDATE-2026-11-22.md`](docs/updates/UPDATE-2026-11-22.md)）。
+看「这次更新了啥」：打开 `docs/updates/` 里最新的 `UPDATE-*.md`（现在是 [`UPDATE-2026-11-25.md`](docs/updates/UPDATE-2026-11-25.md)）。
 
 ---
 
