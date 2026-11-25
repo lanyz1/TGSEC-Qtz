@@ -154,7 +154,7 @@ scripts/
   sync-agent-skills.sh   Claude/Cursor/Codex/Gemini/agents/Hermes 一键技能
   sync-hermes-skills.sh  仅 Hermes
   check-tools.sh / install-tools.sh / tools-manifest.json
-domains/                 ★ 知识正文（按攻击面，43,736 文件）
+domains/                 ★ 知识正文（按攻击面，43,741 文件）
   recon/ web-injection/ web-attack/ api-security/ auth-security/
   file-vulns/ business-logic/ ad-attack/ windows-post/ linux-post/
   cloud-security/ mobile-security/ binary-pwn/ reverse-engineering/
