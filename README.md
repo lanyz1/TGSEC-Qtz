@@ -1,12 +1,12 @@
 # TGSEC-擎天柱@Qtzuu · 安全知识聚合库
 
-**本轮更新（2026-11-25）：**
+**本轮更新（2026-11-26）：**
 
-- 新增 **`freetype-shz-oob-write`**：FreeType `Ins_SHZ` 边界计算错位（少扣 phantom 点）→ 复合字形 hinting 越界写 → 控制流劫持；含 2.14.3→2.15.0 补丁差分、TTF 判据、Win64 原语表与 `scan_ttf.py` 扫描器
-- 新增 **`minecraft-resource-pack-rce`**：服务端资源包投递 144 组字体 → RCON `actionbar` 逐 face 触发；含 `resource-pack.zip` 289 项逐表解剖与触发时序
-- 补记上批（11-24）：后渗透卡族扩至 **37** 卡 + GeoServer 五 CVE 未认证 RCE 卡；10 卡 YAML 修复、12 卡脱敏
-- 规模：`domains/` **43,741**（入库）· 技能卡 **2,933**（15,157 文件 / 196 MB）
-- 详账：[`UPDATE-2026-11-25.md`](docs/updates/UPDATE-2026-11-25.md)，更早批次全在 [`docs/updates/`](docs/updates/)
+- 新增 **25 张**技能卡：自动召回插件运维、AI/GPU 面板、云原生与认证面、国产后台与 Web 组件、后渗透与统计门户等
+- 补强 **2 张**：`api-contract-mining`（API 合约挖掘 357 行增量）、`arsenal-router`（入口纪律 + 四机调用基线）
+- 新增 **`hermes-recall-plugin-ops`**：自动召回 hook 的版本基线、三问回归矩阵、机群重启与两跳访问
+- 规模：`domains/` **43,741**（入库）· 技能卡 **2,958**（15,277 文件 / 199 MB）
+- 详账：[`UPDATE-2026-11-26.md`](docs/updates/UPDATE-2026-11-26.md)，更早批次全在 [`docs/updates/`](docs/updates/)
 
 > **@TGSEC社区 · @TGSEC-Qtzuu 整理**  
 > 面向 **AI + 人** 的授权安全知识库：渗透测试、挖洞、红队方法论，按**攻击面**组织，可直接丢给 Grok Build / Claude / Cursor / Hermes / Codex 等使用。
@@ -16,7 +16,7 @@
 **👉 完全零基础：只看 [`START.md`](START.md)（3 步）**  
 **👉 AI 查「说了啥去哪个目录」：[`ROUTING.md`](ROUTING.md)**  
 **👉 全部主题地图：[`MASTER.md`](MASTER.md)**  
-**👉 本轮更新说明：[`UPDATE-2026-11-25.md`](docs/updates/UPDATE-2026-11-25.md)（FreeType SHZ 越界写 + Minecraft 资源包 RCE 两卡 · 技能库 2,933）· 历史批次全在 [`docs/updates/`](docs/updates/)**
+**👉 本轮更新说明：[`UPDATE-2026-11-26.md`](docs/updates/UPDATE-2026-11-26.md)（25 张新卡 + 2 张补强 · 技能库 2,958）· 历史批次全在 [`docs/updates/`](docs/updates/)**
 
 ---
 
@@ -31,11 +31,11 @@
 | 初学可从 `START.md` 进，熟手可从 `MASTER`/`domains` 深挖 | 只有黑盒脚本、没有说明 |
 | **文档 + 工具链入口 + PoC/字典/战役脚本**一体 | 「只能读 md、真跑全靠宿主瞎猜」 |
 
-**规模（以本机实计，2026-11-25）：**
+**规模（以本机实计，2026-11-26）：**
 
 - **32** 个主题域（`domains/`，含跨域 `case-lessons/`）
 - **43,741** 文件（`domains/` 入库正文，`git ls-files domains`；本地实测 46,350，差额为未入库脚本副本与隐藏文件）
-- **2,933** 张技能卡（`hermes-skills/`，15,157 文件 / 196 MB）
+- **2,958** 张技能卡（`hermes-skills/`，15,277 文件 / 199 MB）
 - **34** 个路由族 + `arsenal.db` **2,917** 条检索索引（启用 717 / 归档 2,200；三通道：FTS / headings / body）
 - **147** 份实战课（`domains/**/case-lessons/`，16 个 case-lessons 目录；跨域整案另见 `domains/case-lessons/`）
 - **80+** 工具清单（`scripts/tools-manifest.json` + `check-tools.sh` / `install-tools.sh`）
@@ -279,7 +279,13 @@ bash scripts/install-tools.sh        # 按清单补工具
 
 ## 十、融合批次
 
-### 本轮：2026-11-25（技能库 2,933）
+### 本轮：2026-11-26（技能库 2,958）
+
+- **新增 25 张卡**：`ai-model-registry-pentest`、`ollama-attack-surface`、`ollama-pentest`、`comfyui-panel-exploitation`、`k8s-mcp-server-sse-noauth`、`kerberos-agent-jwt-default-key`、`spring-elmatcher-spel-injection`、`binary-parser-option-injection`、`avada-fusion-builder-pentest`、`mcy-shop-pentest`、`fabio-path-acl-bypass`、`cloudflare-access-gate-bypass`、`chrome-variations-http-seed-fallback`、`gov-statistics-portal-ops`、`statistics-portal-data-mining`、`icp-canister-recon`、`post-exp-ops-suite`、`miner-deployment-ops`、`windows-narrator-lockscreen-bypass`、`idunno-anticsrf-objectstateformatter-rce`、`panos-globalprotect-pentest`、`postgresql-type-confusion-rce-cve-2026-6460`、`source-to-card-absorption`、`sqlite-db-purge-and-recovery`、`hermes-recall-plugin-ops`
+- **补强 2 张**：`api-contract-mining`（接口合约挖掘 357 行增量）、`arsenal-router`（入口纪律 + 四机调用基线）
+- **终态**：`domains/` 43,741 入库（本地 46,350）· 技能卡 2,958 / 15,277 文件 / 199 MB
+
+### 上一批：2026-11-25（技能库 2,933）
 
 - **新卡 `freetype-shz-oob-write`**：`Ins_SHZ` 用 `contours[last] + 1` 当循环上限、不扣 phantom 点，复合字形 zone 拼装时越界两个点；2.15.0 改为 `n_points - 4U` 修复。卡含补丁逐行差分、恶意 TTF 判据（`maxp` 撑点 / 复合 glyph 嵌套 / `prep` 的 `INSTCTRL` / IDEF 劫持 SHZ）、Win64 原语表与 `scan_ttf.py` 扫描器
 - **新卡 `minecraft-resource-pack-rce`**：`resource-pack.zip` 289 项（144 TTF + 144 字体 JSON + `pack.mcmeta`，format 97）；服务端挂包后经 RCON 逐 face 发 `actionbar`，F 轮 0.65s、静默 15s、A 轮 1.2s。卡含 glyph 0–8 逐表解剖与服务端前置条件

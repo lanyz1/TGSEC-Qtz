@@ -5,16 +5,15 @@
 这是 **TGSEC 安全知识聚合库**：按攻击面整理的授权渗透 / 挖洞资料 + 伞形技能路由 + 工具/PoC/字典入口。  
 给 **AI 和人**一起用（Grok / Claude / Cursor / Hermes / Codex…）。
 
-**规模体感：** 32 个主题域目录 · `domains/` **43,741** 文件（入库口径；本地实测 46,350 含未入库副本）· **2,933** 张技能卡（`hermes-skills/`，15,157 文件 / 196 MB）· **34** 个路由族 · **147** 实战课 · 80+ 工具清单。
+**规模体感：** 32 个主题域目录 · `domains/` **43,741** 文件（入库口径；本地实测 46,350 含未入库副本）· **2,958** 张技能卡（`hermes-skills/`，15,277 文件 / 199 MB）· **34** 个路由族 · **147** 实战课 · 80+ 工具清单。
 
 
-**本轮更新（2026-11-25）：**
+**本轮更新（2026-11-26）：**
 
-- 新卡 `freetype-shz-oob-write`：FreeType `Ins_SHZ` 越界写 → 复合字形 hinting 劫持控制流（含补丁差分 + 扫描器）
-- 新卡 `minecraft-resource-pack-rce`：服务端资源包 144 组字体 + RCON `actionbar` 逐 face 触发
-- 补记上批：后渗透 37 卡 + GeoServer 五 CVE 链；10 卡 YAML 修、12 卡脱敏
-- 规模：domains 43,741（入库）· 技能卡 2,933 / 15,157 文件 / 196 MB
-- 详账：[`UPDATE-2026-11-25.md`](docs/updates/UPDATE-2026-11-25.md)，更早批次全在 [`docs/updates/`](docs/updates/)
+- 新增 25 张技能卡：自动召回插件运维、AI/GPU 面板、云原生与认证面、国产后台与 Web 组件、后渗透与统计门户
+- 补强 2 张：`api-contract-mining`（API 合约挖掘 357 行增量）、`arsenal-router`（入口纪律 + 四机调用基线）
+- 规模：domains 43,741（入库）· 技能卡 2,958 / 15,277 文件 / 199 MB
+- 详账：[`UPDATE-2026-11-26.md`](docs/updates/UPDATE-2026-11-26.md)，更早批次全在 [`docs/updates/`](docs/updates/)
 
 ---
 

@@ -153,3 +153,35 @@ python3 /root/.hermes/arsenal/repo_build.py # TGSEC 整仓文档路由重建
 检索器：`skill_find.py`（技能）+ `vuln_find.py`（CVE/PoC）+ `repo_find.py`（整仓文档）。
 
 **判断标准只有一个：实战中能不能被查到、被加载、被执行。** 常驻索引大小不是目标。
+
+## 入口纪律（2026-11-25 四机实测后补，强制）
+
+四台 Hermes 的实战调用分布（全部历史，只读 `state.db` 统计）：
+
+| 主机 | 工具调用 | skill_view | 占比 | skill_find.py | 可用卡 |
+| --- | --- | --- | --- | --- | --- |
+| `.155` | 130,743 | 675 | 0.5% | 646 | 736 |
+| `.60` | 85,332 | 972 | 1.1% | 71 | 1,029 |
+| `.149` | 436,541 | 2,375 | 0.5% | 19 | 3,028 |
+| `.31` | 5,830 | 91 | 1.6% | 14 | 800 |
+
+四台 `terminal` 占全部工具调用的 67–75%，技能库真实调用占比 0.5–1.6%；
+`arsenal_find` 四台全 0，`arsenal_load` 合计 8 次。**卡再多，不按顺序走等于没有。**
+
+开工按下面四步，不许跳步：
+
+1. **先查总索引**
+   ```bash
+   grep -i '<产品名|域名|关键词>' /root/.hermes/tgsec-kb/INDEX.md | head -20
+   ```
+2. **再检索全库**
+   ```bash
+   python3 /root/.hermes/arsenal/skill_find.py "<目标栈/产品/症状>" --top 8
+   ```
+3. **再加载正文**：`skill_view(name=...)`；一旦返回 `disabled` / `not found`，**立刻**换
+   `arsenal_load(name='同一张卡')` 取正文，不许凭记忆重写 payload。
+   `skills.disabled` 里被屏蔽的卡（当前 2,231 条）只有这条路能读到。
+4. **千头万绪时先走总入口**：`skill_view(name='pentest-execution')`
+   （.149 上被调 903 次，单卡吃掉 38% 的技能调用），再由它路由到细分卡。
+
+违反顺序、直接凭记忆写 payload = 流程故障，返工重走。
