@@ -5,7 +5,7 @@
 - 新增 **25 张**技能卡：自动召回插件运维、AI/GPU 面板、云原生与认证面、国产后台与 Web 组件、后渗透与统计门户等
 - 补强 **2 张**：`api-contract-mining`（API 合约挖掘 357 行增量）、`arsenal-router`（入口纪律 + 四机调用基线）
 - 新增 **`hermes-recall-plugin-ops`**：自动召回 hook 的版本基线、三问回归矩阵、机群重启与两跳访问
-- 规模：`domains/` **43,741**（入库）· 技能卡 **2,958**（15,277 文件 / 199 MB）
+- 规模：`domains/` **43,741**（入库）· 技能卡 **2,958**（15,276 文件 / 199 MB）
 - 详账：[`UPDATE-2026-11-26.md`](docs/updates/UPDATE-2026-11-26.md)，更早批次全在 [`docs/updates/`](docs/updates/)
 
 > **@TGSEC社区 · @TGSEC-Qtzuu 整理**  
@@ -35,7 +35,7 @@
 
 - **32** 个主题域（`domains/`，含跨域 `case-lessons/`）
 - **43,741** 文件（`domains/` 入库正文，`git ls-files domains`；本地实测 46,350，差额为未入库脚本副本与隐藏文件）
-- **2,958** 张技能卡（`hermes-skills/`，15,277 文件 / 199 MB）
+- **2,958** 张技能卡（`hermes-skills/`，15,276 文件 / 199 MB）
 - **34** 个路由族 + `arsenal.db` **2,917** 条检索索引（启用 717 / 归档 2,200；三通道：FTS / headings / body）
 - **147** 份实战课（`domains/**/case-lessons/`，16 个 case-lessons 目录；跨域整案另见 `domains/case-lessons/`）
 - **80+** 工具清单（`scripts/tools-manifest.json` + `check-tools.sh` / `install-tools.sh`）
@@ -283,7 +283,7 @@ bash scripts/install-tools.sh        # 按清单补工具
 
 - **新增 25 张卡**：`ai-model-registry-pentest`、`ollama-attack-surface`、`ollama-pentest`、`comfyui-panel-exploitation`、`k8s-mcp-server-sse-noauth`、`kerberos-agent-jwt-default-key`、`spring-elmatcher-spel-injection`、`binary-parser-option-injection`、`avada-fusion-builder-pentest`、`mcy-shop-pentest`、`fabio-path-acl-bypass`、`cloudflare-access-gate-bypass`、`chrome-variations-http-seed-fallback`、`gov-statistics-portal-ops`、`statistics-portal-data-mining`、`icp-canister-recon`、`post-exp-ops-suite`、`miner-deployment-ops`、`windows-narrator-lockscreen-bypass`、`idunno-anticsrf-objectstateformatter-rce`、`panos-globalprotect-pentest`、`postgresql-type-confusion-rce-cve-2026-6460`、`source-to-card-absorption`、`sqlite-db-purge-and-recovery`、`hermes-recall-plugin-ops`
 - **补强 2 张**：`api-contract-mining`（接口合约挖掘 357 行增量）、`arsenal-router`（入口纪律 + 四机调用基线）
-- **终态**：`domains/` 43,741 入库（本地 46,350）· 技能卡 2,958 / 15,277 文件 / 199 MB
+- **终态**：`domains/` 43,741 入库（本地 46,350）· 技能卡 2,958 / 15,276 文件 / 199 MB
 
 ### 上一批：2026-11-25（技能库 2,933）
 
