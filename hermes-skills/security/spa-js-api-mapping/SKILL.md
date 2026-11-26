@@ -40,6 +40,8 @@ grep -oP '.{280}<endpoint 路径>.{480}' index-*.js                             
 - **相对路径端点：baseURL 与路径分开存时，只 grep `/api/` 会几乎全漏**。前端把 `baseURL:"/api"` 实例化一次，调用点只写 `ge.get("/user/me")` —— 395KB 单包里 `grep -o '"/api/'` 可能只中 1 条（baseURL 本身），而 `grep -oE '[A-Za-z_$]{1,4}\.(get|post|put|patch|delete)\("[^"]+'` 一次出几十条。**两条正则都跑，相对路径手工拼 baseURL 去重**；只跑绝对路径正则会得出「这站只有 1 个接口」的错误结论，后面的 IDOR/越权测试全建在空集上。
 - **用户端 bundle 里 `admin` 串计数为 0 不能证明没有后台**：管理 SPA 是独立包，从不发给普通用户。判后台只认服务端响应 —— `/api/admin/*` 对**不存在的路由**也回统一 401/403 ⇒ 门禁中间件在；`/api/admin/login` 回「账号或密码错误」这类凭据 handler 文案 ⇒ 后台真存在。把「bundle 里没 admin」写成「没有后台」是本类任务最贵的一类误判。**后台宿主另找**：用户端域名的 `admin.<zone>` / `api.<zone>` 子域（crt.sh 一次拿全）才是后台入口，通常是独立部署、独立包；这类宿主常被 CF 访问规则单独封死，封死后别在用户端包里继续 grep 路由，转源站直连或泄露材料（判层见 `cloudflare-bypass` §5.3.1）。
 - **路由表可能整张钉在常量里，不在 axios 调用点**：Vite 单包（`assets/index-<hash>.js`）加一条 `grep -oE '"/api/[A-Za-z0-9_/{}$.-]+"' index-*.js | sort -u` 常一次出全量，含只出现在常量表/字符串拼接里的 `/api/admin/*`、`/api/me/*`；axios 包装正则只抓调用点会漏。两条都跑取并集。
+- **微前端（Module Federation / qiankun / wujie）：页面 HTML 只是壳，认证与加密逻辑在 remote chunk 里**。壳页往往只引一个 `mf-manifest.json`（形如 `cdn.<zone>/e-static/<app>/<ver>/mf-manifest.json`）：先抓 manifest，正则抽全部 `js/*.js` 名，再逐个下载 grep。实测壳页里 grep 不到任何 `employee/login` 明文，而 remote 的 22 个 chunk 里同时有端点路径、字段名与 `encryptRSAMessage` 实现；同站 `share-lib/<ver>/mf-manifest.json` 还托管被各业务复用的请求/加密封装。**只抓首页 `<script src>` 会得出「前端没有 API」的错误结论。**
+- **壳页内联 `appEnvConfig` / `__APP_CONFIG__` 常是整套后端坐标**：一次给出 `apiUrl`、多把加密公钥（`passwordEncryptPublicKey`、`passwordEncryptKey.{a,b}`）、cookie domain。用 `sed -n '/var appEnvConfig/,/};/p' page.html > /tmp/env.txt` 落盘再读（直接 `grep -A` 抓上下文容易被输出层吞掉）。
 
 ## 高价值目标清单（见到优先测）
 

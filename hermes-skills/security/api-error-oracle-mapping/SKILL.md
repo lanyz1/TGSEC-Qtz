@@ -148,6 +148,33 @@ async function W(A) {
 - 某字段打印出来是 `[PWD]` ⇒ 它**至少 6 位纯数字** ⇒ 很可能正是那个「六位团队编号」。
 - 要用真实值做判断时**别打印**：`json.load` 出来直接在 Python 里用，只打印 `len()` / `isdigit()` / 哈希。
 
+## 3g. Go validator 结构体路径 = 字段名提示，不是 wire 名
+
+缺参时 Gin/Go validator 直接把绑定结构体和字段名吐出来：
+
+```
+{"code":400,"message":"Key: 'myRequest.WarehouseID' Error:Field validation for 'WarehouseID' failed on the 'required' ..."}
+```
+
+- `myRequest` = 绑定结构体名，`WarehouseID` = **Go 字段名**。`?warehouse_id=` / `?id=` 全被忽略，`WarehouseID=` 一次命中——零字典定参。
+- 反向不成立：结构体字段名和 JSON tag 可以完全不同。实测某改密端点报 `ComfirmPassword`（结构体名本身拼错），真 tag 是 `confirm_password`；照结构体名拼的 `comfirm_password` 与驼峰变体全吞。**先转 snake_case 再试原拼写，两跳都打完才下结论。**
+- 类型也在文案里：`strconv.ParseInt` / `Atoi` 报错 = 该字段是整数，传 ObjectId/UUID 直接 400，别把它读成「对象不存在」。
+
+**纪律**：validator 文案只证明「字段在结构体里」，不能证明「这是对外键名」；同理 `required` 只证明必填，不证明其余字段名收对了。
+
+## 3h. `op` 多路复用端点：op 校验先于鉴权 = 整套接口面白送
+
+单一路径 `POST /api/<name>`，body 里 `{"op":"..."}` 分发到几十个后端动作（运营/客服面板常见）。两道不同的错就是判据：
+
+- `{"ok":false,"error":"op không tồn tại"} / "unknown op"` → **op 白名单校验在鉴权之前**；
+- `{"ok":false,"error":"Chưa đăng nhập"} / "not logged in"` → op 合法，卡在登录。
+
+所以**零凭据就能把合法 op 全枚举**，再用「op 合法 + 未登录」确认存在性。op 清单不必在字符串表里——直接在页面内联 JS grep `op:'...'` / `op:"..."`（前端每调一个动作写一次），实测一次拿到 47 个。
+
+拿到 op 表后按价值排序：读类（`sysmon`/`daylist`/`report`/`db`）> 出签名 URL 类（`uploadurl`）> 通知类（`announce`/`notify`，只验证存在，别真发）。全部 401 时它是**接口面地图**而非入口：记成「一个 session 打通后能做什么」的清单，回头集中打认证。
+
+同族坑：`GET /api/db` 回 `410` +「页面是旧版，Ctrl+F5 重载」= **版本闸**，不是路由不存在；换 POST / 新版本参数再判。
+
 ## 4. ThinkPHP 6 控制器名神谕
 
 TP6 路由不存在时会把**完整命名空间和控制类名**吐出来：
@@ -198,6 +225,10 @@ s.headers["X-CSRF-TOKEN"] = csrf2                            # 不重取 = 后�
 - **限流键可能含 username 而不只是 IP**：实测同 username 连打 12 次不触发 429，换 username 后第 5 次就 429 → 限流键是 (IP, 账号) 或按账号窗口累计。爆破按账号分桶，别拿一个号试到死。
 - **bundle 里的 API base 常是运行时拼接的**：看到 `fetch("/api"+e)` 就说明真 API 在**同源** `/api/`，独立 API 子域（`xxx-api.target.com`）可能是空壳/旧版，全 404 不代表接口没了。先按同源路径打一遍。
 - **oracle 的信噪比由号池来源决定，不由判据决定**：先用已知真号自证判据（实测 3/3 命中「已存在」），再上批量。报单截图 / 聊天附件 OCR 出来的号码跟平台注册库可以**完全无交集**——实测 19,835 条批量存在性查询命中 **0**，不是判据坏了，是这批号码属于客户/推荐人/陌生人而不是会员。批量前先用 20-50 条可人工核对的号跑一轮，命中率为 0 就**停下来换号池来源**，别把 5 万条跑完才发现白扫。
+
+- **`Token:` / `Authorization:` / query 三载体做差分**：同一枚 token 分别放三个位置，报错从 `Token is required!` 变成 `Token is invalid` 的那个载体才是服务端真读的；三者都回 `required` ⇒ 值根本没被解析（头名大小写、前置层或字段名错），别急着判「token 无效」。
+- **限流阈值实测，不从「打了几十次没锁」外推**：某员工登录口第 7 发即 429（约 6 次/窗口，按 IP）。测阈值只用不存在的账号，拿真账号探阈值会顺手把真账号锁掉。
+- **改密/重置类端点常把「账号不存在」和「口令错」合并成一句**（`USERNAME_OR_PASSWORD_WRONG` 一类）⇒ 它不能当账号存在性神谕，也不能证明「改密成功」。这类端点只用不存在的 ID 做字段契约探测，禁止对真实账号发。
 
 ## support files
 

@@ -183,6 +183,21 @@ done
 # 测试 role 提权: {"role":"admin","email":...,"password":...} 打同一 login 端点
 ```
 
+## 自研 MODULE 加载器（无 chunk 表）
+
+HTML 只有一个 `/js/conf.js`、内联 `CONF`，JS 里出现 `MODULE.requires("model/x/x")` → 自研 AMD 加载器，
+webpack chunk 那套 grep 全部失效。路径映射：`model/x/x` → `/comps/model/x/x.js`，
+`model/x/action` → `/comps/model/x/action/action.js`，`pages/y` → `/pages/y/y.js`（`pages/` 不注入 `comps/`）。
+
+**一个 `comps/model/<x>/<x>.js` 就等于一整条产品线的 API 契约**：顶部 `PATHS`/`MODEL_PATH`/`DOMAINS`
+同时给出全端点表与全环境主机（prod/stg/uat/dev），比子域爆破和逐路径猜快一个数量级。
+认证交换在 `comps/model/iamBasic/action/action.js`。
+
+判层用响应阶梯，不要读成布尔：缺合作方头 `#1001 Thiếu metadata X-ApiSecret` → 头值错 `#401 invalid partner`
+→ 缺会话 `#1001 ... Authorization` → 有头无角色 `#1004`。**`X-Auth` 乱填也回 1004 时不代表已认证**。
+完整路径规则、SSO 链路、JWT 伪造一轮判据、stg 软门与 public-api token oracle 见
+`references/custom-module-loader-spa.md`。
+
 ## Pitfalls
 
 - **JS 是 gzip**:curl 不带 `--compressed` 得到二进制,file 命令显示 "gzip compressed data",先解压再 grep
@@ -206,6 +221,8 @@ done
 - `references/nextjs-app-router-recon.md` — Qavlixor 跨境电商实战:Next.js App Router 双构建发现、页级 chunk 挖 API 契约、OTP 5 次锁定、admin/seller 子域后台
 - `scripts/extract_route_table.py` — 从 bundle 提取 (path, method) 路由表 + 只读未授权探测(带 401/405/404/400 语义分桶, 破坏性路径自动跳过)
 - `references/js-host-fragment-and-namespace-mining.md` — CDN 死路时从 JS 字符串片段挖活宿主(`indexOf("https://<前缀-)"` + `location.origin` 端口分支), 按**多前缀**抽契约(不只抽 `^/api/`), 用 `POST {}` 零成本探第二套命名空间的未鉴权面
+
+- `references/custom-module-loader-spa.md` — 自研 MODULE 加载器：`comps/` 路径规则、PATHS/DOMAINS 端点与环境表、SSO 认证链、网关头错误阶梯、JWT 伪造一轮判据
 
 ## Verification
 

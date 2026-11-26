@@ -43,6 +43,15 @@ description: "破解前端加密API协议(SM4/AES, webpack chunk逆向)。触发
 - 响应:裸 base64(可能无 JSON 包装)→ base64 解码 → SM4 解密 → JSON
 - **日期用目标业务时区(北京 UTC+8),不是服务器时区**;跨天 key 会变
 
+## 非对称（RSA）前端加密：从 share-lib 找 encrypt helper，不猜 padding
+
+登录/改密/注册类接口常把口令做 RSA 后再提交。判定与复现固定四步：
+
+1. **确认是 RSA 并估出模长**：字段值是约 344 字符 base64（2048-bit）或 172 字符（1024-bit）、内部无结构 ⇒ RSA。搜源码符号：`encryptRSAMessage`、`JSEncrypt`、`crypto.subtle.importKey("spki"`。
+2. **helper 常在共享库，不在页面包**：拉 module federation 的 `mf-manifest.json`（或 `share-lib/<ver>/mf-manifest.json`）→ 枚举全部 `js/*.js` → 逐个下载 grep 导出符号 → **读实现体再动手**。实测：`importKey("spki", der, {name:"RSA-OAEP", hash:"SHA-256"})` + `crypto.subtle.encrypt({name:"RSA-OAEP"}, k, bytes)` + `btoa`（标准 base64，不是 url-safe、不是 hex）。
+3. **多把公钥是常态，必须挑对**：同一配置里常并存 `passwordEncryptKey.a`(1024-bit)、`passwordEncryptPublicKey`(2048-bit)、`passwordEncryptKey.b`(2048-bit)。用错钥匙**不报算法错，报「密文格式不对」**，极易误判成“加密方式没找对”。按矩阵试：padding `OAEP-SHA256 → OAEP-SHA1 → PKCS1v15`，编码 `base64 → b64url → hex`。发送前先自检密文长度 = 模长（2048 → 256 B / 344 base64 字符）。
+4. **用报错层次定生死**：`mã hóa mật khẩu chưa đúng định dạng` / `invalid ciphertext` / `密码格式错误` = **解密失败（crypto 层）**；一旦变成「账号或密码错误 / 用户名不存在」= **crypto 已过**，之后全是认证问题。两个文案之间的切换才是“加密对了”的铁证，不能拿 HTTP 200 当成功。
+
 ## 陷阱
 - **固定响应密文 = 请求没被服务器认可**(token 头格式/参数缺失),不是解密 key 问题;先检查 Authorization 头怎么生成(JS 里 `headers[k]=Object(a["a"])()` 的 token getter,可能不是裸 token)
 - 先验证加密实现(测试向量)再怀疑 key

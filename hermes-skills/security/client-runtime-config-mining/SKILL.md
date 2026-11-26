@@ -93,6 +93,20 @@ curl -sS -k 'https://<壳域>/' -H 'User-Agent: Mozilla/5.0 (Linux; Android 13) 
 这类接口常年免鉴权，里面常有：开关列表、第三方 key、客服/社群链接、支付与提现配置。
 即使返回值“看着没数据”，也要用真实 Origin 再试一次（CORS 白名单常按 Origin 放行）。
 
+### 6b. bundle 里的服务 token 常只对配置端点有效 —— 但它指向的对象是金矿
+
+bundle 里的 UUID / 长十六进制串，先当**服务 token**（`Token:` / `X-Api-Key:` / `Authorization: Bearer`）打配置端点，别当垃圾丢掉：
+
+```bash
+TOK=<bundle 里的串>
+curl -s "https://<api>/shiip/public-api/config/get" -H "Token: $TOK"
+# 200 + data 键值表 = 配置读取面到手
+```
+
+- **作用域当场验证**：同一 token 打 8–20 个兄弟端点（`/v2/shop/all`、`/v2/order/search`、`/v2/station/list`、`/v2/fee/get` …），全回 `Token is not valid!` ⇒ 只绑 config，别再把它当万能钥匙烧轮次；配置面本身仍是情报。
+- **配置值会链到公网对象**：键值里出现 URL（`config_app_*` / `app_config` / `remote_config`），直接取；GCS 桶「列举关闭、对象 public」的语义与取法见 `cloud-storage-bucket-recon` §1b。
+- **配置里没有密钥也算战果**：feature flag / 限额 / 合作方清单（如物流合作方 ahamove、KYC 供应商、贷款产品参数）能直接决定下一步打哪个下游系统与哪个上传/审核面。
+
 ### 7. 对账
 
 把 bundle 里出现的**所有 host** 与已知资产表 diff，新 host = 新面（本次靠这招拿到第二个 Web 实例与存储桶）。

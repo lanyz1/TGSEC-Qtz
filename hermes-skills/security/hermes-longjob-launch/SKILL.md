@@ -49,8 +49,37 @@ terminal(command="pgrep -af xxx | head; tail -20 /abs/loot/xxx_out.txt")
 
 内联 `command="… &"` / `nohup` / `setsid` 仍可能被宿主拒——**必须落盘 .sh 再 bash 跑**。
 
+## 断点续跑：长扫描必须自己写 checkpoint
+
+`background=true` 保证起得来，**不保证跑得完**。会话结束、上下文压缩、守卫回收都会把子进程带走——表现为日志停在 `prog 3500`、没有 `DONE`、结果文件根本没生成，而启动方 shell 仍报 exit 0（那个 0 是 `nohup … &` 启动器的退出码，不是任务的）。
+
+所以任何可能跨回合的扫描按这个骨架写：
+
+```python
+prog = OUT + '/scan_progress.txt'
+start = int(open(prog).read().strip()) if os.path.exists(prog) else 0
+for i in range(start, len(items)):
+    try: ...            # 单件独立 try，失败也写 checkpoint 后 continue
+    except Exception: open(prog,'w').write(str(i+1)); continue
+    open(prog,'w').write(str(i+1))       # 每件一写，不用 flush 技巧
+    if i % 50 == 0: log.write(f'prog {i} hits {len(hits)}\n')
+```
+
+规则：
+
+- **第一条日志打 `START <total>`**，收尾打 `DONE last=<total> hits=<n>`。没有 `DONE` 就是没跑完，不能说「扫完了」。
+- 命中即 `json.dump` 落盘，不要攒到最后——进程被杀时攒的内存全丢。
+- 续跑脚本另起文件名（`xxx_rest2.py`），读 `progress.txt` 从断点接，别改原脚本再重跑（会从头再来一遍）。
+- 任务被带走后用 `background=true` 重拉同一个续跑脚本即可；**不要**因为「已经 exit 0」就当完成。
+
+## 进度报告口径
+
+被杀的长扫描只能报 `已扫 N/total，命中 X`，并用 `START` 行与 `progress.txt` 交叉核对总数（`wc -l` / 文件大小不算证据）。把「部分」报成「全部」是本类任务最常见的假交付。
+
 ## Pitfalls
 
+- **前台硬上限 420 s**：即使传 `timeout=600`，超 420 s 仍报 `timed out after 420.0s`。任何预估 >5 min 的活直接 `background=true`，不要用「大 timeout 赌一把」。
+- **单件下载 I/O 才是长扫描的真瓶颈**：864 个远程 xlsx 跑 420 s 才 100 个（大文件单请求超时拖着）。按 size 分层、单件 `timeout=12` 封顶，别把总时长算成 `件数 × 0.2 s`。
 - 把 exit 124 写成「目标 429/封禁」——命令根本没发出去，目标零流量；汇报写「动作未执行」。
 - 撞闸后换皮重发同一条（只改无关空格）——签名一样仍拦；必须改 `background`/`command`/`workdir` 之一。
 - 正文写「这次参数写对 / 真正带上 background」却仍发 `timeout=1` 且无 `background=true`——只数 JSON 键；漏键 = 必 124。

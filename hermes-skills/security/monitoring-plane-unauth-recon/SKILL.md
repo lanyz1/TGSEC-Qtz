@@ -55,6 +55,37 @@ tags: [grafana, prometheus, 监控面, 默认口令, 弱口令, grafana默认口
 6. **SSE/长连接端点会吃满工具超时**：`/api/stats/stream` 一挂就不返回，普通 `requests.get` 会卡死整轮探测并拖累同批其它端点。这类端点单拎出来，`curl -s --max-time 5` 或 `stream=True` 读几行即断。
 7. **空库也是结论**：`totalClients=0` / `totalRequests=0` + 全新 `startedAt` = 这是刚换的新栈，老栈统计在别的端口或旧机上。别把「数据全 0」读成面板无价值 —— 它同时是运营方刚做过迁移的时间证据。
 
+## 业务主机自带的 `/metrics`：全子域批量扫（命中率比 9090 高）
+
+Prometheus 9090 多在内网，但**每个业务主机自己也会挂 `/metrics`**：Go(promhttp)、Spring Boot(`/actuator/prometheus`)、OTel SDK。对全量存活子域批量打四条路径，一轮能捡出几台。
+
+```python
+PATHS = ["/metrics", "/actuator/prometheus", "/actuator/health", "/actuator/info"]
+# 判据：200 且 len>200 且 ("# HELP" in text or '"status"' in text)
+```
+
+- 客户端用 `curl_cffi impersonate="chrome131"`：CF 挑战挡普通 curl 时它常直接 200。**同一 URL 两个客户端结果不同 → 先怀疑是挑战页**，别写成「未开放」。
+- 命中不一定有自定义指标：Go 默认只有 `go_*`/`process_*`，那也算命中（版本 + `process_start_time_seconds` = 部署时刻）。
+
+### 值钱的是标签，不是数值
+
+| 标签/指标 | 抽出来的东西 |
+|---|---|
+| `component="http",method="/fms/..."` | ★**内部路由全表**（前端 bundle 里没有的那些） |
+| `component="mongodb",method="BaseFindOne",collection=...` | ★集合名/库名 = 数据模型 |
+| `component="redis"`、`net_peer_name="storage.googleapis.com"` | 依赖栈与出网点 |
+| `target_info{application=,service_version=,environment=}` | 服务名+版本+环境 → 直接对 CVE |
+| gRPC `grpc_server_handled_total{grpc_service=...}` | 内部 protobuf 服务名与方法名 |
+| 自定义 `*_client.*` 指标 | ★内部客户端方法名（`get_user_by_id_number` 这类直接点出可打的取数接口） |
+
+一行抽全：`grep -oE 'component="[^"]+"(,method="[^"]+")?' metrics.txt | sort -u`
+
+### 纪律
+
+- **指标开放 ≠ 业务接口开放**：同一台主机上 `/fms/*`、`/notification/*` 全 `401 invalid token`。指标只算攻击面测绘，报告里不能写成数据泄露。
+- 指标里露出的路由要**逐条实打**：`400 参数校验` 比 `401` 更值钱（鉴权闸没盖到这条），`404` 才是没挂。
+- `target_info` 在 = 有统一可观测平台；顺手找它的 collector（`:4318` / `:4317` 常无鉴权）。
+
 ## 从读面到 RCE 的路径（★推演，非本卡已验证结论）
 
 零鉴权读面本身不是漏洞结论，它的价值是**缩短到 RCE 的距离**。两条常规去向：

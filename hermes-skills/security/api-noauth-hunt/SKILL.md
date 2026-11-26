@@ -30,6 +30,8 @@ explicit authorization immediately before execution.
 - After `port-service-discovery` finds HTTP on unexpected ports.
 - After `firebase-supabase-attack` identifies backend APIs.
 
+**目标有 SPA/前端 bundle 时，先走 `spa-backend-api-pentest` 第 7 节**：内部路由（`*/inside/*`、`*/internal/*`、`*/master-data/*`）往往和公开路由挂在**同一网关**上，路径只能从 bundle 的路径表里拿；对前端是 SPA 的目标，下面 Phase 1 的字典扫描命中率极低。
+
 ## Prerequisites
 
 - curl, python3, jq installed.

@@ -33,6 +33,26 @@ tags: [验证码, 图形验证码, 登录验证码, 验证码识别, ddddocr, �
      - 支持：text / recaptcha / recaptcha_v3 / hcaptcha / funcaptcha / turnstile / slide（本地 ddddocr）
    - **统一路由器**自动选最佳 provider：本地能解→ddddocr；云→NextCaptcha 优先→CapMonster 备用
 
+## 0.5 sitekey 从哪来（没 sitekey 就调不了云打码）
+
+云打码与路由器的第一个参数就是 sitekey，但卡里没写取法。按这个顺序，命中即停：
+
+1. **APK / 客户端包**（最全，一次拿全套）：
+
+```bash
+grep -rhoE "(6L[0-9A-Za-z_-]{30,}|10000000-ffff-[0-9a-f-]{20,}|0x4[A-Za-z0-9_-]{15,})" jadx_out | sort -u
+```
+
+`6L…` = reCAPTCHA；`10000000-ffff-…` = hCaptcha；`0x4A…` = **Cloudflare Turnstile**。实测一次吐出 1 个 Turnstile + 3 个 reCAPTCHA key（值记 `[REDACTED]`）。
+
+2. **页面 DOM**：`document.querySelector('.cf-turnstile,[data-sitekey]')?.getAttribute('data-sitekey')`；没有元素就找 `turnstile.render(el,{sitekey:...})` 的实参。
+3. **bundle 常量**：`grep -oE "sitekey[\"']?\\s*[:=]\\s*[\"'][^\"']+" *.js`。
+
+**Turnstile 的两个坑**：
+
+- 拿包里的 key 在**别的 host** 上注入 `turnstile.render`，常常只生成隐藏 input（`name="cf-turnstile-response"`）而**不产生 iframe、不回 token** ⇒ key 绑主机或需交互。判据：`#el iframe` 为空 + 回调变量一直空。此时别反复重渲染，改为**在目标页脚本运行前挂钩** `Page.addScriptToEvaluateOnNewDocument` 包住 `turnstile.render`，记下页面自己传的 `options.sitekey`，用那个 key。
+- 页面用 `render=explicit` 时 widget 往往在点「登录/忘记密码」后才挂载；**静态打开首页没有 `.cf-turnstile` 不代表站上没有**，先触发一次表单交互再读 DOM。
+
 ## 强制步骤
 
 1. 确认 host 在 `config/scope*.json`。

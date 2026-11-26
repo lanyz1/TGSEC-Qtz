@@ -29,6 +29,17 @@ APK、JS、图片 URL、错误文案里常泄露桶名。目标不是「列桶�
 
 **核心：列目录 403 ≠ 对象不可读。** 桶 ACL 私有只挡 List，对象可能 public-read；反之亦然。永远用「随机 key」和「列目录」两个请求分别判定。
 
+### 1b. GCS（storage.googleapis.com）语义
+
+| 请求 | 响应 | 含义 |
+|---|---|---|
+| `GET /<bucket>?max-keys=5`（XML API 列举） | 403 `AccessDenied`，报文含 `storage.objects.list` | **列举关闭**；桶存在，对象可能 public |
+| `GET /storage/v1/b/<bucket>/o?maxResults=3`（JSON API） | 403 | 同上，换 API 也列举不了，别重复试 |
+| `GET /<bucket>/<精确 key>` | 200 + 正常对象体 | **对象级 public**：知道 URL 就能取 |
+
+⇒ **列举关闭 ≠ 拿不到**：生产配置习惯把**带 UUID 的对象 URL 写在自己里面**（`config_app_only` / `remote_config` / `app_config` 一类键值），顺着配置里的 URL 直取即可。实测键值指向 `shiip/<yyyy>/<Month>/<dd>/[uuid]config-app-<dd><Mon><yyyy>.json`，未授权 200，内容是生产 feature flag、KYC 限额、贷款参数、合作方标识、deeplink 映射。
+⇒ 日期分目录可推（`/2026/August/27/`），但**文件名里的 UUID 段不可枚举**：200 发不中即停，别把 UUID 路径当字典打。
+
 ## 2. Procedure
 
 1. **收集桶名**：APK strings（`grep -raoE '[a-z0-9-]{3,40}\.oss-cn-'`）、JS、头像 URL、错误文案、证书 SAN、公司命名（品牌+电话、`-backup`、`-data`、`-app`、`-im`、`-file`、`-static`、`-test`）。404 很便宜，20–30 个候选起步。
@@ -83,6 +94,7 @@ App 的 `/v1/blob/qiniu`（或同类 upload-token 端点）即使返回**服务�
 - `references/xcard-oss-case-20261019.md` — XCard/bitcoinscard 7 桶案例：object-public/List-403、dev 桶空、region mismatch。
 - `scripts/oss_bucket_classify.py` — 输入桶名列表，自动探 region/列目录/随机 key 分类。
 - `references/upload-token-cdn-content-type-host.md` — 上传 token 控 Content-Type → 可信域 JS/HTML 宿主（Qiniu 实证）；S3 桶三态/ACL 判读。
+- `references/zip-cd-range-scan.md` — 不下载整包，用 HTTP Range 读 zip 中央目录列条目名，判桶内 zip 是否含 `.env`/`.pem`/`id_rsa`/`.sql`/`passwd`。
 
 ## 桶里最常见三类高价值物（2026-09 实战）
 - **`.git` 目录**：`/.git/config`、`/.git/HEAD` 可读 → 用 `git-dumper` 拉全量源码（含 `.env`）

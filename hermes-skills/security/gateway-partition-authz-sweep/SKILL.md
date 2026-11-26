@@ -22,6 +22,35 @@ platforms: [linux, macos, windows]
 
 ## 五步流程
 
+### 0. 先扫免鉴权前缀族，再碰 api-docs
+
+网关的鉴权 filter 常写成 `antMatchers("/api/**")`，于是同一服务下 `public-api/*`、`inside/*`、`internal/*` 这些前缀**整片漏在鉴权外**。对每个已知服务主机先打这个组合，比读文档快：
+
+```
+GET /{svc}/public-api/inside/warehouse-all
+GET /{svc}/public-api/internal/get-info-sensitive
+GET /{svc}/internal/public-api/config/notify
+```
+
+按状态码分层，**400 是好消息**：
+
+| 状态码 | 含义 | 动作 |
+|---|---|---|
+| 200 + 业务 JSON | 免鉴权数据面 | 落盘 + 记 total/字段 |
+| **400 参数校验**（`field required` / `X must not be null`） | ★鉴权闸没盖到这条路由 | 补参数（字段名从 bundle 端点表拿，见 `spa-request-contract-extraction`） |
+| 401 `Token is required!` | 有鉴权 | 记下来，别反复试 |
+| 404 / 网关壳 JSON | 路由没挂 | 放弃 |
+
+### 0b. dev-/beta- 孪生域：同一路径，鉴权常为关
+
+子域枚举时对每个网关主机加 `dev- beta- uat- staging- test- sandbox-` 前缀。只解析出公网 IP 的那几个就是低防护环境，**优先于生产打**。
+
+实测同一接口：生产 1,723 条；`dev-` 前缀同一路径 8,435 条且同样零鉴权，其中 82% 是生产库里没有的历史/停用实体。
+
+- 预发/开发库常**比生产大**，还会多出生产已不返回的内部字段（如 `SECTION/EXREG0098S` 这类区域编码）。
+- 判「这是 dev」不要看域名，要看返回里的环境字段/字段差异。
+- 同一 ID 在 dev/prod 指向不同实体：报告按环境分列，**合并去重前先记两套计数**。
+
 ### 1. api-docs 全服务摸一遍（第一步，不是最后一步）
 
 ```

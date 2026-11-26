@@ -252,6 +252,19 @@ python3 tools/ops/middleware_unauth_probe.py \
 
 ## 六、常见坑
 
+### 认证信号表：先判「活着但锁着」，再下结论
+
+| 服务 | 协议级回执 | 判定 |
+|---|---|---|
+| Redis | `-NOAUTH Authentication required.` | 存活、已开 requirepass |
+| MongoDB | `Command listDatabases requires authentication`（code 13 / 18） | 存活、已开 auth |
+| MinIO / S3 | `InvalidAccessKeyId` / `SignatureDoesNotMatch` | 存活、密钥错 |
+| ES 8+ | `security_exception` / `missing authentication credentials` | 存活、已开安全 |
+
+以上回执**不是**「未授权暴露」，报告里只能写「实例存活、鉴权开启」。
+默认口令试 2–3 组就收（`minioadmin` 是 MinIO 出厂值，值得单独试一次），
+把「N 组默认口令全灭」当结论留在案卷里，不要升级成字典爆破。
+
 - **ES 版本 ≥ 8.0**：默认启用安全性，直接 curl 返回 `missing authentication credentials` → 确认是否真无鉴权（有时 `_cat/health` 放通但 `_search` 认证）
 - **MongoDB Atlas 托管**：公网 27017 通常有 IP 白名单，nc 可通但 pymongo 认证失败
 - **Memcached UDP 协议**：部分实例仅开 UDP，需用 `-u` 参数探测 `nmap -sU -p 11211 <IP>`

@@ -150,6 +150,20 @@ window.location.replace('/chatIndex?ch=1&js=<JWT>&sid=<sid>&visitor_id=1')</scri
 
 ---
 
+## 2e. 主机名写着产品名 ≠ 那个产品存在（网关统一 404 壳）
+
+`grafana.<dom>`、`argocd.<dom>`、`auth-openvpn.<dom>` 这类命名极易让人直接在报告里写「Grafana / ArgoCD / OpenVPN 暴露」。实测三家全返回同一段 96 字节：
+
+```json
+{"status":"NOT_FOUND","data":[{"env":"prd","version":""}],"message":"API Gateway run normally."}
+```
+
+这是**网关自己的 404 页**：host 存在、路由没配，后面根本没有那个产品。
+
+判据：`GET /` 取 `<title>` 与首段正文；命中 `API Gateway run normally`、或一批「疑似产品」主机返回**完全相同的长度**（如都 96 B）⇒ 记「主机名保留、服务未部署」，产品名从资产清单里划掉。
+
+代价与善后：这类假阳性进了交付报告会被当场打回。下一版**显式列「更正：x、y 作废」**，不要静默删除——静默改会让读过上一版的人以为结论没变。
+
 ## 3. 满屏 200: catch-all 基线法
 
 同模板多租户站、SPA 站会对**所有未知路径**返回同一个 `index.html`(状态 200)。
@@ -236,6 +250,8 @@ for h in HOSTS:
 10. **Host 头打 IP 出业务页 ≠ 源站**(§2c)。先跑「裸 IP 默认页 / 同 IP 反查 / CNAME 链」三条否证,再决定要不要把这台机器当目标打。
 
 11. **小页面 + JS 跳转 + `js/sid` 参数 = 流量 cloaking 层**(§2d)。同一 URL 只换 UA 就从 401 翻 302 = 指纹门;此时 JWT/sid/visitor_id 全无意义,`/admin` 也被一起 cloak,直接停手。
+
+12. **域名里的产品名不是证据**(§2e)。`grafana.`/`argocd.`/`openvpn.` 前缀只说明运营方起过这个名字;先看 `/` 的 title 与正文,一批主机返回同一段 96 B 网关 JSON 就全是空壳。
 
 ## 关联
 

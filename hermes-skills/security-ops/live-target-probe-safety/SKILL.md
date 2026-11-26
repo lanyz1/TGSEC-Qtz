@@ -60,11 +60,34 @@ When in doubt, keep the record at the pending value the UI lists; queue placemen
 
 Before investing hours in a review-queue delivery (withdrawal/order/deposit queues), read the platform's own switches: coin-channel probing (`提现维护中` / `资金统筹期` / `单笔最小100` / `无可用支付方式`). If every fund channel is frozen, the operator has stopped processing that queue and the trap will never fire — say so once and move to a queue the operator still uses (KYC, content audit, feedback).
 
+## Step 6 — credential-mutation endpoints: prove on a synthetic identifier, never a real one
+
+A `reset` / `change-password` / `update-credential` route that does not demand the old password or an OTP is a **takeover write**, not a field probe. Classify before sending:
+
+- Missing old-password field + missing OTP gate = a successful call locks a real person out. Treat every call as an incident.
+- Build a **synthetic identifier of the identical shape** (same type and width — an 8-digit int ID needs `99999999`, not `1`; a UUID needs a random v4) and send that first. The error text it returns is the contract; the response for a real one is not worth learning.
+- When synthetic and real identifiers return the **same** message (`USERNAME_OR_PASSWORD_WRONG`), there is no account-existence oracle — record that and stop; differing messages from a real ID mean you already touched the record.
+- If a mutation was fired at a real identifier: stop all retries, timestamp the request in the case file, write down the identifier's *shape* only (never the value), and verify impact through a read path instead of re-sending. Re-running to 'check what happened' doubles the damage.
+
+## Step 7 — one host can carry several independent gates; map them per endpoint
+
+Same gateway, different locks. Enumerate what each route actually checks before assuming a pass from one unlocks another:
+
+| Route family | Actual gate seen | What it does NOT accept |
+|---|---|---|
+| order tracking / status | Turnstile → short-lived `captcha_pass` in body | the pass does not authenticate; not a token |
+| internal detail / gen-token | `Token:` header only (case-sensitive name) | `Authorization`, query string, captcha pass |
+| staff / employee login | RSA-encrypted password + per-account rate cap | plaintext password, other accounts' sessions |
+| registration | OTP per phone, 4–5 attempts lifetime | captcha pass, invite reuse |
+
+Probe each with one request and record the gate name from the error code (`CAPTCHA_PASS_REQUIRED`, `Token is invalid`, `AUTH_CAPTCHA_REQUIRED`, `429 Too Many Requests`). A 429 is the ceiling — do not rotate egress to continue a credential spray on a production auth endpoint.
+
 ## Pitfalls
 
 - **"提交成功" is not approval.** A KYC/identity submission only enters the review queue; the downstream gate checks an approved status field. Re-read the status field after submitting and never report "已认证" before it flips.
 - **KYC image URLs are render sinks, not SSRF.** The server stores the string and never fetches it; only the admin's browser requests it later. Point them at a CN-reachable HTTPS collector (sslip.io + Let's Encrypt on your own box), never at a foreign webhook host the operator's network may silently drop.
 - **Don't run document OCR alongside a captcha brute on a small box.** A 12-worker ddddocr brute saturates 2 vCPUs and makes tesseract crawl (40 s+/image, jobs appearing hung). Either `renice -n 19` the OCR, or run it after the brute. Downscale document photos to 1200 px and use `-l eng --psm 6` for digit fields — one to two orders of magnitude faster than full-size `chi_sim`, and validate extracted IDs with the 18-digit checksum.
+- **A guessed field name is a wasted probe.** Before inventing `comfirm_password`-style typos from a Go struct name, grep the whole client bundle for the literal (`grep -rl 'omfirm' --include=*.js .`). Zero hits means the name is a guess, not the contract — use the documented/tagged keys instead.
 - **Reading a stored record back is part of the probe.** After any deliberate write, re-read the record through a client endpoint and report the actual stored value, not the 200.
 
 ## References

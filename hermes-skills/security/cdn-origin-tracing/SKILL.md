@@ -70,9 +70,28 @@ Branching by portrait: see `references/decision-tree.md`. Method ranking: `refer
 
 High-hit bypass sub labels: `mail smtp cpanel direct origin backend dev staging ftp vpn admin api`.
 
+## CT 子域枚举：crt.sh 被限流时的备用源
+
+crt.sh 对高频/机房 IP 会回 HTML 错误页或空 JSON（解析报 `Expecting value: line 1 column 2`）——这是被限流，不是「没有子域」。换 Cert Spotter：
+
+```bash
+python3 - <<'EOF'
+import json,urllib.request
+for apex in ("target.com",):
+    u=f"https://api.certspotter.com/v1/issuances?domain={apex}&include_subdomains=true&expand=dns_names"
+    d=json.load(urllib.request.urlopen(u,timeout=40))
+    print("\n".join(sorted({n for r in d for n in r.get("dns_names",[]) if "*" not in n})))
+EOF
+```
+
+一次拿全历史证书名（实测单 apex 87 条），比 crt.sh 单页更全且不限流；`ghn.tech`/`ghn.vn` 两个 apex 各跑一遍即得完整资产表。
+
 ## Pitfalls
 
 - Host-header 200 on shared hosting ≠ origin — require fingerprint/hash.
+- **公开 DNS 回 RFC1918 = 内网专用，公网不可达**：`argocd-test`/`grafana-test`/`jaeger`/`kowl`/`n8n`/`airflow`/`milvus` 一类工具域解析到 `10.x` 是 split-horizon 泄漏，只给内部人用。先 `gethostbyname_ex` 判私网段，10/172.16-31/192.168 一律**跳过端口扫描**，别 curl 到超时。
+- **内网域名想蹭公网 LB：用 SNI+Host 直连做一次性判定，别假设 vhost 兜底**：对每个公网 LB IP 用 `ssl.wrap_socket(server_hostname=h)` + `Host: h` 打一轮，全 404 即证明按 SNI 严格路由，此路判死，别反复试。
+- **任意路径都回 index.html = SPA 兜底**：`/actuator/health`、`/metrics`、`/openapi.json` 全 200 且 body 是 `<div id="root">` 时，这些不是端点存在，是前端路由；body 类型/长度与首页不同才算真命中。
 - Cloudflare Tunnel (`cfargotunnel.com`) has no classic origin A record — pivot config leak / Pages / Workers / sibling domains.
 - Domestic 鸡哥/Anti-DDoS may reuse non-obvious ASN ranges — refresh ranges before concluding.
 - Pure static CDN edge (masscan 0 app ports, all API 404) → APK/subdomain pivot, not more Host fuzz on the edge IP.
