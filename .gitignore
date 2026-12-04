@@ -71,3 +71,65 @@ domains/0day-exploits/gh-2026-batch2/
 # 需要副本时按索引卡里的 repo 链接重新 clone，或跑 /root/poc_clone_l3.py
 domains/0day-exploits/_auto-poc/
 
+
+# ---- 追加到仓库 .gitignore ----
+
+# 本地清理产物（绝不进库）
+_dedup-quarantine/
+*/_dedup-quarantine/
+_quarantine/
+_deleted-backup-*.zip
+*.hprof
+*.dmp
+*.hiv
+*.bak
+
+# 索引重建的中间产物（要留就留生成后的 INDEX.md 与 index/）
+index/_build/
+*.tmp
+
+# 大二进制（走 LFS 或干脆不入库）
+*.mp4
+*.mkv
+*.img
+*.iso
+*.vmdk
+*.pcap
+*.exe
+*.dll
+*.so
+*.dylib
+*.apk
+*.ipa
+*.jar
+*.war
+*.zip
+*.7z
+*.rar
+*.hprof
+
+# 运行时会话与凭据（这类东西泄漏一次就废）
+runs/session-*.md
+runs/cred-*.txt
+runs/*.session
+cookies.txt
+*.cookie
+*.token
+.aws/credentials
+.kube/config
+id_rsa
+id_ed25519
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/

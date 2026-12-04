@@ -1,0 +1,85 @@
+name: kb-ci
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  cards:
+    name: card structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: every SKILL.md has frontmatter, name, description and enough body
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            head -n 12 "$f" | grep -q '^name:' || { echo "NO name: $f"; fail=1; }
+            head -n 12 "$f" | grep -q '^description:' || { echo "NO description: $f"; fail=1; }
+            lines=$(wc -l < "$f")
+            if head -n 12 "$f" | grep -q '^superseded_by:'; then
+              [ "$lines" -ge 8 ] || { echo "STUB too short: $f"; fail=1; }
+            else
+              [ "$lines" -ge 30 ] || { echo "BODY too short ($lines): $f"; fail=1; }
+            fi
+          done < <(find . -type f -name SKILL.md -not -path './.git/*')
+          exit $fail
+
+  bigfiles:
+    name: size guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: no single file above 5 MB
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            sz=$(stat -c %s "$f")
+            if [ "$sz" -gt 5242880 ]; then echo "TOO BIG ($sz): $f"; fail=1; fi
+          done < <(find . -type f -size +5M -not -path './.git/*' -not -path './.git/lfs/*')
+          exit $fail
+
+  secrets:
+    name: secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  index:
+    name: index reproducible
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: rebuild index and fail on drift
+        run: |
+          if [ -f scripts/build_index.py ]; then
+            python scripts/build_index.py
+            if ! git diff --exit-code -- INDEX.md index/ ; then
+              echo "index drift: run 'python scripts/build_index.py' and commit the result"
+              exit 1
+            fi
+          else
+            echo "scripts/build_index.py not present yet, skipping"
+          fi
+
+  path-leak:
+    name: local path leak
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docs must use placeholders, not local absolute paths
+        run: |
+          hits=$(grep -rInE '(/root/\.hermes|C:\\\\Users\\\\|/home/[a-z0-9_-]+/)' \
+                  --include='*.md' . | grep -v 'C:\\\\Users\\\\<USER>' | head -20 || true)
+          if [ -n "$hits" ]; then echo "$hits"; echo "replace with <TARGET> / <VPS> / <WORKDIR>"; exit 1; fi
