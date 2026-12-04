@@ -8,6 +8,9 @@ description: >-
  用户提到 prototype pollution、__proto__、constructor.prototype、
  lodash merge、PP RCE、AST injection 时使用。
  纯客户端 XSS 走 xss-exploit；Node.js RCE 后走 linux-post-exploit。
+  中文说法：原型链污染、原型链、__proto__、constructor.prototype、lodash merge、
+  merge 污染、PP RCE、客户端原型链、打 node 服务端。
+tags: [prototype-pollution, 原型链污染, 原型链, __proto__]
 version: 1.0.0
 ---
 

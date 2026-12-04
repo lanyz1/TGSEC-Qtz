@@ -5,6 +5,9 @@ description: >-
   `ORA-00933`、`syntax error at or near`、报错/延时/`orderBy`/`sort` 参数可疑、导出与报表筛选条件可控、
   JSON body 里 key 参与排序（`{"sort":"id desc"}`）。产出：DBMS 与版本 + 技术类型（报错/布尔/时间/
   UNION/堆叠/OOB）+ 一条实测落地的原始请求。
+  补充触发词：盲注、布尔盲注、时间盲注、没回显、无回显、sleep、benchmark、WAITFOR DELAY、
+  WAF 拦 sleep、延时被拦、替代延时、heavy query、sqlmap、跑不出、sqlmap 无结果、tamper。
+tags: [sqli, 盲注, 时间盲注, sqlmap]
 group: inject
 chain_stage: ④ 注入面·拿数据与执行
 absorbed:

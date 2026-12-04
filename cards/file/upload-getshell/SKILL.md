@@ -5,6 +5,8 @@ description: >-
   `multipart/form-data` 与 `filename=`、前端 accept 限后缀、上传后被重命名或回 `/uploads/<hash>.jpg`、
   上传成功但不知道落哪、不知道能不能执行。产出：一个**能执行**的落地路径（URL + 触发方式 + 解析依据），
   或一个"明确不可执行"的结论（附下载头 / 重渲染 / 403 证据）。
+  补充触发词：php 马、一句话、传个马、<?php、webshell 落地。
+tags: [upload-getshell, 上传, php马, webshell]
 group: file
 chain_stage: ② 互联网资产权限·上传落地
 absorbed:

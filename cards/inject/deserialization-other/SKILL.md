@@ -6,6 +6,8 @@ description: >-
   Laravel 的 `APP_KEY` 泄露；.NET 页面有 `__VIEWSTATE`、`web.config` 泄露 `machineKey`；
   Python 的 `pickle`/`yaml.load` 接口与 Flask session cookie。
   产出：一条实测打通的链（phpggc 链名 / ViewState 伪造成功后渲染值 / pickle 回显）或 ViewState 的 MAC 结论。
+  补充触发词：原型链、prototype pollution、__proto__、Node.js、lodash、merge 污染。
+tags: [deserialization-other, 反序列化, 原型链, prototype-pollution]
 group: inject
 chain_stage: ④ 注入面·拿数据与执行
 absorbed:

@@ -4,6 +4,9 @@ description: >-
   确认是域环境、要拿域管时用。触发：88/389/636/3268 开放、`nltest /dsgetdc` 或 `net view /domain` 出域、
   `net group "Domain Admins"` 有内容、域成员机上出现 `(Pwn3d!)`、拿到 `SYSTEM` 但还不是域管。
   链：Kerberoast → AS-REP → ADCS ESC → ACL 滥用 → DCSync → 金票，每步带判据与回滚。
+  补充触发词：ACL、写权限、GenericAll、WriteDACL、ForceChangePassword、GenericWrite、
+  kerberoast、SPN、爆破、AS-REP、GetUserSPNs。
+tags: [ad-domain-dominance, 域控, kerberoast, ACL]
 group: postexp
 chain_stage: ⑪ 拿权后·域
 absorbed:

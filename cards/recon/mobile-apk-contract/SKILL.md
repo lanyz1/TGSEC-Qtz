@@ -3,6 +3,8 @@ name: mobile-apk-contract
 description: >-
   手上只有 APK / IPA / 小程序包时加载：取后端地址、固定请求头、端点全集与签名算法，复现到「服务端接受」为止。触发语：「有 APK」「iOS 包」「小程序 wxapkg」「客户端里有没有后端」「加固脱壳」「sign 怎么算」「H5 套壳」。
   产出：契约表（环境 | baseURL | 鉴权头 | 端点 | 参数名 | 签名算法 | 复现证据）。
+  补充触发词：小程序、wxapkg、反编译、找接口、unveilr、wxappUnpacker。
+tags: [mobile-apk-contract, 小程序, 反编译, wxapkg]
 group: recon
 chain_stage: ① 资产与接口测绘·移动端契约
 absorbed:

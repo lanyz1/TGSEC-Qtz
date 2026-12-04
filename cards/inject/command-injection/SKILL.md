@@ -6,6 +6,8 @@ description: >-
   信号：回显里冒出 `sh: 1: xxx: not found`、`/bin/sh:`、`'ping' 不是内部或外部命令`、
   输入 `;id` 页面多出一行 uid、输入 `;sleep 5` 页面卡 5 秒。
   产出：命令回显原文（uid/hostname 级）+ 一条能反连或能带外的通道。
+  补充触发词：分号、;id、没回显、盲命令执行、OOB 命令。
+tags: [command-injection, 命令注入, 分号, 盲命令执行]
 group: inject
 chain_stage: ④ 注入面·拿数据与执行
 absorbed:

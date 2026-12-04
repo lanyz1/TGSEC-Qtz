@@ -1,7 +1,7 @@
 ---
 name: captcha-registration-bypass
-description: "验证码/注册关突破工具箱。触发: 验证码, 注册, 滑块, 收信, 注册关, 邮箱验证码, 短信验证码。"
-tags: [verify/reset, 信任错位]
+description: "验证码/注册关突破工具箱。触发: 验证码, 注册, 滑块, 收信, 注册关, 邮箱验证码, 短信验证码。 补充触发词: 自动过, 识别, 重放, 一次性验证码复用, captcha 自动识别。"
+tags: [verify/reset, 信任错位, 验证码, captcha, 自动过]
 ---
 
 # 验证码/注册关突破工具箱(Captcha & Registration Wall Bypass)
