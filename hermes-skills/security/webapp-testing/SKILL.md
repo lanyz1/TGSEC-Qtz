@@ -1,5 +1,6 @@
 ---
 name: webapp-testing
+layer: material
 description: >-
  测绘引擎·Toolkit for interacting with and testing local web applications using Playwright.
  Supports verifying frontend functionality, debugging UI behavior, capturing browser

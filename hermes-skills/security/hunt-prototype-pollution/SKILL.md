@@ -1,5 +1,6 @@
 ---
 name: hunt-prototype-pollution
+layer: material
 description: Hunt client-side and server-side prototype pollution for XSS, auth bypass, and RCE.
 category: redteam
 version: 1.1.0

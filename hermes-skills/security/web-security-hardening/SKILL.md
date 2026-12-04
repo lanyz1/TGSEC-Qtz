@@ -1,5 +1,6 @@
 ---
 name: web-security-hardening
+layer: material
 description: Use when 给 web 后端(尤其 Go/Gin)做安全加固——安全响应头/CSP/登录爆破防护/CSRF。
 ---
 

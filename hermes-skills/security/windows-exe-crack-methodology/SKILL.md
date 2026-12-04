@@ -1,5 +1,6 @@
 ---
 name: windows-exe-crack-methodology
+layer: material
 description: "Crack Windows EXE auth: static RE first, then patch/relink."
 version: 1.0.0
 license: internal

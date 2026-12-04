@@ -193,6 +193,22 @@ curl -s "https://<TARGET>/api/me" | grep -i 'polluted\|isAdmin'                 
 
 **文件面**：`?path=/proc/self/environ`、`/proc/self/cmdline`、`/proc/self/cwd`（Node 应用里这些常直接可读，env 里有 DB/对象存储凭据）；Express `res.sendFile`/`require(userPath)` 的穿越归 `lfi-rfi-deep`。
 
+### 补充：api-param-name-discovery 的可执行细节
+
+> 源卡 `hermes-skills/security/api-param-name-discovery/SKILL.md`（20974 B）已并入本卡；以下是从该卡命令面提炼的可执行细节。
+
+**核心技术 5: 用「已知字段/校验文案」当锚点，反查整个表单状态对象**
+
+```bash
+# 已知字段 → 整个初始化对象(minified 单行必须带 .{n} 上下文)
+grep -oP '\{[^{}]{0,80}contactPhone[^{}]{0,300}\}' bundle.js
+grep -oP '.{300}contactPhone:""' bundle.js | head -3
+
+# 校验文案反查: 先 grep 中文报错原文, 再往前后读字段名/v-model
+grep -oP '.{150}请输入2-40位中文姓名.{250}' bundle.js
+```
+
+
 ## 四、升级路径
 
 | 拿到什么 | 下一步 | 交给谁 |

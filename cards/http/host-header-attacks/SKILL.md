@@ -190,6 +190,63 @@ curl -sI "$URL" | grep -iE 'cache-control|cf-cache-status|x-cache|age|via|vary'
 
 **两条硬性判据**：① 重置投毒必须读**自己测试账号收到的真邮件正文**（HTTP 响应回显域名不代表邮件链接被改）；② 应用若全用相对 URL，Host 注入没有影响——先确认绝对 URL 是由请求 Host 拼出来的。
 
+### 补充：offensive-open-redirect 的可执行细节
+
+> 源卡 `hermes-skills/security/offensive-open-redirect/SKILL.md`（16609 B）已并入本卡；以下是从该卡命令面提炼的可执行细节。
+
+**Methodologies**
+
+```python
+import requests
+from urllib.parse import urlparse
+
+def test_open_redirect(target_url, redirect_param, payloads):
+    for payload in payloads:
+        test_url = f"{target_url}{redirect_param}={payload}"
+        try:
+            # Disable redirects to manually check
+            response = requests.get(test_url, allow_redirects=False, timeout=10)
+            if response.status_code in [301, 302, 303, 307, 308]:
+                location = response.headers.get('Location', '')
+                parsed = urlparse(location)
+                if parsed.netloc and parsed.netloc not in target_domain:
+```
+
+**Bypass Techniques**
+
+```mermaid
+graph TD
+    subgraph "Open Redirect Bypass Techniques"
+    A[Validation Bypasses] --> B[Domain Spoofing]
+    A --> C[Encoding Bypasses]
+    A --> D[Protocol Confusion]
+    A --> E[Path-Based Bypasses]
+    A --> F[Special Character Abuse]
+
+    B --> B1["target.com.attacker.com"]
+    B --> B2["attacker.com?target.com"]
+
+    C --> C1["URL Encoding: %68%74%74%70%73..."]
+    C --> C2["Double Encoding"]
+
+    D --> D1["javascript:alert(1)"]
+```
+
+**Mechanisms**
+
+```mermaid
+sequenceDiagram
+    participant Victim
+    participant TrustedSite
+    participant AttackerSite
+
+    Victim->>TrustedSite: Click malicious link<br/>trusted.com/redirect?url=evil.com
+    Note over TrustedSite: Inadequate URL validation
+    TrustedSite->>Victim: HTTP 302 Redirect to evil.com
+    Victim->>AttackerSite: Automatic redirect
+    AttackerSite->>Victim: Malicious content
+```
+
 ## 四、升级路径
 
 | 拿到什么 | 下一步 | 交给谁 |

@@ -148,6 +148,35 @@ python3 php_unserialize_scanner.py -u '<TARGET>/index.php' --param data      # P
 php /opt/phpggc/phpggc -l | wc -l                                            # 本地链总数（确认工具装好）
 ```
 
+### 补充：hunt-aspnet 的可执行细节
+
+> 源卡 `hermes-skills/security/hunt-aspnet/SKILL.md`（22879 B）已并入本卡；以下是从该卡命令面提炼的可执行细节。
+
+**Payload & Detection Patterns**
+
+```bash
+curl --max-time 30 --connect-timeout 10 -sk -X POST "https://target.example/page.aspx" \
+  --data "__VIEWSTATE=AAAA&__VIEWSTATEGENERATOR=AAAA"
+# Inspect body for:
+#  - "Validation of viewstate MAC failed" → confirms signed ViewState
+#  - "The state information is invalid for this page" → confirms ALTERNATE parser path
+#  - "Version Information: Microsoft .NET Framework Version:X.X.XXXXX" → exact patch level
+#  - "Microsoft.SharePoint.Client.ServerStub..." → SharePoint farm
+```
+
+**Attack Surface Signals**
+
+```bash
+X-AspNet-Version: 4.0.30319          (classic — disclosure on its own)
+X-Powered-By: ASP.NET
+X-AspNetMvc-Version: 5.2
+Server: Microsoft-IIS/10.0
+Set-Cookie: ASP.NET_SessionId=...
+Set-Cookie: .ASPXAUTH=...            (Forms auth cookie)
+Set-Cookie: .ASPXFORMSAUTH=...
+Set-Cookie: ASP.NET_SessionId=...; SameSite=None  (suggests cross-origin embedding)
+```
+
 ## 四、升级路径
 
 | 拿到什么 | 下一步 | 交给谁 |

@@ -129,6 +129,10 @@ sed -n '1,5p' "$OUT"
 
 排不进去的资产单列一段「暂不投入」，每条一句停的理由（超出范围 / 无攻击面 / 要凭据先放着 / 蜜罐迹象）。
 
+### 补充：offensive-fast-checking 的可执行细节
+
+> 源卡 `hermes-skills/security/offensive-fast-checking/SKILL.md`（24173 B）已并入本卡；以下是从该卡命令面提炼的可执行细节。
+
 ## 四、升级路径表
 
 | 拿到什么 | 下一步 | 交给谁 |

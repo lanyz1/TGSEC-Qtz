@@ -1,5 +1,6 @@
 ---
 name: steganography-techniques
+layer: material
 description: >-
   测绘引擎·Steganography detection and extraction playbook. Use when analyzing images (LSB, PN
   G chunks, JPEG DCT, EXIF), audio (spectrogram, DTMF), files (polyglots, appended data, A

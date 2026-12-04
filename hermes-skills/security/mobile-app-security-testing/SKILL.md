@@ -1,5 +1,6 @@
 ---
 name: mobile-app-security-testing
+layer: material
 description: 移动应用安全深度测试专业技能（v3.0）：移动端深层攻击链（App→API→后端→云）、Android/iOS深度逆向与动态调试、Frida全面对抗与加固脱壳、iOS越狱检测绕过/ObjC Runtime/LLDB调试/证书固定绕过、跨平台框架漏洞（Flutter/React Native/uni-app/小程序）、移动端存储密钥（Keystore/Keychain/硬编码）、WebView与深链/IPC攻击面、移动端AI应用攻击面（端侧LLM/Agent提示注入/隐私数据）、AI大模型辅助逆向与API调用链分析、供应链SDK投毒与云凭据、模拟器/root/越狱检测绕过，从信息收集到漏洞利用完整攻击链
 version: 3.0.0
 ---

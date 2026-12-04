@@ -242,6 +242,122 @@ curl -s -X POST "https://<TARGET>/v1/data/authz/allow" -H 'Content-Type: applica
 
 `allow: true` 且未带 `owner == input.user.id` 断言 = 策略缺 owner 检查，比单个端点 BOLA 值钱得多（一次命中覆盖整族）。
 
+### 补充：hunt-fintech-graphql 的可执行细节
+
+> 源卡 `hermes-skills/security/hunt-fintech-graphql/SKILL.md`（14071 B）已并入本卡；以下是从该卡命令面提炼的可执行细节。
+
+**Payload & Detection Patterns**
+
+```graphql
+mutation {
+  transferFunds(input: {
+    idempotencyKey: "test-key-001"
+    sourceAccountId: "acc_1"
+    destAccountId: "acc_2"
+    amount: "10.00"
+  }) { transactionId status }
+}
+```
+
+**Attack Surface Signals**
+
+```bash
+/graphql/ledger
+/graphql/payments
+/api/wallet/graphql
+/internal/ledger-graphql
+/banking/graphql
+```
+
+### 补充：hunt-graphql 的可执行细节
+
+> 源卡 `hermes-skills/security/hunt-graphql/SKILL.md`（21357 B）已并入本卡；以下是从该卡命令面提炼的可执行细节。
+
+**Payload & Detection Patterns**
+
+```graphql
+{
+  __schema {
+    types {
+      name
+      fields {
+        name
+        type {
+          name
+          kind
+        }
+      }
+    }
+```
+
+**Attack Surface Signals**
+
+```bash
+/graphql
+/api/graphql
+/v1/graphql
+/query
+/gql
+/graph
+/api/v2/graphql
+/internal/graphql
+```
+
+**Verification**
+
+```bash
+   grep -q "name: hunt-graphql" SKILL.md && echo "PASS: skill frontmatter present" || echo "FAIL"
+   grep -q "revision_date:" SKILL.md && echo "PASS: revision date present" || echo "FAIL"
+```
+
+### 补充：offensive-graphql 的可执行细节
+
+> 源卡 `hermes-skills/security/offensive-graphql/SKILL.md`（21864 B）已并入本卡；以下是从该卡命令面提炼的可执行细节。
+
+**1 -- Endpoint Discovery and Fingerprinting**
+
+```bash
+curl -s -X POST https://target.com/graphql \
+  -H "Content-Type: application/json" \
+  -d '{"query":"{__typename}"}' | jq .
+```
+
+**Engagement Cheatsheet**
+
+```text
+RECON
+  Endpoint discovery       curl POST /graphql, /v1/graphql, /api/graphql with {__typename}
+  Fingerprint              graphw00f -t <url>
+  Introspection dump       Full __schema query via Altair or InQL
+  Config audit             graphql-cop -t <url>
+  Visualize schema         Introspection JSON into GraphQL Voyager
+
+BLIND SCHEMA RECOVERY
+  Field suggestions        Query invalid fields, collect "Did you mean" responses
+  Automated recovery       clairvoyance -t <url> -w wordlist.txt
+  Client bundles           grep -oP '(query|mutation|fragment)\s+\w+' main.js
+  Apollo sandbox           Navigate to endpoint in browser
+
+AUTH TESTING
+```
+
+**2 -- Introspection and Blind Schema Reconstruction**
+
+```graphql
+query FullIntrospection {
+  __schema {
+    queryType { name }
+    mutationType { name }
+    subscriptionType { name }
+    types {
+      kind name description
+      fields(includeDeprecated: true) {
+        name args { name type { ...T } defaultValue } type { ...T }
+      }
+      inputFields { name type { ...T } defaultValue }
+      interfaces { ...T }
+```
+
 ## 四、升级路径
 
 | 拿到什么 | 下一步 | 交给哪张卡 |

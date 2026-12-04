@@ -1,5 +1,6 @@
 ---
 name: web-app-leftovers-2026-10
+layer: material
 description: "Use when 打 Magento/PrestaShop/Moodle/Plausible/OpenMeetings/PHP 自研栈：10 月批次 6 组「安全版本后残留」，含 0.01 改价、可预测重置令牌。"
 ---
 

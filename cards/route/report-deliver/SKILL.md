@@ -141,6 +141,69 @@ find "$ENG/01-evid" -type f | wc -l                              # 证据文件�
 sha256sum "$ENG/06-report/report.md" | tee "$ENG/06-report/report.sha256"
 ```
 
+### 补充：offensive-reporting 的可执行细节
+
+> 源卡 `hermes-skills/security/offensive-reporting/SKILL.md`（14720 B）已并入本卡；以下是从该卡命令面提炼的可执行细节。
+
+**Retest & Closeout**
+
+```markdown
+### Retest Summary
+
+| Finding | Original Severity | Retest Status | Verification Date |
+|---------|-------------------|---------------|-------------------|
+| #1 | Critical | ✓ Fixed (verified) | 2025-05-10 |
+| #2 | High | ✓ Fixed | 2025-05-10 |
+| #5 | Medium | ⚠ Partially fixed — see notes | 2025-05-10 |
+| #11 | High | ✗ Not fixed — finding stands | 2025-05-10 |
+| #14 | Low | • Accepted Risk (client decision) | 2025-05-10 |
+```
+
+**Attack Chains / Narratives**
+
+```bash
+1. Phishing email → user runs HTA payload (Finding #1, Medium)
+2. Local UAC bypass via Token Manipulation (Finding #5, Low)
+3. Kerberoast service account (Finding #11, High)
+4. Crack TGS offline → service account password (Finding #11)
+5. ACL abuse: service account has WriteDacl on Domain Users (Finding #14, High)
+6. Grant DCSync, dump krbtgt → Golden Ticket → Domain Admin (Finding #15, Critical)
+
+Total time: 4 hours. Detection points missed: 3 (see Appendix B).
+```
+
+**Risk Summary & Heatmap**
+
+```bash
+Severity   Count   Top Example
+Critical     3     RCE via deserialization (Finding #2)
+High         7     ADCS ESC1 → Domain Admin (Finding #11)
+Medium      14     Stored XSS in customer support panel (Finding #4)
+Low         22     TLS 1.0 still enabled on api.client.com (Finding #29)
+Info        11     —
+```
+
+### 补充：pentest-lyan 的可执行细节
+
+> 源卡 `hermes-skills/security/pentest-lyan/SKILL.md`（15757 B）已并入本卡；以下是从该卡命令面提炼的可执行细节。
+
+**示例**
+
+```bash
+退出条件检查:
+1. module_queue 为空 → ✅
+2. 所有 threat_model 项在 validation_results 中有对应 test 且 status 非 null → ✅
+3. cross_role_verification.tested=true（所有模块）→ ✅
+4. coverage.json 中 threats_tested === threats_total（所有 feature）→ ✅
+5. 所有 confirmed 漏洞含完整 request_response + access_path + vuln_type → ✅
+6. 盲区清单状态: BLOCKED/NEEDS/N/A，无模糊词 → ✅
+7. pages.json 所有页面 visited=true，所有功能 triggered=true 或 BLOCKED → ✅
+8. 所有 feature 有非空 coverage_note，所有 not_vulnerable 有非空 unruled_out → ✅
+9. js_analysis.channels_covered 含全部六项 → ✅
+
+结论: 满足全部 9 条退出条件，允许进入 Audit 阶段生成报告。
+```
+
 ## 四、升级路径表
 
 | 拿到什么 | 下一步 | 交给谁 |

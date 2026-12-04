@@ -187,6 +187,49 @@ POST /api/projects/PUBLIC/share-token → GET /internal-only-data?token=...   # 
 
 **节奏（5 天版）**：D1 画 3 条资金流的状态机 → D2 每个状态列「UI 做什么 / API 允许什么」→ D3 单轴测试（金额、角色、重放、币种）→ D4 所有一次性动作上并发 → D5 组合串联并量化。每条发现按 `前置条件 → 精确请求序列 → 状态变化 → 单次资金影响 → 放大系数` 写。
 
+### 补充：offensive-api-abuse 的可执行细节
+
+> 源卡 `hermes-skills/security/offensive-api-abuse/SKILL.md`（22383 B）已并入本卡；以下是从该卡命令面提炼的可执行细节。
+
+**Undocumented Endpoint Discovery**
+
+```bash
+# Parameter discovery with Arjun
+arjun -u "https://target.example.com/api/v1/users" -m GET \
+  --headers "Authorization: Bearer $TOKEN" -t 10
+arjun -u "https://target.example.com/api/v1/users" -m POST \
+  --headers "Authorization: Bearer $TOKEN" -t 10
+
+# ParamSpider for URL parameter mining from web archives
+paramspider -d target.example.com --exclude woff,css,js,png,svg,jpg,gif
+```
+
+**API Key Leakage Patterns**
+
+```bash
+# Search public repositories for leaked keys
+gh api search/code -q '.items[] | {repo: .repository.full_name, path: .path}' \
+  --method GET -f "q=org:target-org api_key OR apikey OR api-key OR secret_key"
+
+gh api search/code -q '.items[] | {repo: .repository.full_name, path: .path, url: .html_url}' \
+  --method GET -f "q=org:target-org AKIA OR sk_live OR rk_live"
+```
+
+**Pagination Exploitation**
+
+```bash
+# Probe pagination boundaries and abuse page size
+curl -s -H "Authorization: Bearer $TOKEN" \
+  "https://target.example.com/api/v1/users?page=1&per_page=1" | \
+  jq '{total: .total, total_pages: .total_pages, current_page: .page}'
+
+curl -s -H "Authorization: Bearer $TOKEN" \
+  "https://target.example.com/api/v1/users?page=1&per_page=999999" | jq 'length'
+
+curl -s -H "Authorization: Bearer $TOKEN" \
+  "https://target.example.com/api/v1/users?page=-1&per_page=100" | jq .
+```
+
 ## 四、升级路径
 
 | 拿到什么 | 下一步 | 交给谁 |

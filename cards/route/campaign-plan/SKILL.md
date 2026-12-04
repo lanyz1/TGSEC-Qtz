@@ -132,6 +132,34 @@ redteam_session_info     {}
 redteam_asset_stats      {}
 ```
 
+### 补充：pentest-campaign-discipline 的可执行细节
+
+> 源卡 `hermes-skills/security/pentest-campaign-discipline/SKILL.md`（25887 B）已并入本卡；以下是从该卡命令面提炼的可执行细节。
+
+**4. 长任务与后台进程卫生**
+
+```sh
+  # reset_runners.sh —— 关键词只出现在文件内容里，不出现在命令行上
+  pkill -9 -f 'runner[.]py' 2>/dev/null
+  sleep 4
+  bash -c 'ulimit -n 65535; exec python3 -u runner.py …' &
+```
+
+### 补充：pentest-campaign-ops 的可执行细节
+
+> 源卡 `hermes-skills/security/pentest-campaign-ops/SKILL.md`（17517 B）已并入本卡；以下是从该卡命令面提炼的可执行细节。
+
+**4. 自检复盘模板（用户问「分析自己有什么问题」时）**
+
+```bash
+① ls MEMORY 登记的全部资产路径 → 存在/丢失分类
+② vault 条目 vs MEMORY 条目 → 找失联凭据
+③ ps 查值守进程 → 死活状态
+④ 读幸存战报 → 抽「后续建议」节 = 未完成资产路径清单
+⑤ 每条历史结论标注：仍在盘可用 / 已随环境重置失效
+⑥ 病根用真实案例剖析（禁止假设性归因），修正动作当场写入 MEMORY + 技能库
+```
+
 ## 四、升级路径表
 
 | 拿到什么 | 下一步 | 交给谁 |

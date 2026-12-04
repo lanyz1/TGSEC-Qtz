@@ -1,5 +1,6 @@
 ---
 name: api-security-patterns
+layer: material
 description: >-
   测绘引擎·Designs and documents authentication, authorization, and security patterns for any
   API. Use whenever the user asks about OAuth 2.0, JWT, API keys, RBAC, ABAC, rate

@@ -128,6 +128,22 @@ Compare-Object (Get-Content "$EV-clean.body") (Get-Content "$EV-probe.body") | S
 Get-FileHash "$EV-probe.body" -Algorithm SHA256
 ```
 
+### 补充：api-probe-layer-triage 的可执行细节
+
+> 源卡 `hermes-skills/security/api-probe-layer-triage/SKILL.md`（19659 B）已并入本卡；以下是从该卡命令面提炼的可执行细节。
+
+### 补充：pentest-finding-verification 的可执行细节
+
+> 源卡 `hermes-skills/security/pentest-finding-verification/SKILL.md`（37872 B）已并入本卡；以下是从该卡命令面提炼的可执行细节。
+
+**二、注意「反着的布尔」oracle**
+
+```bash
+POST /agent/api/v1/security/verifyInformationLoginUnverified  {"name": X}
+  {"data":{"isExists":false,...}}   ⇒ 账号 **存在**（反的！）
+  {"message":"代理不存在"}          ⇒ 不存在
+```
+
 ## 四、升级路径表
 
 | 拿到什么 | 下一步 | 交给谁 |

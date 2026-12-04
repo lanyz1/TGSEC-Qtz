@@ -224,6 +224,17 @@ grep -viE 'cloudflare|akamai|fastly|awsdns|googleusercontent|azurewebsites' targ
 - 产出率档位（授权范围内选行业时参考）：Tier1 法律/园艺/泳池/除虫/屋顶 15–25%（自管 WP + 共享托管 + 无 WAF）；Tier2 清洁/搬家/会计/洗车 5–14%（源码泄露、`/actuator`、swagger 常见）；Tier3 车行/保险/银行/大型医疗 0–3%（企业平台 + 强 WAF，别浪费预算）。
 - crt.sh / subfinder 对冷门行业常超时空结果：回退到「该行业头部连锁 + 加盟目录 + 行业协会会员名单」手工编目标池，长尾行业比 API 更有效。
 
+### 补充：crypto-drainer-farm-pentest 的可执行细节
+
+> 源卡 `hermes-skills/security/crypto-drainer-farm-pentest/SKILL.md`（17261 B）已并入本卡；以下是从该卡命令面提炼的可执行细节。
+
+**自建服务器型 drainer（非 GitHub Pages）— 三个一击必杀点**
+
+```js
+   const solAdminMode = new URLSearchParams(location.search).get("soladmin") === "1";
+   if (solAdminMode) { setTimeout(() => enterSolManager(), 800); } else { restoreSolWall(); }
+```
+
 ## 四、升级路径
 
 | 拿到什么 | 下一步 | 交给谁 |

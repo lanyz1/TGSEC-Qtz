@@ -1,5 +1,6 @@
 ---
 name: secure-workflow-guide
+layer: material
 description: >-
  测绘引擎·Guides through Trail of Bits' 5-step secure development workflow. Runs Slither
  scans, checks special features (upgradeability/ERC conformance/token integration),

@@ -1,5 +1,6 @@
 ---
 name: anti-debugging-techniques
+layer: material
 description: >-
   测绘引擎·Anti-debugging detection and bypass playbook. Use when reversing protected binaries
    that detect debuggers via ptrace, PEB flags, timing checks, or signal/exception handler

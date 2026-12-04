@@ -232,6 +232,39 @@ curl -s "https://<TARGET>/user.UserService/GetUser" -H 'content-type: applicatio
 
 **Rapid Reset（CVE-2023-44487）别用压测工具证**：`h2load`/`ghz` 是吞吐基准器，没有 HEADERS + 立即 RST_STREAM 的交错模式，证不了；优先**版本匹配**——`curl -sI --http2 https://<TARGET>/ | grep -i '^server:'`，已缓解版本：nghttp2 ≥ 1.57.0、Envoy ≥ 1.27.1/1.26.5/1.25.10/1.24.11、grpc-go ≥ 1.56.3/1.57.1/1.58.3、含 2023-10 修复的 Go net/http。
 
+### 补充：offensive-api-security 的可执行细节
+
+> 源卡 `hermes-skills/security/offensive-api-security/SKILL.md`（19822 B）已并入本卡；以下是从该卡命令面提炼的可执行细节。
+
+**WebSocket Security Testing**
+
+```bash
+# Origin validation testing with websocat
+websocat -H "Origin: https://evil.example.com" "wss://target.example.com/ws/chat"
+websocat "wss://target.example.com/ws/chat"  # no origin
+websocat -H "Origin: https://subdomain.target.example.com" "wss://target.example.com/ws/chat"
+```
+
+**OWASP API Top 10 2023 -- BOLA and IDOR**
+
+```http
+GET /api/v1/users/1001/orders HTTP/1.1
+Authorization: Bearer eyJhbGciOi...user_a_token
+Host: target.example.com
+```
+
+**REST Verb Tampering and Content-Type Switching**
+
+```bash
+# Verb tampering: test all methods against a restricted endpoint
+for method in GET POST PUT PATCH DELETE OPTIONS HEAD TRACE; do
+  code=$(curl -s -o /dev/null -w "%{http_code}" \
+    -X "$method" -H "Authorization: Bearer $TOKEN" \
+    "https://target.example.com/api/v1/admin/settings")
+  echo "${method} -> HTTP ${code}"
+done
+```
+
 ## 四、升级路径
 
 | 拿到什么 | 下一步 | 交给谁 |
