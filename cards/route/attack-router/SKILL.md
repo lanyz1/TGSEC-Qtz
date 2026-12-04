@@ -348,6 +348,10 @@ attack-router
 | 未授权 / Redis / ES / Memcached | `db-privesc` | `object-storage-unauth` |
 | 只丢了工具名 | `skill-retrieval` | 词表 |
 | 长时多假设 | `hypothesis-ledger` | 领域专卡 |
+| 出现 APK / IPA / 加固 / 证书固定 / Frida / 重打包 | `cards/nonweb/mobile-app-attack` | `js-spa-api-contract` |
+| 出现密文 / 签名 / HMAC / padding oracle / JWT 算法 / 弱随机 / 长度扩展 / 时序 | `cards/nonweb/crypto-attack` | `session-token-lifecycle` |
+| 出现崩溃样本 / PoC 到稳定利用 / 保护机制绕过 / binary 题 | `cards/dev/exploit-development` | `av-edr-evasion` |
+| 出现落地后看现场 / 怀疑被前人占了 / 区分谁的进程 / 出时间线 | `cards/postexp/dfir-triage` | `host-identity-boundary` |
 
 **发现表**（侦察/测试中一命中就立刻加载；入口不是「已确认漏洞」而是「这一行信号」）：
 
@@ -391,6 +395,61 @@ attack-router
 | 6443 / 10250 / 2379 | `k8s-container-escape` |
 | 6443 之外 443 上是 VPN/防火墙设备 | `vpn-edge-appliance` |
 | Telegram initData / Bot / Mini App | `mobile-apk-contract`（先扒契约） |
+
+### 补充：web-pentest / pentest-redteam 的可执行细节
+
+> 源自 hermes-skills/security/web-pentest 与 pentest-redteam（已 stub），其 references 与 scripts 原地保留。
+
+**technique 文件级路由（`hermes-skills/security/pentest-redteam/techniques/`，24 个文件实测在盘）**：按信号只读 1 个、最多 2 个；换假设前先卸掉与当前假设无关的目录，不预加载模板。
+
+| 信号 | 文件 |
+|---|---|
+| 域名 / 前端 / Web / API / GraphQL / WS / 401-403 / 竞态 / 缓存 / 原型链 / 走私 | `web.md` |
+| Passkey·WebAuthn·FIDO2 / TLS1.3 0-RTT 重放 / OAuth2·OIDC 实现审计（PKCE·Mix-Up·令牌轮换） | `auth-modern.md` |
+| 国产框架指纹（若依 / 通达 / 泛微 / 用友 / 致远 / 蓝凌 / 万户 / DedeCMS / Discuz / ThinkPHP） | `cn-frameworks.md` |
+| 发卡·支付网关·TG 云控·LLM 网关（正向指纹→payload，反向按洞类横切） | `realworld-patterns.md` |
+| SMB/FTP/SSH/SMTP/DNS/LDAP/RDP/VNC/SNMP/WinRM/Kafka/ES/Memcache | `network-services.md` |
+| 源码·白盒审计、反编译后代码分析（PHP/Java/.NET/Go/Python/JS/Ruby/Rust/C） | `code-audit.md` |
+| 阿里·腾讯·华为云元数据、AK-SK、OSS-COS 桶（AWS/Azure/GCP/K8s 才走 `cloud.md`） | `cloud-cn.md` |
+| ArgoCD/Harbor/Portainer/RabbitMQ 等中间件接管 | `product.md` |
+| TG Bot / 云控 / Mini App / TON | `telegram.md` |
+
+`ad.md`、`evasion.md` 上下文侵入大，不自动触发；`redirect_uri` 攻击面在 `web.md` 而非 `auth-modern.md`。
+
+**跨域专家直觉（进任何 technique 前先过一遍）**
+
+1. 同一条过滤逻辑常被多页面复用：一处绕过成功，立刻横向套同站其它输入点。
+2. 参数名也是攻击面：WAF 常只查值不查名，换名/加名即绕过值过滤。
+3. 二次注入普遍：存储时安全 ≠ 读入危险上下文时安全，可控字段先存、等它被拼接时触发。
+4. BOLA 本质是「已认证未授权」：A/B 账号切换重放才是关键手法，匿名访问打不到。
+5. 旧 API 版本最可能漏补丁：修了 v2 不等于 v1 退役，测 v1/v2/v3 差异。
+6. 业务逻辑洞影响最大且存活最久：优先优惠券 / 定价 / 库存 / 多步交易。
+7. 竞态优先测一次性操作：券兑换·领取·重置·邀请·试用·库存扣减。
+8. JWT 先确认 `alg`/`kid`/JWKS/key 来源再选 payload，不盲目喷洒。
+
+**Engagement ledger（唯一机器真相源，只经脚本追加，禁手改）**：`python3 -X utf8 hermes-skills/security/pentest-redteam/scripts/case_ledger.py <cmd> <case>`，命令面五条：
+
+```text
+hypothesis|evidence|verdict <case> ...   # 追加；状态只由每个假设的最新 verdict 派生
+verify <case>                            # 收口校验
+verify --report <case>                   # REPORT 前三角色闭环机器校验
+render <case>                            # 重建 case/evidence-validation.md，删了用这条补
+context <case>                           # 压缩/续接后第一步，取黑板
+```
+
+原始响应·日志·截图落 `case/artifacts/`，ledger 只存相对路径 + SHA-256 + 短摘要；`case/evidence-validation.md` 自动生成，禁手工维护。
+
+**状态机最小产出**：IDLE → RECON ⇄ ENUMERATE ⇄ VALIDATE → EXPLOIT → POST-EXPLOIT → REPORT，任一态遇新信号·证伪·失败都回 ENUMERATE；ENUMERATE 门槛 Focused ≥1 个 Active 假设（含信号 + 证伪条件）、Engagement ≥2 个。Focused 模式不建 ledger，直接出 finding。
+
+**VALIDATE 硬门槛**：进入先声明 `I am now in verification mode: assume false positive until independent evidence proves otherwise.`；无独立证据只能记 `inconclusive`，不许进 Confirmed；验证动作本身就是最小 PoC 时 VALIDATE 与 EXPLOIT 合并，impact 在 POST-EXPLOIT 补齐。
+
+**Decision Gates（每个都写选项·选择·理由）**：初始 RECON 后、每次 VALIDATE 出裁决后、EXPLOIT 成败后、时间预算 80%/50%/20%、出现新攻击面、Active 假设连续 3 轮 OODA 无进展（追加 `deferred` 并写重访条件 —— 直接删假设算失败）。
+
+**最小探测边界（web-pentest，多 agent 并行时逐条守）**：单点·低频·低影响；不爆破、不批量 fuzz、不压测、不做高危命令执行、不做破坏性写入；支付·删除·批量导出只梳理流程不真实利用；SQLi 只做布尔差异 + 轻量报错；SSRF 只验证 URL 接受性；文件读取只做存在性与路径差异；逻辑缺陷以流程 + 单步验证为主。
+
+**静态线分工与落盘（`hermes-skills/security/web-pentest/`）**：`agents/frontend-static-auditor.md` 抓页面·JS → 目录结构 + 接口清单；`agents/sensitive-data-detector.md` 身份证·手机号·邮箱·Key/Secret；验证线 `agents/sqli-tester.md`、`agents/auth-logic-tester.md`、`agents/injection-tester.md`、`agents/sensitive-data-validator.md`（复核降误报）、`agents/traffic-analyzer.md`；规则在 `references/`（`MINIMAL_PROBING_RULES.md`、`TEST_MATRIX.md`、`SECRET_PATTERNS.md`、`SENSITIVE_PATTERNS.md`、`FALSE_POSITIVE.md`、`RISK_RATING.md`、`REDACTION_RULES.md`、`REQUEST_RESPONSE_QUOTING.md`），五份输出物模板在 `templates/`。
+
+**平台降级（technique 正文按 Unix 写，执行时映射、不改正文）**：`dig`→`Resolve-DnsName`、`curl`→`curl.exe`/`Invoke-WebRequest`、`grep`→`Select-String`、`cat`/`ls`→`Get-Content`/`Get-ChildItem`、`readelf`→`dumpbin`、`binwalk`→`7z x`；缺失链：首选工具 → 等效替代 → 手动/API → 记环境限制；执行前 `Get-Command <tool>`，禁止虚构命令输出。
 
 ## 五、常见假阴性
 
