@@ -1,0 +1,697 @@
+[
+ {
+  "q": "NginxWebUI 默认密码",
+  "expect": [
+   "self-hosted-panel-takeover"
+  ]
+ },
+ {
+  "q": "盲注 没回显 怎么判真假",
+  "expect": [
+   "sqli-manual",
+   "sqli-sql-injection"
+  ]
+ },
+ {
+  "q": "SSH 走 socks5 代理 单跳",
+  "expect": [
+   "network-tunneling",
+   "internal-tunnel"
+  ]
+ },
+ {
+  "q": "Druid 监控台 登录 口令",
+  "expect": [
+   "springboot-druid-jwt-aws-killchain",
+   "ruoyi-fork-admin-pentest",
+   "druid-console-unauth"
+  ]
+ },
+ {
+  "q": "PHP 大马 藏哪 不被扫",
+  "expect": [
+   "webshell-stealth-persistence"
+  ]
+ },
+ {
+  "q": "iOS 水坑 按版本 分发载荷",
+  "expect": [
+   "darksword-coruna-c2-pentest"
+  ]
+ },
+ {
+  "q": "宝塔 面板 密码 忘了",
+  "expect": [
+   "bt-panel-pentest",
+   "admin-credential-hunt"
+  ]
+ },
+ {
+  "q": "TG 号库 session 导入",
+  "expect": [
+   "tg-account-library"
+  ]
+ },
+ {
+  "q": "对象存储 匿名 可读 桶",
+  "expect": [
+   "anonymous-object-storage-access"
+  ]
+ },
+ {
+  "q": "422 判断 未授权 管理接口",
+  "expect": [
+   "unauthenticated-admin-api"
+  ]
+ },
+ {
+  "q": "若依 定时任务 白名单 RCE",
+  "expect": [
+   "ruoyi-quartz-whitelist-bypass-el-rce"
+  ]
+ },
+ {
+  "q": "注册 参数 多传 变管理员",
+  "expect": [
+   "mass-assignment"
+  ]
+ },
+ {
+  "q": "nginx off-by-slash 路径穿越",
+  "expect": [
+   "nginx-misconfig"
+  ]
+ },
+ {
+  "q": "heapdump 里 找 数据库密码",
+  "expect": [
+   "heapdump-lanniao-hunter"
+  ]
+ },
+ {
+  "q": "卡商 后台 进不去",
+  "expect": [
+   "card-merchant-platform-pentest"
+  ]
+ },
+ {
+  "q": "1z 白标 盘口 签名",
+  "expect": [
+   "1z-gambling-family-pentest"
+  ]
+ },
+ {
+  "q": "CF 后面 找源站 真实 IP",
+  "expect": [
+   "cf-hidden-origin-tracing",
+   "cdn-origin-tracing",
+   "origin-ip-discovery",
+   "cloudflare-bypass"
+  ]
+ },
+ {
+  "q": "fofa 查子域 语法 怎么写",
+  "expect": [
+   "fofa-search",
+   "space-mapping-engine-recon"
+  ]
+ },
+ {
+  "q": "后台找不到 管理端 藏在哪",
+  "expect": [
+   "admin-console-discovery"
+  ]
+ },
+ {
+  "q": "开放目录 备份文件 翻凭据",
+  "expect": [
+   "sensitive-dir-dump",
+   "source-leak-hunt"
+  ]
+ },
+ {
+  "q": ".git 泄露 怎么扒源码",
+  "expect": [
+   "insecure-source-code-management",
+   "dev-artifact-source-disclosure",
+   "sensitive-dir-dump"
+  ]
+ },
+ {
+  "q": "知道域名 找兄弟资产",
+  "expect": [
+   "operator-estate-pivoting",
+   "admin-console-discovery",
+   "fofa-search"
+  ]
+ },
+ {
+  "q": "指纹识别 什么中间件",
+  "expect": [
+   "recon-and-methodology",
+   "bb-methodology",
+   "recon-full",
+   "httpx-probe"
+  ]
+ },
+ {
+  "q": "jwt 弱密钥 爆破",
+  "expect": [
+   "jwt-attacks",
+   "jwt-bypass-pentest",
+   "offensive-jwt"
+  ]
+ },
+ {
+  "q": "oauth redirect_uri 绕过 拿 code",
+  "expect": [
+   "oauth-sso-attack",
+   "hunt-oauth",
+   "oauth-oidc-misconfiguration"
+  ]
+ },
+ {
+  "q": "saml 断言 伪造 改名字",
+  "expect": [
+   "saml-sso-assertion-attacks",
+   "saml-sso-attack",
+   "hunt-saml"
+  ]
+ },
+ {
+  "q": "极验 滑块 过不去",
+  "expect": [
+   "geetest-captcha-bypass",
+   "captcha-ocr",
+   "botion-captcha-solver",
+   "captcha"
+  ]
+ },
+ {
+  "q": "reCAPTCHA 打码 自动化",
+  "expect": [
+   "recaptcha-bypass"
+  ]
+ },
+ {
+  "q": "密码喷洒 不锁号",
+  "expect": [
+   "password-spray-methodology",
+   "password-spray-lockout-bypass",
+   "cred-spray"
+  ]
+ },
+ {
+  "q": "admin 后台 弱口令 试几个",
+  "expect": [
+   "auth-brute",
+   "admin-credential-hunt",
+   "admin-cred-and-auth-bypass"
+  ]
+ },
+ {
+  "q": "验证码 注册 自动过",
+  "expect": [
+   "captcha-registration-bypass",
+   "captcha-ocr"
+  ]
+ },
+ {
+  "q": "403 怎么绕过 看后台",
+  "expect": [
+   "401-403-bypass",
+   "trusted-ip-header"
+  ]
+ },
+ {
+  "q": "sqlmap 跑不动 手工注入",
+  "expect": [
+   "sqli-manual",
+   "sqli-sql-injection",
+   "sqlmap-tamper-kit"
+  ]
+ },
+ {
+  "q": "报错注入 updatexml 拿数据",
+  "expect": [
+   "php-error-based-sqli",
+   "sqli-manual"
+  ]
+ },
+ {
+  "q": "时间盲注 sleep 被 WAF 拦",
+  "expect": [
+   "sqli-manual",
+   "waf-bypass-methodology"
+  ]
+ },
+ {
+  "q": "mssql 堆叠注入 开 xp_cmdshell",
+  "expect": [
+   "mssql-stacked-query-takeover",
+   "mssql-pentesting"
+  ]
+ },
+ {
+  "q": "nosql 操作符注入 $ne",
+  "expect": [
+   "nosql-injection"
+  ]
+ },
+ {
+  "q": "ssti 模板注入 执行命令",
+  "expect": [
+   "ssti-server-side-template-injection",
+   "ssti-methodology",
+   "ssti-exploit"
+  ]
+ },
+ {
+  "q": "命令注入 分号 没回显",
+  "expect": [
+   "cmdi-command-injection",
+   "command-injection-testing",
+   "command-injection-methodology"
+  ]
+ },
+ {
+  "q": "xxe 读文件 有回显",
+  "expect": [
+   "xxe-xml-external-entity",
+   "xxe-injection-testing",
+   "xxe-injection-methodology",
+   "hunt-xxe"
+  ]
+ },
+ {
+  "q": "ssrf 打内网 redis",
+  "expect": [
+   "ssrf-server-side-request-forgery",
+   "ssrf-testing",
+   "ssrf-internal-pivoting"
+  ]
+ },
+ {
+  "q": "反序列化 ysoserial 打 java",
+  "expect": [
+   "java-deserialization",
+   "deserialization-insecure",
+   "java-framework-deserialization-family"
+  ]
+ },
+ {
+  "q": "xss 存储型 打后台",
+  "expect": [
+   "xss-cross-site-scripting",
+   "xss-exploit"
+  ]
+ },
+ {
+  "q": "原型链污染 打 node",
+  "expect": [
+   "prototype-pollution",
+   "prototype-pollution-exploit"
+  ]
+ },
+ {
+  "q": "上传 绕过 白名单 getshell",
+  "expect": [
+   "hunt-file-upload",
+   "upload-insecure-files",
+   "server-getshell-playbook"
+  ]
+ },
+ {
+  "q": "LFI 日志包含 写 shell",
+  "expect": [
+   "lfi-rfi-exploit",
+   "path-traversal-lfi",
+   "lfi-rfi-methodology"
+  ]
+ },
+ {
+  "q": "php filter 链 读源码",
+  "expect": [
+   "lfi-rfi-exploit",
+   "php-framework-pentest"
+  ]
+ },
+ {
+  "q": "zip 解压 穿越 写文件",
+  "expect": [
+   "path-traversal-lfi",
+   "lfi-rfi-exploit",
+   "cms-updater-zip-extract-rce"
+  ]
+ },
+ {
+  "q": "域内 普通用户 提权",
+  "expect": [
+   "windows-privilege-escalation",
+   "ad-windows-router"
+  ]
+ },
+ {
+  "q": "kerberoasting 怎么打",
+  "expect": [
+   "active-directory-kerberos-attacks"
+  ]
+ },
+ {
+  "q": "ADCS ESC1 证书 模板",
+  "expect": [
+   "active-directory-certificate-services",
+   "adcs-certipy-attack",
+   "adcs-pentest"
+  ]
+ },
+ {
+  "q": "ntlm relay 中继 拿机器",
+  "expect": [
+   "ntlm-relay-attack",
+   "ntlm-relay-coercion"
+  ]
+ },
+ {
+  "q": "ACL 滥用 写权限 提权",
+  "expect": [
+   "active-directory-acl-abuse",
+   "ad-acl-abuse"
+  ]
+ },
+ {
+  "q": "k8s 容器 逃逸",
+  "expect": [
+   "kubernetes-pentesting",
+   "k8s-container-escape",
+   "cloud-k8s"
+  ]
+ },
+ {
+  "q": "docker 2375 未授权 接管",
+  "expect": [
+   "docker-pentesting",
+   "container-security-testing"
+  ]
+ },
+ {
+  "q": "AWS AK SK 泄露 怎么用",
+  "expect": [
+   "aws-pentesting",
+   "cloud-aksk-exploit",
+   "cloud-security-pentesting"
+  ]
+ },
+ {
+  "q": "169.254 元数据 拿凭据",
+  "expect": [
+   "cloud-metadata-harvesting"
+  ]
+ },
+ {
+  "q": "MinIO 未授权 上传 覆盖",
+  "expect": [
+   "anonymous-object-storage-access",
+   "object-storage-takeover-mining",
+   "s3-minio-content-type-xss"
+  ]
+ },
+ {
+  "q": "apk 逆向 找后端接口",
+  "expect": [
+   "apk-recon",
+   "apk-backend-pentest"
+  ]
+ },
+ {
+  "q": "flutter libapp.so 逆向",
+  "expect": [
+   "flutter-app-reverse",
+   "flutter-reverse"
+  ]
+ },
+ {
+  "q": "小程序 抓包 签名 逆向",
+  "expect": [
+   "mobile-app-pentest",
+   "mobile-app-security-testing",
+   "gov-wxmini-audit"
+  ]
+ },
+ {
+  "q": "wordpress 插件 漏洞 利用",
+  "expect": [
+   "wordpress-plugin-hunt",
+   "wp-plugin-cve-hunt",
+   "wordpress-pentest"
+  ]
+ },
+ {
+  "q": "thinkphp 5.0 rce 怎么打",
+  "expect": [
+   "thinkphp-legacy-pentest",
+   "thinkphp5-rce-and-bt-waf-bypass"
+  ]
+ },
+ {
+  "q": "若依 后台 druid 弱口令",
+  "expect": [
+   "ruoyi-fork-admin-pentest",
+   "springboot-druid-jwt-aws-killchain"
+  ]
+ },
+ {
+  "q": "shiro 550 利用链",
+  "expect": [
+   "shiro-exploitation",
+   "java-deserialization"
+  ]
+ },
+ {
+  "q": "fastadmin 代付 未授权",
+  "expect": [
+   "fastadmin-daifu-pentest"
+  ]
+ },
+ {
+  "q": "laravel debug 泄露 env",
+  "expect": [
+   "laravel-app-pentest",
+   "php-framework-debug-leak-pentest",
+   "laravel-pentest"
+  ]
+ },
+ {
+  "q": "swagger 接口 未授权 调",
+  "expect": [
+   "api-recon-and-docs",
+   "unauthenticated-admin-api",
+   "spring-boot-api-pentest"
+  ]
+ },
+ {
+  "q": "graphql introspection 开着",
+  "expect": [
+   "graphql-pentest",
+   "graphql-and-hidden-parameters"
+  ]
+ },
+ {
+  "q": "越权 改 userId 看别人订单",
+  "expect": [
+   "idor-broken-object-authorization",
+   "api-authz-idor-testing",
+   "api-authorization-and-bola",
+   "fund-edge-ops"
+  ]
+ },
+ {
+  "q": "接口 参数 乱试 报错 泄露",
+  "expect": [
+   "api-param-name-discovery",
+   "php-error-based-sqli",
+   "web-error-oracles"
+  ]
+ },
+ {
+  "q": "博彩 wasm 签名 逆向",
+  "expect": [
+   "wasm-ws-protocol-crack",
+   "offline-api-signer-replication"
+  ]
+ },
+ {
+  "q": "开云 x-api 签名",
+  "expect": [
+   "kaiyun-zm1s8x-gambling-pentest",
+   "offline-api-signer-replication"
+  ]
+ },
+ {
+  "q": "USDT 发卡 支付 回调",
+  "expect": [
+   "usdt-faka-filter-saas"
+  ]
+ },
+ {
+  "q": "白标 盘口 后台 进不去",
+  "expect": [
+   "white-label-pay-admin",
+   "whitelabel-gambling-pentest"
+  ]
+ },
+ {
+  "q": "prompt 注入 越狱 拿系统提示",
+  "expect": [
+   "llm-security",
+   "prompt-jailbreak",
+   "llm-prompt-injection"
+  ]
+ },
+ {
+  "q": "AI 客服 知识库 未授权",
+  "expect": [
+   "ai-customer-service-killchain",
+   "llm-security",
+   "trade-ideas-ai-rag-pentest"
+  ]
+ },
+ {
+  "q": "jsvmp 混淆 还原",
+  "expect": [
+   "js-reverse"
+  ]
+ },
+ {
+  "q": "webpack 打包 里 找接口",
+  "expect": [
+   "spa-js-api-mapping",
+   "frontend-js-api-recon",
+   "webapp-api-crypto-reverse"
+  ]
+ },
+ {
+  "q": "APK 加壳 脱壳 dump",
+  "expect": [
+   "apk-recon",
+   "apk-reverse",
+   "mobile-app-pentest"
+  ]
+ },
+ {
+  "q": "nuclei 模板 自己写",
+  "expect": [
+   "1day-nuclei-kit"
+  ]
+ },
+ {
+  "q": "nmap 扫内网 存活",
+  "expect": [
+   "pentest-tools",
+   "nmap-scan",
+   "internal-recon",
+   "fscan-scan"
+  ]
+ },
+ {
+  "q": "报告 漏洞等级 怎么写",
+  "expect": [
+   "pentest-report-autogen",
+   "vuln-report"
+  ]
+ },
+ {
+  "q": "交付 大文件 分卷 投递",
+  "expect": [
+   "bulk-data-delivery",
+   "deliverable-packaging"
+  ]
+ },
+ {
+  "q": "宝塔面板 忘记密码 进不去",
+  "expect": [
+   "bt-panel-pentest"
+  ]
+ },
+ {
+  "q": "sqlmap 跑不出结果 手注怎么打",
+  "expect": [
+   "sqli-manual",
+   "sqli-sql-injection"
+  ]
+ },
+ {
+  "q": "jwt 密钥太弱 能爆破吗",
+  "expect": [
+   "jwt-attacks",
+   "jwt-bypass-pentest"
+  ]
+ },
+ {
+  "q": "公开的桶 能列目录吗",
+  "expect": [
+   "anonymous-object-storage-access",
+   "object-storage-takeover-mining"
+  ]
+ },
+ {
+  "q": "heapdump 导出来 怎么翻密码",
+  "expect": [
+   "heapdump-lanniao-hunter",
+   "heapdump-credential-hunter"
+  ]
+ },
+ {
+  "q": "上传点 传个 php 马 怎么绕",
+  "expect": [
+   "hunt-file-upload",
+   "upload-insecure-files"
+  ]
+ },
+ {
+  "q": "CF 后面的站 真实 IP 怎么找",
+  "expect": [
+   "cf-hidden-origin-tracing",
+   "cloudflare-bypass",
+   "origin-ip-discovery"
+  ]
+ },
+ {
+  "q": "验证码 是滑块 怎么自动过",
+  "expect": [
+   "captcha",
+   "geetest-captcha-bypass",
+   "captcha-ocr",
+   "captcha-registration-bypass"
+  ]
+ },
+ {
+  "q": "接口 越权 换 id 看别人数据",
+  "expect": [
+   "idor-broken-object-authorization",
+   "api-authz-idor-testing",
+   "api-authorization-and-bola"
+  ]
+ },
+ {
+  "q": "小程序 反编译 找接口",
+  "expect": [
+   "mobile-app-pentest",
+   "apk-recon"
+  ]
+ },
+ {
+  "q": "docker 未授权 2375 怎么进",
+  "expect": [
+   "docker-pentesting",
+   "container-security-testing"
+  ]
+ },
+ {
+  "q": "kerberoast 拿 SPN 爆破",
+  "expect": [
+   "active-directory-kerberos-attacks",
+   "kerberoast-attack"
+  ]
+ }
+]
