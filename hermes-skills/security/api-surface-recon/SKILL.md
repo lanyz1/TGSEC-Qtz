@@ -1,18 +1,9 @@
 ---
 name: api-surface-recon
-description: "Use when mapping a hardened API before attacking it."
-version: 1.1.0
-tags: [recon, api, spa, traversal, ssrf, gin, fastapi, bfla, user-enumeration]
+superseded_by: cards/recon/asset-family-expansion
+deprecated_on: 2026-12-04
 ---
 
-# API Surface Recon (hardened / undocumented)
+# api-surface-recon（已合并）
 
-Use when you have a live backend, no docs, and the front door is a SPA. Goal: turn the frontend bundle into a
-complete API + auth map, and know which of your conclusions are actually trustworthy.
-
-<!-- split-index -->
-
-## Section index
-
-- [Procedure](references/split-01-procedure.md)
-- [Pitfalls](references/split-02-pitfalls.md)
+内容已并入 `cards/recon/asset-family-expansion`；保留此文件只为旧引用可解析。
