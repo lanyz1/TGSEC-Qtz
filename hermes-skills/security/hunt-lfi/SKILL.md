@@ -280,7 +280,7 @@ All 3 tests verify the skill is properly structured and ready for use.
 - **`hunt-file-upload`** — Combined file-upload + LFI is the classic RCE chain. Chain primitive: upload an image with `GIF89a;<?php system($_GET['c']);?>` magic bytes → LFI includes `/uploads/exploit.jpg` → PHP now treats it as a script — RCE.
 - **`hunt-ssrf`** — LFI via wrapper chains sometimes reaches internal network. Chain primitive: include a file that triggers SSRF or use RFI (`allow_url_include=On`) to fetch remote URLs — SSRF through the LFI primitive.
 - **`hunt-source-leak`** — LFI reads source files that reveal other vulnerabilities. Chain primitive: LFI reads `index.php` → discovers include path and additional LFI parameters → expands attack surface.
-- **`security-arsenal`** — Reach for the LFI wrapper tree (php://filter, php://input, data://, phar://, zip://, expect://) before testing manual payloads. The filter-chain RCE generator is in the arsenal references.
+- **`cards/route/attack-router`** — Reach for the LFI wrapper tree (php://filter, php://input, data://, phar://, zip://, expect://) before testing manual payloads. The filter-chain RCE generator is in the arsenal references.
 
 ---
 

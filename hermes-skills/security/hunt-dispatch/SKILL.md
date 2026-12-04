@@ -226,7 +226,7 @@ always-on:
 
 ```
 bb-methodology
-security-arsenal
+cards/route/attack-router
 triage-validation
 ```
 
@@ -322,7 +322,7 @@ loaded for wapt ({blackbox|greybox}): {N} skills
   ai:         hunt-llm-ai
   stack:      hunt-aspnet, hunt-sharepoint, hunt-ntlm-info
   misc:       hunt-misc, hunt-csrf
-  reporting:  bb-methodology, security-arsenal, triage-validation
+  reporting:  bb-methodology, cards/route/attack-router, triage-validation
 ```
 
 ## subagent scope inheritance

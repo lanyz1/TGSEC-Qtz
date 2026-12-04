@@ -32,7 +32,7 @@ Discover installed WordPress plugins through REST API namespace probing, readme.
 
 - `terminal` with curl, python3.
 - WordPress target confirmed (`/wp-json/` or `/wp-login.php` accessible).
-- For CVE exploitation: knowledge of specific CVE PoCs (reference `security-arsenal` skill).
+- For CVE exploitation: knowledge of specific CVE PoCs (reference `cards/route/attack-router` skill).
 
 ## How to Run
 
@@ -256,12 +256,12 @@ TARGET="$1"
 # Slider Revolution CVE-2024-2534 (RCE via file upload)
 # Requires: revslider < 6.6.20
 # Attack: POST to /wp-json/revslider/v1/upload with ZIP containing PHP
-# See: security-arsenal skill for full PoC
+# See: cards/route/attack-router skill for full PoC
 
 # ElementsKit CVE-2023-6853 (RCE via file upload, unauthenticated)
 # Requires: elementskit < 2.9.4
 # Attack: POST to /wp-json/elementskit/v1/upload with specially crafted file
-# See: security-arsenal skill for full PoC
+# See: cards/route/attack-router skill for full PoC
 
 # Gravity Forms CVE-2024-6115 (auth bypass)
 # Requires: gravityforms < 2.8.2

@@ -1,7 +1,6 @@
 {
  "about-security": "安全 技能索引 目录 payload 集合 skill catalog 总览",
  "ai-app-security-config": "AI 应用 安全配置 审计 大模型 配置项 泄露 越权",
- "antinet-security-scan": "文件 上传 扫描 URL 检测 恶意文件 pass reject 关卡",
  "api-surface-recon": "API 测绘 攻击面 枚举 gin fastapi swagger 隐藏接口",
  "ctf-solve": "CTF 解题 pwn crypto web reverse misc 杂项 编排",
  "cybersecurity-catalog": "安全 分类 目录 39 模块 百科 PTES SOC 工控 取证 威胁狩猎",
@@ -60,7 +59,6 @@
  "windows-av-evasion": "Go implant 生成器 gossip mesh 交叉编译 windowsgui Halo's Gate SSN 解析 间接 syscall 去中心 C2 前向保密 X25519 AES-GCM 沙箱门 二进制烧配置",
  "internal-tunnel": "ICMP 隧道 ping 封装 scapy 双向 无重传 无拥塞 raw socket CAP_NET_RAW 只放行 ping 的网段 低带宽外带 裸构 ICMP",
  "j4ck3lsyn-cve-pack": "J4ck3LSyN 仓库清单 NGFDB NGF 代理库导入校验 Malum Alien bruce-firmware ESP32 攻击固件 Reports CVE 报告模板 二档仓库",
- "ghsa-skill-builder": "GHSA 拉取 无token 限速 代理 额度 打光 advisory rest 高危漏洞 批量 增量 npm pip CVE 情报",
  "jwt-attacks": "fast-jwt 算法混淆 非空白前缀 trim PEM 公钥当密钥 6.2.4 RS256 HS256 混淆 keycloak alg confusion jwt-bearer assertion 伪造 client credentials 冒充 federated user",
  "cloud-security-pentesting": "podman 镜像注解 checkpoint 沙箱 keda triggerauthentication vault argo cd 删除钩子 appproject lxd 快照 受限项目 容器逃逸 k8s提权",
  "infra-daemon-vuln-matrix": "moquette mqtt 匿名 broker acl 通配符 跨租户 will 消息 msquic quic http3 wasmtime cranelift 沙箱逃逸 aspnetcore openc3 cosmos 卫星 地面站 targets_modified erb conversion script_runner http4s 请求走私 cl.te te.cl te.te continuation 无界缓冲 h2 kestra actuator 未授权 pebble ssrf central dogma zookeeper 硬编码 netty sni 分片 clienthello mariadb connector 恶意服务器 local infile a2a sdk 任务越权 inmemorytaskstore jackson comparable baseTypeLimiting async-http-client 凭据泄露 cookiejar 跨源 lz4 snappy unrar junrar",

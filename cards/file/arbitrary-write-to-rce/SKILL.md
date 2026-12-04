@@ -170,5 +170,7 @@ curl -s -X POST "<TARGET_RPC>" -H 'Content-Type: application/json' \
 - 收工删：`tgs.php`/`tgs.jsp`、`/etc/cron.d/tgs`、`/etc/systemd/system/tgs.service`（并 `systemctl daemon-reload`）、`/tmp/hook.so` 与 `/etc/ld.so.preload`、`authorized_keys` 里加的那一行；删完**回读确认**。
 - 覆盖过的服务配置必须先恢复备份再重启，避免把目标留在半坏状态；报告里写明动过哪些服务。
 
-## 七、与相邻卡的分工
+## 七、与相邻卡分工
 本卡是**写**侧：路径可控写盘 → 五条落地链与触发判定。读侧（穿越/下载/WEB-INF 清单）= `path-traversal-read`；包含执行（filter 链/投毒/pearcmd）= `lfi-rfi-deep`；上传点的后缀与解析差异 = `upload-getshell`；桶直连四动词 = `object-storage-unauth`；写成功后的持久化维护 = `linux-persistence`/`windows-persistence`。
+
+内存任意写原语（堆 / 格式化字符串 / OOB）到手之后**打哪个靶标**——GOT、`__malloc_hook`/`__free_hook`、`_IO_FILE` vtable、`__exit_funcs`/`TLS_dtor_list`、`modprobe_path`、`.fini_array`、C++ vtable、`setcontext`——去 `glibc-heap-write-rce`（旧 `hermes-skills/security/arbitrary-write-to-rce` 已改名为该卡保留）。本卡 §3.6 只给「文件写还是内存写」的判据，取原语与选靶标在那边。

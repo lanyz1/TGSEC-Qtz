@@ -425,6 +425,6 @@ All tests verify the skill is properly structured.
 - hunt-supabase — Supabase URL/key discovery in JS and .env
 - hunt-laravel — .env, storage/logs/laravel.log, APP_KEY exposure
 - hunt-nextjs — _next/static, buildId, source map analysis
-- security-arsenal — regex patterns for API keys, JWT, cloud credentials
+- cards/route/attack-router — regex patterns for API keys, JWT, cloud credentials
 - offensive-osint — GitHub dorking, exposed repos, Shodan/Censys
 - cors-chain-automation — CORS testing on exposed API endpoints from source maps

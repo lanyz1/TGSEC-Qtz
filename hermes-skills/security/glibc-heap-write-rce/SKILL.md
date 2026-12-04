@@ -1,13 +1,10 @@
 ---
-name: arbitrary-write-to-rce
+name: glibc-heap-write-rce
 description: >-
-  测绘引擎·Arbitrary write to RCE playbook. Use when you have an arbitrary write primitive (fr
-  om heap exploitation, format string, or OOB write) and need to convert it into code exec
-  ution by targeting GOT, hooks, _IO_FILE vtable, exit_funcs, TLS_dtor_list, modprobe_path
-  , .fini_array, or C++ vtables.
+  glibc 堆写利用：GOT / malloc_hook / IO_FILE vtable / modprobe_path / setcontext 决策树
 ---
 
-# arbitrary-write-to-rce（测绘引擎）
+# glibc-heap-write-rce（测绘引擎）
 
 目标须在 `config/scope*.json`。本库已有专链时专卡赢。
 
@@ -375,3 +372,11 @@ You have an arbitrary write primitive. What to target?
         ├── glibc < 2.29: setcontext+53 (uses RDI)
         └── glibc ≥ 2.29: setcontext+61 (uses RDX, need mov rdx, [rdi] gadget)
 ```
+
+---
+
+## 七、与相邻卡分工
+
+本卡只管「已经有任意写原语之后，打哪个内存靶标」（GOT / hooks / vtable / exit_funcs / TLS_dtor_list / `_dl_fini` / `modprobe_path` / `.fini_array` / C++ vtable / setcontext）。
+
+`cards/file/arbitrary-write-to-rce` 是**另一道题**：讲「能往服务器写文件（路径可定）→ 五条落地链（cron / authorized_keys / 服务配置 / 站根 / 动态库劫持）」。拿到**文件写**能力看那张卡（本卡 §2/§8 里的 `ld.so.preload`、`modprobe_path` 落地段在那边有完整触发步骤）；拿到**内存任意写原语**看本卡。取原语（堆风水、格式化字符串 `%n`、OOB）分别去 heap exploitation / format string / stack overflow 那一系卡。

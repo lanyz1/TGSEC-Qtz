@@ -150,6 +150,72 @@ ip -4 a; ip route; route print
 # HMI 上的 Windows 凭据 → 回 IT 域
 cmdkey /list ; reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon"
 ```
+### 补充：本仓探针（先跑一条再动手）
+
+```bash
+# 一条命令出协议指纹与最小只读结果（L2 口径 = 协议魔数，不是端口开着）
+python3 tools/ops/ot_ics_probe.py drive --host <授权IP> --case <案>
+```
+
+判据沿用 §二：探针回"端口开"只是 `hint`，回"读到寄存器/点表"才是 L2。探针输出直接进案卷 `测绘/`。
+
+### 补充：协议指纹（Nmap 脚本与最小读的等价写法）
+
+```bash
+# Nmap 工控脚本（慎用：OT 设备脆弱，串行、单发、别扫段）
+nmap -sT -p 102,502,20000,44818,47808 --script modbus-discover,s7-info <TARGET>
+
+# Modbus 设备标识（FC 0x2B/0x0E；很多老设备不支持，见 §五.10）
+python3 -c "
+from pymodbus.client import ModbusTcpClient
+c = ModbusTcpClient('<TARGET>', port=502); c.connect()
+try: print(c.read_device_information())
+except Exception as e: print('no device-info:', e)
+print(c.read_holding_registers(0, 10, slave=1))
+c.close()
+"
+```
+
+### 补充：HMI / Web 面板与默认凭据
+
+```bash
+# 常见 HMI Web 端口先判有没有面
+curl -sk https://<TARGET>:443/ -o /dev/null -w '%{http_code}\n'
+curl -s  http://<TARGET>:8080/ -o /dev/null -w '%{http_code}\n'
+curl -s  http://<TARGET>:8081/ -o /dev/null -w '%{http_code}\n'
+# 厂商默认凭据（授权内、单账号一发，锁定即停）
+# Siemens: admin/admin  |  Schneider: USER/USER  |  Allen-Bradley: 空口令
+```
+
+判据：登录成功 = 应用层弱口令（可进 `credential-attack` 记账）；**L2 仍需读到过程值**，两条别合并成一条成果。
+
+### 补充：网络分段评估与证据固化
+
+```bash
+# 从 IT 侧到 OT 侧是否真隔开（分段失效 = L3 口径）
+traceroute -n -T -p 502 <PLC_IP> 2>/dev/null | tail -5
+nc -z -w3 <PLC_IP> 502 && echo "OT reachable from IT segment"
+# 证据固化：HMI 页面截图 + 一次只读交互的原始请求/响应，落案卷
+```
+
+### 补充：工具清单（上游收割）
+
+| 工具 | 用途 |
+|---|---|
+| ISF（ICS Exploitation Framework） | PLC 指纹与利用模块 |
+| PLCScan / s7scan | 西门子 S7 与 Modbus 设备扫描（单发、限速） |
+| ModbusPal | Modbus 从站模拟器（自建靶场练手，不碰生产） |
+
+### 补充：分流表（旧版去向）
+
+| 场景 | 去向 |
+|---|---|
+| 固件提取 / 分析 | `hardware-firmware` 等价卡 |
+| 硬件调试口 UART / JTAG | 硬件面专卡 |
+| 工控无线（WirelessHART / LoRa 仪表） | `wireless-rf` |
+| IT 侧常规 Web 漏洞（SQLi / 上传 / 未授权） | 回主链 Web 专卡（`sqli` / `upload-getshell` / `admin-panel-gate`） |
+| 内网横向 / 域 | `ad-domain-dominance` / `lateral-movement` |
+
 ## 四、升级路径
 | 拿到什么 | 下一步 | 交给谁 |
 |---|---|---|
@@ -167,11 +233,15 @@ cmdkey /list ; reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winl
 5. **IEC 104 不发 STARTDT 就等总召唤**：104 是面向连接的，必须先 `STARTDT act` 收到 `STARTDT con`，否则任何召唤都无响应。
 6. **OPC UA 匿名被禁就放弃**：先取 endpoints（`/discovery` 或 `opc.tcp://host:4840` 的 GetEndpoints），很多服务端允许 `SecurityPolicy None` + 匿名，只是默认端点要求签名。
 7. **BACnet 只打 TCP**：47808 是 UDP，`nmap -sT` 一定看不到，必须 `-sU` 且用 `bacnet-info` 脚本。
+8. **HMI 默认口令登进去就当 L2 达标**：那只是应用层弱口令；L2 判据是「读到过程值」，协议层可能仍被会话表/unit id 挡着，两条分开记。
+9. **网站案里出现 SCADA / PLC / 组态关键词就转 OT 卡**：先确认不是误报（招聘页、行业新闻、产品名、客户案例），误报按 Web 主链打，别把站点当 OT。
+10. **`read_device_information` 失败就判"不是 Modbus"**：设备标识是可选功能码（0x2B/0x0E），老设备直接拒；通用判据是 FC3/FC1 能不能读到寄存器。
+11. **nmap 脚本一次跑全套就判"设备没响应"**：`--script=*` 里部分脚本会下发写命令并把 PLC 打进保护态；OT 侧一律单脚本、单端口、单发。
 ## 六、清理与留痕
 - 会话收尾：所有客户端 `disconnect()` / `close()`，确认 PLC 连接表回落到基线（有 HMI 时对比 HMI 日志的掉线时刻）。
 - 写操作回滚：G3 档必须把写入点改回原值并回读，记录"原值→写入值→回滚值"三列。
 - 不留文件：OT 设备与工程站上不放任何工具，全部从跳板机或内存执行。
 - 断电类动作：不做；若客户要求做，单独出作业票，不进演练记录。
 - 留痕四件套：设备身份原文（`sysDescr`/`get_cpu_info`）、读到的数值快照（含时间戳）、影响档位（G1–G4）、会话占用情况。落 `runs/ot-<host>.md`，并附抓包文件路径。
-## 七、与相邻卡的分工
+## 七、与相邻卡分工
 本卡只做"OT 协议层与影响分级"，不做固件逆向、不做硬件调试口。固件解包与串口/JTAG 交 `hardware-firmware`；工控无线（WirelessHART、LoRa 仪表）交 `wireless-rf`；HMI 若是常规 Web 应用漏洞（SQLi、上传、未授权接口）回主链 Web 专卡；从 OT 跳到 IT 之后的域与主机面交 `ad-domain-dominance` 与 `host-post-exploit`；OT 网段整体测绘交 `internal-pivot-scan`。
