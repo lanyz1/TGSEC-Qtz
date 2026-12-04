@@ -148,6 +148,42 @@ printf '| 时间 | 端点 | 篡改字段 | 原值 | 篡改值 | 服务端落账 
 printf '| %s | /api/order/create | amount | 100.00 | 0.01 | 0.01 | -9999 | order/%s | wallet.flow#%s |\n' "$(date -Is)" '<OID>' '<FLOW_ID>' >> <RUN>/03-payment.md
 ```
 
+### 补充：crypto-payment-gateway-pentest 的可执行细节
+
+**托管收单网关（Next.js/CF 前端 + OpenResty API + 商户 `X-API-Key` + 公开 `/api/v1/pay/public/*`）的攻击顺序：先认证面，不喷字典**
+
+```bash
+# ① 有没有效：/me + 任意 key 校验（这一步不过，后面全是自嗨）
+curl -s "https://<TARGET>/api/v1/me" -H "X-API-Key: <KEY>"
+# ② step-up 换 ticket，再 reset-key —— 新 api_key 只在响应里出现一次，立刻存
+curl -s -X POST "https://<TARGET>/api/v1/step-up/verify" -H "X-API-Key: <KEY>" \
+  -H 'Content-Type: application/json' -d '{"method":"password","password":"<PW>"}'
+curl -s -X POST "https://<TARGET>/api/v1/merchant/reset-key" -H "X-API-Key: <KEY>" -H 'Content-Type: application/json' -d '{}'
+```
+
+- **`__Host-` 前缀 cookie 会被 python `http.cookiejar` 直接丢掉**：自己解析 `Set-Cookie` 塞进 dict 再手写 `Cookie:` 头，否则永远「请提供有效登录会话」。
+- `Origin` 白名单常只放主域（apex）：Origin 不对回「登录会话来源不受信任」，会话本身没错——别当成登录失败去撞密码。
+- 注册/重置路径名很具体：`/public/send-register-code`、`/public/send-reset-password-code`、`/public/reset-password`；`forgot-password`/`send-reset-code` 是 404，不是功能不存在。
+- JSON 字段常 PascalCase：`Email`/`Password`/`VerificationCode`/`TurnstileToken`；写 `turnstile_token` 会回 51「The TurnstileToken field is required」——按 51 报的下一个缺失字段逐个补，比猜快。
+- Turnstile 拿 sitekey：CDP 里 `turnstile.render` 的参数，或 iframe URL 里 `challenges.cloudflare.com/.../0x4AAAAA...`；headless 常拿不到 token，没 solver 就停，别烧小时。
+- Passkey：未认证 `POST /public/passkeys/login/begin {email}` 回 `available` + `allowCredentials` 只是**员工账号信号**，finish 要真 WebAuthn；伪造 credential 回 51「Credential required」。
+
+**签名可伪造范围（决定这一击值多少钱）**
+
+```
+HMAC-SHA256( sha256(api_key), ksort(params) + "&key=" + sha256(api_key) )
+```
+
+- 只能伪造**本商户**的金额/回调地址；换商户没有对方 key 就不成立——报告里必须写清「作用域 = 该商户」，别写成平台级。
+- webhook/回调的 egress IP ≠ 站点源站（常见 SSH-only worker）：别把「回调从 A 发出」当成源站定位证据。
+- 回调 SSRF 打 127.0.0.1 回 `90001` ≠ 没发起请求：先看 DNS 错误串与公开侧 oracle，再判死活。
+
+**余额/流水动词（404 不等于接口不存在）**：`/balance/detail` 常只吃 GET（POST 404），`/balance/ledger/list` 常只吃 POST `{page,pageSize}`（GET 404）；提现要带 `network`（有时外加 amount），0 余额建单回 `30002`。**mark-paid、负金额订单 ≠ 余额入账、≠ 订阅权益绕过**——两条线分开取证。
+
+**JWT（拿到会话后再谈）**：rockyou 跑完没出就直接停；用 loot（`api_key`、`whsec`、`pub`、`mch`、`sha256(api_key)`、邀请码）造一个小定向字典打一发即可；`alg=none`/空密钥多数回「令牌解析失败」，伪造 admin claim 属噪声。
+
+> 原脚本与字典仍在 hermes-skills/security/crypto-payment-gateway-pentest/references/ 下，未移动。
+
 ## 四、升级路径
 
 | 拿到什么 | 下一步 | 交给谁 |

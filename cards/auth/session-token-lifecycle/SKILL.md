@@ -129,6 +129,43 @@ curl -sk -D - -o /dev/null "$T/api/me" | grep -i 'sec-session'
 
 三发全 200 ⇒ 会话不绑来源（偷到 cookie 就能在任何地方用，`confirmed` 的前置）；换 UA 或换 IP 就 401 ⇒ 有绑定，窃取链需要同 UA/同出口，成本与噪声都要重算。看到 `Sec-Session-Registration`/`Sec-Session-Challenge` 说明上了 DBSC，试**降级**：剥掉挑战重发，服务端仍收未绑定 cookie 才是缺陷。
 
+### 补充：hunt-session 的可执行细节
+
+**每条「会话还活着」都要配一个负对照**：拿一个随机/垃圾 cookie 打同一个端点，它必须失败；垃圾 cookie 也回 200 带身份数据 ⇒ 该端点根本没做会话校验，你手里的「存活」不成立。
+
+```bash
+curl -s -H 'Cookie: session=GARBAGEdeadbeef' "https://<TARGET>/api/me" -w '\n[%{http_code}]'   # 必须失败
+```
+
+**会话 id 熵要按大样本量**（10 个样本什么都证明不了）：
+
+```bash
+N=200; SAMP=$(mktemp)
+for i in $(seq 1 $N); do J=$(mktemp)
+  curl -s -L -c "$J" "https://<TARGET>/login" -o /dev/null      # -L 必须：302 常在重定向目标上才 Set-Cookie
+  awk '/^#HttpOnly_/{sub(/^#HttpOnly_/,"")} /^#/{next} NF>=7 && $6~/session|sid|sess/{print $6"="$7}' "$J" | cut -d= -f2- >> "$SAMP"
+  rm -f "$J"; done
+sort "$SAMP" | uniq -d | head                # 出现重复 = 灾难级可预测
+awk '{print length($0)}' "$SAMP" | sort -n | uniq -c    # 长度分布
+ent "$SAMP"                                  # NIST SP 800-63B 要 ≥64 bits；dieharder 亦可
+```
+
+判读：能解成计数器/时间戳/userId 的一律算发现，不看长度；「看起来随机」不算强度。
+
+**refresh token 的 family revocation 要三步**：① 用 RT1 换票并确认返回了新的 RT2；② **重放 RT1**（模拟泄露）；③ 再用 **RT2** 去换票——RT2 仍能用 ⇒ 没有家族撤销（正确实现应把整族作废）。只在第 ③ 步还能成功时才算实锤。
+
+```bash
+JWT="eyJ…"; b64url(){ local s="${1//-/+}"; s="${s//_//}"; printf '%s' "$s===" | base64 -d 2>/dev/null; }
+b64url "$(cut -d. -f1 <<<"$JWT")" | jq .    # alg / kid 决定能不能伪造（归 jwt-abuse）
+b64url "$(cut -d. -f2 <<<"$JWT")" | jq .    # exp / iat / sub / jti / ver
+```
+
+**SSO 单点登出的缺口**：只在 IdP 侧登出，然后重放应用自己的会话 cookie —— 仍能读到用户数据 ⇒ 应用会话活得比 IdP 会话久（`confirmed` 的会话面）。
+
+**DBSC 降级**：响应出现 `Sec-Session-Registration`/`Sec-Session-Id` 时，把设备绑定证明头剥掉、只发普通 cookie；仍被接受 ⇒ 设备绑定只是建议，被偷的 cookie 照样能用。
+
+**定级口径**：`HttpOnly`/`Secure`/`SameSite` 缺失是**策略观察**（单独 Low），只有配上真实 XSS/MITM/CSRF 原语才写 High；`__Host-` 前缀的 cookie 事实上无法被预置，fixation 走不通就换面。
+
 ## 四、升级路径
 
 | 拿到什么 | 下一步 | 交给哪张卡 |

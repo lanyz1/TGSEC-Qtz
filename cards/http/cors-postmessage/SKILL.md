@@ -139,6 +139,59 @@ with httpx.Client(timeout=8, follow_redirects=True) as c:
                 print('%-24s %-6s ACAO=%-28s ACAC=%-5s len=%d' % (ep, r.request.method, acao, acac, len(r.content)))
 ```
 
+### 补充：hunt-cors 的可执行细节
+
+**白名单正则的四类缺陷（按这张表挑 payload，比乱试快一个数量级）**
+
+| 服务端正则形态 | 缺陷 | 能通过的攻击 Origin |
+|---|---|---|
+| `^https?://.*\.target\.com$` | 无缺陷（点已转义 + 有尾锚） | 简单绕过不成立，转子域接管 |
+| `^https?://.*target\.com`（点未转义） | `.` 匹配任意字符 | `https://eviltarget.com`、`https://targetXcom.evil.com` |
+| `^https://.*\.target\.com`（缺尾锚 `$`） | 只校验开头 | `https://x.target.com.evil.com` |
+| `startsWith("https://target")` / `contains("target.com")` | 前缀/子串匹配 | `https://target.evil.com`、`https://evil.com/?target.com` |
+
+```bash
+for ORIGIN in "https://evil.target.com" "https://eviltarget.com" "https://x.target.com.evil.com" \
+  "https://target.com.evil.com" "https://target.com%60.evil.com" "http://target.com"; do
+  printf '%-38s ' "$ORIGIN"
+  curl -sS -o /dev/null -D- "https://<TARGET>/api/me" -H "Origin: $ORIGIN" -H "Cookie: <COOKIE>" \
+    | grep -iE 'access-control-allow-(origin|credentials)' | tr -d '\r' | tr '\n' ' '; echo
+done
+```
+
+- `%60`（反引号）、`\x60` 这类**浏览器会发出的特殊 Origin** 值得单独试：部分解析器把反引号/下划线当字母处理。
+- 只有服务端把我**可注册的** Origin 回显进 `ACAO` 且 `ACAC: true`，才算绕过成功；回显 `null` 另算（配 sandbox iframe）。
+
+**WordPress REST 默认就是反射型 CORS（实测常见，值得先打一发）**
+
+```bash
+curl -sI "https://<TARGET>/wp-json/wp/v2/users" -H "Origin: https://evil.com" | grep -i access-control
+# 期望危险回显：access-control-allow-origin: https://evil.com + access-control-allow-credentials: true
+```
+
+浏览器侧一次拿全用户/文章/媒体（`/wp-json/wp/v2/users`、`/posts?per_page=100`、`/media?per_page=100`，全部 `credentials:"include"`）；WP Engine 与自建 Apache/nginx 的默认 REST 配置都有这个形态，不是某家主机特有。
+
+**预检才是写权限的门（GET 过了不代表能写）**
+
+```bash
+curl -sS -o /dev/null -D- -X OPTIONS "https://<TARGET>/api/account/email" -H "Origin: https://evil.com" \
+  -H "Access-Control-Request-Method: PUT" -H "Access-Control-Request-Headers: x-custom-auth, content-type" \
+  | grep -i access-control
+```
+
+回显 `ACAO: https://evil.com` + `ACAC: true` + `Allow-Methods` 含 `PUT/DELETE` + `Allow-Headers` 含自定义鉴权头 ⇒ 任意源可发**带认证的写请求**，转 `csrf`。
+
+**postMessage 弱校验的三种写法与对应绕过值**（`grep -rEn "addEventListener\(['\"]message" *.js | grep -v '\.origin'` 先找漏网的）
+
+| 代码 | 绕过值 |
+|---|---|
+| `.indexOf("target.com") > -1` | `https://target.com.evil.com` |
+| `.endsWith("target.com")` | `https://eviltarget.com` |
+| `.startsWith("https://target")` | `https://target.evil.com` |
+| 完全不校验 | 任意源 |
+
+**扫描器只做 triage，不作为证据**：`corsy -u https://<TARGET> -t 10 --headers "Cookie: <COOKIE>"`、`nuclei -u https://<TARGET> -t http/misconfiguration/cors/`、`httpx -H "Origin: https://evil.com" -match-string "access-control-allow-origin"`。命中后一律回浏览器实测（本卡 §3.3）。
+
 ## 四、升级路径
 
 | 拿到什么 | 下一步 | 交给谁 |

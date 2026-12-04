@@ -138,6 +138,38 @@ grep -rl "<PATH>" /var/cache/nginx | xargs -r rm -f
 curl -sS -o /dev/null "https://$T/<PATH>?cb=$(date +%s)"
 ```
 
+### 补充：hunt-cache-poison 的可执行细节
+
+**错误响应也会被缓存 → 一条请求打瘫全站（DoS 面，本卡 §3.4 的反射分类里没有这一档）**
+
+```bash
+# 用非法主机名让源站回 4xx，CDN 会把这份错误响应缓存到公共键上
+curl -s -I -H "X-Forwarded-Host: aaaaaaaaaaa.invalid" "https://<TARGET>/js/app.js"
+curl -s -I "https://<TARGET>/js/app.js" | grep 'HTTP/'      # 干净客户端也拿到错误页 = 所有该资产的页面全部坏
+```
+
+判据：干净客户端取到的是 4xx/错误页而非原 JS；影响 = 共享该 CDN 路径的所有站点/门店，单次请求、TTL 内持续。
+
+**`Origin` 头 → ACAO 缓存投毒**：`Access-Control-Allow-Origin` 由 `Origin` 反射且响应可缓存 ⇒ 把 `Origin: https://evil.example` 投进公共键，之后所有受害者页面都允许 evil 跨域读取。
+
+**WCD 的冷门后缀（绕 Cloudflare Cache Deception Armor 这类允许表）**：`.css`/`.js`/`.jpg`/`.ico` 被规则覆盖时，换 `.avif`、`.woff2`、`.wasm`、`;.css`、`%2e%2ecss`——同一份认证 HTML 只要后缀能命中「静态资源」规则就会进公共缓存。
+
+**HPP 让缓存键与实际渲染参数错位**：
+
+```bash
+curl -s "https://<TARGET>/page?legit=1&param=CANARY" | grep CANARY        # 缓存键 = 完整串（含 param）
+curl -s "https://<TARGET>/page?legit=1" | grep CANARY                      # 受害者访问短串，是否命中同一份
+```
+
+**未键控头补充清单**（本卡 §3.2 矩阵之外还该打的）：`X-HTTP-Host-Override`、`X-Forwarded-Server`、`X-Forwarded-Port`、`Forwarded: host=evil.com`、`True-Client-IP`；值侧再试编码与大小写变体：`X-Forwarded-Host: evil%2ecom`、`x-forwarded-host`、`X-FORWARDED-HOST`（部分 WAF 正则不忽略大小写）。
+
+**两条判据细节（决定报告能不能过 triage）**
+
+- `Cache-Control: no-cache` 在客户端发**不等于**阻止存储：RFC 7234 只要求重新验证，Cloudflare/Fastly/Akamai 对可缓存资产基本忽略。要落新键就用唯一 `?cb=`；要判「是否真进了缓存」只看 `X-Cache`/`Age`。
+- 影响必须落进四档之一：① 会话/账户接管（响应里带凭据或 token）② 执行攻击者 JS（`<script src>` 被换）③ **服务不可用**（上面那条 4xx 缓存）④ 敏感数据泄露（认证响应被公共缓存）。只有「响应头怪怪的」= 不成案。
+
+**持续性与 POP**：TTL 短的（`max-age=5`）要么把投毒+取回压进同一脚本，要么在 TTL 到期前循环补投；验证命中位置要写具体 POP/城市（`Akamai-Cache-Status`、`X-Served-By`、`CF-Ray` 尾缀），本地 HIT 不代表用户所在 POP 有；追长 TTL 时优先走特定 POP 的出口。
+
 ## 四、升级路径
 
 | 拿到什么 | 下一步 | 交给谁 |

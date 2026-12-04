@@ -143,6 +143,40 @@ python3 -m http.server 8080 --directory ./poc     # 用 browser-automation / kim
 # 受害者已在另一标签登录目标站；观察 Network 里目标站请求是否 200 且带 Cookie，随后跑 §3.8 读回
 ```
 
+### 补充：hunt-csrf 的可执行细节
+
+**先用原始 HTTP 客户端试，别急着搭页面**：多数「防 CSRF」只是字符串比对 `Origin`/`Referer`，curl 一发就能判；只有确认能过再去做真跨源页。
+
+```bash
+curl -sS -o /dev/null -w '%{http_code}\n' -X POST "https://<TARGET>/profile" \
+  -H 'Content-Type: application/x-www-form-urlencoded' -H "Origin: https://a-trusted.example" \
+  -H "Cookie: <SESSION>" --data 'username=csrf_poc'
+```
+
+**token 的四种失败形态（每种都单独打一发）**：① **完全省略** token 字段（有些框架只在字段存在时才校验）；② 填空值；③ 填**格式正确但伪造**的值（按长度/正则校验的典型缺口）；④ 拿 **A 会话的 token 配 B 会话**（不绑会话）。
+
+**SameSite=Lax 不等于安全，两条实际绕过**：① 顶层导航型 GET（或 redirect 链把 POST 转成 GET）；② **同父域兄弟子域发起**（`site` 而非 `origin` 判定 → Cookie 照带，Argo CD CVE-2024-22424 就是这个形态）。
+
+**GET 型 CSRF 的真实武器是 `<img>` / `<script>`**，连表单都不用：
+
+```html
+<img src="https://<TARGET>/api/graphql?query=mutation{createSnippet(input:{title:%22x%22,visibilityLevel:public,content:%22pwn%22}){snippet{id}}}">
+```
+
+**路径穿越绕 token 校验**（按路径前缀豁免的实现，GitHub Enterprise CVE-2022-23732 类）：
+
+```html
+<form method=POST action="https://<TARGET>/setup/api/start/..%2f..%2fadmin%2fusers"><input name=login value=attacker></form>
+```
+
+**`X-CSRF: 1` 这类静态头（Duende BFF 及同类 ASP.NET BFF）**：头值所有调用者相同、**不绑用户**，作用只是强制跨源走预检 ⇒ 同源（含任何同父域子站）跨角色重放照样通过；`/negotiate` 之类 SignalR 端点常被排除在校验之外；一旦 `Cookie.Domain=".example.com"` 覆盖默认 host-only（丢掉 `__Host-` 前缀保护），**子域接管 = 直接 session fixation**：在接管域回 `Set-Cookie: .AspNetCore.Cookies=<攻击者会话>; Domain=.example.com`，受害者在 `app.example.com` 就带着攻击者会话。
+
+**弱匹配值与其绕过**：`target.com.evil.com` 能过朴素的 `contains/endsWith` 判断；`Origin: null`（sandbox iframe）能过「只判有没有 Origin」的实现。SAML 面的 `RelayState`、OAuth 的 `state` 缺失同属本家族，但完整链路归 `oauth-saml-sso`。
+
+**框架版本面（顺手一查）**：Grafana `/api/health` 取 `.version`，`< 8.3.5 / < 8.4.3 / < 7.5.15` 命中 CVE-2022-21703；监控类子域（Grafana/Prow/Prometheus）常在主站加固之外，`/monitoring/*`、`/api/v*/heartbeat`、`/api/v*/collect` 是高频 CSRF 面。
+
+**范围纪律**：登录表单（没有既有会话可劫）、登出、只读 GET 都不进报告；`RelayState`/`state` 这类参数的判定要与「到底丢了什么」绑定——「token 缺失」不是影响，「能把攻击者 Oculus 账号绑到受害者 Facebook」才是影响。
+
 ## 四、升级路径
 
 | 拿到什么 | 下一步 | 交给谁 |
