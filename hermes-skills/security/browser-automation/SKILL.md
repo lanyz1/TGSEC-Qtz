@@ -1,5 +1,6 @@
 ---
 name: browser-automation
+aliases: ["自动开网页填表", "无头浏览器点按钮", "桌面程序也能自动点", "Playwright一把梭"]
 description: |
  统一自动化入口。覆盖浏览器自动化（Playwright）和 Windows 桌面应用自动化（OpenReverse）。
  浏览器场景：打开网页、点击、填表、爬取、截图、自动化登录、渗透页面交互。

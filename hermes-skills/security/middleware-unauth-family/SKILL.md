@@ -1,5 +1,6 @@
 ---
 name: middleware-unauth-family
+aliases: ["nacos未授权能进吗", "xxljob后台默认口令", "doris没密码能连吗", "etcd未授权读配置"]
 description: "中间件未授权渗透时使用。触发: Nacos, XXL-JOB, Doris, etcd, MongoDB。"
 version: 1.0.0
 license: MIT

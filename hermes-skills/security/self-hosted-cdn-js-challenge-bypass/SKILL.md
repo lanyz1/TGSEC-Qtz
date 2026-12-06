@@ -1,5 +1,6 @@
 ---
 name: self-hosted-cdn-js-challenge-bypass
+aliases: ["自建CDN验证过不去", "滑块卡住进不去", "算力验证怎么过", "前端挑战一直转圈"]
 description: Use when a CDN gates you with PoW or slider captcha.
 version: 1.0.0
 license: MIT

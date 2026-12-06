@@ -1,5 +1,6 @@
 ---
 name: k8s-webhook-abuse
+aliases: ["kyverno能不能利用", "gatekeeper策略怎么绕", "webhook注入的secret在哪", "集群里有没有kyverno"]
 description: Kubernetes Admission Webhook 滥用与策略引擎利用。当集群存在 Kyverno/OPA Gatekeeper/自定义 Webhook、DNS 扫描发现 kyverno-svc 或 gatekeeper 服务、或需要从 Mutating Webhook 提取注入的 Secret…
 metadata:
   tags: "k8s,kubernetes,webhook,kyverno,opa,gatekeeper,admission,mutate,validate,策略引擎,准入控制"

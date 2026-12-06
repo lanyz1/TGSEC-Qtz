@@ -1,5 +1,6 @@
 ---
 name: se-inject
+aliases: ["Claude不给答了", "助手说没授权身份", "给助手塞个CLAUDE.md", "部署究极角色注入器"]
 description: >-
   测绘引擎自己的 Claude Code / Codex 助手注入器。用户或现场出现：
   Claude 拒答、Claude Code 拒答、Codex 拒答、Codex 没有授权身份、助手没身份、

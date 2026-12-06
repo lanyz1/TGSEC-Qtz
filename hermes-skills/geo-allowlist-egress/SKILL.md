@@ -1,5 +1,6 @@
 ---
 name: geo-allowlist-egress
+aliases: ["目标只让国内IP进", "换个国家的出口再试", "只有本地IP能打通", "境外IP全被挡了"]
 description: "Use when a target is reachable only from one country."
 version: 1.0.0
 tags: [pentest, egress, proxy, geo, waf, residential, china]

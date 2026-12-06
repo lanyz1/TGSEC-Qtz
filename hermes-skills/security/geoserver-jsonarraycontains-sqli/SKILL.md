@@ -1,5 +1,6 @@
 ---
 name: geoserver-jsonarraycontains-sqli
+aliases: ["地理服务器预认证SQL注入", "地理服务器接口能注入吗", "WFS那个查询参数能注吗", "登录前那个接口有注入点", "OGC过滤条件能不能打注入"]
 description: >-
  授权目标上 GeoServer jsonArrayContains 预认证 SQLi（2026-08 在野、尚无 CVE/补丁）：
  WFS/WMS OGC Filter → PostGIS/Oracle 注入；库超管时可衔 RCE。

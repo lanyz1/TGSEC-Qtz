@@ -1,5 +1,6 @@
 ---
 name: hardcoded-token-cfip-fund
+aliases: ["代码里翻到系统令牌", "伪造CF头直接加款", "直连源站发红包", "token在js里写死了"]
 description: >-
  授权目标上硬编码系统令牌（ARSYSTEMTOKEN/accessToken）+ 直连源站伪造
  CF-Connecting-IP → 调用手动发红包/加款 module 做资金写入。

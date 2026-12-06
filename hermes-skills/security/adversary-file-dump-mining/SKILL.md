@@ -1,5 +1,6 @@
 ---
 name: adversary-file-dump-mining
+aliases: ["拿到对手文件服务器备份", "对面备份包怎么挖", "文件服务器打包下来看啥", "备份包里翻密码"]
 description: "Use when mining a dumped adversary file server."
 version: 1.0.0
 ---

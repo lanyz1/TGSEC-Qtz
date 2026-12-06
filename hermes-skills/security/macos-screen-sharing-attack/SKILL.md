@@ -1,5 +1,6 @@
 ---
 name: macos-screen-sharing-attack
+aliases: ["苹果屏幕共享认证绕过", "5900端口直接连进去", "屏幕共享拿root", "不输密码就连上屏幕"]
 description: >-
   测绘引擎·macOS 屏幕共享(5900/CVE-2026-65400)认证绕过与Mac远控攻击链。
 ---

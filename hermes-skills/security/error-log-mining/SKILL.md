@@ -1,5 +1,6 @@
 ---
 name: error-log-mining
+aliases: ["报错日志里翻密码", "日志里能不能捡到密码", "翻日志找绝对路径", "日志文件里有没有SQL"]
 description: Mine error_log for creds, paths, SQL when leak hunt finds.
 version: 1.1.0
 revision_date: 2026-07-25

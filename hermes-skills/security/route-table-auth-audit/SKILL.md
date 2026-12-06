@@ -1,5 +1,6 @@
 ---
 name: route-table-auth-audit
+aliases: ["路由表里哪些没鉴权", "源码里翻路由配置", "哪个接口忘了加权限", "对着路由挨个看校验"]
 description: "Use when app source is available: audit its route table."
 ---
 

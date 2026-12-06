@@ -1,5 +1,6 @@
 ---
 name: sharepoint-2026-unauth-rce-chain
+aliases: ["不用登录就打进SharePoint", "那条未授权RCE链在哪", "打SharePoint那台机器"]
 description: "Use when 打 SharePoint 未认证 RCE 链。"
 version: 1.0.0
 tags: [sharepoint, sharepoint-server, sharepoint-2016, sharepoint-2019, sharepoint-se, cve-2026-55040, cve-2026-63520, 55040, 63520, jwt, s2s-token, auth-bypass, bdc, business-data-connectivity, unsafe-type-instantiation, objectdataprovider, dotnet, deserialization, trust, ws-federation, machine-key, rce, unauth, preauth, pwn2own, stephen-fewer, rapid7, vulncheck, cisa]

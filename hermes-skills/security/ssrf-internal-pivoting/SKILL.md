@@ -1,5 +1,6 @@
 ---
 name: ssrf-internal-pivoting
+aliases: ["云metadata怎么读", "500说明端口开着吗", "内网扫描是干什么的"]
 description: "echo SSRF内网扫描/服务发现/K8s svc/云metadata枚举/端口状态码判定(500≠closed→DB开放)。含状态码判定法：500=DB/Redis/SSH、400+HTTPS=kubelet、429=限流。"
 version: 1.0.0
 license: MIT

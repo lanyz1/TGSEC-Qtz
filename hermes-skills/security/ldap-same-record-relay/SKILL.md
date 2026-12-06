@@ -1,5 +1,6 @@
 ---
 name: ldap-same-record-relay
+aliases: ["开了签名还能不能中继", "同一条记录怎么relay", "ldap强制签名怎么绕", "ntlm中继打ldap"]
 description: "Use when LDAP signing is enforced - same-record NTLM relay."
 tags: [ldap, signing, relay, ntlm, spnego, rbcd, shadow-credentials, msds-allowedtoactonbehalfofotheridentity, msds-keycredentiallink, ad, domain-escalation, cve-2026-70229, coercion, printerbug, petitpotam]
 ---

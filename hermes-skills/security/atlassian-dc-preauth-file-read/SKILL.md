@@ -1,5 +1,6 @@
 ---
 name: atlassian-dc-preauth-file-read
+aliases: ["双冒号路径穿越读文件", "不用登录读服务器文件", "jira那边能读配置吗", "两个冒号能不能穿过去"]
 description: "Use when 打 Atlassian DC：`::` 路径穿越预认证读文件。"
 ---
 

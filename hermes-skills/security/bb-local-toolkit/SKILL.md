@@ -1,5 +1,6 @@
 ---
 name: bb-local-toolkit
+aliases: ["挖SRC从哪一步开始", "漏洞赏金全流程怎么走", "挖到的洞怎么串起来打", "报告怎么写才不被拒"]
 description: "Use for bug-bounty end-to-end: recon, 30+ hunt classes, chaining, reporting."
 ---
 

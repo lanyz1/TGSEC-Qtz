@@ -1,5 +1,6 @@
 ---
 name: fastadmin-frontend-attack
+aliases: ["fa前台有啥能打", "前台会员接口越权", "index模块有没有注入", "前台下单能改价吗"]
 description: "Use when pentesting a FastAdmin frontend (index module)."
 ---
 

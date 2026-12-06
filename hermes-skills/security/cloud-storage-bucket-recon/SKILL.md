@@ -1,5 +1,6 @@
 ---
 name: cloud-storage-bucket-recon
+aliases: ["OSS桶名泄露了", "S3桶能不能列目录", "对象存储是公开读吗", "桶里能不能直接下载"]
 description: "Use when OSS/S3 bucket names leak. Classify ACL and keys."
 version: 1.0.0
 tags: [oss, s3, aliyun, bucket, recon, sts, cloud-storage, backup-leak]

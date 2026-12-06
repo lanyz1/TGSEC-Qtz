@@ -1,5 +1,6 @@
 ---
 name: cross-attack-chains
+aliases: ["两个漏洞能不能串", "把几个发现拼成一条路", "低危能不能凑成高危"]
 description: Use when two or more verified findings may combine into a higher-impact authorized attack path.
 version: 2.0.0
 license: MIT

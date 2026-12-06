@@ -1,5 +1,6 @@
 ---
 name: hunt-wordpress
+aliases: ["插件漏洞能不能直接打", "xmlrpc还能爆破密码吗", "rest接口把用户名列出来了", "WP后台弱口令能进吗"]
 description: Use when an authorized target exposes WordPress core, plugin, theme, REST, or XML-RPC behavior.
 version: 3.0.0
 license: MIT

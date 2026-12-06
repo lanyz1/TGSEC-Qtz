@@ -1,5 +1,6 @@
 ---
 name: ip-ban-vs-waf-rule
+aliases: ["突然全超时了", "一开始能访问后来403", "是被封还是WAF拦", "扫着扫着就403"]
 description: "Use when a target starts timing out or 403ing."
 version: 1.0.0
 tags: [pentest, egress, waf, ip-ban, proxy, triage]

@@ -1,5 +1,6 @@
 ---
 name: security-report-templates
+aliases: ["报告怎么一键出", "渗透报告自动生成word", "复测报告能自动写吗", "漏洞清单转成报告"]
 description: "生成渗透测试安全报告 — 统一 JSON 数据模型 → Markdown/HTML/Word 三种格式自动出报告。使用场景: 渗透/CTF/红队收尾出报告、SRC 漏洞报告、复测报告。"
 version: 1.0.0
 created_by: agent

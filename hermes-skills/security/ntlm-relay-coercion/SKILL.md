@@ -1,5 +1,6 @@
 ---
 name: ntlm-relay-coercion
+aliases: ["让目标主动来认证我", "中继到ldap直接加权限", "没凭据怎么触发认证", "把机器账号中继进去"]
 description: >-
   测绘引擎·NTLM relay and authentication coercion playbook. Use when capturing and relaying NT
   LM authentication to escalate privileges via SMB, LDAP, HTTP, or MSSQL relay targets, co

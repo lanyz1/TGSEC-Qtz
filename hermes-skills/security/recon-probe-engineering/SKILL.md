@@ -1,5 +1,6 @@
 ---
 name: recon-probe-engineering
+aliases: ["写个脚本先分诊", "怎么判断扫出来是真的", "批量探测脚本怎么写", "对照组怎么加"]
 description: "Use when 写一次性侦察分诊脚本：状态集、基线、对照组、自测。"
 version: 1.0.0
 tags: [recon, triage, probe, scripting, false-positive, state-machine]

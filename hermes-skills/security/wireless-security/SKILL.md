@@ -1,5 +1,6 @@
 ---
 name: wireless-security
+aliases: ["无线整块怎么测", "nfc门禁卡能复制吗", "无人机图传能截吗", "软件无线电怎么上手", "无线键鼠能监听吗"]
 description: >-
   测绘引擎·无线安全测试全栈：WiFi安全(WPA2/WPA3/PMKID/WPS)/蓝牙安全(BLE/Classic)/ZigBee/Z-Wave/NFC/RFID/无线键盘鼠
   标/2026最新无线攻击/5G安全/卫星通信/无人机安全/软件定义无线电

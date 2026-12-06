@@ -1,5 +1,6 @@
 ---
 name: kyc-upload-beacon
+aliases: ["身份证照片原文件存着", "证件上传能换成别的文件吗", "KYC上传没做校验", "传上去的证件能直接访问"]
 description: Use when a KYC/ID image field is stored verbatim.
 ---
 

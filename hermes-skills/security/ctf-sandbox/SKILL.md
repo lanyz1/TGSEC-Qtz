@@ -1,5 +1,6 @@
 ---
 name: ctf-sandbox
+aliases: ["这题该走哪条路", "AWD比赛怎么打", "多层编码先解哪层"]
 description: >-
   CTF / AWD / 靶场总路由。用户说 CTF、AWD、比赛题、靶场、
   highlight_file、多层编码、crypto_decode 时使用。

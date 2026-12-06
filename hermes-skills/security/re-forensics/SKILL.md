@@ -1,5 +1,6 @@
 ---
 name: re-forensics
+aliases: ["内存dump怎么分析", "这样本什么来路", "上VirusTotal查一下", "这波攻击是谁干的"]
 type: gateway
 description: >
   内存取证/威胁情报网关。编排：转储来源 → 内存取证 → 线索提取 → 情报关联。

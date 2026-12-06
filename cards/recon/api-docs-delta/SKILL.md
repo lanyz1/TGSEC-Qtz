@@ -1,5 +1,6 @@
 ---
 name: api-docs-delta
+aliases: ["swagger页面能打开吗", "doc.html接口清单拉全", "前端bundle里接口挖不全", "knife4j分组挨个翻", "网关那种gtw路径对不对"]
 description: >-
   指纹出现 swagger / knife4j / doc.html / springdoc / graphiql 时的接口面测绘工序。
   触发：只从前端 bundle 挖到几十条接口、网关 /gtw/<svc>/ 形态、一整族端点打不动要确认入口是不是

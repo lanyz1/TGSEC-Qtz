@@ -1,5 +1,6 @@
 ---
 name: re-lldb
+aliases: ["lldb怎么attach进程", "苹果上怎么调试app", "imagelist看不到模块", "断点断不下来怎么办", "调试macOSiOSattach"]
 description: >
   lldb 调试（macOS/iOS）：attach、expr、image。
   触发词：lldb、macOS调试、iOS调试

@@ -1,5 +1,6 @@
 ---
 name: cloud-k8s
+aliases: ["etcd2379能连吗", "这个pod能不能逃出去", "拿到SAtoken怎么用", "kubectl有权限能干啥"]
 category: cloud-infrastructure
 priority: P1
 description: >-

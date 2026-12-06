@@ -1,5 +1,6 @@
 ---
 name: deser-miss-pack-2026
+aliases: ["反序列化链怎么打", "PHP反序列化pop链", "Java反序列化怎么打", "NET反序列化怎么打", "有pop链没利用点"]
 description: "Use when 打反序列化链（PHP/Java/.NET）。"
 version: 1.0.0
 tags: [deser-miss-pack, cve, poc, 2026, cve-2026-23869, cve-2026-27172, cve-2026-78006, nextjs, camel, consul, consulregistry, generic]

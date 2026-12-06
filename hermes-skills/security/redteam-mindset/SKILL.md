@@ -1,5 +1,6 @@
 ---
 name: redteam-mindset
+aliases: ["打点老是漏东西", "思路是不是太保守", "红队该有的心态", "别老想着稳怎么打"]
 description: Red-team operator discipline — the mindset corrections that separate offensive testing from defensive WAPT. Built from authorized red-team work where conservative defaults caused multiple findings to be missed and one to be incorrectly retracted. Use at the START of any red-team engagement and again whenever feeling stuck or considering "stopping" on a defended target. The single most important skill to load when scope is "external red team" not "bug bounty / WAPT".
 version: 1.1.0
 revision_date: 2026-07-25

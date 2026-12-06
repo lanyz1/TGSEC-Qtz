@@ -1,5 +1,6 @@
 ---
 name: java-jar-protection-bypass
+aliases: ["加密的jar怎么解", "jar加了壳怎么脱", "双agentdump怎么搞", "反编译出来全是乱码"]
 description: Use when ClassFinal 加密 jar 解密(双 agent dump).
 version: 1.0.0
 license: MIT

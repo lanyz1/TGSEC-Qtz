@@ -1,5 +1,6 @@
 ---
 name: import-plugin-abuse
+aliases: ["导入插件能不能打", "搬家工具伪造上游", "采集插件同步口子", "伪上游拿到写权限"]
 description: Use when 目标带导入/搬家/采集/同步类插件：伪上游复刻整链拿写入原语。
 ---
 

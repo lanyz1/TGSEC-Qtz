@@ -1,5 +1,6 @@
 ---
 name: unifi-os-unauth-rce-2026
+aliases: ["网络控制器没登录就能拿shell", "那台网关管理页没认证能执行命令", "无线控制器面板未授权打点", "管理口默认口令进不去还能打吗"]
 description: "Use when 目标跑 UniFi OS（10.0 未认证 RCE 在野）。"
 version: 1.0.0
 tags: [unifi, ubiquiti, unifi-os, unifi-os-server, cve-2026-34910, cve-2026-34909, cve-2026-34908, 34910, 34909, unauth, rce, command-injection, path-traversal, file-read, nginx, auth-gateway, raw-uri, normalized-uri, percent-encoding, cisa-kev, mirai, azsxd, 8443, pkg-name]

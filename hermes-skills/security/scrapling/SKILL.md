@@ -1,5 +1,6 @@
 ---
 name: scrapling
+aliases: ["被Cloudflare盾挡住了", "抓页面过不了反爬", "全站路由怎么爬", "要抓JS渲染的页面"]
 description: >-
  Scrapling 高效爬虫框架集成（授权范围内）：反爬绕过（Cloudflare Turnstile）、
  JS渲染、并发Spider、MCP直接抓页、全站路由发现、XHR捕获、会话管理。

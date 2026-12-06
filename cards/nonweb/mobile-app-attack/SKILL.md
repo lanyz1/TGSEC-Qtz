@@ -1,5 +1,6 @@
 ---
 name: mobile-app-attack
+aliases: ["包被加固了怎么脱", "Burp里全是握手失败", "要过证书固定怎么搞", "重打包过签怎么搞"]
 description: >-
   手上是 APK/IPA/小程序包、要动客户端运行时时加载。触发：包被加固（libjiagu/libSecShell/libDexHelper）、
   Burp 里全是 `TLS handshake failed` 或 App 直接断网、要过证书固定、`frida-server` 推上去没反应、

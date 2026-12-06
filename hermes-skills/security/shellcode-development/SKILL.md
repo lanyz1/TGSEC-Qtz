@@ -1,5 +1,6 @@
 ---
 name: shellcode-development
+aliases: ["自己写一段shellcode", "PEBwalk怎么找API", "把exe转成shellcode", "反弹shell汇编怎么写", "Donut转换老报错"]
 description: |
   Shellcode 开发全流程：PIC 技术、PEB Walk、API 哈希解析、加载器架构、
   PE-to-Shellcode 转换、注入技术、编码/加密、跨平台（x64/ARM64/macOS）。

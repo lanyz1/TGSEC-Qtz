@@ -1,5 +1,6 @@
 ---
 name: icecoder-unauth-rce
+aliases: ["在线IDE终端没密码能执行", "浏览器编辑器能直接打命令", "lib下那个xhr能执行命令", "在线IDE未授权命令执行"]
 description: >-
  授权目标上 ICEcoder（浏览器 IDE）CVE-2026-63722：lib/terminal-xhr.php
  未授权命令执行面。用户提到 ICEcoder、terminal-xhr.php、CVE-2026-63722、

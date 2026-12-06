@@ -1,5 +1,6 @@
 ---
 name: vm-and-bytecode-reverse
+aliases: ["题里是自定义虚拟机", "看不懂的字节码怎么逆", "迷宫题跑不出正确路径", "分发器循环绕不出来"]
 description: >-
   测绘引擎·Custom VM and bytecode reverse engineering playbook. Use when CTF challenges or pro
   tected software implement custom virtual machines with proprietary bytecode, dispatcher 

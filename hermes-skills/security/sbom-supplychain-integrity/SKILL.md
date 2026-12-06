@@ -1,5 +1,6 @@
 ---
 name: sbom-supplychain-integrity
+aliases: ["组件清单里查依赖", "签名验一下是不是官方包", "依赖混淆怎么打", "构建产物完整性怎么核"]
 description: "Use when 供应链/SBOM面:Syft、cosign签名、SLSA、CI依赖混淆。"
 ---
 

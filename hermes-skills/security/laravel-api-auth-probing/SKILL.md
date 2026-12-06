@@ -1,5 +1,6 @@
 ---
 name: laravel-api-auth-probing
+aliases: ["带上ajax头才回json", "接口一直跳登录页咋办", "接口405是不是能换方法", "bearer令牌怎么验的"]
 description: "Laravel API 认证探测: AJAX头揭JSON错误, Bearer分析, 405路由枚举."
 version: 1.0.0
 license: MIT

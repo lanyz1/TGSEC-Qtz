@@ -1,5 +1,6 @@
 ---
 name: php-filesystem-audit
+aliases: ["chmod权限能不能改", "软链接能不能指到敏感目录", "删文件的接口能穿目录吗", "mkdir路径能穿越吗", "touch出来的文件在哪"]
 description: PHP 文件系统操作审计工具。聚焦 mkdir/chmod/chown/unlink/rmdir/link/symlink/readlink/touch/权限与 TOCTOU 等操作的安全风险，为路径校验绕过与写入链利用提供“可利用性增强证据”（不替代 FILE/UPLOAD/WRITE 等 sink 子审计）。
 ---
 

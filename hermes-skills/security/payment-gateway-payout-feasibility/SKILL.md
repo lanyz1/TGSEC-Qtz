@@ -1,5 +1,6 @@
 ---
 name: payment-gateway-payout-feasibility
+aliases: ["这把密钥能出款吗", "商户余额能不能查", "该密钥能不能打钱", "不敢真出款怎么验证"]
 description: 验证支付网关密钥能否出款/查商户余额。三重屏障模型，读探测不真实出款。
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: tim-overlay-wallet-ops
+aliases: ["TIM余额接口怎么调", "群钱包那层怎么加钱", "openGroup余额能改吗", "exchangeBalance返回啥"]
 description: "Use for TIM binfo, exchangeBalance, openGroup money layer."
 version: 1.0.0
 tags: [pentest, tim, binfo, wallet, openGroup, exchange, c2c-order, im-overlay]

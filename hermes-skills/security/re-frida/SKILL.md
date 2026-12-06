@@ -1,5 +1,6 @@
 ---
 name: re-frida
+aliases: ["frida连不上进程", "spawn模式起不来", "插桩hook一个函数", "手机上怎么挂frida"]
 description: >
   Frida 动态插桩（桌面+移动统一）。
   触发词：frida、hook、插桩、绕过、spawn

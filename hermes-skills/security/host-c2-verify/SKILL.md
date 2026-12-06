@@ -1,5 +1,6 @@
 ---
 name: host-c2-verify
+aliases: ["Sliver上线了没", "马儿回连没反应", "监听开了收不到会话", "C2会话验证一下"]
 description: >-
  授权主机 C2（默认 Sliver，也可用 Havoc/其它）落地、回连、会话验证。
  免杀/特征清理先 edr-bypass-re + sig_cleanup_scan，再本卡记 av_action。

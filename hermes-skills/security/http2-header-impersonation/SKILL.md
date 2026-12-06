@@ -1,5 +1,6 @@
 ---
 name: http2-header-impersonation
+aliases: ["伪装浏览器指纹", "头顺序改成浏览器那样", "假SETTINGS帧能不能过", "改成正常浏览器发的包"]
 description: Spoof HTTP/2 SETTINGS frames and pseudo-header order per browser profile.
 version: 1.1.0
 revision_date: 2026-07-25

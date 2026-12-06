@@ -1,5 +1,6 @@
 ---
 name: cargo-fuzz
+aliases: ["Rust项目怎么跑fuzz", "Rust代码挖崩溃点", "给Rust库做模糊测试"]
 description: >-
  测绘引擎·cargo-fuzz is the de facto fuzzing tool for Rust projects using Cargo. Use for
  fuzzing Rust code with libFuzzer backend. --- # cargo-fuzz cargo-fuzz is the de facto

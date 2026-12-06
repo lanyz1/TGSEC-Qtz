@@ -1,5 +1,6 @@
 ---
 name: userdata-grab
+aliases: ["把用户表全拖下来", "全量用户数据怎么拿", "整库用户名单搞一份"]
 description: "拖库全量用户数据获取5梯队决策树。触发: 拖库, dump users, 全量用户数据。"
 tags: [别抽样, 全量拖库, 要全部, dump所有]
 ---

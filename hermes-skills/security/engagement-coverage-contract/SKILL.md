@@ -1,5 +1,6 @@
 ---
 name: engagement-coverage-contract
+aliases: ["怎么算打到极致了", "漏了哪些面怎么查", "每一步的验收标准是啥", "作业覆盖度怎么核对"]
 description: "一次完整作业的覆盖合同：每个攻击面的「打到什么程度算完」的可验证判据 + 主卡索引 + 交付证据形态。Trigger: 作业流程, 覆盖度, 做到极致, 验收, 穷尽, checklist, 每一步, 漏了什么, 流程."
 version: 1.0.0
 tags: [作业流程, 覆盖合同, 验收判据, 穷尽标准, checklist, coverage, engagement, 攻击面矩阵, 交付形态, 数据组合, 确认与疑似, 组合链]

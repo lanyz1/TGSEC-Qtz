@@ -1,5 +1,6 @@
 ---
 name: stealth-browser-launch
+aliases: ["起个不暴露的浏览器", "指纹被识别了怎么办", "爬虫老被拦换个浏览器", "怎么改浏览器指纹", "无头浏览器被检测到"]
 description: Launch stealth Chromium with C++ fingerprint patches for anti-bot bypass.
 version: 1.1.0
 revision_date: 2026-07-25

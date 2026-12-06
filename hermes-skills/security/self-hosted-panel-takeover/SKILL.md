@@ -1,5 +1,6 @@
 ---
 name: self-hosted-panel-takeover
+aliases: ["面板adminadmin进不去", "1Panel忘了密码", "自建运维面板拿下"]
 description: "Use when a CF/WAF front hides self-hosted panels. NginxWebUI 8000 默认口令 admin/admin→证书私钥/改配置重载；1Panel/自建运维面板忘了密码进不去。"
 version: 1.0.0
 tags: [pentest, redteam, cloudflare, origin-ip, lfi, ssrf, oss-audit, default-creds, nginxwebui, 8000, 面板, 自建面板, 自建, 密码忘了, 忘了密码, 默认口令, 证书私钥]

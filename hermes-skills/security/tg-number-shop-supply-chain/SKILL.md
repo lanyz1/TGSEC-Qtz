@@ -1,5 +1,6 @@
 ---
 name: tg-number-shop-supply-chain
+aliases: ["号商上游怎么打", "接码平台供应链", "云控面板是谁做的", "号铺的供货商能拿下吗"]
 description: Use when 打 TG 号商/号铺/接码/云控面板供应链。
 ---
 

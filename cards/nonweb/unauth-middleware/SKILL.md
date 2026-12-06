@@ -1,5 +1,6 @@
 ---
 name: unauth-middleware
+aliases: ["6379能连进去吗", "redis没密码能写吗", "docker2375能起容器吗", "中间件裸奔能读到啥", "es9200直接能查"]
 description: >-
   中间件端口裸奔、不确定"能读"还是"能打"时用。触发：6379/27017/9200/11211/2375/2376/61616/5672/15672/9000/8080 开放；
   `curl` 回 `PONG`、`MongoDB`、`You Know, for Search`、`text/plain` 状态页；Docker API 回 404 但 `/version` 有 JSON。

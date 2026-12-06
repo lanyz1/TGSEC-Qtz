@@ -1,5 +1,6 @@
 ---
 name: concourse-tactics
+aliases: ["concourse那套流水线", "CI里翻到fly凭据", "pipeline里能不能挖密码", "拿到CI的token能干啥"]
 description: Concourse CI 渗透测试与利用。当发现目标运行 Concourse CI 实例、获取 Fly CLI 凭据或 API Token、需要从 Concourse Pipeline…
 metadata:
   tags: "concourse,ci-cd,fly-cli,pipeline,worker,task,resource,build,容器逃逸,凭据窃取"

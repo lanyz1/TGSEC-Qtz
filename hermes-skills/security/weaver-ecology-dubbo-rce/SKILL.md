@@ -1,5 +1,6 @@
 ---
 name: weaver-ecology-dubbo-rce
+aliases: ["泛微OA的dubbo口能打吗", "泛微debug接口没鉴权", "泛微不用登录能执行命令吗", "dubbo调试口直接打命令"]
 description: "Use when 打泛微 E-cology：dubboApi debug 未授权 RCE。"
 ---
 

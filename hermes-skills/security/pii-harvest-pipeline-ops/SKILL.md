@@ -1,5 +1,6 @@
 ---
 name: pii-harvest-pipeline-ops
+aliases: ["拖库脚本老超时", "token复用被踢了", "分片跑数据不全", "拖完要删敏感字段"]
 description: "Use when 拖库/收割流水线的工程坑：token复用/超时重试/分片部署/删除PII."
 version: 0.1.0
 tags: [pii, harvest, bfs, delivery-hygiene, fleet, token-reuse]

@@ -1,5 +1,6 @@
 ---
 name: oob-beacon-collector
+aliases: ["有没有平台能看回连", "盲打怎么确认打中了", "浏览器外带的数据在哪收", "回连记录去哪看"]
 description: Use when you need OOB callbacks from a browser.
 ---
 

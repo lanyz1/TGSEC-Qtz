@@ -1,5 +1,6 @@
 ---
 name: whitelabel-console-offline-pivot
+aliases: ["后台进不去怎么办", "会员端写接口打后台", "审核队列存XSS", "资金盘后台绕过去"]
 description: "白标/资金盘后台进不去时:会员端写面+审核队列XSS/信标横向取数。"
 version: 1.0.0
 license: MIT

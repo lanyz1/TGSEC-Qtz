@@ -1,5 +1,6 @@
 ---
 name: privilege-escalation-web
+aliases: ["普通用户能不能进后台", "注册完能不能改角色", "改个role参数变管理员", "cookie改成管理员试试", "越权调后台接口"]
 description: "Web 应用层权限提升。当 Web 应用存在用户注册/登录、角色权限管理、API 参数传输用户身份信息时使用。覆盖 Mass Assignment（批量赋值）攻击、角色/权限字段注入、HTTP 方法/Header 绕过、Cookie/Session 篡改。注册后立即检查普通用户能否越权访问管理员功能——这是第一优先级"
 metadata:
   tags: "privilege_escalation,mass_assignment,authorization,role-tampering,default_credentials,权限提升,越权,批量赋值,RBAC,admin bypass,角色,权限绕过"

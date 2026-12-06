@@ -1,5 +1,6 @@
 ---
 name: totp-admin-login
+aliases: ["管理员登录卡在动态码", "六位动态码过不去", "后台二次验证挡路了"]
 description: Use when an admin login is gated by TOTP/Google Auth.
 ---
 

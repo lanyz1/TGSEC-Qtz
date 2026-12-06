@@ -1,5 +1,6 @@
 ---
 name: php-var-destroy-uaf-rce
+aliases: ["serialize也能打通", "变量销毁时重入打UAF", "最新PHP反序列化还能打吗", "PHP8.2序列化打通"]
 description: Use when PHP 8.1–8.5.12 unserialize/serialize is a sink — var_destroy re-entry UAF → RCE (php2shell zeros).
 ---
 

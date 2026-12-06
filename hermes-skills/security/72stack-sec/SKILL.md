@@ -1,5 +1,6 @@
 ---
 name: 72stack-sec
+aliases: ["SRC挖洞流程怎么走", "众测从哪一步开始", "WAF绕过payload有现成吗"]
 description: >-
   实战 SRC / 众测 / Bug bounty 漏洞挖掘工作流（已集成测绘引擎约定）。
   包含：5 阶段方法论（scope-gate → intake → recon → enum → hunt → report）、

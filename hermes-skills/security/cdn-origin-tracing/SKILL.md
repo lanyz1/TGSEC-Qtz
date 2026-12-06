@@ -1,5 +1,6 @@
 ---
 name: cdn-origin-tracing
+aliases: ["CDN后面的真实IP怎么挖", "绕CDN找源站地址", "WAF后面源站IP怎么定", "怎么摸出站点源站"]
 description: "Use for CDN/WAF origin IP tracing."
 version: 0.1.0
 author: 思念 (狗盾思念), Hermes Agent

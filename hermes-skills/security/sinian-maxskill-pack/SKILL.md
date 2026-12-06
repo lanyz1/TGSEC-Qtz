@@ -1,5 +1,6 @@
 ---
 name: sinian-maxskill-pack
+aliases: ["思念那138张卡在哪", "技能包138张怎么排", "思念全套卡清单"]
 description: Use when 查思念maxskill整包(138卡)导航与吸收清单。
 ---
 

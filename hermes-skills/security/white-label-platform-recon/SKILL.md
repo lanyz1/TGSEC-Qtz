@@ -1,5 +1,6 @@
 ---
 name: white-label-platform-recon
+aliases: ["白标平台先摸什么", "会员列表能翻页拉吗", "登录状态怎么判断", "团队数据怎么批量导"]
 description: "Use when reconing a white-label/SaaS platform and its panel. Member/team data harvest (paged envelopes, 4-state login oracle, rate-limit classification, join-gate auto-approve, per-community gap reconciliation): `references/member-api-harvest-discipline.md`."
 tags: [白标, 包网, 盘口, 后台入口, 白标后台, 包网后台, 平台侦察, 租户枚举]
 

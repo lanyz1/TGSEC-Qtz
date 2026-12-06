@@ -1,5 +1,6 @@
 ---
 name: yootheme-pro-image-handler-rce
+aliases: ["YOOtheme图片处理器能RCE", "签名图片接口未授权打", "Joomla模板那个图片处理"]
 description: "Use when 打 YOOtheme Pro：签名图片处理器未授权 RCE。"
 ---
 

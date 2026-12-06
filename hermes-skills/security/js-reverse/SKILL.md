@@ -1,5 +1,6 @@
 ---
 name: js-reverse
+aliases: ["前端签名怎么逆向", "加密模块怎么扣出来", "sourcemap能还原吗", "sign参数怎么算出来的"]
 description: >-
   测绘引擎前端 JS 逆向。签名链路、SourceMap、webpack 加密模块、JSVMP/WASM/Worker。
   盘口 webpackChunk / js-websocket / 国密走 spa-protocol-reverse。

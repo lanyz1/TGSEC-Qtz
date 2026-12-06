@@ -1,5 +1,6 @@
 ---
 name: object-storage-exposure
+aliases: ["js里翻到bucket地址", "配置文件里写了存储桶", "前端源码里带密钥", "桶名泄露了能干嘛"]
 description: "Use when a bucket/blob store is found in config or JS."
 version: 1.0.0
 tags: [pentest, recon, cloud, s3, oss, cos, gcs, bucket, exfiltration, data-mining, pii]

@@ -1,5 +1,6 @@
 ---
 name: org-tree-member-harvest
+aliases: ["多级代理树怎么把人全拉下来", "团队架构能不能整个导出来", "代理下面的人怎么一层层扒"]
 description: "Use when a target has a multi-level agent/team tree."
 version: 0.1.0
 tags: [mlm, team-tree, agent-tree, member-harvest, subordinate-api, bcrypt, lockout, fund-scam, distributor]

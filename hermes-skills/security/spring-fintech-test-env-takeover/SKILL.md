@@ -1,5 +1,6 @@
 ---
 name: spring-fintech-test-env-takeover
+aliases: ["测试环境怎么混进去", "调试登录接口绑会话", "联合登录伪造cookie", "随便冒充一个用户"]
 description: >-
   Spring Boot 金融科技测试环境接管链：Swagger WAF绕过 → 调试登录端点Session绑定 →
   联合登录Cookie伪造 → 任意用户冒充。触发词: Spring Boot 测试环境、testLogin、

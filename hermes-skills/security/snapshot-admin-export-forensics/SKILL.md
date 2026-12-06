@@ -1,5 +1,6 @@
 ---
 name: snapshot-admin-export-forensics
+aliases: ["后台是快照实例怎么导数据", "克隆后台能导出用户吗", "快照环境里的后台怎么拿数据"]
 description: "Use when admin access is a snapshot/clone instance."
 version: 1.0.0
 tags: [admin-export, snapshot, clone, laravel, kyc-mapping, master-table, cn-platform]

@@ -1,5 +1,6 @@
 ---
 name: new-postures-2026-q3
+aliases: ["最新在野利用有哪些", "三季度都有什么新招", "鉴权绕过的最新CVE"]
 description: >-
   测绘引擎·2026 Q3新姿势速查：支付回调绕过/Fastify-Traefik鉴权绕过/越权新CVE/KEV在野利用。
 ---

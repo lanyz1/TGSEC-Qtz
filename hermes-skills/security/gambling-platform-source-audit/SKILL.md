@@ -1,5 +1,6 @@
 ---
 name: gambling-platform-source-audit
+aliases: ["博彩源码哪里能捞钱", "盘口源码审资金流", "提现逻辑有没有洞", "充值回调能改金额吗"]
 description: >-
   测绘引擎·Audit gambling/博彩 source for monetizable money-flow vulns.
 owned: true

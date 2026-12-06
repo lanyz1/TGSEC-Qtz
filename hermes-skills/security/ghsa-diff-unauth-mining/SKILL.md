@@ -1,5 +1,6 @@
 ---
 name: ghsa-diff-unauth-mining
+aliases: ["拿官方advisory差分找洞", "已知版本挖没修的洞", "对着补丁看哪里没打", "上游公告比对挖未授权"]
 description: Use when 已知产品版本要挖未修补漏洞. 上游advisory差分+实证.
 ---
 

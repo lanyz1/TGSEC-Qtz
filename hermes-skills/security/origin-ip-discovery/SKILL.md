@@ -1,5 +1,6 @@
 ---
 name: origin-ip-discovery
+aliases: ["真实IP怎么找出来", "CDN后面的源站怎么挖", "favicon哈希能不能对出源站", "查历史DNS和证书找源站"]
 description: Discover origin IPs behind CDN/WAF via favicon hash, DNS history, and SSL certs.
 version: 1.1.0
 revision_date: 2026-07-25

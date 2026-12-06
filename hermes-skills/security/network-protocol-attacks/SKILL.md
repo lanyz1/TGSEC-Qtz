@@ -1,5 +1,6 @@
 ---
 name: network-protocol-attacks
+aliases: ["LLMNR骗哈希怎么弄", "WPAD劫持能拿到什么", "VLAN跳过去怎么搞", "二层欺骗能干啥"]
 description: >-
   测绘引擎·Network protocol attack playbook. Use when exploiting layer 2/3 protocols including
    ARP spoofing, LLMNR/NBT-NS/mDNS poisoning, WPAD abuse, DHCPv6 attacks, VLAN hopping, ST

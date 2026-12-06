@@ -1,5 +1,6 @@
 ---
 name: phishing-simulation
+aliases: ["内部钓鱼演练怎么做", "发一批测试钓鱼邮件", "看看哪些人点了链接", "钓鱼演练的打开率怎么统计"]
 description: 🎣 钓鱼邮件模拟 (Phishing Simulation)
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: mrbs-ssrf
+aliases: ["会议室预订系统能打外连", "会议室预订接口请求外部", "会议室系统打元数据"]
 description: >-
  授权目标上 Meeting Room Booking System（MRBS）SSRF 作业：CVE-2026-46382。
  用户提到 MRBS、Meeting Room Booking、CVE-2026-46382、会议室预订 SSRF 时使用。

@@ -1,5 +1,6 @@
 ---
 name: app-distribution-backend-pivot
+aliases: ["下载页二维码后面是后台", "app下载页漏出后台地址", "扫码跳的那个接口能打"]
 description: Use when an app download/QR layer leaks its backend.
 version: 1.0.0
 ---

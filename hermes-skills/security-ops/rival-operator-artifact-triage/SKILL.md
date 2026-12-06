@@ -1,5 +1,6 @@
 ---
 name: rival-operator-artifact-triage
+aliases: ["资产已经被别人拿下了", "撞上别人的马", "目标被同行先登了", "判断是不是同行的后门"]
 description: "Use when a target asset is already owned by another actor."
 version: 1.0.0
 tags: [pentest, attribution, defacement, s3, oss, artex, rival-operator]

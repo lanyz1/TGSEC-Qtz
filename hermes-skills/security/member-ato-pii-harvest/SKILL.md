@@ -1,5 +1,6 @@
 ---
 name: member-ato-pii-harvest
+aliases: ["有手机号想批量登会员", "打码手机号能不能撞开", "手机号撞会员密码", "登进去把档案全拉下来"]
 description: "Use when 有手机号清单或打码手机要批量接管会员账号并拉全量档案（弱口令 ATO）。"
 version: 1.0.0
 tags: [ato, weak-password, pii, member-app, ddddocr, tor-fleet, fund-scam, delivery]

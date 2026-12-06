@@ -1,5 +1,6 @@
 ---
 name: app-layer-ip-gate-bypass
+aliases: ["提示地区不支持怎么绕", "XFF改一下能不能过", "返回业务码说ip不对", "只有国内ip能用怎么绕"]
 description: "Use when a CN API rejects with a business geo-code."
 version: 1.0.0
 tags: [xff, geo-block, ip-gate, signed-session, cn-platform, business-code]

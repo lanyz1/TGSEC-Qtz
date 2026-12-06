@@ -1,5 +1,6 @@
 ﻿---
 name: password-reset-ato
+aliases: ["找回密码能不能劫持", "重置链接的token能不能猜", "Host头投毒改重置链接", "忘记密码那里打进去"]
 description: >-
   找回密码流程的接管工序。触发：站点有「忘记密码/重置密码/找回账号」入口、
   重置链接形如 ?token=xxx、或要判重置 token 会不会被别人用。

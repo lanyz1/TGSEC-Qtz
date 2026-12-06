@@ -1,5 +1,6 @@
 ---
 name: openam-jato-deser-rce
+aliases: ["openam反序列化怎么打", "jato不登录能打吗", "单点登录那套能rce吗"]
 description: "Use when 打 OpenAM：JATO 反序列化预认证 RCE。"
 ---
 

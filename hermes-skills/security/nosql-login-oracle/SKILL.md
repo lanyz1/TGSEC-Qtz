@@ -1,5 +1,6 @@
 ---
 name: nosql-login-oracle
+aliases: ["mongo登录口类型冲突判断", "bcrypt登录能绕吗", "用户名存不存在怎么试", "灰产建站那套能横向吗"]
 description: Mongoose+bcrypt 登录口的类型冲突 oracle 与灰产建站工厂横向打法。
 ---
 

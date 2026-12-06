@@ -1,5 +1,6 @@
 ---
 name: cdk-escape
+aliases: ["进容器了怎么逃出去", "拿到容器shell下一步", "docker里能提权到宿主机吗", "Pod逃逸怎么试"]
 description: 使用 CDK 进行容器环境渗透和逃逸。当已进入容器环境（Docker/K8s Pod）需要评估逃逸可能性、利用容器漏洞、或进行容器内信息收集时使用。CDK 集成了容器环境评估、多种逃逸技术（privileged/mount/cgroup/lxcfs/runc/内核漏洞）、容器内横向移动。拿到容器 shell 后第一步就应该运行 CDK…
 metadata:
   tags: "cdk,container,docker,kubernetes,k8s,escape,逃逸,容器,privileged,cgroup,runc,pod"

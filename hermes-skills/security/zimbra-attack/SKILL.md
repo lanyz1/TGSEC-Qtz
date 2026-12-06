@@ -1,5 +1,6 @@
 ---
 name: zimbra-attack
+aliases: ["邮箱系统能枚举用户吗", "zimbrasoap枚举账号", "zimbraattack怎么打"]
 description: Zimbra SOAP user enum, CVE-2022-37042, SSRF when webmail.
 version: 1.1.0
 revision_date: 2026-07-25

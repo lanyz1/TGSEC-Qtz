@@ -1,5 +1,6 @@
 ---
 name: ai-data-security
+aliases: ["把他的系统提示词套出来", "训练数据能不能拖出来", "问他是不是在训练集里", "知识库被投毒了怎么查"]
 description: |
   AI 系统数据安全测试方法论。当需要评估 LLM/AI 系统的数据泄露风险、训练数据安全、
   或 RAG/向量库数据完整性时触发。覆盖: System Prompt 泄露(元 Prompt/角色扮演/关键字定位)、

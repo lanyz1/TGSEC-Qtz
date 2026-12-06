@@ -1,5 +1,6 @@
 ---
 name: proxied-dir-bruteforce
+aliases: ["目录爆破挂代理跑", "扫目录IP被封了换出口", "用socks代理扫目录"]
 description: "Use when dir brute force needs rotating SOCKS exits."
 version: 1.0.0
 tags: [pentest, dirbrute, socks, tor, recon, coverage]

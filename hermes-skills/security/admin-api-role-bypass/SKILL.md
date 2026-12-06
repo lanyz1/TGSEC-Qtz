@@ -1,5 +1,6 @@
 ---
 name: admin-api-role-bypass
+aliases: ["成员token能调管理接口吗", "管理API只认登录不认角色", "普通账号打后台接口通了"]
 description: Use when an admin API accepts any member token.
 ---
 

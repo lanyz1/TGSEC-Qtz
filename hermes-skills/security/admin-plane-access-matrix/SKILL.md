@@ -1,5 +1,6 @@
 ---
 name: admin-plane-access-matrix
+aliases: ["后台能不能进列个表", "管理面访问给个真假表", "每个后台能不能进打勾", "后台可达性一张表", "哪些后台能进列清楚"]
 description: Use when 用户要管理面访问确认/后台能不能进。只交 true/false 表。
 version: 1.0.0
 license: MIT

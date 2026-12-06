@@ -1,5 +1,6 @@
 ---
 name: supply-chain-risk-auditor
+aliases: ["帮我审一下依赖有没有雷", "锁文件里有没有后门包", "这个包发布者是不是同一个人", "装包的时候会跑脚本吗", "上游项目是不是没人维护了"]
 description: >-
  测绘引擎·Audits a project's dependencies for supply-chain risk: version-matched advisories
  for direct dependencies and the full lockfile tree, abandoned or archived upstreams, npm

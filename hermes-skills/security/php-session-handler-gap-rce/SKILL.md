@@ -1,5 +1,6 @@
 ---
 name: php-session-handler-gap-rce
+aliases: ["不同目录session反序列化", "改个目录就触发反序列化", "session处理器配置不一样", "没登录也能打反序列化"]
 description: "Use when PHP session serialize_handler differs per-dir/vhost - unauth object injection to RCE."
 ---
 

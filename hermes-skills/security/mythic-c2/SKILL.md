@@ -1,5 +1,6 @@
 ---
 name: mythic-c2
+aliases: ["c2服务端怎么装起来", "agent死活上不了线", "dns上线怎么配", "换个通信方式还能连吗"]
 description: Mythic C2 操作方法论。当需要部署 Mythic、选择 Mythic Agent、安装 C2 Profile、配置 HTTP/DNS/WebSocket/SMB/TCP 通信、生成…
 metadata:
   tags: "mythic,c2,command and control,agent,profile,http,dns,websocket,smb,tcp,red team,红队,c2框架"

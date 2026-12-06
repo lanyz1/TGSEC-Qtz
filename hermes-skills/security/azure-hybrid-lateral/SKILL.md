@@ -1,5 +1,6 @@
 ---
 name: azure-hybrid-lateral
+aliases: ["云上拿到权限怎么打回本地域", "同步账号能一路打到域控吗", "PRT票据怎么拿来用", "混合加入的机器怎么横移"]
 description: Azure Cloud 到本地 AD 的横向移动方法论。当已获取 Azure/Entra ID 权限并需要穿越到本地 Active Directory 环境、发现目标使用 Azure AD Connect/Cloud Sync/PTA/Federation 等混合身份架构、或需要利用 PRT/Certificate/Cookie 等凭据进行…
 metadata:
   tags: "azure,hybrid,lateral-movement,prt,pass-the-certificate,pass-the-cookie,cloud-kerberos-trust,azure-ad-connect,pta,federation,seamless-sso,横向移动,Cloud到OnPrem,混合身份"

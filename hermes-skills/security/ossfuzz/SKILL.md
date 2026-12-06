@@ -1,5 +1,6 @@
 ---
 name: ossfuzz
+aliases: ["想给项目接持续fuzz", "免费fuzz平台怎么用", "谷歌那个免费fuzz怎么接", "怎么把项目报进去fuzz"]
 description: >-
  测绘引擎·OSS-Fuzz provides free continuous fuzzing for open source projects. Use when
  setting up continuous fuzzing infrastructure or enrolling projects. --- # OSS-Fuzz

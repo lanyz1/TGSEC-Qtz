@@ -1,5 +1,6 @@
 ---
 name: macos-process-injection
+aliases: ["往Mac进程里注入代码", "dylib劫持能不能用", "环境变量注入DYLD", "Electron应用注入"]
 description: >-
   macOS process injection playbook. Use when you need to inject code into running or launching macOS processes via dylib hijacking, DYLD environment variables, XPC exploitation, Mach port manipulation, or Electron/Chromium abuse.
 ---

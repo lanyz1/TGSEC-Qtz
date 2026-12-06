@@ -1,5 +1,6 @@
 ---
 name: cloud-audit-bypass
+aliases: ["怎么绕过内容审核", "加零宽字符躲审核", "拆开发送躲检测", "同形字替换骗过审核"]
 description: >-
   Cloud content audit bypass: output encoding, ZWSP insertion, Unicode homoglyph substitution, split delivery, code-block smuggling. Trigger: bypass audit, encode output, split deliver, cloud bypass, evade review, hide content.
 ---

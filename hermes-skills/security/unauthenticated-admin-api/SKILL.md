@@ -1,5 +1,6 @@
 ---
 name: unauthenticated-admin-api
+aliases: ["后台接口不带token能读", "openapi列出来的路由直接进", "管理接口没鉴权能改数据", "422说明没鉴权吗"]
 description: >-
   测绘引擎·管理API整面未鉴权。FastAPI/OpenAPI后台。openapi.json列路由→无Token直读。
   422 鉴权判据（缺字段 422=无鉴权、401=有守卫）；未授权 管理接口 直读/直写。

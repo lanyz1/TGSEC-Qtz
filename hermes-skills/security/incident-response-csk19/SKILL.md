@@ -1,5 +1,6 @@
 ---
 name: incident-response-csk19
+aliases: ["工控被打应急预案", "PLC被搞了怎么处理", "厂区网络被入侵", "工控应急流程怎么走"]
 description: 🚨 工控安全应急预案 (ICS Incident Response)
 ---
 

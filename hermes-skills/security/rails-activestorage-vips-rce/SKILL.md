@@ -1,5 +1,6 @@
 ---
 name: rails-activestorage-vips-rce
+aliases: ["图片预览那块能不能打", "缩略图处理会不会出事", "传张图上去能执行吗", "vips解析图片能不能出shell"]
 description: "Use when 打 Rails Active Storage：四层解析混淆读文件→RCE。"
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: nginx-ui-preauth-takeover
+aliases: ["nginxui面板没登录就接管", "面板备份能下到密钥", "两步就把面板拿了", "没登录也能改反代配置"]
 description: "Use when 打 nginx-ui：MCPwn 两步接管 + 备份泄密钥。"
 version: 1.0.0
 tags: [nginx-ui, nginxui, mcpwn, mcp, mcp_message, sessionid, sse, backup, api-backup, x-backup-security, aes-256-cbc, jwt-secret, node-secret, crypto-secret, x-node-secret, preauth, auth-bypass, cwe-306, 33032, 27944, 0xjacky]

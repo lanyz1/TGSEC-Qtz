@@ -1,5 +1,6 @@
 ---
 name: prototype-pollution
+aliases: ["原型链污染怎么打", "合并参数能污染对象吗", "前端污染能不能到命令执行", "服务端合并JSON提权", "模板注入接上污染"]
 description: >-
  Prototype Pollution 完整手法：客户端 DOM-XSS via PP、
  服务端 Node.js PP RCE（AST Injection、Template Injection）、

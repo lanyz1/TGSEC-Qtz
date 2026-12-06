@@ -1,5 +1,6 @@
 ---
 name: thick-client
+aliases: ["桌面客户端怎么测", "Electron程序怎么逆", "asar包能解开吗", "客户端自动更新能劫持吗"]
 description: >-
   桌面厚客户端安全测试。触发：Electron、Qt、WinForms、WPF、
   C/S 客户端、asar、本地 SQLite、命名管道、自动更新通道。

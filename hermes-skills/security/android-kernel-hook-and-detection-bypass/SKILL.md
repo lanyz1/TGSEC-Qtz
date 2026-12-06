@@ -1,5 +1,6 @@
 ---
 name: android-kernel-hook-and-detection-bypass
+aliases: ["App检测到frida了", "root检测怎么绕", "内核态插桩怎么搞", "Zygisk模块藏frida", "壳检测过不去"]
 description: Use when 安卓端要绕过 Frida/root/壳检测：内核态插桩(KernelPatch+Gum)、Zygisk 最小干预、frida 魔改。
 ---
 

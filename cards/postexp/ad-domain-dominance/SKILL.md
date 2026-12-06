@@ -1,5 +1,6 @@
 ---
 name: ad-domain-dominance
+aliases: ["怎么把域管拿到手", "Pwn3d之后该干嘛", "拿SYSTEM还不是域管", "金票怎么造出来"]
 description: >-
   确认是域环境、要拿域管时用。触发：88/389/636/3268 开放、`nltest /dsgetdc` 或 `net view /domain` 出域、
   `net group "Domain Admins"` 有内容、域成员机上出现 `(Pwn3d!)`、拿到 `SYSTEM` 但还不是域管。

@@ -1,5 +1,6 @@
 ---
 name: reverse-engineering-sec
+aliases: ["逆向专家手册在哪", "拿到样本先干啥", "二进制逆向整体思路", "逆向该从哪下手"]
 description: "SKILL: 逆向工程 — 专家攻击手册"
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: http2-cookie-bomb-dos
+aliases: ["Cookie塞爆内存", "往请求头里狂塞cookie", "HTTP/2能不能打挂", "cookie炸弹怎么打"]
 description: "Use when HTTP/2 target. Cookie bomb memory DoS."
 ---
 # CVE-2026-49975 Apache HTTP/2 Cookie Bomb DoS

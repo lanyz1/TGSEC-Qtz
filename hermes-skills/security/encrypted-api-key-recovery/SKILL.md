@@ -1,5 +1,6 @@
 ---
 name: encrypted-api-key-recovery
+aliases: ["前端拿着密钥怎么找出来", "请求体全是密文怎么解", "密钥藏在客户端哪里", "抓到包解不开怎么办"]
 description: "Use when API bodies are ciphertext and client holds key."
 ---
 

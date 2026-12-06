@@ -1,5 +1,6 @@
 ---
 name: intel-ingest
+aliases: ["今天有什么新情报", "技能自动长大", "新CVE吸收进来"]
 description: "情报摄入——定时抓全网新CVE/新writeup/目标品类动态,消化成打法增量合并进技能库。触发: intel-ingest, 情报摄入, 技能自动长大, 拉情报, 今日情报, 吸收新打法。"
 ---
 

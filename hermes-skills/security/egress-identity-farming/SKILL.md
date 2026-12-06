@@ -1,5 +1,6 @@
 ---
 name: egress-identity-farming
+aliases: ["IP被封了刷Tor出口", "扫一半被封换出口", "养一批出口接着扫", "出口IP不够用了"]
 description: "Use when a source-IP ban caps a sweep; farm Tor exits."
 version: 1.0.0
 tags: [egress, tor, socks, isolation, rate-limit, enumeration, ban, throughput]

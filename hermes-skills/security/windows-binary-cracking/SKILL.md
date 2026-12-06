@@ -1,5 +1,6 @@
 ---
 name: windows-binary-cracking
+aliases: ["软件卡密怎么破", "注册码验证怎么绕过", "试用期到了怎么续", "授权弹窗怎么干掉"]
 description: Bypass license/card-key verification in Windows apps.
 version: 1.0.0
 license: MIT

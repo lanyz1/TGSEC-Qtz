@@ -1,5 +1,6 @@
 ---
 name: case-record-inventory
+aliases: ["本机还留着哪些记录", "旧案卷的成果还在吗", "这个目标之前的痕迹", "盘上还剩多少战果"]
 description: "Use when 问某目标/旧案卷在本机还剩哪些记录，或要判断旧战果还在不在盘上。"
 version: 1.0.0
 ---

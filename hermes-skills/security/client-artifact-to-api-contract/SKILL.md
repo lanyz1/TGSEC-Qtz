@@ -1,5 +1,6 @@
 ---
 name: client-artifact-to-api-contract
+aliases: ["只有个APK怎么找接口", "从H5包里还原接口", "前端包里扒接口清单", "产物里翻后端地址"]
 description: "Use when 只有 H5 bundle/APK 等客户端产物，要复原可调用的后端 API 面。"
 ---
 

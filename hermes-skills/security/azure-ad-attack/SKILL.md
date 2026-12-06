@@ -1,5 +1,6 @@
 ---
 name: azure-ad-attack
+aliases: ["拿到微软云凭据能干啥", "M365账号能喷密码吗", "服务主体权限怎么提", "条件访问能不能绕过去"]
 description: "Azure AD / Entra ID 攻击方法论。当目标使用 Microsoft 365/Azure 云环境、发现 Azure AD 认证流程、或获取到 Azure 凭据时使用。覆盖初始访问（Password Spray/Phishing）、令牌窃取、Service Principal 滥用、条件访问绕过、跨租户攻击"
 metadata:
   tags: "azure,entra,aad,microsoft365,token,service-principal,conditional-access,云攻击,Azure AD"

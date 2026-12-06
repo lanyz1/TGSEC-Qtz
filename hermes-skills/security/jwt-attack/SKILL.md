@@ -1,5 +1,6 @@
 ---
 name: jwt-attack
+aliases: ["抓到token想爆破密钥", "令牌签名能不能去掉", "Bearer头怎么伪造", "这串eyJ开头的是啥"]
 description: Decode, forge, brute JWTs when Bearer auth header is seen.
 version: 1.1.0
 revision_date: 2026-07-25

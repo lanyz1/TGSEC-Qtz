@@ -1,5 +1,6 @@
 ---
 name: root-service-file-write-privesc
+aliases: ["软链接打到root权限", "服务往我可控目录写文件", "写文件那下能不能提权", "root跑的服务写日志"]
 description: "Use when a root-run service writes files: symlink to root."
 version: 1.0.0
 tags: [privesc, root, linux, symlink, file-write, java, upload, app-service]

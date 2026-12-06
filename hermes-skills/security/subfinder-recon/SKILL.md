@@ -1,5 +1,6 @@
 ---
 name: subfinder-recon
+aliases: ["被动收子域用啥", "被动源跑一遍子域", "不碰目标收子域", "多数据源收子域名"]
 description: "使用 subfinder 进行被动子域名枚举。当需要发现目标域名的子域名、扩展攻击面时使用。subfinder 是 ProjectDiscovery 出品的被动子域名发现工具，聚合 Shodan、Censys、SecurityTrails、VirusTotal 等多数据源，快速且隐蔽。任何涉及子域名枚举、攻击面发现、被动信息收集的场景都应使用此技能"
 metadata:
   tags: "subfinder,subdomain,recon,子域名,被动枚举,信息收集,攻击面,projectdiscovery"

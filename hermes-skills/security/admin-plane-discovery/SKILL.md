@@ -1,5 +1,6 @@
 ---
 name: admin-plane-discovery
+aliases: ["后台藏哪了找不到", "管理后台入口怎么找", "后台子域扫不出来", "后台登录口被藏起来", "找管理面入口"]
 description: Use when the admin/back-office plane is hidden or gated.
 ---
 

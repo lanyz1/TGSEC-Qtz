@@ -1,5 +1,6 @@
 ---
 name: re-cracking
+aliases: ["注册码怎么算出来", "试用期怎么绕过", "想打个补丁跳过验证", "自己写个注册机"]
 type: gateway
 description: >
   软件破解网关。编排：带壳先脱壳 → 授权定位 → 补丁/注册机。

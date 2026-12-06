@@ -1,5 +1,6 @@
 ---
 name: etcd-unauth
+aliases: ["2379端口能直接读配置", "etcd没鉴权能翻密钥", "k8s的etcd裸奔了", "watch接口能拉全量数据"]
 description: >-
  授权目标上 etcd 暴露面：未鉴权 /version、v2 keys、Watch 越权读（CVE-2026-73499）；
  CVE-2026-73500 TLS DoS 只记不做。用户提到 etcd、2379、CVE-2026-73499、

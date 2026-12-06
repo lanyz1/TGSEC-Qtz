@@ -1,5 +1,6 @@
 ---
 name: xxpay-webman-payment-takeover
+aliases: ["xxpay那套四方支付", "webman跑的支付面板", "四方支付后台怎么进"]
 description: "Use when a 四方支付/xxpay panel runs Webman."
 version: 1.0.0
 license: MIT

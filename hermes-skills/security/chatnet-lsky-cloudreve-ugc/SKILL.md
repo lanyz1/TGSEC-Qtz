@@ -1,5 +1,6 @@
 ---
 name: chatnet-lsky-cloudreve-ugc
+aliases: ["兰空图床能上传马吗", "网盘程序这套怎么打", "聊天室那套UGC站点", "图床和网盘同一套环境"]
 description: "Use when ChatNet/LskyPro/Cloudreve UGC cluster."
 version: 1.0.0
 ---

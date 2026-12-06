@@ -1,5 +1,6 @@
 ---
 name: freetype-shz-oob-write
+aliases: ["传个字体会不会被打", "字体渲染越界写", "字体库版本低能打RCE", "复合字形越界写能利用吗"]
 description: Use when 目标渲染不可信 TrueType 字体（FreeType <=2.14.3）：SHZ 复合字形越界写→RCE。含补丁差分、检测判据与利用原语。
 version: 1.0.0
 revision_date: 2026-11-25

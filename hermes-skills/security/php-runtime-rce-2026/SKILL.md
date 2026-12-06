@@ -1,5 +1,6 @@
 ---
 name: php-runtime-rce-2026
+aliases: ["php运行时还能打通不", "session那条链能RCE吗", "fpm那条运行时链怎么打", "uaf能把php打崩吗"]
 description: "Use when 目标跑 PHP（2026 运行时链：session/FPM/UAF）。"
 version: 1.0.0
 tags: [php, php-8-2, php-8-3, php-8-4, php-8-5, session-upload-progress, rfc1867, serialize-handler-mismatch, session-serialize-handler-mismatch, php-handler-split, labgadget, multipart-file-start, upload-progress-key, unserialize, php-fpm, fastcgi, request-smuggling, fcgi-read-request, magic-method, uaf, cwe-416, cwe-502, cwe-444, php2shell, phpaftershell, cve-2026-12671, rce, unauth, wordpress, opencart, hestiacp]

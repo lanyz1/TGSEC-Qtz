@@ -1,5 +1,6 @@
 ---
 name: proxy-egress-pool-build
+aliases: ["攒一批能用的代理出口", "代理池怎么验证存活", "自建出口IP池"]
 description: "Use when building a validated proxy egress pool."
 tags: [代理池, proxy pool, 出口池, 换出口, egress, 公共代理, 免费代理, 吞吐, MITM, TLS, 并发采集]
 ---

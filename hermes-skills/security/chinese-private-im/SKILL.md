@@ -1,5 +1,6 @@
 ---
 name: chinese-private-im
+aliases: ["即联达那套私有IM怎么打", "企业号分服能越权吗", "音信消息能劫持吗", "轻序IM登录绕过"]
 description: "Use for 中国私有 IM:企业号分服(fchat/即联达/轻序)+音信/pop_im 系."
 version: 1.1.0
 tags: [im, flutter, enterprise, 即联达, 轻序协同, fchat, apk, popim, yinxin, workerman, uni-app]

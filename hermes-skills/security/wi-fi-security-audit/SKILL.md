@@ -1,5 +1,6 @@
 ---
 name: wi-fi-security-audit
+aliases: ["公司wifi能不能蹭进去", "wifi密码能不能跑出来", "无线这块怎么测", "办公网wifi强度怎么样"]
 description: 📶 Wi-Fi安全审计 (Wi-Fi Security Audit)
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: flutter-web-reverse
+aliases: ["main.dart.js还原接口", "网页版客户端扒后端接口", "编译后的js看不懂", "从dart转的js找地址"]
 description: "Use when 目标是 Flutter Web：从 main.dart.js 还原 API。"
 version: 1.0.0
 tags: [pentest, web, flutter, dart2js, api, recon, contract-recovery]

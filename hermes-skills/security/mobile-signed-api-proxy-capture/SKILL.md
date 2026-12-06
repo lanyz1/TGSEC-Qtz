@@ -1,5 +1,6 @@
 ---
 name: mobile-signed-api-proxy-capture
+aliases: ["每个请求都带签名", "签名算不出来怎么重放", "改完包签名就报错", "app请求签名怎么还原"]
 description: "Use when an app signs API calls you cannot replicate."
 version: 1.0.0
 tags: [mobile, api, signature, proxy, flutter, apk, interception]

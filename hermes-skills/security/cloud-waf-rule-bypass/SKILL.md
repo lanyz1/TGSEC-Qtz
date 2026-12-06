@@ -1,5 +1,6 @@
 ---
 name: cloud-waf-rule-bypass
+aliases: ["全被云WAF拦了", "403挡住怎么绕", "改Host头能不能过", "WAF规则怎么绕过去"]
 description: "Use when 云 WAF 拦截页/403 挡住目标. Host 行归一化绕过规则集."
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: jfinal-action-dispatcher-and-xff-whitelist
+aliases: ["jfinal那个裸入口能进吗", "若依IP白名单怎么绕", "改XFF头能过白名单吗", "动作分发入口怎么探"]
 description: Use when JFinal 动作分发站或 RuoYi IP白名单登录. 裸 context 分发入口探测+三态判别.
 ---
 

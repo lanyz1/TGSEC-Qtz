@@ -1,5 +1,6 @@
 ---
 name: hunt-k8s
+aliases: ["10250端口能不能执行命令", "apiserver匿名能进吗", "etcd2379没认证能读吗", "dashboard免登录进去过", "挂了sock文件怎么逃逸容器"]
 description: "Hunt Kubernetes & Docker — API anonymous access, kubelet 10250 exec (SPDY/WebSocket, NOT plain POST) and the simpler /run primitive, etcd 2379 unauth, dashboard skip-login, RBAC misconfig, secret/SA-token abuse, docker.sock host escape, runc/container-escape (Leaky Vessels CVE-2024-21626), API-server-mediated nodes/proxy RCE, EphemeralContainers node-shell, bound/projected SA-token audience+expiry abuse, admission-controller bypass, Helm/Tiller remnants. Use when target runs containerized infra, exposes K8s ports (6443/10250/10255/2379/8443), or cloud metadata reveals K8s service accounts."
 version: 1.1.0
 revision_date: 2026-07-25

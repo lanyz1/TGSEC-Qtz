@@ -1,5 +1,6 @@
 ---
 name: security-suite-fusion
+aliases: ["几个仓库并成一套", "工具合到TGSEC里", "开源火力怎么整合", "仓库合成一个平台"]
 description: "Use when fusing repos into TGSEC or Claude open-fire."
 version: 1.0.0
 ---

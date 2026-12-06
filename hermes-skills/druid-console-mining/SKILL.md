@@ -1,5 +1,6 @@
 ---
 name: druid-console-mining
+aliases: ["druid监控台暴露了", "druid那页面能翻到啥", "监控台里扒内网地址", "druid页面没登录就能看"]
 description: Use when an exposed Druid monitor console is found.
 ---
 

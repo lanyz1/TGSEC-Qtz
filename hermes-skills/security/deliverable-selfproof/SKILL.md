@@ -1,5 +1,6 @@
 ---
 name: deliverable-selfproof
+aliases: ["客户不信这洞是我打的", "怎么证明目标是我拿的", "现场自证怎么录", "战果要截图留证"]
 description: "Use when 用户质疑目标归属/已获战果: 现场自证 + 库存化交付."
 version: 1.0.0
 tags: [交付, 自证, 目标归属, 库存盘点, 勘误, 汇报口径]

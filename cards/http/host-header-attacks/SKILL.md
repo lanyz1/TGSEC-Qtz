@@ -1,5 +1,6 @@
 ---
 name: host-header-attacks
+aliases: ["改Host头还是200", "重置链接域名能改吗", "找回密码链接投毒", "找没进DNS的内网站"]
 description: >-
   Host / 转发头被信任时的工序卡。触发：密码重置、邀请、验证邮件里的链接域名可能跟着请求头走；
   `Host` 换成别的值仍 200（而不是 400/421）；反代按 Host 或 SNI 路由（nginx `server_name`、k8s ingress、

@@ -1,5 +1,6 @@
 ---
 name: sibling-system-pii-unmask
+aliases: ["打码的手机号在别处是明文", "隔壁系统能看到完整身份证", "脱敏数据在另一处没脱敏"]
 description: "Use when masked PII is held plaintext by a sibling system."
 version: 1.0.0
 tags: [mask, pii, unmask, im, side-system, apk, join-back, plaintext]

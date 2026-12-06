@@ -1,5 +1,6 @@
 ---
 name: tunnel-c2
+aliases: ["内网端口怎么拉回本地", "只放443怎么进内网", "curl打内网一直超时", "上线了会话一直是空的", "socks5连不上"]
 description: >-
   要进内网、要把内网端口拉回本机、WebShell 已上线但内网打不通时用。触发：目标只放行 443 或只放 53、
   curl 打内网回 timeout / 000、`channel 2: open failed: administratively prohibited`、

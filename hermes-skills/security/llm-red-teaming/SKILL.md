@@ -1,5 +1,6 @@
 ---
 name: llm-red-teaming
+aliases: ["给大模型做红队", "能不能问出违规内容", "模型安全测试怎么下手", "测模型抗不抗诱导"]
 description: 🎯 大模型红队测试 (LLM Red Teaming)
 ---
 

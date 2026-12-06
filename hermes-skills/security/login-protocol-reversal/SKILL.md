@@ -1,5 +1,6 @@
 ---
 name: login-protocol-reversal
+aliases: ["登录接口怎么自动化", "登录包加密怎么破", "抓包看不懂登录参数", "登录签名一直变怎么搞"]
 description: Use when a login endpoint blocks automation or guessing.
 tags: [login, captcha, brute force, spa, api, contract, auth]
 ---

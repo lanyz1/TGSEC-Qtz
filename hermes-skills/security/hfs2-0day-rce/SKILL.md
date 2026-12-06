@@ -1,5 +1,6 @@
 ---
 name: hfs2-0day-rce
+aliases: ["文件服务器未授权命令执行", "老版本文件服务器能直接打", "内网换机站拿shell", "这文件服务器不用登录"]
 description: Use when 打 Rejetto HFS 2.x 未授权 RCE (CVE-2026-97359)。
 ---
 

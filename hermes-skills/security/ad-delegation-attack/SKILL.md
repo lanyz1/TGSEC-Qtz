@@ -1,5 +1,6 @@
 ---
 name: ad-delegation-attack
+aliases: ["委派配置怎么打", "非约束委派能抓谁的票", "RBCD怎么配起来", "S4U模拟任意用户", "机器账号有SPN能干嘛"]
 description: "Kerberos 委派攻击（非约束/约束/RBCD）。当 BloodHound 发现委派配置、或已获取有 SPN 的服务账号/机器账号控制权时使用。通过 S4U 协议滥用可实现跨服务模拟任意用户，常用于域内权限提升和横向移动。"
 metadata:
   tags: "kerberos,delegation,unconstrained,constrained,rbcd,s4u,s4u2self,s4u2proxy,impacket,rubeus,trustedtodelegatetoauth,msds-allowedtoactonbehalfofotheridentity"

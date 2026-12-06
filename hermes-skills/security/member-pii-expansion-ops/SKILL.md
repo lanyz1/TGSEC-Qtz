@@ -1,5 +1,6 @@
 ---
 name: member-pii-expansion-ops
+aliases: ["接口只能看自己怎么办", "自己范围内怎么扩数据", "实名和探测一起打通", "自范围接口怎么往外扩"]
 description: "Use when member API is self-scoped: PII, KYC, oracle."
 version: 0.1.0
 tags: [member-api, pii, kyc-mapping, phone-oracle, admin-gate, egress-rotation]

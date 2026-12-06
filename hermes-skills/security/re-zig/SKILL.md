@@ -1,5 +1,6 @@
 ---
 name: re-zig
+aliases: ["zig编译出来的东西怎么看", "comptime展开成啥了", "zig产物逆向从哪入手", "panic路径能看出什么"]
 type: atomic
 description: >
   Zig 编译产物逆向：产物识别、comptime 展开、panic/错误处理路径、C ABI 边界。

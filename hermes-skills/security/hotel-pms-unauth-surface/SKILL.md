@@ -1,5 +1,6 @@
 ---
 name: hotel-pms-unauth-surface
+aliases: ["酒店PMS网关没鉴权", "酒店房费系统裸奔", "PSB报送接口能进吗", "旅业系统验签能绕吗"]
 description: 打国内酒店 PMS/CRS 云平台：网关零鉴权、PSB 报送面、验签软门。
 version: 1.0.0
 author: TGSEC

@@ -1,5 +1,6 @@
 ---
 name: db-privesc
+aliases: ["数据库怎么提到root", "能往目录写文件吗", "插件目录可写怎么用", "redis改目录写马", "pg超级用户能执行命令吗"]
 description: >-
   拿到数据库凭据（`root@%`、sa、postgres 超级用户、无认证 Redis）之后，要把数据库权限变成 **OS 命令 / 文件写 / 主机 shell** 时用。触发：
   `SELECT @@secure_file_priv` 回空串、`@@plugin_dir` 可写、`IS_SRVROLEMEMBER('sysadmin')=1`、

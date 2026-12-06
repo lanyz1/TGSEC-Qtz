@@ -1,5 +1,6 @@
 ---
 name: phishing-infrastructure
+aliases: ["钓鱼站怎么搭起来", "发信域名和邮箱怎么配", "钓鱼用的服务器买哪种", "仿站要提前准备什么"]
 description: ⚙️ 钓鱼基础设施搭建 (Phishing Infrastructure)
 ---
 

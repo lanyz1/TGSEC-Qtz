@@ -1,5 +1,6 @@
 ---
 name: re-electron
+aliases: ["asar包怎么解开", "桌面客户端想动态调试", "jsc字节码能还原吗", "devtools被禁了怎么办"]
 description: >
   Electron 桌面应用逆向：asar 解包、主/渲染进程 JS、V8 字节码（.jsc）边界、CDP 动态调试、反调试对抗。
   触发词：Electron、asar、桌面应用逆向、.jsc、V8 快照、CDP、ELECTRON_RUN_AS_NODE、devtools 检测。

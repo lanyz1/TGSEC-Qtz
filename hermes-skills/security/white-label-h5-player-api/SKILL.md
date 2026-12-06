@@ -1,5 +1,6 @@
 ---
 name: white-label-h5-player-api
+aliases: ["H5玩家端接口", "会员端接口能越权吗", "玩家端余额能改吗", "apeiro8那套H5", "apeiro8style"]
 description: Use when pentesting an apeiro8-style gambling H5 player.
 ---
 

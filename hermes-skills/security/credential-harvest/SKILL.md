@@ -1,5 +1,6 @@
 ---
 name: credential-harvest
+aliases: ["本地管理员后抓密码", "浏览器存的密码怎么读", "navicat密码怎么解密", "lsass转储被拦了"]
 description: >-
   内网凭据收割全集：LSASS转储+LSA防护绕过、LaZagne全量收割、
   Token窃取(incognito)、DPAPI解密、浏览器凭据(HackBrowserData/SharpWeb/SharpDPAPI)、

@@ -1,5 +1,6 @@
 ---
 name: ollama-attack-surface
+aliases: ["11434开着能干嘛", "ollama暴露了怎么打", "模型文件能不能直接拉走", "本地大模型对外能干啥"]
 description: "Use when attacking an exposed Ollama instance (11434)."
 ---
 

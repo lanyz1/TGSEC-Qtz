@@ -1,5 +1,6 @@
 ---
 name: crlf-injection
+aliases: ["换行符注入响应头", "location头能不能插", "cookie里塞换行", "日志里插换行伪造"]
 description: >-
   测绘引擎·CRLF injection playbook. Use when user input reaches HTTP response headers, Locatio
   n redirects, Set-Cookie values, or log files where carriage-return/line-feed characters 

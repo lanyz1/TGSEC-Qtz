@@ -1,5 +1,6 @@
 ---
 name: registry-config-center
+aliases: ["nacos配置中心没密码", "8848能直接进吗", "配置里翻出数据库密码", "注册中心裸奔", "eureka页面能打开"]
 description: >-
   注册中心与配置中心管理面裸奔时用。触发：8848/9848（Nacos）、8761（Eureka）、8500（Consul）、2181（Zookeeper）、
   8070（Apollo）、2379（etcd）开放，8080 上出现 `/nacos/`；页面回 `Nacos`、`Eureka`、

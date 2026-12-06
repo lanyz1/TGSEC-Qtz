@@ -1,5 +1,6 @@
 ---
 name: wordpress-attack-router
+aliases: ["扫到wp指纹该看哪张卡", "站是wp先干什么", "wp插件洞该走哪条线", "wp后台登进去先看啥"]
 description: >-
   WordPress 攻击场景分流路由。目标出现 WordPress 指纹（wp-login、wp-includes、
   wp-content、wp-json、xmlrpc.php、wp2shell 等）时，根据具体场景分流到对应的

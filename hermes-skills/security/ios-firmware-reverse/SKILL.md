@@ -1,5 +1,6 @@
 ---
 name: ios-firmware-reverse
+aliases: ["IPSW拆开看内核", "kernelcache怎么逆", "固件里挖WebKit洞", "苹果固件提权链"]
 description: >-
   iOS固件逆向分析与0day漏洞挖掘 — WebKit/IOKit/XNU内核深度逆向。
   触发：iOS固件 / IPSW文件 / WebKit引擎 / IOKit驱动 / kernelcache / 

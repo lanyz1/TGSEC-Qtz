@@ -1,5 +1,6 @@
 ---
 name: code-obfuscate
+aliases: ["这段代码怎么混淆的", "混淆过的js能还原吗", "控制流平坦化怎么去", "字符串加密怎么破"]
 description: >-
   Code obfuscation and deobfuscation — control flow, string encryption, instruction substitution. Trigger: obfuscate code, deobfuscate, code obfuscation, control flow flatten, string encrypt, 代码混淆, 去混淆.
 ---

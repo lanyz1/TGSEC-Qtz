@@ -1,5 +1,6 @@
 ---
 name: offensive-windows-boundaries
+aliases: ["windows提权往哪找", "沙箱怎么能逃出去", "低权限怎么摸到内核", "com接口能不能利用", "从服务账户提到system"]
 description: "Windows security boundary taxonomy and attack surface enumeration: kernel/user boundary, sandbox boundaries (LPAC, AppContainer), COM/RPC boundaries, hypervisor boundary, trust level transitions. Use when planning privilege escalation paths, sandbox escapes, or understanding Windows security architecture."
 ---
 

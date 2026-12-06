@@ -1,5 +1,6 @@
 ---
 name: member-ledger-pii-harvest
+aliases: ["账本里直接有用户信息", "流水返回整个用户对象", "账单接口把信息全吐了", "从对账接口捞人"]
 description: "Use when ledgers leak plaintext user objects."
 version: 1.0.0
 tags: [member-api, ledger, commission, pii, victim-ledger, fund-scam, cn-platform, ato]

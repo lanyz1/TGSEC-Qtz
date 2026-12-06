@@ -1,5 +1,6 @@
 ---
 name: ios-real-rce-payloads
+aliases: ["有日志才算真RCE", "真机侧载打一发", "infoleak日志在哪看"]
 description: >-
   iOS 真机 RCE / infoleak 载荷验证。只认可复现日志，不认概念链。
   触发：iOS 真实 RCE、exploit payload、WebKit 到内核组合、aks_oob.log、

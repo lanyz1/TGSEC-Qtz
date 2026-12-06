@@ -1,5 +1,6 @@
 ---
 name: chrome-mcp-troubleshooting
+aliases: ["MCP扩展没连上", "浏览器扩展掉了", "MCP连不上浏览器", "Chrome工具一直报错"]
 description: >-
  测绘引擎·Diagnose and fix Claude in Chrome MCP extension connectivity issues. Use when
  mcp__claude-in-chrome__* tools fail, return "Browser extension is not connected", or

@@ -1,5 +1,6 @@
 ---
 name: member-tree-invite-climb
+aliases: ["邀请码里带会员id", "改邀请码能爬到别人", "邀请码规律怎么找", "顺着邀请码往上翻"]
 description: "Use when invite codes encode member IDs; climb the tree."
 version: 1.0.0
 tags: [invite-code, member-tree, parent-info, default-password, cn-platform, data-scope]

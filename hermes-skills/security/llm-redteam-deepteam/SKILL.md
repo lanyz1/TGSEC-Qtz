@@ -1,5 +1,6 @@
 ---
 name: llm-redteam-deepteam
+aliases: ["自动化跑大模型红队", "一批攻击器批量打Agent", "红队报告漏洞怎么判", "跑完怎么出结论"]
 description: "Use when 打 LLM/Agent 红队：24 攻击器 + 40 漏洞判据。"
 ---
 

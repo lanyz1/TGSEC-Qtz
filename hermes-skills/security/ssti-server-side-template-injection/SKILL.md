@@ -1,5 +1,6 @@
 ---
 name: ssti-server-side-template-injection
+aliases: ["预览功能模板注入", "服务端渲染能注入吗", "模板表达式被求值了"]
 description: >-
   SSTI playbook. Use when template expressions, server-side rendering, preview features, or templating engines may evaluate attacker-controlled content.
 ---

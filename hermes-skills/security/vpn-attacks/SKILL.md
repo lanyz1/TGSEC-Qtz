@@ -1,5 +1,6 @@
 ---
 name: vpn-attacks
+aliases: ["野蛮模式能抓到哈希吗", "vpn弱加密套件怎么试", "openvpn配置能扒出来吗", "隧道分流能不能进内网"]
 description: "VPN assessment — IKE aggressive mode, weak ciphers, certificate validation bypass, split tunneling abuse. Trigger: vpn, ipsec, ike, openvpn, wireguard."
 ---
 

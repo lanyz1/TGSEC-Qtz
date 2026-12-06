@@ -1,5 +1,6 @@
 ---
 name: cors-credential-wordpress
+aliases: ["wordpress跨域能读数据吗", "wp的跨域反射能偷啥", "wp后台跨域拿信息"]
 description: Exploit WP CORS credential reflection for data theft.
 version: 1.1.0
 revision_date: 2026-07-25

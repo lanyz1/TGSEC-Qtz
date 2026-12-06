@@ -1,5 +1,6 @@
 ---
 name: trailmark
+aliases: ["整个仓库调用关系拉一下", "谁调了这个函数", "污点能传到哪", "改一行影响面多大", "代码属性图怎么建"]
 description: >-
  测绘引擎·Builds and queries multi-language source and binary code graphs for security
  analysis. Includes pre-analysis passes for blast radius, taint propagation, privilege

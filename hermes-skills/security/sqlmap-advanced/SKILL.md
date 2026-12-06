@@ -1,5 +1,6 @@
 ---
 name: sqlmap-advanced
+aliases: ["post注入用sqlmap", "cookie注入怎么跑", "过waf选哪个tamper", "二次注入怎么跑"]
 description: "sqlmap 高级用法完整参考。当确认存在 SQL 注入需要用 sqlmap 自动化利用时使用。覆盖 POST/Cookie/Header 注入、tamper 脚本选择、--technique 精确控制、二次注入、OS shell/文件读写、数据库提取优化"
 metadata:
   tags: "sqlmap,sql injection,tool,tamper,bypass,waf,os-shell,file-read,file-write,数据库,注入工具"

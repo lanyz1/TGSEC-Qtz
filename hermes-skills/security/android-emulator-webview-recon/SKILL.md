@@ -1,5 +1,6 @@
 ---
 name: android-emulator-webview-recon
+aliases: ["模拟器里接管WebView", "点选验证码怎么过", "真机上跑App看WebView"]
 description: Use when 跑 APK 真机分析、接管 WebView、解点选验证码。
 ---
 

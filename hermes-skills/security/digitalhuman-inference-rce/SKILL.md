@@ -1,5 +1,6 @@
 ---
 name: digitalhuman-inference-rce
+aliases: ["数字人推理接口能命令执行吗", "素材参数里塞反引号", "模型下载接口外带文件", "通用分号注入打不动这个"]
 description: >-
   数字人 / Img2Avatar / FancyTalk / MimicTalk 推理管道：
   POST /inference 的 ref_sequence 落在 bash 双引号内，反引号/$() 可 RCE，

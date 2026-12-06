@@ -1,5 +1,6 @@
 ---
 name: injection-agent
+aliases: ["SQL注入怎么测", "XSS弹窗验证一下", "反序列化能不能打"]
 description: >-
   测绘引擎·负责所有注入类漏洞检测：SQLi/NoSQL/XSS(存储/反射/DOM)/SSRF/XXE/SSTI/RCE/反序列化/CRLF/XSLT/EL/JNDI
 ---

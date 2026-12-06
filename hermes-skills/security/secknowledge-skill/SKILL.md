@@ -1,5 +1,6 @@
 ---
 name: secknowledge-skill
+aliases: ["实战渗透测试知识库", "乌云案例在哪查", "AI大模型怎么测", "挖洞案例库在哪"]
 description: >-
   测绘引擎·Web+AI 安全测试知识库。融合 WooYun 88,636 案例 + 先知 L1-L4 方法论 + GAARM 173 风险 + OWASP Top 10 (LL
   M/ASI/WSTG)。 TRIGGER when 任务是实战安全测试：渗透测试、漏洞挖掘/利用、红队攻防、安全审计 (SAST/DAST)、 CTF、AI/LLM 安全测试 

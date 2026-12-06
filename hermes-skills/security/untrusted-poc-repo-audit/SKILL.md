@@ -1,5 +1,6 @@
 ---
 name: untrusted-poc-repo-audit
+aliases: ["别人写的脚本要不要先审一遍", "公开poc仓库里有没有后门", "下载的exp先看一眼再执行"]
 description: Use when auditing a public PoC/exploit repo.
 ---
 

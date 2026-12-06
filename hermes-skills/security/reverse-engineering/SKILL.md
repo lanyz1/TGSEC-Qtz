@@ -1,5 +1,6 @@
 ---
 name: reverse-engineering
+aliases: ["不知道用哪个工具逆", "加壳的怎么脱", "算法还原从哪下手", "固件APK怎么分诊"]
 description: >-
   测绘引擎逆向总路由。看不懂该用哪把刀、加壳、还原算法、APK/JS/ELF/Mach-O/固件分诊时使用。
   先认族再开刀。有专链（假支付/盘口/Gateway）时专卡赢。（含 178 张归档子卡索引）

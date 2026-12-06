@@ -1,5 +1,6 @@
 ---
 name: xxe
+aliases: ["XML传上去能读文件吗", "解析报错不让带DOCTYPE", "SVG头像上传能不能读文件"]
 description: >-
   请求体是 XML 或上传的文件里含 XML 时用这张。触发：`Content-Type: application/xml` / `text/xml`、
   SOAP 的 `<soapenv:Envelope>`、SVG 头像上传、docx/xlsx/pptx 导入、SAML、RSS/ATOM 订阅、

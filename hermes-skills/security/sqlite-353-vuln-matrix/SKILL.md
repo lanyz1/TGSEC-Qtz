@@ -1,5 +1,6 @@
 ---
 name: sqlite-353-vuln-matrix
+aliases: ["本地溢出怎么打", "条本地溢出是干什么的", "鉴权旁路要注意什么"]
 description: "Use when 目标带 SQLite 3.53.4 组件或 CLI/扩展面：14 条本地溢出、鉴权旁路、CLI 命令注入、sqlite3_rsync RCE。"
 ---
 

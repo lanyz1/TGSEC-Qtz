@@ -1,5 +1,6 @@
 ---
 name: agent-evidence-gate
+aliases: ["口头结论没证据", "没路走了别结案", "同一响应怎么对照", "highlight源码还原", "批量http对照"]
 description: >-
   测绘引擎证据闸：口头结论对案卷原文、近成功不准结案、
   批量 HTTP 对照、highlight 源码还原。

@@ -1,5 +1,6 @@
 ---
 name: waf-evasion-and-credential-attack
+aliases: ["WAF挡着没法撞库", "限速了怎么继续爆破", "密码喷洒全被拦", "防护一开字典就跑不动"]
 description: "Use when WAF or rate limits block API/credential attacks."
 version: 1.1.0
 tags: [pentest, waf, ratelimit, bruteforce, credential-attack, tor, redteam]

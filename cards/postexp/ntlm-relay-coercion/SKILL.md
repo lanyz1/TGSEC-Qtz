@@ -1,5 +1,6 @@
 ---
 name: ntlm-relay-coercion
+aliases: ["让目标主动来认证我", "中继到ldap直接加权限", "没凭据怎么触发认证", "把机器账号中继进去"]
 description: >-
   内网 445/139 开着、SMB 签名不是 required、手上只有一枚普通域账号，要"不爆破拿机器"时用。
   触发：Responder 能收到 NetNTLMv2、`smb2-security-mode` 回 `message signing enabled but not required`、

@@ -1,5 +1,6 @@
 ---
 name: aspnet-webforms-blackbox
+aliases: ["老aspx站怎么打", "黑盒看WebForms看什么", "这站是aspx的", "老IIS站从哪下手"]
 description: Use when a target runs legacy ASP.NET WebForms (.aspx).
 ---
 

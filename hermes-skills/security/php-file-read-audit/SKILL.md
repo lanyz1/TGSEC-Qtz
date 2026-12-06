@@ -1,5 +1,6 @@
 ---
 name: php-file-read-audit
+aliases: ["能不能读etc/passwd", "文件读取哪里路径没校验", "下载接口能穿越目录吗", "读文件的参数能不能控", "include的路径能改吗"]
 description: PHP Web 源码任意文件读取/路径穿越审计工具。识别文件读取 Sink，追踪路径来源与校验逻辑，输出可利用性分级、PoC 与修复建议（禁止省略）。
 ---
 

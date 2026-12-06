@@ -1,5 +1,6 @@
 ---
 name: full-reverse
+aliases: ["静态动态怎么一步步来", "样本逆向从哪下手", "ida和调试怎么配合", "逆向流程怎么排", "反编译看不懂接着干什么"]
 description: >-
   Complete reverse engineering workflow. Trigger: full reverse, complete reverse, reverse workflow, 完整逆向, 逆向工作流.
 ---

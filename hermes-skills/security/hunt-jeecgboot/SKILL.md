@@ -1,5 +1,6 @@
 ---
 name: hunt-jeecgboot
+aliases: ["积木报表登录口怎么破", "后台验证码能不能绕", "jeecg后台默认口令试过没", "低代码后台怎么进"]
 description: "Use on JeecgBoot /sys login, captcha and MFA oracles."
 version: 1.0.0
 tags: [pentest, jeecgboot, java, spring-boot, captcha, user-enumeration, mfa]

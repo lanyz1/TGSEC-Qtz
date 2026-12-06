@@ -1,5 +1,6 @@
 ---
 name: member-phonebook-tree-delivery
+aliases: ["通讯录接口带团队实名", "手机簿能拉全团队的人", "通讯录和团队树一起给", "团队实名列表怎么拿"]
 description: "Use when CN member API has phonebook+team realName tree."
 version: 1.0.0
 tags: [member-api, phonebook-idor, team-members, realname, weak-password, relation-edges, delivery]

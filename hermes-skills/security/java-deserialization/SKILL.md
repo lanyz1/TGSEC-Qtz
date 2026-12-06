@@ -1,5 +1,6 @@
 ---
 name: java-deserialization
+aliases: ["ysoserial生成的链打不通", "Shiro的rememberme能不能打", "PHP反序列化有没有链"]
 description: >-
  Java/PHP/.NET 反序列化漏洞利用：ysoserial 链构造、常见框架（Shiro/WebLogic/FastJson/Jackson/Log4Shell）
  的反序列化 RCE、PHP/Python 反序列化。用户提到反序列化/ysoserial/Shiro/WebLogic RCE 时使用。

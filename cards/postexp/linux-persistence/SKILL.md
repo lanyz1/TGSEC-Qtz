@@ -1,5 +1,6 @@
 ---
 name: linux-persistence
+aliases: ["重启之后还得能进", "webshell被删怎么留后路", "写crontab做长期驻留", "加个systemd定时后门"]
 description: >-
   要长期驻留 Linux。触发：root 到手但 webshell 会被删、原漏洞会被补、「改了密码/重启之后还要能进」、
   目标上有 crontab 与 systemd 且 `/etc/cron.d` 可写、已知运维会跑 `rpm -Va`/`debsums`/AIDE。

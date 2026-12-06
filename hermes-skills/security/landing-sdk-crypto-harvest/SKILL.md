@@ -1,5 +1,6 @@
 ---
 name: landing-sdk-crypto-harvest
+aliases: ["落地页那个加密sdk", "追踪sdk密钥怎么抠出来", "前端加密的埋点怎么解开", "页面上报的数据全加密了"]
 description: "Use when a landing page ships an encrypted tracking SDK."
 version: 1.0.0
 tags: [pentest, landing, sdk, aes-gcm, adtech, recon, cdn]

@@ -1,5 +1,6 @@
 ---
 name: arsenal-closure-ops
+aliases: ["收尾把索引重建一下", "复盘完发布案例课", "验证检索能不能搜到", "项目结束整理知识库"]
 description: Use when 吸收/复盘收尾：重建索引→检索验证→案例课→发布。
 ---
 

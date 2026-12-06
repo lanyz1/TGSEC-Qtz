@@ -1,5 +1,6 @@
 ---
 name: pki-cert-ops-and-gm-crypto
+aliases: ["证书链怎么看", "国密sm2怎么测", "自建ca签证书", "gmssl实测一把"]
 description: "Use when 打证书/PKI/国密面。证书链审计+私有CA+GMSSL实测。"
 version: 1.0.0
 created_by: agent

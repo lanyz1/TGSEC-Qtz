@@ -1,5 +1,6 @@
 ---
 name: gpu-panel-unauth-hunting
+aliases: ["找没鉴权的AI面板", "公网算力面板未授权", "批量搜暴露的Jupyter"]
 description: >-
   Use when hunting public GPU/AI panels for unauth access.
 ---

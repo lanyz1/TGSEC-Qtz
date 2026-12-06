@@ -1,5 +1,6 @@
 ---
 name: rbac-bypass-authz
+aliases: ["普通账号去打管理接口", "改个role字段成管理员", "低权token能不能越权", "批量删的时候混进别人的id", "接口换成put再试一次"]
 description: >-
  RBAC/BFLA 垂直越权：已有低权票时打管理 API、角色继承/参数提权、
  X-HTTP-Method-Override、PATCH/PUT、批量 ids、/me 写 role/authorityId、

@@ -1,5 +1,6 @@
 ---
 name: msf-oneshot
+aliases: ["用msf打永恒之蓝", "一行命令起反弹shell", "msf生成个payload", "msf连上去提权"]
 description: Metasploit Framework 调用方法论（一行式 + 交互式）。当需要利用操作系统级漏洞（如 EternalBlue/MS17-010）、数据库远程漏洞（如 PostgreSQL/MySQL RCE）、网络服务漏洞（SMB/RDP/FTP）、需要生成 payload、启动反弹 shell…
 metadata:
   tags: "metasploit,msf,msfconsole,meterpreter,exploit,eternalblue,ms17-010,payload,远程利用,操作系统漏洞,数据库漏洞,后渗透,msfvenom,handler,interactive_session"

@@ -1,5 +1,6 @@
 ---
 name: llm-cloud-deployment
+aliases: ["租显卡自己部署模型", "云上GPU跑开源模型", "要多大显存才够", "自己搭一套推理服务"]
 description: >-
   测绘引擎·Size hardware + rent GPUs to self-host an open-source LLM.
 owned: true

@@ -1,5 +1,6 @@
 ---
 name: frontend-crypto-transport-reverse
+aliases: ["前端加密的密码怎么解", "登录包加密抓不到明文", "jsencrypt那套怎么解", "加密接口怎么重放"]
 description: "Use when 前端 crypto-js/jsencrypt 加密传输需逆向解密复现。"
 ---
 

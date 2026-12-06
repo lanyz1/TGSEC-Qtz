@@ -1,5 +1,6 @@
 ---
 name: freepbx-unauth-rce
+aliases: ["话务台没登录能打进去", "电话交换系统未授权口", "8001那个管理口怎么绕", "missedcall注入改超管"]
 description: >-
  授权目标上 FreePBX 未授权面：CVE-2026-73665 UCP Socket.IO namespace
  绕过衔 AMI RCE；CVE-2026-73663 missedcall SIP From SQLi 改超管。

@@ -1,5 +1,6 @@
 ---
 name: kerberos-agent-jwt-default-key
+aliases: ["摄像头密钥还是默认的", "伪造admintoken看视频", "这套摄像头签名没换过", "JWT密钥能猜出来"]
 description: "Use when 目标是 Kerberos Open Source 摄像头 agent（<3.14.4）：硬编码 JWT key TOBECHANGED，伪造 admin token 读密钥、接管视频流。"
 version: 1.0.0
 revision_date: 2026-11-24

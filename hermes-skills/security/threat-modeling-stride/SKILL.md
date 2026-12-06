@@ -1,5 +1,6 @@
 ---
 name: threat-modeling-stride
+aliases: ["开发问威胁建模咋写", "按STRIDE过一遍设计", "架构图拆成威胁点", "设计阶段看哪能被打"]
 description: "Use when 要 STRIDE 威胁建模：P1-P8 流水产出 11 件。"
 ---
 

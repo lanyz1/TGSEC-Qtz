@@ -1,5 +1,6 @@
 ---
 name: interactive-captcha-solving
+aliases: ["登录卡在滑块验证", "滑块拖不过去怎么办", "注册要拖拼图验证", "这个拖拽验证码怎么过"]
 description: "Use when a drag-slider captcha gates login or signup."
 version: 1.0.0
 tags: [captcha, slider, drag, puzzle, uni-app, openim, register, login]

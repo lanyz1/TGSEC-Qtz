@@ -1,5 +1,6 @@
 ---
 name: flutter-hidden-api-reverse
+aliases: ["包里翻不到真接口", "抓包只有壳的请求", "真接口藏哪了", "App真实域名怎么找"]
 description: "Use when a Flutter APK hides its real API."
 ---
 

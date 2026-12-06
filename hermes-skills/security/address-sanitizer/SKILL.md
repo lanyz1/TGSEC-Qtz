@@ -1,5 +1,6 @@
 ---
 name: address-sanitizer
+aliases: ["跑fuzz报内存越界", "堆溢出崩溃怎么定位", "ASan编译参数怎么加", "释放后又用了直接崩"]
 description: >-
  测绘引擎·AddressSanitizer detects memory errors during fuzzing. Use when fuzzing C/C++ code
  to find buffer overflows and use-after-free bugs. --- # AddressSanitizer (ASan)

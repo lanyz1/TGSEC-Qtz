@@ -1,5 +1,6 @@
 ---
 name: gcp-workspace-pivot
+aliases: ["从GCP打到企业邮箱", "云平台怎么穿到邮箱", "域委派能读邮件吗", "谷歌管理后台怎么进"]
 description: GCP 到 Google Workspace 的穿越攻击方法论。当已获取 GCP Service Account 或 Project 权限并发现目标组织使用 Google Workspace、需要从云平台穿越到企业邮件/文档/管理控制台、或发现 Domain-Wide Delegation…
 metadata:
   tags: "gcp,google-workspace,gsuite,domain-wide-delegation,dwd,oauth,gmail,drive,calendar,admin-directory,穿越,Workspace攻击"

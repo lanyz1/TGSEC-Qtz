@@ -1,5 +1,6 @@
 ---
 name: web3-audit
+aliases: ["合约审计怎么报价", "重入漏洞怎么审", "闪电贷攻击POC怎么写"]
 description: Smart contract security audit — 10 DeFi bug classes (accounting desync, access control, incomplete path, off-by-one, oracle, ERC4626, reentrancy, flash loan, signature replay, proxy), pre-dive kill signals (TVL < $500K etc), Foundry PoC template, grep patterns for each class, and real Immunefi paid examples. Use for any Solidity/Rust contract audit or when deciding whether a DeFi target is worth hunting.
 version: 1.1.0
 revision_date: 2026-07-25

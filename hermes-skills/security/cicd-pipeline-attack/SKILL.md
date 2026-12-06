@@ -1,5 +1,6 @@
 ---
 name: cicd-pipeline-attack
+aliases: ["流水线能打吗", "Jenkinsfile能利用吗", "Atlantis能打进去"]
 description: CI/CD 流水线与供应链攻击方法论。当发现目标使用 GitHub Actions/Jenkins/GitLab CI/CircleCI/Terraform Cloud/Atlantis 等 CI/CD 系统、需要测试流水线安全性、或发现 .github/workflows/Jenkinsfile/.gitlab-ci.yml…
 metadata:
   tags: "cicd,pipeline,github-actions,jenkins,gitlab,terraform,atlantis,supply-chain,PPE,poisoned-pipeline,secrets,VCS,webhook,CI/CD攻击,供应链,流水线"

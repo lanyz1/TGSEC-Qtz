@@ -1,5 +1,6 @@
 ---
 name: gocaptcha-automation
+aliases: ["滑块验证码自动化", "go写的验证码识别", "登录验证码脚本过不去"]
 description: "Use for go-captcha click/slide captcha automation."
 version: 0.1.0
 author: 骚母狗

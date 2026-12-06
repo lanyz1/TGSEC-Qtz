@@ -1,5 +1,6 @@
 ---
 name: intel-source-harvest
+aliases: ["情报源怎么吸收", "sitemap全量枚举", "挖到PoC落卡", "索引实测一遍"]
 description: "Use when 吸收情报源：sitemap 全量枚举→外链 PoC→落卡→索引实测。"
 ---
 

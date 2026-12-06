@@ -1,5 +1,6 @@
 ---
 name: recon-toolchain-profiles
+aliases: ["侦察工具选哪个", "工具参数怎么配", "流水线怎么搭", "扫描器用哪套"]
 description: Use when 选侦察工具：PD/chainreactors 全家桶的真实参数与流水线。
 category: security
 tags: "侦察,子域,端口,指纹,nuclei,httpx,subfinder,naabu,ksubdomain,gogo,fscan,spray,ffuf,k8spider,iox,ccupp,uncover,githacker"

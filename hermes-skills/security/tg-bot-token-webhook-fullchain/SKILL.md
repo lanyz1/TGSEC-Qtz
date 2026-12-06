@@ -1,5 +1,6 @@
 ---
 name: tg-bot-token-webhook-fullchain
+aliases: ["拿到bottoken怎么全接管", "改webhook指到自己机器", "云控面板里翻token", "webhook没校验secret"]
 description: "TG bot token/webhook渗透时使用。触发: bot token接管, setWebhook, 云控面板。"
 version: 1.0.0
 license: MIT

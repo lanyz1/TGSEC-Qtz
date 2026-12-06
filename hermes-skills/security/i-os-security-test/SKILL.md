@@ -1,5 +1,6 @@
 ---
 name: i-os-security-test
+aliases: ["iOS包怎么脱壳", "越狱机上怎么跑测试", "ipa包怎么逆向看逻辑", "iOS抓包抓不到怎么办"]
 description: 🍎 iOS安全测试 (iOS Security Testing)
 ---
 

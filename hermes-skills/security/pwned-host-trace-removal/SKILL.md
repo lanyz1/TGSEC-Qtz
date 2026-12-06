@@ -1,5 +1,6 @@
 ---
 name: pwned-host-trace-removal
+aliases: ["把马从机器上删干净", "清掉日志和上传文件", "主机上留的痕迹怎么擦"]
 description: Use when 要从被拿下主机上真删植入物痕迹。
 version: 1.0.0
 tags: [pentest, cleanup, teardown, webshell, hygiene]

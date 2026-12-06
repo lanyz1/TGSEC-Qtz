@@ -1,5 +1,6 @@
 ---
 name: redteam-anti-forensics
+aliases: ["打完怎么清日志", "windows事件日志怎么删", "时间戳怎么改回去", "痕迹清除要做哪些"]
 description: |
   红队反取证方法论：日志清理（Windows 事件日志/Linux syslog/journal）、
   时间戳篡改（Timestomp/touch -r/debugfs ctime）、文件系统反取证（NTFS ADS/安全删除）、

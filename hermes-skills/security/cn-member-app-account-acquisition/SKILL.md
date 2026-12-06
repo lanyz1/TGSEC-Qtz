@@ -1,5 +1,6 @@
 ---
 name: cn-member-app-account-acquisition
+aliases: ["没账号怎么进去", "邀请制App想弄个号", "会员App注册不了", "怎么搞到能用的账号"]
 description: "Use when a closed CN member app needs an account."
 version: 0.1.0
 tags: [cn-member-app, invite-code, registration, kyc, plaintext-login, uid, userid, thinkphp]

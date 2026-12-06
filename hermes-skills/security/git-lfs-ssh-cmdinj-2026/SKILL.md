@@ -1,5 +1,6 @@
 ---
 name: git-lfs-ssh-cmdinj-2026
+aliases: ["拉大文件的时候会执行命令吗", "改一下lfsconfig会怎样", "仓库客户端拉代码时命令执行", "大文件仓库拉取能打吗"]
 description: "Use when 打 Git LFS 客户端（.lfsconfig 注入）。"
 version: 1.0.0
 tags: [git-lfs, lfs, git, lfsconfig, ssh-url, ssh-go, getlfsexeargs, command-injection, argument-injection, cwe-78, cwe-88, supply-chain, client-side, developer-workstation, git-pull, git-clone, cve-2026-69260, 69260, ghsa-w3f2-pr6x-wwjc, 3-8-0, 3-8-1]

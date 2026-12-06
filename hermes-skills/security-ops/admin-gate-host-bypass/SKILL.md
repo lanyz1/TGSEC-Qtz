@@ -1,5 +1,6 @@
 ---
 name: admin-gate-host-bypass
+aliases: ["IP白名单怎么绕过去", "换host头能不能进", "管理面先确认能不能访问", "405是不是路由提示"]
 description: Use when an admin login sits behind an IP/host allowlist, or when asked 管理面访问确认 / admin access confirmation. 先交六项确认报告，再谈打入；两者是不同交付物。含多前置域名回放、405 路由 oracle、need_2fa 二次门。
 ---
 

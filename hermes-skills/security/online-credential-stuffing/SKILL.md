@@ -1,5 +1,6 @@
 ---
 name: online-credential-stuffing
+aliases: ["拿泄露的库去撞一下", "弱口令批量试会不会锁号", "撞中了怎么把数据拉出来", "账号能不能直接接管"]
 description: 在线撞库与账号接管，泄露账号枚举+弱密码爆破+命中数据提取。触发撞库弱口令。
 version: 1.0.0
 author: Hermes Agent

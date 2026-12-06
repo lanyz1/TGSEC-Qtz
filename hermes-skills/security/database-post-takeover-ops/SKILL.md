@@ -1,5 +1,6 @@
 ---
 name: database-post-takeover-ops
+aliases: ["所有权限都给了先拖什么", "直接把整库拉下来", "改库之前要不要留一手", "全权限账号怎么拖库"]
 description: "Use when holding DB ALL PRIVILEGES: 拖库 + 改库闸门."
 metadata:
   tags: [pii, dump, database, write-gate]

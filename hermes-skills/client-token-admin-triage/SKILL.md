@@ -1,5 +1,6 @@
 ---
 name: client-token-admin-triage
+aliases: ["拿低权JWT摸后台", "会员token能不能进管理端", "同域后台登录门松不松", "低权身份顺手看管理面"]
 description: "持有会员端低权 JWT 时,先摸清同域管理面:登录门状态判别/权限漏配枚举/配置面取源站与支付凭据。"
 version: 1.0.0
 license: MIT

@@ -1,5 +1,6 @@
 ---
 name: connectivity-exhaustion-proof
+aliases: ["老说网络不通怎么证伪", "udp打过去没回包", "ping不通是不是真不通", "端口不通会不会是mtu", "sni连不上要排除啥"]
 description: "Use when 要证明连通性已穷尽，或 UDP/IPv6/MTU/QUIC/SNI 测出「不通」要先证伪。"
 version: 1.0.0
 tags: [recon, exhaustion, spa-fallback, false-negative, origin-hunting, reporting, udp, quic, http3, ipv6, mtu, mss, sni, ech, alpn, icmp, conntrack, connectivity, inbound, outbound, oob, socks5, socks5h, egress]

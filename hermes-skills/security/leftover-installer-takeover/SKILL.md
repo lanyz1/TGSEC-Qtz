@@ -1,5 +1,6 @@
 ---
 name: leftover-installer-takeover
+aliases: ["安装向导还活着", "install.php还能走一遍", "重装页面能直接进", "装完没删安装目录"]
 description: "Use when 目标暴露活体安装向导(install.php/setup.php)或重装面板。"
 license: MIT
 metadata:

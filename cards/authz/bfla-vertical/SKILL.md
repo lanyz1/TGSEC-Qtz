@@ -1,5 +1,6 @@
 ---
 name: bfla-vertical
+aliases: ["普通会员能不能打管理接口", "低权token访问admin通不通", "管理接口只回401怎么办", "越权到后台算不算拿到管理权"]
 description: >-
   功能级越权（BFLA / 垂直越权）工序卡。触发：手里有普通会员或只读 token，
   要打 /admin /manage /api/v1/admin 一类管理接口，且匿名票回 401。

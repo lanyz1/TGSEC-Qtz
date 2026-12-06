@@ -1,5 +1,6 @@
 ---
 name: cn-member-registration-identity-ops
+aliases: ["实名那关怎么过", "身份信息怎么搞", "注册卡在人脸识别", "批量注册要过实名"]
 description: "Use when CN member registration/KYC gates block access."
 version: 1.0.0
 tags: [pentest, member-api, registration, kyc, identity, pii, oracle, cn-platform]

@@ -1,5 +1,6 @@
 ---
 name: app-layer-login-ratelimit
+aliases: ["登几次就被锁了", "全局401中间件怎么绕", "验证码能不能绕过", "撞库被限速了怎么办"]
 description: "Use when login lockout or global 401 write middleware."
 version: 0.1.0
 tags: [ratelimit, xff, login, auth-middleware, secret-gate, python-panel]

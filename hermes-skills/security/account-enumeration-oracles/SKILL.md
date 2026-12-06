@@ -1,5 +1,6 @@
 ---
 name: account-enumeration-oracles
+aliases: ["怎么判断账号存不存在", "先枚举用户名再撞", "登录报错不一样能枚举吗", "账号存在性怎么测"]
 description: "打认证面时先找账号存在性 oracle 枚举真名，再定向撞弱口令。"
 ---
 

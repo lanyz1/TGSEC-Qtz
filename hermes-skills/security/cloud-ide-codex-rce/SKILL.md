@@ -1,5 +1,6 @@
 ---
 name: cloud-ide-codex-rce
+aliases: ["AI编程控制台默认口令", "那家编程助手能打吗", "登进去就能root执行", "登录页没密码直接进"]
 description: >-
   云 IDE / Codex 系 AI 编程平台：弱口令→Root RCE→凭证链。
   公网暴露的 AI 编程控制台（含 OpenAI Codex 系、各厂编程助手）：

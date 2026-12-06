@@ -1,5 +1,6 @@
 ---
 name: re-uefi
+aliases: ["BIOS固件怎么拆开看", "这bootkit藏在哪个阶段", "固件里的DXE驱动在哪"]
 description: >
   UEFI/BIOS 固件：SEC/PEI/DXE/BDS 阶段判定、DXE 驱动、UEFI 模块、bootkit。
   触发词：UEFI、BIOS、DXE、PEI、SEC、PEIM、HOB、bootkit、Secure Boot、EFI 固件、runtime driver

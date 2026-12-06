@@ -1,5 +1,6 @@
 ---
 name: log-endpoint-secret-harvest
+aliases: ["日志接口没登录就能看", "日志里全是明文密钥", "从监控日志里捞AK", "grafana没密码能进"]
 description: >-
   Use when 后台/监控有 logs、api-logs、events、runtime-logs、统计接口未授权或低权可读：
   日志里常带明文云 AK/SK、Bot Token、助记词、代理账号。含 Loki/Grafana 检索语法、正则清单、

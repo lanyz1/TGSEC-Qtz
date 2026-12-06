@@ -1,5 +1,6 @@
 ---
 name: unauth-sms-send-chain
+aliases: ["短信接口不用登录能发", "发码重置密码一条龙", "免登录发短信刷成本"]
 description: >-
   Use when 平台有免鉴权的短信发送/校验码接口（passport/sendSms、validatecode、resetpwd）：
   可无限发短信刷成本，并能拼成「发码→校验码可爆破/回显→重置密码」的账号接管三步链。

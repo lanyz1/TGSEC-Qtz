@@ -1,5 +1,6 @@
 ---
 name: http-request-smuggling
+aliases: ["请求走私怎么确认", "CL.TE怎么测", "前端拦住后端没拦", "反代后面能走私吗"]
 description: >-
  HTTP 请求走私（Request Smuggling）完整手法：CL.TE / TE.CL / TE.TE 变体识别、
  走私绕过前端访问控制、会话捕获、反射 XSS 转存储、

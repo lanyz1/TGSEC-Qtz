@@ -1,5 +1,6 @@
 ---
 name: mssql-injection-family
+aliases: ["注入点是不是sqlserver", "报错注入怎么打出来", "堆叠注入能不能拿到sa", "数据库注入到命令执行"]
 description: Use when attacking MSSQL/SQLi — 判型→报错/UNION/盲注→堆叠→getshell。
 ---
 

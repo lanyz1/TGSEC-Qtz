@@ -1,5 +1,6 @@
 ---
 name: mass-assignment-role
+aliases: ["注册接口试role能不能写进去", "资料更新塞个status试试", "多传字段读完看生效没", "balance字段能不能改成大数"]
 description: >-
   批量赋值提权工序卡。触发：注册、资料更新、审批提交、KYC、工单类接口可写，
   想往里塞 role/is_admin/status/balance/tenant。产出：逐字段回灌矩阵 + 读回对差证据 + 是否真生效。

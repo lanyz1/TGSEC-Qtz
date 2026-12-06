@@ -1,5 +1,6 @@
 ---
 name: session-token-lifecycle
+aliases: ["登出后旧cookie还能用", "改完密码会话没失效", "JSESSIONID能不能固定", "token签名对但线上401", "cookie挂在父域上"]
 description: >-
   会话票据生命周期工序。触发：cookie 里是 JSESSIONID/PHPSESSID/satoken/session=、
   登出后旧 cookie 还能用、改密后旧会话仍活、token 签名对但线上 401、

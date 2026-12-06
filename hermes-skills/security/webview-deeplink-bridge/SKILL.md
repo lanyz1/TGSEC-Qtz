@@ -1,5 +1,6 @@
 ---
 name: webview-deeplink-bridge
+aliases: ["app里h5能不能读文件", "jsbridge方法怎么枚举", "deeplink能不能拉起页面", "本地http服务能访问吗"]
 category: mobile-pentest
 priority: P1
 score: 6

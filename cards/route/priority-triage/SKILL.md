@@ -1,5 +1,6 @@
 ---
 name: priority-triage
+aliases: ["这一堆IP先打哪个", "清单回来了不知道打谁", "哪个资产最值得打", "6379和8080先打谁"]
 description: >-
   资产收完、要决定先打谁时的排序卡。触发：「先打哪个」「哪个最值」「清单回来了不知道怎么下手」、
   redteam_asset_stats 显示资产全部 untested、子智能体交回一大串 IP、得分还是 0、

@@ -1,5 +1,6 @@
 ---
 name: virtualbox-vuln-matrix
+aliases: ["虚拟机逃逸打哪个洞", "7.2版本有哪些洞", "条类型混淆是干什么的"]
 description: "Use when 有 VirtualBox 7.2.20 本地面：6 条类型混淆/堆溢出/任意读写/文件写。"
 ---
 

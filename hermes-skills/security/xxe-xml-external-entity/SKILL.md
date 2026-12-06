@@ -1,5 +1,6 @@
 ---
 name: xxe-xml-external-entity
+aliases: ["解析器会不会拉外部实体", "OOXML导入读本地文件", "外部实体注入攻击手册", "可扩展标记语言解析漏洞利用", "通过文档解析读文件探内网"]
 description: >-
   XXE playbook. Use when XML, SVG, OOXML, SOAP, or parser-driven imports may resolve external entities, files, or internal network resources.
 ---

@@ -1,5 +1,6 @@
 ---
 name: re-mobile-pack
+aliases: ["乐固的壳怎么脱", "梆梆加固脱不出来", "360加固的app怎么搞", "DEX被加固了怎么还原"]
 description: >
   Android 加固脱壳专项：乐固/360/梆梆/爱加密、DEX 恢复。
   触发词：脱壳、Android加固、DEX脱壳、乐固、梆梆、360加固、爱加密

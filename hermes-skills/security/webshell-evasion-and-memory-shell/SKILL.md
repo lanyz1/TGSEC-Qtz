@@ -1,5 +1,6 @@
 ---
 name: webshell-evasion-and-memory-shell
+aliases: ["java内存马怎么注入", "马要过杀软和流量", "免杀那四步怎么走", "哥斯拉流量被认出来"]
 description: Webshell 免杀与 Java 内存马时用：混淆/流量/注入/查杀四段。
 ---
 

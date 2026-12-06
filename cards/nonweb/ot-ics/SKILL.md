@@ -1,5 +1,6 @@
 ---
 name: ot-ics
+aliases: ["502端口开着是PLC吗", "工控网段怎么摸", "组态王页面能进去", "Modbus只读读过程值"]
 description: >-
   工控 / OT 网段出现在范围内时用。触发：502（Modbus）、102（S7comm）、20000（DNP3）、4840（OPC UA）、
   2404（IEC 104）、44818（EtherNet/IP）、47808（BACnet）、34962-34964（Profinet）开放，

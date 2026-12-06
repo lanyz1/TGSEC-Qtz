@@ -1,5 +1,6 @@
 ---
 name: attribution-disproof-gate
+aliases: ["这旁站是不是目标的", "同IP能不能一起打", "打之前先否证一下"]
 description: "Use when 怀疑旁站/同源码站/同IP是目标资产;先做五条否证再并案. 打错对象前过反证闸."
 tags: [归属, 并案, 旁站, 共享主机, 支付网关, 反证, 报告口径]
 ---

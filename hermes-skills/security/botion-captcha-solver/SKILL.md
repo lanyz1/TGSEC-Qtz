@@ -1,5 +1,6 @@
 ---
 name: botion-captcha-solver
+aliases: ["点选验证码怎么过", "登录卡在点选验证", "验证码点字顺序怎么破"]
 description: Use when a botion point-click captcha gates a form.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: evidence-gate
+aliases: ["这个真能打通吗", "只有一张截图能算数吗", "扫描器说有问题要不要信", "能不能直接标已确认"]
 description: >-
   准备写「已确认 / 已打通 / 存在漏洞」之前的最后一道闸。触发：要 redteam_vuln_add 或把状态改 confirmed、
   子智能体回报「验证通过」、报告里要出现某条成果、手上只有一张截图、只有扫描器一句 vulnerable、

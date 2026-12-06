@@ -1,5 +1,6 @@
 ---
 name: gambling-fund-flow-audit
+aliases: ["充提比怎么算", "沉睡大额账号怎么找", "假量怎么识别", "平台资金流水核对"]
 description: "Use when 资金面核算：充值提现比、沉睡大额、假量识别。"
 tags: [资金面, 充值提现比, 沉睡账户, 代理树, 假量识别, 明文密码]
 ---

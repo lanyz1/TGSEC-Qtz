@@ -1,5 +1,6 @@
 ---
 name: linux-host-hardening
+aliases: ["sshd加固顺手做掉", "防火墙和防爆破先配上", "口令轮换怎么弄", "新机器上线前怎么加固"]
 description: "Use when hardening a Linux host: sshd/ufw/fail2ban/口令轮换."
 version: 1.0.0
 tags: [hardening, defense, fail2ban, ufw, sshd, credential-rotation]

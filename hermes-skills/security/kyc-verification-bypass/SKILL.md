@@ -1,5 +1,6 @@
 ---
 name: kyc-verification-bypass
+aliases: ["实名过不去怎么绕", "活体检测能骗过去吗", "伪造身份过审", "KYC把功能挡住了"]
 description: 'Use when 平台功能被 KYC/实名认证/活体检测挡在门外，要伪造身份过审。'
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: ga-gated-admin-login
+aliases: ["登录要动态码怎么办", "totp六位数怎么搞", "管理员后台卡在两步验证"]
 description: "Use when an admin login requires a GA/TOTP code."
 version: 1.0.0
 tags: [ga, totp, 2fa, admin-panel, fastadmin, lockout, auth-surface]

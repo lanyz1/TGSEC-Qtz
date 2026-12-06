@@ -1,5 +1,6 @@
 ---
 name: magic-link-token-reuse
+aliases: ["免密登录链接能重复用", "tokenlogin接口批量吐token", "登录链接拿到等于进后台", "token兑换一次还能再用"]
 description: >-
   Use when 平台有「免密登录链接 / tokenlogin」接口：token 经接口批量返回、可重复兑换、长期有效，拿到
   任一条即等于该账号会话。含枚举接口定位、兑换时序、单点冲突探测与影响面口径。

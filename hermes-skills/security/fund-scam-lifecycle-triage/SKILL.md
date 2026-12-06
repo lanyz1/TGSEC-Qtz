@@ -1,5 +1,6 @@
 ---
 name: fund-scam-lifecycle-triage
+aliases: ["盘子拖提现是在哪一步", "提现审核卡三天了", "这盘还能撑多久", "生命周期怎么判"]
 description: "Use when a fund-scam platform stalls: grade its lifecycle."
 version: 0.1.0
 tags: [fund-scam, ponzi, lifecycle, triage, ledger, shutdown-window, salvage]

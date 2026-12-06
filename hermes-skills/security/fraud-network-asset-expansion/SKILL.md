@@ -1,5 +1,6 @@
 ---
 name: fraud-network-asset-expansion
+aliases: ["这诈骗站还有多少兄弟", "一个域名牵出一片站", "看它整个网络资产", "同伙的站怎么找"]
 description: Use when a fraud domain must expand into its whole network.
 ---
 

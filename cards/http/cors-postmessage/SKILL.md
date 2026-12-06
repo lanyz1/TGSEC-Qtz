@@ -1,5 +1,6 @@
 ---
 name: cors-postmessage
+aliases: ["页面发消息不验来源", "iframe嵌进去能读东西吗", "aca回显还带credentials", "前端监听消息不查来源"]
 description: >-
   跨域信任配置错误工序卡。触发：`Access-Control-Allow-Origin` 回显了你发过去的 Origin；
   `Access-Control-Allow-Credentials: true` 和通配/回显同时出现；`ACAO: null`；

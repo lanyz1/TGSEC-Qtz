@@ -1,5 +1,6 @@
 ---
 name: encrypted-proxy-node-triage
+aliases: ["trojan节点怎么当出口用", "xray节点能拿来换IP吗", "代理节点连不上怎么排查", "现成节点怎么变成出口"]
 description: "Use when a trojan/xray node must become an egress."
 version: 1.0.0
 tags: [pentest, egress, trojan, xray, pprof, go-build-tags, proxy]

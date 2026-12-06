@@ -1,5 +1,6 @@
 ---
 name: supply-chain-security
+aliases: ["依赖投毒怎么搞", "镜像源能不能劫持", "发布环节有没有缝", "上游库漏洞能不能利用", "构建环节从哪切进去"]
 description: 软件供应链安全测试：依赖投毒、包镜像劫持、CI/CD 管道、构建/发布环节、上游库漏洞利用面。触发关键词：供应链、依赖投毒、CI/CD安全、软件供应链。
 ---
 # Supply Chain Security Testing

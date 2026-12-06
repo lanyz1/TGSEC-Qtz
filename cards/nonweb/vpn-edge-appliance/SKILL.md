@@ -1,5 +1,6 @@
 ---
 name: vpn-edge-appliance
+aliases: ["citrix登录页怎么打", "pulse那台网关有洞吗", "cookie里带webvpn是啥设备", "全局保护登录页版本多少"]
 description: >-
   边界 VPN / 接入网关被暴露（互联网侧或内网管理区）时用。触发：`/+CSCOE+/logon.html`、`/remote/login?lang=en`、
   `/vpn/index.html`、`/dana-na/auth/url_default/welcome.cgi`、`/global-protect/login.esp`、`/mgmt/tm/sys/version` 回 401，

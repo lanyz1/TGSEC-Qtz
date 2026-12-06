@@ -1,5 +1,6 @@
 ---
 name: pyinstaller-exe-re
+aliases: ["pyinstaller打包的怎么破", "exe注册码怎么爆破", "打包的exe怎么破解授权"]
 description: >-
   测绘引擎·Use when cracking PyInstaller-packed Python .exe files.
 owned: true

@@ -1,5 +1,6 @@
 ---
 name: php-disable-functions-ops
+aliases: ["system被禁了还能干啥", "禁用函数一堆还能读文件吗", "马传上去啥函数都用不了", "FPM绕过打不通怎么办", "受限shell还能干哪些事"]
 description: >-
   PHP disable_functions 受限环境下的实战操作: 不需要bypass也能完成任务的思路。
   file_get_contents/scandir/PDO/fopen 系列不受限时的全功能操作手法。

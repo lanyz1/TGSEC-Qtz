@@ -1,5 +1,6 @@
 ---
 name: authbypass-miss-pack-2026
+aliases: ["越权访问怎么测", "普通用户能改别人单吗", "接口没校验权限", "换个uid就能读数据", "后台接口不验身份"]
 description: "Use when 打认证与授权绕过。"
 version: 1.0.0
 tags: [authbypass-miss-pack, cve, poc, 2026, cve-2026-20182, cve-2026-28363, cve-2026-19490, cve-2026-0073, cve-2026-0265, cve-2026-10520-cve-2026-10523, cve-2026-2699-cve-2026-2701, cve-2026-2991, cve-2026-33186, cve-2026-67276, cve-2026-93958, cisco, catalyst, wan, openclaw, security, monitor, netscaler, saml, http, android, adbd, tls, vulnerability, assessment, tool, ivanti, sentry, rce, progress, sharefile, bypass, patient, mikrotik, routeros, link, r95, be9500]

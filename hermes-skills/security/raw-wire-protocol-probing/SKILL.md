@@ -1,5 +1,6 @@
 ---
 name: raw-wire-protocol-probing
+aliases: ["客户端说协议版本不支持", "老服务连不进去怎么办", "直接发裸包试一下协议", "老版本认证能不能爆破"]
 description: "客户端库拒连老旧服务时用:裸 wire 协议指纹+认证爆破。触发 wire version/SCRAM。"
 version: 1.0.0
 license: MIT

@@ -1,5 +1,6 @@
 ---
 name: re-variant
+aliases: ["两个样本是不是同源", "补丁diff对比一下", "函数匹配跑一遍看看", "这变种是从哪冒出来的"]
 type: atomic
 description: >
   二进制变体/补丁对比：函数匹配、N-day 补丁 diff、变体溯源与相似度分析。

@@ -1,5 +1,6 @@
 ---
 name: virtualization-hypervisor
+aliases: ["vcenter和esxi一起看", "5480管理口能进吗", "宿主机5985开着吗", "虚拟机磁盘快照离线读"]
 description: >-
   虚拟化管理面与 Hypervisor 暴露时用。触发：vCenter `/ui/` + `/sdk/vimService.wsdl`、ESXi `/ui/` + `/folder`、
   5480（VAMI）、9443、902/427 开放，Hyper-V 宿主的 5985/5986（WinRM）、2179（VM console），

@@ -1,5 +1,6 @@
 ---
 name: oss-version-patch-diffing
+aliases: ["版本差几个补丁看改了啥", "拿tag对比找修复点", "开源产品版本比对"]
 description: "Use when a target runs a known OSS product; diff tags."
 version: 1.0.0
 tags: [pentest, fingerprint, version, patch-diff, github, oss]

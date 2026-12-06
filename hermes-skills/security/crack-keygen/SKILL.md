@@ -1,5 +1,6 @@
 ---
 name: crack-keygen
+aliases: ["帮我破个软件授权", "注册码能不能算出来", "绕过软件激活", "试用期到了怎么续"]
 description: Complete software cracking toolkit — key generation, license bypass, binary patching, DRM removal, serial generation, activation bypass, trial…
 ---
 

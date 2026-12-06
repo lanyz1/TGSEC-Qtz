@@ -1,5 +1,6 @@
 ---
 name: shizhan-pack-router
+aliases: ["实战技能包在哪找", "401403那篇长文在哪", "Host头攻击的卡放哪了"]
 description: >-
   实战技能包路由。用户提到实战技能包、Ghost Bits、401-403、
   type juggling、Host 头攻击、XSS/SQLi 长文时使用。

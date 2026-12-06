@@ -1,5 +1,6 @@
 ---
 name: c-review
+aliases: ["C代码内存漏洞怎么看", "源码审UAF怎么找", "整数溢出该审哪里", "C服务端程序审一遍"]
 description: >-
  测绘引擎·Performs comprehensive C/C++ security review for memory corruption, integer
  overflows, race conditions, and platform-specific vulnerabilities. Use when auditing

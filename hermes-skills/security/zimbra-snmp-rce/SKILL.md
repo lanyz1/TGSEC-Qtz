@@ -1,5 +1,6 @@
 ---
 name: zimbra-snmp-rce
+aliases: ["zimbrasnmp命令注入", "邮件服务器能打进系统吗", "发封信就能执行命令"]
 description: >-
  授权目标上 Zimbra Collaboration SNMP 通知命令注入（CVE-2026-73570）：可选
  zimbra-snmp + snmp_notify + swatchdog 时，未认证 SMTP 可以 zimbra 用户执行命令。

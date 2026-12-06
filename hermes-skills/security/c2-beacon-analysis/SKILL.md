@@ -1,5 +1,6 @@
 ---
 name: c2-beacon-analysis
+aliases: ["抓到的马上线怎么分析", "cs木马配置怎么提取", "beacon回连地址在哪看", "内存dump怎么找C2"]
 description: "C2 Beacon 配置提取与分析。当捕获到 Cobalt Strike/Sliver/Havoc 等 C2 框架的 Beacon 样本、内存 dump、或网络流量时使用。提取 C2 地址、通信协议、Malleable Profile、Watermark 等关键情报。红队视角：了解蓝队如何从 Beacon 提取 IOC 以改进 C2 OPSEC"
 metadata:
   tags: "c2,beacon,cobalt strike,sliver,havoc,malleable,watermark,配置提取,C2分析,threat hunting"

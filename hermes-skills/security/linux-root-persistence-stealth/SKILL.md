@@ -1,5 +1,6 @@
 ---
 name: linux-root-persistence-stealth
+aliases: ["拿到root怎么留后门", "root后门怎么藏住", "重启也不掉的后门", "留了后门怕被查出来"]
 description: Use when root is held and persistence must stay hidden.
 tags: [后门加固, 后门隐秘, 持久化, 隐蔽后门, 提权后持久化, root保活, 自愈后门, SUID后门, FIM检测, Imunify360, cphulk, 痕迹清理, 冷启动验证, linux-persistence, backdoor-stealth, pam_exec, ld.so.preload, systemd-drop-in, auditd, ebpf, lkm, rootkit, cloud-init, static-pod, memfd, 检测面倒推]
 version: 1.0.0

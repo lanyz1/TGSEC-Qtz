@@ -1,5 +1,6 @@
 ---
 name: google-auth-admin-gate
+aliases: ["谷歌动态口令怎么绕", "管理员绑了2FA", "登录要6位动态码"]
 description: Use when admin login requires a Google Auth code.
 ---
 

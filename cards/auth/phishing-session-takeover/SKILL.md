@@ -1,5 +1,6 @@
 ---
 name: phishing-session-takeover
+aliases: ["密码对了卡在动态码", "过不去2FA有什么招", "用反代把Cookie拿到手", "有Cookie能不能直接进后台", "短信验证码收不到怎么办"]
 description: >-
   密码有了但过不去 2FA、要用钓鱼拿会话而不是密码、仿站/克隆登录页、Evilginx 反向代理、
   要拿 Cookie 直接接管后台时用。触发：口令已确认正确但卡在 6 位 OTP / 硬件 key / 短信码、

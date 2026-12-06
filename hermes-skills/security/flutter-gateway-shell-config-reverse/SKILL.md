@@ -1,5 +1,6 @@
 ---
 name: flutter-gateway-shell-config-reverse
+aliases: ["这包就是个壳子", "壳里配置写死了网关", "App只是个网关跳板", "从壳里抠出后端地址"]
 description: Use when an APK is a Flutter gateway shell.
 ---
 

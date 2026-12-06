@@ -1,5 +1,6 @@
 ---
 name: client-update-poisoning
+aliases: ["客户端更新包能换吗", "latest.yml指向我们的包", "内网软件源可写就投毒", "下次启动自动拉我们的马"]
 description: >-
   目标有桌面客户端（Electron / Tauri / .NET ClickOnce / Go 自更新）且更新动作可被替换时用。触发：客户端里出现
   `app-update.yml`、`latest.yml`、Tauri `updater` 端点、Squirrel / NSIS 升级脚本、APK 自有分发页带 `versionCode`、

@@ -1,5 +1,6 @@
 ---
 name: webmin-panel-vuln-matrix
+aliases: ["管理面板十来个越权点", "面板里能改root密码", "面板版本一路提到root", "10000端口那个面板"]
 description: "Webmin 2.670 面板 11 条越权到 root。"
 version: 1.0.0
 revision_date: 2026-11-17

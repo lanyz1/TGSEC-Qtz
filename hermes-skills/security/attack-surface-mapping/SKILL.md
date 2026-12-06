@@ -1,5 +1,6 @@
 ---
 name: attack-surface-mapping
+aliases: ["就看到一个登录页", "登录框后面还有啥", "先把攻击面画清楚", "只给个登录口怎么下手"]
 description: "Use when 只见登录页/要画攻击面：先业务面后探测。"
 ---
 

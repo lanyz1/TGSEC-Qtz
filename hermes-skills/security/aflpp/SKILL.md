@@ -1,5 +1,6 @@
 ---
 name: aflpp
+aliases: ["多核跑fuzz怎么配", "AFL++怎么起", "C项目模糊测试", "用什么fuzzer挖洞"]
 description: >-
  测绘引擎·AFL++ is a fork of AFL with better fuzzing performance and advanced features. Use
  for multi-core fuzzing of C/C++ projects. --- # AFL++ AFL++ is a fork of the original

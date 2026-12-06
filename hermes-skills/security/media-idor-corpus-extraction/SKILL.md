@@ -1,5 +1,6 @@
 ---
 name: media-idor-corpus-extraction
+aliases: ["改个id就能下别人文件", "媒体id越权拖全库", "文件id遍历批量下载", "换个编号把整批文件拉走"]
 description: "Use when a media-reference IDOR dumps a whole file corpus."
 version: 0.1.0
 tags: [idor, media, ocr, idcard, bulk-extraction, pii, cdn]

@@ -1,5 +1,6 @@
 ---
 name: payment-sdk-sourcemap-fullchain
+aliases: ["支付SDK的map文件", "前端map扒出接口", "druid未授权拖库", "支付js里翻密钥"]
 description: >-
   支付 SDK → Source Map → 后端全量数据拿取杀伤链。
   适用于电商/SaaS 站嵌入第三方支付 SDK（如 mypay.ink / xflypay / Stripe.js 自建封装）场景。

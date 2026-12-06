@@ -1,5 +1,6 @@
 ---
 name: sap-overpass-s4get-rce
+aliases: ["那个10.0分的洞怎么打", "消息服务器能未授权接管吗", "ERP不用账号直接打进去", "栈溢出preauth直接拿shell"]
 description: SAP ICM/Web Dispatcher/disp+work EPP栈溢出Pre-Auth RCE (CVE-2026-44756 CVSS 10.0) + NetWeaver Message Server未授权接管 (CVE-2026-58240 CVSS 9.8)；SAP Kernel Notes 3747649+3759472
 ---
 # Skill: sap-overpass-s4get-rce

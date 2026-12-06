@@ -1,5 +1,6 @@
 ---
 name: linux-lateral-movement
+aliases: ["拿到一台怎么横向过去", "用ssh密钥跳别的机器", "内网Linux之间怎么漫游", "共享目录能不能拿来横向"]
 description: >-
   Linux lateral movement playbook. Use after gaining initial access to pivot across Linux hosts via SSH hijacking, credential harvesting, internal pivoting, D-Bus exploitation, sudo token reuse, and shared filesystem abuse.
 ---

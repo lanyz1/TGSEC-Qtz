@@ -1,5 +1,6 @@
 ---
 name: humanize-automation
+aliases: ["鼠标轨迹太假了", "模拟真人点击怎么做", "滚动要像人一点", "自动化被风控认出来了"]
 description: Human-like mouse, keyboard and scroll behavior for behavioral bot bypass.
 version: 1.1.0
 revision_date: 2026-07-25

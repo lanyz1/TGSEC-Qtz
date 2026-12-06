@@ -1,5 +1,6 @@
 ---
 name: aspnet-viewstate-hunt
+aliases: ["aspx站看trace.axd", "报错页elmah能匿名看吗", "Telerik那个上传洞"]
 description: >-
   ASP.NET WebForms 猎面：ViewState 只签不加密、trace.axd/elmah.axd 匿名、
   Telerik RAU、双解析器误差。触发：__VIEWSTATE、X-AspNet-Version、.aspx、

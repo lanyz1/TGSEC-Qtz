@@ -1,5 +1,6 @@
 ---
 name: zombie-brute
+aliases: ["zombie爆破怎么用", "一堆协议一起爆破", "ssh密码用zombie跑"]
 description: 使用 zombie 进行多协议暴力破解。zombie 是 chainreactors 出品的高性能暴力破解工具，支持 SSH/FTP/MySQL/MSSQL/PostgreSQL/Redis/SMB/RDP/SNMP/LDAP/VNC 等 20+…
 metadata:
   tags: "zombie,brute,bruteforce,暴力破解,弱口令,密码,ssh,rdp,mysql,redis,smb,chainreactors,hydra"

@@ -1,5 +1,6 @@
 ---
 name: unauth-service-verification
+aliases: ["扫出来的服务是真的吗", "验证一下这个口子真能进", "无认证服务真假怎么分", "扫到一堆6379哪个真"]
 description: Use when scans find unauth services; verify real vs fake.
 ---
 

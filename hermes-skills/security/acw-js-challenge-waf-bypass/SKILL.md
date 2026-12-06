@@ -1,5 +1,6 @@
 ---
 name: acw-js-challenge-waf-bypass
+aliases: ["阿里云WAF挑战怎么绕", "acw那个滑块怎么过", "WAF放行的口子在哪", "假oracle别被骗了"]
 description: Use when 打阿里云 ACW 挑战式 WAF. 放行面判定+假 oracle 陷阱.
 ---
 

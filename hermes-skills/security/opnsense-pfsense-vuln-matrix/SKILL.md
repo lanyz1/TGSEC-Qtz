@@ -1,5 +1,6 @@
 ---
 name: opnsense-pfsense-vuln-matrix
+aliases: ["防火墙面板怎么拿到shell", "防火墙web面板能写文件吗", "面板上有没有能提权的洞", "配置注入在面板上好使吗", "CRLF注入能不能写配置"]
 description: "Use when 打 OPNsense/pfSense 防火墙面板：60 条 RCE/提权/配置注入/CRLF/文件写。"
 ---
 

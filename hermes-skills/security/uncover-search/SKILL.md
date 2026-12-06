@@ -1,5 +1,6 @@
 ---
 name: uncover-search
+aliases: ["一条命令查多个测绘引擎", "shodanfofa一起查", "用什么批量查暴露资产", "几个搜索引擎一起查"]
 description: "使用 uncover 聚合查询网络空间搜索引擎。当需要从 Shodan/Censys/FOFA/Hunter/Quake/ZoomEye 等引擎快速发现暴露资产时使用。uncover 统一了多个搜索引擎的查询接口，一条命令查询多个引擎。任何涉及资产发现、互联网测绘、暴露面排查的场景都应使用此技能"
 metadata:
   tags: "uncover,search,shodan,censys,fofa,hunter,quake,zoomeye,资产发现,互联网测绘,OSINT"

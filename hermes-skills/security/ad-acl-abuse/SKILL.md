@@ -1,5 +1,6 @@
 ---
 name: ad-acl-abuse
+aliases: ["域里谁是危险ACE", "域里能改别人密码那条权限", "影子凭证怎么给他加进去", "把ACE写到域管身上", "RBCD那套怎么配起来"]
 description: "Active Directory ACL 滥用攻击方法论。当 BloodHound 发现 GenericAll/WriteDACL/WriteOwner/GenericWrite/ForceChangePassword 等危险 ACE 时使用。覆盖 ACE 枚举、权限滥用链、Shadow Credentials、RBCD 攻击"
 metadata:
   tags: "acl,dacl,ace,genericall,writedacl,writeowner,ad,bloodhound,权限滥用,ACL攻击,shadow credentials"

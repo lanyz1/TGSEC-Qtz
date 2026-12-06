@@ -1,5 +1,6 @@
 ---
 name: membership-graph-join-idor
+aliases: ["加入码能看到成员名单", "改团队号能进别人群", "加群码泄露了花名册", "团队id一改就看到人"]
 description: "Use when team/group join codes leak a member roster."
 version: 1.0.0
 tags: [idor, authz, team, group, join-code, roster, membership, pii, graph]

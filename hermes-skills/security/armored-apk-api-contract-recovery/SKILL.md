@@ -1,5 +1,6 @@
 ---
 name: armored-apk-api-contract-recovery
+aliases: ["加固包还原后端接口", "jadx反编译找不到参数名", "dex里抠接口参数", "壳包接口还原不出来"]
 description: "Use when 加固 APK 要还原后端 API. 精确解 dex→jadx 四文件→参数名。"
 ---
 

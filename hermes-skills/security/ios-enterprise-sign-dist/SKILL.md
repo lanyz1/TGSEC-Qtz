@@ -1,5 +1,6 @@
 ---
 name: ios-enterprise-sign-dist
+aliases: ["企业签掉了怎么重签", "超级签分发这块怎么测", "ipa企业证书怎么发"]
 description: "Use when pentesting iOS enterprise-sign app distribution."
 ---
 

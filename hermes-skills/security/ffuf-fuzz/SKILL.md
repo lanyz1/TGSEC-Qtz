@@ -1,5 +1,6 @@
 ---
 name: ffuf-fuzz
+aliases: ["扫目录字典怎么设", "路径爆破扫不出东西", "参数fuzz没回显", "虚拟主机咋枚举", "POST数据怎么爆破"]
 description: "ffuf 模糊测试工具完整参考。用于目录/文件发现、参数 Fuzz、虚拟主机枚举、POST 数据 Fuzz、多位置 Fuzz。当需要对 Web 应用进行路径爆破、参数发现、子域名枚举时使用。比 gobuster/dirsearch 更灵活——支持多 FUZZ 位置和自定义过滤。任何需要 Web 路径或参数暴力枚举的场景都应使用此 skill"
 metadata:
   tags: "ffuf,fuzz,directory,brute force,parameter,vhost,wordlist,web,目录扫描,参数发现,模糊测试"

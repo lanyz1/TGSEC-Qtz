@@ -13,6 +13,8 @@ import os, re, json, glob, sqlite3, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KB = os.path.abspath(os.environ.get("ARSENAL_KB") or os.path.dirname(HERE))
+# 本地（Windows）兜底根：%USERPROFILE%\.dsh\tgsec-kb 下的 hermes-skills + cards
+_KBHOME = os.path.join(os.path.expanduser("~"), ".dsh", "tgsec-kb")
 
 def resolve_roots():
     env = os.environ.get("ARSENAL_ROOTS")
@@ -22,11 +24,26 @@ def resolve_roots():
     legacy = os.environ.get("ARSENAL_SKILLS")
     if legacy:
         base[0] = os.path.abspath(legacy)
+    # 2026-12-05 fix: 目录重组后 hermes-skills/cards 已不存在，旧默认会把索引建成 0 卡
+    # （rebuild.log 自 2026-12-05T02:51 起 total=0，闸门 2733 张磁盘卡全部「索引无」）。
+    # 未显式给 ARSENAL_ROOTS 时按现存目录兜底，顺序：现行 skills 根 + TGSEC cards 根。
+    if not any(os.path.isdir(p) for p in base):
+        alt = [os.path.join(_KBHOME, "hermes-skills"), os.path.join(_KBHOME, "cards")]
+        if any(os.path.isdir(p) for p in alt):
+            return [os.path.abspath(p) for p in alt]
     return base
 
 ROOTS = resolve_roots()
 DB = os.environ.get("ARSENAL_DB") or os.path.join(HERE, "arsenal.db")
 INCLUDE_STUBS = os.environ.get("ARSENAL_INCLUDE_STUBS") == "1"
+# 别名是否并进 headings（head 字段）。默认 1=并。
+# 注意 term_df 是从 name/desc/tags/headings/excerpt 统计 DF 的：把 10853 条口语别名
+# 并进 headings 会整体改变 idf 分布，实测 core96 TOP3 96/96 → 86/96（10 条中性说法召不回）。
+# 置 0 时别名只落在 skills.aliases 列 + body_fts 尾巴（稀有词通道），不动 head 与 idf。
+# 2026-12-06 侧库复测（ARSENAL_DB=…/head.db ARSENAL_ALIAS_IN_HEAD=1）：core96 TOP1 67/96
+# TOP3 86/96（门禁要求 96/96 硬红）、别名 200 条也只是同分不涨 → 默认保持 0。
+ALIAS_IN_HEAD = os.environ.get("ARSENAL_ALIAS_IN_HEAD", "0") == "1"
+ALIAS_IN_BODY = os.environ.get("ARSENAL_ALIAS_IN_BODY", "1") == "1"
 STUB_RE = re.compile(r"^superseded_by:", re.M)
 
 # 手工补的触发词（卡描述写得泛/被换行切断 → 检索排不进前列时，用别名把入口补上）
@@ -190,6 +207,22 @@ def one_line(v):
         return ", ".join(f"{k}: {one_line(x)}" for k, x in v.items())
     return re.sub(r"\s+", " ", str(v)).strip()
 
+def alias_text(meta):
+    """frontmatter 的 aliases 列表 → 空格连接串（落 skills.aliases，并入 headings 与 body_fts）。
+
+    口语别名（"面板验证码过不去"）本来只写在人脑子里，卡面 name/desc/tags 命不中；
+    拼进 head 让 fts 粗排吃字面命中（权重由 skill_find 的 ALIAS_W 控），拼进
+    body_fts 尾巴让稀有词通道也能召回。
+    """
+    v = meta.get("aliases")
+    if v is None:
+        v = meta.get("alias")
+    if isinstance(v, (list, tuple)):
+        return " ".join(str(x).strip() for x in v if str(x).strip())
+    if isinstance(v, dict):
+        return ""
+    return re.sub(r"\s+", " ", str(v)).strip()
+
 def is_stub(text):
     return bool(STUB_RE.search("\n".join(text.splitlines()[:8])))
 
@@ -278,6 +311,7 @@ for R in ROOTS:
         search_body = body + "\n\n" + "\n\n".join(ref_texts)
         desc = one_line(meta.get("description"))
         tags = one_line(meta.get("tags") or meta.get("keywords") or "")
+        al = alias_text(meta)
         extra = TRIGGERS.get(name)
         if extra:
             tags = (tags + " " + extra).strip()
@@ -287,6 +321,8 @@ for R in ROOTS:
         leg = legacy.get(name)
         body_path = p if status == "enabled" or not leg else leg
         headings = " | ".join(re.findall(r"^#{2,4}\s+(.+)$", search_body, re.M)[:200])
+        if al and ALIAS_IN_HEAD:                   # 别名附加成 alias_text 挂到 head 尾部
+            headings = (headings + " | " + al).strip(" |")
         excerpt = re.sub(r"\s+", " ", search_body[:12000])
         leg_text = ""
         if leg and os.path.exists(leg):
@@ -298,6 +334,8 @@ for R in ROOTS:
         if leg_text and leg_text[:4000] not in search_body:
             full_text = search_body + "\n\n" + leg_text
         full_text = full_text[:600000]
+        if al and ALIAS_IN_BODY:                   # 别名也拼进正文尾巴：稀有词通道（body_fts）能召回
+            full_text = (full_text + "\n\n" + al)[:620000]
         catalog = ""
         if leg:
             catalog = leg.split("/references/legacy/")[0].split("/")[-1]
@@ -306,7 +344,7 @@ for R in ROOTS:
             "name": name, "description": desc, "tags": tags, "category": cat,
             "status": status, "catalog": catalog, "legacy": leg or "",
             "path": p, "body_path": body_path, "headings": headings,
-            "excerpt": excerpt, "full_text": full_text,
+            "excerpt": excerpt, "full_text": full_text, "aliases": al,
             "use_count": int(u.get("use_count", 0) if isinstance(u, dict) else (u or 0) or 0),
             "phase": phase_for(meta, role, name, tags, desc, cat),
             "alt_path": "", "stub": stub, "_body_len": len(search_body), "_root": role,
@@ -319,6 +357,10 @@ for R in ROOTS:
             old_rank = (0 if old["status"] == "enabled" else 1, -old["_body_len"], 0 if old["_root"] == "cards" else 1)
             win, lose = (rec, old) if new_rank < old_rank else (old, rec)
             win["alt_path"] = lose["path"]
+            if not win["aliases"] and lose["aliases"]:      # 落选那份带了别名，保住它
+                win["aliases"] = lose["aliases"]
+                win["headings"] = (win["headings"] + " | " + lose["aliases"]).strip(" |")
+                win["full_text"] = (win["full_text"] + "\n\n" + lose["aliases"])[:620000]
             if not win["legacy"] and lose["legacy"]:
                 win["legacy"] = lose["legacy"]
                 win["catalog"] = win["catalog"] or lose["catalog"]
@@ -352,19 +394,31 @@ CREATE TABLE skills(
  name TEXT UNIQUE, description TEXT, tags TEXT, category TEXT,
  status TEXT, catalog TEXT, legacy TEXT, path TEXT, body_path TEXT,
  headings TEXT, excerpt TEXT, use_count INTEGER,
- phase TEXT, alt_path TEXT
+ phase TEXT, alt_path TEXT, aliases TEXT
 );
 CREATE VIRTUAL TABLE fts USING fts5(
  name, description, tags, headings, excerpt,
  content='skills', content_rowid='id', tokenize='trigram'
 );
 """)
+
+
+def ensure_alias_column(conn):
+    """老库兼容：skills 没有 aliases 列就补上（本次新增列；INSERT 列数跟着一起改）。"""
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(skills)")}
+    if "aliases" not in cols:
+        conn.execute("ALTER TABLE skills ADD COLUMN aliases TEXT")
+        return "added"
+    return "present"
+
+
+ALIAS_COL = ensure_alias_column(db)
 rows = []
 for i, r in enumerate(sorted(records.values(), key=lambda x: x["name"]), 1):
     rows.append((i, r["name"], r["description"], r["tags"], r["category"], r["status"],
                  r["catalog"], r["legacy"], r["path"], r["body_path"], r["headings"],
-                 r["excerpt"], r["use_count"], r["phase"], r["alt_path"]))
-db.executemany("INSERT INTO skills VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows)
+                 r["excerpt"], r["use_count"], r["phase"], r["alt_path"], r["aliases"]))
+db.executemany("INSERT INTO skills VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows)
 # 全文召回表：trigram 子串匹配，专治“词只写在正文/legacy、粗排看不见”
 db.execute("CREATE VIRTUAL TABLE body_fts USING fts5(text, tokenize='trigram')")
 name2id = {r[1]: r[0] for r in rows}
@@ -391,6 +445,8 @@ print(json.dumps({
     "name_collisions_raw": len(collisions),
     "dedupe_dropped": len(deduped),
     "alt_path_rows": sum(1 for r in rows if r[14]),
+    "aliases_rows": sum(1 for r in rows if r[15]),
+    "alias_col": ALIAS_COL,
     "legacy": len(legacy), "bytes": os.path.getsize(NEW),
     "by_category": dict(sorted(by_cat.items(), key=lambda x: -x[1])),
     "by_phase": dict(sorted(by_phase.items(), key=lambda x: -x[1])),

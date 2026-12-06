@@ -1,5 +1,6 @@
 ---
 name: ai-customer-service-killchain
+aliases: ["Dify那套客服怎么打", "Chatwoot后台能进吗", "打AI客服走哪几步"]
 description: >-
   打 AI 客服/在线客服/Chatwoot/Dify/LibreChat/FastGPT/Flowise/Langflow/MCP/Agent/RAG/向量库。
   九层攻击面全量排面+七条独立路径(P1-P7)+五步杀伤链(K1-K5)。

@@ -1,5 +1,6 @@
 ---
 name: skill-pack-absorption
+aliases: ["外部技能包怎么吸收进来", "别人的文档怎么并进库", "收编外部打法包"]
 description: Use when 吸收外部技能包/文档进技能库。盘点→去重→切片落位→验证。
 ---
 

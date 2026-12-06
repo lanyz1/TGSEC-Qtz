@@ -1,5 +1,6 @@
 ---
 name: re-automotive
+aliases: ["车机固件怎么拆", "CAN报文怎么解", "ECU固件能不能读出来", "OBD口能读到什么东西"]
 description: >
   汽车逆向：CAN 总线、ECU 固件、AUTOSAR Classic（RTE/runnable/BSW）与 Adaptive（执行管理/清单）。
   触发词：汽车、CAN、ECU、车载、OBD、UDS、AUTOSAR、RTE、runnable、SWC、BSW、E_OS_ACCESS、

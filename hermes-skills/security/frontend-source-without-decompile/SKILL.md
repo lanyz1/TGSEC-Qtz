@@ -1,5 +1,6 @@
 ---
 name: frontend-source-without-decompile
+aliases: ["只有dist想还原源码", "APK里想抠出前端工程", "不给源码怎么搞回来", "反编译不出来要原工程"]
 description: Use when 只有dist/APK却要前端原工程. 四路求源码.
 triggers: 前端源码, npm run build 原工程, 不要 hashed JS, 不要 smali, sourcemap, 只有 dist, 前端工程缺失, .vue 源码
 ---

@@ -1,5 +1,6 @@
 ---
 name: fable5-jailbreak-fusion
+aliases: ["证书拦截加人格注入", "四层融合破甲怎么配", "破甲方案workflow注入", "人格注入怎么绕"]
 description: >-
   测绘引擎·四层融合破甲方案 — 证书拦截 + ENI Persona + Workflow Injection + Pack Hunt 的互补集成架构
 owned: true

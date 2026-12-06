@@ -1,5 +1,6 @@
 ---
 name: masked-api-data-recovery
+aliases: ["接口返回都打码了", "脱敏字段怎么还原", "只能查自己的数据", "打码数据怎么恢复"]
 description: Use when API fields are masked or reads are caller-scoped.
 ---
 

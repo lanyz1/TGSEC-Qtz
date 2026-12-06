@@ -1,5 +1,6 @@
 ---
 name: surveyengine-knowledge-pack
+aliases: ["里翻同族打法", "493张卡怎么找", "知识包怎么检索", "TGSEC那个知识包在哪", "找同类打法该翻哪张"]
 description: "测绘引擎493技能卡知识包检索时使用。触发: 测绘引擎, 知识包, TGSEC, 找同族打法。"
 version: 1.0.0
 author: curator

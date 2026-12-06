@@ -1,5 +1,6 @@
 ---
 name: c-review
+aliases: ["C代码内存漏洞怎么看", "源码审UAF怎么找", "整数溢出该审哪里", "C服务端程序审一遍"]
 description: Performs comprehensive C/C++ security review for memory corruption, integer overflows, race conditions, and platform-specific vulnerabilities. Use when auditing native C/C++ applications, reviewing daemons or services for memory safety, or hunting integer overflow / use-after-free / race conditions in userspace code.
 allowed-tools: Agent AskUserQuestion SendMessage TaskCreate TaskUpdate TaskList Read Write Bash
 ---

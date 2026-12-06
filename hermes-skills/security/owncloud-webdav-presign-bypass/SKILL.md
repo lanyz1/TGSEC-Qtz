@@ -1,5 +1,6 @@
 ---
 name: owncloud-webdav-presign-bypass
+aliases: ["知道用户名就能读写文件", "status.php认出这套网盘", "预签名链接能伪造", "webdav未授权删文件"]
 description: >-
   CVE-2023-49105 ownCloud 10.6.0–<10.13.1 WebDAV 预签名未授权。
   知道用户名且未配置 signing-key 时可读写删文件。CISA KEV 2026-08-27，在野。

@@ -1,5 +1,6 @@
 ---
 name: traffic-analysis-pcap
+aliases: ["抓的包怎么分析", "wireshark过滤不会写", "pcap里把文件捞出来", "加密流量能解开吗", "隐蔽信道怎么看出来"]
 description: >-
   测绘引擎·Traffic analysis and PCAP forensics playbook. Use when analyzing network captures i
   ncluding Wireshark filters, protocol analysis (HTTP/DNS/FTP/SMTP/USB/WiFi), data extract

@@ -1,5 +1,6 @@
 ---
 name: gva-knownkey-local-write
+aliases: ["知道签名密钥就能造超管", "把存储改成写本地拿shell", "GVA后台配置写文件", "同机好几套密钥怎么分"]
 description: >-
   GVA 已知 jwt.signing-key 伪造超管票 → get/setSystemConfig → oss-type=local
   任意路径上传写文件；同机多套密钥隔离与 sysExportTemplate 坑。

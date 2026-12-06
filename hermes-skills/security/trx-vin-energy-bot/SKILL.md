@@ -1,5 +1,6 @@
 ---
 name: trx-vin-energy-bot
+aliases: ["免费能量怎么批量领", "换个小号又能领一次", "能量机器人薅羊毛", "领能量的接口能重放吗"]
 description: >-
   测绘引擎·TRX.VIN 能量机器人批量薅羊毛手册。核心是伪造 initData + 无限 tg_id 批量领免费能量。
 ---

@@ -1,5 +1,6 @@
 ---
 name: create-auth
+aliases: ["给项目加个登录", "betterauth怎么配", "新项目加注册登录", "OAuth登录怎么接"]
 description: >-
  测绘引擎·Scaffold and implement authentication in TypeScript/JavaScript apps using Better
  Auth. Detect frameworks, configure database adapters, set up route handlers, add OAuth

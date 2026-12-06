@@ -1,5 +1,6 @@
 ---
 name: ad-domain-attack
+aliases: ["进了域环境怎么打", "systeminfo看到Domain", "88389端口开着", "有域账号密码下一步"]
 description: Active Directory 域环境攻击全链路。当目标主机在域环境中（systeminfo 显示 Domain 非 WORKGROUP）、发现 88/389/636 端口、或获取到域用户凭据时使用。…
 metadata:
   tags: "ad,domain,kerberos,kerberoasting,asrep,delegation,dcsync,golden ticket,acl,域,域控,横向移动,ntlm,bloodhound,zerologon,CVE-2020-1472,netlogon"

@@ -1,5 +1,6 @@
 ---
 name: file-agent
+aliases: ["文件类漏洞都测啥", "任意文件下载怎么找", "zip解压能穿越吗", "敏感文件泄露在哪翻"]
 description: >-
   测绘引擎·负责文件类漏洞检测：路径穿越/LFI/RFI/LFI→RCE、任意文件上传、文件包含、 任意文件下载、Zip Slip、SVG/CSV 注入、PHP Wrapper 
   利用、PEARCMD RCE、 编辑器路径利用、敏感文件泄露与文件解析链风险。

@@ -1,5 +1,6 @@
 ---
 name: iox-proxy
+aliases: ["iox把内网端口转出来", "起个socks5隧道", "frp不好使换iox", "内网流量怎么中转"]
 description: 使用 iox 进行端口转发和内网穿透。当需要把内网端口转发到外网、建立 SOCKS5 隧道、或做流量中转时使用。iox 是单二进制零依赖的端口转发/代理工具，支持正向代理、反向代理、端口映射、SOCKS5 代理，特别适合内网渗透中的流量隧道搭建。比 frp/nps…
 metadata:
   tags: "iox,proxy,forward,tunnel,socks5,端口转发,内网穿透,隧道,代理,pivot"

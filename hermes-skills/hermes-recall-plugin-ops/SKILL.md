@@ -1,5 +1,6 @@
 ---
 name: hermes-recall-plugin-ops
+aliases: ["技能库不自动调用", "老是注入错卡", "插件漂移了怎么修", "该调的技能没调出来"]
 description: Use when 技能库不自动调用、注入错卡或插件漂移。
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: cloudflare-access-gate-bypass
+aliases: ["跳转到CF登录页了", "CFAccess门怎么过", "302到那个单点登录", "零信任网关挡前面了"]
 description: "Use when a host 302s to <team>.cloudflareaccess.com."
 version: 1.0.0
 tags: [cloudflare, access, zero-trust, tunnel, waf-bypass, recon, pentest]

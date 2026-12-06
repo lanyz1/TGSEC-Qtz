@@ -1,5 +1,6 @@
 ---
 name: proftpd-modsql-sqli-bypass
+aliases: ["ftp登录框能注入吗", "不登录就换成别的账号", "ftp用户名参数注入绕过", "老ftp服务能不能打"]
 description: "Use when 打 ProFTPD mod_sql：未认证 SQLi 换用户。"
 version: 1.0.0
 tags: [proftpd, mod-sql, sqllog, sqlnamedquery, is-escaped-text, cwe-89, sqli, unauth, auth-bypass, backdoor-user, ftp, ftp-21, postgresql, zeropath, 42167]

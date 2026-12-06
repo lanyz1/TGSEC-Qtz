@@ -1,5 +1,6 @@
 ---
 name: macos-reverse
+aliases: ["苹果二进制怎么逆向", "苹果App反编译", "签名校验怎么过", "Swift写的程序怎么调"]
 description: >-
   macOS / Mach-O 逆向。触发：Mach-O、.app bundle、codesign、
   LaunchAgent、Objective-C/Swift、dylib、Hardened Runtime、TCC。

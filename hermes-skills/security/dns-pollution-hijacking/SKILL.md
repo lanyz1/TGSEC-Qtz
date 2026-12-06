@@ -1,5 +1,6 @@
 ---
 name: dns-pollution-hijacking
+aliases: ["dns污染怎么测", "解析被劫持了怎么发现", "hosts被改了看哪里", "kaminsky投毒怎么回事"]
 description: >-
   测绘引擎·DNS污染与DNS劫持技术手册。区分污染(中间人注入伪造IP)与劫持(篡改递归DNS/路由器/Hosts)，覆盖协议层原理、Kaminsky投毒、检测与防御。
 ---

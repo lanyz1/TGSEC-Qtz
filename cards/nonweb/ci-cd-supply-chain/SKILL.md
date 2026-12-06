@@ -1,5 +1,6 @@
 ---
 name: ci-cd-supply-chain
+aliases: ["Jenkins脚本能执行吗", "Nexus匿名能读吗", "私有npm源能匿名写", "泄露代码里有流水线"]
 description: >-
   CI/CD 与制品面暴露时用。触发：`X-Jenkins` 头或 `/script`、`/asynchPeople/` 可达；GitLab `/users/sign_in` + `/-/health`；
   Nexus `/service/rest/v1/status`、Artifactory `/artifactory/api/system/ping` 回 OK；私有 npm/pypi/maven 源可匿名读或匿名写；

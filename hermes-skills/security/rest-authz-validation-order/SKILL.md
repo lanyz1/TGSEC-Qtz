@@ -1,5 +1,6 @@
 ---
 name: rest-authz-validation-order
+aliases: ["400就说是未授权", "先校验参数还是先鉴权", "400错误码不代表没权限", "乱传参数返400能说明啥"]
 description: Use when 用 400 判定 API 未授权前要先验校验顺序。
 version: 1.0.0
 tags: [api, authz, rest, wordpress, false-positive]

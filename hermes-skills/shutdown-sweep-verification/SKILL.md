@@ -1,5 +1,6 @@
 ---
 name: shutdown-sweep-verification
+aliases: ["后台任务真停了没", "收工前确认进程清干净", "扫完怎么确认没残留"]
 description: "Use when declaring background tasks stopped or cleaned."
 ---
 

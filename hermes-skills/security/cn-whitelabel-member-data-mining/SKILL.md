@@ -1,5 +1,6 @@
 ---
 name: cn-whitelabel-member-data-mining
+aliases: ["贴牌平台数据怎么挖", "wap和app共库", "白标会员数据全在这", "白标站和apk一套后台"]
 description: Use when attacking a CN white-label WAP+APK platform.
 ---
 

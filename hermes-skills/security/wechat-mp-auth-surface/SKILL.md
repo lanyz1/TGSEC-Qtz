@@ -1,5 +1,6 @@
 ---
 name: wechat-mp-auth-surface
+aliases: ["公众号扫码登录怎么绕", "openid能不能伪造", "回调签名校验能不能过", "公众号token怎么拿"]
 description: "打微信公众号扫码登录/事件回调时用: openid/签名/token。"
 version: 1.0.0
 license: MIT

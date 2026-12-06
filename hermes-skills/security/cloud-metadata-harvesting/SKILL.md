@@ -1,5 +1,6 @@
 ---
 name: cloud-metadata-harvesting
+aliases: ["从元数据捞云凭据", "内网能通元数据服务", "或云目标时枚举元数据拿云凭据是干什么的"]
 description: "有SSRF或云目标时枚举元数据拿云凭据. 触发: SSRF/169.254.169.254."
 version: 1.0.0
 license: MIT

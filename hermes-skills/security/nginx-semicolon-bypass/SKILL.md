@@ -1,5 +1,6 @@
 ---
 name: nginx-semicolon-bypass
+aliases: ["分号绕过nginx拦截", "actuator被拦加个分号", "加个分号就进去了", "路径被拦怎么绕过去"]
 description: >-
   Nginx 分号路径旁路：利用 Nginx $uri 在分号处截断而 Spring/Tomcat
   忽略分号继续路由的差异，绕过 Nginx location 关键词拦截。

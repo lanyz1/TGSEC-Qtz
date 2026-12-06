@@ -1,5 +1,6 @@
 ---
 name: agentic-actions-auditor
+aliases: ["Actions里跑AI有洞吗", "CI里ClaudeAction怎么审", "工作流注入怎么查", "Actions环境变量能不能打"]
 description: >-
  测绘引擎·Audits GitHub Actions workflows for security vulnerabilities in AI agent
  integrations including Claude Code Action, Gemini CLI, OpenAI Codex, and GitHub AI

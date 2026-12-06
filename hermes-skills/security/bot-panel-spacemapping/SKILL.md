@@ -1,5 +1,6 @@
 ---
 name: bot-panel-spacemapping
+aliases: ["用测绘找tgbot面板", "空间测绘搜管理后台", "测绘平台登录态掉了", "面板请求头怎么逆"]
 description: "空间测绘找TG bot/管理面板+测绘引擎登录态恢复+平台API头逆向。"
 ---
 

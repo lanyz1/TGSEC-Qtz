@@ -1,5 +1,6 @@
 ---
 name: error-echo-transform-recovery
+aliases: ["报错回显是编码过的", "回显跟我传的不一样", "参数编码怎么反推", "黑盒试出编码规则"]
 description: Use when 服务端报错回显解码后输入，需黑盒差分推出编解码变换。
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: external-repo-absorption
+aliases: ["外部poc库怎么吸收", "把别人poc仓库吃进来", "别人那个POC仓库怎么扒下来", "把整个漏洞合集拉下来整理", "看到个开源项目想吸收进来"]
 description: Use when absorbing an external GitHub repo of PoCs.
 version: 1.0.0
 revision_date: 2026-11-17

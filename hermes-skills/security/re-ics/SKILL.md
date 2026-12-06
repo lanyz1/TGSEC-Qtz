@@ -1,5 +1,6 @@
 ---
 name: re-ics
+aliases: ["Modbus协议怎么抓", "PLC在跑什么", "工控流量看不懂", "OPCUA怎么逆"]
 description: >
   工控协议逆向：Modbus/DNP3/OPC UA。
   触发词：工控、ICS、Modbus、DNP3、OPC UA、SCADA、PLC

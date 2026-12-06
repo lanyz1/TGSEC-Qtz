@@ -1,5 +1,6 @@
 ---
 name: php-tzcache-uaf-rce
+aliases: ["开机日志把那块内存释放了", "第一个请求能触发UAF", "PHP8.3上打UAF", "刚启动那个请求能打吗"]
 description: "Use when PHP 8.2-8.5 on Apache prefork - startup error_log frees tzcache, first-request UAF."
 tags: [php, apache, mod-php, uaf, rce, preauth, tzcache, cve-2026-129496]
 ---

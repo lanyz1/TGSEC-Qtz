@@ -1,5 +1,6 @@
 ---
 name: monitoring-observability
+aliases: ["grafana没密码能进", "actuator能把heapdump下来", "3000端口开着面板", "监控面板裸奔", "zabbix页面直接打开"]
 description: >-
   监控、日志、可观测性组件裸奔时用这张。触发：3000（Grafana）、9090（Prometheus）、8080/8443（Zabbix）、
   5601（Kibana）、8983（Solr）、9092（Kafka）、8080 上的 `/actuator/`；页面回 `Grafana`、`Prometheus Time Series`、

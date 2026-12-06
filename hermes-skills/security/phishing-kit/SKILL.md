@@ -1,5 +1,6 @@
 ---
 name: phishing-kit
+aliases: ["克隆个登录页出来", "伪造发件人怎么搞", "钓鱼页面怎么收密码", "有没有现成的话术模板"]
 description: >-
   Phishing toolkit — page cloning, email spoofing, credential harvesting, pretext generation. Trigger: phishing, phish, credential harvest, spoof email, clone page, 钓鱼, 伪造页面.
 ---

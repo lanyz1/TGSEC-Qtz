@@ -1,5 +1,6 @@
 ---
 name: prng-secret-recovery
+aliases: ["助记词能不能猜出来", "随机数太弱能不能还原", "钱包私钥推得出来吗", "种子生成有规律吗"]
 description: "验证弱PRNG助记词/密钥漏洞爆料并构建恢复工具时使用。"
 ---
 

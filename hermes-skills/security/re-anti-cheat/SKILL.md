@@ -1,5 +1,6 @@
 ---
 name: re-anti-cheat
+aliases: ["游戏反作弊怎么绕", "EAC驱动怎么分析", "内存校验过不去"]
 description: >
   反作弊对抗分析：EAC/BattlEye 驱动、内存校验、检测机制还原。
   触发词：反作弊、EAC、BattlEye、内存校验、anti-cheat

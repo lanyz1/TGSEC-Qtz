@@ -1,5 +1,6 @@
 ---
 name: im-business-api-bulk-dump
+aliases: ["IM业务接口能拖用户", "聊天后台账本接口批量导", "业务API能拉全量用户吗"]
 description: "Use when IM chat business API can dump users/ledger."
 version: 1.0.0
 tags: [openim, chat, bulk-export, user-table, ledger, s3, white-label, data-mining]

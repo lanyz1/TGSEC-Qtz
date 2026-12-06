@@ -1,5 +1,6 @@
 ---
 name: database-presence-evidence-chain
+aliases: ["怎么证明数据进库了", "库里查不到怎么证明写了", "这条记录到底落库没"]
 description: "Use when proving a record reached a DB you can't query."
 version: 1.0.0
 author: Hermes Agent

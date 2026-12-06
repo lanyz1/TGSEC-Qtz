@@ -1,5 +1,6 @@
 ---
 name: admin-login-clone-lure
+aliases: ["做个假登录页钓管理员", "管理员点了我发的链接", "伪造后台登录页收密码", "钓鱼页拿管理员cookie"]
 description: Use when a real admin browses a URL you control.
 ---
 

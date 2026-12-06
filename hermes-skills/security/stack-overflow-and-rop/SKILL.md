@@ -1,5 +1,6 @@
 ---
 name: stack-overflow-and-rop
+aliases: ["栈溢出怎么劫持返回地址", "rop链怎么构造", "ret2libc怎么打", "二进制溢出拿shell"]
 description: >-
   测绘引擎·Stack overflow and ROP playbook. Use when exploiting buffer overflows to hijack con
   trol flow via return address overwrite, ROP chains, ret2libc, ret2csu, ret2dlresolve, or

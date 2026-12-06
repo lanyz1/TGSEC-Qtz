@@ -1,5 +1,6 @@
 ---
 name: port-mass-scan
+aliases: ["大网段怎么扫最快", "想快速摸清整段开了啥", "nmap扫太慢换个快的", "全网段端口快速过一遍", "整段C段快速扫一遍"]
 description: Port scan /8-/24 with Masscan+RustScan and nmap banners.
 version: 1.1.0
 revision_date: 2026-07-25

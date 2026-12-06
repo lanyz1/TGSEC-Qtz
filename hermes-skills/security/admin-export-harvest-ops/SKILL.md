@@ -1,5 +1,6 @@
 ---
 name: admin-export-harvest-ops
+aliases: ["导出接口批量拖数据", "导多了会不会被封", "后台批量导用户信息"]
 description: "Use when 从后台导出接口批量拖 PII：定位、限速、xlsx 直解。"
 version: 1.0.0
 tags: [pentest, export, pii, ruoyi, xlsx, rate-limit, service-collapse]

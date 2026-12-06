@@ -1,5 +1,6 @@
 ---
 name: tg-bot-webhook-hijack
+aliases: ["电报机器人全链怎么打", "callback数据能改吗", "Stars支付能不能伪造", "客户端源码有没有投毒"]
 description: >-
  TG Bot 渗透逆向全链（5 面攻击面）：
  A 面 Token 泄露→全接管（JS 硬编码/GitHub/.env/恶意样本/测绘 body 搜）；

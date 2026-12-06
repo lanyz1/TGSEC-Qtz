@@ -1,5 +1,6 @@
 ---
 name: magento-polyshell-write
+aliases: ["magento传文件不用登录", "polyshell写文件怎么打", "magento上传点能直接写", "guard绕不过去咋办"]
 description: "Magento PolyShell unauth file-write + guard bypasses."
 ---
 

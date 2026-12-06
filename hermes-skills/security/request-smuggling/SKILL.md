@@ -1,5 +1,6 @@
 ---
 name: request-smuggling
+aliases: ["前端代理跟后端解析不一致", "CL和TE打架怎么测", "请求走私怎么打", "H2降到1.1怎么绕"]
 description: >-
   HTTP request smuggling and desynchronization testing. Use when front proxies,
   CDNs, or load balancers disagree with the origin on message framing

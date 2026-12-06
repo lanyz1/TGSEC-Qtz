@@ -1,5 +1,6 @@
 ---
 name: re-ida
+aliases: ["IDA里怎么下脚本", "FLIRT签名怎么用", "idapython怎么写"]
 description: >
   IDA 工作流：导入→FLIRT→Hex-Rays→idapython。
   触发词：IDA、Hex-Rays、idapython

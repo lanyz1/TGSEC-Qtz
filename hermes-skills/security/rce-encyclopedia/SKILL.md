@@ -1,5 +1,6 @@
 ---
 name: rce-encyclopedia
+aliases: ["rce都有哪些打法", "怎么才能拿到shell", "命令执行能出网吗", "远程代码执行从哪下手"]
 description: >-
   RCE 十形矩阵：攻击面×漏洞形态×利用链。触发：rce、抢rce、getshell、远程代码执行、
   命令执行、拿 shell、RCE 百科、RCE 家族。

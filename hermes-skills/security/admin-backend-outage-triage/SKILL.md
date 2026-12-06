@@ -1,5 +1,6 @@
 ---
 name: admin-backend-outage-triage
+aliases: ["后台502但前端能打开", "管理面板白屏报502", "前端正常后端挂了"]
 description: Use when an admin panel 502s but its frontend loads.
 ---
 

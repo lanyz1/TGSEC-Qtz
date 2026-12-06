@@ -1,5 +1,6 @@
 ---
 name: type-juggling
+aliases: ["PHP弱类型怎么绕", "双等号比较能不能绕过", "0e开头能不能撞", "传个数组绕过校验"]
 description: >-
   测绘引擎·PHP type juggling and weak comparison (`==`) bypass. Use when authentication, HMAC/
   signature checks, or token validation uses loose equality, numeric coercion, or hash com

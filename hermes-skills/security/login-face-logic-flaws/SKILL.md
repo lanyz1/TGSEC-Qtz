@@ -1,5 +1,6 @@
 ---
 name: login-face-logic-flaws
+aliases: ["验证码能重复用吗", "账号存不存在能试出来", "锁号规则怎么绕", "登录口挡着批量跑"]
 description: Use when 登录面挡着批量作业：验证码复用、账号 oracle、锁号语义、定向试密。
 ---
 

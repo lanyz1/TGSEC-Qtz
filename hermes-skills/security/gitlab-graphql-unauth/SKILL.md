@@ -1,5 +1,6 @@
 ---
 name: gitlab-graphql-unauth
+aliases: ["graphql接口没登录就能改项目", "公开项目被谁删了", "未授权删gitlab项目", "apigraphql能不能直接打"]
 description: >-
  自托管 GitLab GraphQL 未授权改删面：CVE-2026-19478（directive 未认证改/删公开项目）
  与 CVE-2026-19650（GET multiplex CSRF）。用户提到 GitLab、/api/graphql、

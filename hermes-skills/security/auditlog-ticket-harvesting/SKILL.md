@@ -1,5 +1,6 @@
 ---
 name: auditlog-ticket-harvesting
+aliases: ["审计日志里有活票", "日志接口没鉴权能捞", "捞个token直接用"]
 description: "审计日志活票收割: 无鉴权审计接口明文记 ST/JWT, TTL 内换票。触发: 审计日志, 活票, auditlog。"
 ---
 

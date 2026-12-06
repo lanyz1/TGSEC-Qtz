@@ -1,5 +1,6 @@
 ---
 name: re-mobile-forensics
+aliases: ["手机备份怎么解析", "ADB备份能提出什么", "iTunes备份数据怎么看", "删掉的短信能恢复吗"]
 type: atomic
 description: >
   移动设备取证：Android/iOS 备份解析、应用数据提取、删除恢复与时间线。

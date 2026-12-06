@@ -1,5 +1,6 @@
 ---
 name: re-apk
+aliases: ["安卓包怎么反编译", "jadx打开全是乱码", "安装包有加固怎么脱", "看看清单要了啥权限"]
 description: >
   APK 静态分析：jadx/apktool、manifest、smali、加固识别。
   触发词：apk、android逆向、jadx、smali、dex

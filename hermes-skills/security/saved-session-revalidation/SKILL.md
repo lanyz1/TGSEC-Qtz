@@ -1,5 +1,6 @@
 ---
 name: saved-session-revalidation
+aliases: ["之前存的token失效了", "上次的会话不能用了", "cookie过期怎么续", "保存的凭证重新验一下"]
 description: Use when saved tokens from a prior run stop working.
 tags: [session, token, triage]
 ---

@@ -1,5 +1,6 @@
 ---
 name: ivanti-epm-sqli-rce-2026
+aliases: ["WSStatusEvents打注入", "打Ivanti拿服务器", "打IvantiEPM（WSStatu"]
 description: "Use when 打 Ivanti EPM（WSStatusEvents 未认证 SQLi）。"
 version: 1.0.0
 tags: [ivanti, ivanti-epm, ivanti-endpoint-manager, epm, epm-core, wsstatusevents, statusevents, update-statusevents, asmx, soap, webmethod, patchbiz, recordgoodapp, appmonitoraction, recordpatchissue, updateactionhistory, sql-injection, sqli, cwe-89, cwe-78, mssql, xp-cmdshell, rce, unauth, preauth, 2024-su7, 2024-su8, zdi-24-507, cve-2024-29824, endpoint-management]

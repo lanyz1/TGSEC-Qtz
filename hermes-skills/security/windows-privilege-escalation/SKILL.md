@@ -1,5 +1,6 @@
 ---
 name: windows-privilege-escalation
+aliases: ["低权shell怎么提到管理员", "uac怎么绕过", "dll劫持提权好使吗", "服务路径有空格能提权吗", "注册表自启动能拿来提权吗"]
 description: >-
   Windows local privilege escalation playbook. Use when you have low-privilege shell access on Windows and need to escalate via token abuse, Potato exploits, service misconfigurations, DLL hijacking, UAC bypass, or registry autoruns.
 tags: [域内提权, 普通用户提权, 提权, 令牌窃取, potato, 服务配置]

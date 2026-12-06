@@ -1,5 +1,6 @@
 ---
 name: post-exp-ops-suite
+aliases: ["拿shell之后整套流程", "要提权还要横向还要持久化", "怎么把权限留住不被发现", "域里怎么继续往下打", "进去之后凭据怎么抓"]
 description: Use when 后渗透全链：凭据提取/AD 链/C2/持久化/反取证/云容器/OT。
 metadata:
   hermes:

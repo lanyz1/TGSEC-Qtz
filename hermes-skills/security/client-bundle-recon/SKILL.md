@@ -1,5 +1,6 @@
 ---
 name: client-bundle-recon
+aliases: ["翻前端包找key", "js里藏着接口地址", "打包文件里搜AK", "前端源码里挖密钥"]
 description: Use when a web bundle hides its API or leaked keys.
 metadata:
   tags:

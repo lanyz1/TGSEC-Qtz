@@ -1,5 +1,6 @@
 ---
 name: minecraft-resource-pack-rce
+aliases: ["打MC客户端", "资源包字体能RCE", "minecraft服务器怎么打", "RCON逐face触发"]
 description: Use when 打 Minecraft Java 客户端：服务器资源包字体→FreeType RCE。含 pack 结构、server.properties、RCON 逐 face 触发时序。
 version: 1.0.0
 revision_date: 2026-11-25

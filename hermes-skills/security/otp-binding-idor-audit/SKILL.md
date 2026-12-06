@@ -1,5 +1,6 @@
 ---
 name: otp-binding-idor-audit
+aliases: ["验证码没绑订单号能越权", "OTP只绑手机号不绑业务", "改订单号换验证码", "二次验证能越权"]
 description: >-
   OTP 验证码绑定模型审计：检查 OTP 的 Redis/后端存储 key 是否绑定了
   业务对象 ID（如 card_id、order_id），未绑定则存在 IDOR。

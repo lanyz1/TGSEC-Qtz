@@ -1,5 +1,6 @@
 ---
 name: object-storage-unauth
+aliases: ["桶能直接列目录", "oss地址能匿名读", "返回xml不是网页", "能不能往桶里写文件", "minio控制台没密码"]
 description: >-
   oss / s3 / cos / obs / minio 桶能直连时用。触发：响应头出现 `x-amz-*`、`x-oss-*`、`x-cos-*`、`x-obs-*`、
   `Server: AmazonS3` / `tencent-cos` / `MinIO`；域名是 `oss.`/`s3.`/`files.`/`img.`/`r2.` 或 `*.aliyuncs.com`；

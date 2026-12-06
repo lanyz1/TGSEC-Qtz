@@ -1,5 +1,6 @@
 ---
 name: cn-member-registration-gates
+aliases: ["注册要邀请码还卡实名", "实名认证过不去", "没邀请码注册不了", "实名那关卡住了怎么绕"]
 description: "Use when a CN member app's invite/KYC gate blocks signup."
 version: 1.0.0
 tags: [cn-member, registration, invite-code, uid, kyc, idcard, webhook, thinkphp, uni-app]

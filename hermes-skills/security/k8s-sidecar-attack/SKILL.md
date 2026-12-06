@@ -1,5 +1,6 @@
 ---
 name: k8s-sidecar-attack
+aliases: ["sidecar里抓包看看", "同一个网络能嗅探吗", "envoy旁边能偷流量", "pod里tcpdump抓明文"]
 description: Kubernetes Sidecar 容器流量劫持与敏感信息窃取。当目标 Pod 存在 Istio/Envoy/Linkerd sidecar、题目提到'隐形旁观者'或'共享网络'、或需要从 Pod 内部嗅探流量时使用。覆盖 tcpdump 抓包、sidecar…
 metadata:
   tags: "k8s,kubernetes,sidecar,istio,envoy,tcpdump,traffic,sniffing,流量劫持,抓包"

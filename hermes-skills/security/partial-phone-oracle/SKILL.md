@@ -1,5 +1,6 @@
 ---
 name: partial-phone-oracle
+aliases: ["验证码接口只回显后四位", "掩码手机号怎么还原", "后四位反查完整手机号", "短信提示xxxx后面的数字"]
 description: >-
   手机号后N位泄露 Oracle + OSINT 交叉比对完整手机号。
   适用场景：OTP 触发接口返回 "XXXXXX1234"（掩码手机号），

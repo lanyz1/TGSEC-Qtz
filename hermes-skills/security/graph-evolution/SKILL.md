@@ -1,5 +1,6 @@
 ---
 name: graph-evolution
+aliases: ["对比两个版本看多了哪些口子", "代码改版后多了什么洞", "比一下两个tag的代码差异", "两次提交之间结构变了啥"]
 description: >-
  测绘引擎·Compares Trailmark code graphs at two source code snapshots (git commits, tags, or
  directories) to surface security-relevant structural changes. Detects new attack paths,

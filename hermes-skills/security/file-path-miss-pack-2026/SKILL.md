@@ -1,5 +1,6 @@
 ---
 name: file-path-miss-pack-2026
+aliases: ["打文件上传没思路", "路径穿越怎么绕", "文件包含想打RCE", "读配置拿数据库密码"]
 description: "Use when 打任意文件上传/穿越/LFI。"
 version: 1.0.0
 tags: [file-path-miss-pack, cve, poc, 2026, cve-2026-22557, unifi, network-application, ubiquiti, cve-2026-85706-guneykabel, cve-2026-0047, cve-2026-58057, cve-2026-32809, cve-2026-22241, cve-2026-41551, cve-2025-56708-56709, cve-2026-31802, cve-2026-93992, missing, permission, check, flowise, windows, remote, unvalidated, symlink, targets, open, eclass, theme, rtty, simple, proof, concept, analysis]

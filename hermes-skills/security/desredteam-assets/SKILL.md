@@ -1,5 +1,6 @@
 ---
 name: desredteam-assets
+aliases: ["之前的资产放哪了", "desredteam目录怎么用", "上次的利用资产在哪", "宿主机对接经验有吗"]
 description: Use when 复用 DesRedTeam 资产, 查 desredteam_assets 目录或宿主机对接经验.
 tags: [desredteam, 资产复用, 红队平台, 工具注册表]
 ---

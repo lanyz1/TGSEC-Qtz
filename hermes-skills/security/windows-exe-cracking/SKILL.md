@@ -1,5 +1,6 @@
 ---
 name: windows-exe-cracking
+aliases: ["软件卡密怎么绕过去", "试用到期还能接着用吗", "注册码能不能爆破", "改了授权文件还是提示过期"]
 description: "Bypass Windows EXE card-key/license verification."
 version: 1.0.0
 license: MIT

@@ -1,5 +1,6 @@
 ---
 name: oauth-saml-sso
+aliases: ["跳到sso子域去了", "saml断言能不能伪造", "登录页带SAMLRequest", "单点登录能不能绕过去", "openid配置泄露了"]
 description: >-
   单点登录信任面工序。触发：登录跳转到 idp./sso./login. 子域、URL 出现
   redirect_uri/code/state、有 SAMLRequest/SAMLResponse、有 .well-known/openid-configuration。

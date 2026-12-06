@@ -1,5 +1,6 @@
 ---
 name: api-object-scope-audit
+aliases: ["换个id能看到别人订单", "改userId查别人资料", "接口有没有越权", "遍历id能不能拿到别人"]
 description: Use when auditing member APIs for object-scope/IDOR.
 ---
 

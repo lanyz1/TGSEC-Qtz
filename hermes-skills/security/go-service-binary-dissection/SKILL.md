@@ -1,5 +1,6 @@
 ---
 name: go-service-binary-dissection
+aliases: ["从报错串反推校验逻辑", "错误提示交叉引用找函数", "go服务端二进制推算法", "看二进制里校验怎么写的"]
 description: "Use when 从 Go 服务端二进制反推校验逻辑(错误串 xref 归因)。"
 ---
 

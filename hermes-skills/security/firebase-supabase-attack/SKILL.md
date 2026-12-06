@@ -1,5 +1,6 @@
 ---
 name: firebase-supabase-attack
+aliases: ["前端js里的key能用吗", "配置泄露直接读库", "匿名登录能拿数据吗", "js里翻出数据库地址"]
 description: Exploit Firebase/Supabase for data via JS config leak probe.
 version: 1.1.0
 revision_date: 2026-07-25

@@ -1,5 +1,6 @@
 ---
 name: jwt-abuse
+aliases: ["响应头里有个eyJ", "cookie里是登录票", "这token能改成管理员吗", "登录后的票能伪造吗"]
 description: >-
   只要响应里出现 JWT 就走这张。触发：Authorization: Bearer eyJ...、cookie 里是
   session=eyJhbGciOi...、存在 .well-known/jwks.json、或登录后拿到 access_token。

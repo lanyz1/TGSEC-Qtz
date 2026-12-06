@@ -1,5 +1,6 @@
 ---
 name: cognito-health-leak
+aliases: ["health接口把密钥带出来", "健康检查泄露管理员邮箱", "用户池id明文吐出来", "未授权接口带出加密密钥"]
 description: >-
   /health 或 /ciam/health 端点未授权泄露 AWS Cognito client_id/client_secret/user_pool_id/管理员邮箱。
   用户提到 Cognito 凭据泄露、health端点泄密、AWS用户池、client_secret明文、

@@ -1,5 +1,6 @@
 ---
 name: admin-console-data-surface-mining
+aliases: ["后台有哪些数据能拉", "管理台数据面怎么摸", "后台接口一个个试数据"]
 description: "Use when mining an admin console's data surface."
 version: 1.0.0
 tags: [admin-api, route-enumeration, export, pagination, pii, delivery, disk]

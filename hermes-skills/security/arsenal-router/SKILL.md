@@ -1,5 +1,6 @@
 ---
 name: arsenal-router
+aliases: ["有没有这种打法", "以前打过这种站吗", "换阶段该看哪张卡", "全库搜一下技能", "这一步该用哪招"]
 description: >-
   任何渗透/安全任务开工或换阶段先查全库 2,173 张技能卡、0day/CVE/PoC 漏洞库与 TGSEC 整仓：
   按目标指纹、症状、阶段检索，返回精确的 skill_view / read_file / run 命令。

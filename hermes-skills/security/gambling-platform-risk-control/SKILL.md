@@ -1,5 +1,6 @@
 ---
 name: gambling-platform-risk-control
+aliases: ["包网平台风控怎么绕", "白标赌场怎么打", "RTP能不能改", "vendor接口怎么摸"]
 description: 包网 gambling platform RTP risk-control, RTG/Gambit 白标赌场渗透, vendor API recon.
 version: 1.1.0
 license: MIT

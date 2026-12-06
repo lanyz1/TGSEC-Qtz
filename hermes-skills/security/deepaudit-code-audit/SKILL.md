@@ -1,5 +1,6 @@
 ---
 name: deepaudit-code-audit
+aliases: ["代码审计怎么跑起来", "白盒审计先看哪个文件", "本地搭个审计沙箱", "Ollama能审源码吗"]
 description: >-
  使用测绘引擎内嵌的 DeepAudit（tools/deepaudit）做白盒代码审计：
  本地 SAST 流水线、知识摘要落案卷、Docker 全栈 Agent/沙箱启动。

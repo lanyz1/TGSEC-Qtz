@@ -1,5 +1,6 @@
 ---
 name: trafficserver-vuln-matrix
+aliases: ["缓存服务器ACL怎么绕", "ESI能不能注入", "RPC没鉴权直接打", "前置代理九条绕过"]
 description: "Use when 目标前置 Apache Traffic Server (ATS)：9 条 ACL 绕过、SSRF、ESI、RPC 未授权。"
 ---
 

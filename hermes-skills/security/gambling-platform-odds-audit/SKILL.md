@@ -1,5 +1,6 @@
 ---
 name: gambling-platform-odds-audit
+aliases: ["赔率字段能随便改吗", "整期结算重算怎么弄", "套利窗口怎么找出来", "1314这种赔率是啥意思"]
 description: "赌博平台赔率/EV审计: odds特殊字段(1314/red_line)解析、整期全玩家结算重算、套利窗口识别。"
 version: 1.0.0
 

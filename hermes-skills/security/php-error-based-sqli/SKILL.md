@@ -1,5 +1,6 @@
 ---
 name: php-error-based-sqli
+aliases: ["报错注入怎么把数据带出来", "定界符越狱怎么取数", "有FILE权限能不能写文件", "SQL报错页能回显数据吗", "报错注入还能读文件吗"]
 description: "PHP报错泄露/SQL报错注入时用: 定界符越狱取数+FILE权限判定。"
 ---
 

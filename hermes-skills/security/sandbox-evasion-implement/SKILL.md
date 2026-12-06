@@ -1,5 +1,6 @@
 ---
 name: sandbox-evasion-implement
+aliases: ["样本怎么过沙箱检测", "沙箱里跑不出行为", "加反虚拟机沙箱就不报", "定时延迟躲自动化分析"]
 description: "沙箱逃逸与反分析技术实现。当需要让恶意载荷绕过自动化沙箱分析（AnyRun/Cuckoo/CAPE/Joe/Windows Defender Sandbox）时使用。覆盖环境检测、定时欺骗、用户交互检测、虚拟化检测等主流逃逸技术的实现方法"
 metadata:
   tags: "sandbox,evasion,anti-analysis,anti-vm,anti-debug,cuckoo,anyrun,沙箱逃逸,反分析,反虚拟化"

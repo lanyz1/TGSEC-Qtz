@@ -1,5 +1,6 @@
 ---
 name: defi-authorize-drain
+aliases: ["授权额度被薅光了", "无限授权怎么利用", "approve之后怎么转走", "授权挖矿后台怎么打"]
 description: "Use when DeFi approve-drain / 授权挖矿 backends."
 version: 1.1.0
 tags: [defi, approve, allowance, transferFrom, thinkphp, layuimini, php12comBack, ethp, fake-mining]

@@ -1,5 +1,6 @@
 ---
 name: php-archive-extract-audit
+aliases: ["解压功能能不能穿越目录", "压缩包条目名拼路径过滤了没", "上传压缩包解压到哪去了"]
 description: PHP Web 归档解压（Zip Slip/路径穿越）审计工具。识别解压条目名如何与目标目录拼接、是否存在 base dir 约束缺失，输出可利用性分级、可观测 PoC 与修复建议（禁止省略）。
 ---
 

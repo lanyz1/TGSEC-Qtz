@@ -1,5 +1,6 @@
 ---
 name: 1day-nuclei-kit
+aliases: ["今天新CVE怎么入库", "按CVE号找poc", "nuclei模板去哪下", "最近KEV都有哪些", "1day批量打用啥"]
 description: >-
  授权目标上的 1day/已知洞作业：nuclei 模板扫描 + poc-db/exploitarium 索引检索 +
  cvebase.io（KEV/EPSS/利用情报）。用户提到 1day、nuclei、CVE、cvebase、

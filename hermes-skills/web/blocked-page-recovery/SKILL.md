@@ -1,5 +1,6 @@
 ---
 name: blocked-page-recovery
+aliases: ["抓页面一直403", "被waf拦了取不到内容", "429限流了怎么绕", "要登录才能看的页面怎么抓"]
 description: "Use when a fetch fails: 403/429, paywall, WAF, bot wall."
 version: 1.0.0
 author: Hermes Agent

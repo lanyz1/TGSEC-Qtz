@@ -1,5 +1,6 @@
 ---
 name: java-framework-audit
+aliases: ["Spring这套有哪些洞", "Struts2现在还能打吗", "框架层面先看哪几块"]
 description: |
   Java 框架特定漏洞源码审计。当在 Java 白盒审计中需要检测框架层面的已知漏洞模式时触发。
   覆盖 5 大框架/组件: Spring 全家桶(SpEL/Actuator/参数绑定/Spring Cloud Gateway)、

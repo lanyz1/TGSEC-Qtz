@@ -1,5 +1,6 @@
 ---
 name: fake-auth-server-redirect
+aliases: ["应用联网验证重定向到本地", "假服务器过网络验证", "把验证请求指到本地", "改host过app验证"]
 description: Redirect app network verification to a local fake server.
 version: 1.0.0
 license: MIT

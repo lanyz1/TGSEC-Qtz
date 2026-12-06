@@ -1,5 +1,6 @@
 ---
 name: masked-phone-enum-harvest
+aliases: ["手机号打码但密码是md5", "列表接口吐md5", "手机脱敏但能撞库", "打码手机加md5密码"]
 description: "Use when list APIs mask phones but leak MD5 passwords."
 version: 1.0.0
 license: MIT

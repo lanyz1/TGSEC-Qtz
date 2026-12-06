@@ -1,5 +1,6 @@
 ---
 name: rev-ios-dump
+aliases: ["iOS砸壳怎么搞", "越狱机上把IPA扒出来", "砸壳脚本跑不动"]
 description: Dump decrypted iOS app binaries (砸壳) from jailbroken devices using frida-ios-dump. Activate when the user wants to decrypt an iOS app, dump an IPA from a…
 ---
 

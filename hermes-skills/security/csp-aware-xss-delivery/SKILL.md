@@ -1,5 +1,6 @@
 ---
 name: csp-aware-xss-delivery
+aliases: ["XSS打了没回显", "是不是CSP挡住了", "弹窗出不来先看CSP", "外带数据被拦了"]
 description: Use when XSS gets zero callbacks. Check CSP and renderer.
 ---
 

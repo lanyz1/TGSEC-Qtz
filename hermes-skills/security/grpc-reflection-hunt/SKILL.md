@@ -1,5 +1,6 @@
 ---
 name: grpc-reflection-hunt
+aliases: ["50051端口怎么探", "grpc反射能列服务吗", "grpcurl连上去看什么", "grpc健康检查没鉴权"]
 description: >-
   gRPC / grpc-web / grpc-gateway 猎面：grpc-status 指纹、Health 未授权、
   反射列服务、HTTP JSON 转码打内部方法。触发：:50051、grpc-status、grpcurl、

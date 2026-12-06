@@ -1,5 +1,6 @@
 ---
 name: radare2
+aliases: ["二进制怎么反编译", "命令行里怎么看函数", "elf逆向用啥工具", "改一下二进制的跳转", "两个版本二进制比差异"]
 description: >-
  radare2/r2 二进制分析：反汇编/逆向工程、函数分析、字符串/导入表、Patch、binary diff、hex 查看、r2pipe 脚本。
  支持 PE/ELF/Mach-O/DEX/WASM；配套工具 rabin2/rasm2/radiff2。触发：radare2/r2/ELF 逆向/二进制分析/rabin2/rasm2。

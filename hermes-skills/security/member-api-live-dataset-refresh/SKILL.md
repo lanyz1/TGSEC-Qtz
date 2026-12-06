@@ -1,5 +1,6 @@
 ---
 name: member-api-live-dataset-refresh
+aliases: ["后台进不去用会员接口刷数据", "管理口封了走会员接口", "会员接口当唯一数据源", "靠会员接口更新数据"]
 description: "Use when admin is walled off; refresh data via member API."
 version: 1.0.0
 tags: [member-api, dataset, team-tree, ato, live-refresh, snapshot-gap, laravel]

@@ -1,5 +1,6 @@
 ---
 name: ldap-xpath-injection
+aliases: ["用户名输星号全登进去了", "xpath注入怎么打", "通讯录搜索能不能注", "目录查询报错是注入吗"]
 description: >-
   登录、目录查询、XML 检索被拼进 LDAP filter 或 XPath 时用这张。触发：企业统一登录/AD 认证、
   通讯录与组织架构搜索、`username`/`uid`/`cn`/`sAMAccountName` 进目录、输入 `*` 返回全部用户、

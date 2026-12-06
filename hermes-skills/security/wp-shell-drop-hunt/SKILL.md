@@ -1,5 +1,6 @@
 ---
 name: wp-shell-drop-hunt
+aliases: ["wp里落的马一般在哪", "includes下随机php马", "站上高熵随机php在哪", "最新shell目录清单"]
 description: >-
  授权 WordPress 上狩猎已落地高熵 PHP 马：wp-includes / 站点根 11 位大小写混用 .php。
  用户提到最新shell目录、WP马路径、wp-includes 随机 php、高熵马、shell 目录清单时使用。

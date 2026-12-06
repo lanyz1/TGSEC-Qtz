@@ -1,5 +1,6 @@
 ---
 name: gitea-forgejo-vuln-matrix
+aliases: ["自建git服务有哪些洞能打", "forgejo越权读私有库", "令牌越权能读别人仓库吗", "restore接口能读文件吗"]
 description: "Use when 打自建 Gitea/Forgejo：12 条 IDOR、SSRF、restore 文件读、PAT 越权、artifact 越权读。"
 ---
 

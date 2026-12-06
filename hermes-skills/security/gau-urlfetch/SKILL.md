@@ -1,5 +1,6 @@
 ---
 name: gau-urlfetch
+aliases: ["gau拉历史链接", "历史URL怎么批量收", "老接口从哪翻出来", "隐藏参数哪里找"]
 description: "使用 gau 从历史数据源收集目标域名的已知 URL。当需要发现目标的历史 URL、隐藏端点、参数、API 路径时使用。gau 聚合 Wayback Machine、Common Crawl、OTX、URLScan 四大数据源。任何涉及 URL 收集、攻击面发现、参数发现、历史页面收集的场景都应使用此技能"
 metadata:
   tags: "gau,url,fetch,URL收集,Wayback,历史URL,攻击面,参数发现,OSINT,信息收集"

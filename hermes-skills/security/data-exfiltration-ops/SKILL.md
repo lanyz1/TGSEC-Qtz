@@ -1,5 +1,6 @@
 ---
 name: data-exfiltration-ops
+aliases: ["数据怎么带出去", "DNS隧道能通吗", "走CDN域前置外传", "S3预签名当死信箱", "图片隐写藏数据"]
 description: |
   数据外泄全方法论：DNS 隧道（dnscat2/iodine/dns2tcp）、HTTPS 隧道（域前置/CDN 滥用）、
   ICMP 隧道（icmpsh/ptunnel-ng）、云存储死信箱（S3/Azure/GCS 预签名 URL）、

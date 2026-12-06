@@ -1,5 +1,6 @@
 ---
 name: brute-campaign-integrity
+aliases: ["撞库结果怎么验", "爆破账号可信度", "跑完密码怎么统计", "撞出来的号是不是真的"]
 description: "Use when running or reporting a credential brute campaign."
 version: 1.0.0
 tags: [brute, credential, telemetry, tor, newnym, rate-limit, reporting]

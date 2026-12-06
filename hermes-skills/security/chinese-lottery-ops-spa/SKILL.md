@@ -1,5 +1,6 @@
 ---
 name: chinese-lottery-ops-spa
+aliases: ["菲菲彩票计划室怎么打", "fff168这套站", "彩票计划室后台能进吗", "计划室单页站找接口"]
 description: "Use for 菲菲/fff168 lottery plan-room PHP SPA pentest."
 version: 1.0.0
 tags: [lottery, plan-room, turnstile, php, spa, fff168, feifei, csrf]

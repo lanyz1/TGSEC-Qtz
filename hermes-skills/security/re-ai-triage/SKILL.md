@@ -1,5 +1,6 @@
 ---
 name: re-ai-triage
+aliases: ["拿到个模型文件从哪看", "ai模型分析从哪进", "模型泄露了怎么查", "只有一个接口怎么评估"]
 type: atomic
 description: >
   AI 模型分析第一入口（分流器）：识别输入形态——模型文件走文件层逆向（re-ai-model）、

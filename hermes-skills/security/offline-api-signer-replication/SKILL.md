@@ -1,5 +1,6 @@
 ---
 name: offline-api-signer-replication
+aliases: ["签名算不出来怎么绕", "js签名搬到本地跑", "wasm签名能离线复现吗", "接口被签名挡住怎么办"]
 description: "签名挡路(x-api 类): WASM/JS 签名器搬进 Node 离线复现打 API。"
 version: 1.0.0
 license: MIT

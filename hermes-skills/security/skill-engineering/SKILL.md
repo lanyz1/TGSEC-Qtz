@@ -1,5 +1,6 @@
 ---
 name: skill-engineering
+aliases: ["技能商店怎么收编", "卡怎么写才合规", "交货缺哪几件", "技能目录怎么维护"]
 description: >-
   本库技能工程：怎么写卡、商店收编、交货完整性、三件套缺口。
   触发：技能商店、skill-main、技能怎么写、交货完整性、skill_catalog、skill_own。

@@ -1,5 +1,6 @@
 ---
 name: zero-write-endpoint-proofing
+aliases: ["怎么证明能改钱又不动数据", "越权点不敢真发请求", "零写入怎么取证", "动钱的口子怎么定级"]
 description: Use when 要证明动钱/写库端点未授权可达又不触发副作用。零写入三档取证 + 门闸定位 + 定级闸。
 ---
 

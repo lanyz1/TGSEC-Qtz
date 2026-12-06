@@ -1,5 +1,6 @@
 ---
 name: mobile-backend
+aliases: ["app后端api怎么测", "api版本路径怎么找漏洞", "app跟服务器通信安全"]
 description: "移动 App 后端 API 安全测试。当目标是移动应用的后端接口、发现 /api/v1/ 等移动端 API 路径、或需要测试 App 与服务器之间的通信安全时使用。覆盖 API 端点发现、认证机制测试、业务逻辑漏洞、移动端特有的安全问题"
 metadata:
   tags: "mobile,api,backend,auth,app,ios,android,移动安全,业务逻辑,支付"

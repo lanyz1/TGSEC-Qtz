@@ -1,5 +1,6 @@
 ---
 name: pocketbase-horizons-recovery
+aliases: ["pocketbase超管怎么进", "集合规则匿名可读", "horizons后台接管", "安装向导锁没锁"]
 description: >-
  授权目标上 Hostinger Horizons + PocketBase 的恢复/鉴权测试：业务 admin 与 PB 超管分流、
  集合规则误配（匿名读/登录写）、403 绕过与 BOLA/Mass Assignment 补测、安装向导锁定判断。

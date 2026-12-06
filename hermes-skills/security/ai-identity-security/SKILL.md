@@ -1,5 +1,6 @@
 ---
 name: ai-identity-security
+aliases: ["让Agent忘掉自己是谁", "多Agent互相冒充", "MCP凭据泄露了", "角色设定被绕过去"]
 description: |
   AI 系统身份与权限安全测试方法论。当目标系统涉及 Agent 身份认证、多 Agent 权限管理、
   角色设定安全、会话管理、或 MCP/API 凭据管控时触发。

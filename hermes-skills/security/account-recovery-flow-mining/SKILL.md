@@ -1,5 +1,6 @@
 ---
 name: account-recovery-flow-mining
+aliases: ["忘记密码那步能挖信息", "找回密码接口泄露手机号", "密保问题能枚举出东西", "账号找回能看出身份证"]
 description: "Use when 忘记密码/账号找回 exists; mine it for PII leak."
 version: 1.0.0
 tags: [pentest, auth, account-recovery, oracle, pii]

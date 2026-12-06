@@ -1,5 +1,6 @@
 ---
 name: cloud-iam-privesc
+aliases: ["拿到AK之后怎么提权", "元数据能通先看身份", "这凭据能不能加管理员", "云上主机能下命令吗"]
 description: >-
   拿到云凭据（AK/SK、STS、SA token、CI OIDC、元数据）之后用。触发：`aws sts get-caller-identity` 有回、
   `aliyun sts GetCallerIdentity` 有回、env 里有 `AWS_*` / `ALIBABA_CLOUD_*` / `TENCENTCLOUD_*`、

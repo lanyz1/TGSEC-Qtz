@@ -1,5 +1,6 @@
 ---
 name: case-review
+aliases: ["证据链够不够结案", "这案子能不能交差", "STATUS能不能结", "对象矩阵缺格怎么补"]
 description: >-
   案卷只读复核。用户提到交差、证据链、STATUS 能不能结案、
   对象矩阵缺格、handoff、case-review、证据闸、口头结论、NO_PATH 时使用。

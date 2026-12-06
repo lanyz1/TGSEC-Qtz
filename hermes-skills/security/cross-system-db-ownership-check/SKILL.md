@@ -1,5 +1,6 @@
 ---
 name: cross-system-db-ownership-check
+aliases: ["两个站是不是同一个库", "这库到底归哪个系统", "改这边数据那边也变了", "共库怎么确认"]
 description: "Use when two systems might share one database."
 version: 1.0.0
 tags: [data-ownership, token-cross-test, im-vs-platform, reconciliation, white-label]

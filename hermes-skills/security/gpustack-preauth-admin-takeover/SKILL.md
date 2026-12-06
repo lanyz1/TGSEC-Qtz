@@ -1,5 +1,6 @@
 ---
 name: gpustack-preauth-admin-takeover
+aliases: ["算力平台没登录就接管超管", "GPU管理平台预认证打超管", "没账号也能进GPU管理台"]
 description: Use when 目标是 GPUStack：两条预认证链直接接管 admin。
 category: security
 tags: "gpustack,gpu集群,ai基础设施,认证绕过,loopback,saml,预认证,CVE-2026-102895,CVE-2026-102894,api key,模型部署"

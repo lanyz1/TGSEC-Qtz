@@ -1,5 +1,6 @@
 ---
 name: http-host-header-attacks
+aliases: ["改主机头试试", "密码重置链接指向哪", "主机头能打进内网吗", "换主机头就进后台了", "缓存被主机头投毒了"]
 description: >-
   测绘引擎·HTTP Host header injection and routing abuse playbook. Use when the application tru
   sts the Host header for generating URLs, routing requests, or access control — enabling 

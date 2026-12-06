@@ -1,5 +1,6 @@
 ---
 name: xss-cross-site-scripting
+aliases: ["输入点回显到哪", "跨站脚本怎么测", "存储型怎么验"]
 description: >-
   XSS playbook. Use when user-controlled content reaches HTML, attributes, JavaScript, DOM sinks, uploads, or multi-context rendering paths.
 ---

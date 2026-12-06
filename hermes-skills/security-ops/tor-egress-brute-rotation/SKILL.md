@@ -1,5 +1,6 @@
 ---
 name: tor-egress-brute-rotation
+aliases: ["登录爆破被IP封了", "换tor出口接着撞库", "每IP限制怎么绕过去", "tor线路一直换着打"]
 description: "Use when a per-IP login lock needs Tor exit rotation."
 version: 1.0.0
 tags: [tor, newnym, egress, brute, rate-limit, lockout, verification]

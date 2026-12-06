@@ -1,5 +1,6 @@
 ---
 name: session-history-forensics
+aliases: ["这洞是上次会话挖的", "翻一下之前的会话", "前面聊过的那个点", "把上次结论找出来"]
 description: "Use when the user says a finding came from a past session."
 version: 1.0.0
 tags: [session-db, provenance, attribution, sqlite, evidence, timeline]

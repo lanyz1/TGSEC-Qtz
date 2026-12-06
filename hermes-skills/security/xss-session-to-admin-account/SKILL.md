@@ -1,5 +1,6 @@
 ---
 name: xss-session-to-admin-account
+aliases: ["后台弹窗弹到我这边了", "存储XSS打到管理员会话", "管理员后台cookie能拿吗", "后台面板弹我payload"]
 description: "Use when stored XSS fires in an admin panel."
 version: 0.1.0
 tags: [xss, stored-xss, admin-panel, ruoyi, session-hijack, totp, 2fa-bind, mass-export]

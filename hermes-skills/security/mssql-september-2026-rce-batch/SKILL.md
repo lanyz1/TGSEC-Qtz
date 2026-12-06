@@ -1,5 +1,6 @@
 ---
 name: mssql-september-2026-rce-batch
+aliases: ["九月那批数据库漏洞能打吗", "sqlserver堆溢出直接打命令", "2017到2025全版本通杀", "整数溢出提权那套怎么用"]
 description: MSSQL September 2026批量RCE：CVE-2026-78456/CVE-2026-67636等9个CVE；堆溢出+整数溢出+提权链；SQL Server 2017-2025全系列；与mssql-stacked-query-takeover互补
 ---
 # Microsoft SQL Server September 2026 RCE Batch

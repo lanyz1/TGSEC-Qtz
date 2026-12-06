@@ -1,5 +1,6 @@
 ---
 name: websocket-encrypted-protocol-reverse
+aliases: ["竞价室那个加密通道怎么解", "ws消息加密了怎么破", "抓到的加密包看不懂", "加密通道有权限边界吗"]
 description: "逆向WebSocket加密通道(URL参数+消息解密+权限边界)。触发: websocket, wss://, 竞价室。"
 ---
 

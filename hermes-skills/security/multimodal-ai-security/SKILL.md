@@ -1,5 +1,6 @@
 ---
 name: multimodal-ai-security
+aliases: ["发张图能不能骗过模型", "多模态大模型怎么打", "视觉模型提示注入试试", "图片里藏指令能生效吗"]
 description: 🎨 多模态AI安全 (Multimodal AI Security)
 ---
 

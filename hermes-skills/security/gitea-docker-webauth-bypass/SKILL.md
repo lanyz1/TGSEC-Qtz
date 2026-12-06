@@ -1,5 +1,6 @@
 ---
 name: gitea-docker-webauth-bypass
+aliases: ["docker版gitea免登录进", "改个请求头就变管理员", "自建仓库容器部署绕登录", "webauth那个头能伪造吗"]
 description: "Use when Gitea Docker. X-WEBAUTH-USER bypass."
 ---
 # CVE-2026-20896 Gitea Docker Auth Bypass

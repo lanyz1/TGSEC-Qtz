@@ -1,5 +1,6 @@
 ---
 name: php-session-splice-rce
+aliases: ["session文件写一半能打吗", "抢session文件写入时机", "文件session竞争条件", "session落盘时插一段"]
 description: "Use when PHP file-session write race gives deserialization."
 tags: [php, session, phpaftershell, cve-2026-126714, pwrite, ftruncate, cwe-367, cwe-662, deserialization, rce, preauth, upload-progress, rfc1867, php2shell]
 ---

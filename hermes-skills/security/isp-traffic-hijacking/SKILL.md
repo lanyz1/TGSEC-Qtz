@@ -1,5 +1,6 @@
 ---
 name: isp-traffic-hijacking
+aliases: ["网页被插广告", "访问被重定向到别处", "HTTPS证书变成别人的", "怀疑被运营商劫持"]
 description: >-
   测绘引擎·运营商流量劫持深度技术手册。覆盖运营商(ISP)级别的多层级流量劫持技术：DNS层劫持(NXDOMAIN/透明代理/强制重定向)、HTTP层劫持(广告注入/内容篡改/
   iframe嵌入/状态码劫持)、HTTPS层劫持(SSL剥离/证书替换/CDN边缘劫持)、网络层劫持(BGP劫持/路由操纵/AS路径篡改/前缀劫持)、DPI深度包检测与流量整形

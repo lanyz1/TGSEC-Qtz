@@ -1,5 +1,6 @@
 ---
 name: fscan-scan
+aliases: ["内网拿下来先扫一遍", "一条命令扫内网", "弱口令批量爆破内网", "redis写公钥拿机器", "内网存活端口一把梭"]
 description: 使用 fscan 进行内网综合扫描与利用。当拿到内网立足点后需要做存活探测、端口扫描、弱口令爆破、漏洞检测时，fscan 是第一选择——单二进制零依赖，一条命令完成存活+端口+服务+弱口令+POC全流程。也支持 Redis 写公钥/计划任务、SSH 命令执行、MS17-010 利用、Pass-the-Hash、WMI…
 metadata:
   tags: "fscan,内网扫描,端口扫描,弱口令,poc,存活探测,lateral,port,scan,bruteforce,网段,内网渗透,redis,ms17010,netbios,域控"

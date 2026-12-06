@@ -1,5 +1,6 @@
 ---
 name: sibling-platform-pivot
+aliases: ["后台进不去换隔壁平台", "主站锁了打旁边那套", "同一套账号登别的平台"]
 description: "Use when admin plane is locked: pivot to sibling platform."
 version: 0.1.0
 tags: [sibling-platform, admin-api, token-only-auth, flutter, go, cos-bucket, staff-credentials, credential-reuse, waf-bypass]

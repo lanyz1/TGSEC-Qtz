@@ -1,5 +1,6 @@
 ---
 name: llm-selfhost-planning
+aliases: ["自己搭模型要买什么卡", "租云GPU划算吗", "开源模型硬件怎么选", "算一下自建要多少钱"]
 description: >-
   测绘引擎·Size hardware & rent cloud GPUs to self-host open LLMs.
 owned: true

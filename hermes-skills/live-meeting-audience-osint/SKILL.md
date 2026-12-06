@@ -1,5 +1,6 @@
 ---
 name: live-meeting-audience-osint
+aliases: ["直播会议观众名单怎么扒", "会议签到的人手机号", "在线研讨会参会人信息", "把参会名单导出来"]
 description: "Use when scraping zmengzhu live-meeting audience PII."
 version: 0.1.0
 tags: [osint, live-stream, zmengzhu, ruizaiyun, audience, pii, fund-scam, meeting, chat-history]

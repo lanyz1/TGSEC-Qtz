@@ -1,5 +1,6 @@
 ---
 name: re-go
+aliases: ["Go程序符号没删", "goroutine怎么找", "go编译的怎么下手", "字符串表翻不到东西"]
 description: Go 二进制逆向：符号保留、字符串表、goroutine。触发词：Go、golang、Go二进制、goroutine、go build
 capabilities: [lang-runtime-analysis]
 ---

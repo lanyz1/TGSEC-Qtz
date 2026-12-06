@@ -1,5 +1,6 @@
 ---
 name: email-header-injection
+aliases: ["联系表单能注入邮件头吗", "密码重置邮件能劫持吗", "CRLF注入到邮件头", "SPFDKIM能不能绕过"]
 description: >-
   测绘引擎·Email header injection and spoofing playbook. Use when testing contact forms, email
    APIs, password reset flows, or any feature that constructs SMTP messages with user-cont

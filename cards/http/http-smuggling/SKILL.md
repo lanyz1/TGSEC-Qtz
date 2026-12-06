@@ -1,5 +1,6 @@
 ---
 name: http-smuggling
+aliases: ["前后端解析不一致", "某个请求老是卡十秒", "换个方法403变200", "前面挂CDN后面没拦", "长度和编码头一起发"]
 description: >-
   前后端协议解析不一致时的工序卡。触发：目标前面挂着 CDN / 反代 / 负载均衡（`Server: cloudflare`、`Via:`、
   `X-Cache`、`X-Served-By`、`openresty`），而访问控制只在最外层生效；`Transfer-Encoding` 与 `Content-Length`

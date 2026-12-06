@@ -1,5 +1,6 @@
 ---
 name: spa-js-api-mapping
+aliases: ["从脚本里理出接口清单", "反爬验证怎么过", "浏览器里重放请求", "前端资源挖接口"]
 description: "Use when SPA/JS frontend: map API surface from assets; reverse anti-bot/PoW gates via in-browser replay."
 version: 1.0.0
 tags: [pentest, web, spa, js, api, recon, webpack, chunk, 前端打包, 找接口]

@@ -1,5 +1,6 @@
 ---
 name: anti-block-fleet-mapping
+aliases: ["那批防封镜像有多少个", "防封镜像站一共几个", "镜像站资产怎么测绘", "这批防封站怎么数清"]
 description: "Use when mapping CN anti-block mirror fleets."
 version: 1.0.0
 tags: [recon, mirrors, anti-block, cn-web, infrastructure, origin]

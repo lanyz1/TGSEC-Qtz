@@ -1,5 +1,6 @@
 ---
 name: csrf
+aliases: ["改密码接口有没有csrf", "去掉token还能不能用", "Cookie没SameSite能不能打", "加管理员能不能跨站发"]
 description: >-
   跨站请求伪造工序卡。触发：改密/改邮箱/加管理员/转账/绑卡一类状态变更接口只靠 Cookie 鉴权；
   请求里有 `csrf_token`/`X-CSRF-Token`/`_token`/`authenticity_token` 但去掉它服务端照样处理；

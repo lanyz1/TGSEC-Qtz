@@ -1,5 +1,6 @@
 ---
 name: member-api-kyc-harvest
+aliases: ["登录直接返回实名信息", "批量捞身份证号", "会员接口吐kyc数据", "从会员接口拿实名"]
 description: "Use when a member login returns KYC; bulk-harvest idCards."
 version: 1.0.0
 tags: [member-api, kyc, idcard, bank-card, weak-password, phone-bridge, fund-scam, openim, uni-app]

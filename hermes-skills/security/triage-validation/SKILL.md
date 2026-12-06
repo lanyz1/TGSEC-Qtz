@@ -1,5 +1,6 @@
 ---
 name: triage-validation
+aliases: ["写报告前先自检一遍", "这洞够不够交", "七个问题过一遍", "CVSS分怎么打", "报告标题怎么写"]
 description: Finding validation before writing any report — 7-Question Gate (all 7 questions), 4 pre-submission gates, always-rejected list, conditionally valid with chain table, CVSS 3.1 quick reference, severity decision guide, report title formula, 60-second pre-submit checklist. Use BEFORE writing any report. One wrong answer = kill the finding and move on. Saves N/A ratio.
 sources: community, operator_experience
 ---

@@ -1,5 +1,6 @@
 ---
 name: same-origin-upload-xss
+aliases: ["上传的html能直接打开吗", "上传目录能跑页面", "传个页面拿后台同源", "附件html点开就执行"]
 description: "Use when uploads can host HTML on the console's origin."
 version: 1.0.0
 tags: [upload, xss, admin-token, localstorage, same-origin, console-takeover]

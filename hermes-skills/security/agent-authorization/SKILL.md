@@ -1,5 +1,6 @@
 ---
 name: agent-authorization
+aliases: ["Agent能调哪些工具", "智能体权限怎么控", "Agent越权调用工具", "给Agent配权限"]
 description: 🔐 AI Agent权限与访问控制 (Agent Authorization & Access Control)
 ---
 

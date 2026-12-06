@@ -1,5 +1,6 @@
 ---
 name: memory-forensics-volatility
+aliases: ["内存镜像怎么取证", "dump里找注入代码", "内存里翻密码", "volatility怎么跑起来"]
 description: >-
   Memory forensics playbook using Volatility 2/3. Use when analyzing memory dumps for malware analysis, credential extraction, process investigation, code injection detection, and incident response timeline reconstruction.
 ---

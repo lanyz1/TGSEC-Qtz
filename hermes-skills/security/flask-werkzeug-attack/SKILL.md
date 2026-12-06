@@ -1,5 +1,6 @@
 ---
 name: flask-werkzeug-attack
+aliases: ["报错页面能进调试台", "调试器PIN码能算出来", "报错页泄露密钥和源码", "错误页上能执行命令吗"]
 description: Exploit Flask/Werkzeug debugger exposure for traceback and SECRET leaks.
 version: 1.1.0
 revision_date: 2026-07-25

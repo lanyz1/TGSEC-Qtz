@@ -1,5 +1,6 @@
 ---
 name: nuclei-scan
+aliases: ["批量跑poc扫漏洞", "cve批量验证一下", "扫出来全是误报", "自定义模板怎么加载", "拿现成脚本扫一遍"]
 description: Nuclei 漏洞扫描工具使用方法论。当需要对目标进行已知漏洞扫描、CVE 验证、批量 PoC 检测时使用。Nuclei 拥有社区维护的 9000+ 模板，覆盖 CVE、默认口令、配置错误、信息泄露等。任何涉及 nuclei 扫描、CVE 批量验证、PoC…
 metadata:
   tags: "nuclei,scan,cve,poc,vulnerability,漏洞扫描,模板,template,批量检测,projectdiscovery"

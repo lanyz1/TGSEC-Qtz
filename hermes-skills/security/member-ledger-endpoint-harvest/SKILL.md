@@ -1,5 +1,6 @@
 ---
 name: member-ledger-endpoint-harvest
+aliases: ["流水接口手机号是明文", "团队打码但账本没打", "从佣金流水拿新用户", "转账记录里全是明文"]
 description: "Use when 团队接口手机号打码但流水/账本接口不打码：从佣金、转账流水拿新用户全量三件套 + 受害者账本。"
 version: 1.0.0
 tags: [member-platform, masked-phone, ledger-endpoints, victim-ledger, coverage, commission-logs]

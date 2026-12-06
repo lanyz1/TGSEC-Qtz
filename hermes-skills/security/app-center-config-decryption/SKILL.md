@@ -1,5 +1,6 @@
 ---
 name: app-center-config-decryption
+aliases: ["配置中心里的密文怎么解", "app配置是AES加密的", "密钥藏在客户端哪里", "解出来还是乱码"]
 description: "Use when an app's center config is AES-encrypted."
 version: 1.0.0
 license: MIT

@@ -1,5 +1,6 @@
 ---
 name: phpinfo-to-rce
+aliases: ["phpinfo页面能干啥", "info.php泄露了怎么用", "phpinfo能不能执行命令", "从phpinfo摸到命令执行"]
 description: Chain phpinfo to RCE via exec check when info.php exposed.
 version: 1.1.0
 revision_date: 2026-07-25

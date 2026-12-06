@@ -1,5 +1,6 @@
 ---
 name: injection-checking
+aliases: ["注入类型怎么选", "参数进数据库还是进命令", "该走哪个注入流程"]
 description: >-
   Entry P1 category router for injection testing. Use when routing between XSS,
   SQLi, SSRF, XXE, SSTI, command injection, and NoSQL injection workflows based

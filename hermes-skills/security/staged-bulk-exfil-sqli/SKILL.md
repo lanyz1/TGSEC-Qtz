@@ -1,5 +1,6 @@
 ---
 name: staged-bulk-exfil-sqli
+aliases: ["整库几百万条怎么拖", "注入分批往外导数据", "一次性把数据全拉走"]
 description: "Use when dumping a whole DB through SQL injection."
 triggers: [全库脱下来, 堆叠查询, staged exfil, 暂存表, 整库外带, bulk dump, STRING_AGG, 脱库引擎]
 ---

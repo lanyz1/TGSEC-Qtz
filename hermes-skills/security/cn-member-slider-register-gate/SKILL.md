@@ -1,5 +1,6 @@
 ---
 name: cn-member-slider-register-gate
+aliases: ["滑块验证过不去", "注册非要邀请码", "登进去先拉滑块", "没邀请码注册不了"]
 description: "Use when CN member app slider+invite-code gates login."
 version: 1.0.0
 tags: [captcha, slider, register, invite-code, uni-app, cn-member, signed-api]

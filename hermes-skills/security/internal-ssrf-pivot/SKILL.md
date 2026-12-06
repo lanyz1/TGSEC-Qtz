@@ -1,5 +1,6 @@
 ---
 name: internal-ssrf-pivot
+aliases: ["nacos里注derby拿数据", "内网取数是干什么的", "靠回显服务端请求打内网取数", "用外部监听确认服务端请求成功", "通过配置中心数据库做任意查询"]
 description: "内网取数:回显SSRF+OOB监听+Nacos Derby任意SELECT。触发:回显SSRF,OOB。"
 version: 1.0.0
 author: hermes-curator

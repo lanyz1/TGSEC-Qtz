@@ -1,5 +1,6 @@
 ---
 name: php-nosql-audit
+aliases: ["mongo查询能塞操作符吗", "$ne绕过登录能不能成", "nosql注入源码里怎么找", "documentdb查询参数可控吗"]
 description: PHP Web 源码 NoSQL 注入审计工具。识别用户输入进入 MongoDB/DocumentDB 查询构造，分析是否存在 operator 注入（$gt/$ne/$where 等），输出分级、PoC 与修复建议（禁止省略）。
 ---
 

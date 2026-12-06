@@ -1,5 +1,6 @@
 ---
 name: admin-panel-render-sink-xss
+aliases: ["后台列表把我的输入渲染出来", "后台回显我填的内容", "后台页面直接输出我的字段", "后台详情页把我输入当html", "管理后台渲染我的数据会弹窗吗"]
 description: Use when an admin panel renders attacker-controlled fields.
 ---
 

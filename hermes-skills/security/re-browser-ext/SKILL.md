@@ -1,5 +1,6 @@
 ---
 name: re-browser-ext
+aliases: ["Chrome插件怎么拆", "这扩展要了啥权限", "插件里混淆怎么还原", "是不是在偷cookie"]
 type: atomic
 description: >
   浏览器扩展逆向：权限清单、恶意行为定位、混淆还原、上架审查绕过面。

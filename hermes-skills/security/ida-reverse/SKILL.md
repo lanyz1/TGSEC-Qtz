@@ -1,5 +1,6 @@
 ---
 name: ida-reverse
+aliases: ["so文件拖进IDA看", "这个bin用IDA反编译", "安卓so怎么逆向", "没装IDA用啥反编译"]
 description: >-
   测绘引擎 IDA 深挖。PE / ELF / so / Mach-O 本机已装 IDA 时使用。
   无 IDA 走 ghidra-reverse。CLI 快侦走 radare2。

@@ -1,5 +1,6 @@
 ---
 name: net-license-crack
+aliases: ["卡密验证能不能绕过去", "天盾授权怎么破", "试用到期怎么复位", "换个认证服务器骗过授权"]
 description: >-
   授权样本上的网络验证 / 卡密 / 许可绕过：天盾、fndata、Nuitka、PyInstaller、
   RSA 公钥替换、假认证服务器、HWID、试用复位、JE→JMP。

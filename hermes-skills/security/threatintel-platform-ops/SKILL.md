@@ -1,5 +1,6 @@
 ---
 name: threatintel-platform-ops
+aliases: ["搭个MISP收情报", "TAXII订阅怎么接", "IOC过期了怎么清", "情报自动封IP咋做"]
 description: "Use when 搭情报平台/狩猎:MISP、TAXII、IOC生命周期、SOAR。"
 ---
 

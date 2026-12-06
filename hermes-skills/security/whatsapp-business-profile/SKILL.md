@@ -1,5 +1,6 @@
 ---
 name: whatsapp-business-profile
+aliases: ["跨境店铺资料怎么填", "蓝标认证怎么申请", "商家简介头像怎么弄", "商家主页怎么设置"]
 description: >-
   测绘引擎·Set up WhatsApp Business profiles for cross-border e-commerce — name, logo/SVG
   concept, bio/description, business category, blue badge verification support.

@@ -1,5 +1,6 @@
 ---
 name: anti-forensics
+aliases: ["收工前把痕迹抹掉", "日志怎么清干净", "history要不要删", "last里还有我的ip", "落地的文件怎么清"]
 description: >-
   要抹痕迹。触发：准备收工/交报告、目标上有 SIEM 或 EDR 云端、`auditctl -l` 非空、
   `filebeat`/`osquery`/`rsyslog @@` 在转发日志、`find -newermt` 能查到你自己落的文件、

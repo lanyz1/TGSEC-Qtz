@@ -1,5 +1,6 @@
 ---
 name: vuln-data-source-routing
+aliases: ["ghsa和osv哪个数据全", "批量拉漏洞数据选哪个源", "cvss分数怎么对不上"]
 description: "Use when 批量拉生态漏洞数据：GHSA vs OSV 选源与 cvss 坑。"
 ---
 

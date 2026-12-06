@@ -1,5 +1,6 @@
 ---
 name: im-sign-gate-and-file-surface
+aliases: ["附件服务没鉴权能直接下", "自建IM签名网关挡不住", "自建聊天那套带签名网关", "附件服务裸奔能直接下", "请求头签名怎么算出来的"]
 description: "Use when 自建 IM 挂 X-Sign 签名网关且附件服务裸奔。"
 version: 1.0.0
 tags: [im, signature, x-sign, flutter, dart-aot, file-service, autoindex, uid-enum, pii, long-run]

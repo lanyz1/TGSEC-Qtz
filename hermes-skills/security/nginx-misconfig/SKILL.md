@@ -1,5 +1,6 @@
 ---
 name: nginx-misconfig
+aliases: ["nginx反代路径能穿吗", "alias目录读到源码了", "反代静态目录读到源码"]
 description: >-
  Nginx 配置错误完整手法：off-by-slash 路径穿越、alias 目录穿越读源码、
  不安全的 try_files、CORS 误配置反射、X-Accel-Redirect SSRF、

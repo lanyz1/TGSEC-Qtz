@@ -1,5 +1,6 @@
 ---
 name: sarif-parsing
+aliases: ["静态扫描结果怎么读", "扫出来的告警合并去重", "扫描报告格式统一一下"]
 description: >-
  测绘引擎·Parses and processes SARIF files from static analysis tools like CodeQL, Semgrep,
  or other scanners. Triggers on "parse sarif", "read scan results", "aggregate findings",

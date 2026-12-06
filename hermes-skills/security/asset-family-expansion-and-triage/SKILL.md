@@ -1,5 +1,6 @@
 ---
 name: asset-family-expansion-and-triage
+aliases: ["从域名反查一堆站", "白标站群怎么捞", "全端口扫完先筛哪个", "扩出来的资产先看谁"]
 description: "Use when 从已知域/IP 反查扩出同族资产(同源站白标站群/全端口)并初筛新面服务。"
 version: 1.0.0
 tags: [recon, expansion, asset-family, port-service, egress, whitelabel]

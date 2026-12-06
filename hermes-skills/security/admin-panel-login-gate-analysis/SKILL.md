@@ -1,5 +1,6 @@
 ---
 name: admin-panel-login-gate-analysis
+aliases: ["后台密码怎么试都不对", "登录口爆破没结果", "后台登录逻辑怎么绕", "账号密码都对还是进不去", "登录报错但不锁"]
 description: Use when an admin panel login resists passwords.
 ---
 

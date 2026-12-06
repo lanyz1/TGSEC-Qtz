@@ -1,5 +1,6 @@
 ---
 name: social-engineering-framework
+aliases: ["钓鱼邮件怎么发", "水坑站怎么搭", "社工库能查到啥", "AI换脸社工怎么搞"]
 description: >-
   测绘引擎·社会工程学攻击框架：钓鱼攻击/水坑攻击/信息收集/2026 AI社工/DeepFake/社工库/物理社工/邮件伪造/SPF/DKIM绕过
 ---

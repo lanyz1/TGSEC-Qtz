@@ -1,5 +1,6 @@
 ---
 name: android-wacom-uhid-lpe
+aliases: ["安卓shell提到root", "uhid伪造设备提权", "手机从shell提root", "内核uaf改cred提权"]
 description: >-
   Use when 安卓 5.15/6.18 内核要从 shell 提 root：uhid 伪造 wacom sibling → UAF 固定 8 字节写 →
   改 cred → KernelSU 落地（双 CVE 链）。

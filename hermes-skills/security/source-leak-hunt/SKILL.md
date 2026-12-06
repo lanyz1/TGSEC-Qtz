@@ -1,5 +1,6 @@
 ---
 name: source-leak-hunt
+aliases: ["批量扫备份文件", "全网找泄露的配置", "扫一遍看谁家源码裸奔", "批量探版本库残留"]
 description: Mass scan for exposed env files, backups, and git configs.
 version: 1.1.0
 revision_date: 2026-07-25

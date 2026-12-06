@@ -1,5 +1,6 @@
 ---
 name: asset-takeover
+aliases: ["CNAME指到云上能不能接", "子域解析到s3空的", "这站能不能劫持", "404是个陌生默认页"]
 description: >-
   子域 CNAME 指向第三方云、且那个资源已经不存在时的接管可行性判定。触发：dig 出 CNAME 到
   s3/herokuapp/github.io/azurewebsites/trafficmanager/aliyuncs/qiniu/vercel、子域回

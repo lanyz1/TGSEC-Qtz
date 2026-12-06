@@ -1,5 +1,6 @@
 ---
 name: vuln-harness-dnr
+aliases: ["没告警怎么猎日志", "批量打补丁用哪个", "猎杀规则怎么跑起来"]
 description: "Use when 无告警猎杀日志或批量打补丁：dnr-hunt/patch。"
 ---
 

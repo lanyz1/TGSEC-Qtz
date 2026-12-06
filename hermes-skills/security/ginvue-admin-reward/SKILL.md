@@ -1,5 +1,6 @@
 ---
 name: ginvue-admin-reward
+aliases: ["GVA领奖接口没鉴权", "getConfigs能直接读配置", "sendCReward能不能改奖励", "领奖中心奖励配置裸奔"]
 description: >-
  GIN-VUE-ADMIN 管理后台 + 领奖中心业务 API 杀伤链：未授权 getConfigs/getServers、
  CORS 反射 credentials、前端 JS 隐藏 reward 路由、HPP、getName 用户枚举、

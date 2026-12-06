@@ -1,5 +1,6 @@
 ---
 name: cloudflare-turnstile-bypass
+aliases: ["人机验证过不去", "Turnstile卡住登录", "登录页那个转圈验证", "验证码绕不过去"]
 description: Use when Cloudflare Turnstile gates a login or API.
 ---
 

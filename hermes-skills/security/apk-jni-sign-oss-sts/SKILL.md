@@ -1,5 +1,6 @@
 ---
 name: apk-jni-sign-oss-sts
+aliases: ["so里的签名怎么还原", "STS临时钥能不能拿到", "拿上传钥覆盖别人头像", "自定义base32签名怎么算"]
 description: >-
   APK JNI 签名还原后打上传 STS / 阿里云 OSS：libmagic.so em5、FuncTag、
   meShow/entrance、GetUploadKey、OSSStsToken、ukktv、KK直播、melot、美秀。

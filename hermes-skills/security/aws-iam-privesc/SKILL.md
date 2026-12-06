@@ -1,5 +1,6 @@
 ---
 name: aws-iam-privesc
+aliases: ["拿到AK怎么提权", "当前IAM用户权限太窄", "策略里找提权路径", "能不能换成管理员角色"]
 description: AWS IAM 权限提升专项方法论。当已获取 AWS 凭据并需要提升权限、发现当前 IAM 用户/角色权限有限需要横向或纵向提权、或需要分析 IAM Policy 寻找提权路径时使用。…
 metadata:
   tags: "aws,iam,privilege-escalation,passrole,assumerole,提权,lambda,ec2,sts,policy,权限提升,横向移动"

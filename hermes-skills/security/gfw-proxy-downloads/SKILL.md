@@ -1,5 +1,6 @@
 ---
 name: gfw-proxy-downloads
+aliases: ["被墙的文件下不下来", "挂本地代理下APK", "下release一直超时"]
 description: >-
   测绘引擎·Use when downloading GFW-blocked files/APKs via local proxy.
 owned: true

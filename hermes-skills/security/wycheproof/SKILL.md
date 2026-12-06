@@ -1,5 +1,6 @@
 ---
 name: wycheproof
+aliases: ["加密算法测例哪里找", "密码实现怎么验", "测试向量拿来跑一下", "加密库边界情况怎么测", "现成的攻击测试向量批量验一遍边角情况"]
 description: >-
  测绘引擎·Wycheproof provides test vectors for validating cryptographic implementations. Use
  when testing crypto code for known attacks and edge cases. --- # Wycheproof Wycheproof

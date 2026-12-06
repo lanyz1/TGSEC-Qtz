@@ -1,5 +1,6 @@
 ---
 name: infra-app-rce-pack-2026
+aliases: ["中间件未授权RCE", "运维面没认证能打", "Tomcat后台传war", "打中间件拿shell"]
 description: "Use when 打中间件/运维面未认证 RCE。"
 version: 1.0.0
 tags: [infra-app-rce-pack, cve, poc, 2026, cve-2025-55752, cve-2026-29146, cve-2017-13215, cve-2026-20253, cve-2026-23918-poc, cve-2026-40701, cve-2026-44825, analysis, tomcat, rewritevalve, apache, encryptinterceptor, af_alg, defense, framework, splunk, rce, postgresql, nginx, rift, solr, scanner]

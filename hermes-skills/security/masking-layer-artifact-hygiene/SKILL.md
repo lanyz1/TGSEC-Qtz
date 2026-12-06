@@ -1,5 +1,6 @@
 ---
 name: masking-layer-artifact-hygiene
+aliases: ["卡名被脱敏调不到", "配置里数字被打码", "disabled失效了", "长数字被脱敏搞坏"]
 description: 卡名/配置含长数字被脱敏污染时用（调不到卡、disabled 失效）。
 ---
 

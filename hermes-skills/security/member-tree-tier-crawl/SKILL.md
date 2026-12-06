@@ -1,5 +1,6 @@
 ---
 name: member-tree-tier-crawl
+aliases: ["只能看三级往下没了", "树到第三层就断了", "下级的下级拉不到", "层级被卡死怎么办"]
 description: "Use when a member tree caps at 3 levels."
 version: 1.0.0
 tags: [member-api, team-tree, invite-code, password-sweep, thinkphp, adminapi]

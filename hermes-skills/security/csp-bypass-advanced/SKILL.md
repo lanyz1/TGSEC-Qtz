@@ -1,5 +1,6 @@
 ---
 name: csp-bypass-advanced
+aliases: ["CSP怎么绕", "有CSP还能不能打XSS", "可信域名能不能挂脚本", "nonce能不能偷到", "被拦了数据怎么带出去"]
 description: >-
   测绘引擎·Advanced Content Security Policy bypass techniques. Use when XSS or data exfiltrati
   on is blocked by CSP and you need to find policy weaknesses, trusted endpoint abuse, non

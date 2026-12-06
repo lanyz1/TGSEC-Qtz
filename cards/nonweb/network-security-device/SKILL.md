@@ -1,5 +1,6 @@
 ---
 name: network-security-device
+aliases: ["交换机默认口令进得去吗", "防火墙管理口能登吗", "堡垒机弱口令试一下", "snmp读出设备配置"]
 description: >-
   网络设备与安全设备（交换机/路由器/防火墙/VPN 网关/堡垒机/WAF/日志审计）暴露管理面时用。
   触发：161/udp SNMP 有响应、22/23/443/8443/8080 管理口开放、`SSH-2.0-Cisco-1.25` 或 `Huawei` / `H3C` / `Juniper` banner、

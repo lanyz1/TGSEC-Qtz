@@ -1,5 +1,6 @@
 ---
 name: poc-corpus-mining
+aliases: ["挖点新poc入库", "poc聚合站扒语料", "新漏洞poc落卡"]
 description: "Use when 挖 PoC 语料：聚合站全文或 GitHub 直搜新 PoC 落卡。"
 ---
 

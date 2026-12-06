@@ -1,5 +1,6 @@
 ---
 name: payout-rail-capability-triage
+aliases: ["这条线能提多少", "出金链能提到哪一步", "这盘口能提现多少", "出款通道走不走得通"]
 description: Use when 问能提什么/能提多少钱：出金链判定与存量口径。
 tags: [提现, 出金, 币种, 银行卡, 存量口径, 支付通道]
 ---

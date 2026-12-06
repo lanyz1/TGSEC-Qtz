@@ -1,5 +1,6 @@
 ---
 name: re-firmware
+aliases: ["路由器固件怎么解包", "固件提不出rootfs", "固件分析从哪下手"]
 type: gateway
 description: >
   固件/嵌入式/硬件分析网关。编排：提取 → rootfs → 仿真 → 硬件接口。

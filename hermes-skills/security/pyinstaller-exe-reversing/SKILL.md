@@ -1,5 +1,6 @@
 ---
 name: pyinstaller-exe-reversing
+aliases: ["exe里掏出py源码", "onefile打包怎么解", "拆pyc看逻辑"]
 description: >-
   测绘引擎·Reveal source from PyInstaller-packed .exe (Python).
 owned: true

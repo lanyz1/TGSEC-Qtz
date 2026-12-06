@@ -1,5 +1,6 @@
 ---
 name: cloud-asset-osint
+aliases: ["oss桶名怎么找", "图片全指一个桶", "桶能不能列目录", "上传返回的地址是对象存储"]
 description: >-
   出现 oss./s3./files./img./r2. 这类别名主机，或页面里所有图片都指向一个桶时，把对象存储
   当一等资产来测绘。触发：上传接口返回的 URL 指向对象存储、某端口回 XML 而不是 HTML、

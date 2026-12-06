@@ -1,5 +1,6 @@
 ---
 name: whitelabel-admin-api-takeover
+aliases: ["管理接口被IP白名单挡了", "后台加了锁怎么绕", "CDN后面的管理接口", "管理端只让内网进"]
 description: "Use when a CDN-fronted admin API is IP- or lock-gated."
 version: 1.0.0
 tags: [admin, cdn, waf, ip-allowlist, lockout, brute, privilege-escalation, whitelabel]

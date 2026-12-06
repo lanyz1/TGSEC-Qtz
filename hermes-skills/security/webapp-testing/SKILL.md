@@ -1,5 +1,6 @@
 ---
 name: webapp-testing
+aliases: ["本地站点点一遍看看", "用浏览器自动跑一遍", "截图看看页面长啥样", "前端功能点不动咋查"]
 layer: material
 description: >-
  测绘引擎·Toolkit for interacting with and testing local web applications using Playwright.

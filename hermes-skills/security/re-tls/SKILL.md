@@ -1,5 +1,6 @@
 ---
 name: re-tls
+aliases: ["抓的包全是加密的咋看", "证书指纹对一下", "密钥能导出来解密吗", "这流量走的是不是1.3"]
 description: >
   TLS/加密流量深度：指纹、密钥导出、TLS 1.3。
   触发词：TLS、SSL、ClientHello、指纹、SSLKEYLOG、证书分析

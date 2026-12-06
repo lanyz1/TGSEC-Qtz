@@ -1,5 +1,6 @@
 ---
 name: codegen-module-db-pivot
+aliases: ["autoCode那里能不能注库", "导入excel那模块打数据库", "代码生成器配的dbName能改", "导出功能带出数据库"]
 description: "代码生成/导入导出模块打数据库。触发: autoCode, importExcel, dbName"
 version: 1.0.0
 license: MIT

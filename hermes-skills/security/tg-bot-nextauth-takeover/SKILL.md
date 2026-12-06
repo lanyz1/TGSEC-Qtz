@@ -1,5 +1,6 @@
 ---
 name: tg-bot-nextauth-takeover
+aliases: ["支付机器人后台默认密码", "跨部署伪造管理员登录态", "演示环境账号能进生产吗", "沙箱执行能不能逃出去"]
 description: >-
  TG Bot 支付网关管理后台（KyberRouter / Next.js + NEXTAUTH）全链接管：
  产品文档默认凭据 → 演示环境 admin → JS vm 沙箱逃逸 RCE → 读取 NEXTAUTH_SECRET

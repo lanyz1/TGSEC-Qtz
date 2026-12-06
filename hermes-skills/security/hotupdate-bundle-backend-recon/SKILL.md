@@ -1,5 +1,6 @@
 ---
 name: hotupdate-bundle-backend-recon
+aliases: ["App壳里找真实后端", "抓不到包怎么找接口", "壳子后面真正的服务器", "App连的后台在哪"]
 description: Use when a mobile app shell hides its live backend.
 ---
 

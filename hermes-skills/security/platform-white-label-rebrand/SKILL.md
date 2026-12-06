@@ -1,5 +1,6 @@
 ---
 name: platform-white-label-rebrand
+aliases: ["平台换皮改名", "二开成自己品牌", "logo配色全换掉", "改完要验回归"]
 description: Use when 把平台二开成自有品牌：换名/配色/图标/净化/验回归。
 ---
 

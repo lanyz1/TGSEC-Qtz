@@ -1,5 +1,6 @@
 ---
 name: libfuzzer
+aliases: ["clang编完直接开fuzz", "C代码怎么开始模糊测试", "覆盖率引导那套怎么跑起来"]
 description: >-
  测绘引擎·Coverage-guided fuzzer built into LLVM for C/C++ projects. Use for fuzzing C/C++
  code that can be compiled with Clang. --- # libFuzzer libFuzzer is an in-process,

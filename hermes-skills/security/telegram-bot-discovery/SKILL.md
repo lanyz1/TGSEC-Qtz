@@ -1,5 +1,6 @@
 ---
 name: telegram-bot-discovery
+aliases: ["把小程序的入口链接扒出来", "这个bottoken还有效吗", "怎么找目标的bot", "webhook地址怎么查", "bottoken从哪泄露的"]
 description: "TG Bot + Mini App 侦察：Bot 有效性验证、getMe/getWebhookInfo 情报收集、TMA webApp 链接提取、Bot Token 来源溯源。触发：TG bot token/TMA 侦察/bot 验活/webhook 信息收集。"
 version: 1.0.0
 

@@ -1,5 +1,6 @@
 ---
 name: stored-xss-field-planting
+aliases: ["哪个字段管理员会看", "留言板能不能存XSS", "工单内容里塞脚本", "后台列表页会渲染哪"]
 description: Use when planting stored XSS in admin-viewed fields.
 ---
 

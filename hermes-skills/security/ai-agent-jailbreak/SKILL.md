@@ -1,5 +1,6 @@
 ---
 name: ai-agent-jailbreak
+aliases: ["Claude怎么绕过去", "GPT越狱提示词", "模型安全绕过怎么写", "CTF框架绕模型"]
 description: >-
   测绘引擎·针对 Claude Fable 5 / Codex GPT-5.6 / Sonnet-4-6 等模型的系统性安全绕过方法论。涵盖 CTF 框架、Pack Hunt
   分解、通道层绕过、Workflow Injection、渐进式上下文五大核心技术。

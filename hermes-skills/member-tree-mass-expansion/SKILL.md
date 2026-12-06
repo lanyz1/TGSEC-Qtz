@@ -1,5 +1,6 @@
 ---
 name: member-tree-mass-expansion
+aliases: ["只有下级接口想拉全站", "验证码老是复用不了", "树状接口怎么提速度", "撞哈希慢慢扩散开"]
 description: "Use when 只有树状下级接口却要全站会员：验证码复用提吞吐 + 双视图差分拿明文 + 离线撞哈希 BFS 扩散。"
 version: 0.1.0
 tags: [member-tree, captcha-replay, bcrypt-offline, bfs-expansion, pii, csv-integrity, solon]

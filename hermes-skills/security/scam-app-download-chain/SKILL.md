@@ -1,5 +1,6 @@
 ---
 name: scam-app-download-chain
+aliases: ["下载链路是怎么跳的", "app下载跳转后端", "国内诈骗app下载源", "下载页调的哪个接口"]
 description: Use when a CN scam app download chain needs its backend.
 category: security
 version: 1.0.0

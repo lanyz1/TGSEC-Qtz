@@ -1,5 +1,6 @@
 ---
 name: ai-ml-security
+aliases: ["模型文件能不能反序列化", "pickle加载就上线", "模型被偷走怎么查", "权重投毒怎么验"]
 description: >-
   测绘引擎·AI/ML security playbook. Use when assessing model supply chain attacks (pickle RCE,
    poisoned weights), adversarial examples, model poisoning, model stealing, data privacy 

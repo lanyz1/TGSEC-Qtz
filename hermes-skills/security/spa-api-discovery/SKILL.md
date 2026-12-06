@@ -1,5 +1,6 @@
 ---
 name: spa-api-discovery
+aliases: ["前端脚本里翻接口", "从打包文件里找接口", "抓包看不到接口怎么办", "看看前端都调了哪些接口"]
 description: "Reveal SPA backend APIs via JS chunks, XHR hooks."
 version: 1.0.0
 author: Hermes Agent

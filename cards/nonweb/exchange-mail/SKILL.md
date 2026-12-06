@@ -1,5 +1,6 @@
 ---
 name: exchange-mail
+aliases: ["owa回401带NTLM", "exchange补丁到哪一版", "ews接口能访问", "autodiscover能直接连"]
 description: >-
   Exchange / 邮件边界暴露时用。触发：`/owa/`、`/EWS/Exchange.asmx`、`/autodiscover/autodiscover.xml`、
   `/mapi/emsmdb`、`/ecp/`、`/rpc/rpcproxy.dll`、`/Microsoft-Server-ActiveSync` 任一可达，

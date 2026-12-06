@@ -1,5 +1,6 @@
 ---
 name: browser-session-handoff
+aliases: ["人机校验过了导cookie", "真浏览器过墙再给curl", "挑战墙用Chrome过", "会话交接给命令行"]
 description: "Use when a challenge wall needs real Chrome, then curl."
 version: 1.0.0
 license: MIT

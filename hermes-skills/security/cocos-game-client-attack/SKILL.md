@@ -1,5 +1,6 @@
 ---
 name: cocos-game-client-attack
+aliases: ["游戏包反编译看逻辑", "游戏客户端怎么发包", "游戏后端接口在哪", "改客户端数据能过吗"]
 description: "Use when attacking a Cocos Creator game client or backend."
 ---
 

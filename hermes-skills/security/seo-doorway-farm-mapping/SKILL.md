@@ -1,5 +1,6 @@
 ---
 name: seo-doorway-farm-mapping
+aliases: ["站群域名怎么串起来", "关键词域名一大堆", "泛目录站群摸清", "同品牌域名怎么归堆"]
 description: "Use when keyword-branded domains form an SEO 站群 farm."
 tags: [seo站群, doorway, certspotter, empirecms, 棋牌, 品牌测绘, white-label]
 ---

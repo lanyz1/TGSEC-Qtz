@@ -1,5 +1,6 @@
 ---
 name: hack
+aliases: ["从哪开始测这个站", "先打哪个方向", "web测试该走哪张卡", "不知道用哪个手法"]
 description: >-
   测绘引擎·Entry P0 primary router for HackSkills. Use when the task involves web application 
   testing, API security assessment, recon, vulnerability triage, exploit path planning, or

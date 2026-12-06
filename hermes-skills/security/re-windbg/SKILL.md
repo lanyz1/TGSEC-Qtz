@@ -1,5 +1,6 @@
 ---
 name: re-windbg
+aliases: ["windbg挂内核调试", "蓝屏dump用windbg看", "分析命令跑一下看原因", "kd连不上目标机"]
 description: >
   WinDbg 调试（Windows 用户态+内核）。触发词：WinDbg、windbg、内核调试、kd、!analyze
 capabilities: [debugging]

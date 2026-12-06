@@ -1,5 +1,6 @@
 ---
 name: web3-dev-services
+aliases: ["帮忙发个币上交易所", "写白皮书和官网多少钱", "合约开发能不能外包", "上Bitget要走哪些流程"]
 description: >-
   Web3开发服务全栈技能 — EVM链/Solana链智能合约开发、DApp/DeFi项目定制、Web3官网/白皮书、合约审计、Bitget代币上架、KOL资源对接、海外老外站台等全链路Web3项目服务。覆盖Solidity/Rust/Move合约开发、UniswapV3/PancakeSwap/Raydium DeFi协议集成、React/Next.js DApp前端、SEO优化官网、Tokenomics白皮书、CertiK/SlowMist审计对接、CEX上币全流程、Twitter/YouTube/TikTok KOL矩阵、海外社区运营与站台。用于Web3项目从0到1的全流程开发与上线服务。
 version: 1.0.0

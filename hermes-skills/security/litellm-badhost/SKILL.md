@@ -1,5 +1,6 @@
 ---
 name: litellm-badhost
+aliases: ["改Host头就能读key", "大模型网关改Host绕过", "spendkeys接口没鉴权", "Host改成内网就进去了"]
 description: >-
   LiteLLM BadHost 鉴权绕过（CVE-2026-49468）：Host 头注入读 /spend/keys 等。
   触发：LiteLLM、BadHost、/spend/keys、Host: host/?、LLM 网关、CVE-2026-49468。

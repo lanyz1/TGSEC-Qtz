@@ -1,5 +1,6 @@
 ---
 name: php-wordpress-audit
+aliases: ["WP的nonce校验没", "wordpress后台能不能越权", "WP主题有没有后门"]
 description: WordPress 框架特效安全审计工具。针对 WordPress 常见 nonce/capability/check_admin_referer、AJAX action、escape/sanitize、重定向、安全上传与远程请求等机制进行白盒静态审计，并映射到通用漏洞类型体系（AUTH/CSRF/XSS/SQL/CFG/SSRF 等）。
 ---
 

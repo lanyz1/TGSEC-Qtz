@@ -1,5 +1,6 @@
 ---
 name: ssrf
+aliases: ["url参数能读内网吗", "头像下载能不能打内网", "webhook能回连吗"]
 description: >-
   服务端替我们发请求时用这张。触发：`url`/`image`/`webhook`/`import`/`preview`/`fetch`/`proxy`/`redirect`
   一类参数、PDF 生成（wkhtmltopdf / Chrome headless / puppeteer）、截图服务、远程头像与 RSS/CSV 导入、

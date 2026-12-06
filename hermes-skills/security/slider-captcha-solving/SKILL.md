@@ -1,5 +1,6 @@
 ---
 name: slider-captcha-solving
+aliases: ["滑块验证码怎么破", "登录被滑块挡住了", "图片滑块识别不出来"]
 description: "Use when a canvas slider captcha blocks login."
 version: 1.0.0
 tags: [captcha, slider, canvas, auth, registration, bypass]

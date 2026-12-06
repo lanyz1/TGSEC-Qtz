@@ -1,5 +1,6 @@
 ---
 name: "src-hunt-shortlist"
+aliases: ["src进站先看什么", "云存储密钥怎么拿", "这个点算不算成果", "分享密码泄露怎么用"]
 description: "SRC 打穿短表 — 进站速查指纹→打法→出什么算成→假点矩阵。涵盖 40+ 条高频真实 SRC 场景（云存储 STS/对象 key 通配、BaaS 匿名 session、IM/RTC 发签票窃、云助手工具执行、分享密码泄露、密文 ID 越权等）。进站先对号，对得上再展开深测。"
 triggers:
   - SRC 挖洞

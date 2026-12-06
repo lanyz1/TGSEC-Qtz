@@ -1,5 +1,6 @@
 ---
 name: clickhouse-attack-surface
+aliases: ["CK默认口令能进吗", "8123端口谁都能连", "库里能不能读文件", "url函数打内网"]
 description: "Use when ClickHouse exposed: default creds, file()/Executable walls, url() SSRF pivot."
 ---
 

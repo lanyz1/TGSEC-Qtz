@@ -1,5 +1,6 @@
 ---
 name: credential-attack
+aliases: ["登录口拿字典试", "验证码怎么自动过", "hashcat模式选哪个", "哈希脱不出来换PtH"]
 description: >-
   拿到账号面之后的凭据试打工序。触发：已有登录口/账号表/哈希、要试默认口令、
   要喷洒、要撞库、要把 hashcat 模式选对、或哈希脱不出来想换 PtH。

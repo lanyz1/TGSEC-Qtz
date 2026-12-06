@@ -1,5 +1,6 @@
 ---
 name: re-rtos
+aliases: ["这固件跑的是FreeRTOS吗", "任务表在哪个位置", "RTOS的TCB结构怎么找"]
 description: RTOS 结构分析：FreeRTOS/ThreadX/Zephyr/RT-Thread/VxWorks/QNX/RTEMS/NuttX/eCos/µC-OS/SYS-BIOS/SAFERTOS/CMSIS-RTX5/T-Kernel/TOPPERS/OSE/INTEGRITY/ARINC 653/PikeOS/Deos 运行模型判定、任务表与 TCB…
 capabilities: [rtos-analysis]
 ---

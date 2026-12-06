@@ -1,5 +1,6 @@
 ---
 name: credential-hunter-v6
+aliases: ["heapdump里捞密码", "内存转储里淘凭据", "全自动抓密码流水线"]
 description: "全自动凭证猎取与 JVM HeapDump 内存淘金（七重流水线）"
 ---
 

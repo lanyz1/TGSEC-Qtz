@@ -1,5 +1,6 @@
 ---
 name: web-security-hardening
+aliases: ["Go后台怎么加安全头", "登录爆破怎么防", "Gin接口怎么做加固"]
 layer: material
 description: Use when 给 web 后端(尤其 Go/Gin)做安全加固——安全响应头/CSP/登录爆破防护/CSRF。
 ---

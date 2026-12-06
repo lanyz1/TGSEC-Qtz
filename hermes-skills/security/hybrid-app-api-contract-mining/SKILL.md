@@ -1,5 +1,6 @@
 ---
 name: hybrid-app-api-contract-mining
+aliases: ["小程序包解开看接口", "混淆的JS怎么还原接口", "APP里的接口怎么抠出来", "从安装包扒接口地址"]
 description: "Use when reversing a uni-app or obfuscated JS app."
 version: 1.0.0
 tags: [apk, uni-app, dcloud, obfuscation, api-mining, crypto, ruoyi, cn-platform]

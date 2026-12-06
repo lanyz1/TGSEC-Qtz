@@ -1,5 +1,6 @@
 ---
 name: brotli-oob-rce-2026
+aliases: ["brotli解压炸内存", "Node服务brotli能打通吗", "跑着ClickHouse怎么进"]
 description: "Use when 目标跑 Node.js/ClickHouse（Brotli OOB）。"
 version: 1.0.0
 tags: [brotli, brotli-decoder, brotli-1-2-0, out-of-bounds-write, oob, decoder, nodejs, node, clickhouse, rce, cwe-787, cvss-9-5, unauth, ringbuffer, block-switch, block-type, decodeblocktypeandlength, cve-2026-node, cve-2026-clickhouse]

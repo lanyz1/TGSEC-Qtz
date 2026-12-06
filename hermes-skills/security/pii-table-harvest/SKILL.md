@@ -1,5 +1,6 @@
 ---
 name: pii-table-harvest
+aliases: ["要把所有用户数据拼一张表", "多源数据合到一个人", "用户手机号全要", "碎片数据拼成一份档案"]
 description: "Use when 要全部用户数据: 多源碎片拼成一人一行 PII 表."
 version: 0.1.0
 tags: [pii, data-composition, ocr, table, delivery, fraud]

@@ -1,5 +1,6 @@
 ---
 name: operator-internal-account-discovery
+aliases: ["用靓号能不能登进他们内部", "IM通讯录怎么把员工全拉出来", "登录IP能不能溯源到人", "内部账号怎么一个个找出来"]
 description: "Use when 反挖平台运营方：靓号登录、IM 目录、last_login_ip 溯源。"
 version: 0.1.0
 tags: [operator-attribution, pretty-number, im-directory, last-login-ip, mask-unmask, member-app, fund-scam]

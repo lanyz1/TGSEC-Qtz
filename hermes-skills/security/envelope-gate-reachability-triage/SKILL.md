@@ -1,5 +1,6 @@
 ---
 name: envelope-gate-reachability-triage
+aliases: ["这签名怎么都过不去", "是闸门坏了还是我错了", "加密参数一直报错", "这条路走不通换面"]
 description: Use when 自研加密信封/签名闸门打不动时. 判定「闸门自己坏」还是「我方错」, 并决定收线换面.
 ---
 

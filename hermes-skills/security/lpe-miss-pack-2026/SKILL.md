@@ -1,5 +1,6 @@
 ---
 name: lpe-miss-pack-2026
+aliases: ["想把自己提到root", "低权账号怎么提到管理员", "Linux上提权到root", "Windows本地提权怎么搞"]
 description: "Use when 打本地提权（Windows/Linux）。"
 version: 1.0.0
 tags: [lpe-miss-pack, cve, poc, 2026, cve-2025-32463, cve-2025-45737, cve-2026-29923, cve-2026-32223, cve-2026-41651, cve-2026-42536, cve-2026-46331, cve-2026-5118, cve-2026-52806, cve-2026-58704, sudo, chroot, neacsafe64, byovd, local, privilege, escalation, windows, usb, print, packagekit, toctou, apache, http, server, linux, kernel, divi, form, builder, gogs, rce, argument, analysis]

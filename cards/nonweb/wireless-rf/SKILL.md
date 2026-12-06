@@ -1,5 +1,6 @@
 ---
 name: wireless-rf
+aliases: ["抓到握手包怎么跑密码", "企业wifi认证能拿到凭据吗", "433遥控能重放吗", "wps开着能pin进去吗", "现场有ble手环怎么测"]
 description: >-
   无线与射频面在范围内时用。触发：目标有 WiFi SSID（企业 802.1X 或 PSK）、抓到 WPA 握手/PMKID、WPS 开启、
   现场有 BLE 设备（锁、灯、手环、医疗外设）、433/315 MHz 遥控（车库门、门铃、插座）、LoRa/Zigbee 网关。

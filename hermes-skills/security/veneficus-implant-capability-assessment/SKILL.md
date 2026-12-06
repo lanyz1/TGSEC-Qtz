@@ -1,5 +1,6 @@
 ---
 name: veneficus-implant-capability-assessment
+aliases: ["这套植入物到底能干啥", "BYOVD池怎么搭", "跟他一样的C2栈怎么配", "栈欺骗怎么落地"]
 description: "Use when 评估 Veneficus/abraxas 类全链植入物真实能力，或要按它的架构搭同类 C2 栈：BYOVD 池、AMSI/ETW 补丁、栈欺骗、持久化三选。"
 ---
 

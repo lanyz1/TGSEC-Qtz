@@ -1,5 +1,6 @@
 ---
 name: db-credential-privilege-triage
+aliases: ["这个库账号是不是root", "拿到的凭据能干嘛", "账号权限到底有多大", "是不是dba权限"]
 description: Use when DB credentials must be scoped to root or admin.
 metadata:
   tags:

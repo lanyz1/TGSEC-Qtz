@@ -1,5 +1,6 @@
 ---
 name: kubelet-anon-pod-surface
+aliases: ["10255匿名能列pod吗", "kubelet没认证就能进", "pod环境变量里有密码", "从那台机器捞凭据"]
 description: Use when 外露 kubelet：10255 匿名 Pod 清单与 env 凭据挖掘。
 version: 1.0.0
 tags: [k8s, kubelet, gke, nodeport, pod-env, credential, mongodb, recon]

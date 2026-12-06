@@ -1,5 +1,6 @@
 ---
 name: whitelabel-saas-bulk-db-exfil
+aliases: ["白标平台数据库整个拖走", "分片库怎么判断是哪个", "导出数据别把人家打挂", "日志里翻数据库口令"]
 description: Use when 拖白标SaaS全平台数据. 库族分片判型+低负载导出+日志挖口令。
 ---
 

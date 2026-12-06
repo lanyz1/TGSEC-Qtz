@@ -1,5 +1,6 @@
 ---
 name: saml-sso-attack
+aliases: ["签名剥离还能登进去", "交换断言把身份换掉", "metadata里捞证书", "单点登录断言伪造"]
 description: Attack SAML SSO via XSW, signature strip, metadata extract.
 version: 1.1.0
 revision_date: 2026-07-25

@@ -1,5 +1,6 @@
 ---
 name: internal-tunnel
+aliases: ["打点后怎么出网", "frp连不上服务端", "chisel起个socks代理", "多级跳板怎么挂代理链", "ssh反向隧道怎么开"]
 description: >-
  授权/实验室内网隧道与代理链：SSH 反向、chisel、frp、ligolo、SOCKS 挂链选型与命令生成。
  用户提到隧道、frp、chisel、ligolo、反向代理、内网 SOCKS、打点后出网、多阶段渗透跳板时使用。

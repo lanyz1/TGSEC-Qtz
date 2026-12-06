@@ -1,5 +1,6 @@
 ---
 name: asn-infrastructure-mapping
+aliases: ["按ASN把网段铺开", "反查DNS扩资产", "整个C段都扫一遍", "这家单位有多少网段"]
 description: Map organization IP infrastructure via ASN, CIDR, TLD expansion, and reverse DNS.
 version: 1.1.0
 revision_date: 2026-07-25

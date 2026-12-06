@@ -1,5 +1,6 @@
 ---
 name: web2-recon
+aliases: ["子域名怎么批量收集", "找真实IP和存活主机", "爬历史URL做信息收集", "目录爆破用哪个工具"]
 description: Web2 recon pipeline — subdomain enumeration (subfinder, Chaos API, assetfinder), live host discovery (dnsx, httpx), URL crawling (katana, waybackurls, gau), directory fuzzing (ffuf), JS analysis (LinkFinder, SecretFinder), continuous monitoring (new subdomain alerts, JS change detection, GitHub commit watch). Use when starting recon on any web2 target or when asked about asset discovery, subdomain enum, or attack surface mapping.
 version: 1.1.0
 revision_date: 2026-07-25

@@ -1,5 +1,6 @@
 ---
 name: business-logic-vulnerabilities
+aliases: ["业务流程漏洞怎么挖", "状态机缺陷怎么找", "多步鉴权能跳过吗", "价格篡改怎么下手"]
 description: >-
   Business logic vulnerability playbook. Use when reasoning about workflows, race conditions, price manipulation, coupon abuse, state machines, and multi-step authorization gaps.
 ---

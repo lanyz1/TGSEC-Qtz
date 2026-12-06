@@ -1,5 +1,6 @@
 ---
 name: egress-proxy-pool
+aliases: ["本机IP被封了怎么换出口", "想换个出口IP再接着打", "CF报1015是啥意思", "住宅代理节点在哪配", "作业机IP被拉黑了"]
 description: >-
  本机/作业机 IP 被封、403 本国、CF 1015、要换出口、住宅代理、
  proxy-nodes、不要 SSH 用户主机当跳板时使用。

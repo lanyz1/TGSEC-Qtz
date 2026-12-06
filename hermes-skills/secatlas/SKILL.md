@@ -1,5 +1,6 @@
 ---
 name: secatlas
+aliases: ["找中文渗透案例卡", "国内渗透技术库", "哪有中文的渗透卡片"]
 description: "Use for Chinese pentest technique cards/cases."
 version: 1.0.0
 ---

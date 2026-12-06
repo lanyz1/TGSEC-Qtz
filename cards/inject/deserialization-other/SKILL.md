@@ -1,5 +1,6 @@
 ---
 name: deserialization-other
+aliases: ["phar文件能触发吗", "pickle接口怎么打", "PHP反序列化点在哪"]
 description: >-
   不是 Java 的反序列化都来这张。触发：PHP 侧 `O:8:"stdClass"` / `a:2:{` 出现在 cookie 或参数、
   `__PHP_Incomplete_Class`、`Notice: unserialize(): Error at offset`、上传点存在（phar 触发）、

@@ -1,5 +1,6 @@
 ---
 name: threat-intelligence
+aliases: ["这些IP是不是打过我们", "IOC喂进去能关联吗", "谁在仿我们域名", "样本外联域名查一下"]
 description: Use for authorized OSINT and cyber threat intelligence that enriches IOCs, campaigns, impersonation…
 ---
 

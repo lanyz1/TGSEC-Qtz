@@ -1,5 +1,6 @@
 ---
 name: oss-deployed-app-audit
+aliases: ["认出来是开源系统怎么审", "这套开源产品有已知洞吗", "生产上跑的开源系统查版本"]
 description: "Use when target runs a recognizable open-source app."
 version: 1.0.0
 tags: [pentest, oss, source-audit, self-hosted, cloudflare-worker]

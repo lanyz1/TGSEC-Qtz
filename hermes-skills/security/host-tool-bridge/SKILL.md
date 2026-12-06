@@ -1,5 +1,6 @@
 ---
 name: host-tool-bridge
+aliases: ["本地跑个nuclei", "想用sqlmap扫一下", "ffuf在哪儿跑", "工具怎么调起来"]
 description: Use when 渗透要跑工具, 用 pentools 本地执行 nuclei/ffuf/sqlmap 等.
 tags: [工具链, pentools, nuclei, ffuf, sqlmap, 渗透执行]
 ---

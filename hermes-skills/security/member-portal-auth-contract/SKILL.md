@@ -1,5 +1,6 @@
 ---
 name: member-portal-auth-contract
+aliases: ["登录到底用手机还是账号", "登录框填什么字段", "账号密码登不进去", "用户名那栏对应哪列"]
 description: Use when a member login's identifier column is unclear.
 ---
 

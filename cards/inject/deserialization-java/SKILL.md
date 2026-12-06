@@ -1,5 +1,6 @@
 ---
 name: deserialization-java
+aliases: ["rO0AB开头是什么", "Cookie里rememberMe可疑", "T3协议7001能打吗", "请求体里@type能打吗", "jndi注入怎么打"]
 description: >-
   请求里出现 Java 序列化流或 JNDI 关键字时用这张。触发：`Cookie: rememberMe=`（base64 且解码后 `\xac\xed\x00\x05`）、
   `rO0AB` 前缀、body 里 `@type`（Fastjson/Jackson）、`application/x-java-serialized-object`、

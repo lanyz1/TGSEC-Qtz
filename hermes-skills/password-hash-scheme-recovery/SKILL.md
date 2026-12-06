@@ -1,5 +1,6 @@
 ---
 name: password-hash-scheme-recovery
+aliases: ["这串哈希是哪个算法", "加盐认不出什么类型", "拿到密文要反推算法", "salt怎么对上哈希种类"]
 description: Use when a hash+salt must yield its algorithm.
 ---
 

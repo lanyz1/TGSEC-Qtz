@@ -1,5 +1,6 @@
 ---
 name: attacker-tracing-and-counterstrike
+aliases: ["这攻击是从哪来的", "溯源到人怎么查", "反打他的工具链", "日志里找攻击者指纹"]
 description: 溯源/反制攻击者时用：日志指纹→画像→反打其工具链。
 ---
 

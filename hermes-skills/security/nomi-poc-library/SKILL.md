@@ -1,5 +1,6 @@
 ---
 name: nomi-poc-library
+aliases: ["按CVE找PoC", "nomi库里查一下有没有", "本地有没有现成利用", "上游仓库和本地副本对一下"]
 description: Use when 要按 CVE 找 PoC 执行：查本地 nomi 全量库三层（索引卡/上游仓/本地副本）。
 metadata:
   hermes:

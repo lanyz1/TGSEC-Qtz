@@ -1,5 +1,6 @@
 ---
 name: waf-js-challenge-bypass
+aliases: ["阿里云那个JS挑战怎么过", "renderData混淆页咋破", "用node虚拟机跑挑战"]
 description: "WAF JS挑战(node vm执行): 阿里云acw/renderData混淆页."
 version: 1.0.0
 license: MIT

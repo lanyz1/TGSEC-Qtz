@@ -1,5 +1,6 @@
 ---
 name: cdn-origin-tracing-v51
+aliases: ["源站IP找了半天没定下来", "怎么确认这个IP就是源站", "CDN溯源要用哪几招", "候选源站怎么判真假"]
 description: "CDN/WAF真实IP溯源时使用。触发: CDN溯源, 找真实IP, 绕过CDN, 源站IP, origin IP。"
 version: 1.0.0
 license: MIT

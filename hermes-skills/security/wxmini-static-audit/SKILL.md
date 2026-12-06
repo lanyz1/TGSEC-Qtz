@@ -1,5 +1,6 @@
 ---
 name: wxmini-static-audit
+aliases: ["小程序源码怎么审", "小程序接口地址在哪找", "小程序密钥怎么挖", "小程序包解开看什么", "微信小程序静态审计wxapk"]
 description: >-
   微信小程序静态审计：wxapkg/unveilr、wx.request、AppSecret、云函数、BaseURL。
   触发：微信小程序/wxapkg/unveilr/wx.request/__APPID__/wxml。

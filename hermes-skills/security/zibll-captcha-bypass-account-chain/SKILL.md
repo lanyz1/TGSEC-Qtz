@@ -1,5 +1,6 @@
 ---
 name: zibll-captcha-bypass-account-chain
+aliases: ["子比主题验证码能绕", "子比这套怎么拿到账号", "wordpress子比登后台"]
 description: Use when a WordPress site runs the zibll theme.
 ---
 

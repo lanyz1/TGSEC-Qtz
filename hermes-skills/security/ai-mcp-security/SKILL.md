@@ -1,5 +1,6 @@
 ---
 name: ai-mcp-security
+aliases: ["MCP服务能越权吗", "提示词注入打Agent", "工具调用被滥用", "MCP信任边界怎么破"]
 description: AI与MCP安全评估 — Prompt注入、工具滥用、MCP信任边界、Agent权限逃逸、数据泄露、模型风险、GAARM风险矩阵
 routing:
   target_types: [ai_agent, mcp]

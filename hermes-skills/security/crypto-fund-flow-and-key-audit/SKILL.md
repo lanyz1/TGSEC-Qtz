@@ -1,5 +1,6 @@
 ---
 name: crypto-fund-flow-and-key-audit
+aliases: ["这些钱包私钥归谁", "资金归集链怎么跟", "出金地址能不能追", "钱包农场怎么审"]
 description: "Use when 审计加密货币密钥归属或追踪链上资金流（钱包农场/归集链/出金）。"
 version: 1.0.0
 tags: [crypto, onchain, tron, usdt, key-audit, fund-flow, wallet]

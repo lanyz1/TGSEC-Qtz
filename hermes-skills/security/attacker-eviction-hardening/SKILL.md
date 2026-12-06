@@ -1,5 +1,6 @@
 ---
 name: attacker-eviction-hardening
+aliases: ["把对面踢出去", "清完后门再加固", "查一下有没有被人留马", "SSH加固怎么弄"]
 description: "Use when 踢攻击者后门+加固被攻陷目标防再入。检测入侵痕迹/堵入口/清后门/SSH加固。"
 ---
 

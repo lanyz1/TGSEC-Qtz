@@ -1,5 +1,6 @@
 ---
 name: host-liveness-os-fingerprint
+aliases: ["ping通但端口连不上", "这机器到底活着没", "TTL看是什么系统", "扫不出来是死是活"]
 description: "Use when ping 通但端口连不上/要判主机死活或猜系统。TTL+IP ID+MAC 四件套定性。"
 version: 1.0.0
 tags: [recon, liveness, ttl, ip-id, os-fingerprint, ssh-unreachable, filtered, proxy-arp]

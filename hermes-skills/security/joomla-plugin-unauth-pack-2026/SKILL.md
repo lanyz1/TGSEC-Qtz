@@ -1,5 +1,6 @@
 ---
 name: joomla-plugin-unauth-pack-2026
+aliases: ["joomla组件没登录能传吗", "joomla反序列化怎么打", "joomla插件版本怎么查", "老joomla站能进吗"]
 description: "Use when 打 Joomla 组件：未认证上传/反序列化。"
 version: 1.0.0
 tags: [joomla, com-sppagebuilder, com-djclassifieds, aimy, captcha-less-form-guard, clfgd, xor, unserialize, php-object-injection, file-upload, unauth, 48908, 61424, 65883, easystore, cwe-434, cwe-502, formattedtextlogger]

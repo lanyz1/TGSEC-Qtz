@@ -1,5 +1,6 @@
 ---
 name: cn-nestjs-scoped-surface
+aliases: ["接口只给看自己数据", "会话绑定用户改不了", "换个id能看别人吗", "会员接口全是自己范围"]
 description: "Use when NestJS member API is session-scoped."
 version: 1.0.0
 tags: [nestjs, scoped, generated-crud, vite-base-api, cos, kyc-xss, unitychannels, cn-member]

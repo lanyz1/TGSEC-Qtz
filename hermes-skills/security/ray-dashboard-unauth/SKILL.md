@@ -1,5 +1,6 @@
 ---
 name: ray-dashboard-unauth
+aliases: ["8265那个面板没密码", "ray面板能直接提任务吗", "ray集群未授权怎么用", "往集群提交个作业试试"]
 description: >-
  Ray 仪表盘未授权作业面：CVE-2025-62593（UA 伪防护 + DNS rebinding）及公网
  :8265 /api/jobs 无鉴权。用户提到 Ray、Ray Dashboard、8265、/api/jobs、

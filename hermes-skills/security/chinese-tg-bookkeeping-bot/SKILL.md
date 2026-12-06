@@ -1,5 +1,6 @@
 ---
 name: chinese-tg-bookkeeping-bot
+aliases: ["TG记账机器人怎么打", "全能机器人账单能读吗", "kitjit2记账bot", "记账机器人数据库能拖吗"]
 description: "Use for 全能机器人账单/kitjit2-style TG bookkeeping bots."
 version: 1.0.0
 tags: [telegram, bookkeeping, kitjit2, juootyi, phpname, webhook, sqli]

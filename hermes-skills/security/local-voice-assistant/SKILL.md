@@ -1,5 +1,6 @@
 ---
 name: local-voice-assistant
+aliases: ["电脑上搞个AI女友", "钢铁侠那种语音助手", "电脑里养个语音女友", "桌面语音助手怎么搭"]
 description: >-
   测绘引擎·Local offline voice AI assistant (Jarvis/AI女友) for PC.
 owned: true

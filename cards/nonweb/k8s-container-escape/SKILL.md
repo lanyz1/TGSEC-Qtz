@@ -1,5 +1,6 @@
 ---
 name: k8s-container-escape
+aliases: ["6443直接能连", "kubelet10250能执行命令", "容器里怎么逃到宿主机", "etcd能扒到所有secret", "api返回了pod清单"]
 description: >-
   K8s 集群面与容器内提权逃逸时用。触发：6443/10250/10255/2379/8080 暴露，`/version` 回 JSON，
   `/api/v1/namespaces` 无 token 回 200，`/pods` 回 Pod 清单，或已拿到 ServiceAccount Token / 已在容器内。

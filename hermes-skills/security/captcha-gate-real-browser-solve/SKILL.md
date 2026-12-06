@@ -1,5 +1,6 @@
 ---
 name: captcha-gate-real-browser-solve
+aliases: ["滑块挡住接口了", "真浏览器拖滑块过闸", "拿token让app自己发"]
 description: "Use when 滑块/人机校验挡在受控端点前: 真浏览器真鼠标过闸取 token, 并让 App 自己把请求发出去。"
 version: 1.0.0
 license: MIT

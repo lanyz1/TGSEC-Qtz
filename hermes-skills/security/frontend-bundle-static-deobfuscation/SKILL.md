@@ -1,5 +1,6 @@
 ---
 name: frontend-bundle-static-deobfuscation
+aliases: ["JS打包字符串全混淆了", "那堆数组里的字符串", "webpack混淆怎么还原", "前端代码看不懂求还原"]
 description: Use when a JS bundle hides strings in an obfuscated array.
 tags: [js混淆, 字符串数组, obfuscator.io, 静态解码, bundle逆向, 隐藏接口]
 version: 1.0.0

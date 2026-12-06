@@ -1,5 +1,6 @@
 ---
 name: gov-statistics-portal-ops
+aliases: ["统计局门户能不能打", "国统局那套站群", "统计局网站怎么测", "统计数据门户有洞吗"]
 description: Use when target is a national statistics office portal.
 version: 1.0.0
 tags: [gov, statistics, pxweb, exchange, nso, gso, data-delivery, vietnam]

@@ -1,5 +1,6 @@
 ---
 name: java-auth-config-audit
+aliases: ["登录能不能绕过", "Shiro过滤器能绕吗", "改个userId就进别人家了", "JWT密钥硬编码在哪", "actuator端点没关"]
 description: |
   Java 源码认证与配置安全审计。当在 Java 白盒审计中需要检测认证绕过、权限缺陷或安全配置问题时触发。
   覆盖 6 类风险: 认证绕过(Spring Security/Shiro Filter 链 URI 解析差异)、

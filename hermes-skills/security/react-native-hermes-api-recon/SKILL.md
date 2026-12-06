@@ -1,5 +1,6 @@
 ---
 name: react-native-hermes-api-recon
+aliases: ["RN做的App接口按地区藏了", "Hermes字节码里找接口", "App里接口地址找不到", "接口按区域限制怎么绕"]
 description: Use when a React Native app hides its region-gated API.
 ---
 

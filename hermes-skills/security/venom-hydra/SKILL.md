@@ -1,5 +1,6 @@
 ---
 name: venom-hydra
+aliases: ["九头蛇怎么部署", "机器不死之身怎么做", "目录删了还能自愈吗", "持久化怎么做才杀不掉"]
 description: >-
   毒牙·九头蛇 HYDRA v1.3 —— 融合体系：吸收土耳其语 XMRig 僵尸网络 v14.3 实战精华（自调度链/13FIX守护/cgroup感知/.pth触发）
   + 我方 venom-root/immortal-pact 精华（白名单/钱包锚定/四层备份/互保/HMAC验签）。

@@ -1,5 +1,6 @@
 ---
 name: nginx-h2-reusable-conn-uaf
+aliases: ["http2半截帧把进程打崩", "复用连接把worker打挂", "1.31版本h2能打崩", "开http2的连接复用会崩"]
 description: >-
   Use when 目标跑 nginx 1.31.x 且开 http_v2：半截 HEADERS 帧让连接带 stream 还留 reusable，
   上游连接触发自 drain → worker UAF 崩（123633）。

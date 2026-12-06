@@ -1,5 +1,6 @@
 ---
 name: upload-getshell
+aliases: ["传上去不知道落哪", "头像上传能不能传马", "附件传php能不能跑", "上传点怎么拿到shell", "抓包里看到filename了"]
 description: >-
   有上传点时用：头像 / 附件 / 导入 Excel / 模板 / 富文本图片 / 批量导入 zip。触发：抓包里出现
   `multipart/form-data` 与 `filename=`、前端 accept 限后缀、上传后被重命名或回 `/uploads/<hash>.jpg`、

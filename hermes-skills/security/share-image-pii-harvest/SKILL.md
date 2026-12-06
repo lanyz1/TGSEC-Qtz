@@ -1,5 +1,6 @@
 ---
 name: share-image-pii-harvest
+aliases: ["上传的证件照能扒出来", "接口封了但上传还在", "图片里身份证能OCR吗", "从附件里捞个人信息"]
 description: "Use when API sealed but uploads hold 证件/银行卡. OCR→PII 表。"
 version: 1.0.0
 tags: [pii, ocr, bola, member-harvest, share-list, deliverable]

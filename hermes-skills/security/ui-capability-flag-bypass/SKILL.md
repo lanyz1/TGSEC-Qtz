@@ -1,5 +1,6 @@
 ---
 name: ui-capability-flag-bypass
+aliases: ["列表说能编辑我改不了", "接口说能删结果删不掉", "前端权限标志能骗过去吗", "重放那个写接口试试"]
 description: "Use when list APIs return can_* flags; replay the write."
 tags: [business-logic, authorization, ui-flag, can-join, gate-bypass, member-platform, tenant-sweep]
 version: 1.0.0

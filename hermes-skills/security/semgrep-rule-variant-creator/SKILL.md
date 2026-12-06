@@ -1,5 +1,6 @@
 ---
 name: semgrep-rule-variant-creator
+aliases: ["规则改成java版", "同一条规则换语言", "规则移植到别的语言", "一份规则出多语言版"]
 description: >-
  测绘引擎·Creates language variants of existing Semgrep rules. Use when porting a Semgrep
  rule to specified target languages. Takes an existing rule and target languages as

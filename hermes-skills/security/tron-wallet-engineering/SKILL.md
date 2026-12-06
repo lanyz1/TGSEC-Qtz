@@ -1,5 +1,6 @@
 ---
 name: tron-wallet-engineering
+aliases: ["批量生成波场钱包", "TRC20余额怎么扫", "离线签名怎么搞", "助记词怎么派生地址"]
 description: "TRON/波场钱包工程: 派生/签名/余额扫描。触发: TRON, 波场, USDT TRC20。"
 ---
 

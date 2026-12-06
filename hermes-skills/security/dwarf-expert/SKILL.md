@@ -1,5 +1,6 @@
 ---
 name: dwarf-expert
+aliases: ["二进制里看调试信息", "dwarfdump查调试段", "debug段里翻结构体", "怎么解析调试信息树"]
 description: >-
  测绘引擎·Analyzes DWARF debug information in compiled binaries. Use when inspecting .debug_*
  sections, DIE trees, or DW_TAG_/DW_AT_ entries with dwarfdump/llvm-dwarfdump or readelf,

@@ -1,5 +1,6 @@
 ---
 name: ssycms-mipjz-master-key
+aliases: ["ssycms万能key怎么领", "站群cms拿万能key", "mipjz后台进不去"]
 description: "Use when 目标疑似 ssycms/MIPJZ 站群 CMS: terminal:clouds 领万能 key."
 version: 1.0.0
 license: MIT

@@ -1,5 +1,6 @@
 ---
 name: re-wasm
+aliases: ["网页里那段二进制怎么还原", "wat转出来看看逻辑", "浏览器里跑的能反编译吗"]
 description: WASM 逆向：格式解析、wasm2wat、浏览器侧。触发词：WASM、wasm、WebAssembly、wat
 capabilities: [web-assembly]
 ---

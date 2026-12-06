@@ -1,5 +1,6 @@
 ---
 name: langflow-unauth-rce
+aliases: ["langflow没登录就能命令执行", "代码校验接口能打通吗", "换个换行符就绕过waf", "大模型工作流平台rce"]
 description: >-
  授权目标上 Langflow（Python LLM 工作流）未授权 RCE：CVE-2025-3248
  （/api/v1/validate/code 装饰器面）、CVE-2026-9198（auto_login→validate/code）、

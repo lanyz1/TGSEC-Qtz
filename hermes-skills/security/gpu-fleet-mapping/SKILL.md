@@ -1,5 +1,6 @@
 ---
 name: gpu-fleet-mapping
+aliases: ["公网Jupyter面板怎么搜", "找一批暴露的算力面板", "搜出来一堆GPU面板"]
 description: Use when 测绘搜公网 GPU/ML 面板（Jupyter/ComfyUI）并判鉴权。
 ---
 

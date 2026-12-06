@@ -1,5 +1,6 @@
 ---
 name: go-rust-reverse
+aliases: ["rust程序怎么逆", "符号被剥的go面板", "剥离符号的样本怎么看", "rust二进制找不到入口"]
 description: >-
   测绘引擎剥离符号的 Go / Rust 逆向。pclntab、go.buildid、GoReSym、
   rust_begin_unwind、stripped Go 面板。普通 C/ELF 走 ghidra/ida/binary-pwn。

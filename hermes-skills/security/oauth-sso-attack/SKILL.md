@@ -1,5 +1,6 @@
 ---
 name: oauth-sso-attack
+aliases: ["微信登录能不能劫持", "第三方登录越权进别人号", "点一下登进了别人账号", "授权流程能不能重放"]
 description: OAuth 2.0 / SSO / OpenID Connect 认证流程攻击。当目标有「使用 Google/GitHub/微信 登录」按钮、redirect_uri 参数、authorization_code 流程、或 /.well-known/openid-configuration…
 metadata:
   tags: "oauth,sso,openid,oidc,redirect_uri,authorization,token,login,认证,第三方登录,cas,saml"

@@ -1,5 +1,6 @@
 ---
 name: aliyun-shield-waf-bypass
+aliases: ["阿里云盾一直回405", "加个斜杠就绕过去了", "405怎么打到源站", "查询参数绕过云盾"]
 description: "Use when 目标前置阿里云盾(yundunwaf) WAF 返回 405。尾斜杠/查询参数绕过直达源站。"
 version: 1.0.0
 tags: [waf, aliyun-shield, yundunwaf, bypass, 阿里云盾]

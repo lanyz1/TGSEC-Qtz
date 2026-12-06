@@ -1,5 +1,6 @@
 ---
 name: cdn-fronted-platform-artifact-mining
+aliases: ["源站藏在CDN后面怎么找", "会员站备份文件哪挖", "WAF后面翻备份", "真实源站怎么定位"]
 description: "Use when CDN/WAF hides member-platform origin or backups."
 version: 1.0.0
 tags: [cdn, waf, origin-ip, oss, backup, thinkphp, member-platform]

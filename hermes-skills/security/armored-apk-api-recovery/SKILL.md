@@ -1,5 +1,6 @@
 ---
 name: armored-apk-api-recovery
+aliases: ["加固安装包接口藏哪了", "安装包加固了怎么找接口", "客户端加固接口抓不到", "脱完壳接口还是看不到"]
 description: Use when an armored APK hides its backend API.
 ---
 

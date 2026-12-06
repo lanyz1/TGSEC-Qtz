@@ -1,5 +1,6 @@
 ---
 name: admin-cred-and-auth-bypass
+aliases: ["后台密码不知道从哪找", "弱口令全试完了进不去", "有没有别的路子进后台", "管理员口令都试遍了"]
 description: "admin管理后台打不进去时用:凭据产地14类+登录绕过13族,非弱口令爆破。"
 version: 1.0.0
 author: hermes-curator

@@ -1,5 +1,6 @@
 ---
 name: apk-implant-cheat-reverse
+aliases: ["so替换植入怎么搞", "卡密授权的so在哪", "游戏包里藏的外挂dex", "假SDK塞哪个dex里"]
 description: "游戏APK内置外挂逆向:so替换植入/假SDK/隐藏dex/卡密授权so。"
 ---
 

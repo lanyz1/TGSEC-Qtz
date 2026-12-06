@@ -1,5 +1,6 @@
 ---
 name: websocket-security
+aliases: ["聊天通道有没有越权", "ws握手能不能伪造", "burp里怎么抓ws包", "实时接口有啥常见毛病"]
 description: >-
   WebSocket handshake, CSWSH, tooling (wsrepl, ws-harness, Burp), and common flaws. Use when apps use real-time channels, chat, notifications, or WS-backed APIs.
 ---

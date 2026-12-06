@@ -1,5 +1,6 @@
 ---
 name: re-riscv
+aliases: ["RV32压缩指令看不懂", "ecall系统调用怎么认", "ESP32-C3的固件能拆吗"]
 description: >
   RISC-V 架构逆向：RV32/RV64、压缩指令（RVC）、gp 相对寻址、ABI 与 ecall 系统调用约定、工具链指纹。
   触发词：RISC-V、riscv、RV32、RV64、RVC、压缩指令、ecall、ESP32-C3、GD32V。

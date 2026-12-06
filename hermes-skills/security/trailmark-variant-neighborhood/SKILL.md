@@ -1,5 +1,6 @@
 ---
 name: trailmark-variant-neighborhood
+aliases: ["这个洞别处还有没有", "同类函数都找出来", "兄弟函数是不是也有", "顺着调用找变种"]
 description: >-
  测绘引擎·Expands one confirmed or suspected vulnerability into a Trailmark graph
  neighborhood of variant candidates by finding sibling functions, shared callers and

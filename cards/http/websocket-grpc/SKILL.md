@@ -1,5 +1,6 @@
 ---
 name: websocket-grpc
+aliases: ["101切换协议之后怎么搞", "socket.io那个接口怎么测", "50051端口grpc怎么打"]
 description: >-
   实时接口（WebSocket / Socket.IO / gRPC / gRPC-Web）工序卡。触发：响应 `101 Switching Protocols`；
   前端 JS 里有 `new WebSocket(`、`wss://`、`socket.io`、`EIO=4`、`sockjs`；端口 50051/9090 且

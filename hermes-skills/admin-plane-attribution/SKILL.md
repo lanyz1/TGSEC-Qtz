@@ -1,5 +1,6 @@
 ---
 name: admin-plane-attribution
+aliases: ["打进去的后台是不是仿的", "这后台是测试环境还是真的", "后台可能是克隆站", "确认后台是不是蜜罐", "打下的管理台是不是摆设"]
 description: "Use when a popped admin console may be staging or a clone."
 tags: [attribution, admin, staging, clone, cdn, forensic]
 ---

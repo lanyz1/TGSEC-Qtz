@@ -1,5 +1,6 @@
 ---
 name: rpc-txpool-mev
+aliases: ["8545端口能直接连吗", "节点txpool好像暴露了", "链上RPC没鉴权", "能不能夹三明治套利", "mempool里能看到别人交易"]
 description: >-
   区块链 RPC 节点 txpool 暴露 + MEV 三明治攻击面检测。
   触发：域名含 -mainnet / -rpc / node. / rpc.；响应含 jsonrpc / Geth / Bor / reth /

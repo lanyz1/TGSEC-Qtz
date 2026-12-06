@@ -1,5 +1,6 @@
 ---
 name: php-session-ticket-and-config-reversal
+aliases: ["站点的cookie票怎么解", "登录票据得逆向一下", "cookie加密串还原", "配置里的加密字段看不懂"]
 description: "Use when 中式 PHP 站 cookie 票/配置需逆向。\n"
 version: 1.0.0
 license: MIT

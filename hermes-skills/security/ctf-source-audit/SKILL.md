@@ -1,5 +1,6 @@
 ---
 name: ctf-source-audit
+aliases: ["有个.git目录", "备份文件能下源码", "CTF源码里找漏洞", "environ泄露能看到啥"]
 description: CTF 挑战中的源码审计方法。当发现 .git 目录、.bak/.zip 备份、/proc/self/environ 泄露源码时使用。与真实代码审计不同——CTF 源码中的漏洞是故意设置的，通常只有 1-2…
 metadata:
   tags: "ctf,source,audit,code review,源码审计,php,python,node,java,代码审计,SAST"

@@ -1,5 +1,6 @@
 ---
 name: exchange-mrsproxy-preauth-rce-2026
+aliases: ["mrsproxy不用登录就能打", "exchange预认证rce", "没打补丁的邮件服务器"]
 description: "Use when 打 Exchange MRSProxy 预认证 RCE。"
 version: 1.0.0
 tags: [exchange, microsoft-exchange, mrsproxy, mailboxreplicationproxy, cve-2026-62911, 62911, httphard, ext-extended-protection, channel-binding, ntlm-relay, negotiate, machine-account, ms-exch-epi-token-serialization, wcf, imailbox-config6, pst-destination-mailbox, configpst, arbitrary-file-write, rce, preauth, unauth, system, pwn2own, orange-tsai, devcore]

@@ -1,5 +1,6 @@
 ---
 name: login-scene-branch-bypass
+aliases: ["改个终端参数就免密", "登录加个参数直接给token", "换个渠道值跳过验证码", "内部调试分支能免密登"]
 description: >-
   Use when 登录接口收 scene/terminal/type/channel/platform 这类枚举参数：某一取值走「内部/调试/免密」
   分支，任意已注册手机号或邮箱直接换到 token（无需验证码与密码）。含枚举顺序、判据、批量接管放大。

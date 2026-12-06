@@ -1,5 +1,6 @@
 ---
 name: about-security
+aliases: ["打点技能和payload库", "渗透步骤手册在哪", "payload去哪找", "结构化打点资料"]
 description: "Use for structured pentest skills and payloads."
 version: 1.0.0
 ---

@@ -1,5 +1,6 @@
 ---
 name: re-angr
+aliases: ["符号执行跑不出结果", "让机器自动算出输入", "约束求解卡住了", "自动解题脚本怎么写"]
 description: angr 符号执行：符号化输入、求解。触发词：angr、符号执行、自动解题、constraint
 capabilities: [symbolic-execution]
 ---

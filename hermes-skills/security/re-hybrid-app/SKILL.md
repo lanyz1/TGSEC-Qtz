@@ -1,5 +1,6 @@
 ---
 name: re-hybrid-app
+aliases: ["Flutter应用怎么逆", "libapp.so扒不出来", "RN的bundle在哪", "dart代码能还原吗"]
 description: >
   Flutter/React Native 混合应用逆向。
   触发词：Flutter、React Native、混合应用、dart、libapp.so、Hermes、Hermes 字节码、hbc、RN bundle、index.android.bundle、NativeModules、TurboModule、Metro

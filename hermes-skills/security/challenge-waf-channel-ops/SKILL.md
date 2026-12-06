@@ -1,5 +1,6 @@
 ---
 name: challenge-waf-channel-ops
+aliases: ["JS挑战型WAF过不去", "CF质询卡住怎么继续", "ACW挡着怎么打", "浏览器取数后怎么投递"]
 description: Use when 打 JS 挑战型 WAF(ACW/CF 质询)挡住时. 通道矩阵+浏览器取数与投递.
 ---
 

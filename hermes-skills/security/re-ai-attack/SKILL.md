@@ -1,5 +1,6 @@
 ---
 name: re-ai-attack
+aliases: ["能不能把模型偷出来", "黑盒调接口复制一份模型", "模型指纹怎么验证", "成员推断能不能测"]
 type: atomic
 description: >
   AI 模型安全评估与取证（行为层）：extraction assessment（API 黑盒提取评估）、

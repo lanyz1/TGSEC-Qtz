@@ -1,5 +1,6 @@
 ---
 name: dart-flutter-reverse
+aliases: ["Flutter的库文件怎么逆", "blutter跑不起来", "arm32那套怎么处理"]
 description: "触发:blutter,dart,libapp.so。Dart AOT逆向含arm32 -m32方案。"
 ---
 

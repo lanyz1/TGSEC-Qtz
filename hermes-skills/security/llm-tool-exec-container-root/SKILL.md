@@ -1,5 +1,6 @@
 ---
 name: llm-tool-exec-container-root
+aliases: ["网关能跑命令直接提权", "工具执行进容器拿root", "沙箱里跑命令逃出去", "打完留个隧道回来"]
 description: "Use when an LLM gateway exposes tool execution: sandbox → container root + tunnel persist."
 ---
 

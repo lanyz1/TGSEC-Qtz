@@ -1,5 +1,6 @@
 ---
 name: lowcode-admin-data-exfil
+aliases: ["后台导出功能直接脱库", "导出表格把全表拖走", "导出接口能不能拖全量", "低代码后台权限边界怎么看"]
 description: "低代码后台导出模板脱库+权限边界测绘。触发: 脱库, GVA, 导出接口。"
 version: 1.0.0
 license: MIT

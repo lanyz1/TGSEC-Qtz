@@ -1,5 +1,6 @@
 ---
 name: web-ui-i18n-injection
+aliases: ["后台加个中英切换", "界面英文改成中文", "加多语言怎么弄", "APK界面翻译一下"]
 layer: material
 description: >-
   测绘引擎·给Web后台/网页/APK加中英语言切换。触发词：加多语言、语言切换、中英切换、i18n、界面翻译、把英文界面改中文。

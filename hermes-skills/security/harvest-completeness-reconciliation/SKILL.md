@@ -1,5 +1,6 @@
 ---
 name: harvest-completeness-reconciliation
+aliases: ["行数对不上是不是没拿全", "几个来源的数据合一起", "交付件数量核对不上", "两个键怎么归并去重"]
 description: "Use when 用户说没拿全/交付件行数对不上：多源合并、双键归并、饱和自证。"
 version: 1.0.0
 tags: [deliverable, merge, dedupe, completeness, pii, reconciliation, rowcount, 缺口定性, 重试追回, missing_fields, 覆盖率, gap-report]

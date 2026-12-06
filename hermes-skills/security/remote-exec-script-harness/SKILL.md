@@ -1,5 +1,6 @@
 ---
 name: remote-exec-script-harness
+aliases: ["远程执行脚本引号老出错", "脚本跑一半超时", "跳板机执行命令的坑", "远程跑脚本结果落哪"]
 description: "跳板机远程执行脚本的引号/超时/落盘纪律。"
 ---
 

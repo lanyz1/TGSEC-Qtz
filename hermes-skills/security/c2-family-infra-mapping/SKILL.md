@@ -1,5 +1,6 @@
 ---
 name: c2-family-infra-mapping
+aliases: ["从一个样本摸整个团伙", "样本反查C2服务器", "这马家族的基础设施", "一个样本串出整片资产"]
 description: "Use when mapping a C2 family's infra from one artifact."
 ---
 

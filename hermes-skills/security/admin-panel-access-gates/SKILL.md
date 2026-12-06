@@ -1,5 +1,6 @@
 ---
 name: admin-panel-access-gates
+aliases: ["登录口打不动", "弱口令全试完没结果", "接口一直401", "后台进不去该走哪条"]
 description: Use when an admin panel blocks login or blind XSS.
 ---
 

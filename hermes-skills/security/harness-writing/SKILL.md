@@ -1,5 +1,6 @@
 ---
 name: harness-writing
+aliases: ["fuzz入口函数怎么写", "模糊测试的靶子函数怎么接数据", "给这个库写个fuzz入口"]
 description: >-
  测绘引擎·Techniques for writing effective fuzzing harnesses across languages. Use when
  creating new fuzz targets or improving existing harness code. --- # Writing Fuzzing

@@ -1,5 +1,6 @@
 ---
 name: narrow-channel-bulk-exfil
+aliases: ["报错只回一个值怎么拖库", "通道太窄怎么批量出数据", "一次一个字符太慢了", "单值回显怎么把整库拉走"]
 description: "Use when 通道极窄(报错回显单值)却要拖整库。"
 ---
 

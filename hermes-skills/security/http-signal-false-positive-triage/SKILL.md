@@ -1,5 +1,6 @@
 ---
 name: http-signal-false-positive-triage
+aliases: ["200是不是假的", "403到底真不真", "扫出来全是403", "这个200是蜜罐吗", "响应看着像假的"]
 description: Triage ambiguous 200/403/proxy/file signals.
 version: 1.0.0
 ---

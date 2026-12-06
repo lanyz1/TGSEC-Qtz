@@ -1,5 +1,6 @@
 ---
 name: recon-full
+aliases: ["从零开始全量信息收集", "子域名到打点一条龙", "整个站先扫一遍", "域名端口指纹全跑一遍"]
 description: "主动式全流程资产侦察。当需要对目标进行从零到漏洞发现的完整侦察、渗透测试的第一阶段、或需要全面了解目标攻击面时使用。覆盖子域名枚举→端口扫描→存活检测→指纹识别→POC 扫描的完整链条"
 metadata:
   tags: "recon,subdomain,port,fingerprint,poc,扫描,侦察,资产发现,攻击面,渗透测试,nmap"

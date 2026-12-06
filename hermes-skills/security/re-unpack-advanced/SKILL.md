@@ -1,5 +1,6 @@
 ---
 name: re-unpack-advanced
+aliases: ["VMP壳怎么脱", "Themida硬脱有招吗", "虚拟化壳手动怎么搞", "这壳调半天出不来", "强壳脱壳VMProtectThemida"]
 description: 强壳脱壳：VMProtect/Themida。触发词：VMProtect、Themida、强壳、虚拟化壳、手动脱壳
 capabilities: [unpack]
 ---

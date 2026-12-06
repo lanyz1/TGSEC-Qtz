@@ -1,5 +1,6 @@
 ---
 name: re-x64dbg
+aliases: ["x64dbg附加进程", "Scylla把内存dump出来", "断点下在哪个位置", "Windows上动态调一下", "调试Windowsattach"]
 description: >
   x64dbg 调试（Windows）：attach、断点、Scylla。
   触发词：x64dbg、Windows调试、Scylla

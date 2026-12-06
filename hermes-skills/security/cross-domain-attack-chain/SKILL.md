@@ -1,5 +1,6 @@
 ---
 name: cross-domain-attack-chain
+aliases: ["XSS偷AI对话", "让Agent帮我执行SQL", "AI生成的XSS存进去了", "沙箱里跑命令逃出来"]
 description: |
   Web 与 AI 跨域攻击链方法论。当目标系统同时包含传统 Web 应用和 AI/LLM 组件、
   需要评估 Web 漏洞对 AI 系统的影响或 AI 漏洞对 Web 系统的影响时触发。

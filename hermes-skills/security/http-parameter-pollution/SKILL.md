@@ -1,5 +1,6 @@
 ---
 name: http-parameter-pollution
+aliases: ["参数传两遍会怎样", "同名参数到底谁生效", "WAF和后端取的参数不一样", "重复参数能不能绕拦截", "参数污染能绕过校验吗"]
 description: >-
   测绘引擎·HTTP Parameter Pollution (HPP): duplicate query/body keys parsed differently by ser
   vers, proxies, WAFs, and app frameworks. Use when filters and application layers disagre

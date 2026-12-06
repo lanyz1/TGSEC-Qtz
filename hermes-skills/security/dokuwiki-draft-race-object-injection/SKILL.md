@@ -1,5 +1,6 @@
 ---
 name: dokuwiki-draft-race-object-injection
+aliases: ["doku草稿竞态打RCE", "wiki草稿上传能执行吗", "doku那套能拿shell吗", "草稿写进php拿权限"]
 description: "Use when testing DokuWiki draft race to RCE."
 ---
 

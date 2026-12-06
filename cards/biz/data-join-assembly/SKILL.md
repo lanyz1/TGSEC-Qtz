@@ -1,5 +1,6 @@
 ﻿---
 name: data-join-assembly
+aliases: ["几个接口拼一张表", "id能不能join起来", "能不能拼出完整人员档案", "joinkey怎么选", "几份JSONL差字段怎么合"]
 description: >-
   多接口拼装工序卡。触发：A 接口给 id + 打码手机号、B 接口给 id + 真名、C 接口给 id + 银行卡，
   单个接口都是「半张表」；或手里三四个 JSONL / xlsx 各差一半字段；或要回答「能不能拼出一份完整

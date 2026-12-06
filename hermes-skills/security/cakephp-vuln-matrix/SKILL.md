@@ -1,5 +1,6 @@
 ---
 name: cakephp-vuln-matrix
+aliases: ["cake框架sql注入", "collate注入怎么绕waf", "代理信任能不能绕", "缓存反序列化能打吗"]
 description: "Use when 打 CakePHP 应用：7 条 SQLi（含 collate/window）、CRLF、代理信任绕过、缓存反序列化。"
 ---
 

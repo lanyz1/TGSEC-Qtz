@@ -1,5 +1,6 @@
 ---
 name: nosql-injection
+aliases: ["登录框塞个$ne就进去了", "mongo报错ObjectId转失败", "id[$ne]=1这种参数", "把数据盲注出来"]
 description: >-
   JSON body 与文档库查询被污染时用这张。触发：`{"username":"x","password":"y"}` 登录、`?id[$ne]=1`
   这种数组风格参数、报错含 `MongoError` / `Cast to ObjectId failed` / `BSONTypeError` / `E11000`、

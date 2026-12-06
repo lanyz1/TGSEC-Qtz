@@ -1,5 +1,6 @@
 ---
 name: cdn-fronted-target-triage
+aliases: ["站点全403是不是挂了", "目标打不开先判断真假", "CDN挡着看不出死没死", "403是WAF还是真下线"]
 description: Use when a CDN-fronted target looks down or 403s.
 ---
 

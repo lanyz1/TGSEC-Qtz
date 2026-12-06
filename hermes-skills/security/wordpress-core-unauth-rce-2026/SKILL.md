@@ -1,5 +1,6 @@
 ---
 name: wordpress-core-unauth-rce-2026
+aliases: ["wp6.9不用登录能打吗", "新版wp没账号能打穿吗", "wp2shell现在还能用吗", "wp版本6.9能直接打通吗"]
 description: "Use when 目标跑 WordPress 6.9.x/7.x（wp2shell）。"
 version: 1.0.0
 tags: [wordpress, wordpress-core, wp2shell, cve-2026-63030, cve-2026-60137, 63030, 60137, rest-api, batch-route-confusion, wp-query, author-not-in, sqli, sql-injection, cwe-89, rce, unauth, preauth, 6-9-0, 6-9-4, default-install, adam-kues, assetnote, ghsa-ff9f-jf42-662q, ghsa-fpp7-x2x2-2mjf]

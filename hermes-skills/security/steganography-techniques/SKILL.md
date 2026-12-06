@@ -1,5 +1,6 @@
 ---
 name: steganography-techniques
+aliases: ["图片里藏了东西怎么挖", "LSB隐写怎么看", "这图是不是夹了数据", "音频里有没有藏东西", "零宽字符里藏了啥"]
 layer: material
 description: >-
   测绘引擎·Steganography detection and extraction playbook. Use when analyzing images (LSB, PN

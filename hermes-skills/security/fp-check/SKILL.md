@@ -1,5 +1,6 @@
 ---
 name: fp-check
+aliases: ["这个洞是不是误报", "帮我确认下真能打", "扫出来的得验一下", "到底真洞还是假洞"]
 description: >-
  测绘引擎·Systematically verifies suspected security bugs to eliminate false positives,
  producing a TRUE POSITIVE or FALSE POSITIVE verdict with documented evidence for each.

@@ -1,5 +1,6 @@
 ---
 name: invite-code-graph-traversal
+aliases: ["邀请码能换出用户编号", "顺着邀请码翻会员", "邀请码和uid对得上"]
 description: Use when invite codes gate member signup.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: app-channel-landing-dist
+aliases: ["渠道落地页怎么找", "appdl那个桶能列吗", "COS桶的AppId在哪", "loading跳转页后面是啥"]
 description: >-
   APP 渠道落地页与云分发桶：loading 跳转、分片 base64、/appdl/ KV、
   腾讯云 COS AppId、S3 website、CloudFront iOS 中继、libdingyigtrsia 加壳通讯 APP。

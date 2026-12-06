@@ -1,5 +1,6 @@
 ---
 name: sensitive-dir-dump
+aliases: ["fofa找开放目录", "授权域名扫泄露文件", "tfstate里翻云密钥", "配置备份翻数据库口令"]
 description: >-
   测绘引擎授权域开放目录凭证猎取（猎杀者目录/堆/AI 工具面）：
   FOFA/Shodan/Censys/Wayback、title="Index of /"、Directory listing、

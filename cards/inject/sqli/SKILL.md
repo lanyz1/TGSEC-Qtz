@@ -1,5 +1,6 @@
 ---
 name: sqli
+aliases: ["参数加单引号报错", "盲注没回显怎么打", "sort参数能注入", "报表筛选条件能控"]
 description: >-
   参数进了 SQL 就用这张。触发：id/uid/nid/pid 加引号报错、`You have an error in your SQL syntax`、
   `ORA-00933`、`syntax error at or near`、报错/延时/`orderBy`/`sort` 参数可疑、导出与报表筛选条件可控、

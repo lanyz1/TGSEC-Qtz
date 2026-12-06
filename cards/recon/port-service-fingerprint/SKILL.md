@@ -1,5 +1,6 @@
 ---
 name: port-service-fingerprint
+aliases: ["这个段哪些机器活着", "扫出来端口全是filtered", "端口连不上怎么回事", "看看banner是什么版本", "这台机器开了什么端口"]
 description: >-
   手上已经有一个 IP 段（或一串 IP）时加载：判哪台真的活着、开哪些端口、跑的什么服务、banner 是什么。
   触发语：「有这个段」「扫一下端口」「这台机器开了什么」「全 filtered 是怎么回事」「为什么端口连不上」

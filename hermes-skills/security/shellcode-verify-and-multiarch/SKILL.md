@@ -1,5 +1,6 @@
 ---
 name: shellcode-verify-and-multiarch
+aliases: ["马生成完先跑一遍验证", "无坏字节的载荷怎么出", "ARM上跑不起来怎么办", "QEMU里不落地先试跑"]
 description: Use when 载荷要先自证：多架构无坏字节生成(x86/ARM/MIPS)、模拟执行不落地验证、QEMU 仿真跑。
 ---
 

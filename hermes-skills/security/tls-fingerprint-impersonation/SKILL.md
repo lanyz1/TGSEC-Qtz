@@ -1,5 +1,6 @@
 ---
 name: tls-fingerprint-impersonation
+aliases: ["JA4指纹对不上被拦", "改ClientHello装浏览器", "TLS指纹怎么伪装", "对方查指纹不放行"]
 description: Spoof TLS ClientHello and JA4 fingerprints for browser impersonation.
 version: 1.1.0
 revision_date: 2026-07-25

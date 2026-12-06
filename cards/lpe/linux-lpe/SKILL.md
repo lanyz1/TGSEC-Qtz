@@ -1,5 +1,6 @@
 ---
 name: linux-lpe
+aliases: ["有SUID文件怎么提权", "sudo免密是不是能直接提", "在docker组里能不能逃出去", "内核版本老能打哪个洞"]
 description: >-
   拿到低权 Linux shell（www-data / nobody / nginx / 容器内应用用户），要把它变成 uid=0 时用。触发：
   `id` 回 `uid=33(www-data)`、`sudo -n -l` 出现 `(root) NOPASSWD`、`find -perm -4000` 命中 pkexec/find/bash、

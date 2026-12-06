@@ -1,5 +1,6 @@
 ---
 name: ml-webapp-write-to-rce
+aliases: ["Gradio上传能执行吗", "ML应用文件写入变RCE", "自定义节点能写文件吗"]
 description: Use when 打 ComfyUI/Gradio 等 ML Web 应用文件写→RCE.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: autonomous-social-engagement
+aliases: ["TG客服话术怎么聊", "代理招商怎么推进", "自动盯回复别等我命令", "客服钓鱼链怎么搭", "号库入库走哪个卡"]
 category: social-engineering
 priority: P2
 score: 6

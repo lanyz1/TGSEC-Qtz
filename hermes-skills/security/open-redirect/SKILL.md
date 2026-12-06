@@ -1,5 +1,6 @@
 ---
 name: open-redirect
+aliases: ["跳转参数能不能改到外站", "next参数能不能跳走", "url参数能跳到别处吗", "点了链接被带到外站"]
 description: >-
   Open redirect playbook. Use when URL parameters, form actions, or JavaScript sinks control navigation targets and may redirect users to attacker-controlled destinations.
 ---

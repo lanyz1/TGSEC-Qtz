@@ -1,5 +1,6 @@
 ---
 name: wordpress-plugin-1day-pack-2026
+aliases: ["wp插件1day一把梭", "2026的wp插件洞合集", "wp插件老洞批量打", "插件nday批量跑一遍"]
 description: "Use when 打 WordPress 插件 2026 1day 包。"
 version: 1.0.0
 tags: [wordpress, wp-plugin, wp-core, 1day, file-upload, rce, sqli, path-traversal, auth-bypass, privilege-escalation, deserialization, xss, idor, snow-monkey-forms, podlove, super-forms, blocksy, contest-gallery, user-registration, sms-alert, mstore, gravity-forms, forminator, elementor-pro, bookly, givewp, kirki, translatepress, ultra-addons, divi, comment2shell, 1056, 11387, 13001, 13447, 1357, 14894, 1492, 3180, 3844, 58480, 64638, 87902, 93485]

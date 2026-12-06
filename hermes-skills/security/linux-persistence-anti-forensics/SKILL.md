@@ -1,5 +1,6 @@
 ---
 name: linux-persistence-anti-forensics
+aliases: ["留后门还得不留痕", "root了怎么长期待着不走", "驻留顺手把日志也清了"]
 description: "Use when holding root: durable access + no traces."
 version: 1.0.0
 tags: [persistence, anti-forensics, opsec, linux, centos7, journald, auditd, lastlog, cron, root]

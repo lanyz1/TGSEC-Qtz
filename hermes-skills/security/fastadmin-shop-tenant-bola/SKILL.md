@@ -1,5 +1,6 @@
 ---
 name: fastadmin-shop-tenant-bola
+aliases: ["客服坐席后台越权", "跨商户看别家订单", "uploads目录拿tdata", "改filter跨租户"]
 description: >-
  FastAdmin Shop 多租户 GT-filter 杀伤链：shop_hq / shop_keeplogin / filter+op
  改运算符（GT/GTE/LT/IN）绕过 shop_id 隔离，再打 attachment 与匿名 /uploads/

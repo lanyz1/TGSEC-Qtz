@@ -1,5 +1,6 @@
 ---
 name: backup-and-fileserver
+aliases: ["445能免密列共享吗", "备份目录里有没有数据库全量", "群晖DSM暴露了怎么进", "rsync模块能不能直接拉", "NFS导出能不能挂载"]
 description: >-
   文件共享与备份系统暴露时用（互联网侧或内网可达）。触发：445/139（SMB）、2049+111（NFS）、21（FTP）、873（rsync）、
   5000/5001（群晖 DSM）、80/443 上的 WebDAV；`showmount -e` 有导出、`ftp` 匿名可登、`smbclient -L` 免密列出共享；

@@ -1,5 +1,6 @@
 ---
 name: cloak-landing-analysis
+aliases: ["落地页按UA跳不同内容", "这页面在藏统计代码", "换手机UA看它变脸", "落地页给审核看另一套"]
 description: Use when a landing page cloaks by UA or hides its tracker.
 ---
 

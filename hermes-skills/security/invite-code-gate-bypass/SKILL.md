@@ -1,5 +1,6 @@
 ---
 name: invite-code-gate-bypass
+aliases: ["注册要邀请码", "没邀请码怎么注册", "邀请码校验能绕过吗", "注册页卡在邀请码"]
 description: "Use when signup demands an invite/referral code."
 version: 0.1.0
 author: Hermes Agent

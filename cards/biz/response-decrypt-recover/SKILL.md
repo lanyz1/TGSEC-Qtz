@@ -1,5 +1,6 @@
 ---
 name: response-decrypt-recover
+aliases: ["响应里data是字符串", "返回包全是加密的看不懂", "脚本跑出来全是空的", "body是长base64没大括号", "前端解密后才解析"]
 description: >-
   响应包络解码与加密还原工序卡。触发：响应里 `data` 是字符串而不是 JSON 对象；批量扫描 0 命中；
   `json.loads` 在整批响应上失败；手工请求正常但脚本全空；Body 是长 base64 里面没有 `{`；

@@ -1,5 +1,6 @@
 ---
 name: login-gated-member-harvest
+aliases: ["会员表被登录挡住了", "想拉会员数据进不去", "登录门后面有会员列表", "图码挡着拿不到会员"]
 description: "Use when 会员表被登录门、图码或锁号挡住。"
 version: 0.1.0
 tags: [member-harvest, captcha-reuse, account-oracle, lockout, mlm, fund-scam, pii, csv-safety]

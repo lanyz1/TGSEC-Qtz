@@ -1,5 +1,6 @@
 ---
 name: vite-fs-read
+aliases: ["前端开发服能读任意文件", "路径拼到etcpasswd", "把env里的密钥读出来", "vite服务读文件怎么打"]
 description: >-
  授权目标上 Vite/开发服 /@fs 绝对路径任意读：passwd、package.json、.env、
  ENCRYPTION_KEY。用户提到 Vite @fs、/@fs/etc/passwd、vite 开发服读文件、

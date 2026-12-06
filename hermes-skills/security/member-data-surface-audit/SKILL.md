@@ -1,5 +1,6 @@
 ---
 name: member-data-surface-audit
+aliases: ["平台到底有多少注册用户", "怎么摸清用户数据面", "改个uid看返回啥", "数量对不上是不是截断了"]
 description: "Use when 要测平台真实注册规模/穷尽用户数据面。canary uid 定标、口径三层分离、截断绕过、错误码侦察。"
 tags: [全站用户, 注册规模, 口径对账, 分页截断, 用户数据面]
 ---

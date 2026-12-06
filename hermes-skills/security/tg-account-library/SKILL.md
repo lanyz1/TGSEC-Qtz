@@ -1,5 +1,6 @@
 ---
 name: tg-account-library
+aliases: ["投递的session没入库", "号库怎么按区号清", "清完库号全没了怎么办", "只留51区号那批号", "电报客服不回怎么盯"]
 description: >-
  资产恢复用 TG 号库全流程：投递 .session/发货 zip 入库、按国家区号盘点、选择性清库、
  备份到 trash 再删、混合 zip 重建；以及技术面穷尽后的社工/代理推进：

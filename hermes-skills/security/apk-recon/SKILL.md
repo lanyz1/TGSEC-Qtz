@@ -1,5 +1,6 @@
 ---
 name: apk-recon
+aliases: ["apk里捞密钥", "组件导出怎么看", "allowBackup有没有开"]
 description: >-
  测绘引擎·Skill: APK/IPA 逆向情报提取（博彩站专项）。
  用户要客户端渗透/组件导出/WebView/allowBackup/手势密码时，

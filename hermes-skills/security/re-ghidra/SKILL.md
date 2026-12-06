@@ -1,5 +1,6 @@
 ---
 name: re-ghidra
+aliases: ["Ghidra反编译不出来", "headless跑脚本", "换Ghidra分析试试", "导入后分析卡住"]
 description: >
   Ghidra 工作流：导入→自动分析→反编译→脚本化。
   触发词：Ghidra、反编译、headless

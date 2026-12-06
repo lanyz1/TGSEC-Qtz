@@ -1,5 +1,6 @@
 ---
 name: host-reachability-verification
+aliases: ["这IP到底通不通", "端口探针结果不对劲", "从这台能不能到那台", "验证下目标可达不可达"]
 description: "Use when 判定主机/端口存活与可达性、或探针结果可疑。"
 version: 1.0.0
 tags: [recon, reachability, tcping, port-state, false-positive, probing, verification]

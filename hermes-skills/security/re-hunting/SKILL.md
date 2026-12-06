@@ -1,5 +1,6 @@
 ---
 name: re-hunting
+aliases: ["想搞威胁狩猎", "日志里怎么找异常", "狩猎从哪下手", "怎么定基线对比"]
 type: atomic
 description: >
   威胁狩猎方法论：假设驱动、遥测源选择、基线对比与验证闭环。

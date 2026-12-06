@@ -1,5 +1,6 @@
 ---
 name: dujiaoka-yipay-notify-weaktype
+aliases: ["易支付回调签名能绕过", "sign传true就过了", "零元购刷发卡站卡密", "PHP独角数卡改回调金额"]
 description: >-
   Use when 独角数卡/dujiaoka + 易支付系(epay/yipay/彩虹) 想 0 元购或刷卡密库存：
   notify_url 的 md5 签名用弱类型比较，POST 里塞 sign=true 再加 X-HTTP-Method-Override: GET 直接过。

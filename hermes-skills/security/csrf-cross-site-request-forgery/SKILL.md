@@ -1,5 +1,6 @@
 ---
 name: csrf-cross-site-request-forgery
+aliases: ["登录处能不能跨站打", "OAuth的state没校验", "JSON接口能不能跨站发"]
 description: >-
   CSRF testing playbook. Use when reviewing state-changing web flows, anti-CSRF defenses, SameSite behavior, JSON CSRF, login CSRF, and OAuth state handling.
 ---

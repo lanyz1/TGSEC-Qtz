@@ -1,5 +1,6 @@
 ---
 name: "iot-botnet-forensics"
+aliases: ["服务器上跑着xmrig", "被拿去打DDoS了", "C2是tg机器人", "crontab被写马了"]
 description: "IoT Botnet 取证分析 — 从被入侵服务器/IoT 设备提取恶意样本，逆向 C2 通信（Telegram Bot）、DDoS UDP client、挖矿组件（XMRig）、交叉编译工具链（MIPS/musl）、持久化机制（crontab/authorized_keys/init 脚本）。适用于授权服务器应急响应中发现的 botnet 组件分析。"
 triggers:
   - IoT botnet

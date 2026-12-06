@@ -1,5 +1,6 @@
 ---
 name: codex-backend-patch
+aliases: ["重试次数怎么改二进制", "patch后端可执行文件", "rust后端重新编译"]
 description: >-
   Codex Rust backend binary patching — modify codex.exe retry/safety/state behavior by patching compiled binary. Not a plugin — replaces backend. Trigger: codex patch, codex binary, rust backend, recompile codex, codex retry, codex safety bypass.
 ---

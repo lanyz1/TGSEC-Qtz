@@ -1,5 +1,6 @@
 ---
 name: business-logic-vuln
+aliases: ["业务逻辑从哪下手", "多步流程跳步能行吗", "这站业务流程怎么测", "先测业务还是先测注入"]
 description: >-
   Entry P1 category router for business logic testing. Use when workflow abuse,
   race conditions, pricing flaws, or multi-step state attacks matter more than

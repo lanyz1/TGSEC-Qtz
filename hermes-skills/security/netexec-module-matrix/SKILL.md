@@ -1,5 +1,6 @@
 ---
 name: netexec-module-matrix
+aliases: ["nxc模块怎么选", "一百多个模块都是干啥的", "打smb用哪个模块", "按功能挑模块"]
 description: Use when 要按功能选 nxc 模块：137 个模块的实战矩阵与参数。
 category: security
 tags: "netexec,nxc,模块,module,handlekatz,nanodump,wcc,coerce_plus,mssql_priv,ntds,dpapi,laps,gpp,keepass,adcs"

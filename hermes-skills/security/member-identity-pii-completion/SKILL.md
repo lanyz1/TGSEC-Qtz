@@ -1,5 +1,6 @@
 ---
 name: member-identity-pii-completion
+aliases: ["姓名身份证银行卡补齐", "会员三件套差银行卡", "身份证号怎么补全", "名字对不上身份证"]
 description: "Use when CN member name/ID/bank PII must be completed."
 version: 1.0.0
 tags: [member-api, pii, kyc, ocr, register-contract, cn-platform]

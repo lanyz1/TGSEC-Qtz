@@ -1,5 +1,6 @@
 ---
 name: extended-skill-router
+aliases: ["扩展包有没有芋道TMA", "白标盘口哪张卡", "家族站加密参数怎么解"]
 description: >-
  路由到 docs/learning/extended-pack 的 120 张白标/家族业务卡（芋道TMA、Qzino、
  1Z/曼巴/鼎艺、加密网关、TG系统选择云控、易支付后台、FastAdmin代付）。

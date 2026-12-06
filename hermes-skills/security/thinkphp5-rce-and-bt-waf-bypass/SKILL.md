@@ -1,5 +1,6 @@
 ---
 name: thinkphp5-rce-and-bt-waf-bypass
+aliases: ["宝塔WAF拦payload", "TP5的RCE打不出去", "宝塔拦截怎么绕", "payload被拦了怎么办"]
 description: "触发: ThinkPHP 5.0/5.1 + 宝塔 WAF 拦 payload。"
 version: 1.0.0
 metadata:

@@ -1,5 +1,6 @@
 ---
 name: masked-api-boundary-and-composition
+aliases: ["接口列表是打码的", "详情只能看自己的", "脱敏接口边界怎么绕", "列表打码详情拿不到"]
 description: "Use when API lists mask PII and details are self-scoped."
 version: 0.1.0
 tags: [masked-pii, dto-masking, gateway-401, whitelist-prefix, org-topology, identity-composition, im-group, false-bypass]

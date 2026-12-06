@@ -1,5 +1,6 @@
 ---
 name: tg-panel-overclaim-corrections
+aliases: ["面板是不是真拿下了", "别把回声当权限", "跨租户数据对不上", "云控面板定性怎么判"]
 description: TG 云控/号商面板定性纪律：流程内回声误判防护 + 非标 StringSession 解析 + 跨租户差分矩阵。
 ---
 

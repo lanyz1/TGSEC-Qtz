@@ -1,5 +1,6 @@
 ---
 name: re-dotnet
+aliases: ["dnSpy打开一片乱码", "de4dot脱完还是报错", "C#写的马怎么反编译"]
 description: .NET CIL 逆向：dnSpy/ILSpy 反编译、de4dot 去混淆、ConfuserEx。触发词：.NET、dnSpy、ILSpy、de4dot、CIL、ConfuserEx
 capabilities: [bytecode-parser]
 ---

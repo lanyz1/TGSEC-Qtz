@@ -1,5 +1,6 @@
 ---
 name: php-unserialize-rce
+aliases: ["反序列化点在哪", "传入参数能不能控", "cookie里塞序列化对象", "找个pop链打反序列化"]
 description: "Use when exploiting PHP unserialize() sinks (CWE-502 RCE)."
 version: 1.0.0
 tags: [php, unserialize, deserialization, pop-chain, cwe-502, wordpress, plugin-cve]

@@ -1,5 +1,6 @@
 ---
 name: cdn-origin-tracing
+aliases: ["CDN后面的真实IP怎么挖", "绕CDN找源站地址", "WAF后面源站IP怎么定", "怎么摸出站点源站"]
 description: CDN/WAF 真实 IP 溯源 — 50 种技术深度实战手册（v5.1）。绕过 Cloudflare/Akamai/阿里云/腾讯云/AWS 等 CDN 找源站 IP。含 Python 自动化工具（14 阶段流水线：CT 子域名解析、IPv6/CNAME 链、Wayback 历史 IP、反向 IP 旁站、Favicon mmh3、TLS 五元组指纹、贝叶斯评分）。触发：CDN溯源、找真实IP、绕过CDN、源站IP、origin IP、CDN bypass、Cloudflare绕过、DNS Rebinding。
 ---
 

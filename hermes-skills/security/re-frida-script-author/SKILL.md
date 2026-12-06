@@ -1,5 +1,6 @@
 ---
 name: re-frida-script-author
+aliases: ["帮我写个hook脚本", "frida脚本怎么下笔", "这个函数怎么hook", "想生成frida脚本"]
 type: atomic
 description: >
   Frida 脚本生成方法论：目标特征 → 模板选择 → 改写 → 验证。独立于执行插桩（re-frida）。

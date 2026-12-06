@@ -1,5 +1,6 @@
 ---
 name: point-click-captcha-vision
+aliases: ["点选验证码过不去", "极验依次点击怎么破", "抓原图做视觉定位", "画圈自证识别"]
 description: Use when 点选型验证码挡路(极验v4「依次点击」/图标点选)：CDP抓原图+视觉定位+画圈自证。
 version: 1.0.0
 tags: [captcha, geetest, point-click, cdp, vision, browser]

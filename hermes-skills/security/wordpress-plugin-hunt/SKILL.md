@@ -1,5 +1,6 @@
 ---
 name: wordpress-plugin-hunt
+aliases: ["怎么找wp装的什么插件", "wp插件版本怎么查", "按版本找插件cve", "rest接口能扒出插件吗"]
 description: Hunt WP plugins via REST, exploit CVEs when version known.
 version: 1.1.0
 revision_date: 2026-07-25

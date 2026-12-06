@@ -1,5 +1,6 @@
 ---
 name: saas-internal-endpoint-auth-bypass
+aliases: ["内部RPC接口没鉴权", "preAuthSign能不能免密进", "内部命名空间直接调", "内部服务漏配鉴权"]
 description: "SaaS内部RPC命名空间漏配鉴权+preAuthSign免密接管链。"
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: live-target-probe-safety
+aliases: ["真站上先别乱写", "打生产环境先探再动", "只读探测先跑一遍", "别把线上打挂了"]
 description: "Use on live targets: no-write oracles before any write."
 version: 1.0.0
 tags: [live-target, oracle, registration, validation-order, mass-assignment, opsec]

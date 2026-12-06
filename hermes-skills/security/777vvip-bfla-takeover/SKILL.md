@@ -1,5 +1,6 @@
 ---
 name: 777vvip-bfla-takeover
+aliases: ["代理越权怎么打", "sessionToken怎么劫", "777vvip代理接口能越权吗", "博弈平台越权从哪入手"]
 description: >-
   测绘引擎·博弈平台代理越权 + sessionToken 劫持手册。Node.js + Express + MongoDB 目标。
 ---

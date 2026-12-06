@@ -1,5 +1,6 @@
 ---
 name: tenant-isolation
+aliases: ["多租户能不能串数据", "换个租户id能看到别人吗", "token里带tid怎么越权", "包网平台租户边界", "子域按机构分的怎么测"]
 description: >-
   多租户隔离测试工序卡。触发：SaaS/白标/包网/多机构平台，接口带 X-Tenant-Id、
   project/org 子域，或 token 里有 tid/org_id claim。产出：租户边界结论 + 串数据证据 + 影响面三个数字（租户数/账号数/数据行数）。

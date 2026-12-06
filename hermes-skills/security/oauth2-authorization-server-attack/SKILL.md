@@ -1,5 +1,6 @@
 ---
 name: oauth2-authorization-server-attack
+aliases: ["客户端id能不能枚举", "授权服务器换token试试", "拿客户端id骗token", "授权码用两次还能换吗"]
 description: "OAuth2 auth-server attacks - client_id oracle, token."
 ---
 

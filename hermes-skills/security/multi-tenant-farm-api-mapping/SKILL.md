@@ -1,5 +1,6 @@
 ---
 name: multi-tenant-farm-api-mapping
+aliases: ["白标站共用一套接口", "多租户接口怎么扒出来", "同一套api换域名还能用", "租户id换着试一下"]
 description: Use when mapping multi-tenant white-label farm APIs.
 version: 1.0.0
 license: MIT

@@ -1,5 +1,6 @@
 ---
 name: expression-language-injection
+aliases: ["Spring的EL能注入吗", "Struts2的%{}怎么打", "Confluence表达式注入", "MVEL表达式能执行"]
 description: >-
   测绘引擎·Expression Language injection playbook. Use when Java EL, SpEL, OGNL, or MVEL expre
   ssions may evaluate attacker-controlled input in Spring, Struts2, Confluence, or similar

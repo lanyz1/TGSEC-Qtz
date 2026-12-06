@@ -1,5 +1,6 @@
 ---
 name: arsenal-inventory
+aliases: ["老板问手里有几个漏洞", "本机工具清点一下", "漏洞库还剩多少存货", "把手里的家伙盘点一遍"]
 description: "Use when 老板问「手里多少漏洞/工具」或要盘点本机攻击资产库存。分库清点 + 四层分层汇报。"
 version: 1.0.0
 tags: [inventory, recon, reporting, cve, arsenal]

@@ -1,5 +1,6 @@
 ---
 name: web-app-leftovers-2026-10
+aliases: ["改价一分钱能不能下单", "重置密码令牌能猜出来吗", "商城打了补丁还能进吗", "0.01改价怎么测"]
 layer: material
 description: "Use when 打 Magento/PrestaShop/Moodle/Plausible/OpenMeetings/PHP 自研栈：10 月批次 6 组「安全版本后残留」，含 0.01 改价、可预测重置令牌。"
 ---

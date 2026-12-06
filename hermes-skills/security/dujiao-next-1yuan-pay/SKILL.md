@@ -1,5 +1,6 @@
 ---
 name: dujiao-next-1yuan-pay
+aliases: ["独角Next一块钱买卡", "余额支付压价再退款", "一块钱下单能出卡密", "旧版本还留着删掉的功能"]
 description: >-
   Dujiao-Next（Go+Vue）混合支付 1 元购：use_balance 压应付→换渠道退余额→复用旧
   epay 小额链接履约出卡。旧构建无 app_version 仍暴露已移除特性。

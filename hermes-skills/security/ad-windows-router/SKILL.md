@@ -1,5 +1,6 @@
 ---
 name: ad-windows-router
+aliases: ["拿到域内shell下一步", "域渗透该看哪张卡", "Windows提权走哪个", "AD环境帮我分流下"]
 description: >-
   Windows/AD 域渗透与后渗透场景分流路由。已拿到域内 shell 或发现 AD 环境时，
   根据具体场景分流到对应专用 Skill。用户提到 AD、域渗透、BloodHound、AD CS、

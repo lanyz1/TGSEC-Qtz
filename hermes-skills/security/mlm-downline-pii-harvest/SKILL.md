@@ -1,5 +1,6 @@
 ---
 name: mlm-downline-pii-harvest
+aliases: ["会员系统下级树接口拖全量", "把下面代理的会员全拉出来", "下级会员手机号怎么批量拿"]
 description: "Use when 会员盘有下级树接口：全字段会员收割。"
 version: 0.1.0
 tags: [mlm, downline, subordinate, member-dump, bcrypt, kyc-canary, fund-scam, pii-harvest]

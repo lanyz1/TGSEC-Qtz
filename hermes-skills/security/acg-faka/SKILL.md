@@ -1,5 +1,6 @@
 ---
 name: acg-faka
+aliases: ["异次元发卡站怎么打", "发卡站后台随机路径", "共享货上游库存链", "发卡网假支付怎么接", "订单回调能枚举吗"]
 description: >-
  异次元 ACG-FAKA 发卡站专项：后台随机路径、USER_SESSION JWT、
  callback handle 枚举、假支付矩阵衔接、共享货上游库存链（gmail168 真经）。

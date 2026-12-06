@@ -1,5 +1,6 @@
 ---
 name: lfi-rfi-deep
+aliases: ["page参数一换页面就变样", "报include打不开文件", "lang参数是不是能读文件", "想确认这算不算文件包含"]
 description: >-
   参数被塞进 include / require / page / tpl / lang / module 时用。触发：`?page=about`、`?lang=zh`、
   `?tpl=home`、`?module=news/list`；报错 `Warning: include(...): failed to open stream`、

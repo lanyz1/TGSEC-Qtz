@@ -1,5 +1,6 @@
 ---
 name: saml-sso-assertion-attacks
+aliases: ["断言能不能随便改", "单点登录签名校验绕过", "sso登录包重放一下", "企业单点登录怎么打"]
 description: >-
   SAML SSO assertion attack playbook. Use when testing signature validation, assertion wrapping, audience restrictions, ACS handling, XML trust boundaries, and enterprise SSO flaws.
 ---

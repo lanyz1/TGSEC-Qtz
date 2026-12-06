@@ -1,5 +1,6 @@
 ---
 name: supply-chain-audit
+aliases: ["看到依赖清单想翻一翻", "老版本Jenkins有没有洞", "composer文件暴露了啥", "框架版本太老能不能打", "锁文件里有没有可疑包"]
 description: 供应链安全审计与攻击。当指纹识别发现 WordPress/Jenkins/Struts/Django 等已知框架、或发现 /package.json /composer.json /package-lock.json /Gemfile…
 metadata:
   tags: "supply-chain,component,cdn,third-party,js,npm,subdomain-takeover,供应链,组件安全,dependency-confusion,投毒,poisoning,build,pipeline,cicd,registry,harbor,nexus"

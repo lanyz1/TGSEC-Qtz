@@ -1,5 +1,6 @@
 ---
 name: packaged-client-source-recon
+aliases: ["客户端拆包找后端地址", "exe解包看接口", "桌面端反编译摸后台"]
 description: "Use when unpacking a desktop client for backend recon."
 version: 1.0.0
 category: security

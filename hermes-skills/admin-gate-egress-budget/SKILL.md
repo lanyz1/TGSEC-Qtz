@@ -1,5 +1,6 @@
 ---
 name: admin-gate-egress-budget
+aliases: ["IP被封还能试几次", "登录次数得省着用", "锁定了还能不能接着试", "还剩多少次机会"]
 description: "Use when admin IP is banned; budget login attempts."
 version: 1.0.0
 tags: [admin, egress, ip-ban, lockout, tor, attempt-budget]

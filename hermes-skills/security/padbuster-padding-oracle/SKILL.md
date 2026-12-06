@@ -1,5 +1,6 @@
 ---
 name: padbuster-padding-oracle
+aliases: ["CBC填充报错能解", "padbuster怎么跑", "密文能不能伪造", "填充预言机怎么打"]
 description: 使用 PadBuster 进行 Padding Oracle 攻击。当发现 Web 应用使用 CBC 模式加密且存在 Padding Oracle 漏洞时使用。PadBuster 可自动解密密文和伪造任意明文对应的合法密文…
 metadata:
   tags: "padbuster,padding oracle,CBC,加密,解密,Cookie伪造,AES,DES,密文,token"

@@ -1,5 +1,6 @@
 ---
 name: phpmyadmin-vuln-matrix
+aliases: ["pma中心表注入怎么打", "phpmyadmin该打哪个洞", "designer那个接口能注入", "2FA能不能跳过", "phpmyadmin10"]
 description: "Use when 打 phpMyAdmin：10 条 SQLi/XSS/鉴权/2FA 面，含 pmadb 中心表注入与 designer JSON 注入。"
 ---
 

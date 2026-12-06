@@ -1,5 +1,6 @@
 ---
 name: public-gpu-panel-harvest
+aliases: ["Jupyter没密码能进", "公网GPU面板怎么测绘", "SD面板裸奔"]
 description: "找公网 GPU — ComfyUI/Jupyter/SD 面板测绘与鉴权判据。"
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: gambling-agent-backend-takeover
+aliases: ["代理后台能未授权注册吗", "博彩代理后台怎么进", "token拿到能看什么数据", "注册接口没鉴权"]
 description: "打博彩代理后台(agent backend)时用: preInfo挖域→未授权注册→token→数据面边界。"
 version: 1.0.0
 license: MIT

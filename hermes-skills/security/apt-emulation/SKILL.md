@@ -1,5 +1,6 @@
 ---
 name: apt-emulation
+aliases: ["照着已知组织打法演一遍", "模仿真实黑客组织演练", "按情报里那套TTP来打", "红队演练要像真组织"]
 description: "APT 模拟与情报驱动红队方法论。基于已知 APT 组织的 TTP（MITRE ATT&CK）设计红队行动计划。当需要模拟特定威胁组织、设计高仿真攻击演练、或根据威胁情报制定攻击策略时使用"
 metadata:
   tags: "apt,emulation,mitre,attack,red-team,adversary,ttp,威胁模拟,APT模拟,紫队"

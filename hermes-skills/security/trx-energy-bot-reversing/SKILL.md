@@ -1,5 +1,6 @@
 ---
 name: trx-energy-bot-reversing
+aliases: ["TG机器人签名怎么算", "initData怎么伪造", "能量租赁机器人能刷吗", "机器人接口能白嫖吗"]
 description: >-
   测绘引擎·TRON能量租赁机器人与Telegram Bot逆向。应对 trx.vin 系能量机器人、TG bot 攻击面、签名算法逆向、initData伪造。来自TRX.VIN
   实战。

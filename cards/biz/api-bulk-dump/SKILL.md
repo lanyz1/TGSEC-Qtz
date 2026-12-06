@@ -1,5 +1,6 @@
 ---
 name: api-bulk-dump
+aliases: ["列表接口全量拖下来", "翻页翻到底看total", "怎么确认数据全拖完了", "分页接口全表拖库", "pageSize调大能拉多少"]
 description: >-
   列表接口全表拖库工序卡。触发：任何带 page / pageNum / offset / limit / pageSize / per_page 的 list 接口；
   接口正常只返回「我自己的」数据但带 total 字段；`level / type / status / cate_id / is_xx` 这类选择器参数

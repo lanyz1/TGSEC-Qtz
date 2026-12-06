@@ -1,5 +1,6 @@
 ---
 name: trailmark-review-gate
+aliases: ["合代码前先跑个检查", "这次提交删了鉴权没", "改动里有没有新入口", "发版前看看多了啥入口"]
 description: >-
  测绘引擎·Runs a Trailmark structural review gate over a branch, pull request, fix commit,
  release diff, or git ref range to detect new entrypoints, new tainted paths, removed

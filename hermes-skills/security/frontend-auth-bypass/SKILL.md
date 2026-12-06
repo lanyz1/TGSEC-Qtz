@@ -1,5 +1,6 @@
 ---
 name: frontend-auth-bypass
+aliases: ["登录密码前端加密的", "Altcha那个验证怎么绕", "公钥写在JS里能解", "RSA登录抓包看不懂"]
 description: >-
   前端认证破解：Altcha PoW、RSA 加密登录、公钥在 JS。
   触发：Altcha、PoW captcha、RSA 登录、JSEncrypt、前端认证。

@@ -1,5 +1,6 @@
 ---
 name: oauth-oidc-flow
+aliases: ["回调地址能改成我的站", "授权码怎么换token", "登录跳转带了code参数", "state参数没校验", "拿别人code登进去"]
 description: >-
   OAuth2 / OIDC 授权码流与 redirect_uri。触发：openid-configuration、
   authorization_code、redirect_uri 劫持、/oauth/authorize、SSO 越权、

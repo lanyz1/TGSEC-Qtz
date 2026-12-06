@@ -1,5 +1,6 @@
 ---
 name: infra-credential-replay
+aliases: ["配置里翻到密码", "加密的凭据怎么还原", "redis密码回放连上去", "索引里找到账号"]
 description: Use when 配置/索引里有凭据（含加密存储）要还原并回放中间件或无客户端库直连.
 ---
 

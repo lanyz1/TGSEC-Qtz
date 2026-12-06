@@ -1,5 +1,6 @@
 ---
 name: privilege-escalation
+aliases: ["想把权限提到root", "Linux上怎么提权", "Windows提权该看哪些", "SUID能不能提权", "能不能绕过UAC"]
 description: "Privilege escalation encyclopedia — Linux SUID/capabilities/cron, Windows token/service/driver, UAC bypass, SeImpersonate. Trigger: privesc, privilege escalation, root…"
 ---
 

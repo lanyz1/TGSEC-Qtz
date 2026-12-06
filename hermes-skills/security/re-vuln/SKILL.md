@@ -1,5 +1,6 @@
 ---
 name: re-vuln
+aliases: ["想挖个洞从哪下手", "AFL跑fuzz怎么配", "崩溃了怎么往下分析", "目标程序怎么开始fuzz"]
 type: gateway
 description: >
   漏洞挖掘网关。编排：目标与输入面识别 → 覆盖率引导 fuzzing →

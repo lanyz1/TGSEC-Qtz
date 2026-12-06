@@ -1,5 +1,6 @@
 ---
 name: laravel-security-testing
+aliases: ["laravel站怎么入手", "php站先看框架版本", "一套laravel站测什么"]
 description: Use when testing Laravel/PHP web apps for security.
 ---
 

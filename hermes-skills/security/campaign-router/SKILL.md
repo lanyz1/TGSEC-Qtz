@@ -1,5 +1,6 @@
 ---
 name: campaign-router
+aliases: ["新目标从哪下手", "这站什么语言先扫", "全扫一遍用哪个", "不知道栈怎么开打"]
 description: >-
   新目标 URL/域名的作战计划入口。触发：新目标、开始测试、怎么打、
   先从哪里入手、计划一下、作战计划、全扫一遍、kit_run、auto_campaign。

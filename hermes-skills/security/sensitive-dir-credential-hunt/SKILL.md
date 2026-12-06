@@ -1,5 +1,6 @@
 ---
 name: sensitive-dir-credential-hunt
+aliases: ["Indexof目录翻密码", "env泄露怎么找", "git泄露翻凭证", "开放目录里淘账号"]
 description: "开放目录/敏感文件猎取时使用。触发: Index of, 目录遍历面, .env泄露, .git泄露, 凭证淘金。"
 version: 1.0.0
 license: MIT

@@ -1,5 +1,6 @@
 ---
 name: protocol-reverse
+aliases: ["抓包看不懂这个协议", "自定义二进制协议怎么逆", "grpc报文怎么解", "pcap里字段怎么对"]
 description: >-
   测绘引擎自定义二进制协议 / Protobuf / gRPC / PCAP。
   HTTP 签名 / webpack 走 js-reverse；SPA js-websocket / 国密走 spa-protocol-reverse。

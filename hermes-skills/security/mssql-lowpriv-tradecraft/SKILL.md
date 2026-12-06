@@ -1,5 +1,6 @@
 ---
 name: mssql-lowpriv-tradecraft
+aliases: ["注入点不是sa怎么办", "只有低权限能干啥", "托管数据库没直连怎么提权", "低权堆叠后怎么往上走"]
 description: "Use when MSSQL 注入非 sa、RDS 托管、无直连：低权堆叠后的提权观测工艺。"
 version: 1.0.0
 license: internal

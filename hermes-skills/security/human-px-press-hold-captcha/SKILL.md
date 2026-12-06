@@ -1,5 +1,6 @@
 ---
 name: human-px-press-hold-captcha
+aliases: ["按住验证怎么过", "PX那个按住不放的", "长按验证码过不去", "按压验证怎么破"]
 description: Use when 打 HUMAN/PerimeterX「按住」press-hold 验证.
 ---
 

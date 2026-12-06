@@ -1,5 +1,6 @@
 ---
 name: cn-member-platform-auth-mechanics
+aliases: ["会员平台登录怎么绕", "token能不能伪造", "认证那块怎么打", "登录态能不能复用"]
 description: "Use when attacking CN member-platform auth/data planes."
 version: 0.1.0
 tags: [auth, captcha, account-enumeration, lockout, member-platform, cn]

@@ -1,5 +1,6 @@
 ---
 name: cn-member-plane-harvest
+aliases: ["会员接口批量拖数据", "想把他会员全拉下来", "接口能不能翻页遍历", "把会员手机号导出来"]
 description: Use when harvesting member data from a CN member API.
 ---
 

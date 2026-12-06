@@ -1,5 +1,6 @@
 ---
 name: ruoyi-admin-console-attack
+aliases: ["若依后台管理台暴露在外", "若依登录口怎么打点", "若依后台登进去了", "这套若依后台是啥版本"]
 description: "Use when a RuoYi/Spring admin gateway is exposed."
 version: 1.0.0
 tags: [pentest, ruoyi, spring-boot, admin-console, swagger, jwt, mfa, redteam]

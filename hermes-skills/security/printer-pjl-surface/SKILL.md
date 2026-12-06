@@ -1,5 +1,6 @@
 ---
 name: printer-pjl-surface
+aliases: ["打印机9100能连吗", "PJL能不能读文件", "631那台打印机开着没", "打印机能不能发传真出去"]
 description: >-
   授权打印机 9100 PJL / 631 IPP。触发：打印机、PJL、IPP、@PJL INFO。
   网站案降权。禁止对未授权网段扫打印机。

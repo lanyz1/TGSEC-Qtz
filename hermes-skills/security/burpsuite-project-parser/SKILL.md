@@ -1,5 +1,6 @@
 ---
 name: burpsuite-project-parser
+aliases: ["burp工程文件怎么翻", "bp项目里搜响应包", "离线翻burp的历史包", "burp存的文件能搜吗"]
 description: >-
  测绘引擎·Searches and explores Burp Suite project files (.burp) from the command line. Use
  when searching response headers or bodies with regex patterns, extracting security audit

@@ -1,5 +1,6 @@
 ---
 name: php-2026-11-critical-wave
+aliases: ["11月那批PHP高危怎么排", "PHP新漏洞先打哪个", "哪些PHP版本中招了", "这波PHP洞要不要跟进"]
 description: "Use when triaging PHP 2026-11 critical CVE wave."
 tags: [php, cve2026, phpaftershell, session, serializer, serializer-mismatch, upload-progress, unserialize, uaf, use-after-free, fastcgi, smuggling, request-smuggling, php-fpm, keep-conn, tzcache, backtrace, fatal-error-backtrace, magic-method, __call, __callStatic, shutdown, session-shutdown, worker-reuse, pop-chain, 致命错误回溯, 魔术方法, 会话关闭, 序列化错配, 请求走私, 时区缓存, 会话文件, 126714, 115560, 129474, 129496, 129182, 129481, 129289]
 ---

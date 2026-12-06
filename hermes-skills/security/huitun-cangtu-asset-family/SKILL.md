@@ -1,5 +1,6 @@
 ---
 name: huitun-cangtu-asset-family
+aliases: ["灰豚那套系统", "央选后台怎么进", "sviptrader打哪", "灰豚的资产怎么找"]
 description: Use when pentesting huitun/灰豚/央选 or supsaas/sviptrader.
 ---
 

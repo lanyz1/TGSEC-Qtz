@@ -1,5 +1,6 @@
 ---
 name: linux-remote-anti-forensics
+aliases: ["系统日志痕迹怎么删", "登录记录怎么抹掉", "远程上去擦痕迹注意什么"]
 description: "Use when scrubbing traces on a rooted Linux host."
 version: 1.0.0
 tags: [post-exploitation, opsec, linux, logs, forensics]

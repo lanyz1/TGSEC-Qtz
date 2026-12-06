@@ -1,5 +1,6 @@
 ---
 name: x-ui-panel-takeover
+aliases: ["面板后台怎么接管", "面板secret泄露怎么办", "拿数据库伪造会话", "面板后台进不去"]
 description: 3x-ui/x-ui 面板接管：DB secret 泄露后伪造 session cookie。
 version: 1.0.0
 author: TGSEC

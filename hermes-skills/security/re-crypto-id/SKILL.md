@@ -1,5 +1,6 @@
 ---
 name: re-crypto-id
+aliases: ["这是什么加密算法", "一堆常量表认不出", "看着像自己魔改的加密", "XOR还是AES分不清"]
 description: >
   加密算法识别：常量表指纹、自定义加密模式。
   触发词：加密识别、AES、XOR、算法指纹、custom encryption

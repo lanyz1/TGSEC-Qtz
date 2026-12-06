@@ -1,5 +1,6 @@
 ---
 name: cdn-origin-trace
+aliases: ["想直连源站绕开WAF", "CDN上打不动找真实IP", "dig出来全是Anycast段"]
 description: >-
   手上只有 CDN IP、在边缘上怎么打都是同一套 WAF 规则时的溯源工序。触发：响应头带 cf-ray /
   x-amz-cf-id / aliyungf / eo-cache、dig 全是 Anycast 段、要「直连源站绕 WAF」、CDN 上打不动。

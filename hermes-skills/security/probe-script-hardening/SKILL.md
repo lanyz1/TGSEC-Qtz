@@ -1,5 +1,6 @@
 ---
 name: probe-script-hardening
+aliases: ["扫描脚本老是误判", "探测脚本判定不准", "脚本写出来结果全错", "判断存活为什么老出问题"]
 description: "Use when 写网络探测/监控/扫描脚本：二十一处代码级陷阱让判定错一半。"
 version: 1.0.0
 tags: [recon, probe, scripting, false-positive, false-negative, tls, dns, port-state]

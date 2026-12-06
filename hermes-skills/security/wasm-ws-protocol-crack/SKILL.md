@@ -1,5 +1,6 @@
 ---
 name: wasm-ws-protocol-crack
+aliases: ["二进制WS协议怎么逆", "hxws棋牌协议破了没", "博彩那个协议走wasm"]
 description: 逆向 wasm C 库 WS 二进制协议并绕过认证。触发 wasm/hxws 棋牌博彩。
 version: 1.0.0
 license: MIT

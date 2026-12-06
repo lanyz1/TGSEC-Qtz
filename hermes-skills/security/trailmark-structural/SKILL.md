@@ -1,5 +1,6 @@
 ---
 name: trailmark-structural
+aliases: ["热点函数都列出来", "把项目结构全量跑一遍", "权限边界在哪能看到", "哪些函数最危险"]
 description: >-
  测绘引擎·Runs full Trailmark structural analysis by building a graph, running
  `preanalysis()`, and reporting hotspots, taint, blast radius, privilege boundaries,

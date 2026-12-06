@@ -1,5 +1,6 @@
 ---
 name: jwt-attacks
+aliases: ["kid能不能注SQL", "jku头指向我服务器", "alg改成none还能过吗", "弱密钥字典跑一下"]
 description: "JWT 攻击家族: alg混淆/弱密钥/kid-jku注入/IDP令牌签名缺验。触发: jwt, jose, jwt none, 令牌伪造。"
 tags: [active_session]
 ---

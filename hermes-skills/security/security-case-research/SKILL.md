@@ -1,5 +1,6 @@
 ---
 name: security-case-research
+aliases: ["全网找writeup", "搜渗透案例文章", "Google新闻抓安全案例"]
 description: "挖掘全网渗透案例时使用: writeup数据库 + Google News RSS + 反爬绕过方法论。"
 ---
 

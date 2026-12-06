@@ -1,5 +1,6 @@
 ---
 name: c2-infrastructure
+aliases: ["回连IP老被封怎么办", "要过CDN和流量审计", "得留一条备用通道", "大厂域名白名单怎么走"]
 description: >-
   要长期控制、要被审计也不掉线时用。触发：需要过 CDN/WAF 与流量审计、需要备用通道、要藏掉真实回连 IP、
   目标环境只放行大厂域名（`*.microsoft.com` / `*.githubusercontent.com` / 对象存储 / SaaS API）、

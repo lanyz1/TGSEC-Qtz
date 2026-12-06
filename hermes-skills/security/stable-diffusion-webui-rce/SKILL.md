@@ -1,5 +1,6 @@
 ---
 name: stable-diffusion-webui-rce
+aliases: ["7860是AI画图吗", "SDWebUI能命令执行", "gradio站点怎么打"]
 description: "Use when targeting SD WebUI, Gradio AI art, 7860."
 ---
 

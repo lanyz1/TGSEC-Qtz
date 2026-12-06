@@ -1,5 +1,6 @@
 ---
 name: webshell-deploy
+aliases: ["上传点写个马上去", "日志注入拿shell", "put上传能不能落地", "马传上去怎么连"]
 description: Webshell 部署与利用方法论。当漏洞利用需要上传/写入 webshell 到目标服务器时使用。覆盖 JSP/PHP/ASPX webshell 生成、HTTP PUT 上传（含绕过技巧）、文件上传表单、日志注入+LFI…
 metadata:
   tags: "webshell,upload,jsp,php,aspx,put,文件上传,shell,部署,rce"

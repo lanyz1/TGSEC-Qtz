@@ -1,5 +1,6 @@
 ---
 name: pc28-odds-ws-intel
+aliases: ["pc28赔率能不能套", "soketi频道能偷听", "博彩盘实时开奖能抓吗", "开奖websocket没鉴权"]
 description: "PC28/PC20 博彩盘: 赔率数学套利分析 + soketi/Reverb 公共频道 IDOR 实时数据窃听。"
 version: 1.0.0
 

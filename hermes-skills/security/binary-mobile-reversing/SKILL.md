@@ -1,5 +1,6 @@
 ---
 name: binary-mobile-reversing
+aliases: ["APK反编译出来一堆smali", "Flutter抓包抓不到", "证书固定怎么绕过", "固件拉下来怎么拆"]
 description: >-
   APK/EXE/二进制:UniApp/DCloud/Flutter逆向,证书固定绕过,导出组件,内存破坏exploit链,IoT固件。Use when reversing APK/EXE, UniApp/Flutter, native .so, or memory-corruption exploits.
 metadata:

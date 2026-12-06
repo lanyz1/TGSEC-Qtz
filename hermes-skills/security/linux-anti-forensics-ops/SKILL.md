@@ -1,5 +1,6 @@
 ---
 name: linux-anti-forensics-ops
+aliases: ["把登录记录清掉", "history和系统日志抹了", "搞完怎么擦干净屁股"]
 description: "Use when clearing traces on a rooted Linux host."
 version: 1.0.0
 tags: [post-exploitation, anti-forensics, linux, log-scrub, persistence]

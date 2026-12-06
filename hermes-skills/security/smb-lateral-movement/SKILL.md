@@ -1,5 +1,6 @@
 ---
 name: smb-lateral-movement
+aliases: ["抓到哈希怎么横向", "内网扩散用什么工具", "远程执行命令怎么批量打", "撞开一批机器怎么进去"]
 description: >-
  SMB/WMI/RDP 横向移动实战：CrackMapExec 批量碰撞、Impacket SMBExec/WMIExec/PSExec、
  Pass-the-Hash 横向、远程服务创建。用户提到横向移动/CrackMapExec/SMB/内网扩散 时使用。

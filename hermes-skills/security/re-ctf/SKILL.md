@@ -1,5 +1,6 @@
 ---
 name: re-ctf
+aliases: ["这题逆向怎么入手", "比赛题目怎么找flag", "babyre卡住了", "让脚本自动跑出flag"]
 type: gateway
 description: >
   CTF 实践网关。编排：题型识别 → 简单题直接 [[re-binary-core]] →

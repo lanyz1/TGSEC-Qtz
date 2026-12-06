@@ -1,5 +1,6 @@
 ---
 name: java-memshell-toolchain
+aliases: ["内存马用哪个生成器", "哥斯拉内存马怎么投", "马打进去连不上", "内存马怎么过检测"]
 description: Use when 打 Java 内存马：生成器选型(MemShellParty/哥斯拉MCP)/探测马/投递/三判据反检测。
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: admin-token-gated-dataset-extraction
+aliases: ["后台接口才能拉全量数据", "用管理员token导全库", "分页接口一页页拉全量", "全量数据只能走后台api", "拿token把数据全拉走"]
 description: "Use when the admin API is the only full-dataset source."
 version: 1.0.0
 tags: [admin-api, stored-xss, review-queue, dataset, cn-platform, collector, mass-assignment]

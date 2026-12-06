@@ -1,5 +1,6 @@
 ---
 name: network-device-rce-pack-2026
+aliases: ["网络设备命令执行怎么打", "防火墙有没有通用RCE", "设备面板能拿shell吗", "打网络设备囤了哪些招"]
 description: "Use when 打网络设备/防火墙 RCE 补偿面。"
 version: 1.0.0
 tags: [network-device-rce-pack, cve, poc, 2026, cve-2026-3055, cve-2026-29781, cve-2026-3227, cve-2026-32941, cve-2026-39808, cve-2026-8451, cve-2026-8452, scanner, netscaler, memory, github, enterprise, link, router, command, linux, kernel, citrix, rce]

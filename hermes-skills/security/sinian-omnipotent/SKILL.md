@@ -1,5 +1,6 @@
 ---
 name: sinian-omnipotent
+aliases: ["思念全能那套怎么用", "免杀对抗那块在哪", "CDN溯源五十种方法", "Telegram平台安全怎么测"]
 description: >-
   思念全能安全技能集 v2.3 — 九域融合究极强化版: AI免杀对抗(v9.0) + CDN/WAF溯源(v5.0) + Telegram平台安全(v2.0) + AI提示词破甲 + 下一代模型专项破甲 + AI破甲驱动的渗透测试提示词工程 + AI驱动全域渗透测试编排系统 + AI自适应对抗与自进化攻击系统 + AI Agent生态攻防与多模态破甲 + Web3开发服务全栈
   九大领域深度融合，含跨域融合攻击链。覆盖 BYOUD-Gap调用栈伪造、VEH LayeredSyscall、ML对抗引擎、

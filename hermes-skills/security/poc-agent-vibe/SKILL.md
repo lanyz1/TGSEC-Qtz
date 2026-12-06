@@ -1,5 +1,6 @@
 ---
 name: poc-agent-vibe
+aliases: ["按指纹验漏洞", "已知漏洞快速验证", "poc一键打一下", "照着指纹出验证清单"]
 description: POC Agent — 基于指纹的已知漏洞验证
 ---
 

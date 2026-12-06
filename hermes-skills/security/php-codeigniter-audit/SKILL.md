@@ -1,5 +1,6 @@
 ---
 name: php-codeigniter-audit
+aliases: ["CI框架审计从哪下手", "CI的Cookie加密配置对吗", "CI路由能不能绕过校验"]
 description: CodeIgniter 框架特效安全审计工具。针对 CodeIgniter 的 CSRF、XSS 输出过滤、数据库查询构造、路由与验证器配置、会话 Cookie 安全等机制进行白盒静态审计，并映射到通用漏洞类型体系（CSRF/AUTH/XSS/SQL/CFG/SESS 等）。
 ---
 

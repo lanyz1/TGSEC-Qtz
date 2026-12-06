@@ -1,5 +1,6 @@
 ---
 name: flutter-reverse
+aliases: ["blutter反编译so文件", "arm32的包跑不了工具", "libapp.so逆向脚本", "脱壳后看Dart符号"]
 description: "Flutter/Blutter 逆向 libapp.so, 含 arm32 支持补丁。"
 ---
 

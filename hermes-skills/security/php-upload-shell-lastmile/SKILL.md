@@ -1,5 +1,6 @@
 ---
 name: php-upload-shell-lastmile
+aliases: ["传上去了php被拦", "马传上去不解析", "上传成功但访问是源码", "改后缀绕过上传"]
 description: Use when upload works but .php is blocked.
 ---
 

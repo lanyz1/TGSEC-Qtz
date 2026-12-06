@@ -1,5 +1,6 @@
 ﻿---
 name: order-state-machine
+aliases: ["订单状态能不能跳过审核", "提交审核的接口能不能回退", "已完成的单子还能再调一次吗", "改支付状态能不能变已付", "下一步按钮背后能伪造状态吗"]
 description: >-
   订单 / 审批 / 工单 / 开户 / 提现流程的状态机工序卡。触发：请求里出现 step / status / state /
   audit_status / pay_status / ship_status / node / phase / action=next；前端有「下一步/提交审核/确认收货」

@@ -1,5 +1,6 @@
 ---
 name: active-directory-certificate-services
+aliases: ["证书模板配错能提权", "ESC1具体怎么打", "域里那台证书服务器", "申请张证书就拿域管"]
 description: >-
   AD Certificate Services attack playbook. Use when targeting misconfigured AD CS for privilege escalation via ESC1-ESC13 template abuse, NTLM relay to enrollment, CA officer abuse, and certificate-based persistence.
 ---

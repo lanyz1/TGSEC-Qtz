@@ -1,5 +1,6 @@
 ---
 name: whitelabel-credential-ladder
+aliases: ["后台只让白名单IP进", "IP限制怎么绕登录", "管理口进不去换身份", "一步步提权进后台"]
 description: "Use when a CN white-label admin gate is IP-allowlisted."
 version: 1.0.0
 license: MIT

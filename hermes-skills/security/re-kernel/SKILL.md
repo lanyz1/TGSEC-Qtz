@@ -1,5 +1,6 @@
 ---
 name: re-kernel
+aliases: ["驱动的sys文件怎么分析", "内核模块怎么逆", "rootkit藏在核心里怎么找", "内核驱动怎么调试"]
 description: >
   内核逆向（跨平台）：Windows 驱动（.sys/IRP/SSDT）、Linux 内核模块（.ko/ET_REL/LKM/rootkit）、
   macOS KEXT 与 System Extension/DriverKit、Android GKI/vendor module、seL4（capability 系统）、

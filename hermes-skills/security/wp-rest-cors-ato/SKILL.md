@@ -1,5 +1,6 @@
 ---
 name: wp-rest-cors-ato
+aliases: ["wprest跨域反射能接管账号吗", "改密码处host注入能打吗", "wp密码重置被劫持", "wp跨域带凭证能劫持吗"]
 description: >-
   WordPress REST API CORS 错误配置 → 账户接管链。WP 核心默认反射任意 Origin +
   Credentials，结合密码重置 X-Forwarded-Host 注入可形成完整 ATO。目标出现

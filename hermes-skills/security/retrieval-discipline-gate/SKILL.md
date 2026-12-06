@@ -1,5 +1,6 @@
 ---
 name: retrieval-discipline-gate
+aliases: ["卡住了先翻技能库", "换方向前先搜一下", "别硬刚先查手册", "有没有现成的卡能用"]
 description: Use when 换攻击面或卡住：先检索技能库再动手。
 version: 1.0.0
 tags: [discipline, retrieval, attribution, pentest]

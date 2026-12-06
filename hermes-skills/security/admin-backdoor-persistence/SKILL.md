@@ -1,5 +1,6 @@
 ---
 name: admin-backdoor-persistence
+aliases: ["后台留个后门", "改完密码不留痕迹", "JWT无状态后门怎么留", "后台塞个伪装账号"]
 description: "管理后台持久化后门: 改密码无痕+JWT无状态+账号伪装+恢复原状。触发: 后门, 持久化, 改密码, 留后门。"
 ---
 

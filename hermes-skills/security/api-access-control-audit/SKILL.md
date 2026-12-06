@@ -1,5 +1,6 @@
 ---
 name: api-access-control-audit
+aliases: ["接口越权怎么测", "换个id能看别人订单", "改个参数就看到别人数据", "同租户数据串一起了"]
 description: "Use when auditing an API for broken authz/binding — per-sibling-verb gaps, tenant-shared stores."
 version: 1.0.0
 tags: [pentest, api, authorization, idor, broken-auth, fastapi, swagger]

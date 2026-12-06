@@ -1,5 +1,6 @@
 ---
 name: cn-platform-risk-control-survival
+aliases: ["批量登录就封号", "客服解封后又封了", "token老是失效", "怎么保号继续跑"]
 description: "Use when 批量登录/客服解封后账号被封或token失效。保号、控速、再起。"
 version: 0.1.0
 tags: [risk-control, 风控, account-pool, token-invalidation, cn-platform, harvest-ops, session-survival]

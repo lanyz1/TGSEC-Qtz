@@ -1,5 +1,6 @@
 ---
 name: admin-export-template-sqli
+aliases: ["导出模板那个点能注吗", "导入excel那里有注入", "模板导出能不能读文件", "导出模板写个马进去"]
 description: "导出模板注入(读+任意写)时使用。触发: sysExportTemplate, importExcel。"
 version: 1.0.0
 license: MIT

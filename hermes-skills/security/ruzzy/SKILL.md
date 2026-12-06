@@ -1,5 +1,6 @@
 ---
 name: ruzzy
+aliases: ["Ruby代码怎么fuzz", "Ruby扩展模糊测试", "拿ruzzy跑一段Ruby", "Ruby里怎么找崩溃"]
 description: >-
  测绘引擎·Ruzzy is a coverage-guided Ruby fuzzer by Trail of Bits. Use for fuzzing pure Ruby
  code and Ruby C extensions. --- # Ruzzy Ruzzy is a coverage-guided fuzzer for Ruby built

@@ -1,5 +1,6 @@
 ---
 name: re-drm
+aliases: ["视频的DRM怎么扒", "Widevine解密器怎么还原", "许可证流程走一遍看看"]
 description: >
   DRM 分析：PlayReady/Widevine 实现、许可证流程、解密器还原。
   触发词：DRM、PlayReady、Widevine、许可证、内容保护

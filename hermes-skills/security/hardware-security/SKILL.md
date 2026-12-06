@@ -1,5 +1,6 @@
 ---
 name: hardware-security
+aliases: ["拆开看看UART口", "jtag能不能连上", "flash拆下来dump一遍", "拿到bin之后怎么弄"]
 description: >-
   嵌入式硬件接口路由卡。触发：UART、JTAG、SPI flash、debug pad、
   安全启动、硬件 dump。拿到 .bin 后主链仍走 firmware-pentest。

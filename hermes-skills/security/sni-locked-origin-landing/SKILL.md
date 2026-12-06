@@ -1,5 +1,6 @@
 ---
 name: sni-locked-origin-landing
+aliases: ["直接访问IPTLS就报错", "源站不认IP只认域名", "用域名才连得上源站"]
 description: Use when origin TLS rejects IP as SNI. Land on hostname.
 ---
 

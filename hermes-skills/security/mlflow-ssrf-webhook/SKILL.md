@@ -1,5 +1,6 @@
 ---
 name: mlflow-ssrf-webhook
+aliases: ["MLflowwebhook能读内网", "mlflow5000端口未授权", "webhook测试跟302读内网", "从MLflow读云元数据"]
 description: >-
  授权目标上 MLflow Tracking Server webhook SSRF（CVE-2026-64849）：未认证
  /webhooks/{id}/test 跟随 302 可全回读内网/云元数据。用户提到 MLflow、Tracking

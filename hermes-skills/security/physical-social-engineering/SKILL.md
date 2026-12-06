@@ -1,5 +1,6 @@
 ---
 name: physical-social-engineering
+aliases: ["能混进大楼吗", "冒充运维进机房", "前台能不能忽悠进去", "工牌混进去试试"]
 description: 🏢 物理渗透与社会工程 (Physical Social Engineering)
 ---
 

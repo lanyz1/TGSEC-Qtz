@@ -1,5 +1,6 @@
 ---
 name: ctf-benchmark-runner
+aliases: ["跑分脚本怎么起", "TSec跑分连不上", "提交flag后要close吗", "VPN预检过不去"]
 description: "跑分评测编排: VPN预检→启容器→提交flag→close。触发: 跑分, TSec, benchmark。"
 ---
 

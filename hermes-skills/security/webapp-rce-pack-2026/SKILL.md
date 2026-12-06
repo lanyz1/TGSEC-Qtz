@@ -1,5 +1,6 @@
 ---
 name: webapp-rce-pack-2026
+aliases: ["未登录能不能直接执行命令", "web应用RCE从哪找", "前台打点到shell", "未授权RCE有payload吗"]
 description: "Use when 打 Web 应用未认证 RCE。"
 version: 1.0.0
 tags: [webapp-rce-pack, cve, poc, 2026, cve-2026-35616, cve-2026-44578, cve-2026-27579, cve-2026-82090, cve-2025-61757, cve-2026-32746, cve-2025-12916, cve-2026-0300, cve-2026-1731, cve-2026-1999, cve-2026-20643, cve-2026-20841, cve-2026-21385, cve-2026-21508, cve-2026-22200, cve-2026-23416, cve-2026-23489, cve-2026-23744, cve-2026-23870, cve-2026-24061, cve-2026-25643, cve-2026-25769, cve-2026-26118, cve-2026-26128, cve-2026-27607, cve-2026-27831, cve-2026-27912-resetnightmare, cve-2026-2796, cve-2026-29000, cve-2026-29909, cve-2026-30368, cve-2026-33725, cve-2026-34159, cve-2026-34621, cve-2026-35273, cve-2026-39875, cve-2026-40003, cve-2026-40175, cve-2026-45185, cve-2026-49881-tlpe, cve-2026-53264, cve-2026-53359-januscape, cve-2026-5865, cve-2026-62911, cve-2026-7669, cve-2026-80428-edb-52682, cve-2026-89011, cve-2026-93962, cve-2026-94003, cve-2026-94109, forticlient, ems, vulnerability, nextjs, cors, misconfiguration, leading, xss, click, day, oracle, identity, manager, telnetd, linemode, slc, osm, rce, blind, jwde, webkit, navigationapi, sop, unclear, whether, this]

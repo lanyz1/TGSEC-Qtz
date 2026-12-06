@@ -1,5 +1,6 @@
 ---
 name: business-logic-misc
+aliases: ["积分能刷成负数吗", "接口频控能不能绕", "邀请码自己刷奖励", "试用能无限续吗"]
 description: >-
   积分 / 频控 / 邀请 / 试用四类非资金权益的工序卡。触发：接口出现 points / score / integral / credits /
   balance / exp / level；或同一动作有「每日 N 次 / 每分钟 N 次」限制；或页面有邀请码、邀请链接、

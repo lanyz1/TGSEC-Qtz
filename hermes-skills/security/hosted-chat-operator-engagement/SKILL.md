@@ -1,5 +1,6 @@
 ---
 name: hosted-chat-operator-engagement
+aliases: ["只有在线客服能说话", "客服窗口怎么打", "跟客服聊能套出啥", "网页客服是不是真人"]
 description: "Use when the only live channel is an embedded 客服 widget."
 version: 0.1.0
 tags: [pentest, support-chat, michat, xianshangkefu, cdp, playwright, social-engineering, cn-platform]

@@ -1,5 +1,6 @@
 ---
 name: gateway-authfilter-whitelist-oracle
+aliases: ["网关401那句话怎么绕", "网关白名单怎么试出来", "所有接口都返401有戏吗"]
 description: Use when 打网关AuthFilter(401统一句)过闸绕白名单时。
 ---
 

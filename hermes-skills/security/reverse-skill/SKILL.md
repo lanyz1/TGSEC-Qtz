@@ -1,5 +1,6 @@
 ---
 name: reverse-skill
+aliases: ["APK逆向从哪开始", "JS混淆怎么还原", "二进制任务怎么分工", "逆向一个样本先看啥"]
 description: "Use for APK/IPA/JS/binary reverse task routing."
 version: 1.1.0
 ---

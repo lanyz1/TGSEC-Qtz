@@ -1,5 +1,6 @@
 ---
 name: case-target-confirmation
+aliases: ["多目标案卷接着打哪个", "复工前先确认打哪台", "这案子现在盯哪个目标", "案卷目标对一下再开工"]
 description: "Use when resuming a multi-target case directory."
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: recon-sector
+aliases: ["按行业批量找目标", "同行公司一起测", "行业库批量扩域名", "这个行业还有哪些站"]
 description: Parameterized sector recon using sector database.
 version: 2.0.0
 revision_date: 2026-07-25

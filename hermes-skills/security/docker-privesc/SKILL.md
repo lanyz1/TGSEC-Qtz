@@ -1,5 +1,6 @@
 ---
 name: docker-privesc
+aliases: ["容器里提到宿主机root", "从容器逃出去", "docker里怎么提权", "在容器里想拿宿主"]
 description: Escape Docker containers to host root via 5 techniques.
 version: 1.1.0
 revision_date: 2026-07-25

@@ -1,5 +1,6 @@
 ---
 name: bucket-content-artifact-mining
+aliases: ["OSS桶里东西全捞", "S3可读怎么批量下", "存储桶内容扒下来", "桶里翻了有啥"]
 description: "Use when a readable S3/OSS bucket must be mined."
 version: 1.0.0
 tags: [pentest, s3, oss, minio, bucket, ocr, artifacts]

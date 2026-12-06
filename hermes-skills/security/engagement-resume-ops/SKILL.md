@@ -1,5 +1,6 @@
 ---
 name: engagement-resume-ops
+aliases: ["案子文件接着往下跑", "把以前那个案子捞回来", "按案卷恢复现场", "接着任务继续推"]
 description: "Use when resuming a case file or answering 进度/继续任务."
 version: 0.1.0
 tags: [resume, status-report, case-file, handoff, progress, artifact-identity]

@@ -1,5 +1,6 @@
 ---
 name: payment-integrity
+aliases: ["改金额能不能过", "一分钱把单下下来", "退款金额改大点", "下单价格改成零"]
 description: >-
   下单/支付/退款/充值流程的金额与账本完整性工序卡。触发：请求里出现 amount / price / total / fee /
   currency / quantity / fx_rate，且有 prepay / pay / refund / notify 端点；或后台配置页出现

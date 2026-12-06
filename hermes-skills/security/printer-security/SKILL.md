@@ -1,5 +1,6 @@
 ---
 name: printer-security
+aliases: ["打印机能不能被打进去", "PJL注入怎么打", "打印机里存了什么文件"]
 description: "Printer security testing — PJL command injection, PostScript exploitation, network printer discovery, fax interception. Trigger: printer, ipp, pjl, postscript, printer exploit."
 ---
 

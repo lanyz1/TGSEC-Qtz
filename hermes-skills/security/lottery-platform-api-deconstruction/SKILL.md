@@ -1,5 +1,6 @@
 ---
 name: lottery-platform-api-deconstruction
+aliases: ["彩票站开奖接口怎么扒", "博彩接口签名怎么还原", "开奖数据从哪个接口拿", "盘口下注接口怎么复刻"]
 description: >-
   测绘引擎·Reverse-engineer Chinese lottery/gambling platform APIs for card data, draw
   results, and betting endpoints. Covers getPreNumber, DOM card data, timing analysis, and

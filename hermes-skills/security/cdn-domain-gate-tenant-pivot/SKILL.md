@@ -1,5 +1,6 @@
 ---
 name: cdn-domain-gate-tenant-pivot
+aliases: ["所有路径都跳域名提示页", "边缘节点全跳一个页面", "每页都返回域名页", "换个域名能不能绕过去"]
 description: Use when a CDN edge gates every path with a domain page.
 version: 1.0.0
 license: MIT

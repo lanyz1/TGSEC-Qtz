@@ -1,5 +1,6 @@
 ---
 name: local-voice-ai-assistant
+aliases: ["语音识别合成全放本机", "不调云接口的语音助手", "本地全流程语音助手", "整套语音流程自己跑"]
 description: >-
   测绘引擎·Build a fully-local voice AI assistant on Windows.
 owned: true

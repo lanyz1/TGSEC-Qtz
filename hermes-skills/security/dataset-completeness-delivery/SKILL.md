@@ -1,5 +1,6 @@
 ---
 name: dataset-completeness-delivery
+aliases: ["怎么证明拖全了", "还差多少没拿到", "缺口怎么写在报告里", "两边交集怎么算"]
 description: "Use when reporting a dump as complete. 全量口径/缺口/交集自证。"
 version: 1.0.0
 tags: [全量, 完整性, 拖库, 缺口, 交集, 显著性, 交付口径, 自证]

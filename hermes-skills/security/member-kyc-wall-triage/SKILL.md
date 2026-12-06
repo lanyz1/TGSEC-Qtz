@@ -1,5 +1,6 @@
 ---
 name: member-kyc-wall-triage
+aliases: ["实名认证弹窗挡住数据", "会员站卡在实名那步", "不做实名能看数据吗", "认证墙怎么绕过去"]
 description: "Use when a member app's KYC wall blocks data."
 version: 1.0.0
 tags: [member-api, kyc, is_auth, idor, fund-scam, weak-password]

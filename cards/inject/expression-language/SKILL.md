@@ -1,5 +1,6 @@
 ---
 name: expression-language
+aliases: ["参数里${}能执行吗", "OGNL报错怎么利用", "报错带spel异常怎么打"]
 description: >-
   输入被拼进 Java 表达式解析器时用这张。触发：`${...}` / `#{...}` / `%{...}` / `*{...}` 出现在参数或
   Header、Struts2 的 `%{}`、Spring 的 `@Value`/`parseExpression`、若依 `params[dataScope]`、

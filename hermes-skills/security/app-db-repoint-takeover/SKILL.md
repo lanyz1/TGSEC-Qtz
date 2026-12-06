@@ -1,5 +1,6 @@
 ---
 name: app-db-repoint-takeover
+aliases: ["安装向导还能重新装", "把库地址改成我自己的", "改配置让它连我机器", "重装完伪造超管进后台"]
 description: "Use when 应用库配置可改/有安装向导. 连我库→伪造超管进后台。"
 version: 1.0.0
 license: MIT

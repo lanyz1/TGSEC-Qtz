@@ -1,5 +1,6 @@
 ---
 name: windows-kernel-rce-pack-2026
+aliases: ["驱动漏洞提到system", "内核洞打提权怎么搞", "打了补丁还剩哪个内核洞", "从普通用户提到system权限"]
 description: "Use when 打 Windows 内核/驱动提权与 RCE。"
 version: 1.0.0
 tags: [windows-kernel-rce-pack, cve, poc, 2026, cve-2026-0006, cve-2026-19632, cve-2026-21510, cve-2026-56197, cve-2026-20805, cve-2026-31717, cve-2026-70376, cve-2026-83991, cve-2026-93993, cve-2025-0411, cve-2026-0827, cve-2026-20687, cve-2026-23398, cve-2026-2636, cve-2026-33824, cve-2026-3609, cve-2026-46333, cve-2026-94106, heap, buffer, overflow, wordpress, translatepress, windows, shell, security, admin, center, ksmbd, dhnc, durable, github, enterprise, the, file, said, analysis, zip, motw, applejpegdriver, startdecoder, timeout, lab, icmp, ip_no_pmtu_disc, clfs.sys, unrecoverable, state, epsilonpointikev2.cpp, credshunter, linux, kernel]

@@ -1,5 +1,6 @@
 ---
 name: cors-misconfiguration
+aliases: ["acao头回显我域名", "这接口跨域配置对吗", "能不能跨域拿用户数据", "响应头里acao怎么看"]
 description: "CORS 跨域配置错误检测与利用。当目标 API 返回 Access-Control-Allow-Origin 响应头、需要跨域访问敏感数据、或发现 Origin 头被反射回响应中时使用。可导致用户敏感数据窃取"
 metadata:
   tags: "cors,cross-origin,跨域,access-control,origin,credentials,preflight"

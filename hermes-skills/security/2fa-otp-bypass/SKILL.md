@@ -1,5 +1,6 @@
 ---
 name: 2fa-otp-bypass
+aliases: ["六位验证码能撞吗", "OTP没限速怎么爆", "跳过2FA直接进后台", "TOTP密钥泄露了"]
 description: "2FA/MFA/OTP绕过时使用。触发: 2FA绕过, OTP爆破, MFA bypass, TOTP, 双因素认证。"
 version: 1.0.0
 license: MIT

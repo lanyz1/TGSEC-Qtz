@@ -1,5 +1,6 @@
 ---
 name: signature-gate-bypass
+aliases: ["客户端签名能不能绕", "签名校验是硬编码的盐", "把校验条件置空就过了"]
 description: 打客户端签名闸门：硬编码盐、条件校验置空、密钥复用。
 version: 1.0.0
 author: TGSEC

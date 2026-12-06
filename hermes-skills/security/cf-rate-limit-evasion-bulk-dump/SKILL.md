@@ -1,5 +1,6 @@
 ---
 name: cf-rate-limit-evasion-bulk-dump
+aliases: ["CF一直403空body怎么拖库", "换代理池慢速跑IDOR", "被CF限速了怎么批量拉数据", "轮换IP慢速把数据拖下来"]
 description: "CF铁墙下批量IDOR拖库: 403空body=风控, 免费SOCK5池轮换+慢速+新会话可绕."
 version: 1.0.0
 license: MIT

@@ -1,5 +1,6 @@
 ---
 name: arbitrary-write-to-rce
+aliases: ["有任意写怎么打成命令执行", "改GOT表能不能拿shell", "任意地址写下一步怎么打"]
 description: >-
   能往服务器上写文件（路径可定）时用。触发：接口收 `path`/`filename`/`dir`/`out`/`dest`/`log`/`cache` 并落盘
   （导出、备份、日志、解压 `-d`、heapdump、pprof、profile）；已能上传但不确定落在哪；报错出现

@@ -1,5 +1,6 @@
 ---
 name: chinese-scam-im-platform-attack
+aliases: ["诈骗IM那套Flutter怎么逆", "杀猪盘App接口能抓吗", "Flutter包打不进咋办", "诈骗平台后台想进去"]
 description: Use when attacking Chinese scam IM/Flutter platforms.
 ---
 

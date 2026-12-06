@@ -1,5 +1,6 @@
 ---
 name: cache-poisoning
+aliases: ["缓存键到底怎么测", "响应带Age头是有缓存吗", "html被缓存了怎么投毒", "换个头内容变但还HIT"]
 description: >-
   CDN/反代缓存层工序卡。触发：响应带 `X-Cache`/`CF-Cache-Status`/`Age`/`X-Served-By`/`X-Varnish`，
   而 HTML（不是静态资源）也带 `Cache-Control: public` / `max-age`；某些请求头一改响应内容就变，

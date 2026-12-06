@@ -1,5 +1,6 @@
 ---
 name: php-fpm-shell-deployment
+aliases: ["马传上去一会就没了", "FPM站马怎么落地", "webshell间歇性502", "马被清了怎么重新放", "传的马老是不稳定"]
 description: Use when 在 PHP-FPM 站点落地马或马间歇性失效。
 version: 1.0.0
 author: 测绘引擎

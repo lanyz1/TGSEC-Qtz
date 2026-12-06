@@ -1,5 +1,6 @@
 ---
 name: mcp-builder
+aliases: ["给模型接个工具服务", "写个工具服务让大模型调", "模型调外部接口怎么封装", "MCP服务端怎么起"]
 description: >-
  测绘引擎·Guide for creating high-quality MCP (Model Context Protocol) servers that enable
  LLMs to interact with external services through well-designed tools. Use when building

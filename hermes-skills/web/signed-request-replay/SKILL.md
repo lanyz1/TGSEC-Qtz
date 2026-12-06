@@ -1,5 +1,6 @@
 ---
 name: signed-request-replay
+aliases: ["浏览器能调脚本就403", "接口重放能不能过", "同样的包curl就不行"]
 description: "Use when a site 403s/301s API calls but works in-browser."
 version: 1.0.0
 tags: [waf, cdn, anti-bot, request-signing, browser, replay]

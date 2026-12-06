@@ -1,5 +1,6 @@
 ---
 name: member-tree-snowball-ops
+aliases: ["多线程跑着跑着停了", "滚雪球跑一会儿就卡住", "任务断了怎么续上", "节点重复太多跑不动"]
 description: "Use when multi-worker member tree snowball stalls."
 version: 1.0.0
 tags: [member-api, phonebook, password-reuse, densify, crawl, kyc, campaign-ops, delivery]

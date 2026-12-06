@@ -1,5 +1,6 @@
 ---
 name: openim-stack-attack
+aliases: ["目标跑的自建IM怎么进", "IM端口扫开一堆先打哪个", "IM服务默认口令试过没", "聊天服务有没有现成打点"]
 description: "Use when a target runs an OpenIM/IM chat stack."
 version: 1.0.0
 tags: [openim, im, chat, jwt, admin-api, phone-recovery, fund-scam]

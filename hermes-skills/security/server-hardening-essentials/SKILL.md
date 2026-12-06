@@ -1,5 +1,6 @@
 ---
 name: server-hardening-essentials
+aliases: ["生产机器怎么加固", "SSH还在用密码登", "fail2ban装了没封住", "服务器扫出一堆端口", "nginx开了gzip有没有事"]
 description: >-
   测绘引擎·加固 Linux 生产服务器（SSH 密钥+fail2ban+nginx gzip/ETag+端口探测）。
 owned: true

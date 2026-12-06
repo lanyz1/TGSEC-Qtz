@@ -9,7 +9,37 @@ Usage:
 import os, re, sys, json, sqlite3, math, argparse
 from pathlib import Path
 
-DB = os.environ.get("ARSENAL_DB", "/root/.hermes/arsenal/arsenal.db")
+HERE = os.path.dirname(os.path.abspath(__file__))
+DB = os.environ.get("ARSENAL_DB") or os.path.join(HERE, "arsenal.db")
+
+# 卡片口语别名（frontmatter 的 aliases）命中权重：name 是 110、desc 是 45，
+# 别名取 name 的 0.8 倍 = 88 —— 介于两者之间：口语整句命中别名时压得住泛卡，
+# 但不会盖过卡名本身。回滚只改这一个常量（或环境变量 SKILLFIND_ALIAS_W=0 直接关掉）。
+ALIAS_W = float(os.environ.get("SKILLFIND_ALIAS_W", "88"))
+# 别名命中口径：
+#   phrase（默认）整句别名被查询包含（或查询是别名前缀）才算命中 —— 口语整句才有用；
+#   bigram        任何一个查询词是别名的子串就算（实测把 A/core96 拖垮：别名里的
+#                 "怎么/去哪/有没有" 这类二字词命中 2733 张卡，泛卡全被顶上来）；
+#   off           完全不看别名列。
+ALIAS_MODE = os.environ.get("SKILLFIND_ALIAS_MODE", "phrase")
+# 整句命中权重：整句别名对上了就是"这张卡本来就是为这句话写的"，必须压得住泛卡用
+# 共享二字词堆出来的分。实测（别名 200 条抽样 / core96）：
+#   PW=88 → 别名 top1 28.5%（打不过泛卡）    PW=400 → 74.5%   PW=700 → 80.5%
+#   PW=1000 → 86.5% top1 / 93.0% top3；core96 全程 96/96 不动。
+# 2026-12-06 复核（同一 200 条抽样；A pass700 抽样、B 240 条全程零退化）：
+#   PW=1500 → 97.5/98.5   PW=2000 → 98.5/100.0   PW=3000 → 99.0/100.0 → 默认取 2000。
+# 风险面已实测：Set A 5466 条里只有 42 条(0.77%)查询含某张卡的整段别名，
+# 其中 41 条正是本卡（加分对），1 条是错卡。0 = 沿用 ALIAS_W。
+ALIAS_PW = float(os.environ.get("SKILLFIND_ALIAS_PW", "2000")) or ALIAS_W
+# deep 正文加分要不要把 frontmatter 里的 aliases 行算进去。默认 1=剔掉：
+# 别名走独立通道（skills.aliases + body_fts 尾巴），不再重复进正文字面计数
+# （实测不剔时 core96 TOP3 96/96 → 86/96）。
+ALIAS_STRIP = os.environ.get("SKILLFIND_ALIAS_STRIP_BODY", "1") == "1"
+ALIAS_LINE_RE = re.compile(r"(?m)^aliases:[^\n]*\n?")
+# 别名 token 通道两道闸（默认全关=老行为）：idf 门槛（口语高频词不许加息）
+# 与单项加分上限（设 1.0 即"命中一个词记一份 ALIAS_W"，别名里的稀有词涨不到 88×idf 顶掉正确卡）。
+ALIAS_IDF_MIN = float(os.environ.get("SKILLFIND_ALIAS_IDF_MIN", "0"))
+ALIAS_TOKEN_CAP = float(os.environ.get("SKILLFIND_ALIAS_TOKEN_CAP", "0"))
 
 PHASES = {
     "recon":   ["recon", "enum", "discovery", "osint", "subdomain", "cdn", "origin", "fingerprint", "port", "dir", "fuzz", "asset", "space", "fofa", "shodan", "censys", "证书", "测绘", "侦察", "指纹", "子域", "源站", "目录"],
@@ -94,7 +124,10 @@ def card_text(r):
         total += len(txt)
         if total >= 600000:
             break
-    return "\n".join(chunks)
+    text = "\n".join(chunks)
+    if ALIAS_STRIP and "aliases:" in text:
+        text = ALIAS_LINE_RE.sub("", text)
+    return text
 
 def main():
     ap = argparse.ArgumentParser()
@@ -111,8 +144,14 @@ def main():
     phase = args.phase.lower() or detect_phase(q)
     db = sqlite3.connect(DB)
     db.row_factory = sqlite3.Row
-    NARROW = "id,name,description,tags,category,catalog,status,legacy,path,body_path,use_count,headings"
-    rows = [dict(r) for r in db.execute(f"SELECT {NARROW} FROM skills")]
+    NARROW = ("id,name,description,tags,category,catalog,status,legacy,path,body_path,"
+              "use_count,headings,aliases")
+    try:
+        rows = [dict(r) for r in db.execute(f"SELECT {NARROW} FROM skills")]
+    except sqlite3.OperationalError:
+        # 老库还没有 aliases 列：退回不含别名的查询，别名通道自动关闭
+        NARROW = NARROW.replace(",aliases", "")
+        rows = [dict(r) for r in db.execute(f"SELECT {NARROW} FROM skills")]
     if args.enabled_only:
         rows = [r for r in rows if r["status"] == "enabled"]
     phase_terms = PHASES.get(phase, [])
@@ -149,10 +188,17 @@ def main():
             dfn = sum(1 for b in blob_map.values() if t in b)
         idf[t] = max(0.35, math.log((n_docs + 1) / (dfn + 1)) + 0.45)
     ql = q.lower()
+    ALIAS_PHRASES = {}
+    if ALIAS_MODE != "off":
+        for r in rows:
+            a = (r.get("aliases") or "").lower()
+            if a:
+                ALIAS_PHRASES[r["id"]] = [x for x in a.split() if x]
 
     def score_row(r, heads="", exc=""):
         name = (r["name"] or "").lower()
         desc = (r["description"] or "").lower()
+        alias = (r.get("aliases") or "").lower()
         tags = (r["tags"] or "").lower()
         heads = (heads or "").lower()
         exc = (exc or "").lower()
@@ -160,12 +206,23 @@ def main():
         hit = []
         if ql and ql in name:
             s += 300; hit.append("name")
+        if ALIAS_MODE in ("phrase", "both") and len(ql) >= 4:
+            n_al = 0
+            for a in ALIAS_PHRASES.get(r["id"], ()):
+                if len(a) >= 4 and (a in ql or ql in a):
+                    n_al += 1
+                    if n_al >= 2:
+                        break
+            if n_al:
+                s += ALIAS_PW * n_al; hit.append("alias")
         for t, w in terms:
             if not t:
                 continue
             wt = w * idf.get(t, 1.0)
             if t in name:
                 s += 110 * wt; hit.append("name")
+            if ALIAS_MODE in ("bigram", "both") and t in alias and idf.get(t, 1.0) >= ALIAS_IDF_MIN:
+                s += ALIAS_W * (min(wt, ALIAS_TOKEN_CAP) if ALIAS_TOKEN_CAP > 0 else wt); hit.append("alias")
             if t in desc:
                 s += 45 * wt; hit.append("desc")
             if t in tags:
@@ -265,7 +322,7 @@ def main():
     if q and os.environ.get("SKILL_FIND_NOLOG") != "1":
         try:
             import time as _t
-            with open(os.environ.get("ARSENAL_LOG", "/root/.hermes/arsenal/query.log"), "a", encoding="utf-8") as f:
+            with open(os.environ.get("ARSENAL_LOG") or os.path.join(HERE, "query.log"), "a", encoding="utf-8") as f:
                 f.write(json.dumps({"ts": _t.strftime("%Y-%m-%d %H:%M:%S"), "q": q,
                                     "phase": phase, "top": [x["name"] for x in out]},
                                    ensure_ascii=False) + "\n")

@@ -1,5 +1,6 @@
 ---
 name: ruoyi-vue-plus-admin-fullchain
+aliases: ["若依Plus后台往下打", "后台里翻到MinIO密钥", "若依后台找云AK", "后台配置里翻加密密钥", "源站裸端口从后台找"]
 description: "若依/RuoYi-Vue-Plus后台下潜链:密钥面·源站裸端口·MinIO·云AK。"
 version: 1.0.0
 license: MIT

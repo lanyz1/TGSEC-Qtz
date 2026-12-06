@@ -1,5 +1,6 @@
 ---
 name: insecure-source-code-management
+aliases: ["git源码泄露", "SVN目录能下载", "备份文件扫出来一堆", "env文件泄露了", "403目录里藏着东西"]
 description: >-
   Source control and artifact exposure (.git, .svn, .hg, backups, .env). Use when recon finds VCS paths, 403 on hidden dirs, or backup/config leaks during authorized testing.
 ---

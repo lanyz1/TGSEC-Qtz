@@ -1,5 +1,6 @@
 ---
 name: rust-review
+aliases: ["这段unsafe会不会出事", "crate有没有内存安全问题", "并发那块有没有坑", "这段FFI调用安全吗"]
 description: >-
  测绘引擎·Performs comprehensive Rust security review for safe/unsafe boundary issues, memory
  safety in unsafe blocks, concurrency hazards, panic-induced DoS, FFI safety, and async

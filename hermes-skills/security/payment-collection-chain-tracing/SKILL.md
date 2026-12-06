@@ -1,5 +1,6 @@
 ---
 name: payment-collection-chain-tracing
+aliases: ["这单钱最后进谁的户", "收银台二维码哪个商户号", "下单到收款链路怎么摊开", "平台收款走的哪家通道"]
 description: 'Use when 要摊开平台收款链: 下单→收银台→二维码→商户号。'
 ---
 

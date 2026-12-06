@@ -1,5 +1,6 @@
 ---
 name: payment-gate-ladder-probing
+aliases: ["提现接口一直报错", "出款失败怎么读报错码", "网关错误码一层层试", "出款被拒是卡在哪步"]
 description: "Use when a payout API refuses — read the error ladder."
 version: 1.0.0
 tags: [payment, payout, daifu, oracle, ssrf, whitelist]

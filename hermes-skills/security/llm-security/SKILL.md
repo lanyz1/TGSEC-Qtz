@@ -1,5 +1,6 @@
 ---
 name: llm-security
+aliases: ["AI客服能不能被套话", "Agent工具调用被滥用", "知识库cms接口没鉴权", "记忆投毒能持久吗", "客服机器人读别人资料"]
 description: >-
   LLM 应用与 AI Agent 安全测试：Prompt 注入、工具调用滥用、记忆持久化、
   未授权知识库 CMS（/cms/chunks、get_emails、suggested_prompts、RAG 投毒、PoisonedRAG、App Runner 客服）。

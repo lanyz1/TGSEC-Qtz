@@ -1,5 +1,6 @@
 ---
 name: js-spa-api-contract
+aliases: ["打开就是白屏", "全是js看不到接口", "把前端包还原成接口清单", "baseURL在哪找", "前端加密怎么破"]
 description: >-
   目标首页白屏、满屏 webpack/vite 产物、或能下到 sourcemap 时加载：把前端包还原成「路由表 + 接口清单 + 鉴权头 + 硬编码 key 与签名算法」。触发语：「白屏」「全是 JS」「webpack」「sourcemap」「接口在哪」「前端加密怎么破」「找到 baseURL」「后台是 SPA」。
   产出：契约表（方法 | 路径 | 参数名 | 鉴权头 | 实测状态码 | 证据文件），每条端点到过一次真后端。

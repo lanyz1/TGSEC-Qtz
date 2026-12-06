@@ -1,5 +1,6 @@
 ---
 name: spring-actuator-cloud-takeover
+aliases: ["堆转储里翻阿里云密钥", "芋道后台隐藏超管", "云助手执行命令拿shell", "未鉴权端点直接看配置"]
 description: >-
  授权目标上 Spring Boot 业务 JAR 暴露 /actuator（含 heapdump）时的杀伤链：
  探测端点 → Range/分桶下堆 → 抽阿里云AK/JDBC/Redis → GetCallerIdentity/RunCommand

@@ -1,5 +1,6 @@
 ---
 name: fulltable-channel-discovery
+aliases: ["只有查询接口怎么拿全表", "数组参数能不能绕过", "每页条数能改大吗", "翻页翻到后面数据变了", "分页拿不全数据"]
 description: Use when 只有条件查询/分页接口却要拿全表. 数组参数旁路+每页条数探测+活表漂移对账.
 ---
 

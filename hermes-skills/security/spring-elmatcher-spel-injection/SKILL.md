@@ -1,5 +1,6 @@
 ---
 name: spring-elmatcher-spel-injection
+aliases: ["表达式注入能执行命令", "安全框架版本有注入", "外部输入拼表达式"]
 description: "Use when Spring Security 5.7–7.1.2 且应用把外部输入绑到 RequestMatcher：ELRequestMatcher 走 StandardEvaluationContext → SpEL 注入到 RCE。"
 version: 1.0.0
 revision_date: 2026-11-24

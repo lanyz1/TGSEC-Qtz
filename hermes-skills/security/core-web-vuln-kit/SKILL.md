@@ -1,5 +1,6 @@
 ---
 name: core-web-vuln-kit
+aliases: ["模板注入能不能打", "phpfilter读源码", "有上传点不知道咋用", "密码重置逻辑有问题", "djangodebug报错页"]
 description: >-
  授权站通用 Web 核心面：XXE、SSTI、LFI/上传、XSS、CSRF/CORS、PHP 反序列化、
  密码重置、Werkzeug/Django DEBUG。无专用栈或只扫了目录/JWT 时使用。用户提到 XXE、SSTI、模板注入、

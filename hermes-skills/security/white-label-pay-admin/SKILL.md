@@ -1,5 +1,6 @@
 ---
 name: white-label-pay-admin
+aliases: ["支付后台怎么进", "代付后台默认密码", "worldpaypp支付管理端", "支付网关后台能进吗"]
 description: "Use when white-label pay backends (worldpaypp/yudao/CF)."
 version: 1.0.0
 metadata:

@@ -1,5 +1,6 @@
 ---
 name: re-script-deob
+aliases: ["VBA宏怎么去混淆", "这段JS混淆了看不懂", "脚本里的解密函数在哪", "脚本宏去混淆PowerShell"]
 description: 脚本/宏去混淆：PowerShell、VBA、JavaScript。触发词：PowerShell混淆、VBA宏、JS去混淆、脚本解密、恶意脚本
 capabilities: [deobfuscation]
 ---

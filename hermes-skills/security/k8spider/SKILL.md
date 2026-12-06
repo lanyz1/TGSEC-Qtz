@@ -1,5 +1,6 @@
 ---
 name: k8spider
+aliases: ["光靠DNS就能找服务", "PTR反查找隐藏服务", "AXFR能不能拉区域", "低权限也能枚举服务", "DNS扫一遍集群"]
 description: 使用 k8spider 进行 Kubernetes 集群 DNS 服务发现与侦察。当需要低权限枚举 K8s 集群中的 Service、探测 DNS 服务、扫描网段 PTR/SRV 记录、尝试 AXFR 区域传输时使用。k8spider 仅需 DNS…
 metadata:
   tags: "k8spider,kubernetes,k8s,dns,service discovery,PTR,SRV,AXFR,recon,侦察,服务发现,集群扫描"

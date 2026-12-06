@@ -1,5 +1,6 @@
 ---
 name: mcp-security
+aliases: ["工具描述里藏指令", "模型被工具描述带跑了", "MCP工具投毒怎么测", "跨server能不能偷token"]
 description: |
   MCP (Model Context Protocol) 协议安全测试方法论。当目标环境使用 MCP Server 集成外部工具、
   需要评估 MCP 工具描述安全性、或测试 Agent 通过 MCP 调用工具时的安全边界时触发。

@@ -1,5 +1,6 @@
 ---
 name: weak-rng-wallet
+aliases: ["随机数太弱能反推吗", "LCG种子怎么算", "助记词连续出是弱随机", "卡密连着生成能预测不"]
 description: >-
   弱 PRNG / LCG 反推：glibc、MSVC、Java LCG。钱包助记词/卡密连续输出。
   触发：弱随机、LCG、prng、weak-rng、助记词连续。

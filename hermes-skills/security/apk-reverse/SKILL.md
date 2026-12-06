@@ -1,5 +1,6 @@
 ---
 name: apk-reverse
+aliases: ["jadx反编译出来乱码", "apktool重打包再签名", "smali里改判断逻辑", "apk有壳怎么脱"]
 description: >-
   测绘引擎 APK 完整反编译。jadx / apktool / smali / 重打包 / Frida。
   博彩情报、密钥、后台路径先走 apk-recon。客户端导出组件/WebView 走 Android 清单。

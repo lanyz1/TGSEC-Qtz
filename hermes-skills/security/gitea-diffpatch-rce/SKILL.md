@@ -1,5 +1,6 @@
 ---
 name: gitea-diffpatch-rce
+aliases: ["自建gitea版本能打吗", "diffpatch接口能不能直接打", "写git钩子那个命令执行", "1.27.1以下能拿shell吗"]
 description: >-
   CVE-2026-60004 Gitea < 1.27.1 diffpatch API Git hook RCE。
   EPSS 82.4%（99.6 百分位），CISA KEV 2026-08-25，在野利用。

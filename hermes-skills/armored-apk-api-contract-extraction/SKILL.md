@@ -1,5 +1,6 @@
 ---
 name: armored-apk-api-contract-extraction
+aliases: ["只有安装包怎么找后端接口", "壳包里面挖接口地址", "APP里翻接口域名", "脱壳后找接口路径"]
 description: "Use when only an APK exposes the backend API."
 tags: [apk, jadx, reverse, api, contract, mobile]
 ---

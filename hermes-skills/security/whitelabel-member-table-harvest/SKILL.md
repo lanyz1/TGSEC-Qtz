@@ -1,5 +1,6 @@
 ---
 name: whitelabel-member-table-harvest
+aliases: ["会员表怎么从接口扒出来", "下级树递归拉全站会员", "bcrypt密码能离线跑吗", "点赞井社区数据怎么拖"]
 description: "Use when 从前端 API 重建白标盘全站会员表:社区/点赞井、下级树递归、bcrypt 离线撞库、祖先节点。"
 tags: [会员表, 下级树, bcrypt, 递归BFS, 白标盘, 拖库]
 ---

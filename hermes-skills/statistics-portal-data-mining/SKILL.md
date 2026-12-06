@@ -1,5 +1,6 @@
 ---
 name: statistics-portal-data-mining
+aliases: ["统计局网站怎么爬", "pxweb接口取数", "从官方统计门户抓数据", "国家统计局网站数据采集", "统计年鉴和报表数据挖掘"]
 description: "Use when mining national statistics portals (PXWeb/PDF)."
 version: 1.0.0
 tags: [statistics, pxweb, national-statistics, gso, nso, census, crvs, birth-data, population, pdf-table, pdftotext, data-delivery, xlsx]

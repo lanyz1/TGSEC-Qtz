@@ -1,5 +1,6 @@
 ---
 name: staging-clone-operator-intel
+aliases: ["测试站是生产克隆吗", "staging后台能不能进", "测试环境有运营数据吗"]
 description: "Use when a staging clone of the target's admin exists."
 version: 1.0.0
 tags: [staging, clone, admin, operation-log, export, credential-replay, whitelabel, rate-limit]

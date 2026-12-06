@@ -1,5 +1,6 @@
 ---
 name: php-injection-audit
+aliases: ["源码里SQL注入怎么挖", "mongo查询注入能打吗", "eval里面能塞代码吗", "system调用参数能控吗"]
 description: |
   PHP 源码注入类漏洞审计。当在 PHP 白盒审计中需要检测注入类漏洞时触发。
   覆盖 6 种注入: SQL 注入(PDO/MySQLi/ORM)、NoSQL 注入(MongoDB)、

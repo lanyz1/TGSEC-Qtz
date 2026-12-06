@@ -1,5 +1,6 @@
 ---
 name: cloud-attack-methods
+aliases: ["元数据169.254能不能读", "云上提权怎么走", "k8s集群从哪进"]
 description: >-
   云攻击:元数据API,S3/K8s,AWS/Azure/GCP身份提权,MinIO矩阵,阿里云FC,ChengZi SDK解密。Use when attacking cloud metadata, IAM, K8s, MinIO, Aliyun FC, or cloud post-ex.
 metadata:

@@ -1,5 +1,6 @@
 ---
 name: paginated-api-bulk-exfil
+aliases: ["分页接口全量拖", "怎么证明拖全了", "翻页翻到天花板", "按条数对账才收工"]
 description: Use when 分页 API 全量拖库并要证明完整性. 逐项对账+天花板判定+去重合并。
 ---
 

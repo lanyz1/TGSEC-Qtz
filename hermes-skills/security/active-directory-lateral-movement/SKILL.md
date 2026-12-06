@@ -1,5 +1,6 @@
 ---
 name: active-directory-lateral-movement
+aliases: ["域内横向怎么往下走", "拿到hash怎么打下一台", "NTLM中继能打哪台", "PTH能登哪些机器"]
 description: >-
   Active Directory 内网渗透与横向移动深度手册。覆盖域信息侦察(BloodHound/PowerView/ADModule)、Kerberos攻击矩阵(AS-REP Roasting/Kerberoasting/Golden/Silver/Diamond/Sapphire Ticket/S4U委派)、NTLM中继(ntlmrelayx/PetitPotam/cross-protocol)、凭据传递(Pass-the-Hash/Pass-the-Ticket/Overpass-the-Hash)、横向移动(WMI/PsExec/WinRM/DCOM)、ACL滥用与DCSync、ADCS证书服务攻击(ESC1-8/Shadow Credentials)、2026最新技术(noPac/KrbRelayUp/CVE-2022-26923)、检测防御与自动化SOP。用于内网渗透、域控接管、横向移动评估场景。
 ---

@@ -1,5 +1,6 @@
 ---
 name: hermes-runtime-tuning
+aliases: ["运行时模型怎么换", "推理力度调多少合适", "运行时开关在哪改"]
 description: Use when tuning Hermes runtime knobs (effort, model).
 ---
 

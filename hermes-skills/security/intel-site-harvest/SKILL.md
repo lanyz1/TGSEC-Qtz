@@ -1,5 +1,6 @@
 ---
 name: intel-site-harvest
+aliases: ["情报站全量抓", "sitemap枚举一遍", "外链挖PoC", "站点爬完落卡"]
 description: Use when 情报站全量采集落卡：sitemap 枚丙+外链挖 PoC。
 ---
 

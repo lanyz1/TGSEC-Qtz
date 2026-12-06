@@ -1,5 +1,6 @@
 ---
 name: host-identity-boundary
+aliases: ["刚上线不知道该往哪走", "容器里还是宿主机", "whoami出来权限挺大"]
 description: >-
   刚拿到 shell 的第一张卡。触发：回显是 www-data/apache/nginx、iis apppool、nt authority\network service，
   uname 出来一个内核版本、pid 1 不是 systemd、whoami /priv 打出一屏权限、

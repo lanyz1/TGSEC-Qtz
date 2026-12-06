@@ -1,5 +1,6 @@
 ---
 name: admin-dataset-pull-integrity
+aliases: ["把后台用户表全拖下来", "导出来的数据全不全", "整表拉下来会不会缺", "后台导数据怎么核对"]
 description: "Use when pulling full tables from an admin console."
 version: 1.0.0
 tags: [admin-api, dataset, pagination, export, kyc, ledger-semantics, xlsx]

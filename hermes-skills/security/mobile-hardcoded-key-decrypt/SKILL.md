@@ -1,5 +1,6 @@
 ---
 name: mobile-hardcoded-key-decrypt
+aliases: ["apk里密钥是加密的", "so层里翻主密钥", "反编译完找不到key", "native层那把锁怎么开"]
 category: mobile-reverse
 priority: P1
 score: 6

@@ -1,5 +1,6 @@
 ---
 name: av-edr-evasion
+aliases: ["马落地就被删了", "回连是0但网络通的", "fltmc里一排杀软驱动", "AMSI那层怎么过"]
 description: >-
   马被查杀。触发：落地即被删、`MpCmdRun` 退出码 2、PowerShell 报
   "This script contains malicious content and has been blocked by your antivirus software"、

@@ -1,5 +1,6 @@
 ---
 name: invite-gated-member-app-harvest
+aliases: ["会员app邀请码注册", "枚举邀请码批量注册", "注册完把团队数据全拉", "互助盘邀请码怎么进"]
 description: "Use when 邀请码注册制会员/互助 App：枚举邀请码→注册→社区/团队全量数据。"
 version: 0.1.0
 tags: [invite-code, laravel, sanctum, capacitor, ipa, member-api, community, team, phone-mask, oracle, harvest]

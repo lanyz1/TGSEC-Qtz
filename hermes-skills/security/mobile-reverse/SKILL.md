@@ -1,5 +1,6 @@
 ---
 name: mobile-reverse
+aliases: ["安卓逆向从哪下手", "苹果包怎么砸壳", "frida挂不上app", "app有root检测过不去", "客户端加密怎么扒"]
 description: Android + iOS 移动应用逆向与安全测试方法论，覆盖 APK/IPA 逆向、Frida/Objection 动态插桩、SSL Pinning 绕过、Root/越狱检测绕过、移动端加密算法提取。触发关键词：APK、IPA、Android 逆向、iOS 逆向、Frida、Objection、SSL Pinning、
  客户端渗透、组件导出、WebView、allowBackup、手势密码。
  Android 客户端全表走 docs/playbooks/Android客户端渗透检查清单.md；

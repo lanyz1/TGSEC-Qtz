@@ -1,5 +1,6 @@
 ---
 name: proxy-pool-rotation
+aliases: ["代理池轮换IP", "代理池框架怎么接进去", "换IP老是被封"]
 description: Use when 部署 proxy_pool+proxyServer 代理池轮换IP。含接入与排障。
 ---
 

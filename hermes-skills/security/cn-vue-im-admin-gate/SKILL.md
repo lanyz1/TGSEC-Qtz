@@ -1,5 +1,6 @@
 ---
 name: cn-vue-im-admin-gate
+aliases: ["管理后台有锁屏码", "IM管理端卡解锁", "vue后台加锁码怎么绕", "管理端登录要解锁码"]
 description: "Use when CN Vue IM admin has lock codes + OpenIM."
 version: 1.0.0
 tags: [pentest, im, openim, admin, vue, lockout, zhikang]

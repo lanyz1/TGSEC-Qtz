@@ -1,5 +1,6 @@
 ---
 name: flutter-go-api-contract-recon
+aliases: ["接口地址全挂了", "返回全是加密的咋办", "重新摸一遍通信协议", "baseURL换了要重找"]
 description: "Use when a Flutter/Go API base is dead or encrypted."
 ---
 

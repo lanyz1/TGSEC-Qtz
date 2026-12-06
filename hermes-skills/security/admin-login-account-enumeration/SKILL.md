@@ -1,5 +1,6 @@
 ---
 name: admin-login-account-enumeration
+aliases: ["怎么判断后台用户名", "登录报错能区分账号吗", "账号锁了怎么接着试", "用户名对不对怎么看"]
 description: "Use when admin login hides usernames or locks per account."
 version: 1.0.0
 license: MIT

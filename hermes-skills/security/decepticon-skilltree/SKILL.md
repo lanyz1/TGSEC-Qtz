@@ -1,5 +1,6 @@
 ---
 name: decepticon-skilltree
+aliases: ["战术卡按攻击阶段找", "decepticon的卡在哪", "按攻击链翻卡片", "329张卡怎么搜"]
 description: "Use when 要 Decepticon 329 张战术卡：按 kill-chain 分类检索。"
 ---
 

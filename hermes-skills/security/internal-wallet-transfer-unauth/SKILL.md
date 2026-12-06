@@ -1,5 +1,6 @@
 ---
 name: internal-wallet-transfer-unauth
+aliases: ["钱包转账接口没鉴权", "transferinit直接能调", "不用密码就能建号", "提现接口没人管", "openapi全路由都暴露"]
 description: >-
   Use when 赌场/游戏平台暴露出内部钱包对接服务（FastAPI /openapi.json 全路由）：transfer/init、
   deposit、withdraw-all、ensure-user、launch-url 无鉴权。含路由枚举、双账本判定、任意用户建号、

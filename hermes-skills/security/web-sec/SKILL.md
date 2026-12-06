@@ -1,5 +1,6 @@
 ---
 name: web-sec
+aliases: ["SQL注入有现成payload吗", "打XSS用哪套脚本", "web漏洞利用手册在哪"]
 superseded_by: cards/route/attack-router
 deprecated_on: 2026-12-04
 ---

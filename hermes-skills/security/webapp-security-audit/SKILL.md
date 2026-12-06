@@ -1,5 +1,6 @@
 ---
 name: webapp-security-audit
+aliases: ["后台登录能不能绕过", "验证码能不能爆破", "越权改别人资料试试"]
 description: "Audit webapp auth bypass, CSRF, brute-force; verify live."
 ---
 

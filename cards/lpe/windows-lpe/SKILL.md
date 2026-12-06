@@ -1,5 +1,6 @@
 ---
 name: windows-lpe
+aliases: ["拿到iis低权shell怎么提", "土豆提权还能用吗", "服务账号想变system", "有SeDebug特权怎么用", "medium完整性怎么往上提"]
 description: >-
   拿到低权 Windows shell（IIS AppPool / Network Service / MSSQL 服务账号 / 普通域用户 / 免杀马回连的 medium IL），
   要把它变成 `nt authority\system` 时用。触发：`whoami /priv` 见 `SeImpersonatePrivilege`、

@@ -1,5 +1,6 @@
 ---
 name: operator-attribution
+aliases: ["这套站到底是哪帮人做的", "管理后台藏在哪个IP", "看NS记录能不能归到一伙", "两个站是不是同一个运营方"]
 description: "同一运营方判定与自有基建溯源。触发: 主体归属, 管理后台在哪, CF NS。"
 ---
 

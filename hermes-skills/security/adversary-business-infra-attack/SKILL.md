@@ -1,5 +1,6 @@
 ---
 name: adversary-business-infra-attack
+aliases: ["打对手的业务系统", "对方业务站怎么下手", "同行的业务后台能进吗", "对手商城系统怎么打"]
 description: Use when attacking an adversary's business systems.
 ---
 

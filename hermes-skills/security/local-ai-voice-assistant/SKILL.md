@@ -1,5 +1,6 @@
 ---
 name: local-ai-voice-assistant
+aliases: ["断网也能用的语音助手", "离线语音助手怎么搭", "不联外网的语音对话", "本地跑个语音对话"]
 description: >-
   测绘引擎·Use when building offline local AI voice assistants.
 owned: true

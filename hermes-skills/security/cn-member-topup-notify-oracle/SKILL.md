@@ -1,5 +1,6 @@
 ---
 name: cn-member-topup-notify-oracle
+aliases: ["充值回调能改金额吗", "KYC过了就被封", "充值通知不验签", "审核通过马上封号"]
 description: Use when CN H5 topup notify or KYC approve-then-ban.
 ---
 

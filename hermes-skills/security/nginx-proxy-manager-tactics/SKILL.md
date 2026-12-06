@@ -1,5 +1,6 @@
 ---
 name: nginx-proxy-manager-tactics
+aliases: ["81端口那个反代面板", "反代管理后台默认密码", "面板登进去能改转发吗", "NPM后台进得去吗"]
 description: Use when 目标为 Nginx Proxy Manager(:81/openresty)——NPM 渗透速查。
 version: 1.0
 author: yingying

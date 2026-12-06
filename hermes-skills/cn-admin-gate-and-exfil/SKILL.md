@@ -1,5 +1,6 @@
 ---
 name: cn-admin-gate-and-exfil
+aliases: ["后台被拦了怎么绕", "登录闸挡住了进不去", "想把他后台数据拖走", "管理口卡住进不去"]
 description: "Use when a CN member/admin platform's gates block you."
 version: 1.0.0
 license: MIT

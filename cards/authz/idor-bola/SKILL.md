@@ -1,5 +1,6 @@
 ---
 name: idor-bola
+aliases: ["改订单号能看别人订单吗", "两个号对比着测越权", "带id的接口都能越权吗"]
 description: >-
   对象级越权（IDOR / BOLA）工序卡。触发：URL 路径或请求体里出现对象 id
   （/api/orders/12345、user_id=456、file_id=88、ids=[...]），或列表/导出接口一次收一组 id。

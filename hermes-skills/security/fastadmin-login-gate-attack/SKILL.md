@@ -1,5 +1,6 @@
 ---
 name: fastadmin-login-gate-attack
+aliases: ["fa后台登录框怎么破", "验证码绕不过去", "登录口爆破被封ip", "后台登录能撞库吗"]
 description: "Use when attacking FastAdmin admin login gates."
 ---
 

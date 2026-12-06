@@ -1,5 +1,6 @@
 ---
 name: re-java
+aliases: ["jar包怎么反编译", "class文件看不懂", "反编译出来一堆乱码", "加固的jar怎么脱"]
 description: Java 字节码逆向：CFR/JD-GUI、jar 解包、Java 加固。触发词：Java、jar、字节码、JD-GUI、CFR、class文件
 capabilities: [bytecode-parser]
 ---

@@ -1,5 +1,6 @@
 ---
 name: crypto-attack
+aliases: ["参数base64解出来是密文", "sign签名能不能改", "JWT换个算法能不能过", "报错说padding不对", "兑换码能不能推下一张"]
 description: >-
   密文 / 签名 / HMAC / padding oracle / JWT 算法 / 弱随机 / 长度扩展 / 时序 这几类信号出现在参数、Cookie、
   令牌、报错文案里时用。触发：参数值是 base64 且解码后长度对齐 8 或 16 字节；`enc=` / `sign=` / `sig=` / `_t=`

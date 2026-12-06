@@ -1,5 +1,6 @@
 ---
 name: hama-apt-redteam
+aliases: ["马被waf拦了怎么办", "waf内网怎么免杀", "src挖洞顺手打内网", "apt那套红队打法"]
 description: "APT 红队与 SRC 漏洞挖掘（WAF 内网免杀）"
 ---
 

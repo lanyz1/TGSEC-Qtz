@@ -1,5 +1,6 @@
 ---
 name: postgresql-attack
+aliases: ["5432能直接连进去吗", "从数据库里执行系统命令", "把pg的用户哈希导出来", "数据库远程连没密码", "postgres里怎么读服务器文件"]
 description: PostgreSQL 渗透测试与利用。当发现目标开放 5432 端口、PostgreSQL 允许远程连接、需要从数据库提取数据或实现命令执行时使用。覆盖未授权访问、数据库枚举与导出、用户凭据提取（pg_authid 哈希）、SQL 注入变体、文件读取（pg_read_file/COPY）、命令执行（COPY TO…
 metadata:
   tags: "postgresql,postgres,5432,pg_read_file,copy-to-program,pg_authid,large-object,file_fdw,plpython,dblink,superuser"

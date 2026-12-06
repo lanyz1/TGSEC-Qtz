@@ -1,5 +1,6 @@
 ---
 name: tg-bot-probe-discipline
+aliases: ["深链参数不敢乱发怕封", "回调探测怎么分级判断", "只读探一下别把号搞挂", "载荷编码怎么自证跑通"]
 description: Use when 打 TG bot/TMA 深链载荷或回调探测。载具矩阵+编解码自证+拒绝码分级+只读结构保证。
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: admin-panel-edge-bypass
+aliases: ["后台被cdn拦了", "waf挡着后台进不去", "绕cdn打后台", "边缘节点把后台封了", "后台登录页一直403"]
 description: Use when an admin panel is blocked at the CDN/WAF edge.
 ---
 

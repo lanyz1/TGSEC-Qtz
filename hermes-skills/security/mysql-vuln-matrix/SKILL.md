@@ -1,5 +1,6 @@
 ---
 name: mysql-vuln-matrix
+aliases: ["数据库8.x运维面怎么打", "mysqldump那几条路径怎么走", "binlog能不能直接读出来", "definer注入怎么用"]
 description: "Use when 打 MySQL 8.x/9.x 运维面：6 条 mysqldump 路径、binlog 路径、DEFINER SQLi、组件安装。"
 ---
 

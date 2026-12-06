@@ -1,5 +1,6 @@
 ---
 name: glibc-heap-write-rce
+aliases: ["堆写之后怎么拿shell", "mallochook还能打吗", "IO文件结构打vtable", "modprobe路径覆盖拿root", "堆溢出怎么变成命令执行"]
 description: >-
   glibc 堆写利用：GOT / malloc_hook / IO_FILE vtable / modprobe_path / setcontext 决策树
 ---

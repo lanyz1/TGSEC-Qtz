@@ -1,5 +1,6 @@
 ---
 name: bastion-jumpserver
+aliases: ["2222端口是堡垒机", "齐治堡垒机怎么过认证", "堡垒机里托管了多少机器", "行云管家页面暴露了"]
 description: >-
   堡垒机 / 运维跳板登录页暴露时用。触发：JumpServer（页面出现 `Core`/`KoKo`/`Luna`、端口 2222/22222）、齐治 shterm（`/shterm/`）、
   行云管家（`/cloudbox/`）、帕拉迪 PAD（`8443`）；页面或 JS 里出现 `JumpServer`、`Shterm`、`堡垒机`、`运维安全`、`4A`；

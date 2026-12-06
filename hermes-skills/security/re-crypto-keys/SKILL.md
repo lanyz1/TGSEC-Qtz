@@ -1,5 +1,6 @@
 ---
 name: re-crypto-keys
+aliases: ["密钥硬编码在哪", "内存里翻密钥", "口令藏在资源里", "配置里有没有写死的密码"]
 description: >
   密钥与口令提取：硬编码、内存搜索、资源。
   触发词：找密钥、硬编码、key extraction、口令

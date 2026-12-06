@@ -1,5 +1,6 @@
 ---
 name: github-secret-hunting
+aliases: ["搜别人仓库里的token", "公开仓库里翻密码", "哪个仓库把密钥传上去了"]
 description: Find leaked API keys, tokens, and credentials in public GitHub repositories.
 version: 1.1.0
 revision_date: 2026-07-25

@@ -1,5 +1,6 @@
 ---
 name: id-counter-stride-harvest
+aliases: ["接口ID是递增的能拖库吗", "用步长跳着拉数据", "翻页限制绕过去批量拿", "用户ID一个个往上加"]
 description: "Use when 未授权 API 的 ID 是递增计数器且服务端模糊回落——用步长采样绕过分页批量拖库。"
 ---
 

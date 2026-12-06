@@ -1,5 +1,6 @@
 ---
 name: command-injection
+aliases: ["ping那里能塞命令吗", "分号id看有没有回显", "图片转码能不能反连", "回显里冒出shnotfound", "压缩解压那功能捅命令"]
 description: >-
   功能把用户输入当命令参数用的时候用这张。触发：ping/traceroute/nslookup 主机探测、图片转码与缩略图、
   压缩解压与备份（tar/zip/mysqldump）、文件重命名/移动/删除、PDF 转图、文档转码、`?url=` 拉取。

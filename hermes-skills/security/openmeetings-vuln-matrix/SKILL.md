@@ -1,5 +1,6 @@
 ---
 name: openmeetings-vuln-matrix
+aliases: ["视频会议系统未授权能进吗", "会议系统备份文件能直接下", "SOAP接口能越权改管理员吗", "旧安装残留能不能抢管理员"]
 description: "Use when 打 Apache OpenMeetings：12 条未授权/IDOR/SOAP 越权/备份路径，含 stale install 抢管理员。"
 ---
 

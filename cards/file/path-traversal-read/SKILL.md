@@ -1,5 +1,6 @@
 ---
 name: path-traversal-read
+aliases: ["下载参数带路径读文件", "报错栈里全是绝对路径", "导出接口fileName能改吗", "读到了不确定是不是真文件"]
 description: >-
   参数里出现 file / path / filename / download / src / template / lang 且值像路径时用。触发：
   `?file=a.txt`、`?download=/data/2024/report.pdf`、`?path=upload/`、导出接口带 `fileName`、报错栈里带

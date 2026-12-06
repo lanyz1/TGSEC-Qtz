@@ -1,5 +1,6 @@
 ---
 name: report-designer-ssrf-dbquery
+aliases: ["帆软报表数据源代理", "模板设计器打内网代理", "报表系统数据源查询接口", "积木报表连数据库"]
 description: >-
   报表/模板设计器 SSRF + DB Query 利用。
   当目标运行 XTY 模板设计器、帆软 FineReport、

@@ -1,5 +1,6 @@
 ---
 name: phalapi-member-app-data-mining
+aliases: ["会员接口能批量拉数据吗", "想把用户表整个拖下来", "接口翻页把数据全爬走", "会员中心那几个接口批量导"]
 description: "Use when a PhalApi ?s= member app needs bulk data mining."
 version: 1.0.0
 tags: [phalapi, member-app, fund-scam, idor, cor-id, roster-crawl, credential-reuse]

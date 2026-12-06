@@ -1,5 +1,6 @@
 ---
 name: ios-signing-distribution-panel
+aliases: ["这个签名站能上传吗", "苹果签名分发后台", "超级签面板打进去", "签名面板有没有上传口"]
 description: "Use when an iOS signing/distribution panel is found."
 version: 0.1.0
 tags: [pentest, ios, ipa, mobileprovision, laravel, signing, distribution, supply-chain]

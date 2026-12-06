@@ -1,5 +1,6 @@
 ---
 name: re-unpack-simple
+aliases: ["UPX脱一下", "ESP定律找OEP", "这壳看着像ASPack", "压缩壳怎么快速脱"]
 description: 压缩壳脱壳：UPX/ASPack/FSG。触发词：脱壳、unpack、UPX、esp定律、OEP
 capabilities: [unpack]
 ---

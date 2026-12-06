@@ -1,5 +1,6 @@
 ---
 name: attack-patterns-reference
+aliases: ["这个洞算哪一类", "打出来的行为怎么归类", "验完的洞该用哪张卡", "wp插件漏洞怎么定性"]
 description: Use when classifying a verified web or WordPress behavior and selecting a related validation skill.
 version: 1.2.0
 license: MIT

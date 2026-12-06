@@ -1,5 +1,6 @@
 ---
 name: wp-plugin-rest-auth-bypass
+aliases: ["插件接口没鉴权能写吗", "没登录能不能发文章", "插件rest接口能改配置吗", "扫wp插件哪些写接口裸奔"]
 description: Scan WordPress REST API plugin endpoints for unauthenticated state-changing operations — discover write endpoints (POST/PUT/PATCH/DELETE) exposed without auth, enumerate all plugin routes, and test for unauthorized content publishing, settings modification, and data leakage.
 version: 1.1.0
 revision_date: 2026-07-25

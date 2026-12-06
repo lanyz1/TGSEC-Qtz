@@ -1,5 +1,6 @@
 ---
 name: aws-iam-policy-analysis
+aliases: ["这段IAM策略有啥权限", "看这策略能不能提权", "Lambda代码里带的权限"]
 description: AWS IAM / Resource Policy 分析方法论。当目标涉及 AWS 云服务且提供了 IAM Policy、Resource Policy、Lambda 代码、CloudFormation…
 metadata:
   tags: "aws,iam,policy,cloud,resource-policy,principal,condition,trust,策略分析,权限分析"

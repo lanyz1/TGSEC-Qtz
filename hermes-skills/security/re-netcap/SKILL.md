@@ -1,5 +1,6 @@
 ---
 name: re-netcap
+aliases: ["怎么抓包看流量", "tcpdump抓不到包", "pcap文件怎么分析", "wireshark跟着流看"]
 description: >
   网络流量捕获：tcpdump/Wireshark/抓包。
   触发词：抓包、tcpdump、wireshark、流量分析、pcap

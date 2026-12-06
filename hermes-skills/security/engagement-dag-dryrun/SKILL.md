@@ -1,5 +1,6 @@
 ---
 name: engagement-dag-dryrun
+aliases: ["重复的活怎么固化成流程", "作业能不能先空跑一遍", "把打法编成流程跑", "流程怎么变成可校验的"]
 description: "Use when 把重复作业固化成可校验 DAG + dry-run。"
 tags: [dag, dry-run, workflow, flow, sop, engagement-state, 作战进度, 打到第几环, 下一步, 断点续跑, 续跑, 状态机, 闭环, 渗透闭环, 编排, 进度, 案卷]
 ---

@@ -1,5 +1,6 @@
 ---
 name: redis-tls-uaf-rce
+aliases: ["redis开了tls怎么打", "加密端口还能打通吗", "tls那条路有现成脚本", "释放后重用怎么打成命令"]
 description: "Use when 打 Redis TLS：UAF 到 RCE，5 版本 PoC。"
 version: 1.0.0
 tags: [redis, redis-tls, tls, uaf, use-after-free, tlsprocesspendingdata, heap-overflow, tdigest, topk, wild-free, 81934, 6380, 6379, authenticated-rce, 8.8.2, 8.2.9, 7.4.11, berabuddies]

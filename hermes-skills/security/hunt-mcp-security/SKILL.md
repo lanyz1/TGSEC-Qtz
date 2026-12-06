@@ -1,5 +1,6 @@
 ---
 name: hunt-mcp-security
+aliases: ["MCP服务端有没有认证", "AI工具调用接口怎么打", "mcp工具列表能随便列吗", "接进来的AI插件能不能提权"]
 description: Hunt Model Context Protocol (MCP) vulnerabilities in AI-tool integration systems.
 version: 1.1.0
 revision_date: 2026-07-25

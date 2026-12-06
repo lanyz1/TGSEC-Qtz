@@ -1,5 +1,6 @@
 ---
 name: re-ti
+aliases: ["这个样本VT上查过没", "沙箱里跑一下看行为", "MISP里能关联到别的吗", "这hash情报库有记录吗"]
 description: >
   威胁情报查询与关联：VT/Any.run/hybrid-analysis、MISP。
   触发词：威胁情报、VirusTotal、Any.run、沙箱查询、MISP、样本关联

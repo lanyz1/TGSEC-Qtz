@@ -1,5 +1,6 @@
 ---
 name: sqli-miss-pack-2026
+aliases: ["登录口有注入", "预认证注入怎么打", "时间盲注sleep跑不动"]
 description: "Use when 打预认证 SQLi 与时间盲注。"
 version: 1.0.0
 tags: [sqli-miss-pack, cve, poc, 2026, cve-2024-57521, cve-2026-28576, cve-2026-27470, cve-2026-23980, cve-2026-22683, cve-2026-14762, cve-2026-94104, cve-2025-10184, cve-2026-2749, cve-2026-48842, cve-2026-56292, cve-2026-9082, ruoyi, vue, sql, injection, zoneminder, second, order, apache, superset, nextjs, coloros, oxygenos, roundcube, webmail, acymailing, joomla, extract, postgresql]

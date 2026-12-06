@@ -1,5 +1,6 @@
 ---
 name: flutter-app-backend-admin-discovery
+aliases: ["App后台管理地址藏哪", "App里真实接口找不到", "想进它家后台看看", "从包里翻管理后台域名"]
 description: "Use when a Flutter app hides its real API and admin."
 version: 0.1.0
 tags: [flutter, blutter, dart-aot, encrypted-config, admin-panel, umijs, certspotter, rsa-login, fund-app]

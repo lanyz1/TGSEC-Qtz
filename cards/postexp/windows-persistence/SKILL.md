@@ -1,5 +1,6 @@
 ---
 name: windows-persistence
+aliases: ["重启完还得能进去", "怎么在目标上留后门", "改完密码之后还能进", "计划任务驻留怎么做", "影子账户怎么加一个"]
 description: >-
   要长期驻留 Windows。触发：本地管理员/SYSTEM 到手、原漏洞会被补、改密后要还在、「重启完还要能进」、
   目标上 `sc`/`schtasks` 可用且 `C:\ProgramData` 可写。产出：六路落地通道

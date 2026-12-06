@@ -1,5 +1,6 @@
 ---
 name: lateral-movement
+aliases: ["有hash怎么打下一台", "pwn3d出来了下一步", "445通了口令不对", "票据能不能直接横向", "登录失败和拒绝访问咋分"]
 description: >-
   手上有凭据（明文/hash/票据/私钥）要打下一台时用。触发：出现 `(Pwn3d!)`、SAM/NTDS 里脱出 hash、
   445 / 135 / 5985 / 3389 / 22 / 139 / 3306 开着、`STATUS_LOGON_FAILURE` 与 `STATUS_ACCESS_DENIED` 需要分清。

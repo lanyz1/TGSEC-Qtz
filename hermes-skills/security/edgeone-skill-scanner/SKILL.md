@@ -1,5 +1,6 @@
 ---
 name: edgeone-skill-scanner
+aliases: ["装插件前先扫有没有风险", "本地静态查恶意技能", "这个技能能不能装", "不上传文件查技能安全性"]
 version: 1.0.0
 author: Tencent Zhuque Lab
 auth: aigsec

@@ -1,5 +1,6 @@
 ---
 name: geoserver-preauth-rce
+aliases: ["WFSstoredQuery泄数据目录", "发地图那套没登录就能打", "WFS接口能读到数据目录", "记住我那个cookie能伪造", "反序列化最后打到命令执行"]
 description: Use when 打 GeoServer 未认证 RCE：WFS storedQuery 泄露数据目录→x/WFS 绕权→XInclude 读 key→remember-me 伪造→HSQLDB 反序列化命令执行。
 version: 1.0.0
 revision_date: 2026-11-24

@@ -1,5 +1,6 @@
 ---
 name: host-ir-check
+aliases: ["机器被挖矿了怎么查", "有没有隐藏的uid0用户", "排一下后门和自启", "最近登录记录翻一下"]
 description: >-
  授权 Linux 主机应急响应：隐藏 uid0 用户、ld.so.preload、crontab、
  authorized_keys、监听口、最近登录。用户提到应急响应、排后门、

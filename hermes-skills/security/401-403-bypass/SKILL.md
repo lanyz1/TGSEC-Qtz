@@ -1,5 +1,6 @@
 ---
 name: 401-403-bypass
+aliases: ["扫出来全是403", "401怎么绕过去", "路径加个斜杠就进去了", "被封了还有别的路吗"]
 description: Use when protected HTTP routes return 401 or 403.
 version: 1.0.0
 revision_date: 2026-08-31

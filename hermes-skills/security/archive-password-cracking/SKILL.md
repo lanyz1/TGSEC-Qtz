@@ -1,5 +1,6 @@
 ---
 name: archive-password-cracking
+aliases: ["加密压缩包密码爆破", "zip有密码怎么跑字典", "压缩包密码忘了", "跑一下压缩包口令"]
 description: "Use when cracking a password-protected zip/7z archive."
 version: 1.0.0
 tags: [pentest, cracking, zip, bkcrack, wordlist, ops]

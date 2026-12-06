@@ -1,5 +1,6 @@
 ---
 name: host-topology-recon
+aliases: ["这跳板后面还能到哪", "画一下内网网段", "arp表里一堆邻居", "路由表好几条怎么走"]
 description: >-
   有主机权限要画内网。触发：`ip route` 出来好几条、`arp -a` 有一堆邻居、
   `ss -tnp` 里有指向 10./172.16./192.168. 的 ESTAB、resolv.conf 指向内网 DNS、

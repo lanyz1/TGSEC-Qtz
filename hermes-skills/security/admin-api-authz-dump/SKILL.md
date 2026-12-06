@@ -1,5 +1,6 @@
 ---
 name: admin-api-authz-dump
+aliases: ["普通用户token打管理接口", "管理接口不校验权限", "换个低权token试管理API", "小号能拉管理端数据吗"]
 description: "Use when an admin API may trust any user token."
 tags: [admin-api, 越权, 拖库, broken-access-control, backoffice, bulk-dump]
 ---

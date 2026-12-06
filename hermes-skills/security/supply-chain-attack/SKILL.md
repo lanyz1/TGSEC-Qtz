@@ -1,5 +1,6 @@
 ---
 name: supply-chain-attack
+aliases: ["从供应商的包下手", "内部registry有没有被顶掉", "发个同名包等人来装", "流水线里插一脚", "Maven私服能不能投毒"]
 description: "软件供应链攻击方法论。当目标使用 npm/PyPI/Maven 等包管理器、有私有仓库、使用 CI/CD Pipeline 时使用。覆盖 Dependency Confusion、Typosquatting、恶意包发布、CI/CD 投毒、构建服务器攻击"
 metadata:
   tags: "supply-chain,dependency confusion,typosquatting,npm,pypi,cicd,pipeline,供应链,依赖混淆"

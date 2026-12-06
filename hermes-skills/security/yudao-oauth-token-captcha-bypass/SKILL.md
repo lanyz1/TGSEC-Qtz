@@ -1,5 +1,6 @@
 ---
 name: yudao-oauth-token-captcha-bypass
+aliases: ["芋道登录验证码白给", "默认口令admin123进超管", "token接口不校验验证码", "文件配置里能读到云密钥"]
 description: >-
   Use when 目标是芋道/yudao(RuoYi-Vue-Pro) admin：登录口挂了 AJ-Captcha 但 /admin-api/system/oauth2/token
   不校验验证码，配 default/admin123 默认客户端 + 弱口令直接拿 super_admin；再用 infra/file-config

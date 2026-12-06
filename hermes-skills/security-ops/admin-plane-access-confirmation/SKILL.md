@@ -1,5 +1,6 @@
 ---
 name: admin-plane-access-confirmation
+aliases: ["管理面到底能不能进", "后台连通性怎么验证", "管理面访问确认链", "把后台接口全量抽出来", "后台能不能进给个结论"]
 description: "Use when 要「管理面访问确认/连通性验证链」或管理后台打不进：先定契约、抽 API 全量、再给分层链。"
 version: 1.0.0
 ---

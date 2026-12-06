@@ -1,5 +1,6 @@
 ---
 name: metasploit-framework-ops
+aliases: ["msf上线怎么起", "msfvenom生成木马", "handler怎么配", "用msf打点"]
 description: "Use when 用 Metasploit/msfvenom 打点或做 handler 时。"
 version: 1.0.0
 created_by: agent

@@ -1,5 +1,6 @@
 ---
 name: 2026-multi-product-1day-pack
+aliases: ["Adminer能直接连库吗", "这几个产品一起打", "Adminer那个单文件能进吗", "这几套产品一起扫一遍", "连着几个产品都没打补丁"]
 description: "Use when 打 2026 多产品 1day：NocoBase/TeamCity/Adminer"
 version: 1.0.0
 tags: [nocobase, teamcity, hsqldb, linked-hash-map, agent-registration, agent-register, adminer, dsn-injection, seaweedfs, mcp, nhost, sglang, keras, pgcrypto, wer-alpc, byovd, node-tar, pypdf, vertex-ai, joomla, codeigniter, weblogic, saml, multi-product, 1day, sql-to-rce, deserialization, path-traversal, 52887, 63077, 56705, 54917, 0897, 2005, 20817, 23745, 24688, 2472, 27826, 34200, 3854, 41091, 48909, 60206, 63223]

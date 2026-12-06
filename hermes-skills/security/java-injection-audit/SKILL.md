@@ -1,5 +1,6 @@
 ---
 name: java-injection-audit
+aliases: ["SQL注入点在哪找", "命令执行能不能打通", "源码注入类漏洞审计是干什么的"]
 description: |
   Java 源码注入类漏洞审计。当在 Java 白盒审计中需要检测注入类漏洞时触发。
   覆盖 6 种注入: SQL 注入(JDBC/MyBatis/Hibernate/JPA)、命令注入(Runtime.exec/ProcessBuilder)、

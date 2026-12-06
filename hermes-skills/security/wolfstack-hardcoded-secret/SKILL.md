@@ -1,5 +1,6 @@
 ---
 name: wolfstack-hardcoded-secret
+aliases: ["wolfstack默认密钥能直接进", "wsk密钥硬编码怎么用", "容器管理面没鉴权能exec", "拿集群密钥枚举容器"]
 description: >-
  授权目标上 WolfStack CVE-2026-73519：硬编码集群密钥 X-WolfStack-Secret 绕过鉴权，
  枚举容器并 exec。用户提到 WolfStack、CVE-2026-73519、X-WolfStack-Secret、

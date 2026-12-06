@@ -1,5 +1,6 @@
 ---
 name: vtiger-crm-wsapp-sqli
+aliases: ["vtiger那个盲注怎么打", "crm的wsapp接口能注吗", "客户管理系统订单拖下来"]
 description: "Use when Vtiger CRM <=8.4.0 - WSAPP wsapp_map blind SQLi."
 tags: [vtiger, crm, sqli, blind, time-based, wsapp, webservice, accesskey, cve-2026-132746, php, authenticated]
 ---

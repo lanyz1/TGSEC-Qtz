@@ -1,5 +1,6 @@
 ---
 name: chrome-automation
+aliases: ["本机Chrome开调试口", "9222连不上怎么办", "极验滑块过不去", "会员Cookie导进去", "有头浏览器看着跑"]
 description: >-
  测绘引擎浏览器作业入口：本机有头 Chrome（CDP 9222）、Scrapling 抓页、
  会员 Cookie 导入、极验滑块。用户提到本机 Chrome、CDP、远程调试、

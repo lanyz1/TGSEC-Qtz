@@ -1,5 +1,6 @@
 ---
 name: unauth-database
+aliases: ["3306空口令能连吗", "数据库root没密码", "库能读能不能写", "从库能不能弹命令", "postgres直接能进"]
 description: >-
   数据库端口裸奔、怀疑"没有凭据也能进"时用。触发：3306/1433/5432/1521/27017 开放；
   `mysql -h <TARGET> -u root` 无口令进得去；MSSQL `sa` 空口令；Postgres `trust` 认证；

@@ -1,5 +1,6 @@
 ---
 name: html-admin-prototype
+aliases: ["做个能点的后台原型", "单文件HTML后台", "给客户看的管理界面", "原型页面怎么快速出"]
 description: >-
   测绘引擎·Build clickable admin prototypes as one HTML file.
 owned: true

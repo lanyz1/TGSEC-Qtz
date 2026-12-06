@@ -1,5 +1,6 @@
 ---
 name: engagement-scope-gating
+aliases: ["这个目标在范围内吗", "这工具能不能上手", "动手前先看授权", "这个地址让不让打"]
 description: "Use when 判定某个目标/工具是否在授权射程内再动手。"
 version: 1.0.0
 metadata:

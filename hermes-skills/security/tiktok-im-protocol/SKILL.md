@@ -1,5 +1,6 @@
 ---
 name: tiktok-im-protocol
+aliases: ["ws/v2消息发不出去", "照着悟空抄个聊天", "私信发出去没回执"]
 description: TikTok IM 私信协议逆向与悟空聊天复刻。触发 tiktok im, ws/v2, pbbp2。
 ---
 

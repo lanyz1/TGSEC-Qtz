@@ -1,5 +1,6 @@
 ---
 name: host-credential-harvest
+aliases: ["想找数据库密码", "翻config.php找账号", "lsass里把哈希抠出来", "机器上有哪些能用的密码"]
 description: >-
   拿到任意主机权限后的凭证收割工序。触发：shell 到手、要往上爬、要找横向用的账号、
   看到 config.php / .env / lsass / SAM / NTDS 之类字样。产出：可用凭据清单（每条形如 类型+主机+账号+明文/哈希+能登录的证据）。

@@ -1,5 +1,6 @@
 ---
 name: segmentation
+aliases: ["工控防火墙怎么绕", "网络分段卡住横向", "vlan隔离打不过去", "生产网和办公网隔开"]
 description: 🔒 工业防火墙与网络分段 (Industrial Firewall & Segmentation)
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: relay-fronted-origin-pivot
+aliases: ["套了CDN怎么找源站", "端口加Host直连试试", "目标在中转后面怎么打", "绕CDN拿真实IP"]
 description: "Use when 目标在中转/CDN 后: 端口×Host 直连源站。"
 version: 1.0.0
 tags: [recon, relay, origin-bypass, vhost, edgeone, port-state]
