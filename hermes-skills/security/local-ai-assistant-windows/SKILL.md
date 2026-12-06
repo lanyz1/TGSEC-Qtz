@@ -6,6 +6,7 @@ description: >-
 owned: true
 tier: general
 pack: survey-skill
+tags: [voice, building]
 ---
 
 # local-ai-assistant-windows（测绘引擎）

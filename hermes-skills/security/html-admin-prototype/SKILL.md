@@ -6,6 +6,7 @@ description: >-
 owned: true
 tier: general
 pack: survey-skill
+tags: [prototypes]
 ---
 
 # html-admin-prototype（测绘引擎）

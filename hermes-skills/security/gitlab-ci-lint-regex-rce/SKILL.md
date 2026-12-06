@@ -1,6 +1,7 @@
 ---
 name: gitlab-ci-lint-regex-rce
 aliases: ["cilint那里能打正则", "gitlab19.4那个洞", "ci语法检查能执行命令吗", "正则越界打ci检查"]
+layer: material
 description: "Use when 打 GitLab 19.2-19.4：CI lint 正则越界 RCE。"
 ---
 
