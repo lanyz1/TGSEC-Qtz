@@ -45,6 +45,7 @@ INCLUDE_STUBS = os.environ.get("ARSENAL_INCLUDE_STUBS") == "1"
 ALIAS_IN_HEAD = os.environ.get("ARSENAL_ALIAS_IN_HEAD", "0") == "1"
 ALIAS_IN_BODY = os.environ.get("ARSENAL_ALIAS_IN_BODY", "1") == "1"
 STUB_RE = re.compile(r"^superseded_by:", re.M)
+MATERIAL_RE = re.compile(r"^layer:[ \t]*material[ \t]*$", re.M)
 
 # 手工补的触发词（卡描述写得泛/被换行切断 → 检索排不进前列时，用别名把入口补上）
 try:
@@ -226,6 +227,16 @@ def alias_text(meta):
 def is_stub(text):
     return bool(STUB_RE.search("\n".join(text.splitlines()[:8])))
 
+def is_material(meta, text):
+    """material 层 = 非渗透通用卡（办公/创作/消费 App/ML 工具链）。
+
+    与 stub 同一个跳闸点：整根跳过、不进索引（skills / fts / body_fts / term_df 都不进）。
+    以 frontmatter 的 layer: material 为准；yaml 没解析出来时退回首 12 行的文本判定。
+    """
+    if str((meta or {}).get("layer") or "").strip().lower() == "material":
+        return True
+    return bool(MATERIAL_RE.search("\n".join(text.splitlines()[:12])))
+
 def phase_for(meta, role, name, tags, desc, cat):
     if role == "cards":
         cs = one_line(meta.get("chain_stage"))
@@ -265,6 +276,7 @@ records = {}      # name -> 选中的记录
 collisions = []   # 双根同名（含 stub 侧）的原始撞名，仅用于报告
 deduped = []      # 真正按“正文更长”淘汰掉一份的
 stubs_skipped = 0
+materials_skipped = 0
 scanned = 0
 roots_seen = {}
 
@@ -309,6 +321,9 @@ for R in ROOTS:
         stub = is_stub(text)
         if stub and not INCLUDE_STUBS:
             stubs_skipped += 1
+            continue
+        if is_material(meta, text) and not INCLUDE_STUBS:
+            materials_skipped += 1
             continue
         scanned += 1
         n_this += 1
@@ -453,6 +468,7 @@ print(json.dumps({
     "disabled": sum(1 for r in rows if r[5] == "disabled"),
     "cards": by_cat.get("cards", 0),
     "stubs_skipped": stubs_skipped,
+    "materials_skipped": materials_skipped,
     "scanned": scanned + stubs_skipped,
     "name_collisions_raw": len(collisions),
     "dedupe_dropped": len(deduped),

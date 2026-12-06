@@ -41,6 +41,7 @@ def resolve_roots():
 ROOTS = resolve_roots()
 SK = ROOTS[0] if ROOTS else os.path.dirname(ARS)  # 老变量：ROUTE_EVAL 默认路径仍按技能根推
 STUB_RE = re.compile(r"^superseded_by:[ \t]*(\S*)", re.M)
+MATERIAL_RE = re.compile(r"^layer:[ \t]*material[ \t]*$", re.M)
 EVAL = os.path.join(ARS, "eval_baseline.json")
 GATE_JSON = os.path.join(ARS, "gate_last.json")
 STATE = os.path.join(ARS, "gate_state.json")
@@ -86,6 +87,19 @@ def is_stub(path):
     return bool(stub_target(path))
 
 
+def is_material(path):
+    """material 层（非渗透通用卡）：与 arsenal_build.py 同口径不进索引。
+
+    磁盘扫描也必须跳过它，否则会报「磁盘有、索引无 76 张」——那是策略性剔除，
+    不是丢卡。不新增/不放宽任何阈值，只把扫描口径对齐构建口径。
+    """
+    try:
+        head = open(path, encoding="utf-8", errors="replace").read(4000)
+    except OSError:
+        return False
+    return bool(MATERIAL_RE.search("\n".join(head.splitlines()[:12])))
+
+
 def body_len(path):
     """与构建 _body_len 同口径：frontmatter 之后的正文 + references/*.md。
     同名去重靠它比长短，口径不一致就会算出跟索引不一样的保留者，凭空报 mismatch。"""
@@ -126,6 +140,7 @@ def disp(p):
 # 按 name 去重（正文更长者胜、等长则 cards 根胜）。落选者构建写进 alt_path，所以它也算
 # 「索引里有」；只有整条路径在磁盘上不存在了才算 dangling。
 stubs_skipped = 0
+material_skipped = 0
 stub_map = {}       # stub 卡名 -> superseded_by 目标名（基线里的旧卡名顺着它落到现役卡）
 paths, role_of = [], {}
 
@@ -155,6 +170,9 @@ for R in ROOTS:
         if tgt:
             stubs_skipped += 1
             stub_map[card_name(p)] = tgt.replace("\\", "/").rstrip("/").split("/")[-1] or tgt
+            continue
+        if is_material(p):
+            material_skipped += 1
             continue
         paths.append(p)
         role_of[norm(p)] = role
@@ -191,7 +209,7 @@ dbn = {r["name"] for r in rows}
 index_paths = {norm(r["path"]) for r in rows if r.get("path")}
 index_paths |= {norm(r["alt_path"]) for r in rows if r.get("alt_path")}
 facts.append(f"索引 {len(dbn)} 卡 / 磁盘 {len(disk)} 张 SKILL.md（{len(ROOTS)} 根，"
-             f"剔 stub {stubs_skipped}、同名去重落选 {len(alt_paths)}）")
+             f"剔 stub {stubs_skipped}、material {material_skipped}、同名去重落选 {len(alt_paths)}）")
 if disk_win - index_paths:
     miss = [disp(p) for p in sorted(disk_win - index_paths)]
     probs.append(f"磁盘有、索引无 {len(miss)} 张（重建没把新卡吸进索引）：{miss[:6]}")

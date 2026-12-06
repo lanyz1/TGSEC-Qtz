@@ -1,7 +1,6 @@
 ---
 name: windows-exe-crack-methodology
 aliases: ["先静态看再打补丁", "exe破解从哪下手", "改完还要重链接吗", "爆破点怎么找"]
-layer: material
 description: "Crack Windows EXE auth: static RE first, then patch/relink."
 version: 1.0.0
 license: internal
