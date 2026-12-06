@@ -1,4 +1,4 @@
-﻿---
+---
 name: auth-oracle-enum
 aliases: ["登录报错都一样怎么判", "哪些用户名是真的", "试出锁定阈值", "找回密码当oracle"]
 description: >-

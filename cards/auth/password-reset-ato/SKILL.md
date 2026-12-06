@@ -1,4 +1,4 @@
-﻿---
+---
 name: password-reset-ato
 aliases: ["找回密码能不能劫持", "重置链接的token能不能猜", "Host头投毒改重置链接", "忘记密码那里打进去"]
 description: >-

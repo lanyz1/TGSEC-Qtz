@@ -1,4 +1,4 @@
-﻿---
+---
 name: data-join-assembly
 aliases: ["几个接口拼一张表", "id能不能join起来", "能不能拼出完整人员档案", "joinkey怎么选", "几份JSONL差字段怎么合"]
 description: >-

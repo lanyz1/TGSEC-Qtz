@@ -1,7 +1,7 @@
 ---
 name: drupal-installer-resume-takeover
 aliases: ["drupal装完还能进install", "重装页面把管理员顶掉", "install.php还开着能接管", "drupal恢复安装劫持账号"]
-description: 'Use when Drupal /core/install.php answers on a finished site: resumed installer replaces user 1.'
+description: "Use when Drupal /core/install.php answers on a finished site: resumed installer replaces user 1."
 tags: [drupal, installer, takeover, preauth, php, sa-core, cve-2026-132165]
 ---
 

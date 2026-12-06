@@ -1,4 +1,4 @@
-﻿---
+---
 name: mfa-bypass
 aliases: ["谷歌验证码怎么绕", "短信码过不去", "密码对了卡在验证码", "解除谷歌验证入口"]
 description: >-

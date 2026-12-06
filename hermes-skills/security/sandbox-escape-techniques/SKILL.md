@@ -1,5 +1,6 @@
 ---
 name: sandbox-escape-techniques
+aliases: ["python沙箱怎么跑出来", "docker里怎么逃到宿主机", "chroot能不能跳出去", "seccomp限制绕不过去"]
 layer: material
 description: >-
   Sandbox escape playbook. Use when breaking out of Python sandbox, Lua sandbox, seccomp filter, chroot jail, container/Docker, browser sandbox, or namespace isolation to achieve unrestricted code execution or file access.
