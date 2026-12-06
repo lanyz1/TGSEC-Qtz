@@ -139,3 +139,6 @@ hermes-skills/.curator_ledger.jsonl
 
 # 别名回灌备份（cleanup 2026-12-06）：arsenal/*.py.bak-alias-* 只留本地，不进库
 *.bak-alias-*
+
+# 点目录盲区修复的备份（cleanup 2026-12-06）：arsenal/*.py.bak-ararchive-* 只留本地，不进库
+*.bak-ararchive-*

@@ -128,15 +128,26 @@ def disp(p):
 stubs_skipped = 0
 stub_map = {}       # stub 卡名 -> superseded_by 目标名（基线里的旧卡名顺着它落到现役卡）
 paths, role_of = [], {}
+
+# 点目录（.archive 等）glob 的 `**` 进不去：门禁的「磁盘口径」会漏掉这些卡，
+# 反而把索引里正常的 .archive 卡误判成「索引有、磁盘无」的 dangling。
+# 与 arsenal_build.iter_skill_md 口径一致：点目录照进，跳过元数据/工具点目录。
+DOT_SKIP_RE = re.compile(r"^\.(git|curator_backups|hub)$|^\.curator_ledger")
+
+def iter_skill_md(root):
+    for dp, dns, fns in os.walk(root):
+        dns[:] = [d for d in dns if not DOT_SKIP_RE.match(d)]
+        f = os.path.join(dp, "SKILL.md")
+        if "SKILL.md" in fns and os.path.isfile(f):
+            yield f
+
 for R in ROOTS:
     if not os.path.isdir(R):
         probs.append(f"卡根不存在：{R}（ARSENAL_ROOTS / ARSENAL_SKILLS 配错，索引建得再对也调不到）")
         continue
     role = "cards" if os.path.basename(R.rstrip("/\\")).lower() == "cards" else "skills"
     n_this = 0
-    for p in glob.glob(os.path.join(R, "**", "SKILL.md"), recursive=True):
-        if not os.path.isfile(p):
-            continue
+    for p in iter_skill_md(R):
         parts = os.path.relpath(p, R).split(os.sep)
         if "references" in parts or ".curator_backups" in parts:
             continue

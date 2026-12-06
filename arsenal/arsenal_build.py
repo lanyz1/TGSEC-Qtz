@@ -268,15 +268,27 @@ stubs_skipped = 0
 scanned = 0
 roots_seen = {}
 
+# 点目录（.archive 等）不被 glob 的 `**` 命中：glob 的递归遍历跳过点开头目录，
+# 导致 <根>/.archive/<card>/SKILL.md 永远进不了索引（2026-12-06 实测漏 2 张：
+# .archive/github + .archive/hermes-agent-skill-authoring）。
+# 改 os.walk：点目录照进，但跳过元数据/工具点目录（.git / .curator_backups / .hub / .curator_ledger*）。
+# 非点目录下的遍历结果与原 glob('**/SKILL.md') 逐文件比对完全一致（2581/2581、111/111）。
+DOT_SKIP_RE = re.compile(r"^\.(git|curator_backups|hub)$|^\.curator_ledger")
+
+def iter_skill_md(root):
+    for dp, dns, fns in os.walk(root):
+        dns[:] = [d for d in dns if not DOT_SKIP_RE.match(d)]
+        f = os.path.join(dp, "SKILL.md")
+        if "SKILL.md" in fns and os.path.isfile(f):
+            yield f
+
 for R in ROOTS:
     if not os.path.isdir(R):
         roots_seen[os.path.basename(R)] = "MISSING"
         continue
     role = "cards" if os.path.basename(R.rstrip("/\\")).lower() == "cards" else "skills"
     n_this = 0
-    for p in glob.glob(os.path.join(R, "**", "SKILL.md"), recursive=True):
-        if not os.path.isfile(p):
-            continue
+    for p in iter_skill_md(R):
         rel = os.path.relpath(p, R)
         parts = rel.split(os.sep)
         if "references" in parts or ".curator_backups" in parts:
