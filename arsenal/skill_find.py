@@ -9,6 +9,133 @@ Usage:
 import os, re, sys, json, sqlite3, math, argparse
 from pathlib import Path
 
+import functools
+
+# ── 子串误命中闸（ASCII 词边界）─────────────────────────────────────
+# 老口径是裸 `tok in text`，ASCII 短词于是吃进更长的词：
+#   word ⊂ password / wordpress、orm ⊂ ObjectStateFormatter、us/se ⊂ reuse，
+#   结果「word 报告」被 password-spray 抢走、「ORM 注入」被 ObjectStateFormatter 抢走。
+# 现在：纯 ASCII 且长度 >=3 的 token 按词边界匹配；含中文（二字组靠子串才有用）
+# 或含 -/_ 等符号的 token（cve-2024-xxx / ci/cd / ad ）保持原子串语义。
+# 开关（默认关 = 老口径）：SKILLFIND_TOKEN_BOUNDARY=1 打开 ASCII 词边界闸。
+TOKEN_BOUNDARY = os.environ.get("SKILLFIND_TOKEN_BOUNDARY", "0") == "1"
+# 正文深度计数要不要也走词边界。正文只在前 80 名里重排（造不出假候选），而英文正文里
+# 屈折形（Kerberoasting / scanners）是正常写法，卡死边界会白丢召回 —— 默认关闭，
+# 要连正文计数一起卡边界时设 SKILLFIND_BODY_BOUNDARY=1。
+BODY_BOUNDARY = os.environ.get("SKILLFIND_BODY_BOUNDARY", "0") == "1"
+# 边界口径：
+#   strict  只用 (?<![a-z0-9])tok(?![a-z0-9]) —— 字面口径。
+#           实测代价：英文屈折形全丢（kerberoasting 不再命中 kerberoast、scanners 不再
+#           命中 scanner），Set A/同口径 top3 掉 ~0.9pp，而 word⊂password、orm⊂ObjectStateFormatter
+#           这类 infix 假命中跟屈折是两回事。
+#   inflect 词边界 + 右侧英文屈折后缀白名单（s/es/ed/ing/ings/er/ers/ion/ions/ly/al）。
+#           屈折照旧命中，而 password/wordpress/ObjectStateFormatter 仍然被挡住
+#           （press 不在白名单、orm 在 ObjectStateFormatter 里是 infix，左侧边界就否了）。
+#   graded  词边界命中给满分、只被更长单词撞上的子串命中按 SUB_W 折算（默认 0.25）。
+#           既不丢「creds→credentials」「exist→existing」这种词形模糊召回，也不让
+#           password/wordpress/ObjectStateFormatter 这种撞进别人单词的命中把分吃满。
+BOUNDARY_MODE = os.environ.get("SKILLFIND_BOUNDARY_MODE", "graded")
+SUB_W = float(os.environ.get("SKILLFIND_SUB_W", "0.25"))
+_INFLECTS = ("ings", "ing", "ion", "ions", "ers", "er", "es", "ed", "ly", "al", "s", "")
+_ASCII_TOK_RE = re.compile(r"^[a-z0-9]+$", re.I)
+# 词边界判定用的「词内字符」集合（等价于正则里的 [a-z0-9] + IGNORECASE）
+_ALNUM = frozenset("abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+
+
+@functools.lru_cache(maxsize=4096)
+def _tok_pattern(tok):
+    """按 token 缓存编译好的边界正则（2657 张卡 x 多 token 不重复编译）。"""
+    core = r"(?<![a-z0-9])" + re.escape(tok)
+    if BOUNDARY_MODE == "inflect":
+        core += r"(?:ings|ing|ion|ions|ers|er|es|ed|ly|al|s)?"
+    return re.compile(core + r"(?![a-z0-9])", re.I)
+
+
+def _needs_boundary(tok):
+    return TOKEN_BOUNDARY and len(tok) >= 3 and _ASCII_TOK_RE.match(tok) is not None
+
+
+def _right_ok(text, j):
+    """右侧边界：strict 要求立刻断词；inflect 允许后面跟一个英文屈折后缀。"""
+    if BOUNDARY_MODE == "strict":
+        return j >= len(text) or text[j] not in _ALNUM
+    for sfx in _INFLECTS:
+        k = j + len(sfx)
+        if text.startswith(sfx, j) and (k >= len(text) or text[k] not in _ALNUM):
+            return True
+    return False
+
+
+def _needs_boundary_n(tok):
+    """正文计数口：多一道 BODY_BOUNDARY 开关（正文只重排已有候选，召回风险更大）。"""
+    return BODY_BOUNDARY and _needs_boundary(tok)
+
+
+def _hit(tok, text):
+    """查询词是否命中字段文本：ASCII 短词走词边界，其余保持子串。
+
+    text 需已 lower()（现有调用点都在 lower 过的字段上判断）。
+    """
+    if not tok or not text:
+        return False
+    if not _needs_boundary(tok):
+        return tok in text
+    if tok not in text:      # 便宜的子串预判：绝大多数 token 在这张卡的字段里根本不出现
+        return False
+    return _tok_pattern(tok).search(text) is not None
+
+
+def _hitw(tok, text):
+    """命中强度：1.0=词边界命中，SUB_W=只被更长单词撞上，0=没命中。
+
+    graded 模式下用它替代布尔 _hit —— 假命中的分被压低而不是清零，
+    这样「creds 撞上 credentials」这类词形模糊召回还在，但压不过真正写对词的卡。
+    """
+    if BOUNDARY_MODE != "graded":
+        return 1.0 if _hit(tok, text) else 0.0
+    if not tok or not text:
+        return 0.0
+    if not _needs_boundary(tok):
+        return 1.0 if tok in text else 0.0
+    if tok not in text:          # 便宜的子串预判先走：绝大多数 token 根本不出现
+        return 0.0
+    if _tok_pattern(tok).search(text):
+        return 1.0
+    return SUB_W
+
+
+def _hit_n(tok, text, cap=8):
+    """命中次数，封顶 cap（正文深度加分沿用 min(c,8) 的口径）。
+
+    口径与 _hit 相同，但用 find() 逐次定位再看两侧字符，代价 O(命中数)，
+    不用整段正文过一遍正则 —— 2657 张卡 x 5466 条评测查询才扛得住。
+    """
+    if not tok or not text:
+        return 0
+    if not _needs_boundary_n(tok):
+        return min(text.count(tok), cap)
+    raw = text.count(tok)
+    if not raw:
+        return 0
+    # graded 下结果 = min(n + (raw-n)*SUB_W, cap)，随 n 单调增；撞满 cap 的两种情形直接返回，
+    # 不必把正文里每一次出现都走一遍（否则 the/use 这类高频词的正文计数会把整轮评测拖慢十倍）。
+    graded = BOUNDARY_MODE == "graded"
+    if graded and raw * SUB_W >= cap:
+        return float(cap)
+    n = 0
+    L = len(tok)
+    i = text.find(tok)
+    while i >= 0:
+        j = i + L
+        if (i == 0 or text[i - 1] not in _ALNUM) and _right_ok(text, j):
+            n += 1
+            if n >= cap:
+                return float(cap)
+        i = text.find(tok, i + 1)
+    if graded:
+        return min(n + (raw - n) * SUB_W, float(cap))
+    return float(min(n, cap))
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.environ.get("ARSENAL_DB") or os.path.join(HERE, "arsenal.db")
 
@@ -219,18 +346,23 @@ def main():
             if not t:
                 continue
             wt = w * idf.get(t, 1.0)
-            if t in name:
-                s += 110 * wt; hit.append("name")
-            if ALIAS_MODE in ("bigram", "both") and t in alias and idf.get(t, 1.0) >= ALIAS_IDF_MIN:
+            g = _hitw(t, name)
+            if g:
+                s += 110 * wt * g; hit.append("name")
+            if ALIAS_MODE in ("bigram", "both") and _hitw(t, alias) and idf.get(t, 1.0) >= ALIAS_IDF_MIN:
                 s += ALIAS_W * (min(wt, ALIAS_TOKEN_CAP) if ALIAS_TOKEN_CAP > 0 else wt); hit.append("alias")
-            if t in desc:
-                s += 45 * wt; hit.append("desc")
-            if t in tags:
-                s += 40 * wt; hit.append("tags")
-            if t in heads:
-                s += 25 * wt; hit.append("head")
-            if t in exc:
-                s += 8 * wt; hit.append("body")
+            g = _hitw(t, desc)
+            if g:
+                s += 45 * wt * g; hit.append("desc")
+            g = _hitw(t, tags)
+            if g:
+                s += 40 * wt * g; hit.append("tags")
+            g = _hitw(t, heads)
+            if g:
+                s += 25 * wt * g; hit.append("head")
+            g = _hitw(t, exc)
+            if g:
+                s += 8 * wt * g; hit.append("body")
         if len(hit) >= 2:
             s += len(set(hit)) * 12
         if phase_terms:
@@ -291,14 +423,14 @@ def main():
     if not args.fast:
         for i, (s, r, hit) in enumerate(top):
             try:
-                body = card_text(r)
+                body = card_text(r).lower()
             except Exception:
                 continue
             cnt = 0
             for t, w in terms:
-                c = body.lower().count(t)
+                c = _hit_n(t, body, 8)
                 if c:
-                    cnt += min(c, 8) * w * idf.get(t, 1.0)
+                    cnt += c * w * idf.get(t, 1.0)
             if cnt:
                 top[i] = (s + min(25.0, cnt * 0.8), r, hit | {"deep"})
         top.sort(key=lambda x: (-x[0], -(x[1]["use_count"] or 0), x[1]["name"]))
