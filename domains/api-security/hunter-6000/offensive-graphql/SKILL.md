@@ -1,3 +1,8 @@
+---
+name: offensive-graphql
+description: "GraphQL Vulnerabilities"
+---
+
 # SKILL: GraphQL Vulnerabilities
 
 ## Metadata

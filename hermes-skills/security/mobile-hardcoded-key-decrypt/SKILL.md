@@ -1,5 +1,11 @@
 ---
 name: mobile-hardcoded-key-decrypt
+description: >-
+  测绘引擎·Skill: 移动端硬编码密钥多层加密壳破解。
+  APK/IPA 中 API 密钥被 AES/DES/RSA 加密后嵌入 SO/Binary 时，
+  用本卡定位加密主密钥 → 识别加密模式 → 解密全量密钥对。
+  包含 jadx/apktool 反编译命令、Frida hook 模板、Ghidra 分析脚本。
+  适用任何将 secretId/secretKey/apiKey 放在 native 层的应用。
 aliases: ["apk里密钥是加密的", "so层里翻主密钥", "反编译完找不到key", "native层那把锁怎么开"]
 category: mobile-reverse
 priority: P1
@@ -23,12 +29,6 @@ metadata:
   version: "2.0"
   updated: "2026-09-04"
   author: SurveyEngine
-description: >-
-  测绘引擎·Skill: 移动端硬编码密钥多层加密壳破解。
-  APK/IPA 中 API 密钥被 AES/DES/RSA 加密后嵌入 SO/Binary 时，
-  用本卡定位加密主密钥 → 识别加密模式 → 解密全量密钥对。
-  包含 jadx/apktool 反编译命令、Frida hook 模板、Ghidra 分析脚本。
-  适用任何将 secretId/secretKey/apiKey 放在 native 层的应用。
 globs:
   - "*.so"
   - "*.apk"

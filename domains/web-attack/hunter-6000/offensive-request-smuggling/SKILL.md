@@ -1,3 +1,8 @@
+---
+name: offensive-request-smuggling
+description: "HTTP Request Smuggling"
+---
+
 # SKILL: HTTP Request Smuggling
 
 ## Metadata

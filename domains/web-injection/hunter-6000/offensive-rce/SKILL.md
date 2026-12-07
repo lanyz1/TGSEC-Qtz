@@ -1,3 +1,8 @@
+---
+name: offensive-rce
+description: "Remote Code Execution"
+---
+
 # SKILL: Remote Code Execution
 
 ## Metadata

@@ -1,3 +1,8 @@
+---
+name: offensive-keylogger-arch
+description: "Novel research"
+---
+
 # SKILL: Novel research
 
 ## Metadata

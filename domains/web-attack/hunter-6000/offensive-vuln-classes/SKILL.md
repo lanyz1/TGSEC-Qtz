@@ -1,3 +1,8 @@
+---
+name: offensive-vuln-classes
+description: "Week 1: Vulnerability Classes with Real-World Examples"
+---
+
 # SKILL: Week 1: Vulnerability Classes with Real-World Examples
 
 ## Metadata

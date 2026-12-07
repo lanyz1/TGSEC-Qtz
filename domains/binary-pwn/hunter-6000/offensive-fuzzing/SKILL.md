@@ -1,3 +1,8 @@
+---
+name: offensive-fuzzing
+description: "Fuzzing"
+---
+
 # SKILL: Fuzzing
 
 ## Metadata

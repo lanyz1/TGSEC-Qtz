@@ -1,3 +1,8 @@
+---
+name: offensive-xxe
+description: "XML External Entity (XXE) Injection"
+---
+
 # SKILL: XML External Entity (XXE) Injection
 
 ## Metadata

@@ -1,3 +1,8 @@
+---
+name: offensive-xss
+description: "Cross-Site Scripting (XSS)"
+---
+
 # SKILL: Cross-Site Scripting (XSS)
 
 ## Metadata

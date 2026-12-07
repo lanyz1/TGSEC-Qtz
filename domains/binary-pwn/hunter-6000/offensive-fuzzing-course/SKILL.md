@@ -1,3 +1,8 @@
+---
+name: offensive-fuzzing-course
+description: "Week 2: Finding Vulnerabilities Through Fuzzing"
+---
+
 # SKILL: Week 2: Finding Vulnerabilities Through Fuzzing
 
 ## Metadata

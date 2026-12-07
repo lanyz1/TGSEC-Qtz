@@ -1,3 +1,8 @@
+---
+name: offensive-ssti
+description: "Server-Side Template Injection (SSTI)"
+---
+
 # SKILL: Server-Side Template Injection (SSTI)
 
 ## Metadata

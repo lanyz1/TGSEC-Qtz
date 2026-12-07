@@ -1,9 +1,0 @@
----
-name: hunt-cicd
-superseded_by: cards/nonweb/ci-cd-supply-chain
-deprecated_on: 2026-12-04
----
-
-# hunt-cicd（已合并）
-
-内容已并入 `cards/nonweb/ci-cd-supply-chain`；保留此文件只为旧引用可解析。

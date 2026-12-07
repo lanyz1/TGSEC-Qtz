@@ -1,3 +1,8 @@
+---
+name: offensive-parameter-pollution
+description: "HTTP Parameter Pollution (HPP)"
+---
+
 # SKILL: HTTP Parameter Pollution (HPP)
 
 ## Metadata

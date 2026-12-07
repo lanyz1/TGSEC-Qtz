@@ -1,3 +1,8 @@
+---
+name: offensive-mitigations
+description: "Modern Kernel Exploit Mitigations"
+---
+
 # SKILL: Modern Kernel Exploit Mitigations
 
 ## Metadata

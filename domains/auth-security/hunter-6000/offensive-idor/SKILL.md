@@ -1,3 +1,8 @@
+---
+name: offensive-idor
+description: "Insecure Direct Object References (IDOR)"
+---
+
 # SKILL: Insecure Direct Object References (IDOR)
 
 ## Metadata

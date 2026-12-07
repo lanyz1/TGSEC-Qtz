@@ -1,3 +1,8 @@
+---
+name: offensive-sqli
+description: "SQL Injection"
+---
+
 # SKILL: SQL Injection
 
 ## Metadata

@@ -1,3 +1,8 @@
+---
+name: offensive-waf-bypass
+description: "WAF Bypass Techniques"
+---
+
 # SKILL: WAF Bypass Techniques
 
 ## Metadata
