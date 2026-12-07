@@ -428,7 +428,7 @@ Check official OAuth token is intact:
 ```bash
 python3 -c "
 import json
-cred = json.load(open(r\"C:\\Users\\<user>\\.claude\\.credentials.json\"))
+cred = json.load(open(r\"C:\\Users\\<USER>\\.claude\\.credentials.json\"))
 print('OAuth:', 'claudeAiOauth' in cred)
 print('Subscription:', cred.get('claudeAiOauth', {}).get('subscriptionType', 'N/A'))
 "

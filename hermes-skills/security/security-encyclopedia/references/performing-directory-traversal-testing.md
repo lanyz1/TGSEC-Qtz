@@ -226,7 +226,7 @@ HIGH_VALUE_WIN=(
   "C:\\Windows\\win.ini"
   "C:\\Windows\\System32\\drivers\\etc\\hosts"
   "C:\\inetpub\\wwwroot\\web.config"
-  "C:\\Users\\Administrator\\.ssh\\id_rsa"
+  "C:\\Users\\<USER>\\.ssh\\id_rsa"
   "C:\\xampp\\apache\\conf\\httpd.conf"
   "C:\\xampp\\mysql\\data\\mysql\\user.MYD"
 )

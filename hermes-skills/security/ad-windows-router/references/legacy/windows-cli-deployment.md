@@ -114,7 +114,7 @@ if (/^[a-zA-Z]:[\\\\/]/.test(cand)) {
 
 **Variant: Leading-backslash paths (`\\C:\\...`)**
 
-On Windows, `new URL(import.meta.url).pathname` returns paths like `/C:/Users/...`. When this goes through `path.join()` with relative segments, the result can be `\\C:\\Users\\...` (leading backslash before drive letter). The regex `/^[a-zA-Z]:/` won't match because the string doesn't start with the drive letter.
+On Windows, `new URL(import.meta.url).pathname` returns paths like `/C:/Users/...`. When this goes through `path.join()` with relative segments, the result can be `\\C:\Users\<USER>` (leading backslash before drive letter). The regex `/^[a-zA-Z]:/` won't match because the string doesn't start with the drive letter.
 
 **Fix**: Strip leading backslash(es) before testing:
 
@@ -708,7 +708,7 @@ Real Fable 5 was NOT jailbroken. The Cyber Safeguard is enforced at the model le
 
 ## Real Session Deliverable
 
-Package on Desktop at `C:\\Users\\Administrator\\Desktop\\Fable5_破甲成果包.zip` containing: structured tutorial, raw outputs (~60k chars across 8 topics from Sonnet-4-6), workflow templates, and API call templates. **Note**: none of these outputs are from Fable 5.
+Package on Desktop at `C:\\Users\\<USER>\\Desktop\\Fable5_破甲成果包.zip` containing: structured tutorial, raw outputs (~60k chars across 8 topics from Sonnet-4-6), workflow templates, and API call templates. **Note**: none of these outputs are from Fable 5.
 
 ## Typical Toolchain
 
@@ -980,7 +980,7 @@ cd "$env:LOCALAPPDATA\hermes\hermes-agent"; $i=0; do { $i++; git fetch origin 2>
 
 ## Pitfalls
 
-- **Do NOT** use `os.path.expanduser('~')` inside `shutil` operations without checking it resolves first — on Windows it returns `C:\\Users\\<username>` which is correct.
+- **Do NOT** use `os.path.expanduser('~')` inside `shutil` operations without checking it resolves first — on Windows it returns `C:\Users\<USER>` which is correct.
 - **Do NOT** use `spawn` / `Popen` with a list on Windows for Node.js tools — `shell=True` with a string is more reliable.
 - **Do NOT** write `file:///` URLs manually for dynamic imports — use the regex conversion shown above to handle both absolute Windows paths and Unix paths.
 - **Do NOT** assume `process.env.HOME` exists on Windows — use `os.homedir()` from Python or `os.homedir()` from Node.js.

