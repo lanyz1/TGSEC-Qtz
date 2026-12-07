@@ -1,5 +1,6 @@
 ---
 name: gpu-cloud-rental
+aliases: ["想租张A100跑模型", "云上按小时租显卡", "租GPU部署模型", "vast.ai上租卡怎么弄"]
 description: >-
   测绘引擎·Rent cloud GPUs (Vast.ai/RunPod) for model deployment.
 owned: true

@@ -1,5 +1,6 @@
 ---
 name: fastadmin-surface-mapping
+aliases: ["fa站先摸一遍资产", "tp5黑盒怎么起手", "这种站扫什么路径", "黑盒打点先看什么"]
 description: Use when targeting FastAdmin/ThinkPHP 5.x black-box.
 ---
 

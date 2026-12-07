@@ -8,7 +8,7 @@
 ## 结论
 
 - **xvip 在磁盘上没有独立案卷目录**，只以技能包形式存在：
-  `/root/.hermes/skills/security/xwallet-xvip-merchant-wallet-pentest/` = SKILL.md + `references/` × 40，共 **276K**。
+  `<DSH_HOME>/skills/security/xwallet-xvip-merchant-wallet-pentest/` = SKILL.md + `references/` × 40，共 **276K**。
   该包内 grep「游戏」= **0 命中** ⇒ 该案卷是 X钱包 / 商户担保钱包，业务里根本没有游戏厂商。
   它拿到的是 `POST /common/verifyAuthToken` 免鉴权商户担保台账（`token` 拼进 SQL `LIKE`，`_` 未转义可枚举全表），实测去重 **8 家商户 ≈ 2.23M USDT**；上游供应商是**大喜号铺**（卖 TG 号 / 接码），不是游戏厂商。
 - **真正拿到游戏厂商接口的是 `/root/cases/hengongbet/`**。

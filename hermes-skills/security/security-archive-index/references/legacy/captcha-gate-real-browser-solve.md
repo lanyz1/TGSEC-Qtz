@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/captcha-gate-real-browser-solve/SKILL.md on 2026-10-21 -->
-
 ---
 name: captcha-gate-real-browser-solve
+aliases: ["滑块挡住接口了", "真浏览器拖滑块过闸", "拿token让app自己发"]
 description: "Use when 滑块/人机校验挡在受控端点前: 真浏览器真鼠标过闸取 token, 并让 App 自己把请求发出去。"
 version: 1.0.0
 license: MIT
 platforms: [linux, macos, windows]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/captcha-gate-real-browser-solve`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/captcha-gate-real-browser-solve/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/captcha-gate-real-browser-solve/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/captcha-gate-real-browser-solve`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/captcha-gate-real-browser-solve/…')`，不要相对 `references/legacy/` 解析。
 
 # 人机校验闸 · 真浏览器过闸取证
 

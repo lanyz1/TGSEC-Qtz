@@ -1,5 +1,6 @@
 ---
 name: jellyfin-vuln-matrix
+aliases: ["jellyfin的SVG能外连吗", "影音库改id能看别人记录", "ffmpeg参数能注入吗", "这个影音版本有哪些洞"]
 description: "Jellyfin v12.2 四条：SVG SSRF、IDOR、FFmpeg 参数注入。"
 version: 1.0.0
 revision_date: 2026-11-17

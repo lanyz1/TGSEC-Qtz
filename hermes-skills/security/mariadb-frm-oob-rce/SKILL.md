@@ -1,5 +1,6 @@
 ---
 name: mariadb-frm-oob-rce
+aliases: ["mariadb的frm文件能打", "frm解析越界读", "mariadb读到rce", "打mariadb数据库"]
 description: "Use when 打 MariaDB：.frm 解析 OOB 读→RCE。"
 ---
 

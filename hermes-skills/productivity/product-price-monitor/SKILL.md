@@ -1,5 +1,6 @@
 ---
 name: product-price-monitor
+aliases: ["盯着商品降价提醒", "机票掉价通知我", "价格监控怎么盯", "商品改价了发消息"]
 description: "Watch product, flight, or listing prices; alert on target."
 version: 0.1.0
 author: Ben Barclay (benbarclay), Hermes Agent

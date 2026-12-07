@@ -1,5 +1,6 @@
 ---
 name: cod-ecommerce-launch
+aliases: ["货到付款站怎么上线", "绑域名上斗篷", "跨境单页站部署", "单页商城站搭起来"]
 description: "COD电商站部署上线: CentOS+PHP+SQLite/HTTPS/斗篷/像素。触发: 部署、上线、绑域名、斗篷。"
 version: 1.0.0
 license: MIT

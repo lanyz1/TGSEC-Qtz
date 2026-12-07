@@ -204,8 +204,8 @@ HIGH_VALUE_LINUX=(
   "/var/www/html/.env"
   "/var/www/html/config.php"
   "/var/www/html/wp-config.php"
-  "/home/user/.ssh/id_rsa"
-  "/home/user/.bash_history"
+  "<WORKDIR>/.ssh/id_rsa"
+  "<WORKDIR>/.bash_history"
   "/root/.bash_history"
   "/var/log/auth.log"
 )
@@ -226,7 +226,7 @@ HIGH_VALUE_WIN=(
   "C:\\Windows\\win.ini"
   "C:\\Windows\\System32\\drivers\\etc\\hosts"
   "C:\\inetpub\\wwwroot\\web.config"
-  "C:\\Users\\Administrator\\.ssh\\id_rsa"
+  "C:\\Users\\<USER>\\.ssh\\id_rsa"
   "C:\\xampp\\apache\\conf\\httpd.conf"
   "C:\\xampp\\mysql\\data\\mysql\\user.MYD"
 )
@@ -289,7 +289,7 @@ A .NET application serves files via `?path=docs\manual.pdf`. Traversing to `..\.
 |------|--------|
 | /etc/passwd | User enumeration (42 accounts) |
 | /var/www/html/.env | Database credentials exposed |
-| /home/deploy/.ssh/id_rsa | SSH private key recovered |
+| <WORKDIR>/.ssh/id_rsa | SSH private key recovered |
 | /proc/self/environ | Environment variables with API keys |
 
 ### Filter Bypass Required

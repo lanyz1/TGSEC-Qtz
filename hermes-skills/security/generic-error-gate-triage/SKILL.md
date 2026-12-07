@@ -1,5 +1,6 @@
 ---
 name: generic-error-gate-triage
+aliases: ["啥请求都报同一个错", "全站就返回一个错误页", "每个包回来都长一个样", "分不清是WAF还是真错"]
 description: "Use when every request returns the same generic error."
 version: 1.0.0
 license: MIT

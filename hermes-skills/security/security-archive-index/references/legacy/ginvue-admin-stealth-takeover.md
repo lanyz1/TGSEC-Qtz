@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/ginvue-admin-stealth-takeover/SKILL.md on 2026-10-21 -->
-
 ---
 name: ginvue-admin-stealth-takeover
+aliases: ["GVA注册个号改成超管", "authorityId888植入管理员", "伪造adminJWT进后台"]
 description: >-
  GIN-VUE-ADMIN 管理面静默提权：开放注册写 authorityId=888 植入超管 →
  getSystemConfig 泄 JWT 密钥 → 伪造 admin JWT；可选 setUserAuthority 二次植入；
@@ -10,7 +9,9 @@ description: >-
  植入超管、静默提权时使用。领奖 getConfigs/sendCReward 仍走 ginvue-admin-reward。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ginvue-admin-stealth-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ginvue-admin-stealth-takeover/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/ginvue-admin-stealth-takeover/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ginvue-admin-stealth-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ginvue-admin-stealth-takeover/…')`，不要相对 `references/legacy/` 解析。
 
 # GIN-VUE-ADMIN 静默提权（植入超管 / 伪造 JWT）
 

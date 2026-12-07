@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/productivity/pdf/SKILL.md on 2026-10-21 -->
-
 ---
 name: pdf
+aliases: ["pdf里能藏东西吗", "几个pdf合并一下", "pdf表单怎么填", "扫描件提取文字"]
 description: "PDF files: create, read, merge, fill, OCR, edit text."
 version: 1.1.0
 author: Nous Research
@@ -14,7 +13,9 @@ metadata:
     related_skills: [docx, xlsx, powerpoint]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/pdf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/pdf/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/productivity/pdf/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/pdf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/pdf/…')`，不要相对 `references/legacy/` 解析。
 
 # PDF Skill
 

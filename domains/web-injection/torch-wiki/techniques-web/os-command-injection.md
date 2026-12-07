@@ -141,7 +141,7 @@ tasklist                   # Windows
 # Read sensitive files
 cat /etc/passwd
 cat /etc/shadow
-cat /home/user/.ssh/id_rsa
+cat <WORKDIR>/.ssh/id_rsa
 ```
 
 ## Key payloads / examples

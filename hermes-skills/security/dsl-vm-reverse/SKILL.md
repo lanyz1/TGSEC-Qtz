@@ -1,5 +1,6 @@
 ---
 name: dsl-vm-reverse
+aliases: ["风控引擎虚拟机怎么逆", "这段wasm看不懂", "opcode怎么提取出来", "js写的虚拟机还原逻辑"]
 description: 逆向基于 JavaScript 实现的自定义 WASM 虚拟机/风控引擎：VM 识别、Opcode 提取分类、运行时捕获、状态码还原。触发关键词：DSL VM、虚拟机逆向、风控引擎、WASM 逆向。
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: hp-deskjet-4900-print-fix
+aliases: ["惠普打印机打不出纸", "打印机IPP连不上", "惠普那台打印机报错", "打印驱动装不上"]
 description: >-
   测绘引擎·Use when HP Deskjet 4900 print fails. IPP driver broken.
 owned: true

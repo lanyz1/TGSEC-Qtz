@@ -59,7 +59,7 @@ assembled.
 
 When the user provides a GitHub URL to clone and analyse:
 
-1. **Clone** the repo. Use WSL (`wsl -d kali-linux -u kali -- git clone <url> /home/kali/<reponame>`). **Do not clone directly to the Windows `raw/git/` path** -- `git clone` fails on Windows filesystem mounts due to a `chmod` error on `.git/config.lock`. After cloning, record the WSL path in `raw/manifest.md` (e.g. `/home/kali/<reponame>`).
+1. **Clone** the repo. Use WSL (`wsl -d kali-linux -u kali -- git clone <url> <WORKDIR>/<reponame>`). **Do not clone directly to the Windows `raw/git/` path** -- `git clone` fails on Windows filesystem mounts due to a `chmod` error on `.git/config.lock`. After cloning, record the WSL path in `raw/manifest.md` (e.g. `<WORKDIR>/<reponame>`).
 2. **Read** all relevant source files (code, README, headers).
 3. **Register** the slug `git-<reponame>` in `raw/manifest.md` under `## Git Research Repositories` -- include path, file count, and key topics.
 4. **Create or update** the relevant technique page(s) with mechanisms, code examples, detection notes, and real-world context drawn from the code.

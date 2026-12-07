@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/ui-handoff-verification/SKILL.md on 2026-10-21 -->
-
 ---
 name: ui-handoff-verification
+aliases: ["界面基线怎么交接", "别人接手的页面怎么验", "交接完界面跑不起来", "把界面基线发给另一个模型"]
 description: >-
   测绘引擎·Use when handing a UI baseline to another AI coder.
 owned: true
@@ -9,7 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ui-handoff-verification`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ui-handoff-verification/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/ui-handoff-verification/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ui-handoff-verification`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ui-handoff-verification/…')`，不要相对 `references/legacy/` 解析。
 
 # ui-handoff-verification（测绘引擎）
 

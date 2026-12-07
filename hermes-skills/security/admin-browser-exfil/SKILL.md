@@ -1,5 +1,6 @@
 ---
 name: admin-browser-exfil
+aliases: ["浏览器里把数据带出来", "后台页面数据往外传", "浏览器导出被拦怎么绕"]
 description: "Use when exfil from an admin browser must work."
 version: 1.0.0
 license: MIT

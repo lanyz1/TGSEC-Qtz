@@ -1,5 +1,6 @@
 ---
 name: requesting-code-review
+aliases: ["提交前先扫一遍代码", "代码安全门禁过不了", "合并前帮我审下代码", "这段代码有没有洞"]
 description: "Pre-commit review: security scan, quality gates, auto-fix."
 version: 2.1.0
 author: Hermes Agent (adapted from obra/superpowers + MorAlekss)

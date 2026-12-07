@@ -1,5 +1,6 @@
 ---
 name: member-api-account-harvest
+aliases: ["会员接口批量捞账号", "手机号列表拿去撞登录", "会员列表整批拖下来", "用会员接口批量拉人"]
 description: "Use when harvesting member accounts, team lists, or PII; cross-case phone-list replay into login oracles."
 version: 1.0.0
 tags: [pentest, member-api, whitelist, credential, idor, mobile]

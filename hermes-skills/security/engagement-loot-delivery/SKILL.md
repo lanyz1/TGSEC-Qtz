@@ -1,5 +1,6 @@
 ---
 name: engagement-loot-delivery
+aliases: ["跑出来的数据怎么给你", "拖库的数据打包发我", "用户数据导成文件", "这批料怎么交付"]
 description: "Use when delivering dumped user data as files to the user."
 version: 1.0.0
 tags: [pentest, exfiltration, deliverables, csv, reporting]

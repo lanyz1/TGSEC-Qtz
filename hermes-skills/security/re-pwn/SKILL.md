@@ -1,5 +1,6 @@
 ---
 name: re-pwn
+aliases: ["栈溢出怎么打", "ret2libc还能用吗", "格式化字符串怎么泄漏", "想直接拿个shell"]
 description: >
   CTF pwn 入门：栈溢出、格式化字符串、ret2libc。
   触发词：pwn、栈溢出、格式化字符串、ret2libc、ROP、shellcode 注入

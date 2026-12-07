@@ -1,5 +1,6 @@
 ---
 name: tampermonkey-spa-automation
+aliases: ["油猴脚本注入单页应用", "Vue页面抓不到token", "油猴拦截接口请求", "单页轮询怎么写", "脚本一刷新就失效"]
 description: >-
   测绘引擎·Techniques for writing and debugging Tampermonkey user scripts against Single Page
   Applications (Vue/React) — API interception, token extraction, polling fallbacks, and

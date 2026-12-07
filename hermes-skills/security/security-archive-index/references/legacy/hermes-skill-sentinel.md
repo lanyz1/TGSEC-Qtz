@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/hermes-skill-sentinel/SKILL.md on 2026-10-21 -->
-
 ---
 name: hermes-skill-sentinel
+aliases: ["技能库监控哨兵", "外门技能自动收编", "边跑边总结技能", "技能库有没有新卡进来", "自动ingest怎么开的"]
 description: >-
   测绘引擎·Hermes 技能库自监控哨兵。用户提到 Hermes 边跑边总结 skill、
   外门技能自动收编、监控技能库、补齐测绘引擎、策展器流水 curator_ledger、
@@ -10,7 +9,9 @@ description: >-
   长跑监控骨架见 长跑监控与哨兵作业链手法.md；打站仍走专卡。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hermes-skill-sentinel`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hermes-skill-sentinel/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hermes-skill-sentinel/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hermes-skill-sentinel`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hermes-skill-sentinel/…')`，不要相对 `references/legacy/` 解析。
 
 # Hermes 技能库自监控哨兵
 

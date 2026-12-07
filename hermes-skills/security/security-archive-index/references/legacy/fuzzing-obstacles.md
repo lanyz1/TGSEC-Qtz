@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/fuzzing-obstacles/SKILL.md on 2026-10-21 -->
-
 ---
 name: fuzzing-obstacles
+aliases: ["fuzz卡在校验和过不去", "有crc校验怎么fuzz", "覆盖率一直上不去", "把校验先patch掉"]
 description: >-
  测绘引擎·Techniques for patching code to overcome fuzzing obstacles. Use when checksums,
  global state, or other barriers block fuzzer progress. --- # Overcoming Fuzzing
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/fuzzing-obstacles`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/fuzzing-obstacles/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/fuzzing-obstacles/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/fuzzing-obstacles`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/fuzzing-obstacles/…')`，不要相对 `references/legacy/` 解析。
 
 # fuzzing-obstacles（测绘引擎）
 

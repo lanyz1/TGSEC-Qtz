@@ -1,5 +1,6 @@
 ---
 name: qavlixor-prod-data-audit
+aliases: ["线上价格跟表格对不上", "批量改价怎么核", "连生产库查商品价", "价格改完要发广播通知"]
 description: >-
   测绘引擎·核对/修正 qavlixor 生产库商品价格(SKU vs 上架Excel基准)。psql 通道+广播。
 owned: true

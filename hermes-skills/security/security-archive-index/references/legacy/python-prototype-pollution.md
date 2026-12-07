@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/python-prototype-pollution/SKILL.md on 2026-10-21 -->
-
 ---
 name: python-prototype-pollution
+aliases: ["python里属性注入", "递归合并能污染属性吗", "Flask原型链污染"]
 description: Python 原型链污染（属性注入/Class Pollution）检测与利用。当目标为 Python Web 应用（Flask/Sanic/Django/FastAPI）且存在递归合并(merge)、深度属性设置(pydash.set_)、JSON…
 metadata:
   tags: "prototype-pollution,python,pydash,merge,class-pollution,attribute-injection,flask,sanic,jinja2,rce,原型链污染,属性注入,deep,set_,__class__,__init__,proto,class pollution,深度设置,递归合并,globals,配置污染,cookie,octal,八进制,bypass,绕过,waf"
   category: "exploit"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/python-prototype-pollution`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/python-prototype-pollution/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/python-prototype-pollution/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/python-prototype-pollution`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/python-prototype-pollution/…')`，不要相对 `references/legacy/` 解析。
 
 # Python 原型链污染方法论
 

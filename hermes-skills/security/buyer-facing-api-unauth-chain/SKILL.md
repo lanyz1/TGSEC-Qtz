@@ -1,5 +1,6 @@
 ---
 name: buyer-facing-api-unauth-chain
+aliases: ["商家后台全401怎么办", "只有买家接口能打", "买家token能越权吗", "前端接口没鉴权能干嘛"]
 description: >-
   Use when 只有买家/公开前端 API 可打（商家后台全 401）时：买家面未鉴权链 + 应用层节流记账键伪造。
 ---

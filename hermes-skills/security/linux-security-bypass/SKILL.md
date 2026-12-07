@@ -1,5 +1,6 @@
 ---
 name: linux-security-bypass
+aliases: ["rbash限制怎么绕出去", "只读文件系统写不进去", "命令被审计全记下来了", "noexec目录还能执行吗"]
 description: >-
   Linux security mechanism bypass playbook. Use when facing restricted bash/rbash, read-only or noexec filesystems, AppArmor, SELinux, seccomp filters, or audit logging that must be evaded during post-exploitation.
 ---

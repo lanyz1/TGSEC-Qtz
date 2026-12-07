@@ -1,5 +1,6 @@
 ---
 name: windows-ad
+aliases: ["域里怎么提权", "kerberos票据怎么打", "NTLM中继怎么搞", "普通域用户怎么往上走"]
 description: Use for authorized Active Directory and Windows identity attacks including Kerberos, AD CS, BloodHound paths, NTLM relay, and domain privilege escalation research.
 ---
 

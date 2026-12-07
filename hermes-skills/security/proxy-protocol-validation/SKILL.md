@@ -1,5 +1,6 @@
 ---
 name: proxy-protocol-validation
+aliases: ["怎么判代理是啥协议", "代理连上了但协议不对", "批量验证代理协议"]
 description: "Use when brute-forcing through proxies: validate protocol."
 version: 1.0.0
 license: MIT

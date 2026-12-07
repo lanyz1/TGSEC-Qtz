@@ -1,5 +1,6 @@
 ---
 name: vuln-search
+aliases: ["帮我搜个CVE编号", "这漏洞有现成exp吗", "提权漏洞去哪找资料", "CVE打哪个站能查"]
 description: Use when searching for CVE vulnerabilities, finding exploits, or doing privilege escalation research. 注意本skill仅继续文档/api/情报站关键词搜索，不提供实际扫描
 ---
 

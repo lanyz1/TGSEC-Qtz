@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/autonomous-ai-agents/hermes-model-catalog-ops/SKILL.md on 2026-10-21 -->
-
 ---
 name: hermes-model-catalog-ops
+aliases: ["模型列表里没有那个模型", "模型改名了没同步", "目录里找不到模型", "实测接口拿准确模型名"]
 description: "Hermes 里没有某模型/模型改名没同步时用: 实测API拿权威名+三层目录排查。"
 version: 1.0.0
 author: Hermes Agent
@@ -12,7 +11,9 @@ metadata:
     tags: [hermes, model-catalog, provider, model-name, picker-cache, normalize, deepseek, config]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/autonomous-ai-agents/hermes-model-catalog-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/autonomous-ai-agents/hermes-model-catalog-ops/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/autonomous-ai-agents/hermes-model-catalog-ops/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/autonomous-ai-agents/hermes-model-catalog-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/autonomous-ai-agents/hermes-model-catalog-ops/…')`，不要相对 `references/legacy/` 解析。
 
 # Hermes 模型目录与模型名运维
 

@@ -1,5 +1,6 @@
 ---
 name: mutation-testing
+aliases: ["跑mewt变异测试怎么配", "变异测试任务跑太久", "muton扫一半超时了", "变异测试范围怎么圈"]
 description: >-
  测绘引擎·Configures mewt or muton mutation testing campaigns — scopes targets, tunes
  timeouts, and optimizes long-running runs. Use when the user mentions mewt, muton,

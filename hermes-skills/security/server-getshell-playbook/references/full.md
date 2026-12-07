@@ -1,6 +1,6 @@
 # server-getshell-playbook — 全文续篇
 
-> 主卡保留前 8 节；本文件从第 9 节起。原文件：`/root/.hermes/skills/security/server-getshell-playbook/SKILL.md`
+> 主卡保留前 8 节；本文件从第 9 节起。原文件：`<DSH_HOME>/skills/security/server-getshell-playbook/SKILL.md`
 
 ## 方法论铁律
 

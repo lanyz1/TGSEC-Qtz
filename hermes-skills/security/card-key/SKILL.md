@@ -1,5 +1,6 @@
 ---
 name: card-key
+aliases: ["卡密怎么批量生成", "卡密生成规则是啥", "激活码能猜到吗", "卡密校验能不能绕"]
 description: >-
   Card/key/cdkey generation and verification workflow. Trigger: card key, cdkey, generate key, card gen, 卡密, 生成卡密, 卡密生成, 序列号生成, activation code.
 ---

@@ -1,5 +1,6 @@
 ---
 name: waf-block-layer-triage
+aliases: ["全是404不知道哪层拦的", "封禁页是哪一层出的", "验证码墙后面是啥"]
 description: "Use when an edge 404, ban code, or captcha gate hides which layer blocks."
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: dangling-markup-injection
+aliases: ["有HTML注入但打不了JS", "CSP卡住脚本怎么绕", "注入没闭合标签捞token", "sanitizer把事件全删了"]
 description: 测绘引擎·Dangling markup injection playbook. Use when HTML injection is possible but JavaScript execution is blocked (CSP, sanitizer strips event handlers, WAF blocks script tags) — exfiltrate CSRF tokens, session data, and page content by injecting unclosed HTML tags that capture subsequent page content.
 ---
 

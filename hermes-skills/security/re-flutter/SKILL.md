@@ -1,5 +1,6 @@
 ---
 name: re-flutter
+aliases: ["libapp.so怎么还原符号", "Flutter程序逆向看哪里", "Dart的包怎么脱"]
 description: Flutter/Dart AOT 逆向：libapp.so 快照分区解析、符号还原、Dart VM 动态分析。触发词：Flutter、Dart、libapp.so、AOT snapshot、kernel_blob、flutter_assets、Dart VM
 capabilities: [hybrid-app-analysis]
 ---

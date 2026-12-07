@@ -167,7 +167,7 @@ service ctf
     protocol = tcp
     wait = no
     user = ctf
-    server = /home/ctf/run.sh
+    server = <WORKDIR>/run.sh
     type = UNLISTED
     port = 9999
 }

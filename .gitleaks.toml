@@ -1,0 +1,19 @@
+# gitleaks 配置 —— TGSEC-Qtzuu 是「渗透知识库」，卡片正文天然带占位凭据与公开示例值：
+#   curl -u guest:guest / admin:admin / elastic:elastic / USER:PASS
+#   Authorization: Bearer USER_TOKEN / token ghp_<占位>
+#   RFC6455 示例 nonce dGhlIHNhbXBsZSBub25jZQ==、jwt.io 演示 JWT、alg:none 演示串
+#   mimikatz 示例 masterkey、Supabase ANON_KEY 前缀示例、JeecgBoot 演示 AES key/iv
+# 这些是教学内容，不是泄漏。
+#
+# 只放行 .md 知识卡；脚本 / 配置 / yml / json / py 等继续走 gitleaks 默认规则严格扫描，
+# 真密钥落在那些文件里仍会被抓。
+title = "TGSEC-Qtzuu"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "pentest knowledge cards carry placeholder / public sample credentials by design"
+paths = [
+  '''(?i)^(domains|hermes-skills|cards|docs)/.*\.md$''',
+]

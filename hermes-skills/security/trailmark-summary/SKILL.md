@@ -1,5 +1,6 @@
 ---
 name: trailmark-summary
+aliases: ["这仓库用什么语言写的", "先看个大概结构", "入口点一共几个", "依赖清单拉一下"]
 description: >-
  测绘引擎·Runs a Trailmark summary analysis on a codebase. Returns auto-detected languages,
  entry point count, and dependency list. Use when vivisect or galvanize needs a quick

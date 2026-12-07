@@ -1,5 +1,6 @@
 ---
 name: pg-operator-session-chain
+aliases: ["PG电子那套登录链", "gameurl参数怎么用", "seoul那串指纹", "verify换tk怎么走"]
 description: "PG Soft 运营商 session 链：gameurl/seoul/pgs 指纹、gi 参数关键、verify 换 tk、WebLobby 登录。触发：PG Soft/gameurl/seoul.net/pgs.net/gi 参数。"
 version: 1.0.0
 created_by: agent

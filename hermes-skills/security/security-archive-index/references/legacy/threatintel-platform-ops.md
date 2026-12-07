@@ -1,18 +1,19 @@
-<!-- archived from /root/.hermes/skills/security/threatintel-platform-ops/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/threatintel-platform-ops/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/threatintel-platform-ops/SKILL.md on 2026-10-21 -->
-
 ---
 name: threatintel-platform-ops
+aliases: ["搭个MISP收情报", "TAXII订阅怎么接", "IOC过期了怎么清", "情报自动封IP咋做"]
 description: "Use when 搭情报平台/狩猎:MISP、TAXII、IOC生命周期、SOAR。"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/threatintel-platform-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/threatintel-platform-ops/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/threatintel-platform-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/threatintel-platform-ops/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/threatintel-platform-ops/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/threatintel-platform-ops/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/threatintel-platform-ops/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/threatintel-platform-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/threatintel-platform-ops/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/threatintel-platform-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/threatintel-platform-ops/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/threatintel-platform-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/threatintel-platform-ops/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/threatintel-platform-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/threatintel-platform-ops/…')`，不要相对 `references/legacy/` 解析。
 
 # 威胁情报平台工程与情报驱动运营（threatintel-platform-ops）
 

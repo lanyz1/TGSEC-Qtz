@@ -1,5 +1,6 @@
 ---
 name: cn-app-rotating-infra-mining
+aliases: ["域名轮换从TXT挖", "解析记录里找真域名", "资产一直在换怎么盯", "DNS记录能挖出后端吗"]
 description: "Use when a CN app hides rotating domains via DNS TXT."
 version: 1.0.0
 license: MIT

@@ -1,5 +1,6 @@
 ---
 name: php-ldap-audit
+aliases: ["ldap过滤器能注入吗", "用户输入拼进ldap查询", "域名登录那里能绕认证吗"]
 description: PHP Web 源码 LDAP 注入审计工具。识别用户可控数据进入 LDAP filter/DN 构造并被 ldap_search/ldap_read 执行，输出可利用性分级、PoC 与修复建议（禁止省略）。
 ---
 

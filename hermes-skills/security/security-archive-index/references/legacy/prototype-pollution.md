@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/prototype-pollution/SKILL.md on 2026-10-21 -->
-
 ---
 name: prototype-pollution
+aliases: ["原型链污染怎么打", "合并参数能污染对象吗", "前端污染能不能到命令执行", "服务端合并JSON提权", "模板注入接上污染"]
 description: >-
  Prototype Pollution 完整手法：客户端 DOM-XSS via PP、
  服务端 Node.js PP RCE（AST Injection、Template Injection）、
@@ -13,7 +12,9 @@ description: >-
 version: 1.0.0
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/prototype-pollution`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/prototype-pollution/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/prototype-pollution/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/prototype-pollution`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/prototype-pollution/…')`，不要相对 `references/legacy/` 解析。
 
 # Prototype Pollution 完整手法
 

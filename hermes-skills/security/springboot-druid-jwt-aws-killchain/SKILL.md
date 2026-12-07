@@ -1,5 +1,6 @@
 ---
 name: springboot-druid-jwt-aws-killchain
+aliases: ["druid监控台没密码", "jwt密钥伪造身份", "海外云资金盘怎么打", "fastjson反序列化怎么打"]
 description: >-
   Spring Boot + Druid + JWT + AWS/多云架构的完整杀伤链。适用于中国开发团队部署在
   海外云（AWS/阿里云）的资金盘/博彩/SaaS 平台。涵盖：Druid 情报收割 → JWT 密钥

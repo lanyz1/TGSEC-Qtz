@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/autonomous-ai-agents/codex/SKILL.md on 2026-10-21 -->
-
 ---
 name: codex
+aliases: ["让codex帮我写个功能", "codex提个pr", "命令行调它改代码", "把活丢给codex干"]
 description: "Delegate coding to OpenAI Codex CLI (features, PRs)."
 version: 1.0.1
 author: Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [claude-code, hermes-agent]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/autonomous-ai-agents/codex`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/autonomous-ai-agents/codex/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/autonomous-ai-agents/codex/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/autonomous-ai-agents/codex`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/autonomous-ai-agents/codex/…')`，不要相对 `references/legacy/` 解析。
 
 # Codex CLI
 

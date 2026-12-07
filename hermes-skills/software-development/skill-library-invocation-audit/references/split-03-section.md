@@ -51,7 +51,7 @@
 - 索引由 frontmatter 的 `name`+`description` 生成，**拆 references 不会缩小索引**；要缩只能减条目，或把分类降成 names-only（Hermes 内部 `compact_categories` 机制，目前仅 coding posture 用）。
 - 930 张英文卡收进 `security-encyclopedia/references/` 后，索引只占 **1 条**——这是正确的 router 化样板。
 - 名字全在索引时，`skill_view(name)` 是精确读文件，**卡数量本身不会导致“调不到”**；但会导致“选不中”+ 常驻预算被吃——两种问题分开治：调不到查撞名/改名，选不中才减条目。先量 `prompt-size` 再动刀。
-- 索引快照缓存：`/root/.hermes/.skills_prompt_snapshot.json`；删掉再跑 `prompt-size` 可强制按当前库重建（本次由 2,158 条重建为 2,137 条）。
+- 索引快照缓存：`<DSH_HOME>/.skills_prompt_snapshot.json`；删掉再跑 `prompt-size` 可强制按当前库重建（本次由 2,158 条重建为 2,137 条）。
 
 ### 整库合并（减条目）执行顺序（2026-10-21 实测）
 

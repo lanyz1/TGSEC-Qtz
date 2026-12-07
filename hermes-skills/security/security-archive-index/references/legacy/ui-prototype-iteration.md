@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/ui-prototype-iteration/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/ui-prototype-iteration/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/ui-prototype-iteration/SKILL.md on 2026-10-21 -->
-
 ---
 name: ui-prototype-iteration
+aliases: ["做个后台界面原型", "仪表盘页面快速改", "原型改一版看看", "HTML原型怎么迭代"]
 description: >-
   测绘引擎·Design & iterate HTML UI prototypes (dashboards, backends).
 owned: true
@@ -12,11 +8,16 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ui-prototype-iteration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ui-prototype-iteration/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/ui-prototype-iteration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ui-prototype-iteration/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/ui-prototype-iteration/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/ui-prototype-iteration/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/ui-prototype-iteration/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ui-prototype-iteration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ui-prototype-iteration/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ui-prototype-iteration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ui-prototype-iteration/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ui-prototype-iteration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ui-prototype-iteration/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ui-prototype-iteration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ui-prototype-iteration/…')`，不要相对 `references/legacy/` 解析。
 
 # ui-prototype-iteration（测绘引擎）
 

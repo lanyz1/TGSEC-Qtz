@@ -1,5 +1,6 @@
 ---
 name: ai-api-relay-configuration
+aliases: ["API中转站接Cursor", "AI中转站配置", "中转站到要注意什么"]
 description: >-
   测绘引擎·配置AI中转站到CC Switch/Claude Code/Codex CLI/Cursor等工具。
 owned: true

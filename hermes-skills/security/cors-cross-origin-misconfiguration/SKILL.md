@@ -1,5 +1,6 @@
 ---
 name: cors-cross-origin-misconfiguration
+aliases: ["跨域信任怎么确认", "预检请求配置有没有问题", "浏览器里能不能读到接口", "这种跨域配置算不算错"]
 description: >-
   CORS misconfiguration testing playbook. Use when analyzing cross-origin trust, credentialed browser reads, origin reflection, preflight policy bugs, and browser-based access to authenticated APIs.
 ---

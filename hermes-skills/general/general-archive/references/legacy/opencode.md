@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/autonomous-ai-agents/opencode/SKILL.md on 2026-10-21 -->
-
 ---
 name: opencode
+aliases: ["让命令行帮我写代码", "叫它帮我改代码提pr", "代码review能不能交给它", "自动改完帮我提一下"]
 description: "Delegate coding to OpenCode CLI (features, PR review)."
 version: 1.2.0
 author: Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [claude-code, codex, hermes-agent]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/autonomous-ai-agents/opencode`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/autonomous-ai-agents/opencode/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/autonomous-ai-agents/opencode/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/autonomous-ai-agents/opencode`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/autonomous-ai-agents/opencode/…')`，不要相对 `references/legacy/` 解析。
 
 # OpenCode CLI
 

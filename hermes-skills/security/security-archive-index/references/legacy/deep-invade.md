@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/deep-invade/SKILL.md on 2026-10-21 -->
-
 ---
 name: deep-invade
+aliases: ["wordpress站怎么深入打", "插件漏洞怎么找", "js里挖接口"]
 description: "Deep pentest WP: SSRF, plugin CVE, JS mine, port scan chain."
 version: 1.1.0
 revision_date: 2026-07-25
@@ -23,7 +22,9 @@ related_skills:
   - phpinfo-to-rce
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/deep-invade`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/deep-invade/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/deep-invade/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/deep-invade`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/deep-invade/…')`，不要相对 `references/legacy/` 解析。
 
 # Deep Invade Skill
 

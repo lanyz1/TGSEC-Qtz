@@ -1,5 +1,6 @@
 ---
 name: member-api-oracle-enumeration
+aliases: ["只有会员接口能出数据", "会员接口枚举用户", "靠会员接口一点点翻", "会员接口当探测口子"]
 description: "Use when a member API is the only live data path."
 version: 1.0.0
 license: MIT

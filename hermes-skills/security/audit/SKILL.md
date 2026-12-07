@@ -1,5 +1,6 @@
 ---
 name: audit
+aliases: ["工控合规怎么审", "IEC62443对一遍", "工控那套合规检查"]
 description: 📋 工控安全合规审计 - IEC 62443 (ICS Compliance Audit - IEC 62443)
 ---
 

@@ -306,7 +306,7 @@ print(token)
 ```
 
 ```json
-{"alg":"HS256","kid":"../../home/user/.ssh/id_rsa"}
+{"alg":"HS256","kid":"../..<WORKDIR>/.ssh/id_rsa"}
 ```
 若服务进程有权限读取 SSH 私钥。
 

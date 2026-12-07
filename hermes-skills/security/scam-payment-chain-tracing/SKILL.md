@@ -1,5 +1,6 @@
 ---
 name: scam-payment-chain-tracing
+aliases: ["受害人的钱怎么走的", "资金流水怎么追下去", "充值地址往哪儿转", "涉案资金链路怎么画"]
 description: "Use when tracing a scam platform's victim money flow."
 ---
 

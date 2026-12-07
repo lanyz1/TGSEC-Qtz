@@ -1,5 +1,6 @@
 ---
 name: qavlixor-order-gen-rules
+aliases: ["后台手动开单怎么走", "生成订单规则在哪看", "改订单会不会串到别的模块", "订单生成完还要对哪些账"]
 description: >-
   测绘引擎·用 when 修改 qavlixor 订单生成(管理端生成订单)相关功能。生成规则+全链路联动+改动检查清单。
 owned: true

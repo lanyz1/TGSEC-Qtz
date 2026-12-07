@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/writing-lean-proofs/SKILL.md on 2026-10-21 -->
-
 ---
 name: writing-lean-proofs
+aliases: ["lean4证明卡住了怎么办", "mathlib里怎么加个定义", "帮我审下这段lean证明", "形式化定理怎么写成lean"]
 description: >-
  测绘引擎·Writes and reviews structured Lean 4 proofs and designs Lean libraries following
  Mathlib conventions. Use when proving theorems in Lean, formalizing mathematics or
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/writing-lean-proofs`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/writing-lean-proofs/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/writing-lean-proofs/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/writing-lean-proofs`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/writing-lean-proofs/…')`，不要相对 `references/legacy/` 解析。
 
 # writing-lean-proofs（测绘引擎）
 

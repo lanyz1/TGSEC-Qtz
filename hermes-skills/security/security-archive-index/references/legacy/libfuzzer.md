@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/libfuzzer/SKILL.md on 2026-10-21 -->
-
 ---
 name: libfuzzer
+aliases: ["clang编完直接开fuzz", "C代码怎么开始模糊测试", "覆盖率引导那套怎么跑起来"]
 description: >-
  测绘引擎·Coverage-guided fuzzer built into LLVM for C/C++ projects. Use for fuzzing C/C++
  code that can be compiled with Clang. --- # libFuzzer libFuzzer is an in-process,
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/libfuzzer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/libfuzzer/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/libfuzzer/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/libfuzzer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/libfuzzer/…')`，不要相对 `references/legacy/` 解析。
 
 # libfuzzer（测绘引擎）
 

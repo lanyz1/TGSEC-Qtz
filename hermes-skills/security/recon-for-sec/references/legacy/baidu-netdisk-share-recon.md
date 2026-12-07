@@ -1,18 +1,18 @@
-<!-- archived from /root/.hermes/skills/security/baidu-netdisk-share-recon/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/baidu-netdisk-share-recon/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/baidu-netdisk-share-recon/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/baidu-netdisk-share-recon/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/baidu-netdisk-share-recon/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/baidu-netdisk-share-recon/SKILL.md on 2026-10-21 -->
 
 ---
 name: baidu-netdisk-share-recon
 description: "百度网盘分享链接侦察:提取分享人身份+文件清单。触发 百度网盘/提取码。"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/baidu-netdisk-share-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/baidu-netdisk-share-recon/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/baidu-netdisk-share-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/baidu-netdisk-share-recon/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/baidu-netdisk-share-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/baidu-netdisk-share-recon/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/baidu-netdisk-share-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/baidu-netdisk-share-recon/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/baidu-netdisk-share-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/baidu-netdisk-share-recon/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/baidu-netdisk-share-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/baidu-netdisk-share-recon/…')`，不要相对 `references/legacy/` 解析。
 
 # 百度网盘分享链接侦察
 

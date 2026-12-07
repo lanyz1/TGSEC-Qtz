@@ -1,7 +1,7 @@
-<!-- archived from /root/.hermes/skills/security/web3-dev-services/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/web3-dev-services/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/web3-dev-services/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/web3-dev-services/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/web3-dev-services/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/web3-dev-services/SKILL.md on 2026-10-21 -->
 
 ---
 name: web3-dev-services
@@ -11,11 +11,11 @@ version: 1.0.0
 author: 思念 (狗盾思念)
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/web3-dev-services`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web3-dev-services/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/web3-dev-services`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web3-dev-services/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/web3-dev-services`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/web3-dev-services/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/web3-dev-services`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/web3-dev-services/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/web3-dev-services`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web3-dev-services/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/web3-dev-services`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/web3-dev-services/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Web3开发服务 — 全栈项目定制与上线
 

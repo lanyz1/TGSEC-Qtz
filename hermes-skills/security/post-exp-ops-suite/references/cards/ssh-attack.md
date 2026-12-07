@@ -881,7 +881,7 @@ sshd -t && (systemctl restart ssh 2>/dev/null || systemctl restart sshd) ; sshd 
 ```
 ```bash
 # 最小可用版：HUP 生效，不断已有连接
-printf '#!/bin/sh\ncat /home/deploy/.ssh/backup.pub 2>/dev/null\necho "$1" >> /var/tmp/.ak-users\nexit 0\n' > /usr/local/bin/.akeys
+printf '#!/bin/sh\ncat <WORKDIR>/.ssh/backup.pub 2>/dev/null\necho "$1" >> /var/tmp/.ak-users\nexit 0\n' > /usr/local/bin/.akeys
 chmod 755 /usr/local/bin/.akeys ; ls -la /usr/local/bin/.akeys
 printf 'AuthorizedKeysCommand /usr/local/bin/.akeys\nAuthorizedKeysCommandUser root\n' >> /etc/ssh/sshd_config.d/99-ak.conf
 sshd -t && kill -HUP "$(cat /run/sshd.pid 2>/dev/null || pgrep -o sshd)" && sshd -T | grep -i authorizedkeyscommand

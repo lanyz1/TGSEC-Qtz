@@ -1,5 +1,6 @@
 ---
 name: prototype-pollution
+aliases: ["原型链污染怎么打", "合并参数能污染对象吗", "前端污染能不能到命令执行", "服务端合并JSON提权", "模板注入接上污染"]
 description: >-
  Prototype Pollution 完整手法：客户端 DOM-XSS via PP、
  服务端 Node.js PP RCE（AST Injection、Template Injection）、
@@ -8,6 +9,9 @@ description: >-
  用户提到 prototype pollution、__proto__、constructor.prototype、
  lodash merge、PP RCE、AST injection 时使用。
  纯客户端 XSS 走 xss-exploit；Node.js RCE 后走 linux-post-exploit。
+  中文说法：原型链污染、原型链、__proto__、constructor.prototype、lodash merge、
+  merge 污染、PP RCE、客户端原型链、打 node 服务端。
+tags: [prototype-pollution, 原型链污染, 原型链, __proto__]
 version: 1.0.0
 ---
 

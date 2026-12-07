@@ -1,5 +1,6 @@
 ---
 name: bi-platform-exfiltration
+aliases: ["BI工具里批量导数据", "Metabase连的库能全拖吗", "看板后面那个库怎么导", "从BI平台把数仓拉空"]
 description: "Use when BI tools (Metabase etc.) found. Bulk DWH export."
 version: 0.1.0
 tags: [metabase, superset, bi, data-exfiltration, mbql, csv-export]

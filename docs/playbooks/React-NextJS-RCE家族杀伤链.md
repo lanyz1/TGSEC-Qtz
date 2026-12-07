@@ -11,13 +11,13 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/nextjs-ssr-hunt/SKILL.md`
+- `<DSH_HOME>/skills/security/nextjs-ssr-hunt/SKILL.md`
 
 ## 汇总内容
 
 ### nextjs-ssr-hunt
 
-来源：`/root/.hermes/skills/security/nextjs-ssr-hunt/SKILL.md`
+来源：`<DSH_HOME>/skills/security/nextjs-ssr-hunt/SKILL.md`
 
 # Next.js SSR 猎面（Cursor Skill）
 

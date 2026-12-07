@@ -1,3 +1,8 @@
+---
+name: offensive-osint-methodology
+description: "OSINT Methodology"
+---
+
 # SKILL: OSINT Methodology
 
 ## Metadata

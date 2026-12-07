@@ -1,5 +1,6 @@
 ---
 name: powerpoint
+aliases: ["用python生成ppt", "把报告做成幻灯片", "读一下ppt里的文字"]
 description: Create, read, edit .pptx decks with python-pptx.
 version: 1.1.0
 author: Nous Research

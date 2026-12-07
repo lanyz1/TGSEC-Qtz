@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/software-development/dogfood/SKILL.md on 2026-10-21 -->
-
 ---
 name: dogfood
+aliases: ["自己先点一遍找bug", "随便点点看有没有问题", "页面瞎点找报错", "测一轮把bug记下来"]
 description: "Exploratory QA of web apps: find bugs, evidence, reports."
 version: 1.0.0
 author: Teknium (teknium1), Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: []
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/software-development/dogfood`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/dogfood/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/software-development/dogfood/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/software-development/dogfood`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/dogfood/…')`，不要相对 `references/legacy/` 解析。
 
 # Dogfood: Systematic Web Application QA Testing
 

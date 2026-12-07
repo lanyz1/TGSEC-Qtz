@@ -1,5 +1,6 @@
 ---
 name: generated-api-client-mining
+aliases: ["前端包里翻接口清单", "SPA的接口怎么全扒出来", "生成的客户端能捡接口", "从js里扒全部接口"]
 description: "Use when a SPA ships an OpenAPI-generated API client."
 version: 1.0.0
 metadata:

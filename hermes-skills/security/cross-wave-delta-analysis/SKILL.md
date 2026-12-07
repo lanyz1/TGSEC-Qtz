@@ -1,5 +1,6 @@
 ---
 name: cross-wave-delta-analysis
+aliases: ["两次扫描结果对一下", "哪些资产是新冒出来的", "跟上一次侦察比多了啥", "新开的端口怎么挑出来"]
 description: Compare recon waves to find NEW, REGRESSED, PERSISTENT findings.
 version: 1.1.0
 revision_date: 2026-07-25

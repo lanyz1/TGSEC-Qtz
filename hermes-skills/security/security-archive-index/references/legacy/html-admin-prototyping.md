@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/html-admin-prototyping/SKILL.md on 2026-10-21 -->
-
 ---
 name: html-admin-prototyping
+aliases: ["先搭个后台页面试试", "卖家后台页面怎么写", "后台管理页原型拼一个", "随便画个管理界面"]
 description: >-
   测绘引擎·Admin/dashboard HTML prototypes (卖家端). Minimal first.
 owned: true
@@ -9,7 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/html-admin-prototyping`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/html-admin-prototyping/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/html-admin-prototyping/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/html-admin-prototyping`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/html-admin-prototyping/…')`，不要相对 `references/legacy/` 解析。
 
 # html-admin-prototyping（测绘引擎）
 

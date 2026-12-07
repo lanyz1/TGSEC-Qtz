@@ -1,5 +1,6 @@
 ---
 name: re-shellcode
+aliases: ["这段shellcode怎么解", "解码循环怎么找", "载荷能不能模拟跑一下", "位置无关代码怎么定位"]
 description: >
   Shellcode 分析：提取、解码循环、模拟执行。
   触发词：shellcode、shell code、位置无关、解码循环、恶意载荷

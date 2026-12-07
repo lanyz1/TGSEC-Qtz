@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/ghost-bits-cast-attack/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/ghost-bits-cast-attack/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/ghost-bits-cast-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: ghost-bits-cast-attack
+aliases: ["Javachar转byte掉高位", "Unicode高八位被截断绕WAF", "Tomcat文件名截断绕过"]
 description: >-
   Ghost Bits / Cast Attack — Java char→byte 缩窄 WAF 绕过全链（Black Hat Asia 2026）：
   Java `char` 16-bit 静默缩窄为 8-bit byte，高 8 位（Ghost Bits）丢失后
@@ -24,11 +20,16 @@ version: 1.0.0
 
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ghost-bits-cast-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ghost-bits-cast-attack/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/ghost-bits-cast-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ghost-bits-cast-attack/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/ghost-bits-cast-attack/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/ghost-bits-cast-attack/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/ghost-bits-cast-attack/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ghost-bits-cast-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ghost-bits-cast-attack/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ghost-bits-cast-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ghost-bits-cast-attack/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ghost-bits-cast-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ghost-bits-cast-attack/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ghost-bits-cast-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ghost-bits-cast-attack/…')`，不要相对 `references/legacy/` 解析。
 
 # Ghost Bits / Cast Attack — Java char→byte 缩窄 WAF 绕过全链
 

@@ -135,7 +135,7 @@ mosquitto_sub -h 10.10.10.30 -t "#"
 
 4. Subscribe to the device's pub topic (for responses), then send a test message to its sub topic — response reveals expected Base64 JSON format.
 
-5. Encode a `CMD` payload with `arg: "cat /home/user/flag.txt"` and publish to the sub topic; read the flag in the response on the pub topic listener.
+5. Encode a `CMD` payload with `arg: "cat <WORKDIR>/flag.txt"` and publish to the sub topic; read the flag in the response on the pub topic listener.
 
 ---
 

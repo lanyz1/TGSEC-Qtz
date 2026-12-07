@@ -1,5 +1,6 @@
 ---
 name: vault-credential-login
+aliases: ["登录密码别落地", "密码只走vault通道", "带验证码的登录怎么打", "登录密码从vault取"]
 description: Use when 登录带密码/验证码的站点：密码只走 vault 通道。
 ---
 # 密码 / 验证码登录：只走 vault 通道

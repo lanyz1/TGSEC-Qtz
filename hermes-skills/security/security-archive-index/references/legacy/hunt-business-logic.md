@@ -1,8 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-business-logic/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/hunt-business-logic/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/hunt-business-logic/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-business-logic
 description: Hunting skill for business logic vulnerabilities. Built from 12 public bug bounty reports. Covers coupon-race-stacking (Instacart, Stripe, Reverb), negative-quantity-in-cart price tampering (Upserve, Eternal/Zomato), decimal/fraction price-field overflow (Shipt), client-side checkout amount trust on PayPal redirect (WordPress.org), price-per-unit mass-assignment (Krisp), and archived-price swap / cart-TOCTOU (Stripe). Use when hunting business logic — heavy emphasis on financial-impact-demonstrated cases.
@@ -13,11 +8,16 @@ category: redteam
 tags: [business-logic, hunt, redteam]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-business-logic`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-business-logic/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-business-logic`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-business-logic/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hunt-business-logic/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/hunt-business-logic/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/hunt-business-logic/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-business-logic`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-business-logic/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-business-logic`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-business-logic/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-business-logic`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-business-logic/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-business-logic`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-business-logic/…')`，不要相对 `references/legacy/` 解析。
 
 ## Crown Jewel Targets
 

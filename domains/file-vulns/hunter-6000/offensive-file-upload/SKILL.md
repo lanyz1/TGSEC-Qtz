@@ -1,3 +1,8 @@
+---
+name: offensive-file-upload
+description: "File Upload Vulnerabilities"
+---
+
 # SKILL: File Upload Vulnerabilities
 
 ## Metadata

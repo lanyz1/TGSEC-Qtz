@@ -1,5 +1,6 @@
 ---
 name: remote-daemon-ops
+aliases: ["监控进程老是被杀", "怎么让后台进程不被kill", "跳板机上挂个保活进程", "setsid保住后台进程", "双调度防止掉线"]
 description: "部署监控daemon用: pkill自杀/setsid保活/双调度。触发: 部署监控, 跳板机, daemon。"
 tags: [pkill, 自杀, 误杀, 杀自己, 进程清理, 进程管理, 保活, 部署监控, 跳板机部署, 后台进程, 把自己杀了, 杀进程, 进程别杀, 误杀自己]
 ---

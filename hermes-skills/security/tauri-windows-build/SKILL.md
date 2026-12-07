@@ -1,5 +1,6 @@
 ---
 name: tauri-windows-build
+aliases: ["tauri程序怎么打安装包", "自己编译桌面客户端", "客户端改完怎么出包", "编译tauri老报错"]
 description: >-
   测绘引擎·Build/customize Tauri 2 apps on Windows (CC-Panes etc.).
 owned: true
@@ -26,7 +27,7 @@ pack: survey-skill
 | 组件 | 位置/版本 |
 |---|---|
 | Node | `D:\node22` (v22.23.2)，`npm config set registry https://registry.npmmirror.com` |
-| Rust | `C:\Users\Administrator\.cargo\bin` (1.97)，crates 走 rsproxy 稀疏索引（`~/.cargo/config.toml`） |
+| Rust | `C:\Users\<USER>\.cargo\bin` (1.97)，crates 走 rsproxy 稀疏索引（`~/.cargo/config.toml`） |
 | MSVC | VS2022 BuildTools `C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools`（含 Windows SDK 10.0.26100） |
 | CC-Panes 源码 | `D:\cc-pane`（GitHub wuxiran/cc-pane，Tauri2 + React19 + Rust workspace） |
 | target 目录 | `D:\cc-book-target`（项目 `.cargo/config.toml` 指定 `../cc-book-target`，仓库外） |
@@ -39,7 +40,7 @@ git-bash 的 `link.exe` 是 GNU coreutils 版（`D:\Git\usr\bin\link.exe`），r
 @echo off
 call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
 cd /d D:\cc-pane
-set PATH=C:\Users\Administrator\.cargo\bin;D:\node22;%PATH%
+set PATH=C:\Users\<USER>\.cargo\bin;D:\node22;%PATH%
 set CARGO_TARGET_DIR=D:/cc-book-target
 npm run tauri build 2>&1   &REM 或 cargo build -p cc-panes
 echo BUILD_EXIT:%ERRORLEVEL%
@@ -49,7 +50,7 @@ echo BUILD_EXIT:%ERRORLEVEL%
 
 ## 部署后的"每装必改"：config.toml 会被重置
 
-NSIS 安装**覆盖** `C:\Users\Administrator\.cc-panes\config.toml`，自定义壁纸 kind 会变回 `"none"`。装完必须重新 patch 成 `kind = "live"` **再启动**（应用启动时从该文件读设置，先改后启才生效）。设置权威源是 config.toml 不是 SQLite（data.db 无 settings 表）。日志：`AppData\Local\com.ccpanes.app\logs\cc-panes.log`（debug 版在 `~/.cc-panes-dev/`，dev/release 数据隔离）。
+NSIS 安装**覆盖** `C:\Users\<USER>\.cc-panes\config.toml`，自定义壁纸 kind 会变回 `"none"`。装完必须重新 patch 成 `kind = "live"` **再启动**（应用启动时从该文件读设置，先改后启才生效）。设置权威源是 config.toml 不是 SQLite（data.db 无 settings 表）。日志：`AppData\Local\com.ccpanes.app\logs\cc-panes.log`（debug 版在 `~/.cc-panes-dev/`，dev/release 数据隔离）。
 
 ## 加自定义壁纸/功能类型时：5 处白名单/active 判断必须全改
 

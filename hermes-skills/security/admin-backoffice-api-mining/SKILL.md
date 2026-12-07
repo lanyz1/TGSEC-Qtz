@@ -1,5 +1,6 @@
 ---
 name: admin-backoffice-api-mining
+aliases: ["低权token挖管理接口", "普通号能摸到后台接口", "拿小号token找管理API"]
 description: "Use when a low-priv token reaches an admin API. Mine it."
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: sonicwall-sma-erlang-rce-2026
+aliases: ["Erlang那个洞怎么打", "SMA1000打命令执行", "SSLVPN网关能直接打吗", "远程命令执行怎么弹shell", "防火墙设备版本有没有洞"]
 description: "Use when 打 SonicWall SMA 1000（Erlang RCE）。"
 version: 1.0.0
 tags: [sonicwall, sma, sma-1000, sma-1000-series, ssl-vpn, erlang, erlang-distribution, etf, external-term-format, websocket, websocket-proxy, couchdb, cve-2026-15409, 15409, rce, unauth, preauth, appliance, vpn-appliance, web-proxy]

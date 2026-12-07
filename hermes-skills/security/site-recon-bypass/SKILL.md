@@ -1,5 +1,6 @@
 ---
 name: site-recon-bypass
+aliases: ["真实IP怎么找", "套了CDN怎么找源站", "JWT能不能自己签", "后台只让内网访问怎么绕"]
 description: "测绘边界绕过总纲:源站主IP/CF/WAF/白名单/JWT。触发:测绘,找源站,真实IP,CF绕过,jwt"
 ---
 

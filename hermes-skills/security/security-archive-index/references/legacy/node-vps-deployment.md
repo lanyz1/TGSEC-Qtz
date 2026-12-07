@@ -1,9 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/node-vps-deployment/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/node-vps-deployment/SKILL.md on 2026-10-21 -->
-
 ---
 name: node-vps-deployment
+aliases: ["把next应用传到vps", "node项目怎么部署上线", "ssh上去起个服务", "部署完访问不到"]
 description: >-
   测绘引擎·Deploy Node/Next.js apps to a Linux VPS via SSH.
 owned: true
@@ -11,10 +8,14 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/node-vps-deployment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/node-vps-deployment/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/node-vps-deployment/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/node-vps-deployment/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/node-vps-deployment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/node-vps-deployment/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/node-vps-deployment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/node-vps-deployment/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/node-vps-deployment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/node-vps-deployment/…')`，不要相对 `references/legacy/` 解析。
 
 # node-vps-deployment（测绘引擎）
 

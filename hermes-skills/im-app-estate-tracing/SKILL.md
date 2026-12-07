@@ -1,5 +1,6 @@
 ---
 name: im-app-estate-tracing
+aliases: ["这个App背后是谁在运营", "顺着App摸到资金平台", "App壳公司怎么往上查"]
 description: "Use when tracing an app to its operator's fund platform."
 ---
 

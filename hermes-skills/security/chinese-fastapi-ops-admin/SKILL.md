@@ -1,5 +1,6 @@
 ---
 name: chinese-fastapi-ops-admin
+aliases: ["FG那套FastAPI后台", "听雨运营后台怎么进", "抖音泄露的运营后台", "运营后台接口能越权吗"]
 description: "Use for FG/听雨 FastAPI ops admins and sibling Douyin dumps."
 version: 1.0.9
 tags: [fastapi, openapi, fg-accounting, telegram-admin, tingyu, douyin, license]

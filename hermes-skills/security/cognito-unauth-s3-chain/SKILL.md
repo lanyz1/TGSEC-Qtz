@@ -1,5 +1,6 @@
 ---
 name: cognito-unauth-s3-chain
+aliases: ["换临时凭据列s3桶", "未认证身份能不能覆盖头像", "apk里硬编码身份池"]
 description: >-
  AWS Cognito 未认证身份池换临时凭据打 S3：APK/so/JS 硬编码 IdentityPoolId →
  GetId → GetCredentialsForIdentity → List/Get/Put/Delete。

@@ -1,5 +1,6 @@
 ---
 name: php-vendor-shell-family-attack
+aliases: ["厂商独立壳脚本审一遍", "收银中转的php壳", "代付脚本有没有洞", "这套支付壳怎么打"]
 description: "Use when 审计厂商独立 PHP 壳脚本族(中转/收银/代付)。"
 version: 1.0.0
 tags: [php, source-audit, ssrf, aes, vendor-family, 中转, 收银]

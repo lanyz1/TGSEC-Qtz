@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/wpda-anonymous-data-exfil/SKILL.md on 2026-10-21 -->
-
 ---
 name: wpda-anonymous-data-exfil
+aliases: ["wp数据插件没登录能读表", "appid挨个遍历拖数据", "表单接口绕过鉴权读全库", "wpda匿名克隆整张表"]
 description: >-
   WP Data Access (Premium) 插件匿名数据泄露全链：REST API anonymous authorization →
   app/get IDOR 主键遍历 → app/lov 绕过 defaultWhere → app/copy 匿名克隆 →
@@ -13,7 +12,9 @@ description: >-
 version: 1.0.0
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/wpda-anonymous-data-exfil`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/wpda-anonymous-data-exfil/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/wpda-anonymous-data-exfil/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/wpda-anonymous-data-exfil`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/wpda-anonymous-data-exfil/…')`，不要相对 `references/legacy/` 解析。
 
 # WP Data Access (WPDA) 匿名数据泄露全链（Cursor Skill）
 

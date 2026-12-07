@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/autonomous-ai-agents/hermes-model-providers/SKILL.md on 2026-10-21 -->
-
 ---
 name: hermes-model-providers
 description: "Use when adding custom models/keys in Hermes."
@@ -12,7 +10,9 @@ metadata:
     tags: [hermes, config, models, providers, aliases, openai-compatible, multi-model]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/autonomous-ai-agents/hermes-model-providers`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/autonomous-ai-agents/hermes-model-providers/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/autonomous-ai-agents/hermes-model-providers/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/autonomous-ai-agents/hermes-model-providers`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/autonomous-ai-agents/hermes-model-providers/…')`，不要相对 `references/legacy/` 解析。
 
 # Hermes Model Providers
 

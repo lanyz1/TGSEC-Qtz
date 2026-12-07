@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/software-development/spike/SKILL.md on 2026-10-21 -->
-
 ---
 name: spike
+aliases: ["先写个小demo试试", "花半天验证下想法", "能不能做先跑个原型", "扔了也不心疼的试验"]
 description: "Throwaway experiments to validate an idea before build."
 version: 1.0.0
 author: Hermes Agent (adapted from gsd-build/get-shit-done)
@@ -13,7 +12,9 @@ metadata:
     related_skills: [sketch, subagent-driven-development]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/software-development/spike`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/spike/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/software-development/spike/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/software-development/spike`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/spike/…')`，不要相对 `references/legacy/` 解析。
 
 # Spike
 

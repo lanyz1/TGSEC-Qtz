@@ -1,3 +1,8 @@
+---
+name: offensive-bug-identification
+description: "Bug Identification"
+---
+
 # SKILL: Bug Identification
 
 ## Metadata

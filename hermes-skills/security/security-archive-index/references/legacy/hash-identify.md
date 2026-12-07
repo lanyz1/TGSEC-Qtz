@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/hash-identify/SKILL.md on 2026-10-21 -->
-
 ---
 name: hash-identify
+aliases: ["这串哈希是什么算法", "32位那个是md5吗", "看着像bcrypt帮我认下", "ntlm哈希长什么样"]
 description: >-
   哈希族识别：bcrypt / crypt / JWT / MD5 / SHA / NTLM / argon2。
   触发：这是什么哈希、hash identifier、口令哈希识别。不是 GPU 爆破。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hash-identify`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hash-identify/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hash-identify/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hash-identify`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hash-identify/…')`，不要相对 `references/legacy/` 解析。
 
 # 哈希识别（测绘引擎）
 

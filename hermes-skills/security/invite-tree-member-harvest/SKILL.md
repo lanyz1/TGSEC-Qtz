@@ -1,5 +1,6 @@
 ---
 name: invite-tree-member-harvest
+aliases: ["团队接口把下级全列出来", "会员站有下级列表接口", "顺着邀请树拖全量会员", "team接口能看所有人"]
 description: "Use when a member site exposes team/subordinate endpoints."
 version: 0.1.0
 tags: [member-api, invite-tree, subordinate, bcrypt, lockout, cn-platform, fund-scam, userdata]

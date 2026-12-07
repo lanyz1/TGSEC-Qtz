@@ -1,5 +1,6 @@
 ---
 name: asset-takeover-feasibility
+aliases: ["老板问能不能接管", "悬空域名能不能拿下", "劫持这事怎么定论"]
 description: >-
   Use when 老板问能否劫持/接管站点。五路实测矩阵定论。
 ---

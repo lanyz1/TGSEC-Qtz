@@ -1,5 +1,6 @@
 ---
 name: engagement-status-cadence
+aliases: ["有变化再吱一声", "别刷屏只报变化", "隔一会报个进度"]
 description: "Use when user wants constant updates: change-only."
 version: 1.0.0
 license: MIT

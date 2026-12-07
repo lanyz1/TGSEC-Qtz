@@ -1,5 +1,6 @@
 ---
 name: windows-audio-device-management
+aliases: ["声音输出切到耳机", "音响没声音怎么切设备", "默认播放设备怎么改", "插上耳机还外放"]
 description: >-
   测绘引擎·Use when switching Windows audio output devices.
 owned: true

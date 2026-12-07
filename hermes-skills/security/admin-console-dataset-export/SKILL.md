@@ -1,5 +1,6 @@
 ---
 name: admin-console-dataset-export
+aliases: ["拿后台token拉全量数据", "分页器有坑怎么拉全", "导出通道到底在哪"]
 description: "Use when 拿到管理后台 token 要拉全量数据集：列表明文自证、导出通道、分页器陷阱、磁盘纪律。"
 version: 0.1.0
 tags: [admin-plane, export, laravel, pii, kyc, xlsx, disk-discipline]

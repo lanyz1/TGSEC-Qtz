@@ -1,5 +1,6 @@
 ---
 name: untrusted-poc-repo-audit
+aliases: ["别人写的脚本要不要先审一遍", "公开poc仓库里有没有后门", "下载的exp先看一眼再执行"]
 description: Use when auditing a public PoC/exploit repo.
 ---
 
@@ -18,8 +19,8 @@ description: Use when auditing a public PoC/exploit repo.
 同一个 CVE 在库里常以多个名字存在，媒体别名是最容易漏的一面：
 
 ```bash
-grep -ril "CVE-XXXX-XXXXXX\|<官方名>\|<媒体别名1>\|<媒体别名2>" --include=SKILL.md /root/.hermes/skills | head
-grep -ril "<产品名>\|<手法>" --include=SKILL.md /root/.hermes/skills | head
+grep -ril "CVE-XXXX-XXXXXX\|<官方名>\|<媒体别名1>\|<媒体别名2>" --include=SKILL.md <DSH_HOME>/skills | head
+grep -ril "<产品名>\|<手法>" --include=SKILL.md <DSH_HOME>/skills | head
 ```
 
 命中已有卡就**改定位，不新起同主题卡**：新卡只写「已有卡没覆盖的那条攻击面」，开头加一张「两条面」对照表指向旧卡。实例（2026-11）：CVE-2026-111497 库内已有 3 张卡覆盖 Node/Bun 通用面（别名 Node2Shell），新卡只写 WordPress pingback 专链。
@@ -188,7 +189,7 @@ lab 里真打出 `uid=33` 也可能是**地址辅助**的，不等于实战可�
 
 ```bash
 cp -r /tmp/CVE-XXXX-XXXXXX /root/p2s/CVE-XXXX-XXXXXX    # LOCAL 扫描路径，目录名带大写 CVE
-cd /root/.hermes/arsenal && python3 vuln_build.py        # 重建漏洞库
+cd <DSH_HOME>/arsenal && python3 vuln_build.py        # 重建漏洞库
 python3 arsenal_build.py                                 # 卡有改动也重建技能索引
 vuln_find "CVE-XXXX-XXXXXX"                              # 自证 TOP1 [CARD]
 skill_find "<产品> <手法>" --phase cve                    # 自证 TOP1

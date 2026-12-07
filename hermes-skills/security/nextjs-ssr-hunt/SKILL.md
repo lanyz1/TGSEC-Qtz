@@ -1,5 +1,6 @@
 ---
 name: nextjs-ssr-hunt
+aliases: ["13到16版本有什么洞能打", "中间件那串头能绕过登录", "图片组件能命令执行吗", "构建ID能遍历出数据吗", "猎面React2Shell"]
 description: >-
   Next.js 13-16 猎面：React2Shell RCE 家族（CVE-2025-55182 CVSS10 / CVE-2026-75604）、
   x-middleware-subrequest 旁路（CVE-2025-29927 / CVE-2026-64642）、2026-07 九CVE批量、

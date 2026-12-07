@@ -1,5 +1,6 @@
 ---
 name: admin-panel-export-harvest
+aliases: ["后台导出表格是空的", "导出的excel打不开", "导出功能怎么拉数据", "导出来全是乱码", "后台导数据没反应"]
 description: "Use when admin-panel exports look empty or unparsed."
 version: 1.0.0
 tags: [export, xlsx, ruoyi, data-scope, poidata, admin-panel]

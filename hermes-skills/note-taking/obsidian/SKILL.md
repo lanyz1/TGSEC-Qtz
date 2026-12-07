@@ -1,5 +1,6 @@
 ---
 name: obsidian
+aliases: ["笔记库存在哪", "帮我搜一下笔记内容", "批量改笔记标题", "往库里加一条记录"]
 description: Read, search, create, and edit notes in the Obsidian vault.
 version: 1.0.0
 author: Teknium (teknium1), Hermes Agent

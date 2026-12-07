@@ -1,5 +1,6 @@
 ---
 name: tma-web-asset-discovery
+aliases: ["FOFA批量挖小程序", "找一堆TMA站点", "这些小程序是不是博彩", "Telegram小程序资产怎么找"]
 description: "FOFA 批量发现 Telegram Mini App Web 资产。核心指纹 + 过滤 + 博彩分类。"
 version: 1.0.0
 license: MIT

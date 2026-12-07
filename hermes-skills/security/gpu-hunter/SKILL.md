@@ -1,5 +1,6 @@
 ---
 name: gpu-hunter
+aliases: ["打公网那台A100", "从算力面板提到root", "Ray未授权怎么打"]
 description: >-
   猎杀公网 GPU 服务器全链：FOFA/Quake 测绘 → Jupyter/Ray/MLflow/Docker/K8s 漏洞矩阵 → ROOT 提权与持久化。触发: GPU服务器, 猎杀GPU, A100, 5090, Jupyter未授权, Ray RCE。
 ---

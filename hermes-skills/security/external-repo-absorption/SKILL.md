@@ -1,5 +1,6 @@
 ---
 name: external-repo-absorption
+aliases: ["外部poc库怎么吸收", "把别人poc仓库吃进来", "别人那个POC仓库怎么扒下来", "把整个漏洞合集拉下来整理", "看到个开源项目想吸收进来"]
 description: Use when absorbing an external GitHub repo of PoCs.
 version: 1.0.0
 revision_date: 2026-11-17
@@ -72,7 +73,7 @@ curl -sL "https://api.github.com/repos/<u>/<r>/git/trees/<b>?recursive=1"
 验证：
 
 ```bash
-python3 /root/.hermes/arsenal/skill_find.py "<产品> <症状>" --phase recon | head -8
+python3 <DSH_HOME>/arsenal/skill_find.py "<产品> <症状>" --phase recon | head -8
 ```
 
 新卡必须**排第一**；score 4000+ 说明 name+desc+tags+headings 全命中。
@@ -101,7 +102,7 @@ python3 /root/.hermes/arsenal/skill_find.py "<产品> <症状>" --phase recon | 
 
 ```bash
 # 1) 卡里有没有出现过这个仓库的标识（owner / repo 名 / 标志性文件名）
-grep -ril -e '<owner>' -e '<repo>' /root/.hermes/skills --include=SKILL.md
+grep -ril -e '<owner>' -e '<repo>' <DSH_HOME>/skills --include=SKILL.md
 # 2) 命中卡里有没有引它的独有产物（文档名 / PoC 文件名 / 硬常量）
 grep -rnoE 'ANALYSIS\.md|Base64Trigger|0x[0-9a-f]{4}' <命中卡>
 ```
@@ -145,7 +146,7 @@ done
 **同名卡还要验内容**，光名字对上可能是自己另写的：
 
 ```bash
-md5sum /root/.hermes/skills/security/<n>/SKILL.md <repo>/skills/<n>/SKILL.md
+md5sum <DSH_HOME>/skills/security/<n>/SKILL.md <repo>/skills/<n>/SKILL.md
 # 更快的判断：比 description 行。完全一致 = 真吸收（本地版只是多了 version/license/category frontmatter）
 ```
 

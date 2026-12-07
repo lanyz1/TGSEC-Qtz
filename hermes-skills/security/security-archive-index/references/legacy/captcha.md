@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/captcha/SKILL.md on 2026-10-21 -->
-
 ---
 name: captcha
+aliases: ["极验滑块过不去", "腾讯滑块tdc怎么算", "数美滑块协议逆向", "易盾滑块拖不动"]
 description: >-
   验证码系列逆向 skill，统一处理极验 GT3/GT4 滑块协议、腾讯滑块 TDC/TCaptcha、网易易盾滑块、数美滑块、云片滑块、360 天御滑块、顶象/鼎象滑块任务。适合用户提供 register-slide、gettype.php、fullpage.9.x、slide.7.x、/get.php、/ajax.php、gcaptcha4.js、/load、/verify、/api/v3/get、/api/v3/check、/ca/v1/register、/ca/v2/fverify、/v1/jsonp/captcha/get、/v1/jsonp/captcha/verify、360 /api/v3/auth、360 /api/v3/check、顶象 /api/a、/api/p1、/api/p2、/api/v1、greenseer.js、dingxiang-sdk.js、_dx.UA、cap_union_prehandle、cap_union_new_verify、code.js、TDC.getData(true)、NECaptcha、sm.js、yp.js、rsa_1.js、cb/data/token/trace/rid/i/k/report/ac 样本，并要求还原验证码请求链、动态参数、滑动距离、轨迹或本地 Python/Node 纯协议脚本。不要用于通用图片识别、泛化找 sign 入口、只要 DevTools hook、纯 UI 样式问题、或非验证码 WAF/cookie 挑战。
 argument-hint: "[目标目录或样本] [平台: gt3/gt4/tencent/yidun/shumei/yunpian/tianyu360] [输出: python/node/protocol]"
 compatibility: "GT3/GT4 通常需要 Python requests + 本地 JS helper/pycryptodome；腾讯/易盾/数美/云片/360天御常需要 Node.js 或 execjs；图片阶段常用 ddddocr/PIL/OpenCV。"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/captcha`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/captcha/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/captcha/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/captcha`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/captcha/…')`，不要相对 `references/legacy/` 解析。
 
 # captcha
 

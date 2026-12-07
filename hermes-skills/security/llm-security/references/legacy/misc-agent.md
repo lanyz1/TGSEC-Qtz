@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/misc-agent/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/misc-agent/SKILL.md on 2026-10-21 -->
 
 ---
 name: misc-agent
@@ -7,7 +7,7 @@ description: >-
   Host头攻击
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/misc-agent`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/misc-agent/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/misc-agent`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/misc-agent/…')`，不要相对 `references/legacy/` 解析。
 
 > **测绘引擎适配**：本卡的「禁止使用 curl」「必须使用 http_test.py」等工具限制仅在 72stack-sec 独立工作流内生效。
 > 在测绘引擎常规作业中，curl / httpx / requests / 本库探针（`*_probe.py`）均可正常使用，不受本卡工具锁定约束。

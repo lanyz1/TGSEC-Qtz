@@ -1,5 +1,6 @@
 ---
 name: video-localization
+aliases: ["短视频翻成英文版", "外语配音加字幕怎么弄", "翻录视频换字幕咋做", "原声留不住BGM怎么保"]
 description: >-
   测绘引擎·Use when 把短视频翻录成外语版(英文等)——外语配音+烧录字幕替换+保留BGM. 全流程8步+ffmpeg坑位.
 owned: true

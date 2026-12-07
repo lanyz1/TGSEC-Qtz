@@ -1,5 +1,6 @@
 ---
 name: cicd-authz-source-audit
+aliases: ["CI流水线源码怎么审", "Operator鉴权有洞吗", "Web鉴权代码白盒看", "Operator权限能绕过"]
 description: "Use when 白盒审 CI/CD、K8s Operator、Web 鉴权源码。"
 ---
 

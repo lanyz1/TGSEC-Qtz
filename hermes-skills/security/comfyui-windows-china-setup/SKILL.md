@@ -1,5 +1,6 @@
 ---
 name: comfyui-windows-china-setup
+aliases: ["模型下不来装不上", "windows上跑起来出不了图", "装的时候依赖老报错"]
 description: >-
   测绘引擎·Use when installing/running ComfyUI on Windows in China.
 owned: true

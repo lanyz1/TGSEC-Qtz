@@ -1,5 +1,6 @@
 ---
 name: web-sec
+aliases: ["SQL注入有现成payload吗", "打XSS用哪套脚本", "web漏洞利用手册在哪"]
 description: "Use for web EXP/VUL SQLi XSS SSRF playbooks."
 version: 1.0.0
 ---

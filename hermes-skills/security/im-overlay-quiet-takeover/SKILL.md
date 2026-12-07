@@ -1,5 +1,6 @@
 ---
 name: im-overlay-quiet-takeover
+aliases: ["TIM账号能悄悄接管", "不惊动对方拿下IM号", "静默登进别人聊天账号"]
 description: "Use for quiet TIM/IM overlay account takeover."
 version: 1.0.0
 tags: [pentest, im, tim, quiet, takeover, otp, oneshot, waf]

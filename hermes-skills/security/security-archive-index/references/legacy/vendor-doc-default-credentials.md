@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/vendor-doc-default-credentials/SKILL.md on 2026-10-21 -->
-
 ---
 name: vendor-doc-default-credentials
+aliases: ["swagger示例账号能登", "文档里的默认密码试过没", "文档示例凭据还能用吗", "接口文档给的token没换吧", "文档Swaggerapidocs"]
 description: "触发: 厂商公开 API 文档/Swagger/api/docs。先试文档示例凭据(运营方照抄默认值)。"
 version: 1.0.0
 license: MIT
 
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/vendor-doc-default-credentials`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/vendor-doc-default-credentials/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/vendor-doc-default-credentials/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/vendor-doc-default-credentials`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/vendor-doc-default-credentials/…')`，不要相对 `references/legacy/` 解析。
 
 # 厂商文档示例凭据 = 第一顺位默认口令
 

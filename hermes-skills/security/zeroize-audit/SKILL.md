@@ -1,5 +1,6 @@
 ---
 name: zeroize-audit
+aliases: ["密码用完没清零", "密钥在内存里没擦掉", "编译器把清零优化掉了"]
 description: >-
  测绘引擎·Detects missing zeroization of sensitive data in source code and identifies
  zeroization removed by compiler optimizations, with assembly-level analysis, and

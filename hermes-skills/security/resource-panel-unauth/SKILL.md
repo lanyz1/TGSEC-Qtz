@@ -1,5 +1,6 @@
 ---
 name: resource-panel-unauth
+aliases: ["VPS面板没登录就能进", "资源面板列表泄露密码", "面板能白嫖开机器", "未授权面板批量造资源"]
 description: "Use when 未授权资源/VPS管理面板：list泄露下游root密码、create批量造资源白捡。"
 version: 1.0.0
 ---

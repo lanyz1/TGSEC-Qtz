@@ -1,5 +1,6 @@
 ---
 name: recon-negative-validation
+aliases: ["扫了半天一个洞没有", "零结果是不是真没有", "探针本身是不是坏的", "0命中先验证脚本"]
 description: "Use when a scan returns 0 hits: validate the probe first."
 version: 1.0.0
 license: MIT

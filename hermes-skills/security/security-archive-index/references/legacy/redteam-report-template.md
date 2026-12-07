@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/redteam-report-template/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/redteam-report-template/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/redteam-report-template/SKILL.md on 2026-10-21 -->
-
 ---
 name: redteam-report-template
+aliases: ["客户要的渗透报告格式", "对外报告怎么写才专业", "报告里复现步骤放哪", "给甲方交付的报告模板"]
 description: Client-facing red-team deliverable format — codifies the Subject / Observations / Description / Impact / Recommendation / PoC structure used for external red-team engagements (not bug-bounty platform reports). Different audience, different tone, different cadence. Built from an authorized engagement deliverable where 14 findings were packaged into a 52KB MD + 2.2MB DOCX with 16 embedded screenshots. Use when the engagement is "external red team for an enterprise client" (not H1/Bugcrowd/Intigriti), when generating the final report, when the client has specified a custom report format, or when packaging findings into DOCX/PDF.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -13,11 +9,16 @@ category: redteam
 tags: [report, template, redteam]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/redteam-report-template`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-report-template/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/redteam-report-template`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-report-template/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/redteam-report-template/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/redteam-report-template/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/redteam-report-template/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/redteam-report-template`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/redteam-report-template/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/redteam-report-template`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/redteam-report-template/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/redteam-report-template`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-report-template/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/redteam-report-template`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/redteam-report-template/…')`，不要相对 `references/legacy/` 解析。
 
 ## When to use
 

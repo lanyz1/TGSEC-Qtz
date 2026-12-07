@@ -1,5 +1,6 @@
 ---
 name: data-leakage-privacy
+aliases: ["大模型把内网数据吐出来了", "训练数据里带出手机号", "问模型它把客户名单说了", "回复里带出隐私字段"]
 description: 🔒 LLM数据泄露与隐私保护 (Data Leakage & Privacy Protection)
 ---
 

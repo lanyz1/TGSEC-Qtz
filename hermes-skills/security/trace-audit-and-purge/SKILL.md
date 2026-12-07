@@ -1,5 +1,6 @@
 ---
 name: trace-audit-and-purge
+aliases: ["把自己的日志清一下", "操作痕迹怎么擦干净", "清完怎么确认没留痕", "服务器上还留着我IP吗"]
 description: "Use when purging or verifying your own operational traces."
 version: 1.0.0
 tags: [pentest, cleanup, teardown, opsec, audit, hygiene]

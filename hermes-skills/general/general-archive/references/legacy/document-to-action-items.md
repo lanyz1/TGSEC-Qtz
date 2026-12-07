@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/productivity/document-to-action-items/SKILL.md on 2026-10-21 -->
-
 ---
 name: document-to-action-items
+aliases: ["从合同里抽截止日期", "文档里有哪些要办的事", "把义务条款挑出来", "找出文件里的任务和期限"]
 description: "Extract cited obligations, deadlines, tasks from documents."
 version: 0.1.0
 author: Ben Barclay (benbarclay), Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [pdf, pdf, docx, notion]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/document-to-action-items`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/document-to-action-items/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/productivity/document-to-action-items/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/document-to-action-items`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/document-to-action-items/…')`，不要相对 `references/legacy/` 解析。
 
 # Document to Action Items
 

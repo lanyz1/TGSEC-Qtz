@@ -1,5 +1,6 @@
 ---
 name: re-hardware-io
+aliases: ["串口连上去没回显", "JTAG怎么接线", "flash芯片怎么读", "逻辑分析仪抓什么"]
 description: >
   硬件接口：JTAG/UART/flash 读取。
   触发词：JTAG、UART、串口、flash芯片、硬件提取、逻辑分析仪

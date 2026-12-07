@@ -1,3 +1,8 @@
+---
+name: offensive-ai-security
+description: "AI Pentest"
+---
+
 # SKILL: AI Pentest
 
 ## Metadata

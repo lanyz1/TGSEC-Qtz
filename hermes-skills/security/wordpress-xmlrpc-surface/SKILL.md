@@ -1,5 +1,6 @@
 ---
 name: wordpress-xmlrpc-surface
+aliases: ["xmlrpc能列哪些方法", "xmlrpc能不能爆破密码", "multicall一次试多个密码"]
 description: >-
   授权目标上 WordPress xmlrpc.php 暴露面：listMethods、system.multicall、pingback.ping。
   HITCON 多次公开（xmlrpc 暴露 / wp2shell）。用户提到 xmlrpc.php、multicall、

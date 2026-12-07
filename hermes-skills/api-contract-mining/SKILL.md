@@ -1,5 +1,6 @@
 ---
 name: api-contract-mining
+aliases: ["未知接口先扒前端包", "js里捞接口路径", "从bundle里挖接口", "接口不知道从哪找"]
 description: Use when probing an unknown API; mine the bundle first.
 ---
 

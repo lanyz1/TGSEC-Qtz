@@ -1,5 +1,6 @@
 ---
 name: arbitrary-path-write-oracle
+aliases: ["能任意路径写文件然后呢", "写文件路径可控能拿到啥", "heapdump能写到指定目录", "不可控内容写文件怎么利用"]
 description: "触发: 任意路径写/磁盘oracle/pprof/heapdump路径。内容不可控写→文件系统测绘+RCE天花板判定。"
 version: 1.0.0
 metadata:

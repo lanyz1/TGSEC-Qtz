@@ -1,5 +1,6 @@
 ---
 name: slider-captcha-purpose-binding
+aliases: ["登录卡在滑块上", "注册要过滑块怎么办", "滑块绑在登录口怎么绕"]
 description: "Use when a login or register is gated by a slider captcha."
 version: 1.0.0
 tags: [pentest, captcha, slider, login, automation]

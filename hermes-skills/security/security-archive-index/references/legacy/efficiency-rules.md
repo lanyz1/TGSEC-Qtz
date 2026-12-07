@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/efficiency-rules/SKILL.md on 2026-10-21 -->
-
 ---
 name: efficiency-rules
+aliases: ["别再无脑爆破了", "扫太久卡住怎么办", "下一步该打哪儿", "别把时间耗在枚举上"]
 description: "渗透测试效率规则。防止盲目枚举、工具阻塞等低效行为，确保在有限时间内最大化漏洞发现数量。当开始渗透测试、发现扫描工具运行时间过长、陷入盲目爆破循环、或需要决策下一步攻击方向时使用。每轮渗透开始前建议阅读"
 metadata:
   tags: "efficiency,enumeration,timeout,optimization,渗透效率,枚举,超时"
   category: "general"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/efficiency-rules`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/efficiency-rules/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/efficiency-rules/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/efficiency-rules`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/efficiency-rules/…')`，不要相对 `references/legacy/` 解析。
 
 # 渗透测试效率规则
 

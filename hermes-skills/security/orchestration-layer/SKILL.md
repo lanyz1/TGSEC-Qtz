@@ -1,5 +1,6 @@
 ---
 name: orchestration-layer
+aliases: ["怎么按岗位分子代理干活", "工具风险等级怎么定", "多个agent怎么分工", "子代理该怎么派活"]
 description: "Use when 按岗位委派子代理或给工具定风险等级。"
 ---
 

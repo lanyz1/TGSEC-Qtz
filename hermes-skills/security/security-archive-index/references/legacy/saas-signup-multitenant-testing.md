@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/saas-signup-multitenant-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: saas-signup-multitenant-testing
 description: "SaaS 邮箱验证注册+多租户ACL测试: mail.tm收码, 头对比扫BOLA, 隐藏端点diff."
@@ -9,7 +7,9 @@ platforms: [linux]
 
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/saas-signup-multitenant-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/saas-signup-multitenant-testing/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/saas-signup-multitenant-testing/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/saas-signup-multitenant-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/saas-signup-multitenant-testing/…')`，不要相对 `references/legacy/` 解析。
 
 # SaaS 邮箱验证注册 + 多租户 ACL 测试 (打站通用章)
 

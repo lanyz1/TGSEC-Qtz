@@ -42,7 +42,7 @@ ssh root@<host> 'cd ~/.hermes/arsenal && ARSENAL_DB=/tmp/local.db SKILL_FIND_NOL
 ### ③ 逐字段对差
 
 ```bash
-python3 scripts/db_parity_diff.py /root/.hermes/arsenal/arsenal.db /tmp/local.db
+python3 scripts/db_parity_diff.py <DSH_HOME>/arsenal/arsenal.db /tmp/local.db
 ```
 
 输出：2146 vs 2146 行、名字集合零差、**1768 行有字段差异**，第一条差异就是：

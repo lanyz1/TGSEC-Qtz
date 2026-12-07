@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/productivity/powerpoint/SKILL.md on 2026-10-21 -->
-
 ---
 name: powerpoint
+aliases: ["用python生成ppt", "把报告做成幻灯片", "读一下ppt里的文字"]
 description: Create, read, edit .pptx decks with python-pptx.
 version: 1.1.0
 author: Nous Research
@@ -14,7 +13,9 @@ metadata:
     related_skills: [docx, xlsx, pdf]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/powerpoint`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/powerpoint/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/productivity/powerpoint/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/powerpoint`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/powerpoint/…')`，不要相对 `references/legacy/` 解析。
 
 # Powerpoint Skill
 

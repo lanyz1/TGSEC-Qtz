@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/offensive-crash-analysis/SKILL.md on 2026-10-21 -->
-
 ---
 name: offensive-crash-analysis
 description: "Week 4 exploit development curriculum. Crash triage and analysis methodology: WinDbg/GDB analysis, ASAN/MSAN output interpretation, exploitability assessment, register/stack trace reading, root cause identification. Use when analyzing crash dumps, assessing exploitability, or understanding fuzzer-generated crashes."
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/offensive-crash-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-crash-analysis/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/offensive-crash-analysis/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-crash-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-crash-analysis/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Week 4: Crash Analysis and Exploitability Assessment
 

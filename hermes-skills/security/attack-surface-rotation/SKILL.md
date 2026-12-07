@@ -1,5 +1,6 @@
 ---
 name: attack-surface-rotation
+aliases: ["主站打不动换哪个", "正面进不去绕侧面", "这条线走死了换面"]
 description: Use when primary objective is locked; rotate surfaces.
 ---
 

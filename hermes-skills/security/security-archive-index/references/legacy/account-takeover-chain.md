@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/account-takeover-chain/SKILL.md on 2026-10-21 -->
-
 ---
 name: account-takeover-chain
+aliases: ["有密码怎么登进别人账号", "怎么证明能进他的号", "会话被顶掉还能用吗", "改绑定手机号接管账号", "apikey绑他号上怎么用"]
 description: >-
  授权目标上认证强绑定、API key/secret 绑用户 token、IDOR 直读失败时的账号接管链：
  OAuth redirect/DCR、密码重置、JWT 混淆、Host 头污染重置链接。
@@ -9,7 +8,9 @@ description: >-
  盘口重置优先看扩展包 gambling-password-reset-ato；GVA 走 ginvue-admin-stealth-takeover。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/account-takeover-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/account-takeover-chain/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/account-takeover-chain/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/account-takeover-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/account-takeover-chain/…')`，不要相对 `references/legacy/` 解析。
 
 # 账号接管链
 

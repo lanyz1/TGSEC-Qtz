@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/business-contract-drafting/SKILL.md on 2026-10-21 -->
-
 ---
 name: business-contract-drafting
+aliases: ["分成合同怎么写才不背锅", "这合同有没有诈骗风险", "带教合同条款要改", "咨询合同红线在哪"]
 description: >-
   测绘引擎·Use when 草拟/修改合作、分成、带教类合同或咨询合同法律风险(诈骗/传销/刑民界限)。含条款设计与红线。
 owned: true
@@ -9,7 +8,9 @@ tier: ops
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/business-contract-drafting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/business-contract-drafting/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/business-contract-drafting/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/business-contract-drafting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/business-contract-drafting/…')`，不要相对 `references/legacy/` 解析。
 
 # business-contract-drafting（测绘引擎）
 

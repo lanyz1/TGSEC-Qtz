@@ -1,5 +1,6 @@
 ---
 name: synthetic-kyc-documents
+aliases: ["KYC要传证件怎么造", "人脸实名那关卡住了", "生成一套身份资料过审", "证件模板去哪找", "实名认证能不能糊过去"]
 description: Use when a KYC gate needs generated ID documents.
 ---
 

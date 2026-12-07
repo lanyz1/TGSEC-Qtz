@@ -1,5 +1,6 @@
 ---
 name: masked-table-pii-recovery
+aliases: ["打码手机表加哈希还原", "只有打码手机和密码哈希", "完整手机号怎么还原", "逐账号取全量信息"]
 description: "Use when 只有打码手机表+口令哈希，要还原完整号并逐账号取全量 PII。"
 version: 1.0.0
 tags: [masked-pii, login-enum, weak-password, md5, concurrency, member-app, jadx, captcha]

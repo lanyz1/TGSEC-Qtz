@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/redteam-opsec/SKILL.md on 2026-10-21 -->
-
 ---
 name: redteam-opsec
+aliases: ["打太快被防火墙封了", "IP被封了怎么绕", "流量混淆怎么弄", "踩点痕迹留太多", "反取证要注意啥"]
 description: >-
  OPSEC隐蔽作战纪律:IP黑名单绕过,速率时序,流量混淆,最小足迹,反取证,渐进暴露。Use when maintaining stealth, bypassing IP bans, or planning covert red-team ops.
 tags: [渗透测试, penetration-testing, 红队]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/redteam-opsec`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-opsec/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/redteam-opsec/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/redteam-opsec`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/redteam-opsec/…')`，不要相对 `references/legacy/` 解析。
 
 ## OPSEC / 隐蔽作战纪律（免杀 / 稳定 / 隐蔽）
 

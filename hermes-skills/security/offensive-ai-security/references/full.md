@@ -1,5 +1,6 @@
 ---
 name: offensive-ai-security
+aliases: ["提示词注入怎么试", "大模型能套出系统提示吗", "给AI做红队从哪下手", "聊天机器人能不能越狱", "模型会不会被偷走"]
 description: "AI/LLM security offensive checklist: prompt injection, jailbreaking, model extraction, training data poisoning, adversarial inputs, LLM-assisted attack automation, and AI system reconnaissance. Use when assessing AI/ML systems, red-teaming LLMs, or researching AI attack vectors."
 ---
 

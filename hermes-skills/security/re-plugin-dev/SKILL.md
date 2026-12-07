@@ -1,5 +1,6 @@
 ---
 name: re-plugin-dev
+aliases: ["给IDA写个插件", "Ghidra插件怎么建工程", "脚本想做成插件跑", "反编译工具能扩功能吗"]
 description: >
   Ghidra/IDA 插件开发：脚本→插件工程化。
   触发词：插件开发、Ghidra插件、IDA插件、插件工程

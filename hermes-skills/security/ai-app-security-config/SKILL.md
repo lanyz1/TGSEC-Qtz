@@ -1,5 +1,6 @@
 ---
 name: ai-app-security-config
+aliases: ["AI应用配置怎么审", "模型APIkey泄露检查", "大模型应用配置审计", "AI应用安全配置有没有问题"]
 description: ⚙️ AI应用安全配置审计 (AI Application Security Configuration Audit)
 ---
 

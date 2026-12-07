@@ -1,5 +1,6 @@
 ---
 name: jetengine-unauth-rce
+aliases: ["jetengine插件什么版本", "crocoblock那套插件", "wordpress插件没登录能打吗", "先翻readme看版本号"]
 description: >-
  授权 WordPress 上 Crocoblock JetEngine CVE-2026-66613 未认证 SSTI/RCE 版本指纹。
  用户提到 JetEngine、jet-engine、Crocoblock、CVE-2026-66613 时使用。

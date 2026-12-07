@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/skill-improver/SKILL.md on 2026-10-21 -->
-
 ---
 name: skill-improver
+aliases: ["卡质量不行怎么改", "自动跑修卡循环", "技能描述反复改不好"]
 description: >-
  测绘引擎·Iteratively reviews and fixes Claude Code skill quality issues until they meet
  standards. Runs automated fix-review cycles using the skill-reviewer agent. Use to fix
@@ -12,7 +11,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/skill-improver`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/skill-improver/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/skill-improver/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/skill-improver`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/skill-improver/…')`，不要相对 `references/legacy/` 解析。
 
 # skill-improver（测绘引擎）
 

@@ -1,5 +1,6 @@
 ---
 name: macos-security-bypass
+aliases: ["TCC权限怎么绕", "Gatekeeper拦了怎么过", "把SIP关掉", "沙箱里怎么跑出来"]
 description: >-
   测绘引擎·macOS security bypass playbook. Use when targeting macOS endpoints and need to bypa
   ss TCC, Gatekeeper, SIP, sandbox, code signing, or entitlement-based protections during 

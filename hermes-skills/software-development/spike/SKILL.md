@@ -1,5 +1,6 @@
 ---
 name: spike
+aliases: ["先写个小demo试试", "花半天验证下想法", "能不能做先跑个原型", "扔了也不心疼的试验"]
 description: "Throwaway experiments to validate an idea before build."
 version: 1.0.0
 author: Hermes Agent (adapted from gsd-build/get-shit-done)

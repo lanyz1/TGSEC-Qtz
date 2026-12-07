@@ -1,5 +1,6 @@
 ---
 name: fastadmin-filter-op-tenant-bypass
+aliases: ["filter参数改运算符", "op传大于号绕过滤", "跨商户把订单全导出", "租户过滤绕过导数据"]
 description: >-
   Use when 目标跑 FastAdmin/ThinkPHP 多租户后台（/shop_hq/、/admin/ 前缀）：filter + op 参数未做
   运算符白名单，op=GT|NEQ|IN 把 shop_id 等值过滤改成范围过滤，跨商户全量导出。含 WAF 只拦 EXP 的绕法。

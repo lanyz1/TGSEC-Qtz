@@ -65,7 +65,7 @@ cd security-suite
 bash scripts/bootstrap.sh   # 写各 AI 入口 + 同步伞形技能
 ```
 
-默认目录：`~/security-suite`（Windows 多为 `C:\Users\<用户名>\security-suite`）。
+默认目录：`~/security-suite`（Windows 多为 `C:\Users\<USER>\security-suite`）。
 
 ### 2）用 AI 打开整个文件夹
 

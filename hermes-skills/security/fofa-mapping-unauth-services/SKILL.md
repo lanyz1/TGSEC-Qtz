@@ -1,5 +1,6 @@
 ---
 name: fofa-mapping-unauth-services
+aliases: ["fofa搜境外空口令", "nacos没密码能进", "redis未授权直接连", "测绘找一堆未授权服务"]
 description: "Use when 用 fofa 测绘定位境外目标 + Nacos/Redis 等未授权服务打点拖库。"
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: grafana-admin-foothold
+aliases: ["进了Grafana后台干啥", "grafana登进去怎么驻留", "前手情报是干什么的"]
 description: Use when 已进 Grafana 面板：持久化、数据源 SSRF、前手情报。
 tags: [grafana, ssrf, 持久化, api-key, 数据源, metadata, gke, 监控面]
 ---

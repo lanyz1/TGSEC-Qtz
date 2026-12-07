@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/code-audit/SKILL.md on 2026-10-21 -->
-
 ---
 name: code-audit
+aliases: ["审源码找漏洞", "白盒审计怎么做", "对照wooyun案例审代码", "把源码丢进来审计"]
 description: |
   Professional code security audit skill covering 55+ vulnerability types.
   Enhanced with WooYun 88,636 real-world vulnerability cases (2010-2016).
@@ -56,7 +55,9 @@ exclude_patterns:
   - "**/__pycache__/**"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/code-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/code-audit/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/code-audit/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/code-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/code-audit/…')`，不要相对 `references/legacy/` 解析。
 
 
 # Code Audit Skill

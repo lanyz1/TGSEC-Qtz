@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-dom/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-dom
 description: "Hunt client-side DOM vulnerabilities — DOM Clobbering (overwrite JS globals via HTML injection), PostMessage hijacking (missing origin check), Service Worker abuse (intercept requests from same-origin script), CSS Injection/Exfiltration (attribute selectors → token char-by-char via OOB), client-side template injection, dangerouslySetInnerHTML. Grounded in named public research: Gareth Heyes / PortSwigger DOM-clobbering + DOM-Invader, Michał Bentkowski DOMPurify clobbering bypasses, jQuery htmlPrefilter XSS (CVE-2020-11022 / CVE-2020-11023), d0nut CSS-exfil research. Use when hunting DOM-XSS, client-side auth bypass, or token exfiltration without server-side interaction."
@@ -10,7 +8,9 @@ category: redteam
 tags: [dom, hunt, redteam, xss]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-dom`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-dom/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hunt-dom/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-dom`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-dom/…')`，不要相对 `references/legacy/` 解析。
 
 # HUNT-DOM — DOM Clobbering / PostMessage / Service Worker / CSS Exfil
 

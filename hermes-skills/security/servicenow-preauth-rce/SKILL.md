@@ -1,5 +1,6 @@
 ---
 name: servicenow-preauth-rce
+aliases: ["自建ServiceNow怎么进", "后台JS注入能逃沙箱吗", "沙箱逃出来就能执行"]
 description: "Use when 打 ServiceNow 自托管：JS 注入→沙箱逃逸→RCE。"
 ---
 

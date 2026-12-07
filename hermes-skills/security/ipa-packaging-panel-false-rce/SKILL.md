@@ -1,5 +1,6 @@
 ---
 name: ipa-packaging-panel-false-rce
+aliases: ["打包后台看着像RCE", "这个IPA打包站能打吗", "打包面板不是真洞", "IPA打包后台别急着报"]
 description: "Use when IPA/APK packaging admin looks like RCE."
 version: 1.0.0
 tags: [pentest, ipa, packaging, panel, false-rce, post-auth, a6b9]

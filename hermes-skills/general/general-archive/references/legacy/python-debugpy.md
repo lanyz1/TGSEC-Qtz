@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/software-development/python-debugpy/SKILL.md on 2026-10-21 -->
-
 ---
 name: python-debugpy
+aliases: ["debugpy远程调试能连吗", "pdb断点怎么下", "5678调试端口开着"]
 description: "Debug Python: pdb REPL + debugpy remote (DAP)."
 version: 1.0.0
 author: Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [systematic-debugging, node-inspect-debugger]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/software-development/python-debugpy`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/python-debugpy/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/software-development/python-debugpy/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/software-development/python-debugpy`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/python-debugpy/…')`，不要相对 `references/legacy/` 解析。
 
 # Python Debugger (pdb + debugpy)
 

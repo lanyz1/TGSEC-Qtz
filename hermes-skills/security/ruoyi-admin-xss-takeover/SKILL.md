@@ -1,5 +1,6 @@
 ---
 name: ruoyi-admin-xss-takeover
+aliases: ["后台会员表加载不出来", "若依后台被弹窗卡住", "会员列表点开一片空白", "后台存了个XSS打管理员"]
 description: "Use when a RuoYi admin blocks the member table."
 version: 0.1.0
 tags: [ruoyi, xss, stored-xss, admin-takeover, satoken, export, google-bind, totp]

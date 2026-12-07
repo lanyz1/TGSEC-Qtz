@@ -1,5 +1,6 @@
 ---
 name: android-app-runtime-instrumentation
+aliases: ["现成APK要跑起来hook", "装好的App怎么插桩", "手机上跑App抓hook", "给个包直接上hook"]
 description: Use when a shipped Android APK must be run and hooked.
 tags: [android, emulator, frida, cdp, webview, apk repack, flutter, ndk_translation]
 ---

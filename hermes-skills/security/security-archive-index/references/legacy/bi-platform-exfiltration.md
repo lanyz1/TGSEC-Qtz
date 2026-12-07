@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/bi-platform-exfiltration/SKILL.md on 2026-10-21 -->
-
 ---
 name: bi-platform-exfiltration
+aliases: ["BI工具里批量导数据", "Metabase连的库能全拖吗", "看板后面那个库怎么导", "从BI平台把数仓拉空"]
 description: "Use when BI tools (Metabase etc.) found. Bulk DWH export."
 version: 0.1.0
 tags: [metabase, superset, bi, data-exfiltration, mbql, csv-export]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/bi-platform-exfiltration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/bi-platform-exfiltration/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/bi-platform-exfiltration/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/bi-platform-exfiltration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/bi-platform-exfiltration/…')`，不要相对 `references/legacy/` 解析。
 
 # BI/分析台 → 数据仓库批量外带（Metabase 实拍为主）
 

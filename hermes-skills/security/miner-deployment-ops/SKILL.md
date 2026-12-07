@@ -1,5 +1,6 @@
 ---
 name: miner-deployment-ops
+aliases: ["落地矿机怎么验", "矿池连通测一下", "挖矿日志怎么看"]
 description: Use when 落地矿机：矿池连通/日志验证/持久化。
 version: 1.0.0
 tags: [mining, xmrig, pool, persistence, dns-sinkhole, liveness, post-exploitation]

@@ -1,5 +1,6 @@
 ---
 name: adinfo-enum
+aliases: ["域里到底有几台域控", "一条命令列域管用户", "拿到域账号先查哪些", "域信任关系怎么看"]
 description: "使用 Adinfo 进行 Active Directory 信息收集。当获得域用户凭据后需要快速收集域环境信息时使用。Adinfo 是一个快速 AD 信息收集工具，一条命令输出域控列表、域管用户、信任关系、GPO、SPN、委派配置等关键信息——比手动 LDAP 查询快得多。发现域环境后第一步信息收集使用此技能"
 metadata:
   tags: "adinfo,ad,domain,ldap,域,信息收集,枚举,域控,域管,SPN,委派,GPO,活动目录"

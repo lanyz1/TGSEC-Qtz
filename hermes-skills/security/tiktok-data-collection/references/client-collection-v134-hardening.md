@@ -1,6 +1,6 @@
 # 客户端采集 v1.3.4 增强 + 关键坑（2026-08-29 实测）
 
-tk_ck_gui.py 作品同步通道 v1.3.3→v1.3.4 的实测修正（`C:\Users\Administrator\Desktop\ttck\tk_ck_gui.py`）。
+tk_ck_gui.py 作品同步通道 v1.3.3→v1.3.4 的实测修正（`C:\Users\<USER>\Desktop\ttck\tk_ck_gui.py`）。
 
 ## ★CDP getResponseBody 时序坑（推翻"有头 Chrome 直接可用"的简单结论）
 - 现象：滚动循环**每轮实时调** `Network.getResponseBody` → 返回 body 空（长度 0），即使 Network.enable 时设了 `maxTotalBufferSize: 100MB`

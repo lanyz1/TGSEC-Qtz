@@ -1,5 +1,6 @@
 ---
 name: woodyapp-faka-inventory
+aliases: ["发卡站还有多少库存", "爱交易商城没卖出去的卡", "发卡平台库存怎么查", "卡密还剩多少没卖掉"]
 description: "Use when woodyapp/爱交易 shop needs unsold kucun."
 version: 1.0.0
 tags: [faka, woodyapp, aijiaoyi, consignment, kucun, dumpCards, selectcard]

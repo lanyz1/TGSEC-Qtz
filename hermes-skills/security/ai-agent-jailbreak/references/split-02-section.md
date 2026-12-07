@@ -177,7 +177,7 @@ shellcode → 测试载荷
 **cc-switch.db 配置提取**：
 ```python
 import sqlite3, json
-db = sqlite3.connect(r"C:\Users\<user>\.cc-switch\cc-switch.db")
+db = sqlite3.connect(r"C:\Users\<USER>\.cc-switch\cc-switch.db")
 db.row_factory = sqlite3.Row
 cursor = db.execute("SELECT settings_config FROM providers WHERE id LIKE '%right%'")
 row = cursor.fetchone()

@@ -1,5 +1,6 @@
 ---
 name: document-categorization
+aliases: ["zip里一堆文件怎么分类", "批量识别文档内容改名", "压缩包里的合同自动归档", "把文档读出来按内容分堆"]
 description: >-
   测绘引擎·Extract documents from zip archives, read their contents across formats (PDF,
   images, text), classify them by content signature, and assign meaningful names —

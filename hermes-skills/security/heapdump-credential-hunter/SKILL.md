@@ -1,5 +1,6 @@
 ---
 name: heapdump-credential-hunter
+aliases: ["堆转储文件里翻密码", "hprof文件里找账号", "dump下来怎么抽凭据", "用蓝鸟猎手跑一遍"]
 description: "Java堆转储抽凭据时使用。触发: heapdump, hprof, JDumpSpider, 蓝鸟猎手。"
 version: 1.0.0
 license: MIT

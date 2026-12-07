@@ -1,5 +1,6 @@
 ---
 name: multi-tenant-saas-storage-exposure
+aliases: ["上传目录能直接访问", "别人租户传的文件能看", "上传路径没做鉴权", "换租户能不能读到附件"]
 description: "Use when multi-tenant SaaS upload dirs are exposed."
 version: 0.1.0
 tags: [saas, multi-tenant, uploads, autoindex, pii, ocr, attribution]

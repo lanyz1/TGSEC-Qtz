@@ -1,5 +1,6 @@
 ---
 name: hermes-skill-sentinel
+aliases: ["技能库监控哨兵", "外门技能自动收编", "边跑边总结技能", "技能库有没有新卡进来", "自动ingest怎么开的"]
 description: >-
   测绘引擎·Hermes 技能库自监控哨兵。用户提到 Hermes 边跑边总结 skill、
   外门技能自动收编、监控技能库、补齐测绘引擎、策展器流水 curator_ledger、

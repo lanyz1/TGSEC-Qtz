@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/network-protocol-attacks/SKILL.md on 2026-10-21 -->
-
 ---
 name: network-protocol-attacks
+aliases: ["LLMNR骗哈希怎么弄", "WPAD劫持能拿到什么", "VLAN跳过去怎么搞", "二层欺骗能干啥"]
 description: >-
   测绘引擎·Network protocol attack playbook. Use when exploiting layer 2/3 protocols including
    ARP spoofing, LLMNR/NBT-NS/mDNS poisoning, WPAD abuse, DHCPv6 attacks, VLAN hopping, ST
   P manipulation, DNS spoofing, IPv6 attacks, and IDS/IPS evasion.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/network-protocol-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/network-protocol-attacks/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/network-protocol-attacks/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/network-protocol-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/network-protocol-attacks/…')`，不要相对 `references/legacy/` 解析。
 
 # network-protocol-attacks（测绘引擎）
 

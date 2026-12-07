@@ -1,5 +1,6 @@
 ---
 name: cn-member-dataset-expansion
+aliases: ["数据只出来一个团队", "想扩到全部团队数据", "只拿到种子那批人", "怎么把数据面扩开"]
 description: "Use when a CN member dataset stops at the seed's team."
 version: 1.0.0
 tags: [pentest, member-api, team-feed, password-cohort, thinkphp, data-expansion]

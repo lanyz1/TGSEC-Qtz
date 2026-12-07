@@ -1,5 +1,6 @@
 ---
 name: archive-extraction
+aliases: ["解个压缩包看看里面", "rar解不开怎么办", "把附件里的zip提出来", "7z怎么解出文件"]
 description: "Use when extracting rar/zip/7z artifacts to read or study."
 version: 1.0.0
 ---

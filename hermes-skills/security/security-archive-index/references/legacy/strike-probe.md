@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/strike-probe/SKILL.md on 2026-10-21 -->
-
 ---
 name: strike-probe
+aliases: ["侦察完了先扫一遍", "没专用打法先莽一轮", "短字典跑后台", "管理后台弱口令试一遍", "黑盒先突一轮"]
 description: >-
   侦察后黑盒突击层 S1–S8。用户或现场出现：黑盒突击、strike_probe、S1攻击面、
   S2 Auth、S1–S8、管理后台/总后台短字典、admin12345、侦察后突击、
@@ -10,7 +9,9 @@ description: >-
   有 TP3/XXL/假支付/Actuator 专卡仍先专卡。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/strike-probe`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/strike-probe/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/strike-probe/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/strike-probe`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/strike-probe/…')`，不要相对 `references/legacy/` 解析。
 
 # 黑盒突击层（Cursor Skill）
 

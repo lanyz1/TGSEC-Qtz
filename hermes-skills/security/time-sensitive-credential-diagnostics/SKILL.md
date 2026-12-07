@@ -1,5 +1,6 @@
 ---
 name: time-sensitive-credential-diagnostics
+aliases: ["OTP一直提示错误", "时间戳签名对不上", "服务器时钟差几秒", "TOTP验证码老过期"]
 description: "Use when TOTP/OTP/时间戳签名被拒:先校服务器时钟再重算。"
 version: 1.0.0
 license: MIT

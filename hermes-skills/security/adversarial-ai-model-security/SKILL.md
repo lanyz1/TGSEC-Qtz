@@ -1,5 +1,6 @@
 ---
 name: adversarial-ai-model-security
+aliases: ["给模型喂点脏样本", "模型能被偷出来吗", "训练数据投毒怎么搞", "对抗样本怎么生成"]
 description: "Use when 打对抗ML/模型层:对抗样本、投毒、模型窃取、AI供应链。"
 ---
 

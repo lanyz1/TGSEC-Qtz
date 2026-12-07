@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/c2-beacon-analysis/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/c2-beacon-analysis/SKILL.md on 2026-10-21 -->
 
 ---
 name: c2-beacon-analysis
@@ -9,7 +9,7 @@ metadata:
   mitre_attack: "T1071.001,T1573,T1095,T1572,T1090"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/c2-beacon-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/c2-beacon-analysis/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/c2-beacon-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/c2-beacon-analysis/…')`，不要相对 `references/legacy/` 解析。
 
 # C2 Beacon 配置提取与分析
 

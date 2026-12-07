@@ -1,5 +1,6 @@
 ---
 name: fastadmin-login-and-money-surface
+aliases: ["fa后台登录和钱包", "充值提现功能在哪", "后台资金面怎么摸", "登录口加资金功能"]
 description: FastAdmin 后台登录与资金面枚举时用。
 version: 1.0.0
 tags: [FastAdmin, __token__, 2FA, TOTP, 资金面, 归集, 后台登录]

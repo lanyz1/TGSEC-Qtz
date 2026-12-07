@@ -1,5 +1,6 @@
 ---
 name: docx-processing-pro
+aliases: ["Word模板批量套数据", "生成带表格的word", "专业排版的word报告"]
 description: >-
  测绘引擎·Use this skill whenever the user wants to create, read, edit, or manipulate Word
  documents (.docx files) or Word templates (.dotx files). Triggers include: any mention

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/flask-werkzeug-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: flask-werkzeug-attack
+aliases: ["报错页面能进调试台", "调试器PIN码能算出来", "报错页泄露密钥和源码", "错误页上能执行命令吗"]
 description: Exploit Flask/Werkzeug debugger exposure for traceback and SECRET leaks.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -10,7 +9,9 @@ category: recon
 tags: [flask, werkzeug, debugger, SECRET, recon, python]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/flask-werkzeug-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/flask-werkzeug-attack/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/flask-werkzeug-attack/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/flask-werkzeug-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/flask-werkzeug-attack/…')`，不要相对 `references/legacy/` 解析。
 
 # Flask/Werkzeug Debugger Exploitation
 

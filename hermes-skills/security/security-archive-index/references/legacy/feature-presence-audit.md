@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/feature-presence-audit/SKILL.md on 2026-10-21 -->
-
 ---
 name: feature-presence-audit
+aliases: ["功能是没做还是藏了", "重写后功能不见了", "按钮后端到底有没有", "功能消失怎么排查"]
 description: Use when 某功能是隐藏没显示还是没做进去、重写后功能不见。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/feature-presence-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/feature-presence-audit/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/feature-presence-audit/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/feature-presence-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/feature-presence-audit/…')`，不要相对 `references/legacy/` 解析。
 
 # 功能存在性对账（显示 / 空转 / 隐藏 / 死键 / 没做进去）
 

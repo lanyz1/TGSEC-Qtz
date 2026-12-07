@@ -1,5 +1,6 @@
 ---
 name: feature-presence-audit
+aliases: ["功能是没做还是藏了", "重写后功能不见了", "按钮后端到底有没有", "功能消失怎么排查"]
 description: Use when 某功能是隐藏没显示还是没做进去、重写后功能不见。
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: generating-forensic-timelines-with-hayabusa
+aliases: ["EVTX日志怎么出时间线", "Hayabusa怎么跑", "Windows日志按时间排一遍", "sigma规则套日志"]
 description: Run Hayabusa against collected Windows EVTX files to apply Sigma detection rules and produce a prioritized, chronological CSV/JSON timeline with severity…
 ---
 

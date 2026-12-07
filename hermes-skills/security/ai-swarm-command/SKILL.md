@@ -1,5 +1,6 @@
 ---
 name: ai-swarm-command
+aliases: ["几个Agent一起干活怎么排", "多agent并行指挥", "任务交接给下一个agent", "军团模式怎么调度"]
 description: Use when 多 agent 并行渗透调度：军团指挥/升级阶梯/交接
 ---
 

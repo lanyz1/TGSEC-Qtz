@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/humanize-automation/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/humanize-automation/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/humanize-automation/SKILL.md on 2026-10-21 -->
-
 ---
 name: humanize-automation
+aliases: ["鼠标轨迹太假了", "模拟真人点击怎么做", "滚动要像人一点", "自动化被风控认出来了"]
 description: Human-like mouse, keyboard and scroll behavior for behavioral bot bypass.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -18,11 +14,16 @@ related_skills:
   - tls-fingerprint-impersonation
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/humanize-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/humanize-automation/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/humanize-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/humanize-automation/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/humanize-automation/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/humanize-automation/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/humanize-automation/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/humanize-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/humanize-automation/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/humanize-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/humanize-automation/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/humanize-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/humanize-automation/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/humanize-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/humanize-automation/…')`，不要相对 `references/legacy/` 解析。
 
 # Humanize Automation
 

@@ -1,5 +1,6 @@
 ---
 name: cms-detection
+aliases: ["这是什么CMS搭的", "指纹识别一下站", "看下用的什么框架", "后台像织梦还是帝国"]
 description: Identify CMS, frameworks, and server technology stacks on live hosts.
 version: 1.1.0
 revision_date: 2026-07-25

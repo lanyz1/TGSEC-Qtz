@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/creative/popular-web-designs/SKILL.md on 2026-10-21 -->
-
 ---
 name: popular-web-designs
+aliases: ["找几个好看的网页模板", "仿Stripe那种页面样式", "要一套现成的设计系统", "落地页不知道咋排版", "有没有前端组件样式参考"]
 description: 54 real design systems (Stripe, Linear, Vercel) as HTML/CSS.
 version: 1.0.0
 author: Hermes Agent + Teknium (design systems sourced from VoltAgent/awesome-design-md)
@@ -20,7 +19,9 @@ triggers:
   - website styled like
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/popular-web-designs`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/popular-web-designs/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/creative/popular-web-designs/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/popular-web-designs`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/popular-web-designs/…')`，不要相对 `references/legacy/` 解析。
 
 # Popular Web Designs
 

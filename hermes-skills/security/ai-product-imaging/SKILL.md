@@ -1,5 +1,6 @@
 ---
 name: ai-product-imaging
+aliases: ["商品图批量换场景", "用生图接口做商品图", "异步任务出图太慢", "白底图生成场景图"]
 description: >-
   测绘引擎·用在线生图 API 批量给商品生成 AI 场景图并填充图册/报价图(异步任务中转站模式)。
 owned: true

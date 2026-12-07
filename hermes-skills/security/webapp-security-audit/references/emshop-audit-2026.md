@@ -62,7 +62,7 @@ All findings live-verified against https://fakainc.shop/ with wrong-password pro
 ## Environment gotchas hit during this session
 
 - write_file resolved `/tmp/throttle_test.py` to `C:\tmp\...` while bash `/tmp` is
-  `C:\Users\Administrator\AppData\Local\Temp` -> use `cygpath -w /tmp/x.py` for native
+  `C:\Users\<USER>\AppData\Local\Temp` -> use `cygpath -w /tmp/x.py` for native
   python3 invocations.
 - Inline `python3 -c` in a bash for-loop was blocked by smart approval; a standalone
   script file ran fine.

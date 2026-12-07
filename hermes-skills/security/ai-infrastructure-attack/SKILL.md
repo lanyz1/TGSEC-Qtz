@@ -1,5 +1,6 @@
 ---
 name: ai-infrastructure-attack
+aliases: ["Jupyter没密码能进吗", "MLflow面板能RCE吗", "Gradio应用怎么打"]
 description: AI/ML 基础设施安全测试。当目标涉及 Jupyter Notebook/JupyterHub/JupyterLab、MLflow、Ray Dashboard、Kubeflow、Gradio/Streamlit 应用、vLLM/TGI/Ollama…
 metadata:
   tags: "ai,ml,jupyter,notebook,mlflow,ray,kubeflow,gradio,streamlit,ollama,vllm,模型,推理,机器学习,AI安全"

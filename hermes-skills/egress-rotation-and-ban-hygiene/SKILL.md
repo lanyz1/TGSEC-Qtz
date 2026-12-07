@@ -1,5 +1,6 @@
 ---
 name: egress-rotation-and-ban-hygiene
+aliases: ["打太快IP被目标封了", "怎么轮换代理才不被封", "目标封我源IP了咋办", "换出口的频率怎么控"]
 description: "Use when a target bans source IPs; rotate egress safely."
 version: 1.0.0
 tags: [pentest, egress, vpn, tor, ban, rate-limit, proxy-rotation]

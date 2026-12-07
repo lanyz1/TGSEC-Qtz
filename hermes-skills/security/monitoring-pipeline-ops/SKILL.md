@@ -1,5 +1,6 @@
 ---
 name: monitoring-pipeline-ops
+aliases: ["采集机日志爆盘了", "merger合并没数据", "监控管道卡住不落数", "多机采集数据对不上"]
 description: "多机采集+主服合并监控管道运维: flock/滚动日志溢出/远程补丁。触发: 采集机, merger, 监控管道。"
 ---
 

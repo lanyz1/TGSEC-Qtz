@@ -1,5 +1,6 @@
 ---
 name: webshell-management
+aliases: ["马连上了怎么执行命令", "禁用函数怎么绕过去", "curl传个文件上去", "shell里权限不够咋提"]
 description: Webshell 部署后的 CLI 交互与深度利用。当 webshell 已经上传成功、需要通过 curl/python 执行命令、传输文件、建立加密通信、绕过 disable_functions/open_basedir、或做权限维持时使用。…
 metadata:
   tags: "webshell,交互,curl,加密shell,disable_functions,open_basedir,权限维持,文件操作,信息收集"

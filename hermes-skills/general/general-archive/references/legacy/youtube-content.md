@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/media/youtube-content/SKILL.md on 2026-10-21 -->
-
 ---
 name: youtube-content
+aliases: ["把油管字幕扒下来", "油管视频写成博客", "视频字幕怎么扒下来", "把视频转成文字稿", "长视频总结成一篇推文"]
 description: "YouTube transcripts to summaries, threads, blogs."
 version: 1.0.0
 author: Teknium (teknium1), Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: []
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/media/youtube-content`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/media/youtube-content/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/media/youtube-content/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/media/youtube-content`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/media/youtube-content/…')`，不要相对 `references/legacy/` 解析。
 
 # YouTube Content Tool
 

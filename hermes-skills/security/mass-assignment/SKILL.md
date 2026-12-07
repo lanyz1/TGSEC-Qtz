@@ -1,5 +1,6 @@
 ---
 name: mass-assignment
+aliases: ["注册多传一个参数变管理员", "注册接口往里塞role字段", "改资料能不能加isAdmin", "多传个字段试试提权"]
 description: >-
  Mass Assignment / 批量赋值漏洞完整手法：REST API 参数注入升权、
  FastAPI/Django/Rails/Laravel/Node.js 各框架利用、

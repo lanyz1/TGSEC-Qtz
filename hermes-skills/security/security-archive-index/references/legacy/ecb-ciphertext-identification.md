@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/ecb-ciphertext-identification/SKILL.md on 2026-10-21 -->
-
 ---
 name: ecb-ciphertext-identification
+aliases: ["密文一看就是ECB", "数据库字段密文怎么认模式", "块重复猜出是ECB", "没源码怎么破字段密文"]
 description: >-
   黑盒密文分析四步法：识别 AES/SM4-ECB 加密的数据库字段密文。
   通过块复用模式、共享前缀深度、已知明文对照确认 ECB 模式。
@@ -10,7 +9,9 @@ description: >-
 version: 1.0.0
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ecb-ciphertext-identification`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ecb-ciphertext-identification/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/ecb-ciphertext-identification/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ecb-ciphertext-identification`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ecb-ciphertext-identification/…')`，不要相对 `references/legacy/` 解析。
 
 # 黑盒密文分析 — ECB 识别四步法
 

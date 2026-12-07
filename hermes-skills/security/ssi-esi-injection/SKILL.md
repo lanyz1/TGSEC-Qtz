@@ -1,5 +1,6 @@
 ---
 name: ssi-esi-injection
+aliases: ["shtml页面能注入吗", "<!--#exec能不能打", "esiinclude有回显", "边缘包含注入怎么测"]
 description: >-
   SSI / ESI 注入。触发：Server-Side Include、.shtml、<!--#echo、<!--#exec、
   Edge Side Include、esi:include、Surrogate-Control、Akamai ESI。

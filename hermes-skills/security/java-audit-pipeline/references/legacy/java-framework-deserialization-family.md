@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/java-framework-deserialization-family/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/java-framework-deserialization-family/SKILL.md on 2026-10-21 -->
 
 ---
 name: java-framework-deserialization-family
@@ -12,7 +12,7 @@ metadata:
     related_skills: [web-deserialization, heapdump-credential-hunter, server-getshell-playbook, surveyengine-knowledge-pack]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/java-framework-deserialization-family`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/java-framework-deserialization-family/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/java-framework-deserialization-family`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/java-framework-deserialization-family/…')`，不要相对 `references/legacy/` 解析。
 
 
 # Java 框架漏洞深度利用家族(Spring/Shiro/Fastjson)

@@ -1,5 +1,6 @@
 ---
 name: tor-newnym-cookie-rotation
+aliases: ["tor换IP要带cookie", "换身份请求发不出去", "控制端口认证过不了", "tor换完出口没变化"]
 description: Use when rotating Tor exits. NEWNYM needs cookie.
 tags: [tor, newnym, socks5h, refuse-bare, torrc, 电路隔离, 出口轮换, control-cookie, anon-session, 预检]
 ---

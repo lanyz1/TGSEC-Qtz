@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/tauri-app-modding/SKILL.md on 2026-10-21 -->
-
 ---
 name: tauri-app-modding
+aliases: ["tauri打包的桌面端能改吗", "桌面客户端源码怎么加功能", "二次开发桌面程序", "改一下这个客户端界面"]
 description: >-
   测绘引擎·Use when extending a Tauri 2 desktop app from source.
 owned: true
@@ -9,7 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/tauri-app-modding`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tauri-app-modding/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/tauri-app-modding/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tauri-app-modding`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tauri-app-modding/…')`，不要相对 `references/legacy/` 解析。
 
 # tauri-app-modding（测绘引擎）
 

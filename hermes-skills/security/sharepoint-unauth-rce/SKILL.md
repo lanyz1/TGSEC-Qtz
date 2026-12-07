@@ -1,5 +1,6 @@
 ---
 name: sharepoint-unauth-rce
+aliases: ["本地部署的SharePoint打点", "看到TeamServices响应头", "JWT绕过进SharePoint", "BCS那个洞还能用吗", "未授权面CVE202650522"]
 description: >-
  授权目标上 on-prem SharePoint 未授权面：CVE-2026-50522 反序列化 RCE；
  同窗 CVE-2026-55040 JWT 绕过 + CVE-2026-63520 BCS RCE。

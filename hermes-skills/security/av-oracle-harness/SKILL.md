@@ -1,5 +1,6 @@
 ---
 name: av-oracle-harness
+aliases: ["免杀过没过怎么判", "拿杀软当oracle测", "没结果不等于干净", "三态判定咋做的", "免杀闭环怎么验证"]
 description: Use when 免杀要闭环：用杀软引擎当 oracle，三态判定(clean/infected/unknown)，不许把「没结果」当干净。
 ---
 

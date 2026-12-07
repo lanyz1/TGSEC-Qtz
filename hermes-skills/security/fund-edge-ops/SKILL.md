@@ -1,5 +1,6 @@
 ---
 name: fund-edge-ops
+aliases: ["改walletid能不能动别人钱", "提现状态机能改吗", "充值地址被劫持了", "幽灵单怎么造", "工单回单号能复用吗"]
 description: >-
   会员资金面边缘越权：wallet_id 旁路、双路径资金 API、展示层充值地址劫持、
   幽灵单/消息神谕、提款 saga/fundsn 状态机、玩家票打 init2/turnWaterInit/task-center。

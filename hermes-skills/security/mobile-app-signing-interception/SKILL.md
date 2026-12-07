@@ -1,5 +1,6 @@
 ---
 name: mobile-app-signing-interception
+aliases: ["app接口签名抓包改不了", "改baseURL把流量导过来", "签名后的请求怎么拦"]
 description: "Use when mobile API calls are signed: capture, redirect, or patch the app's base URL."
 ---
 

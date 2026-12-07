@@ -1,5 +1,6 @@
 ---
 name: puzzle-slider-captcha-bypass
+aliases: ["拼图滑块怎么过", "验证码缺口距离算不出来", "拼图滑块拖不过去", "爆破被滑块挡了"]
 description: "Use when 绕过 GoCaptcha(go-captcha) 拼图滑块验证码。"
 ---
 

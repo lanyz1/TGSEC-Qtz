@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/mythic-c2/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/mythic-c2/SKILL.md on 2026-10-21 -->
 
 ---
 name: mythic-c2
@@ -8,7 +8,7 @@ metadata:
   category: "tool"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/mythic-c2`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/mythic-c2/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/mythic-c2`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/mythic-c2/…')`，不要相对 `references/legacy/` 解析。
 
 # Mythic C2 操作方法论
 

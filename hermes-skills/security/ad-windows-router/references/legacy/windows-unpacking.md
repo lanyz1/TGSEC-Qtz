@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/windows-unpacking/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/windows-unpacking/SKILL.md on 2026-10-21 -->
 
 ---
 name: windows-unpacking
 description: "Windows自定义壳/分页加密壳脱壳(易语言优先)。触发: 脱壳, unpack, Scylla, 分页加密"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/windows-unpacking`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-unpacking/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/windows-unpacking`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/windows-unpacking/…')`，不要相对 `references/legacy/` 解析。
 
 # Windows Unpacking — Runtime-First Methodology
 

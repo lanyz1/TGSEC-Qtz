@@ -1,5 +1,6 @@
 ---
 name: open-redirect-chain
+aliases: ["回调地址能不能绕过白名单", "双斜杠能不能过校验", "跳转配合oauth怎么打"]
 description: >-
  开放重定向利用链：发现 redirect 参数、绕过验证（双斜杠/参数污染/协议混淆）、
  链接 OAuth state bypass、SSRF 升级、钓鱼结合、

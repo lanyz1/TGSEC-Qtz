@@ -1,5 +1,6 @@
 ---
 name: re-cpp-abi
+aliases: ["虚表怎么还原", "RTTI信息还有没有", "反编译全是类名乱码", "异常处理怎么定位"]
 type: atomic
 description: >
   现代 C++ 二进制逆向：RTTI/异常/虚表恢复、ABI 识别、mangling 解码。

@@ -1,5 +1,6 @@
 ---
 name: snapshot-delta-harvest
+aliases: ["只有快照能进怎么扩大", "克隆环境里能捞到啥", "快照差集能挖出什么"]
 description: "Use when a clone/snapshot is your only foothold."
 version: 1.0.0
 tags: [pentest, snapshot, clone, delta, member-api, admin, rate-limit]

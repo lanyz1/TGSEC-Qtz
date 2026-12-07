@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/research/llm-wiki/SKILL.md on 2026-10-21 -->
-
 ---
 name: llm-wiki
+aliases: ["模型知识库怎么建", "markdown笔记互相链", "本地wiki查资料", "攒一份能搜的笔记"]
 description: "Karpathy's LLM Wiki: build/query interlinked markdown KB."
 version: 2.1.0
 author: Hermes Agent
@@ -14,7 +13,9 @@ metadata:
     related_skills: [obsidian, arxiv]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/research/llm-wiki`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/research/llm-wiki/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/research/llm-wiki/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/research/llm-wiki`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/research/llm-wiki/…')`，不要相对 `references/legacy/` 解析。
 
 # Karpathy's LLM Wiki
 

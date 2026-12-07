@@ -1,5 +1,6 @@
 ---
 name: captcha-solving
+aliases: ["验证码挡住登录了", "人机验证怎么过", "注册被码卡住", "有没有绕过验证码的"]
 description: "Use when CAPTCHA blocks login/register: solve or bypass."
 version: 0.1.0
 tags: [captcha, geetest, slider, svg, ocr, vision, cloudflare]

@@ -1,19 +1,19 @@
-<!-- archived from /root/.hermes/skills/security/network-penetration-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/network-penetration-testing/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/network-penetration-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: network-penetration-testing
 description: 网络渗透测试/红队攻击链深度专业技能（资深攻防专家版 v3.0）：红队攻击链整体规划与MITRE ATT&CK TTP映射、目标建模与决策树、高级外网打点(钓鱼联动/供应链/云资产入口)、隧道代理与C2隐蔽、内网信息收集与BloodHound CE图分析、AD域渗透深化(Kerberoast/DCSync/ADCS ESC1-16/委派滥用/信任关系/混合身份Azure AD)、EDR环境高级横向(LOTL/无文件/内存执行)、权限提升、域控接管与持久化、攻击模拟自动化(Caldera/Atomic Red Team/Sliver)、AI大模型辅助红队作战(路径规划/自动化编排/报告生成)、红队报告与复盘方法论，从信息收集到全域接管完整攻击链
 version: 3.0.0
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/network-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/network-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/network-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/network-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/network-penetration-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/network-penetration-testing/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/network-penetration-testing/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/network-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/network-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/network-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/network-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/network-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/network-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/network-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/network-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
 
 # 网络渗透测试深度技能（红队攻击链版）
 

@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/checkpoint-quantum-unauth-rce/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/checkpoint-quantum-unauth-rce/SKILL.md on 2026-10-21 -->
 
 ---
 name: checkpoint-quantum-unauth-rce
 description: Use when 目标出现 Check Point 管理服务器/Quantum Security Gateway 指纹或要打边界设备管理面. 未授权目录穿越上传 RCE(CVE-2026-93616) + VPN 证书校验 RCE(CVE-2026-85102) 与 IoC 排查.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/checkpoint-quantum-unauth-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/checkpoint-quantum-unauth-rce/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/checkpoint-quantum-unauth-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/checkpoint-quantum-unauth-rce/…')`，不要相对 `references/legacy/` 解析。
 
 # Check Point 管理面 / 网关未授权 RCE（CVE-2026-93616 / CVE-2026-85102）
 

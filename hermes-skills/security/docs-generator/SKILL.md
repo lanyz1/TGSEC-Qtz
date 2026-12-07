@@ -1,5 +1,6 @@
 ---
 name: docs-generator
+aliases: ["打完写个报告", "把这次测试写成文档", "渗透完出份正式报告", "生成README和接口文档"]
 description: |
  Creates task-oriented technical documentation with progressive disclosure. Use when writing READMEs, API docs, architecture docs, or markdown documentation.
  Also use this skill at the END of any completed reverse engineering, penetration testing, CTF, or security analysis task to generate a formal report in the user's project directory.

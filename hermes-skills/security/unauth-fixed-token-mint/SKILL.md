@@ -1,5 +1,6 @@
 ---
 name: unauth-fixed-token-mint
+aliases: ["取token的接口返回同一个", "匿名接口给的token是全站通用", "游客接口给的是官方号", "拿匿名token就登录进去了"]
 description: >-
   Use when 前端调 /api/getToken、/api/anonymous、/api/guest 这类「未认证取 token」接口：返回固定单例
   token 且绑定真实账号（常是官方/根推广号），带上它全站 App API 变已登录，还能 refreshToken 续期。

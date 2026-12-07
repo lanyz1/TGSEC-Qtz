@@ -1,5 +1,6 @@
 ---
 name: re-go
+aliases: ["Go程序符号没删", "goroutine怎么找", "go编译的怎么下手", "字符串表翻不到东西"]
 description: Go 二进制逆向：符号保留、字符串表、goroutine。触发词：Go、golang、Go二进制、goroutine、go build
 capabilities: [lang-runtime-analysis]
 ---
@@ -97,7 +98,7 @@ capabilities: [lang-runtime-analysis]
    strings sample | grep -E 'go1\.|module |\.go$'
    ```
    - pclntab 内含函数名与源文件路径，`strings` 直接可见——先收集 `main.` 命名即调用关系草稿
-   - 源路径揭示项目布局（如 `/home/user/c2/agent/main.go`）
+   - 源路径揭示项目布局（如 `<WORKDIR>/c2/agent/main.go`）
    - Ghidra 中字符串交叉引用（Ctrl+Shift+F）回溯使用点（对应 [[re-binary-core]] R2 方法）
 
 5. **goroutine/调度器理解**：

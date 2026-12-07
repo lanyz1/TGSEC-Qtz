@@ -111,11 +111,11 @@ the share has been decommissioned or access revoked.
 ### Identifying Deleted Folder Knowledge
 
 ```text
-Shellbag Path: C:\Users\suspect\Documents\Exfiltration_Staging
+Shellbag Path: C:\Users\<USER>\Documents\Exfiltration_Staging
 ShellType: Directory
 CreatedOn: 2025-01-10 08:00:00 UTC
 
-Even though C:\Users\suspect\Documents\Exfiltration_Staging
+Even though C:\Users\<USER>\Documents\Exfiltration_Staging
 no longer exists, the Shellbag entry proves the user
 created and navigated to this folder.
 ```
@@ -154,7 +154,7 @@ Processing hives for user: jsmith
 --- Folder Access Timeline (Incident Window) ---
 Last Accessed (UTC)     | Folder Path                                             | Type        | Access Count
 ------------------------|---------------------------------------------------------|-------------|-------------
-2024-01-15 14:34:05     | C:\Users\jsmith\Downloads                               | File System | 45
+2024-01-15 14:34:05     | C:\Users\<USER>\Downloads                               | File System | 45
 2024-01-15 14:36:25     | C:\ProgramData\Updates                                  | File System | 3
 2024-01-15 15:05:00     | \\FILESERV01\Finance                                    | Network     | 2
 2024-01-15 15:12:30     | \\FILESERV01\Finance\Q4_Reports                          | Network     | 1
@@ -165,7 +165,7 @@ Last Accessed (UTC)     | Folder Path                                           
 2024-01-15 16:15:00     | \\FILESERV01\HR\Employees\Records_2024                   | Network     | 1
 2024-01-16 02:35:00     | C:\Windows\Temp                                         | File System | 5
 2024-01-17 02:44:00     | C:\ProgramData\svc                                     | File System | 2
-2024-01-18 01:10:00     | C:\Users\jsmith\AppData\Local\Temp                      | File System | 8
+2024-01-18 01:10:00     | C:\Users\<USER>\AppData\Local\Temp                      | File System | 8
 
 --- Network Share Access ---
   \\FILESERV01\Finance             First: 2023-09-10  Last: 2024-01-15

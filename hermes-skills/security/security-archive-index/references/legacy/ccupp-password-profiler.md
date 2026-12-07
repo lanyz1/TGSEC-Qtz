@@ -1,21 +1,22 @@
-<!-- archived from /root/.hermes/skills/security/ccupp-password-profiler/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/ccupp-password-profiler/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/ccupp-password-profiler/SKILL.md on 2026-10-21 -->
-
 ---
 name: ccupp-password-profiler
+aliases: ["按生日姓名生成密码字典", "社工信息做弱口令字典", "给这人生成定向密码表", "通用字典不够用要定制"]
 description: "使用 ccupp 基于社工信息生成弱口令字典。ccupp 是中文场景下最完整的密码画像工具——输入目标的姓名、生日、电话、身份证等信息，自动生成拼音变体、日期变体、文化数字（520/1314/888）组合的密码字典。当需要对目标人员做定向弱口令爆破、社工密码猜测、或者通用弱口令字典不够用需要定制化字典时使用此技能"
 metadata:
   tags: "ccupp,password,弱口令,社工,字典,密码生成,profiler,拼音,bruteforce,wordlist"
   category: "tool"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ccupp-password-profiler`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ccupp-password-profiler/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/ccupp-password-profiler`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ccupp-password-profiler/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/ccupp-password-profiler/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/ccupp-password-profiler/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/ccupp-password-profiler/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ccupp-password-profiler`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ccupp-password-profiler/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ccupp-password-profiler`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ccupp-password-profiler/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ccupp-password-profiler`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ccupp-password-profiler/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ccupp-password-profiler`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ccupp-password-profiler/…')`，不要相对 `references/legacy/` 解析。
 
 # ccupp 社工密码字典生成
 

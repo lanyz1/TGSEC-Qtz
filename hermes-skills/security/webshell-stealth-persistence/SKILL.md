@@ -1,5 +1,6 @@
 ---
 name: webshell-stealth-persistence
+aliases: ["大马藏哪不被扫出来", "后门怎么留久一点", "日志清理干净没", "临时目录落个后门"]
 description: >-
   PHP WebShell 隐蔽持久化: 多位置分布+触发密钥+框架文件植入+伪装策略+痕迹清理。
   触发: 后门持久化, webshell 隐藏, 痕迹清理, 日志清理, 隐蔽后门, PHP 持久化,

@@ -1,5 +1,6 @@
 ---
 name: federated-learning-security
+aliases: ["联邦学习怎么打", "联邦聚合投毒", "梯度泄露训练数据", "模型后门怎么植入"]
 description: 🤝 联邦学习安全 (Federated Learning Security)
 ---
 

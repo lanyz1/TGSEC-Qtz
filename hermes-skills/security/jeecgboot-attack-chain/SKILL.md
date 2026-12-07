@@ -1,5 +1,6 @@
 ---
 name: jeecgboot-attack-chain
+aliases: ["积木报表注入怎么打", "Jeecg一套打下来怎么串", "不进后台能不能打"]
 description: "Use when pentesting JeecgBoot apps: unauth SQLi chain."
 version: 1.0.0
 tags: [security, pentest, jeecg, jeecgboot, sqli]

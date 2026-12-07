@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/endpoint-os-hardening-baseline/SKILL.md on 2026-10-21 -->
-
 ---
 name: endpoint-os-hardening-baseline
+aliases: ["国产OS怎么做基线核查", "CIS基线怎么跑", "主机加固检查用啥工具"]
 description: "Use when 加固/基线核查:CIS、Lynis、oscap、kube-bench、国产OS。"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/endpoint-os-hardening-baseline`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/endpoint-os-hardening-baseline/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/endpoint-os-hardening-baseline/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/endpoint-os-hardening-baseline`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/endpoint-os-hardening-baseline/…')`，不要相对 `references/legacy/` 解析。
 
 # 端点与操作系统加固基线
 

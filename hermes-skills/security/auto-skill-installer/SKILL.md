@@ -1,6 +1,8 @@
 ---
 name: auto-skill-installer
+aliases: ["缺个技能怎么自动装", "找不到技能能自己拉吗", "本地技能目录搜一下", "干到一半发现少工具"]
 description: Detect missing capabilities during an AI agent task, search local skill folders plus configured GitHub skill registries, then install and validate the best matching skill before continuing. Use when an agent has loaded this skill and realizes another skill would make the current job safer, faster, or more accurate. Compatible with Codex by default and adaptable to other agent runtimes.
+tags: [capabilities]
 ---
 
 # Auto Skill Installer

@@ -1,5 +1,6 @@
 ---
 name: cmdi-command-injection
+aliases: ["能不能执行系统命令", "拼个分号试试反弹", "命令注入有回显吗", "ping一下我的dnslog", "导出功能能跑命令"]
 description: >-
   Command injection playbook. Use when user input may reach shell commands, process execution, converters, import pipelines, or blind out-of-band command sinks.
 ---

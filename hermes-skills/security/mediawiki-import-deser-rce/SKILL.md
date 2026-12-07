@@ -1,5 +1,6 @@
 ---
 name: mediawiki-import-deser-rce
+aliases: ["wiki导入功能打反序列化", "后台导入能getshell吗", "wiki导入点怎么打出命令"]
 description: "Use when MediaWiki Special:Import 反序列化到 RCE。"
 version: 1.0.0
 tags: [mediawiki, special-import, wikiimporter, logentrybase, extractparams, unserialize, deser, phpggc, gadget-chain, importright, 58025, cwe-502]

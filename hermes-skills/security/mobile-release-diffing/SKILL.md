@@ -1,5 +1,6 @@
 ---
 name: mobile-release-diffing
+aliases: ["出新包了看多了哪些接口", "两个版本apk对比一下", "升级包和旧包差在哪"]
 description: Use when an app ships a new build; diff for new APIs.
 ---
 

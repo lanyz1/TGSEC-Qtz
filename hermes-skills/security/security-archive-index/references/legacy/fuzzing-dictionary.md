@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/fuzzing-dictionary/SKILL.md on 2026-10-21 -->
-
 ---
 name: fuzzing-dictionary
+aliases: ["fuzz跑不出东西加点字典", "给fuzzer喂点关键词", "协议字段的字典去哪找"]
 description: >-
  测绘引擎·Fuzzing dictionaries guide fuzzers with domain-specific tokens. Use when fuzzing
  parsers, protocols, or format-specific code. --- # Fuzzing Dictionary A fuzzing
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/fuzzing-dictionary`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/fuzzing-dictionary/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/fuzzing-dictionary/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/fuzzing-dictionary`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/fuzzing-dictionary/…')`，不要相对 `references/legacy/` 解析。
 
 # fuzzing-dictionary（测绘引擎）
 

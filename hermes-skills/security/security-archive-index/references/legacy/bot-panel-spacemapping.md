@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/bot-panel-spacemapping/SKILL.md on 2026-10-21 -->
-
 ---
 name: bot-panel-spacemapping
+aliases: ["用测绘找tgbot面板", "空间测绘搜管理后台", "测绘平台登录态掉了", "面板请求头怎么逆"]
 description: "空间测绘找TG bot/管理面板+测绘引擎登录态恢复+平台API头逆向。"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/bot-panel-spacemapping`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/bot-panel-spacemapping/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/bot-panel-spacemapping/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/bot-panel-spacemapping`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/bot-panel-spacemapping/…')`，不要相对 `references/legacy/` 解析。
 
 # Bot 面板空间测绘与平台侦察
 
@@ -51,9 +52,9 @@ http.title:"bot" port:443 / http.html:"bot_token"
 title="Bot" && body="telegram" / body="bot_token" && port="443"
 ```
 
-**Censys 登录态恢复(无需账号密码)**: 本机 `C:\Users\Administrator\chrome_censys` profile 存有效 cookies(auth_v1/search.censys.io.session.id/cf_clearance,expires 到 2090)。CDP 加载该 profile 即自动登录:
+**Censys 登录态恢复(无需账号密码)**: 本机 `C:\Users\<USER>\chrome_censys` profile 存有效 cookies(auth_v1/search.censys.io.session.id/cf_clearance,expires 到 2090)。CDP 加载该 profile 即自动登录:
 ```
-chrome.exe --remote-debugging-port=9227 --user-data-dir="C:\Users\Administrator\chrome_censys"
+chrome.exe --remote-debugging-port=9227 --user-data-dir="C:\Users\<USER>\chrome_censys"
 ```
 - cookies 在 `Default/Network/Cookies`(sqlite)。Chrome 锁定时直接复制会 WinError 32(文件被占用),别硬读——直接用 CDP 加载 profile。
 - 结果页提取 IP: CDP 多次 `window.scrollBy(0,1500)` + `document.body.innerText` + 正则抓 IP(一次拿 99 候选)。

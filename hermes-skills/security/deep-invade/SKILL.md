@@ -1,5 +1,6 @@
 ---
 name: deep-invade
+aliases: ["wordpress站怎么深入打", "插件漏洞怎么找", "js里挖接口"]
 description: "Deep pentest WP: SSRF, plugin CVE, JS mine, port scan chain."
 version: 1.1.0
 revision_date: 2026-07-25

@@ -1,9 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/tiktok-account-binding/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/tiktok-account-binding/SKILL.md on 2026-10-21 -->
-
 ---
 name: tiktok-account-binding
+aliases: ["账号一直卡绑定中", "改代理就提示必填", "采集老是超时", "绑定中一直不动"]
 description: >-
   测绘引擎·用 when 排查 TikFlow 绑定账号卡"绑定中"或改代理必填/采集超时。
 owned: true
@@ -11,10 +8,14 @@ tier: ops
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/tiktok-account-binding`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tiktok-account-binding/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/tiktok-account-binding/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/tiktok-account-binding/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tiktok-account-binding`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tiktok-account-binding/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/tiktok-account-binding`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tiktok-account-binding/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tiktok-account-binding`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tiktok-account-binding/…')`，不要相对 `references/legacy/` 解析。
 
 # tiktok-account-binding（测绘引擎）
 

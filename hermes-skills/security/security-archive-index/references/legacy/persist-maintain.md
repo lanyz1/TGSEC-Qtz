@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/persist-maintain/SKILL.md on 2026-10-21 -->
-
 ---
 name: persist-maintain
+aliases: ["怎么留个后门", "重启之后还在的权限", "计划任务留个口子", "root之后怎么赖着不走"]
 description: "权限持久化方法论。当已获取目标系统权限后需要维持长期访问时使用。覆盖 Linux(cron/SSH key/webshell) 和 Windows(计划任务/服务/注册表/WMI) 持久化技术，以及 Web 层面的 webshell 部署和隐蔽策略"
 metadata:
   tags: "persist,persistence,持久化,webshell,backdoor,后门,cron,scheduled task,service,维持访问"
   category: "postexploit"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/persist-maintain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/persist-maintain/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/persist-maintain/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/persist-maintain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/persist-maintain/…')`，不要相对 `references/legacy/` 解析。
 
 # 权限持久化方法论
 

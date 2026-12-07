@@ -1,5 +1,6 @@
 ---
 name: satoken-session-hijack
+aliases: ["satoken后台进不去", "后台token能不能复用", "拿到token顶管理员", "会话怎么劫持过来"]
 description: Use when a sa-token panel needs a live admin session.
 ---
 

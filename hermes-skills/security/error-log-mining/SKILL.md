@@ -1,5 +1,6 @@
 ---
 name: error-log-mining
+aliases: ["报错日志里翻密码", "日志里能不能捡到密码", "翻日志找绝对路径", "日志文件里有没有SQL"]
 description: Mine error_log for creds, paths, SQL when leak hunt finds.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -347,6 +348,6 @@ def mine_error_log(txt):
 
 - Error log MUST contain PHP error patterns (`[date] PHP Warning:`, `Stack trace:`, `Fatal error:`) to be valid.
 - Every credential extracted MUST be tested for validity (try MySQL connect, API key validation).
-- Server paths MUST match the known directory structure (e.g., `/home/user/public_html/`).
+- Server paths MUST match the known directory structure (e.g., `<WORKDIR>/public_html/`).
 - Document the error log URL, file size, date range, and key findings for the report.
 - API keys from error logs are almost always production keys (unlike JS bundle keys which are often restricted).

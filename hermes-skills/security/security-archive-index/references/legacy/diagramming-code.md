@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/diagramming-code/SKILL.md on 2026-10-21 -->
-
 ---
 name: diagramming-code
+aliases: ["把代码调用关系画成图", "生成个类图看看结构", "模块依赖图能画吗", "复杂的地方标个热力图"]
 description: >-
  测绘引擎·Generates Mermaid diagrams from Trailmark code graphs. Produces call graphs, class
  hierarchies, module dependency maps, containment diagrams, complexity heatmaps, and
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/diagramming-code`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/diagramming-code/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/diagramming-code/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/diagramming-code`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/diagramming-code/…')`，不要相对 `references/legacy/` 解析。
 
 # diagramming-code（测绘引擎）
 

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/productivity/product-price-monitor/SKILL.md on 2026-10-21 -->
-
 ---
 name: product-price-monitor
+aliases: ["盯着商品降价提醒", "机票掉价通知我", "价格监控怎么盯", "商品改价了发消息"]
 description: "Watch product, flight, or listing prices; alert on target."
 version: 0.1.0
 author: Ben Barclay (benbarclay), Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [maps]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/product-price-monitor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/product-price-monitor/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/productivity/product-price-monitor/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/product-price-monitor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/product-price-monitor/…')`，不要相对 `references/legacy/` 解析。
 
 # Product Price Monitor
 

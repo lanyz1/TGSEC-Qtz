@@ -1,5 +1,6 @@
 ---
 name: re-fw-rootfs
+aliases: ["rootfs里翻密码", "squashfs怎么解", "固件里的配置在哪", "启动脚本里有啥"]
 description: >
   固件文件系统分析：rootfs、配置、密钥、启动脚本。
   触发词：rootfs、文件系统分析、squashfs、cramfs、配置文件

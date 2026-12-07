@@ -1,5 +1,6 @@
 ---
 name: python-debugpy
+aliases: ["debugpy远程调试能连吗", "pdb断点怎么下", "5678调试端口开着"]
 description: "Debug Python: pdb REPL + debugpy remote (DAP)."
 version: 1.0.0
 author: Hermes Agent

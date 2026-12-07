@@ -1,5 +1,6 @@
 ---
 name: panel-config-command-execution
+aliases: ["后台配置填个路径就能执行", "面板里工具路径改成命令", "管理后台配置项能命令执行", "改个配置直接拿shell"]
 description: Use when admin panel config exposes a tool path. Get exec.
 ---
 

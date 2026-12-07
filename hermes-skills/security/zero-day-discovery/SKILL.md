@@ -1,5 +1,6 @@
 ---
 name: zero-day-discovery
+aliases: ["没公开洞只能自己挖", "补丁差分能挖出洞吗", "自己挖0day从哪下手", "nday怎么武器化"]
 description: >-
   0day自主发现引擎:变体分析/补丁间隙/差分/Fuzzing/污点推理/N-day武器化/猎人思维。Use when public vulns not found and need to discover 0day or weaponize N-day.
 metadata:

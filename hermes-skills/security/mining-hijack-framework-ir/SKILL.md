@@ -1,5 +1,6 @@
 ---
 name: mining-hijack-framework-ir
+aliases: ["服务器CPU跑满了是不是挖矿", "nvpmgr进程是啥挖矿的", "想把挖矿进程彻底清掉", "icc挖矿框架怎么排查"]
 description: "Linux 挖矿劫持框架(icc/nvpmgr 类)解剖·检测·清除与技法复用。触发:挖矿排查/清矿。"
 ---
 

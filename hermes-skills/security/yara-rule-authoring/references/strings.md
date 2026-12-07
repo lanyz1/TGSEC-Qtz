@@ -25,7 +25,7 @@ Is this string good enough?
 **Gold tier** — Almost always unique:
 - Mutex names: `"Global\\MyMalwareMutex"`
 - Stack strings (decoded at runtime)
-- PDB paths: `"C:\\Users\\dev\\malware.pdb"`
+- PDB paths: `"C:\\Users\\<USER>\\malware.pdb"`
 
 **Silver tier** — Usually unique:
 - C2 paths: `"/api/beacon/check"`

@@ -1,5 +1,6 @@
 ---
 name: fofa-search
+aliases: ["测绘上搜他子域", "同段旁站怎么翻", "指纹一样的站还有哪些", "查子域用哪家引擎"]
 description: "FOFA 查询/反查用: 子域、兄弟资产、指纹。密钥只读 config.yaml（Yanbai VIP）。"
 version: 1.0.1
 license: MIT

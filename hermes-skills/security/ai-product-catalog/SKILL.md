@@ -1,5 +1,6 @@
 ---
 name: ai-product-catalog
+aliases: ["做产品报价图册", "左图右价怎么生成", "批量出产品图册", "厂家图册自动填"]
 description: >-
   测绘引擎·生成厂家报价图或产品图册(左图右价), AI 场景图批量生成加 HTML 画册填充。
 owned: true

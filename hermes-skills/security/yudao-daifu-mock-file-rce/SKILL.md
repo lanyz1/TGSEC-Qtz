@@ -1,5 +1,6 @@
 ---
 name: yudao-daifu-mock-file-rce
+aliases: ["芋道代付这套怎么打", "mock开了能伪造成超管", "Bearertest1能直接进吗", "上传点能改到任意目录", "回单接口能读内网吗"]
 description: >-
  芋道 ruoyi-vue-pro / 代付管理端杀伤链：生产 mock-enable 伪造成超管（Bearer test1）、
  LocalFileClient basePath 可控 + 上传无 PreAuthorize + 下载 PermitAll → 任意读写/RCE、

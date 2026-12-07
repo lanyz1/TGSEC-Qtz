@@ -1,5 +1,6 @@
 ---
 name: wordpress-full-compromise
+aliases: ["wp从后台拿到服务器", "wp打完能控整站吗", "拿到wp管理员之后怎么走", "想把wp整站拿下来"]
 description: Use when verified WordPress findings may combine into an authorized path to administrative or server control.
 version: 2.0.0
 license: MIT

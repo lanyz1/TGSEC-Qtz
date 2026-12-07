@@ -1,5 +1,6 @@
 ---
 name: black-cat-redteam
+aliases: ["红队推演下一步打哪", "假设驱动一步步打", "打点卡住了按假设推", "红队状态机怎么跑"]
 description: "Use for hypothesis state-machine redteam flow."
 ---
 

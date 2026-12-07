@@ -1,5 +1,6 @@
 ---
 name: consensus-security-analysis
+aliases: ["区块链共识层怎么打", "出块节点能不能操纵", "共识机制有没有洞", "pow和pos那块看什么"]
 description: 🔗 共识机制安全分析 (Consensus Mechanism Security)
 ---
 

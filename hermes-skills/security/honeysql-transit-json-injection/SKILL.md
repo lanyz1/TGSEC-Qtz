@@ -1,5 +1,6 @@
 ---
 name: honeysql-transit-json-injection
+aliases: ["JSON参数拼进SQL了", "传个map就成SQL", "接口收JSON直接进库", "json转sql能不能注"]
 description: "JSON map 就是 SQL：HoneySQL/Clojure 应用任意 SQL 注入。"
 version: 1.0.0
 revision_date: 2026-11-17

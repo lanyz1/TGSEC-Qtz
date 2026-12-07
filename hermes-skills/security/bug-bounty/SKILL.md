@@ -1,5 +1,6 @@
 ---
 name: bug-bounty
+aliases: ["赏金项目从哪开始", "打SRC全流程", "漏洞挖掘怎么排期", "赏金报告怎么写"]
 description: "Master bug bounty orchestrator — full pipeline: recon, pre-hunt learning, vulnerability hunting (30+ classes), A-to-B chaining, AI/LLM testing (ASI01-ASI10), language-specific grep, bypass tables, and reporting (7-question gate, CVSS 3.1, human-tone templates). Use for ANY bug bounty task — starting a new target, recon, hunting specific vulns, source code audit, AI feature testing, or report writing. 中文触发词：漏洞赏金、安全测试、渗透测试、漏洞挖掘"
 version: 1.1.0
 revision_date: 2026-07-25

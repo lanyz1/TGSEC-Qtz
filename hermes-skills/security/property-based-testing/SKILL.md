@@ -1,5 +1,6 @@
 ---
 name: property-based-testing
+aliases: ["自动生成一堆输入测", "属性测试用例怎么写", "随机输入跑测试靠谱吗", "合约不变量怎么测"]
 description: >-
  测绘引擎·Writes, reviews, and debugs property-based tests — Hypothesis, fast-check,
  proptest, jqwik, rapid, and Echidna or Medusa for Solidity invariants. Use whenever

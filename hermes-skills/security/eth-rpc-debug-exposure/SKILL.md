@@ -1,5 +1,6 @@
 ---
 name: eth-rpc-debug-exposure
+aliases: ["RPC节点debug没关", "打公链节点能摸到热钱包", "8545开着还能调试", "节点报错把磁盘路径吐出来"]
 description: >-
   Use when 交易所/钱包/公链项目把 Ethereum/BSC RPC 节点开在公网：debug 命名空间未关，可
   debug_traceCall 取执行轨迹；错误信息与路径回显构成磁盘 oracle；配合热钱包地址与 txpool 归集。

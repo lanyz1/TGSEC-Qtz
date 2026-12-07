@@ -1,5 +1,6 @@
 ---
 name: local-diffusion-setup
+aliases: ["本地装个画图模型", "显卡上跑AI绘画", "出图软件怎么装", "自己电脑装绘画模型"]
 description: >-
   测绘引擎·Use when installing ComfyUI/SD/Flux locally on Windows.
 owned: true
@@ -31,7 +32,7 @@ pack: survey-skill
 
 ## Verified environment (2026-08)
 - GPU: NVIDIA RTX 5080 16GB VRAM (`nvidia-smi`), CUDA driver 13.x; AMD iGPU also present
-- uv at `C:\Users\Administrator\AppData\Local\hermes\bin\uv`; Python 3.11 (`python`); D drive ~614G free
+- uv at `C:\Users\<USER>\AppData\Local\hermes\bin\uv`; Python 3.11 (`python`); D drive ~614G free
 - comfy-cli installs to `~/.local/bin` which is NOT on PATH → `export PATH="$HOME/.local/bin:$PATH"` in every shell call after `uv tool install comfy-cli`
 - Network: HuggingFace direct BLOCKED; hf-mirror.com reachable (~4s); proxy at 127.0.0.1:10808 (http + socks5)
 

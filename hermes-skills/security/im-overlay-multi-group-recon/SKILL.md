@@ -1,5 +1,6 @@
 ---
 name: im-overlay-multi-group-recon
+aliases: ["多个IM群怎么批量摸", "TIM群成员能拉出来吗", "群组信息怎么批量收集"]
 description: "Use when multi TIM/IM family groups need recon or dismiss."
 version: 1.0.0
 tags: [pentest, im, tim, multi-group, recon, dismiss, quiet]

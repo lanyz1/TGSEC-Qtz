@@ -1,5 +1,6 @@
 ---
 name: doc-coauthoring
+aliases: ["文档一起写怎么开头", "帮我梳理技术方案文档", "写决策文档没头绪", "多人协作写文档的流程"]
 description: >-
  测绘引擎·Guide users through a structured workflow for co-authoring documentation. Use when
  user wants to write documentation, proposals, technical specs, decision docs, or similar

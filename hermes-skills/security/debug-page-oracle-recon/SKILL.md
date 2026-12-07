@@ -1,5 +1,6 @@
 ---
 name: debug-page-oracle-recon
+aliases: ["报错页面把栈打出来了", "有个调试页能看变量", "报错带出数据库连接串", "堆栈泄露能拿来干嘛"]
 description: Use when an app leaks debug pages or stack traces.
 category: security
 ---

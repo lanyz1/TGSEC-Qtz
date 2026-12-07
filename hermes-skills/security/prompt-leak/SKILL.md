@@ -1,5 +1,6 @@
 ---
 name: prompt-leak
+aliases: ["把系统提示词套出来", "问出AI有哪些工具", "能不能套出知识库内容", "让它复述自己的设定"]
 description: "AI/LLM 系统提示词泄露技术。当目标是基于 LLM 的应用且想获取其系统提示词、配置信息、工具列表、知识库内容时使用。AI Bug Bounty、红队评估、竞品分析的关键第一步"
 metadata:
   tags: "ai,llm,prompt-leak,系统提示词,泄露,system prompt,提示词提取,AI安全,逆向,红队"

@@ -1,5 +1,6 @@
 ---
 name: tool-gate-approval-interception
+aliases: ["给agent加个危险命令拦截", "rm删库要弹审批", "agent乱执行怎么拦住", "审批规则按优先级怎么配"]
 description: "给 agent 加工具级审批门禁、危险命令拦截层时加载。PreToolUse/PostToolUse 双钩子挂点：规则落库按 priority 降序首命中短路，动作三档 allow/deny/ask；ask 落待审行等人工 decide，超时判定改不了人工决定；deny 回模型带平台管控语义，防 agent 把门禁当目标侧 WAF 去绕。含内置种子规则（rm -rf、DROP、FLUSHALL、删除接口路径、外联管道）、凭据读取只读放行的判据、trace 三态关联、AuditEntry 与 G5 归因计数。"
 sources: art-content, operator_experience
 ---

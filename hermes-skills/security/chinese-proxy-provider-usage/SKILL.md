@@ -1,5 +1,6 @@
 ---
 name: chinese-proxy-provider-usage
+aliases: ["国内代理池怎么接", "代理API买哪家的", "被墙了换代理IP", "代理IP授权测试怎么用"]
 description: "Use when using Chinese proxy APIs for authorized tests."
 version: 1.0.0
 tags: [proxy, china, dmdaili, kuaidaili, http-proxy, socks5]

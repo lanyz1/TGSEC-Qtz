@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/browser-automation/SKILL.md on 2026-10-21 -->
-
 ---
 name: browser-automation
+aliases: ["自动开网页填表", "无头浏览器点按钮", "桌面程序也能自动点", "Playwright一把梭"]
 description: |
  统一自动化入口。覆盖浏览器自动化（Playwright）和 Windows 桌面应用自动化（OpenReverse）。
  浏览器场景：打开网页、点击、填表、爬取、截图、自动化登录、渗透页面交互。
@@ -9,7 +8,9 @@ description: |
  触发关键词：浏览器自动化、桌面自动化、打开网页、填表、爬取、截图、自动化登录、Playwright、agent-browser、headless、OpenReverse、UIA、CUA、桌面操作、Windows 自动化。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/browser-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/browser-automation/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/browser-automation/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/browser-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/browser-automation/…')`，不要相对 `references/legacy/` 解析。
 
 # 自动化操作 (Desktop & Browser Automation)
 

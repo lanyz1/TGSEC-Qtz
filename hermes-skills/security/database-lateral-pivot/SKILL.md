@@ -1,5 +1,6 @@
 ---
 name: database-lateral-pivot
+aliases: ["从pg打到别的库", "dblink能连别的库吗", "链接服务器横向过去", "一个库的权限怎么扩到内网"]
 description: 数据库横向移动与跨库攻击。当已获取一个数据库权限（PostgreSQL/MySQL/MSSQL）需要横向到其他数据库或内网服务时使用。覆盖 PostgreSQL dblink 跨库连接、MSSQL Linked Server 横向、MySQL…
 metadata:
   tags: "database,lateral,pivot,dblink,linked_server,postgresql,mssql,mysql,横向移动,跨库,内网,ssrf"

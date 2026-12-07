@@ -1,5 +1,6 @@
 ---
 name: authorized-botnet-lab
+aliases: ["多台机器回连怎么管", "C2上线清单在哪", "十几台机器一起控", "每台先过scope再上线", "僵尸网络演练怎么起"]
 description: >-
   授权多机 C2 舰队。触发：botnet、僵尸网、C2 舰队、多机回连、持久化清单。
   每台先 scope，再 host_c2_verify init/record，持久化走 windows-persistence / host_ir_check。

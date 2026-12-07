@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/single-file-html-i18n/SKILL.md on 2026-10-21 -->
-
 ---
 name: single-file-html-i18n
+aliases: ["html改多语言把js搞崩了", "单文件页面加i18n就白屏", "翻译完样式全乱了"]
 description: >-
   测绘引擎·Single-file HTML i18n breaks JS/CSS; AI agent handoff too.
 owned: true
@@ -9,7 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/single-file-html-i18n`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/single-file-html-i18n/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/single-file-html-i18n/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/single-file-html-i18n`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/single-file-html-i18n/…')`，不要相对 `references/legacy/` 解析。
 
 # single-file-html-i18n（测绘引擎）
 

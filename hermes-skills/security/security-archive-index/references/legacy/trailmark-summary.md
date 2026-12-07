@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/trailmark-summary/SKILL.md on 2026-10-21 -->
-
 ---
 name: trailmark-summary
+aliases: ["这仓库用什么语言写的", "先看个大概结构", "入口点一共几个", "依赖清单拉一下"]
 description: >-
  测绘引擎·Runs a Trailmark summary analysis on a codebase. Returns auto-detected languages,
  entry point count, and dependency list. Use when vivisect or galvanize needs a quick
@@ -10,7 +9,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/trailmark-summary`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/trailmark-summary/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/trailmark-summary/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/trailmark-summary`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/trailmark-summary/…')`，不要相对 `references/legacy/` 解析。
 
 # trailmark-summary（测绘引擎）
 

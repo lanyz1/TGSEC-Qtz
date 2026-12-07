@@ -1,5 +1,6 @@
 ---
 name: vcenter-vcstrike-2026
+aliases: ["vc控制台能打穿吗", "syslog穿越写cron拿权限", "vcenter管理面版本对洞", "管理后台能写到机器上吗"]
 description: "Use when 目标跑 vCenter（syslog 穿越写 cron）。"
 version: 1.0.0
 tags: [vcenter, vmware, vc-strike, cve-2026-59310, cve-2026-59309, 59310, 59309, unauth, root, rce, syslog, rsyslog, rfc5424, app-name, path-traversal, cron-d, vami, 5480, 514, 1514, srp, auth-bypass, appliance]

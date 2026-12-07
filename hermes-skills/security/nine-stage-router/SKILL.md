@@ -1,5 +1,6 @@
 ---
 name: nine-stage-router
+aliases: ["九阶段那套怎么走", "从信息收集到提权全套", "WAF绕不过看哪篇", "CDN溯源用哪个"]
 description: >-
  路由到 docs/learning/nine-stage 中的九阶段详解与通用安全 Skill。
  用户提到信息收集/漏洞扫描/GetShell/免杀/隧道/弱口令/提权/横向/辅助、

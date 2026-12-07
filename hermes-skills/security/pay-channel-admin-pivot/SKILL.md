@@ -1,5 +1,6 @@
 ---
 name: pay-channel-admin-pivot
+aliases: ["证书SAN里翻出支付后台", "支付后台怎么横向进去", "充值链接里藏了管理口"]
 description: "Use when recharge open_url or cert SAN yields pay admin."
 version: 1.0.0
 metadata:

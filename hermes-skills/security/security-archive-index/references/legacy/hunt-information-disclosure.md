@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-information-disclosure/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-information-disclosure
 description: Hunt error leakage, DVCS exposure, source maps, config files, and differential oracles.
@@ -17,7 +15,9 @@ related_skills:
   - web-enumeration
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-information-disclosure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-information-disclosure/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hunt-information-disclosure/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-information-disclosure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-information-disclosure/…')`，不要相对 `references/legacy/` 解析。
 
 # Information Disclosure Hunting
 

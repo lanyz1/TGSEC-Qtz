@@ -1,5 +1,6 @@
 ---
 name: cyberstrike-eino-demo
+aliases: ["Eino技能包怎么跑", "满配示例技能在哪", "HTTP包内路径怎么验", "技能包目录结构看一下", "满配示例技能包SKILLmd"]
 description: 满配示例技能包：SKILL.md + scripts/、references/、assets/ 等可选目录；验证 Eino skill 与 HTTP 包内路径（仅授权安全测试与教学）。
 ---
 

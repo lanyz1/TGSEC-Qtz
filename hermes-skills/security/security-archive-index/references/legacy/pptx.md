@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/pptx/SKILL.md on 2026-10-21 -->
-
 ---
 name: pptx
+aliases: ["解析这个pptx文件", "把ppt里的文字提出来", "自动生成一版汇报ppt", "改一下这个pptx模板"]
 description: >-
  测绘引擎·Use this skill any time a .pptx or .potx file is involved in any way — as input,
  output, or both. This includes: creating slide decks, pitch decks, or presentations;
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/pptx`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/pptx/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/pptx/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/pptx`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/pptx/…')`，不要相对 `references/legacy/` 解析。
 
 # pptx（测绘引擎）
 

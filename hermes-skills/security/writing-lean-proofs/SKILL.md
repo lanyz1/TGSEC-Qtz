@@ -1,5 +1,6 @@
 ---
 name: writing-lean-proofs
+aliases: ["lean4证明卡住了怎么办", "mathlib里怎么加个定义", "帮我审下这段lean证明", "形式化定理怎么写成lean"]
 description: >-
  测绘引擎·Writes and reviews structured Lean 4 proofs and designs Lean libraries following
  Mathlib conventions. Use when proving theorems in Lean, formalizing mathematics or

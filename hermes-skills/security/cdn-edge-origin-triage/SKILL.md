@@ -1,5 +1,6 @@
 ---
 name: cdn-edge-origin-triage
+aliases: ["这IP是不是CDN节点", "怎么判断是不是源站", "拿到的是边缘IP还是源站", "回源IP怎么确认"]
 description: Use when an IP may be a CDN edge, not the origin.
 ---
 

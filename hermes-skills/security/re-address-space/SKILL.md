@@ -1,5 +1,6 @@
 ---
 name: re-address-space
+aliases: ["gdb里地址对不上", "pie基址到底怎么算", "ida和ghidra地址差多少", "固件加载地址和链接地址不一样"]
 type: atomic
 description: >
   地址空间换算统一处理：PIE/ASLR 基址确定、RVA/VA 转换、loader offset（固件加载地址 vs 链接地址）、

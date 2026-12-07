@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/software-development/mechanical-code-splitting/SKILL.md on 2026-10-21 -->
-
 ---
 name: mechanical-code-splitting
+aliases: ["函数太长要真拆开", "结构闸报文件超限了", "拆完得保证行为一样", "AST切段怎么切"]
 description: Use when 结构闸报函数/文件超限要真拆（保语义）。AST 切段+行为自证。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/software-development/mechanical-code-splitting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/mechanical-code-splitting/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/software-development/mechanical-code-splitting/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/software-development/mechanical-code-splitting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/mechanical-code-splitting/…')`，不要相对 `references/legacy/` 解析。
 
 # 机械拆段（把超限函数/文件拆到结构闸限内，且不改语义）
 

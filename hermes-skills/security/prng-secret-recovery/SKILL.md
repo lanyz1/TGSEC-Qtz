@@ -1,5 +1,6 @@
 ---
 name: prng-secret-recovery
+aliases: ["助记词能不能猜出来", "随机数太弱能不能还原", "钱包私钥推得出来吗", "种子生成有规律吗"]
 description: "验证弱PRNG助记词/密钥漏洞爆料并构建恢复工具时使用。"
 ---
 
@@ -77,7 +78,7 @@ description: "验证弱PRNG助记词/密钥漏洞爆料并构建恢复工具时�
 
 **真实事件 (2026-07 Coinspect 披露)**: 5 个钱包 App 用 `CryptoJS.lib.WordArray.random()` 生成助记词,被盗 $5M+。CryptoJS 3.x 该函数内部 = `(Math.random() * 0x100000000) | 0` 逐词生成 → 熵来自 V8 的 Math.random。
 
-**攻击链 (已验证, 见 C:\Users\Administrator\Documents\ill_bloom_full_chain.py)**:
+**攻击链 (已验证, 见 C:\Users\<USER>\Documents\ill_bloom_full_chain.py)**:
 ```
 观察 4 个连续 Math.random() double (高53位) → z3 恢复 xorshift128+ 128位状态
   → 回溯到助记词生成时刻 → 重建熵 → BIP39 助记词 → BIP44 TRON/ETH 地址 → 资产可控

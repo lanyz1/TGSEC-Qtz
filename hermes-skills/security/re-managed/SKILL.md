@@ -1,5 +1,6 @@
 ---
 name: re-managed
+aliases: ["dnSpy反编译全是混淆", "VBA宏怎么看", "托管代码怎么逆", "浏览器插件能不能逆"]
 type: gateway
 description: >
   托管代码逆向网关。编排：识别运行时 → 反编译 → 去混淆 → 恶意场景转 [[re-malware]]。

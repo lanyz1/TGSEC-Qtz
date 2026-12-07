@@ -1,5 +1,6 @@
 ---
 name: php-cms-cluster-vuln-matrix
+aliases: ["Drupal站有没有能打的", "Joomla越权下单怎么弄", "Nextcloud能看别人文件吗", "Moodle站SQL注入在哪", "站DrupalJoomlaM"]
 description: "Use when 打 PHP CMS 站（Drupal/Joomla/Moodle/Nextcloud/OpenCart）：17 条 SSRF、IDOR、SQLi、属性注入、越权下单。"
 ---
 

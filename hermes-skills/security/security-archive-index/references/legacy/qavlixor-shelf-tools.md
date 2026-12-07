@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/qavlixor-shelf-tools/SKILL.md on 2026-10-21 -->
-
 ---
 name: qavlixor-shelf-tools
+aliases: ["批量上品素材怎么传", "上架工具一传就报错", "表格导进去上架失败", "卖家上品那两个坑"]
 description: >-
   测绘引擎·Use when Qavlixor 卖家批量上品(素材→Excel→上架工具链)或维护/排障上品工具。含上传两大坑。
 owned: true
@@ -9,7 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-shelf-tools`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-shelf-tools/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/qavlixor-shelf-tools/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/qavlixor-shelf-tools`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/qavlixor-shelf-tools/…')`，不要相对 `references/legacy/` 解析。
 
 # qavlixor-shelf-tools（测绘引擎）
 

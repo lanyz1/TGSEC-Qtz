@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/software-development/systematic-debugging/SKILL.md on 2026-10-21 -->
-
 ---
 name: systematic-debugging
+aliases: ["先别改代码搞清楚为啥报错", "复现不了怎么查", "定位不到根因", "一步步排查问题出在哪", "别急着修先弄明白"]
 description: "4-phase root cause debugging: understand bugs before fixing."
 version: 1.1.0
 author: Hermes Agent (adapted from obra/superpowers)
@@ -13,7 +12,9 @@ metadata:
     related_skills: [test-driven-development, subagent-driven-development]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/software-development/systematic-debugging`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/systematic-debugging/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/software-development/systematic-debugging/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/software-development/systematic-debugging`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/systematic-debugging/…')`，不要相对 `references/legacy/` 解析。
 
 # Systematic Debugging
 

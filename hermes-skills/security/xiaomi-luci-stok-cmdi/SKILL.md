@@ -1,5 +1,6 @@
 ---
 name: xiaomi-luci-stok-cmdi
+aliases: ["小米路由命令注入", "路由器后台能打命令吗", "同类接口还有哪些能注入", "路由接口命令执行怎么测"]
 description: "小米/OpenWrt LuCI stok 接口命令注入与同类接口防护缺口枚举。"
 version: 1.0.0
 revision_date: 2026-11-17

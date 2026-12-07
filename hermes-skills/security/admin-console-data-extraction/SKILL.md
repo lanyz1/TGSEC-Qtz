@@ -1,5 +1,6 @@
 ---
 name: admin-console-data-extraction
+aliases: ["列表接口导成整表CSV", "分页翻到底导全表", "接口数据落盘成CSV"]
 description: "Use when admin console access must become full table CSV."
 version: 1.0.0
 tags: [admin-console, spa-chunk, export-pipeline, operation-log, laravel-paginator, pii, csv-join]

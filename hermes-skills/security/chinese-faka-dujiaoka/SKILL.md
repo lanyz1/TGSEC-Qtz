@@ -1,5 +1,6 @@
 ---
 name: chinese-faka-dujiaoka
+aliases: ["独角数卡发卡站怎么打", "发卡网后台能进吗", "卖AppleID的发卡站", "发卡站支付回调能改吗"]
 description: "Use for 独角数卡/dujiaoka/Apple ID发卡 Web."
 version: 1.1.0
 tags: [faka, dujiaoka, apple-id, 发卡, dcat-admin, yipay]

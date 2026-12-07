@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/new-postures-2026-q3/SKILL.md on 2026-10-21 -->
-
 ---
 name: new-postures-2026-q3
+aliases: ["最新在野利用有哪些", "三季度都有什么新招", "鉴权绕过的最新CVE"]
 description: >-
   测绘引擎·2026 Q3新姿势速查：支付回调绕过/Fastify-Traefik鉴权绕过/越权新CVE/KEV在野利用。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/new-postures-2026-q3`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/new-postures-2026-q3/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/new-postures-2026-q3/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/new-postures-2026-q3`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/new-postures-2026-q3/…')`，不要相对 `references/legacy/` 解析。
 
 # new-postures-2026-q3（测绘引擎）
 

@@ -1,3 +1,8 @@
+---
+name: offensive-edr-evasion
+description: "Endpoint Detection and Response"
+---
+
 # SKILL: Endpoint Detection and Response
 
 ## Metadata

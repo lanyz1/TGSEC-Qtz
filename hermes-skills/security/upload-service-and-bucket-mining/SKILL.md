@@ -1,5 +1,6 @@
 ---
 name: upload-service-and-bucket-mining
+aliases: ["扫到一个裸奔的上传服务", "对象存储桶能列目录", "找到个上传接口没鉴权", "桶里全是别人的文件"]
 description: "Use when an exposed upload service or bucket is found."
 version: 1.0.0
 tags: [pentest, upload, swagger, object-storage, s3, minio, bucket, ocr, credentials, pii, 上传服务, 对象存储, 桶]

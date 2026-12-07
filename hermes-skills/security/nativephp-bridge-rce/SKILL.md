@@ -1,5 +1,6 @@
 ---
 name: nativephp-bridge-rce
+aliases: ["手机打包App接口不用登录", "往临时目录写文件再执行", "外壳App能命令执行吗", "不登录也能调内部接口"]
 description: Use when a NativePHP mobile app (nativephp.com) is in scope — unauth /_native/api/* + File.Copy spool poison → RCE.
 ---
 

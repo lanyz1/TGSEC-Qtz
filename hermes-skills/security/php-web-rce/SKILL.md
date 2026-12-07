@@ -1,5 +1,6 @@
 ---
 name: php-web-rce
+aliases: ["Laravel站能不能RCE", "PHP站任意文件读取", "Laravel调试页没关", "打个PHP站拿shell"]
 description: Use when testing PHP/Laravel apps for RCE or file read.
 ---
 

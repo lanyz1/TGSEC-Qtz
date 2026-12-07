@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/smart-contract-vulnerabilities/SKILL.md on 2026-10-21 -->
-
 ---
 name: smart-contract-vulnerabilities
 description: >-
@@ -8,7 +6,9 @@ description: >-
   y, and MEV-related attack patterns.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/smart-contract-vulnerabilities`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/smart-contract-vulnerabilities/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/smart-contract-vulnerabilities/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/smart-contract-vulnerabilities`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/smart-contract-vulnerabilities/…')`，不要相对 `references/legacy/` 解析。
 
 # smart-contract-vulnerabilities（测绘引擎）
 

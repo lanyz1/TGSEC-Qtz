@@ -1,5 +1,6 @@
 ---
 name: bi-panel-exposure-recon
+aliases: ["Metabase面板裸奔在外网", "Superset登录页暴露了", "BI面板能不能免登进去", "这个看板里都有啥数据"]
 description: "Use when an exposed BI panel (Metabase, Superset) is found."
 ---
 

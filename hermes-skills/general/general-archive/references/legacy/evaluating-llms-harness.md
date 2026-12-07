@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/mlops/evaluating-llms-harness/SKILL.md on 2026-10-21 -->
-
 ---
 name: evaluating-llms-harness
+aliases: ["跑大模型评测榜单", "MMLU分数怎么测", "模型跑分用啥工具"]
 description: "lm-eval-harness: benchmark LLMs (MMLU, GSM8K, etc.)."
 version: 1.0.1
 author: Orchestra Research
@@ -14,7 +13,9 @@ metadata:
 
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/mlops/evaluating-llms-harness`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/mlops/evaluating-llms-harness/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/mlops/evaluating-llms-harness/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/mlops/evaluating-llms-harness`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/mlops/evaluating-llms-harness/…')`，不要相对 `references/legacy/` 解析。
 
 # lm-evaluation-harness - LLM Benchmarking
 

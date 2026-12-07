@@ -1,3 +1,8 @@
+---
+name: offensive-initial-access
+description: "Modern Initial Access"
+---
+
 # SKILL: Modern Initial Access
 
 ## Metadata

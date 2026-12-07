@@ -1,5 +1,6 @@
 ---
 name: recon-discriminators
+aliases: ["端口通但没响应", "扫出来满屏都是200", "域名全指向同一台机器", "这个dev站是个停放页"]
 description: "触发: 端口通但零响应/疑似dev实为停放页/批量扫出满屏200/多域名同机。侦察防误判。"
 version: 1.0.0
 license: MIT

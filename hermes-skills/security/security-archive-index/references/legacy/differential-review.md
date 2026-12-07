@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/differential-review/SKILL.md on 2026-10-21 -->
-
 ---
 name: differential-review
+aliases: ["这次提交改出什么风险", "PR改动的安全评审", "看看这个diff有没有后门", "改动影响范围有多大"]
 description: >-
  测绘引擎·Performs security-focused differential review of code changes (PRs, commits,
  diffs). Adapts analysis depth to codebase size, uses git history for context, calculates
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/differential-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/differential-review/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/differential-review/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/differential-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/differential-review/…')`，不要相对 `references/legacy/` 解析。
 
 # differential-review（测绘引擎）
 

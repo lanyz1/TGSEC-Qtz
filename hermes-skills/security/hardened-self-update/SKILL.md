@@ -1,5 +1,6 @@
 ---
 name: hardened-self-update
+aliases: ["自升级能不能换包", "更新源能不能改成自己的", "换安装包会不会校验", "升级走http能不能劫持"]
 description: "给工具、agent 平台、单二进制服务做自升级通道时加载：更新源写死与域名白名单（Repo、latestURL、allowedHosts）、逐跳重定向校验、SHA256SUMS 拉取比对、版本单调性与 prerelease/draft 过滤、stage 目录加原子 rename 换装、尝试计数回滚、bootstrap 首装校验点；要防换包、防 DNS 污染、防更新源被改成 RCE、要写校验与回滚时用这张卡。触发词：自升级、自更新、换包、替换安装包、回滚。"
 sources: art-content, operator_experience
 ---

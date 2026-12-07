@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/covering-tracks/SKILL.md on 2026-10-21 -->
-
 ---
 name: covering-tracks
+aliases: ["拿完shell怎么清日志", "对抗取证要删哪些", "痕迹清理先后顺序", "操作记录怎么抹掉"]
 description: Use when 拿到 shell 后要清痕或对抗取证。证据源清单+顺序+边界。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/covering-tracks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/covering-tracks/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/covering-tracks/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/covering-tracks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/covering-tracks/…')`，不要相对 `references/legacy/` 解析。
 
 # 痕迹清除 / 反取证（授权主机）
 

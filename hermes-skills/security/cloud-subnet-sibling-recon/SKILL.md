@@ -1,5 +1,6 @@
 ---
 name: cloud-subnet-sibling-recon
+aliases: ["同网段其他机器也扫扫", "云上同子网横向", "旁边那几台一起打", "C段邻居有没有弱的"]
 description: Use when target sits in shared cloud subnet. Sweep siblings.
 ---
 

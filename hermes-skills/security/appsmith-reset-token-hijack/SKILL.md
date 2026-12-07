@@ -1,5 +1,6 @@
 ---
 name: appsmith-reset-token-hijack
+aliases: ["低代码平台改密码被劫持", "重置密码链接被跨域拿走", "改密码的token被抢了", "低代码后台重置链接被盗"]
 description: "Use when Appsmith 密码重置 token 被 Origin 劫持。"
 version: 1.0.0
 tags: [appsmith, lowcode, forgotpassword, password-reset, token-hijack, origin-header, origin-injection, baseurl, userpassworddto, account-takeover, cwe-640, 22794, 9.1]

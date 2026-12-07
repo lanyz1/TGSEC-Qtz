@@ -1,5 +1,6 @@
 ---
 name: recon-sector-expansion
+aliases: ["一批新目标一起打", "连锁企业哪些没测过", "批量扩出候选域名", "二十个新站一次跑完"]
 description: "Multi-sector batch domain expansion — identify untested/under-tested sectors, generate candidate company domains (national chains, franchises, regionals), filter against existing test coverage, probe alive domains, and run the full testing pipeline across 20+ new targets in a single session. Complements per-sector recon-* skills by telling you WHICH sectors to expand into next."
 version: 1.1.0
 revision_date: 2026-07-25

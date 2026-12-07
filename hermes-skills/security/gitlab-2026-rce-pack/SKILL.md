@@ -1,5 +1,6 @@
 ---
 name: gitlab-2026-rce-pack
+aliases: ["gitlab那台能不能打10.0", "整数溢出拿gitlabshell", "自建gitlab版本对得上洞", "gitlab一把梭的洞有哪些"]
 description: "Use when 目标跑 GitLab（Onigmo 整数溢出 RCE 10.0）。"
 version: 1.0.0
 tags: [gitlab, gitlab-ce, gitlab-ee, onigmo, ruby-regex, integer-overflow, cwe-190, org-mode, org-file, todo-directive, ci-cd, rules-exists, regexp, rce, unauth, preauth, cvss-10, cisa-kev, cve-2026-97229, 97229, gitlab-ghost, ci-lint, glpat, git-user]

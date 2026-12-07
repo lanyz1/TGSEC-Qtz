@@ -1,5 +1,6 @@
 ---
 name: spa-protocol-reverse
+aliases: ["websocket帧格式怎么解", "国密加密接口怎么逆", "webpack运行时怎么注入", "钱包签名协议怎么还原"]
 description: "SPA 前端协议逆向: webpackChunk 运行时注入、js-websocket 帧协议、SvelteKit+国密SM2/SM4 clientapi、第三方钱包链。"
 version: 1.0.0
 created_by: agent

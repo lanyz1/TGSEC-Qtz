@@ -1,5 +1,6 @@
 ---
 name: bulk-masked-table-recovery
+aliases: ["导出的表全是星号", "脱敏导出想还原明文", "批量导出被打码了怎么办", "整表明文怎么拿回来"]
 description: "Use when a masked bulk export needs whole-table plaintext."
 version: 1.0.0
 tags: [mask, bulk, enumeration, oracle, feasibility, pii, whole-table]

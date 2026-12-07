@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/hunt-supabase/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/hunt-supabase/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/hunt-supabase/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-supabase
+aliases: ["anonkey在包里能翻到吗", "数据库表能不能直接读", "RLS没开全表都能读吗", "存储桶能不能列目录"]
 description: "Hunt Supabase exploitation — Supabase anon key discovery in JS bundles, REST API table enumeration with anon key, Row Level Security (RLS) bypass via missing organization_id check, RPC function abuse returning cross-organization data, Storage bucket listing, Auth signUp/signIn with anon key, multi-tenant enumeration via WHOIS, bucket file upload/download without auth. Built from field observation of Lovable.dev + Supabase stack on rapidly-built platforms where RLS policies are consistently misconfigured. Use when a JS bundle, .env, or APK reveals a Supabase URL (project.supabase.co) and anon key (eyJ...)."
 version: 1.1.0
 revision_date: 2026-07-25
@@ -13,11 +9,16 @@ category: redteam
 tags: [supabase, hunt, redteam]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-supabase`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-supabase/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-supabase`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-supabase/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hunt-supabase/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/hunt-supabase/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/hunt-supabase/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-supabase`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-supabase/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-supabase`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-supabase/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-supabase`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-supabase/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-supabase`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-supabase/…')`，不要相对 `references/legacy/` 解析。
 
 # HUNT-SUPABASE — Supabase Exploitation
 

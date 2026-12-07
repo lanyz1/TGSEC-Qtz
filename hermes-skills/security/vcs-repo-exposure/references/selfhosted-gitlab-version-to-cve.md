@@ -52,7 +52,7 @@
 | `config/secrets.yml` / `etc/secrets.yml` | `secret_key_base` → **伪造任意用户(含 admin)会话 cookie** |
 | `etc/database.yml` / `config/database.yml` | 库凭据 → 读全部用户与仓库元数据 |
 | `/etc/gitlab/gitlab.rb` | 域名、SMTP、可能的明文口令 |
-| `/home/git/.ssh/id_rsa` | 仓库直连凭据 |
+| `<WORKDIR>/.ssh/id_rsa` | 仓库直连凭据 |
 
 **终点不是"进了 GitLab",而是"GitLab 上每个仓库的 `.env` / `config.php`
 = 每个库的凭据"** —— 这才是从「代码中心」走到「脱库」的完整链条。

@@ -1,5 +1,6 @@
 ---
 name: mid-engagement-ir-detection
+aliases: ["打着打着被修补了", "客户中途打补丁", "对面SOC发现了咋整", "中途封IP怎么记"]
 description: Methodology for detecting client SOC patches, attacker activity, and security-state changes that occur DURING a red-team engagement — and converting those observations into deliverable findings. Built from authorized red-team work where the client patched a confirmed SQLi within 30 minutes of detection AND an external attacker locked multiple new accounts during a single test session. Use when (a) running ANY active engagement against a monitored target, (b) a previously-confirmed finding stops reproducing, (c) baseline timing shifts unexpectedly, or (d) you notice response patterns changing during testing.
 version: 1.1.0
 revision_date: 2026-07-25

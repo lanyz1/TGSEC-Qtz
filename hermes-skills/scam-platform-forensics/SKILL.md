@@ -1,5 +1,6 @@
 ---
 name: scam-platform-forensics
+aliases: ["怎么证明是庞氏账本", "平台账目怎么取证", "拉人头分佣记录在哪", "后台数据怎么固定证据"]
 description: "Use when proving a scam platform's Ponzi ledger."
 version: 1.0.0
 tags: [fraud, ponzi, forensics, ledger, victim-loss, support-saas, evidence]

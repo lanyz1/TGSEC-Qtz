@@ -1,5 +1,6 @@
 ---
 name: http-smuggling-advanced
+aliases: ["走私进去能偷cookie吗", "走私投毒缓存打别人", "已经确认走私了下一步", "走私绕过后台权限"]
 description: "HTTP 请求走私高级利用方法论。扩展 cache-poisoning-smuggling 的走私部分。当已确认存在 CL.TE/TE.CL/TE.TE/H2.CL 走私时使用。覆盖链式利用（窃取凭据、绕过 ACL、投毒 Web 缓存、XSS 其他用户）和 HTTP/2 降级走私"
 metadata:
   tags: "http smuggling,request smuggling,desync,cl-te,te-cl,h2-smuggling,http2,降级走私,请求走私"

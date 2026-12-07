@@ -1,5 +1,6 @@
 ---
 name: nxc-cme
+aliases: ["批量试密码看哪些能登", "密码喷洒一片200", "一条命令打一片机器", "共享目录批量列一下", "把域里哈希全导出来"]
 description: 使用 NetExec (nxc) / CrackMapExec (cme) 进行 Windows/AD 网络批量操作。当需要批量验证凭据、密码喷洒、远程命令执行、共享枚举、凭据导出时使用。nxc 是 CrackMapExec…
 metadata:
   tags: "nxc,netexec,cme,crackmapexec,smb,winrm,ldap,密码喷洒,凭据,域,横向移动,批量,spray"

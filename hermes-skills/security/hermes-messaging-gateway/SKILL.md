@@ -1,5 +1,6 @@
 ---
 name: hermes-messaging-gateway
+aliases: ["手机上能收它消息吗", "怎么把它连到手机", "消息网关怎么配", "微信能接到它上面吗"]
 description: >-
   测绘引擎·Use when linking Hermes to phone via messaging gateway.
 owned: true

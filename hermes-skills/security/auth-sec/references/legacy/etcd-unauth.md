@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/etcd-unauth/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/etcd-unauth/SKILL.md on 2026-10-21 -->
 
 ---
 name: etcd-unauth
@@ -8,7 +8,7 @@ description: >-
  etcd Watch 越权、K8s etcd 未授权时使用。网站案不抢主线；主机打穿后升权。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/etcd-unauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/etcd-unauth/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/etcd-unauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/etcd-unauth/…')`，不要相对 `references/legacy/` 解析。
 
 # etcd 未鉴权 / Watch 越权
 

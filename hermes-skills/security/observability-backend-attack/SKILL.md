@@ -1,5 +1,6 @@
 ---
 name: observability-backend-attack
+aliases: ["前端包里带sentry地址", "日志上报接口能打吗", "监控上报地址泄露了", "把日志打到他家后端"]
 description: "Use when client bundles leak Sentry or log-collector URLs."
 version: 1.0.0
 ---

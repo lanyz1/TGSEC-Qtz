@@ -1,5 +1,6 @@
 ---
 name: telegram-bot-attack-surface
+aliases: ["tgbot能打到什么", "机器人后台有哪些接口", "想搞目标家的bot", "bot生态怎么摸底"]
 description: "Use when mapping/attacking Telegram bot ecosystems."
 version: 1.0.0
 tags: [telegram, bot-api, osint, webhook, tg-platform]

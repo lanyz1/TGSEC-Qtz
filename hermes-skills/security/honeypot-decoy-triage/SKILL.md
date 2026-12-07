@@ -1,5 +1,6 @@
 ---
 name: honeypot-decoy-triage
+aliases: ["蜜罐账号钓到我了", "这密码是不是假的", "目录里那些诱饵文件", "登进去全是假数据"]
 description: "Use when targets expose bait creds or honeytoken files."
 version: 1.0.0
 revision_date: 2026-10-18

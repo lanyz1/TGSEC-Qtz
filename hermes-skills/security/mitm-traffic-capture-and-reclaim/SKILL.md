@@ -1,5 +1,6 @@
 ---
 name: mitm-traffic-capture-and-reclaim
+aliases: ["mitmproxy抓的流量存哪了", "想把渗透流量录下来取证", "抓WebSocket帧怎么抓", "流量索引太大占满盘", "代理记录查不到东西"]
 description: "需要把渗透过程的 HTTP 交换录成可查、可取证的流量证据、按任务归档独占流量、控索引体积与回收磁盘时加载；抓 WebSocket 帧与 SSE 事件流前也要先过本卡的流式闸门。含 mitmproxy 显式代理接入、上游代理与 passthrough 直通判据、头部与正文落盘形态、256KiB 内联与 sha256 内容寻址分界、trigram 全文检索、按 host/端口/方法/状态/时间分页、blob 分段读取 8KiB 上限、5MiB 闸门造成的零记录、archive 与 reclaim 的数值边界。"
 sources: art-content, operator_experience
 ---

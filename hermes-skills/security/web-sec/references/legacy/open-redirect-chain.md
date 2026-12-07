@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/open-redirect-chain/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/open-redirect-chain/SKILL.md on 2026-10-21 -->
 
 ---
 name: open-redirect-chain
@@ -12,7 +12,7 @@ description: >-
 version: 1.0.0
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/open-redirect-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/open-redirect-chain/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/open-redirect-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/open-redirect-chain/…')`，不要相对 `references/legacy/` 解析。
 
 # 开放重定向利用链
 

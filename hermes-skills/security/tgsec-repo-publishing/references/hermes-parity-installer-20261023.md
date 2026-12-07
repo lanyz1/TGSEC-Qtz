@@ -28,7 +28,7 @@ port 22 / 2222 / 22022 / 80 / 443  全部超时
 ```bash
 rm -rf /tmp/hhtest && mkdir -p /tmp/hhtest
 printf 'model:\n  name: test\nskills:\n  disabled:\n    - apple-notes\n    - notion\ntelegram:\n  reactions: false\n' > /tmp/hhtest/config.yaml
-cd /root/TGSEC-Qtzuu && HERMES_HOME=/tmp/hhtest bash scripts/hermes-parity-install.sh --dir /root/TGSEC-Qtzuu --no-index
+cd <REPO> && HERMES_HOME=/tmp/hhtest bash scripts/hermes-parity-install.sh --dir <REPO> --no-index
 ```
 
 实测输出：`卡数 2209` / `SOUL md5 eab9501b524f24cc7d1777abf919971f` / `已写入`；
@@ -57,7 +57,7 @@ hpush                        # 读 /root/hosts.txt
 
 ## 踩过的坑
 
-1. **src 传错**：`hermes_config_sync.py /root/.hermes/config.yaml /root/.hermes/config.yaml`（在远端跑，源就是它自己）→ `OK disabled=6`，看着成功实则没变。源必须是本机那份。
+1. **src 传错**：`hermes_config_sync.py <DSH_HOME>/config.yaml <DSH_HOME>/config.yaml`（在远端跑，源就是它自己）→ `OK disabled=6`，看着成功实则没变。源必须是本机那份。
 2. **`skills-disabled.yaml` 忘了入库**：安装器 `|| echo 跳过（源文件缺失）` 会吃掉错误，目标机静默拿到全 enabled。发版前 `git ls-files ai-config/hermes/skills-disabled.yaml` 必须非空。
 3. **别把重启写进脚本**：in-gateway 守卫会拦下含 gateway 重启字样的整条命令/脚本，连 `--dry-run` 都跑不了；文件层同步与重启分开。
 
@@ -67,7 +67,7 @@ hpush                        # 读 /root/hosts.txt
 
 ```bash
 # 1) raw 与仓内脚本是否同一份
-md5sum /root/TGSEC-Qtzuu/scripts/hermes-parity-install.sh
+md5sum <REPO>/scripts/hermes-parity-install.sh
 curl -sSL -o /tmp/raw_hpi.sh https://raw.githubusercontent.com/lanyz1/TGSEC-Qtzuu/master/scripts/hermes-parity-install.sh
 md5sum /tmp/raw_hpi.sh
 
@@ -77,8 +77,8 @@ curl -sS -o /dev/null -w 'jsdelivr %{http_code}\n' https://cdn.jsdelivr.net/gh/l
 curl -sS -o /dev/null -w 'ghproxy %{http_code}\n'  https://ghproxy.net/https://raw.githubusercontent.com/lanyz1/TGSEC-Qtzuu/master/scripts/hermes-parity-install.sh
 
 # 3) 对方能拿到几张卡 = 仓里 hermes-skills/ 的卡数（不是本机卡数）
-find /root/TGSEC-Qtzuu/hermes-skills -name SKILL.md | wc -l
-find /root/.hermes/skills -name SKILL.md | wc -l
+find <REPO>/hermes-skills -name SKILL.md | wc -l
+find <DSH_HOME>/skills -name SKILL.md | wc -l
 ```
 
 本次实测：raw == 仓内脚本（md5 一致，200）；jsdelivr / ghproxy 均 200；**仓 2,226 张 vs 本机 2,228 张 = 少 2 张**（`xxpay-webman-payment-takeover`、`host-implant-triage`，当天新写还没入库）。答案必须把差额说出来——主人要的是「发出去的东西到底全不全」，不是一句「可以」。

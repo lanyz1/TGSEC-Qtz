@@ -1,5 +1,6 @@
 ---
 name: reset-token-surface
+aliases: ["重置链接里token太短", "忘记密码邮件链接能猜", "重置页挂了广告统计", "session固定怎么打"]
 category: authentication
 priority: P1
 description: >-

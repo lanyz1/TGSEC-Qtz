@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/githacker-git-leak/SKILL.md on 2026-10-21 -->
-
 ---
 name: githacker-git-leak
+aliases: ["扫到.git目录怎么拉源码", "git泄露能恢复多少源码", "git泄露用啥工具恢复", "网站源码被git泄露了"]
 description: 使用 GitHacker 利用 .git 目录泄露漏洞恢复目标源码。GitHacker 是多线程 .git 泄露利用工具，相比 git-dumper/GitHack 能恢复更完整的内容——…
 metadata:
   tags: "githacker,git,leak,泄露,源码,source-code,dump,recovery,web,信息泄露,.git,.git/HEAD,.git/config,git目录,版本控制,git-dumper,git-hack,源码恢复,提交历史,代码泄露"
   category: "tool"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/githacker-git-leak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/githacker-git-leak/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/githacker-git-leak/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/githacker-git-leak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/githacker-git-leak/…')`，不要相对 `references/legacy/` 解析。
 
 # GitHacker .git 泄露利用
 

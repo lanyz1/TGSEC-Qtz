@@ -1,18 +1,19 @@
-<!-- archived from /root/.hermes/skills/security/offensive-bug-identification/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/offensive-bug-identification/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/offensive-bug-identification/SKILL.md on 2026-10-21 -->
-
 ---
 name: offensive-bug-identification
+aliases: ["代码审计先看哪块", "黑盒测试怎么找洞", "哪些危险函数要盯", "污点数据流怎么跟", "扫出来的洞怎么筛"]
 description: "Systematic bug identification methodology: source code review patterns, black-box testing strategies, taint analysis, dangerous function hunting, data flow tracing, and automated scanning setup. Use for code audits, bug bounty triage, or building vulnerability identification pipelines."
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/offensive-bug-identification`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-bug-identification/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/offensive-bug-identification`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-bug-identification/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/offensive-bug-identification/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/offensive-bug-identification/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/offensive-bug-identification/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-bug-identification`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-bug-identification/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-bug-identification`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-bug-identification/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/offensive-bug-identification`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-bug-identification/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-bug-identification`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-bug-identification/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Bug Identification
 

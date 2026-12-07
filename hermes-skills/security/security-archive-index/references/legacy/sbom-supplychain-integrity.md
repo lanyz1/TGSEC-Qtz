@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/sbom-supplychain-integrity/SKILL.md on 2026-10-21 -->
-
 ---
 name: sbom-supplychain-integrity
+aliases: ["组件清单里查依赖", "签名验一下是不是官方包", "依赖混淆怎么打", "构建产物完整性怎么核"]
 description: "Use when 供应链/SBOM面:Syft、cosign签名、SLSA、CI依赖混淆。"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/sbom-supplychain-integrity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sbom-supplychain-integrity/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/sbom-supplychain-integrity/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/sbom-supplychain-integrity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/sbom-supplychain-integrity/…')`，不要相对 `references/legacy/` 解析。
 
 # SBOM / 供应链完整性 / 依赖合规
 

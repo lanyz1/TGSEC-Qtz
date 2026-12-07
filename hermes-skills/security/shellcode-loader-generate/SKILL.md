@@ -1,5 +1,6 @@
 ---
 name: shellcode-loader-generate
+aliases: ["生成一个loader", "shellcode怎么加载进内存", "组合个免杀加载器", "Rust写loader能跑吗"]
 description: Shellcode Loader 组合生成：从知识库选择 storage/allocator/copier/executor 四类组件组合生成 C/C++/Rust Loader。当已获 shellcode、需要生成可在目标环境运行的 Loader…
 metadata:
   tags: "shellcode,loader,generate,evasion,windows,c,cpp,rust,VirtualAlloc,CreateThread"

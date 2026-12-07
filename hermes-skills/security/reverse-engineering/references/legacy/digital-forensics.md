@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/digital-forensics/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/digital-forensics/SKILL.md on 2026-10-21 -->
 
 ---
 name: digital-forensics
@@ -7,7 +7,7 @@ description: >-
   浏览器/邮件伪证保全。授权 Linux 主机排后门仍走 host-ir-check，不要用本卡替代。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/digital-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/digital-forensics/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/digital-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/digital-forensics/…')`，不要相对 `references/legacy/` 解析。
 
 # 数字取证（路由卡）
 

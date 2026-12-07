@@ -1,5 +1,6 @@
 ---
 name: naabu-portscan
+aliases: ["快速扫端口用哪个", "全网段扫存活主机", "端口扫描跑太慢怎么调", "批量扫syn怎么配"]
 description: 使用 naabu 进行高速端口扫描。当需要对目标主机/网段进行端口发现、存活检测时使用。naabu 是 ProjectDiscovery 出品的快速端口扫描器，支持 SYN/CONNECT/UDP 扫描，性能远超…
 metadata:
   tags: "naabu,port,scan,端口扫描,存活检测,SYN,CONNECT,UDP,projectdiscovery,网段探测"

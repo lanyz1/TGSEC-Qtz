@@ -1,5 +1,6 @@
 ---
 name: ios-ck-capture
+aliases: ["iphone上抓抖音cookie", "ios抓webcookie", "手机里扒tiktok登录态"]
 description: >-
   测绘引擎·Use when iOS 设备上抓 TikTok web Cookie。
 owned: true

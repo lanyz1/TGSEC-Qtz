@@ -1,5 +1,6 @@
 ---
 name: redteam-infra-opsec
+aliases: ["自己的C2怎么藏", "代理服务器怎么自检", "payload托管放哪安全", "基础设施收尾怎么清"]
 description: "Use when 部署/自检/收尾自建红队基础设施（代理、payload 托管、常驻服务）。"
 version: 1.0.0
 tags: [redteam, opsec, infrastructure, systemd, exposure, housekeeping]

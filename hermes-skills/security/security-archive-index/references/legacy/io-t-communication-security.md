@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/io-t-communication-security/SKILL.md on 2026-10-21 -->
-
 ---
 name: io-t-communication-security
+aliases: ["物联网协议怎么抓包", "mqtt没密码能连吗", "摄像头通信协议怎么分析", "zigbee空口怎么嗅探"]
 description: 🌐 物联网通信协议安全 (IoT Communication Security)
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/io-t-communication-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/io-t-communication-security/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/io-t-communication-security/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/io-t-communication-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/io-t-communication-security/…')`，不要相对 `references/legacy/` 解析。
 
 # 🌐 物联网通信协议安全 (IoT Communication Security)
 # 🌐 物联网通信协议安全 (IoT Communication Security)

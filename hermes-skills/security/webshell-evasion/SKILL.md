@@ -1,5 +1,6 @@
 ---
 name: webshell-evasion
+aliases: ["马被查杀了怎么办", "冰蝎连不上是不是被拦", "静态免杀过一下", "内存马怎么打进去"]
 description: WebShell 免杀生成与权限管理：静态免杀/动态免杀/内存马/多语言WebShell/2026最新检测绕过/WAF穿透/一过性WebShell/冰蝎哥斯拉蚁剑免杀配置
 ---
 

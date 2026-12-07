@@ -1,10 +1,12 @@
 ---
 name: ui-prototype-iteration
+aliases: ["做个后台界面原型", "仪表盘页面快速改", "原型改一版看看", "HTML原型怎么迭代"]
 description: >-
   测绘引擎·Design & iterate HTML UI prototypes (dashboards, backends).
 owned: true
 tier: general
 pack: survey-skill
+tags: [prototypes, iterate]
 ---
 
 # ui-prototype-iteration（测绘引擎）

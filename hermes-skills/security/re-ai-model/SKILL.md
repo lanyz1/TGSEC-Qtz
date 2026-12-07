@@ -1,5 +1,6 @@
 ---
 name: re-ai-model
+aliases: ["onnx模型文件怎么解", "权重能不能直接提出来", "pth文件结构怎么还原", "模型文件里有没有藏水印"]
 description: >
   AI 模型文件逆向与静态分析：ONNX/PyTorch/Safetensors/TFLite 格式解析、
   网络结构还原、权重提取、文件级水印分析（权重 pattern/metadata/tensor hash/embedding 异常）。

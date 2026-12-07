@@ -1,5 +1,6 @@
 ---
 name: unauthorized-access-common-services
+aliases: ["redis没密码直接进", "rsync能同步下来吗", "hadoopyarn能提权吗", "h2控制台能进吗", "常见服务裸奔怎么打"]
 description: >-
   Unauthorized access playbook for common exposed services. Use when Redis, Rsync, PHP-FPM, AJP/Ghostcat, Hadoop YARN, H2 Console, or similar management interfaces are exposed without authentication.
 ---

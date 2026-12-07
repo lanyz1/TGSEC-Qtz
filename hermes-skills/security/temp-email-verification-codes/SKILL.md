@@ -1,5 +1,6 @@
 ---
 name: temp-email-verification-codes
+aliases: ["临时邮箱接验证码", "注册要收码怎么搞", "一次邮箱收码的接口", "拿临时邮箱批量注册"]
 description: >-
   测绘引擎·用 API 拿一次性临时邮箱收验证码（注册目标平台账户）。触发词：临时邮箱、接验证码、注册账户收码、temp mail。
 ---

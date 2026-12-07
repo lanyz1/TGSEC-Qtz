@@ -1,20 +1,21 @@
-<!-- archived from /root/.hermes/skills/security/hidden-admin-prefix-oracle/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/hidden-admin-prefix-oracle/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/hidden-admin-prefix-oracle/SKILL.md on 2026-10-21 -->
-
 ---
 name: hidden-admin-prefix-oracle
+aliases: ["后台路径是随机的怎么猜", "靠回显差异爆破管理路径", "随机前缀后台怎么找", "路径猜不对怎么判断"]
 description: "Use when hunting randomized admin path prefixes via oracles."
 version: 1.0.0
 tags: [pentest, admin-route, dcat, dujiaoka, cloudflare, path-oracle, carmis, prefix-brute]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hidden-admin-prefix-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hidden-admin-prefix-oracle/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/hidden-admin-prefix-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hidden-admin-prefix-oracle/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hidden-admin-prefix-oracle/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/hidden-admin-prefix-oracle/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/hidden-admin-prefix-oracle/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hidden-admin-prefix-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hidden-admin-prefix-oracle/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hidden-admin-prefix-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hidden-admin-prefix-oracle/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hidden-admin-prefix-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hidden-admin-prefix-oracle/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hidden-admin-prefix-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hidden-admin-prefix-oracle/…')`，不要相对 `references/legacy/` 解析。
 
 # Hidden Admin Prefix Oracle
 

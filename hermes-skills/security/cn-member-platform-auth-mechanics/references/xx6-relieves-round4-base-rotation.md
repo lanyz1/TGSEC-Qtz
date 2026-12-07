@@ -44,7 +44,7 @@ if not r.text.lstrip().startswith("{"):          # 不是 JSON = base 过期或�
 | 现象 | 实测 | 结论 |
 |---|---|---|
 | 9 个管理路径 × 3 域全 200 | `/admin` `/admin/login` `/manage` `/system/login` `/houtai` `/guanli` `/backend` `/console` 的 body MD5 **全部 = 首页 `4d14a6ac51e1`**；`/admin.php`、`/admin/index.php` 真 404 | 管理端 **false**（SPA fallback），200 不是证据 |
-| `?uid=` 回 200 + 字段齐全 | `u.zmengzhu.com/home/user/info?uid=<任意>` 91 次不同 uid → `distinct uid=1 / phone=1 / nickname=1` | 自卷，非 IDOR；**判据是「不同 id 拿到不同数据」** |
+| `?uid=` 回 200 + 字段齐全 | `u.zmengzhu.com<WORKDIR>/info?uid=<任意>` 91 次不同 uid → `distinct uid=1 / phone=1 / nickname=1` | 自卷，非 IDOR；**判据是「不同 id 拿到不同数据」** |
 | nmap -p- 报几十个高位 open | `.90` 上 22/80/443/3306/6379/8080/8088/9000/27017/2375/11211 逐个 TCP connect **11/11 timeout** | 防火墙假阳性；源站只放 CF，直连取不到 SSH/DB |
 
 ## 4. 接口面与数据面（本轮实数）

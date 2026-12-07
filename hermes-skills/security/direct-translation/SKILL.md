@@ -1,5 +1,6 @@
 ---
 name: direct-translation
+aliases: ["只给我翻译别解释", "中英互译直接出结果", "翻译不要加一堆说明"]
 description: >-
   测绘引擎·Bilingual translation (Chinese <-> English) for users who want ONLY the translation
   output — no explanations, no disclaimers, no commentary mixed in.

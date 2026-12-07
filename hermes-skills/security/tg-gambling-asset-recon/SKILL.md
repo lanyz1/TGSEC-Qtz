@@ -1,5 +1,6 @@
 ---
 name: tg-gambling-asset-recon
+aliases: ["电报博彩盘后端在哪", "这盘子的真实域名怎么找", "博彩站默认口令试一下", "纯电报盘怎么摸后端"]
 description: Use when 渗透纯 TG 博彩盘，挖真实后端域名与默认凭据。
 ---
 

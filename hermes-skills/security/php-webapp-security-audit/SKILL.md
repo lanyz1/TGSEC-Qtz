@@ -1,5 +1,6 @@
 ---
 name: php-webapp-security-audit
+aliases: ["整套源码审一遍找RCE", "这站怎么拿到shell", "白盒看一眼哪能getshell", "PHP项目审出远程执行"]
 description: Audit PHP web app source for RCE/getshell.
 ---
 

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/local-voice-ai-assistant/SKILL.md on 2026-10-21 -->
-
 ---
 name: local-voice-ai-assistant
+aliases: ["语音识别合成全放本机", "不调云接口的语音助手", "本地全流程语音助手", "整套语音流程自己跑"]
 description: >-
   测绘引擎·Build a fully-local voice AI assistant on Windows.
 owned: true
@@ -9,7 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/local-voice-ai-assistant`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/local-voice-ai-assistant/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/local-voice-ai-assistant/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/local-voice-ai-assistant`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/local-voice-ai-assistant/…')`，不要相对 `references/legacy/` 解析。
 
 # local-voice-ai-assistant（测绘引擎）
 

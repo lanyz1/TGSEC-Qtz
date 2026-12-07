@@ -1,5 +1,6 @@
 ---
 name: html-ui-prototyping
+aliases: ["管理后台界面怎么排", "改一版后台页面看看", "后台页面反复调样式", "做个仪表盘页面"]
 description: >-
   测绘引擎·Use when building/iterating HTML admin-dashboard prototypes.
 owned: true

@@ -1,21 +1,22 @@
-<!-- archived from /root/.hermes/skills/security/xiaolanben-equity/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/xiaolanben-equity/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/xiaolanben-equity/SKILL.md on 2026-10-21 -->
-
 ---
 name: xiaolanben-equity
+aliases: ["子公司孙公司域名怎么挖", "股权穿透找资产", "目标对外投资有哪些", "按控股比例扒子公司"]
 description: >-
  小蓝本股权穿透+域名提取:从目标公司出发递归遍历对外投资(≥51%控股),提取每层公司网站域名/邮箱/资产,输出xlsx报告。
  实战验证:百胜中国61家对外投资→26家≥51%→域名yumiching.com等;百盛10→7→parksongroup.com。
  Use when needing subsidiary/grandchild company discovery, equity penetration, or 子公司/孙公司域名收集.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/xiaolanben-equity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xiaolanben-equity/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/xiaolanben-equity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xiaolanben-equity/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/xiaolanben-equity/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/xiaolanben-equity/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/xiaolanben-equity/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/xiaolanben-equity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xiaolanben-equity/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/xiaolanben-equity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xiaolanben-equity/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/xiaolanben-equity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xiaolanben-equity/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/xiaolanben-equity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xiaolanben-equity/…')`，不要相对 `references/legacy/` 解析。
 
 # 小蓝本 股权穿透 + 域名提取
 

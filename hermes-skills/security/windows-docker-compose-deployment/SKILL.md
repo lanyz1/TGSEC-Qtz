@@ -1,5 +1,6 @@
 ---
 name: windows-docker-compose-deployment
+aliases: ["compose起不来怎么查", "docker在win上跑不动", "WSL2又挂了怎么办", "镜像一直拉不下来"]
 description: >-
   测绘引擎·Deploy multi-container Docker Compose applications on Windows. Covers WSL2
   diagnosis and repair, Docker Desktop lifecycle management, .env configuration, image

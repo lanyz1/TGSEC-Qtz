@@ -1,5 +1,6 @@
 ---
 name: idunno-anticsrf-objectstateformatter-rce
+aliases: ["cookie是GUID隐藏域wE开头", "ASP.NET那套反序列化", "cookie是个GUID那种站", "隐藏域里带wE开头的值", "视图状态没签名能打反序列化"]
 description: "Use when ASP.NET WebForms 页面 Set-Cookie 是 GUID 且隐藏域值以 /wE 开头：Idunno.AntiCsrf 无签名 ObjectStateFormatter 反序列化 RCE。"
 version: 1.0.0
 revision_date: 2026-11-24

@@ -1,5 +1,6 @@
 ---
 name: hidden-admin-prefix-oracle
+aliases: ["后台路径是随机的怎么猜", "靠回显差异爆破管理路径", "随机前缀后台怎么找", "路径猜不对怎么判断"]
 description: "Use when hunting randomized admin path prefixes via oracles."
 version: 1.0.0
 tags: [pentest, admin-route, dcat, dujiaoka, cloudflare, path-oracle, carmis, prefix-brute]

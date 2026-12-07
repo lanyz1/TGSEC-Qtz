@@ -1,5 +1,6 @@
 ---
 name: business-logic-attack
+aliases: ["改价下单能不能成", "优惠券能重复用吗", "充值金额能改成负的", "短信验证码能绕过吗"]
 description: Web 应用业务逻辑漏洞检测与利用。当目标有支付/交易/订单/优惠券/积分/余额/充值/转账/购物车等商业功能时使用。当发现用户注册/登录/短信验证码/邮箱验证/密码重置等账户功能时使用。…
 metadata:
   tags: "business logic,支付,payment,订单,order,优惠券,coupon,积分,balance,越权,短信轰炸,验证码,逻辑漏洞,0元购,负数,篡改"

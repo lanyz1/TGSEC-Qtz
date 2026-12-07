@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/qavlixor-notification-and-time/SKILL.md on 2026-10-21 -->
-
 ---
 name: qavlixor-notification-and-time
+aliases: ["通知里邮箱没带上", "时间显示不对是时区吗", "通知发出去是乱码", "改通知要动哪几个地方"]
 description: >-
   测绘引擎·用 when qavlixor 通知/时间显示改动。recipientEmail 铁律、时间 ISO 模式、通知多语言。
 owned: true
@@ -9,7 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-notification-and-time`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-notification-and-time/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/qavlixor-notification-and-time/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/qavlixor-notification-and-time`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/qavlixor-notification-and-time/…')`，不要相对 `references/legacy/` 解析。
 
 # qavlixor-notification-and-time（测绘引擎）
 

@@ -1,6 +1,6 @@
 # monitoring-pipeline-ops — 全文续篇
 
-> 主卡保留前 11 节；本文件从第 12 节起。原文件：`/root/.hermes/skills/security/monitoring-pipeline-ops/SKILL.md`
+> 主卡保留前 11 节；本文件从第 12 节起。原文件：`<DSH_HOME>/skills/security/monitoring-pipeline-ops/SKILL.md`
 
 ## 主服 IP 被平台拉黑 → 采集机中继(2026-09-13 实踩)
 

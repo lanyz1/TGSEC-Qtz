@@ -1,5 +1,6 @@
 ---
 name: session-history-forensics
+aliases: ["这洞是上次会话挖的", "翻一下之前的会话", "前面聊过的那个点", "把上次结论找出来"]
 description: "Use when the user says a finding came from a past session."
 version: 1.0.0
 tags: [session-db, provenance, attribution, sqlite, evidence, timeline]
@@ -15,7 +16,7 @@ tags: [session-db, provenance, attribution, sqlite, evidence, timeline]
 ## 一、库在哪、长什么样
 
 ```
-/root/.hermes/state.db          # 主库（sqlite3）
+<DSH_HOME>/state.db          # 主库（sqlite3）
 tables: sessions, messages, system_prompts, session_model_usage, ...
 ```
 
@@ -27,7 +28,7 @@ tables: sessions, messages, system_prompts, session_model_usage, ...
 
 ```python
 import sqlite3
-c = sqlite3.connect('/root/.hermes/state.db')
+c = sqlite3.connect('<DSH_HOME>/state.db')
 rows = c.execute("select id, role, content from messages "
                  "where content like ? order by id limit 5", ('%sysroot%',))
 print(list(c.execute("select min(started_at), max(started_at), count(*) from sessions")))

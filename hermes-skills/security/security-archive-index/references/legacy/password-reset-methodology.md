@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/password-reset-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: password-reset-methodology
 description: 密码重置与用户注册/越权修改方法论。当目标存在忘记密码/密码重置、验证码回显、校验绕过、任意用户密码修改、越权注册（registersysuser、goedituser 等接口）、thinkphp…
@@ -8,7 +6,9 @@ metadata:
   category: "exploit"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/password-reset-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/password-reset-methodology/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/password-reset-methodology/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/password-reset-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/password-reset-methodology/…')`，不要相对 `references/legacy/` 解析。
 
 
 # 密码重置 / 越权注册与修改方法论

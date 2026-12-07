@@ -1,5 +1,6 @@
 ---
 name: de-fi-security-assessment
+aliases: ["defi合约怎么审", "预言机价格能操纵吗", "闪电贷能不能打", "清算逻辑有没有问题"]
 description: 💰 DeFi协议安全评估 (DeFi Protocol Security Assessment)
 ---
 

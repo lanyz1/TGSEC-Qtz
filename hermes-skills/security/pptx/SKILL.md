@@ -1,5 +1,6 @@
 ---
 name: pptx
+aliases: ["解析这个pptx文件", "把ppt里的文字提出来", "自动生成一版汇报ppt", "改一下这个pptx模板"]
 description: >-
  测绘引擎·Use this skill any time a .pptx or .potx file is involved in any way — as input,
  output, or both. This includes: creating slide decks, pitch decks, or presentations;

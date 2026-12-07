@@ -1,5 +1,6 @@
 ---
 name: windows-av-evasion
+aliases: ["免杀怎么过360", "AMSI怎么绕过去", "shellcode上线就被杀", "进程注入老是被拦"]
 description: >-
   AV/EDR evasion playbook for Windows. Use when bypassing AMSI, ETW, .NET assembly detection, shellcode execution, process injection, API hooking, and signature-based detection on Windows endpoints.
 ---

@@ -1,5 +1,6 @@
 ---
 name: target-profiling
+aliases: ["把目标资产整理成清单", "这个站都有哪些资产", "多人协作怎么共享目标信息", "先摸清目标有哪些系统"]
 description: "目标全景画像与攻击面分析。当需要系统性整理目标资产、生成结构化目标档案、或在多人协作渗透中需要共享目标信息时使用。侧重于分析和报告，而非扫描本身。适合在 recon-full 之后对数据进行深度分析"
 metadata:
   tags: "recon,profiling,fingerprint,port,画像,档案,资产分析,攻击面评估"

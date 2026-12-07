@@ -1,5 +1,6 @@
 ---
 name: lowcode-admin-rce-primitives
+aliases: ["后台装插件能不能执行", "改配置文件写个马进去", "二开后台能写webshell吗", "低代码后台拿执行权限"]
 description: "二开后台文件写/执行原语体检: 配置写、插件安装。"
 version: 1.0.0
 license: MIT

@@ -1,5 +1,6 @@
 ---
 name: github
+aliases: ["gh这个工具怎么使", "想装个gh配一下", "命令行看仓库和issue"]
 description: "GitHub via gh CLI: PRs, issues, reviews, repos, auth."
 version: 2.0.0
 author: Ben Barclay (benbarclay), Hermes Agent

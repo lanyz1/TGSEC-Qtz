@@ -1,5 +1,6 @@
 ---
 name: differential-review
+aliases: ["这次提交改出什么风险", "PR改动的安全评审", "看看这个diff有没有后门", "改动影响范围有多大"]
 description: >-
  测绘引擎·Performs security-focused differential review of code changes (PRs, commits,
  diffs). Adapts analysis depth to codebase size, uses git history for context, calculates

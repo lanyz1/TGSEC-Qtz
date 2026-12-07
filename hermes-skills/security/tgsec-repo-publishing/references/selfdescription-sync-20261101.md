@@ -34,7 +34,7 @@ du -sh hermes-skills
 find hermes-skills -type f | wc -l
 find hermes-skills -name SKILL.md | wc -l
 find hermes-skills -name SKILL.md | sed 's|hermes-skills/||; s|/.*||' | sort | uniq -c | sort -rn | head
-python3 -c 'import yaml;d=yaml.safe_load(open("/root/.hermes/config.yaml"));print(len((d.get("skills") or {}).get("disabled") or []))'
+python3 -c 'import yaml;d=yaml.safe_load(open("<DSH_HOME>/config.yaml"));print(len((d.get("skills") or {}).get("disabled") or []))'
 ```
 
 本轮实测：`2,330 张 / 13,024 文件 / 155 MB / security 2,201`；disabled **1,805** → enabled **525**；索引 2,328（enabled 554）；triggers 49。

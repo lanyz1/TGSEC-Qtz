@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/qavlixor-i18n-complete/SKILL.md on 2026-10-21 -->
-
 ---
 name: qavlixor-i18n-complete
+aliases: ["翻译还差几种语言", "新加的中文没翻译", "六种语言的键补齐没有", "文案加完要过一遍翻译"]
 description: >-
   测绘引擎·用 when qavlixor 任务收尾需把所有新增内容纳入 6 语言翻译体系。扫描新中文文案→结构化→补键→验证。
 owned: true
@@ -9,7 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-i18n-complete`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-i18n-complete/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/qavlixor-i18n-complete/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/qavlixor-i18n-complete`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/qavlixor-i18n-complete/…')`，不要相对 `references/legacy/` 解析。
 
 # qavlixor-i18n-complete（测绘引擎）
 

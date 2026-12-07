@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/port-service-discovery/SKILL.md on 2026-10-21 -->
-
 ---
 name: port-service-discovery
+aliases: ["看看内网有哪些数据库", "redis和mysql在哪台", "扫一下常见服务端口", "内网有哪些API在跑", "ssh和ftp都在哪台机器"]
 description: Nmap scan for MySQL, Redis, FTP, SSH, internal API services.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -18,7 +17,9 @@ related_skills:
   - xmlrpc-exploitation
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/port-service-discovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/port-service-discovery/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/port-service-discovery/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/port-service-discovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/port-service-discovery/…')`，不要相对 `references/legacy/` 解析。
 
 # Port & Service Discovery Skill
 

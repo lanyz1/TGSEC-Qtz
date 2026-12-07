@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/ginvue-admin-reward/SKILL.md on 2026-10-21 -->
-
 ---
 name: ginvue-admin-reward
+aliases: ["GVA领奖接口没鉴权", "getConfigs能直接读配置", "sendCReward能不能改奖励", "领奖中心奖励配置裸奔"]
 description: >-
  GIN-VUE-ADMIN 管理后台 + 领奖中心业务 API 杀伤链：未授权 getConfigs/getServers、
  CORS 反射 credentials、前端 JS 隐藏 reward 路由、HPP、getName 用户枚举、
@@ -9,7 +8,9 @@ description: >-
  getConfigs、游戏奖励配置裸奔时使用。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ginvue-admin-reward`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ginvue-admin-reward/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/ginvue-admin-reward/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ginvue-admin-reward`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ginvue-admin-reward/…')`，不要相对 `references/legacy/` 解析。
 
 # GIN-VUE-ADMIN 领奖 / 业务 API
 

@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/gateway-authfilter-whitelist-oracle/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/gateway-authfilter-whitelist-oracle/SKILL.md on 2026-10-21 -->
 
 ---
 name: gateway-authfilter-whitelist-oracle
 description: Use when 打网关AuthFilter(401统一句)过闸绕白名单时。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/gateway-authfilter-whitelist-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/gateway-authfilter-whitelist-oracle/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/gateway-authfilter-whitelist-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/gateway-authfilter-whitelist-oracle/…')`，不要相对 `references/legacy/` 解析。
 
 # gateway-authfilter-whitelist-oracle
 

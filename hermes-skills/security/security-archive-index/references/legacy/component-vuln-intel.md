@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/component-vuln-intel/SKILL.md on 2026-10-21 -->
-
 ---
 name: component-vuln-intel
+aliases: ["这个组件版本有哪些cve", "识别到框架先搜洞", "框架版本怎么查漏洞"]
 description: >-
   联网情报收集:识别组件后必做CVE/搜索引擎/中文社区/GitHub PoC/资产引擎/即时情报/依赖扩展+受阻换路。Use when a framework/component/version is identified and must search before exploit.
 metadata:
   tags: [渗透测试, penetration-testing, 红队]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/component-vuln-intel`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/component-vuln-intel/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/component-vuln-intel/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/component-vuln-intel`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/component-vuln-intel/…')`，不要相对 `references/legacy/` 解析。
 
 ## 联网情报收集（识别组件→立即全网搜；结果=线索/tentative，验证前不是 confirmed Fact）
 

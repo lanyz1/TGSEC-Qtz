@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/network-poisoning-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: network-poisoning-attack
+aliases: ["想抓内网NTLM哈希", "ARP投毒怎么起手", "mitm6怎么骗到认证", "把流量引到我机器上"]
 description: "内网渗透中的网络层投毒和协议欺骗攻击方法论。当需要通过网络投毒获取 NTLM 认证、实现中间人攻击时使用。覆盖 ARP 投毒、DHCP 投毒、DHCPv6/mitm6 欺骗、DNS 欺骗、ADIDNS 记录注入、WPAD 劫持、WSUS 投毒、ICMP 重定向、NBT Name Overwrite。通常作为 NTLM relay 攻击的前置步骤。"
 metadata:
   tags: "arp poisoning,dhcp poisoning,dhcpv6,mitm6,dns spoofing,adidns,wpad,wsus,icmp redirect,nbt name overwrite,mitm,中间人,投毒,欺骗,bettercap,ettercap,dnstool,pywsus,responder,inveigh"
   category: "lateral"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/network-poisoning-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/network-poisoning-attack/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/network-poisoning-attack/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/network-poisoning-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/network-poisoning-attack/…')`，不要相对 `references/legacy/` 解析。
 
 
 # 网络层投毒与欺骗攻击

@@ -1,5 +1,6 @@
 ---
 name: windows-exe-cracking
+aliases: ["软件卡密怎么绕过去", "试用到期还能接着用吗", "注册码能不能爆破", "改了授权文件还是提示过期"]
 description: "Bypass Windows EXE card-key/license verification."
 version: 1.0.0
 license: MIT
@@ -81,7 +82,7 @@ PE 侦察 → 打包器识别 → 运行时解包 → 字符串/反汇编定位�
 1. 服务端渲染"不支持的浏览器"页 = 有来源校验。在 main.dll 里搜 token 相关字符串:
    - ASCII: `webview2_token`、`TOKEN_FILE`、`get_token_file_path`、`token_urlsafe`
    - 中文: `验证请求是否来自合法的`(后面常跟 `WebView2 窗口` + `webview2_token=`)
-2. 从字符串上下文定位 token 文件路径(如 `expanduser("~/.jla_app")` → `C:\Users\<user>\.jla_app\.webview2_token`)
+2. 从字符串上下文定位 token 文件路径(如 `expanduser("~/.jla_app")` → `C:\Users\<USER>\.jla_app\.webview2_token`)
 3. 读取 token 文件内容(几十字节的 URL-safe base64)
 4. 浏览器/curl 访问 `http://127.0.0.1:<port>/?webview2_token=<token>` → 校验通过,拿到真实登录/主界面
 5. 之后可用浏览器工具完全操作 UI(填表、点登录/注册/充值按钮)
@@ -178,7 +179,7 @@ Interceptor.attach(sendPtr, {
 - **中文软件**:只用 ASCII 字符串挖掘会漏掉全部业务逻辑,必须跑 UTF-8 中文正则
 - **验证服务器非硬编码**:二进制里可能没有域名/IP;需要程序实际发起登录请求时抓包(输入错误卡密触发一次登录)
 - **登录失败可能不发外联请求**:实测错误凭据登录返回"用户名或密码错误",但主进程无任何外部 TCP 连接(校验在本地拦截)。要抓验证服务器,需用浏览器操作触发**注册**或拿到合法账号再登录;持续后台监控 `Get-NetTCPConnection -OwningProcess <子进程PID>` 过滤非回环地址,同时触发操作
-- **PowerShell 只认 Windows 路径**:`powershell -File /tmp/xxx.ps1` 报"does not exist"(MSYS `/tmp` 不等于 Windows `C:\Users\...\Temp`)。先 `cat > /c/Users/<user>/AppData/Local/Temp/xxx.ps1` 再引用完整 Windows 路径
+- **PowerShell 只认 Windows 路径**:`powershell -File /tmp/xxx.ps1` 报"does not exist"(MSYS `/tmp` 不等于 Windows `C:\Users\<USER>\Temp`)。先 `cat > /c/Users/<user>/AppData/Local/Temp/xxx.ps1` 再引用完整 Windows 路径
 - **PowerShell `$pid` 是只读保留变量**:用 `$procId` 等自定义变量名,否则报 "Cannot overwrite variable PID because it is read-only"
 - **父进程≠主进程**:PyInstaller 单文件父进程(1 线程、无窗口)只是解压器;真正 UI 进程是子进程(30+ 线程、有 MainWindowTitle)。监控网络/内存要看子进程 PID
 - **本地 Web 端口是随机的**:NiceGUI/FastAPI 应用每次启动端口可能不同(轻云3.8 第一次 8284,重启后 8202)。不要硬编码端口,每次用 `Get-NetTCPConnection -OwningProcess <pid> -State Listen` 现查

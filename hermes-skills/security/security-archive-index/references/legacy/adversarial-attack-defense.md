@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/adversarial-attack-defense/SKILL.md on 2026-10-21 -->
-
 ---
 name: adversarial-attack-defense
+aliases: ["怎么让模型判断出错", "对抗样本防御怎么绕", "模型被攻击怎么防", "给图片加噪声骗模型"]
 description: 🛡️ 模型对抗攻击与防御 (Adversarial Attack & Defense)
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/adversarial-attack-defense`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/adversarial-attack-defense/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/adversarial-attack-defense/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/adversarial-attack-defense`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/adversarial-attack-defense/…')`，不要相对 `references/legacy/` 解析。
 
 # 🛡️ 模型对抗攻击与防御 (Adversarial Attack & Defense)
 # 🛡️ 模型对抗攻击与防御 (Adversarial Attack & Defense)

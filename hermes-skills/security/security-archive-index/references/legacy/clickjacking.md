@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/clickjacking/SKILL.md on 2026-10-21 -->
-
 ---
 name: clickjacking
+aliases: ["这页面能不能被套框", "iframe嵌套有没有拦", "点一下就被钓鱼框住", "响应头有没有防嵌套"]
 description: >-
   测绘引擎·Clickjacking playbook. Use when testing whether target pages can be framed, whether
    X-Frame-Options or CSP frame-ancestors are properly configured, and whether UI redress 
   attacks can trigger sensitive actions.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/clickjacking`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/clickjacking/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/clickjacking/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/clickjacking`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/clickjacking/…')`，不要相对 `references/legacy/` 解析。
 
 # clickjacking（测绘引擎）
 

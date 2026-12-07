@@ -1,5 +1,6 @@
 ---
 name: lattice-crypto-attacks
+aliases: ["rsa小根怎么解", "ecdsa随机数有偏怎么打", "格基约减怎么用", "lll跑不出结果", "背包问题怎么破"]
 description: >-
   Lattice-based cryptanalysis playbook. Use when attacking RSA via Coppersmith
   small roots, recovering DSA/ECDSA nonces from bias, solving knapsack

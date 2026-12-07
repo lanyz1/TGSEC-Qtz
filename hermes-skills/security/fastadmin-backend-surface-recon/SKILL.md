@@ -1,5 +1,6 @@
 ---
 name: fastadmin-backend-surface-recon
+aliases: ["fa后台接口怎么摸", "tp5后台路由全列一下", "后台功能点扫不出来", "后台有哪些菜单接口"]
 description: "Use when hitting a FastAdmin/TP5 admin backend."
 version: 1.0.0
 tags: [fastadmin, thinkphp, admin-panel, recon, debug-page, google-auth, account-lock, xff]

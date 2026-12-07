@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/creative/p5js/SKILL.md on 2026-10-21 -->
-
 ---
 name: p5js
+aliases: ["p5画个生成艺术", "写个shader玩玩", "p5做交互3D"]
 description: "p5.js sketches: gen art, shaders, interactive, 3D."
 version: 1.0.0
 author: SHL0MS, Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [ascii-video, manim-video, excalidraw]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/p5js`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/p5js/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/creative/p5js/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/p5js`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/p5js/…')`，不要相对 `references/legacy/` 解析。
 
 # p5.js Production Pipeline
 

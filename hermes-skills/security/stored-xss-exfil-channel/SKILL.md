@@ -1,5 +1,6 @@
 ---
 name: stored-xss-exfil-channel
+aliases: ["存到后台的XSS怎么回传", "盲打后台怎么把数据带出来", "后台弹窗了怎么收数据", "管理后台中招了往外带"]
 description: "Use when stored XSS must reach a CN admin panel."
 version: 1.0.0
 author: hermes-curator

@@ -1,5 +1,6 @@
 ---
 name: upload-to-execution-lastmile
+aliases: ["传上去了不知道解不解析", "哪个后缀是真能执行", "落地了不等于拿到shell", "图片里塞php能不能跑"]
 description: Use when 上传成功但还没 shell — 证明哪个扩展名真被解析,别把落地当 RCE。
 ---
 

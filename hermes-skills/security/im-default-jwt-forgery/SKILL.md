@@ -1,5 +1,6 @@
 ---
 name: im-default-jwt-forgery
+aliases: ["IM默认JWT密钥能伪造", "jwt密钥没改能自己签", "自建聊天默认密钥试一下"]
 description: "Use when a self-hosted IM ships a default JWT secret."
 version: 1.0.0
 tags: [im, jwt, default-secret, box-im, im-platform, chat-dump, account-takeover]

@@ -1,5 +1,6 @@
 ---
 name: visual-recon
+aliases: ["活主机全截个图", "先批量截图筛资产", "看截图认指纹", "所有站点截屏看一遍"]
 description: Screenshot all live hosts for rapid visual triage and technology fingerprinting.
 version: 1.1.0
 revision_date: 2026-07-25

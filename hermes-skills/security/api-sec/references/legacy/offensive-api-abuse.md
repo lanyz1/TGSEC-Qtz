@@ -1,18 +1,18 @@
-<!-- archived from /root/.hermes/skills/security/offensive-api-abuse/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/offensive-api-abuse/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/offensive-api-abuse/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/offensive-api-abuse/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/offensive-api-abuse/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/offensive-api-abuse/SKILL.md on 2026-10-21 -->
 
 ---
 name: offensive-api-abuse
 description: "Advanced API exploitation methodology focused on business logic abuse and sophisticated attack patterns that bypass traditional security controls. Covers business logic bypass through API call chaining and workflow manipulation. Addresses GraphQL-specific attacks including batching for credential brute-force, query depth exploitation, and introspection abuse. Includes pagination exploitation for data exfiltration, webhook hijacking for SSRF and data interception, and resource exhaustion through algorithmic complexity attacks. Covers race conditions in API transactions using parallel request techniques. Provides comprehensive JWT manipulation including algorithm confusion, kid injection, jku/x5u abuse, and claim tampering. Details API key leakage detection across source repositories, client-side code, and error messages. Covers undocumented endpoint discovery through predictable naming, debug routes, and source map analysis. Tooling includes Arjun, ParamSpider, jwt_tool, and GraphQL Voyager. Designed for authorized penetration testers targeting business logic layers that automated scanners miss."
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/offensive-api-abuse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-api-abuse/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/offensive-api-abuse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-api-abuse/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-api-abuse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-api-abuse/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-api-abuse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-api-abuse/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/offensive-api-abuse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-api-abuse/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-api-abuse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-api-abuse/…')`，不要相对 `references/legacy/` 解析。
 
 # Offensive API Abuse and Advanced Exploitation
 

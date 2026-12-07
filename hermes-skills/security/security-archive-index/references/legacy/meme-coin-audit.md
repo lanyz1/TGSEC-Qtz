@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/meme-coin-audit/SKILL.md on 2026-10-21 -->
-
 ---
 name: meme-coin-audit
 description: Meme coin and token security audit — rug pull detection (honeypot, hidden mint, fee manipulation, LP lock bypass), Solana SPL token analysis (freeze authority, mint authority, metadata mutability), Token-2022 extension risks (transfer hooks, permanent delegate), DEX liquidity pool attacks (sandwich amplification, LP drain, bonding curve exploits), pump.fun/Raydium/Jupiter integration risks, and real exploit examples from 2024-2025. Use for any token audit, rug pull assessment, meme coin security review, or pre-investment due diligence.
@@ -10,7 +8,9 @@ category: redteam
 tags: [meme-coin, audit, web3, redteam]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/meme-coin-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/meme-coin-audit/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/meme-coin-audit/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/meme-coin-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/meme-coin-audit/…')`，不要相对 `references/legacy/` 解析。
 
 # MEME COIN & TOKEN SECURITY AUDIT
 

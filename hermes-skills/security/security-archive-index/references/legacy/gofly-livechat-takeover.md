@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/gofly-livechat-takeover/SKILL.md on 2026-10-21 -->
-
 ---
 name: gofly-livechat-takeover
+aliases: ["客服系统jwt密钥写死", "伪造客服token进后台", "接管所有客服会话", "websocket冒充客服", "客服聊天窗口能打xss"]
 description: GoflyLiveChat客服系统JWT硬编码密钥接管：硬编码JWT secret→伪造客服token→接管所有会话→WebSocket ws_kefu伪装客服→DOM XSS via v-html消息渲染
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/gofly-livechat-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/gofly-livechat-takeover/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/gofly-livechat-takeover/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/gofly-livechat-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/gofly-livechat-takeover/…')`，不要相对 `references/legacy/` 解析。
 
 # GoflyLiveChat JWT 硬编码密钥 → 客服系统完全接管
 

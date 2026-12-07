@@ -1,5 +1,6 @@
 ---
 name: ai-agent-rulebook
+aliases: ["agent规则文件在哪", "找用户的AI规则配置", "提示词规则文件怎么翻", "agent的rule文件"]
 description: >-
   测绘引擎·Use when finding/compiling user's AI-agent rule files.
 owned: true

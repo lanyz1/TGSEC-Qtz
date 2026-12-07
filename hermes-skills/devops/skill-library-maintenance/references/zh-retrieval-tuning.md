@@ -55,10 +55,10 @@ trigram 让「任何一个中文字都能命中上百张卡」，bm25 也压不�
 
 ```bash
 # 正主在不在榜上、排第几
-python3 /root/.hermes/arsenal/skill_find.py "<中文查询>" --top 20 | grep -n "<正主卡名>"
+python3 <DSH_HOME>/arsenal/skill_find.py "<中文查询>" --top 20 | grep -n "<正主卡名>"
 
 # 这个词的命中面有多宽（>100 基本就是被稀释）
-sqlite3 /root/.hermes/arsenal/arsenal.db "select count(*) from fts where fts match '<词>'"
+sqlite3 <DSH_HOME>/arsenal/arsenal.db "select count(*) from fts where fts match '<词>'"
 ```
 
 判读：

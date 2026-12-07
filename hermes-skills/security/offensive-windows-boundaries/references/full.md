@@ -1,5 +1,6 @@
 ---
 name: offensive-windows-boundaries
+aliases: ["windows提权往哪找", "沙箱怎么能逃出去", "低权限怎么摸到内核", "com接口能不能利用", "从服务账户提到system"]
 description: "Windows security boundary taxonomy and attack surface enumeration: kernel/user boundary, sandbox boundaries (LPAC, AppContainer), COM/RPC boundaries, hypervisor boundary, trust level transitions. Use when planning privilege escalation paths, sandbox escapes, or understanding Windows security architecture."
 ---
 
@@ -7037,7 +7038,7 @@ BOOL TestIntegrityRestrictions(const char* label) {
 
     // Test 1: Write to user profile
     printf("    [TEST] Write to %%USERPROFILE%%\\il_test.txt: ");
-    FILE* f = fopen("C:\\Users\\dev\\il_test.txt", "w");
+    FILE* f = fopen("C:\\Users\\<USER>\\il_test.txt", "w");
     if (f) {
         fprintf(f, "test from %s IL\n", label);
         fclose(f);
@@ -7072,7 +7073,7 @@ BOOL TestIntegrityRestrictions(const char* label) {
 
     // Test 4: Read from user profile
     printf("    [TEST] Read from %%USERPROFILE%%\\Desktop\\desktop.ini: ");
-    f = fopen("C:\\Users\\dev\\Desktop\\desktop.ini", "r");
+    f = fopen("C:\\Users\\<USER>\\Desktop\\desktop.ini", "r");
     if (f) {
         fclose(f);
         printf("SUCCESS\n");
@@ -9957,8 +9958,8 @@ npm install -g electron-mksnapshot@39.3.0
 npx electron-mksnapshot "c:\Windows_Mitigations_Lab\v8_snapshot_payload.js"
 
 # Get-Process *code* | Stop-Process -Force
-copy "C:\Users\dev\AppData\Local\Programs\Microsoft VS Code\591199df40\v8_context_snapshot.bin" "C:\Users\dev\AppData\Local\Programs\Microsoft VS Code\591199df40\v8_context_snapshot.bin.bak"
-copy /y v8_context_snapshot.bin "C:\Users\dev\AppData\Local\Programs\Microsoft VS Code\591199df40\v8_context_snapshot.bin"
+copy "C:\Users\<USER>\AppData\Local\Programs\Microsoft VS Code\591199df40\v8_context_snapshot.bin" "C:\Users\<USER>\AppData\Local\Programs\Microsoft VS Code\591199df40\v8_context_snapshot.bin.bak"
+copy /y v8_context_snapshot.bin "C:\Users\<USER>\AppData\Local\Programs\Microsoft VS Code\591199df40\v8_context_snapshot.bin"
 
 # Launch VS Code
 "%LOCALAPPDATA%\Programs\Microsoft VS Code\Code.exe"
@@ -13724,7 +13725,7 @@ Attack flow (the pattern Redirection Guard kills):
 
 Task Scheduler writes to: C:\Windows\System32\Tasks\
 Attack vector:
-1. Create junction: C:\Users\Public\EvilTasks -> C:\Windows\System32\Tasks
+1. Create junction: C:\Users\<USER>\EvilTasks -> C:\Windows\System32\Tasks
 2. Trigger Task Scheduler to write through our junction
 3. If successful, we can plant malicious scheduled tasks
 4. Tasks run as SYSTEM -> full privilege escalation

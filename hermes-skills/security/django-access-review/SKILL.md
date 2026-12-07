@@ -1,5 +1,6 @@
 ---
 name: django-access-review
+aliases: ["django越权查别人订单", "接口能不能看别人数据", "视图有没有做权限校验", "多租户数据串了", "普通用户能不能越权改别人的订单"]
 description: >-
  测绘引擎·Django access control and IDOR security review. Use when reviewing Django views,
  DRF viewsets, ORM queries, or any Python/Django code handling user authorization.

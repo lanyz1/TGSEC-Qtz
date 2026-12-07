@@ -1,5 +1,6 @@
 ---
 name: re-evasion
+aliases: ["AMSI怎么绕过去", "ETW日志想关掉", "无文件落地怎么搞", "lolbin链怎么拼起来"]
 description: >
   检测规避/EDR 对抗分析：AMSI/ETW 绕过、无文件、lolbin 链。
   触发词：规避、evasion、AMSI、ETW、无文件、lolbin、EDR绕过

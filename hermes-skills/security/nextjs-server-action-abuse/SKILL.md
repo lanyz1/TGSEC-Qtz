@@ -1,5 +1,6 @@
 ---
 name: nextjs-server-action-abuse
+aliases: ["页面里的action能直接调吗", "服务端函数不登录就能打", "拿它当跳板打内网", "枚举出所有服务端方法"]
 description: "Next.js Server Actions: enum, invoke, BFF SSRF."
 ---
 

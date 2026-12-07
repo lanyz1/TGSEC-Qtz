@@ -1,5 +1,6 @@
 ---
 name: vendor-doc-default-credentials
+aliases: ["swagger示例账号能登", "文档里的默认密码试过没", "文档示例凭据还能用吗", "接口文档给的token没换吧", "文档Swaggerapidocs"]
 description: "触发: 厂商公开 API 文档/Swagger/api/docs。先试文档示例凭据(运营方照抄默认值)。"
 version: 1.0.0
 license: MIT

@@ -1,5 +1,6 @@
 ---
 name: php-nday-sink-delivery-chain
+aliases: ["补丁差分找到点了能不能真打", "nday那个sink能不能利用", "diff出来的调用点能触发吗", "这个补丁能反推利用路径吗"]
 description: "Use when 补丁差分找到 sink 要判能不能真打。"
 ---
 

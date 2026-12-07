@@ -1,5 +1,6 @@
 ---
 name: rabbitmq-tactics
+aliases: ["5672端口能连吗", "消息队列没密码直接连", "管理台15672打开了", "队列里能不能翻到消息", "默认口令guest没改"]
 description: RabbitMQ 未授权访问与利用。当发现目标开放 5672/15672 端口、RabbitMQ Management API 暴露、默认凭据 guest/guest 未修改、或需要从 RabbitMQ…
 metadata:
   tags: "rabbitmq,5672,15672,amqp,management-api,guest,erlang-cookie,shovel,federation,vhost,消息队列"
@@ -216,7 +217,7 @@ curl -s -u USER:PASS http://TARGET:15672/api/channels | jq '.[] | {connection_de
 ```bash
 # 常见路径
 cat /var/lib/rabbitmq/.erlang.cookie
-cat /home/rabbitmq/.erlang.cookie
+cat <WORKDIR>/.erlang.cookie
 cat ~/.erlang.cookie
 
 # 环境变量

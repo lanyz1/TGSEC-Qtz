@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/file-write-pivot/SKILL.md on 2026-10-21 -->
-
 ---
 name: file-write-pivot
+aliases: ["能写文件但没shell", "任意写文件怎么提权", "写计划任务拿权限", "只能写不能执行咋办"]
 description: "Use when you have arbitrary file write but no shell."
 version: 1.0.0
 tags: [pentest, file-write, upload, rce, pivot, oracle]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/file-write-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/file-write-pivot/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/file-write-pivot/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/file-write-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/file-write-pivot/…')`，不要相对 `references/legacy/` 解析。
 
 # File Write → Execution Pivot
 

@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/monetization-path-assessment/SKILL.md on 2026-10-21 -->
-
 ---
 name: monetization-path-assessment
+aliases: ["这站能变现吗", "这站大概值多少钱", "哪里有赚钱的点", "能捞钱的地方在哪"]
 description: "Use when 用户问「可盈利点/变现点在哪、这站值多少钱」: 资金坐标盘点 + 五道闸门判可达性 + 分级表交付。"
 triggers: [可盈利点, 变现, 值多少钱, 攻击者能得到什么, 资金坐标, 影响量化, monetization, 能不能拿到钱]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/monetization-path-assessment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/monetization-path-assessment/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/monetization-path-assessment/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/monetization-path-assessment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/monetization-path-assessment/…')`，不要相对 `references/legacy/` 解析。
 
 # 变现可达性评估（可盈利点）
 

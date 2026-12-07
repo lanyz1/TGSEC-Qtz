@@ -1,5 +1,6 @@
 ---
 name: armored-apk-extraction
+aliases: ["安装包有壳怎么脱", "包里塞了假文件", "加固包怎么扒出来", "脱壳工具跑不动"]
 description: "Use when an APK is armored with decoy files or packed."
 tags: [apk, jadx, reverse, dex, android, decoy]
 ---

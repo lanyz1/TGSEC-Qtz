@@ -1,5 +1,6 @@
 ---
 name: actuator-logfile-jwt-hijack
+aliases: ["actuator日志能直接读", "日志里翻到token", "拿JWT登管理后台", "logfile里全是请求头"]
 description: Use when actuator logfile is open; steal JWT for admin.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: gambling-api-crypto-reversal
+aliases: ["sign字段怎么算出来的", "前端js里翻密钥", "websocket加密帧怎么重放", "接口加密参数怎么还原"]
 description: "博彩 API 签名/加密逆向：JS bundle 抽密钥、WebSocket 加密帧重放、HMAC/AES/RSA 协议复刻。触发：签名字段 sign/token/encrypt、加密 WS 帧、前端 bundle 含密钥常量。"
 version: 1.0.0
 license: MIT

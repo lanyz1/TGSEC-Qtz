@@ -1,5 +1,6 @@
 ---
 name: local-chain-key-inventory
+aliases: ["本机翻私钥文件", "看看哪个私钥还有钱", "跳板机上找钱包私钥", "私钥能不能直接转账"]
 description: "Use when 本机/跳板扫私钥与链上余额. 区分可转账钥 vs SSH/TLS/文档地址."
 ---
 

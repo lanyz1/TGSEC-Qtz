@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-exceptional-conditions/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-exceptional-conditions
 description: "Hunt mishandling of exceptional conditions — feed an endpoint malformed/unexpected input (wrong type, broken JSON, oversized field, null byte) and make it fail OPEN or leak internals: a verbose stack-trace / framework error page that discloses ORM internals, server file paths, library versions, or a language traceback. Use on any input-accepting endpoint (JSON APIs, forms, query params). Medium-High when the leak exposes internal structure that arms a deeper attack."
@@ -7,7 +5,9 @@ report_count: 0
 sources: hackerone_public
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-exceptional-conditions`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-exceptional-conditions/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hunt-exceptional-conditions/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-exceptional-conditions`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-exceptional-conditions/…')`，不要相对 `references/legacy/` 解析。
 
 # HUNT-EXCEPTIONAL-CONDITIONS — Verbose Errors / Fail-Open (A10:2025)
 

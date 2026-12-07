@@ -1,5 +1,6 @@
 ---
 name: cms-updater-zip-extract-rce
+aliases: ["升级包上传能解压吗", "后台传个zip解到网站根", "自更新功能能传包", "上传升级包能不能执行"]
 description: "打 CMS 自更新/升级包解压: 上传 ZIP→解压 web 根→RCE。"
 version: 1.0.0
 license: MIT

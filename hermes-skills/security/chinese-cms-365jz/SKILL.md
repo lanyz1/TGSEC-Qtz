@@ -1,5 +1,6 @@
 ---
 name: chinese-cms-365jz
+aliases: ["365建站这套站群", "配资站用的365cms", "365jz后台怎么进", "站群站群一起打"]
 description: "Use when pentesting 365jz/365建站 CMS sites (站群/配资)."
 ---
 

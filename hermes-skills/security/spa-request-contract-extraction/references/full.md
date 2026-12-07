@@ -1,6 +1,6 @@
 # spa-request-contract-extraction — 全文续篇
 
-> 主卡保留前 6 节；本文件从第 7 节起。原文件：`/root/.hermes/skills/security/spa-request-contract-extraction/SKILL.md`
+> 主卡保留前 6 节；本文件从第 7 节起。原文件：`<DSH_HOME>/skills/security/spa-request-contract-extraction/SKILL.md`
 
 ## ★★ 管理端 / 多端 bundle:角色裁剪对象与「第二后端」
 

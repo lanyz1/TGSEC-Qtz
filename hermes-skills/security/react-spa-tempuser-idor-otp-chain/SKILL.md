@@ -1,5 +1,6 @@
 ---
 name: react-spa-tempuser-idor-otp-chain
+aliases: ["window.myConfig里翻到凭据", "注册个低权号能不能越权", "OTP接口明文返回验证码", "resetAuthtoken接管管理员"]
 description: >-
   React SPA 企业门户系统完整攻击链：从 window.myConfig 挖配置凭据 →
   注册 TempRole 低权账户 → IDOR 全量用户dump → OTP API 明文泄露 绕 2FA →

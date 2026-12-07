@@ -1,5 +1,6 @@
 ---
 name: infra-daemon-vuln-matrix
+aliases: ["Grafana弱口令进去了", "Prometheus未授权读", "FTP匿名能进吗", "Kafka没认证能连"]
 description: "Use when 打 FTP/GitLab/Prometheus/Grafana/n8n/OpenLiteSpeed/Tomcat/Kafka/PG 等基础服务：40 条 SSRF、未授权、ACL 绕过、写文件。"
 ---
 

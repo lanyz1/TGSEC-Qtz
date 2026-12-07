@@ -1,5 +1,6 @@
 ---
 name: android-client-security-checklist
+aliases: ["安卓客户端测哪些项", "手势密码能不能绕", "截屏防护怎么测", "drozer查组件导出"]
 description: "Android 客户端安全评估12类清单: drozer/组件导出/手势密码/截屏。"
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: agent-security
+aliases: ["Agent工具调用怎么测", "多Agent协作有没有洞", "智能体自主决策能劫持吗", "Agent记忆投毒"]
 description: |
   AI Agent 系统安全测试方法论。当目标系统使用 AI Agent 执行工具调用、多 Agent 协作、
   或自主决策时触发。覆盖 OWASP Agentic AI Security Top 10 (ASI01-ASI10):

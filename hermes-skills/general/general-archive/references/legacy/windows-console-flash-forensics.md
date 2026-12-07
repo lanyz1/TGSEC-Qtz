@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/software-development/windows-console-flash-forensics/SKILL.md on 2026-10-21 -->
-
 ---
 name: windows-console-flash-forensics
+aliases: ["cmd窗口一直弹出来", "黑框一闪一闪怎么查", "弹窗进程是谁拉起来的", "后台偷偷跑脚本"]
 description: Windows 黑窗口/cmd 一直弹窗时用。进程审计定位源头 + 隐藏外壳修复。
 version: 1.0.0
 author: hermes-agent
@@ -12,7 +11,9 @@ metadata:
     related_skills: [windows-binary-reversing, remote-daemon-ops, monitoring-pipeline-ops]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/software-development/windows-console-flash-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/windows-console-flash-forensics/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/software-development/windows-console-flash-forensics/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/software-development/windows-console-flash-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/windows-console-flash-forensics/…')`，不要相对 `references/legacy/` 解析。
 
 # Windows 控制台闪窗取证与修复
 

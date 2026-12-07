@@ -1,5 +1,6 @@
 ---
 name: tg-cloud-panel
+aliases: ["电报云控面板弱口令", "面板导出的session怎么用", "gAAAAA开头那串怎么解", "8000端口那个面板"]
 description: >-
  授权目标上 Telegram 云控/营销面板杀伤链：弱口 admin、openapi、session/Fernet、
  Google cookies、Vite@fs、Portainer/Redis/WolfStack/etcd 旁路，目标是可登录 TG session。

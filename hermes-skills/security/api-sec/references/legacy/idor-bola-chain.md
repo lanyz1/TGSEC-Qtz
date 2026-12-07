@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/idor-bola-chain/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/idor-bola-chain/SKILL.md on 2026-10-21 -->
 
 ---
 name: idor-bola-chain
@@ -13,7 +13,7 @@ description: >-
  旧名 `api-security` / `api-sec` / `api-security-testing` / `api-authorization-and-bola` 已并入本卡。垂直越权走 `rbac-bypass-authz`。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/idor-bola-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/idor-bola-chain/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/idor-bola-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/idor-bola-chain/…')`，不要相对 `references/legacy/` 解析。
 
 # IDOR / BOLA 越权利用链（Cursor Skill）
 

@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/pyinstaller-exe-re/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/pyinstaller-exe-re/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/pyinstaller-exe-re/SKILL.md on 2026-10-21 -->
-
 ---
 name: pyinstaller-exe-re
+aliases: ["pyinstaller打包的怎么破", "exe注册码怎么爆破", "打包的exe怎么破解授权"]
 description: >-
   测绘引擎·Use when cracking PyInstaller-packed Python .exe files.
 owned: true
@@ -12,11 +8,16 @@ tier: ops
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/pyinstaller-exe-re`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/pyinstaller-exe-re/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/pyinstaller-exe-re`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/pyinstaller-exe-re/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/pyinstaller-exe-re/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/pyinstaller-exe-re/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/pyinstaller-exe-re/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/pyinstaller-exe-re`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/pyinstaller-exe-re/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/pyinstaller-exe-re`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/pyinstaller-exe-re/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/pyinstaller-exe-re`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/pyinstaller-exe-re/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/pyinstaller-exe-re`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/pyinstaller-exe-re/…')`，不要相对 `references/legacy/` 解析。
 
 # pyinstaller-exe-re（测绘引擎）
 

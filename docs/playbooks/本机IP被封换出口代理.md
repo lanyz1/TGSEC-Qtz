@@ -11,14 +11,14 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/egress-proxy-pool/SKILL.md`
-- `/root/.hermes/skills/security/host-tool-bridge/SKILL.md`
+- `<DSH_HOME>/skills/security/egress-proxy-pool/SKILL.md`
+- `<DSH_HOME>/skills/security/host-tool-bridge/SKILL.md`
 
 ## 汇总内容
 
 ### egress-proxy-pool
 
-来源：`/root/.hermes/skills/security/egress-proxy-pool/SKILL.md`
+来源：`<DSH_HOME>/skills/security/egress-proxy-pool/SKILL.md`
 
 # 换出口：只用仓库代理池
 
@@ -215,7 +215,7 @@ echo "Trying pro
 
 ### host-tool-bridge
 
-来源：`/root/.hermes/skills/security/host-tool-bridge/SKILL.md`
+来源：`<DSH_HOME>/skills/security/host-tool-bridge/SKILL.md`
 
 # Host Tool Bridge — 容器本地渗透工具链
 

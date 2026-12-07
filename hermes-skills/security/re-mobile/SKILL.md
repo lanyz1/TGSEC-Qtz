@@ -1,5 +1,6 @@
 ---
 name: re-mobile
+aliases: ["安卓app怎么逆", "app存的数据在哪", "抓app的包看接口", "iOS应用静态分析从哪下手"]
 description: 'Mobile reverse engineering and security review for Android/iOS apps: static analysis, dynamic analysis, crypto, storage, and network checks.'
 ---
 # 移动应用分析

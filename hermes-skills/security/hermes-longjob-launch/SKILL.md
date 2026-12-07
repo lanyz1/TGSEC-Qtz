@@ -1,5 +1,6 @@
 ---
 name: hermes-longjob-launch
+aliases: ["长任务跑一半124退出", "终端长跑命令老断", "任务被杀了返回124", "长活怎么挂后台跑"]
 description: "Use when Hermes terminal long jobs die with exit 124."
 version: 1.0.0
 tags: [hermes, terminal, background, force, spray, long-run, exit-124, guardrail]

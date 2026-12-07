@@ -1,5 +1,6 @@
 ---
 name: waf-detector
+aliases: ["这是啥WAF帮忙认一下", "站点前面挂的什么防火墙", "wafdetector怎么打"]
 description: >-
   测绘引擎·Web WAF 检测与绕过工具。检测目标 WAF 类型并提供绕过策略。Invoke when user mentions WAF检测、WAF识别、WAF bypass
   、绕过WAF、检测防火墙类型、SQLi/XSS payload 测试.

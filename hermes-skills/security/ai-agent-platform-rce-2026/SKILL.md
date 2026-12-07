@@ -1,5 +1,6 @@
 ---
 name: ai-agent-platform-rce-2026
+aliases: ["Langflow有没有RCE", "MCP服务怎么打", "AIAgent平台拿shell"]
 description: "Use when 打 AI Agent 平台：Langflow/MCP/OpenClaw。"
 version: 1.0.0
 tags: [langflow, mcp, mcp-atlassian, openclaw, claude-code, ai-agent, llm, rce, deserialization, exec-globals, graph-from-payload, stdio-env-injection, path-traversal, gateway, node-invoke, system-run, applySettingsFromUrl, 0767, 0770, 12940, 17633, 33017, 27825, 59536, 22812, 25253, 28466, 32013]

@@ -1,3 +1,8 @@
+---
+name: offensive-fast-checking
+description: "Fast Testing Checklist"
+---
+
 # SKILL: Fast Testing Checklist
 
 ## Metadata

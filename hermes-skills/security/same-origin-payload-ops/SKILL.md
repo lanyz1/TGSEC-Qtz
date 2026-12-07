@@ -1,5 +1,6 @@
 ---
 name: same-origin-payload-ops
+aliases: ["不出网怎么拿数据", "没dnslog怎么回显", "payload落在同源里", "不联外网怎么证明打穿了"]
 description: "Use when planting a payload with no external hook."
 version: 0.1.0
 tags: [payload-delivery, session-harvest, exfil, cdp, admin-console]

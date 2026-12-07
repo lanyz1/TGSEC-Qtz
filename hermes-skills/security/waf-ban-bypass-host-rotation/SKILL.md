@@ -1,5 +1,6 @@
 ---
 name: waf-ban-bypass-host-rotation
+aliases: ["换个Host头就不封了", "按IP和Host分开记账怎么绕", "被封了轮换Host继续打"]
 description: "WAF按(源IP×Host)记账时:轮换Host头换桶免冷却续打。"
 ---
 

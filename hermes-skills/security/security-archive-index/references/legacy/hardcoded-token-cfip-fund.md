@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/hardcoded-token-cfip-fund/SKILL.md on 2026-10-21 -->
-
 ---
 name: hardcoded-token-cfip-fund
+aliases: ["代码里翻到系统令牌", "伪造CF头直接加款", "直连源站发红包", "token在js里写死了"]
 description: >-
  授权目标上硬编码系统令牌（ARSYSTEMTOKEN/accessToken）+ 直连源站伪造
  CF-Connecting-IP → 调用手动发红包/加款 module 做资金写入。
@@ -9,7 +8,9 @@ description: >-
  源站直连发红包时使用。与 autopay CF 头链同族；假支付 notify 仍走 payment-callback-forgery。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hardcoded-token-cfip-fund`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hardcoded-token-cfip-fund/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hardcoded-token-cfip-fund/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hardcoded-token-cfip-fund`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hardcoded-token-cfip-fund/…')`，不要相对 `references/legacy/` 解析。
 
 # 硬编码令牌 + CF-IP 资金写入
 

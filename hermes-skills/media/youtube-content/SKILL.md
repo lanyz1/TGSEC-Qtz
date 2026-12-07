@@ -1,5 +1,6 @@
 ---
 name: youtube-content
+aliases: ["把油管字幕扒下来", "油管视频写成博客", "视频字幕怎么扒下来", "把视频转成文字稿", "长视频总结成一篇推文"]
 description: "YouTube transcripts to summaries, threads, blogs."
 version: 1.0.0
 author: Teknium (teknium1), Hermes Agent

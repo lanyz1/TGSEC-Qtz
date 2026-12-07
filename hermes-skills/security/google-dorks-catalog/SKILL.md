@@ -1,5 +1,6 @@
 ---
 name: google-dorks-catalog
+aliases: ["谷歌语法找配置文件", "搜到一堆泄露密钥", "用谷歌搜后台登录页", "谷歌语法搜密码文件"]
 description: "High-precision Google dorks for exposed configs, secrets, and credentials -- real-world validated"
 version: 1.1.0
 revision_date: 2026-07-25

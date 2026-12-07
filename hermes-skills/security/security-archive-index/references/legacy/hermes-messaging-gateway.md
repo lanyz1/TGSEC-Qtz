@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/hermes-messaging-gateway/SKILL.md on 2026-10-21 -->
-
 ---
 name: hermes-messaging-gateway
+aliases: ["手机上能收它消息吗", "怎么把它连到手机", "消息网关怎么配", "微信能接到它上面吗"]
 description: >-
   测绘引擎·Use when linking Hermes to phone via messaging gateway.
 owned: true
@@ -9,7 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hermes-messaging-gateway`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hermes-messaging-gateway/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hermes-messaging-gateway/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hermes-messaging-gateway`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hermes-messaging-gateway/…')`，不要相对 `references/legacy/` 解析。
 
 # hermes-messaging-gateway（测绘引擎）
 

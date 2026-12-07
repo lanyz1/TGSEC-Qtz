@@ -1,5 +1,6 @@
 ---
 name: network-protocol-security
+aliases: ["工控协议怎么摸清楚", "谁在连PLC能看出来吗", "工控点位能读出来吗", "现场协议有哪些能扫"]
 description: 🌐 工控网络协议安全 (ICS Network Protocol Security)
 ---
 

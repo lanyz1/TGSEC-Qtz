@@ -1,5 +1,6 @@
 ---
 name: llm-prompt-injection
+aliases: ["能不能把系统提示词套出来", "让他忽略之前的指令", "知识库越权读到别的", "工具调用被诱导执行"]
 description: Use when testing an authorized LLM application for prompt injection, system-prompt exposure, unsafe tool use, or RAG data-boundary failures.
 version: 2.0.0
 revision_date: 2026-07-25

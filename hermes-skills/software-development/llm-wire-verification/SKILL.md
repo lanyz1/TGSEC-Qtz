@@ -1,5 +1,6 @@
 ---
 name: llm-wire-verification
+aliases: ["大模型参数真生效了吗", "改了配置怎么确认生效", "模型设置到底有没有应用", "调完参数没反应咋查"]
 description: Use when asked if an LLM setting is really applied.
 ---
 

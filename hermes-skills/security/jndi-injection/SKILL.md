@@ -1,5 +1,6 @@
 ---
 name: jndi-injection
+aliases: ["log4j能打外连吗", "jndi注入怎么起ldap", "lookup里能塞自己的地址吗", "java应用日志能外带吗"]
 description: >-
   测绘引擎·JNDI injection playbook. Use when Java applications perform JNDI lookups with attac
   ker-controlled names, especially via Log4j2, Spring, or any code path reaching InitialCo

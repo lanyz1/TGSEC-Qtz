@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/sensitive-dir-credential-hunt/SKILL.md on 2026-10-21 -->
-
 ---
 name: sensitive-dir-credential-hunt
+aliases: ["Indexof目录翻密码", "env泄露怎么找", "git泄露翻凭证", "开放目录里淘账号"]
 description: "开放目录/敏感文件猎取时使用。触发: Index of, 目录遍历面, .env泄露, .git泄露, 凭证淘金。"
 version: 1.0.0
 license: MIT
@@ -12,7 +11,9 @@ metadata:
     related_skills: [path-traversal-pentest, heapdump-credential-hunter, userdata-grab, surveyengine-knowledge-pack]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/sensitive-dir-credential-hunt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sensitive-dir-credential-hunt/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/sensitive-dir-credential-hunt/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/sensitive-dir-credential-hunt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/sensitive-dir-credential-hunt/…')`，不要相对 `references/legacy/` 解析。
 
 # 敏感目录与凭证猎取(开放目录/空间引擎定向)
 

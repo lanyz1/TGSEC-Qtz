@@ -1,5 +1,6 @@
 ---
 name: cross-glibc-payload-delivery
+aliases: ["目标glibc版本老传不上", "受限命令通道怎么传马", "跨版本编译的马上不去"]
 description: "Use when 跨 glibc 编译并向受限命令通道投送二进制。"
 tags: [交叉编译, glibc, 载荷投送, 受限通道, exploit-delivery]
 ---

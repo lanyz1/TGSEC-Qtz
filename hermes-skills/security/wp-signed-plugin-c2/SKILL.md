@@ -1,5 +1,6 @@
 ---
 name: wp-signed-plugin-c2
+aliases: ["wp签名插件当c2", "linkfactory那套远控", "插件是签过名的后门吗", "插件c2感染了哪些站"]
 description: "Use when WP link-factory/signed REST malware C2 or mapping its infection network."
 version: 1.0.0
 tags: [wordpress, malware, backdoor, seo, ed25519, rest, c2]

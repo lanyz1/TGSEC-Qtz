@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/scrapling/SKILL.md on 2026-10-21 -->
-
 ---
 name: scrapling
+aliases: ["被Cloudflare盾挡住了", "抓页面过不了反爬", "全站路由怎么爬", "要抓JS渲染的页面"]
 description: >-
  Scrapling 高效爬虫框架集成（授权范围内）：反爬绕过（Cloudflare Turnstile）、
  JS渲染、并发Spider、MCP直接抓页、全站路由发现、XHR捕获、会话管理。
@@ -10,7 +9,9 @@ description: >-
  官方完整 API 参考：tools/scrapling/Scrapling-Official-Skill/Scrapling-Skill/SKILL.md
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/scrapling`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/scrapling/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/scrapling/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/scrapling`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/scrapling/…')`，不要相对 `references/legacy/` 解析。
 
 # Scrapling — 测绘引擎集成
 

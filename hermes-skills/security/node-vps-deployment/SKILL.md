@@ -1,5 +1,6 @@
 ---
 name: node-vps-deployment
+aliases: ["把next应用传到vps", "node项目怎么部署上线", "ssh上去起个服务", "部署完访问不到"]
 description: >-
   测绘引擎·Deploy Node/Next.js apps to a Linux VPS via SSH.
 owned: true

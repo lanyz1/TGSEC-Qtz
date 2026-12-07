@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/stack-overflow-and-rop/SKILL.md on 2026-10-21 -->
-
 ---
 name: stack-overflow-and-rop
+aliases: ["栈溢出怎么劫持返回地址", "rop链怎么构造", "ret2libc怎么打", "二进制溢出拿shell"]
 description: >-
   测绘引擎·Stack overflow and ROP playbook. Use when exploiting buffer overflows to hijack con
   trol flow via return address overwrite, ROP chains, ret2libc, ret2csu, ret2dlresolve, or
    SROP on Linux userland binaries.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/stack-overflow-and-rop`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/stack-overflow-and-rop/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/stack-overflow-and-rop/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/stack-overflow-and-rop`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/stack-overflow-and-rop/…')`，不要相对 `references/legacy/` 解析。
 
 # stack-overflow-and-rop（测绘引擎）
 

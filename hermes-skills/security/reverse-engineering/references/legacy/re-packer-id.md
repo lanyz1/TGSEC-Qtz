@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/re-packer-id/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/re-packer-id/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-packer-id
@@ -6,7 +6,7 @@ description: 壳与混淆器识别：签名/节名/EP/熵。触发词：查壳�
 capabilities: [unpack]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/re-packer-id`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-packer-id/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/re-packer-id`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-packer-id/…')`，不要相对 `references/legacy/` 解析。
 
 # 壳与混淆器识别
 

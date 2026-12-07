@@ -1,5 +1,6 @@
 ---
 name: php-frontend-audit
+aliases: ["前端XSS源码里怎么找", "跳转链接能改到外站吗", "响应头能CRLF拆分吗", "cookie没httponly有啥用"]
 description: |
   PHP 源码前端交互类漏洞审计。当在 PHP 白盒审计中需要检测前端安全相关漏洞时触发。
   覆盖 5 类前端风险: XSS(反射/存储/DOM)、CSRF(Token 验证缺失)、

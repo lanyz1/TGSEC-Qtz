@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/creative/ascii-video/SKILL.md on 2026-10-21 -->
-
 ---
 name: ascii-video
+aliases: ["视频转成字符动画", "把mp4做成字符版", "字符画视频怎么弄", "有声视频能转字符吗"]
 description: "ASCII video: convert video/audio to colored ASCII MP4/GIF."
 version: 1.0.0
 author: SHL0MS, Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: []
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/ascii-video`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/ascii-video/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/creative/ascii-video/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/ascii-video`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/ascii-video/…')`，不要相对 `references/legacy/` 解析。
 
 # ASCII Video Production Pipeline
 

@@ -1,5 +1,6 @@
 ---
 name: libafl
+aliases: ["想自己写个fuzzer用啥库", "要定制变异器怎么搞", "非标准目标怎么做模糊测试"]
 description: >-
  测绘引擎·LibAFL is a modular fuzzing library for building custom fuzzers. Use for advanced
  fuzzing needs, custom mutators, or non-standard fuzzing targets. --- # LibAFL LibAFL is

@@ -1,5 +1,6 @@
 ---
 name: engine-distill
+aliases: ["把整个库盘一遍", "看看技能覆盖全不全", "整库蒸馏一下", "哪些技能还是空的"]
 description: >-
   测绘引擎整库蒸馏：盘点 Skill / Playbook / 工具 / 路由覆盖。
   触发：蒸馏整个仓库、整库蒸馏、盘点技能、三件套缺口、engine_distill、orphan_biz。

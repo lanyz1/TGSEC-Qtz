@@ -1,5 +1,6 @@
 ---
 name: edgeone-origin-bypass
+aliases: ["找源站真实IP", "CDN后面源站怎么绕", "403白名单绕过去"]
 description: "源站绕过: EdgeOne/CDN 后源站IP发现与403白名单突破。"
 ---
 

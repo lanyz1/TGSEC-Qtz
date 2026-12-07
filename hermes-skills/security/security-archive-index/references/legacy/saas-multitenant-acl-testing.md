@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/saas-multitenant-acl-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: saas-multitenant-acl-testing
 description: "多租户SaaS全链渗透：ACL差分扫描、临时邮箱注册绕过、BOLA/IDOR矩阵、Firebase平台直攻、WS频道隔离、密钥库明文、基础设施侦察。触发：租户越权、SaaS打穿、project/tenant隔离、api_key/secret_key泄露、Firebase后端、加密交易机器人。"
@@ -9,7 +7,9 @@ platforms: [linux, macos, windows]
 
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/saas-multitenant-acl-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/saas-multitenant-acl-testing/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/saas-multitenant-acl-testing/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/saas-multitenant-acl-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/saas-multitenant-acl-testing/…')`，不要相对 `references/legacy/` 解析。
 
 # 多租户 SaaS ACL 差分测试 (Multi-Tenant ACL Differential Testing)
 

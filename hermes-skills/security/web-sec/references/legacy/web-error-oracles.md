@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/web-error-oracles/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/web-error-oracles/SKILL.md on 2026-10-21 -->
 
 ---
 name: web-error-oracles
@@ -7,7 +7,7 @@ version: 1.0.0
 tags: [web, api-recon, auth-enum, thinkphp, error-oracle, lockout, captcha]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/web-error-oracles`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web-error-oracles/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/web-error-oracles`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/web-error-oracles/…')`，不要相对 `references/legacy/` 解析。
 
 # Web 错误信息 Oracle（API 逆向 / 认证枚举）
 

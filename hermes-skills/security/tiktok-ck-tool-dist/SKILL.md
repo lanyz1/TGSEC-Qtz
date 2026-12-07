@@ -1,5 +1,6 @@
 ---
 name: tiktok-ck-tool-dist
+aliases: ["抓CK工具怎么打包", "exe里塞个内置浏览器", "云端更新怎么下发", "发版要给谁签名"]
 description: >-
   测绘引擎·用 when 打包/发版 TikFlow 抓CK客户端工具（GUI exe + 内置Chrome + 云端更新下发）。
 owned: true
@@ -26,10 +27,10 @@ pack: survey-skill
 
 | 项 | 路径 |
 |---|---|
-| GUI 源码 | `C:\Users\Administrator\Desktop\ttck\tk_ck_gui.py`（主推，内置代理+更新） |
-| bat 版源码（旧） | `C:\Users\Administrator\Desktop\ttck\抓tk_ck.py` |
+| GUI 源码 | `C:\Users\<USER>\Desktop\ttck\tk_ck_gui.py`（主推，内置代理+更新） |
+| bat 版源码（旧） | `C:\Users\<USER>\Desktop\ttck\抓tk_ck.py` |
 | 打包 venv | `%LOCALAPPDATA%\Temp\pybuild`（pyinstaller + websocket-client） |
-| 交付目录 | `C:\Users\Administrator\Desktop\TikFlow-CK抓取工具\`（exe + chrome/ + 使用说明.txt） |
+| 交付目录 | `C:\Users\<USER>\Desktop\TikFlow-CK抓取工具\`（exe + chrome/ + 使用说明.txt） |
 | 全量 zip | 桌面 `TikFlow-CK抓取工具.zip`（~205MB 含 Chrome） |
 | 老客户更新包 | 桌面 `TikFlow-CK更新包.zip`（~12MB：新exe + 更新.bat + 更新说明.txt） |
 

@@ -1,5 +1,6 @@
 ---
 name: mobile-api-signing-proxy
+aliases: ["app签名怎么中转改包", "请求带sign改不了包", "密钥不知道签名怎么过"]
 description: Use when an app signs API requests and key is unknown.
 ---
 

@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-schema-enumeration/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-schema-enumeration
 description: "Enumerate hidden tables, fields, and endpoints via API error hints. Agnostic across PostgREST, Zod, FastAPI, GraphQL, and REST."
@@ -10,7 +8,9 @@ category: redteam
 tags: [schema, enumeration, hunt, redteam]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-schema-enumeration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-schema-enumeration/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hunt-schema-enumeration/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-schema-enumeration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-schema-enumeration/…')`，不要相对 `references/legacy/` 解析。
 
 ## When to Use
 

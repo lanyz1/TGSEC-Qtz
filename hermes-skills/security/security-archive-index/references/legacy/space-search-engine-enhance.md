@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/space-search-engine-enhance/SKILL.md on 2026-10-21 -->
-
 ---
 name: space-search-engine-enhance
+aliases: ["测绘语法怎么写", "批量采集额度不够用", "360测绘怎么翻页"]
 description: "360Quake/FOFA测绘时使用。触发: quake.360, Quake语法, FOFA批采。"
 version: 1.0.0
 license: MIT
 
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/space-search-engine-enhance`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/space-search-engine-enhance/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/space-search-engine-enhance/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/space-search-engine-enhance`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/space-search-engine-enhance/…')`，不要相对 `references/legacy/` 解析。
 
 # 360Quake / FOFA 测绘增强卡
 

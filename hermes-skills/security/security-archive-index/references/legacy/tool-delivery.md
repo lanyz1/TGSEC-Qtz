@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/tool-delivery/SKILL.md on 2026-10-21 -->
-
 ---
 name: tool-delivery
+aliases: ["shell拿到了怎么传fscan", "马上传个frp上去", "目标不出网怎么送工具", "webshell传exe传不上去"]
 description: 向已控目标主机投递工具和文件的方法论。当你已经拿到 shell/webshell/RCE，需要把 fscan、frp、chisel、linpeas、mimikatz 等工具传到目标上执行时使用。…
 metadata:
   tags: "tool-delivery,文件传输,upload,transfer,投递,落地,wget,curl,certutil,scp,base64,内网,后渗透,file-transfer"
   category: "postexploit"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/tool-delivery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tool-delivery/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/tool-delivery/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tool-delivery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tool-delivery/…')`，不要相对 `references/legacy/` 解析。
 
 # 工具投递方法论
 

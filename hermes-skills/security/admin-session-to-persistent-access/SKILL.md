@@ -1,5 +1,6 @@
 ---
 name: admin-session-to-persistent-access
+aliases: ["偷到的后台session怎么保活", "管理员登录态老掉", "session拿到怎么长期用", "把后台会话变成长期权限", "后台cookie过期怎么办"]
 description: Use when a hijacked admin session must become durable.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: re-ios-jb
+aliases: ["手机越狱了怎么调试", "越狱检测怎么绕过去", "tweak怎么分析", "LLDB远程连不上手机"]
 description: >
   iOS 越狱逆向环境：越狱检测识别与绕过、tweak 分析与开发。
   触发词：越狱、jailbreak、tweak、Theos、LLDB 远程

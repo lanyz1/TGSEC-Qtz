@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/72stack-sec/SKILL.md on 2026-10-21 -->
-
 ---
 name: 72stack-sec
+aliases: ["SRC挖洞流程怎么走", "众测从哪一步开始", "WAF绕过payload有现成吗"]
 description: >-
   实战 SRC / 众测 / Bug bounty 漏洞挖掘工作流（已集成测绘引擎约定）。
   包含：5 阶段方法论（scope-gate → intake → recon → enum → hunt → report）、
@@ -14,7 +13,9 @@ argument-hint: "<target-or-program-or-phase>"
 level: 2
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/72stack-sec`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/72stack-sec/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/72stack-sec/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/72stack-sec`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/72stack-sec/…')`，不要相对 `references/legacy/` 解析。
 
 # 72stack-sec · 实战漏洞挖掘工作流（测绘引擎版）
 

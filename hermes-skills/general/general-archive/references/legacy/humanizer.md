@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/creative/humanizer/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/creative/humanizer/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/creative/humanizer/SKILL.md on 2026-10-21 -->
-
 ---
 name: humanizer
+aliases: ["文案太像AI写的", "把文字改得像人说的", "这段话读着太假"]
 description: "Humanize text: strip AI-isms and add real voice."
 version: 2.5.1
 author: Siqi Chen (@blader, https://github.com/blader/humanizer), ported by Hermes Agent
@@ -18,11 +14,16 @@ metadata:
     related_skills: [songwriting-and-ai-music]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/humanizer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/humanizer/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/creative/humanizer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/humanizer/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/creative/humanizer/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/creative/humanizer/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/creative/humanizer/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/humanizer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/humanizer/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/humanizer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/humanizer/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/humanizer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/humanizer/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/humanizer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/humanizer/…')`，不要相对 `references/legacy/` 解析。
 
 # Humanizer: Remove AI Writing Patterns
 

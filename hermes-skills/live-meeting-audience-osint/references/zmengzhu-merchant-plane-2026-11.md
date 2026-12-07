@@ -8,16 +8,16 @@
 
 - **不需要 appid、不需要 sign、不需要 being-a-merchant**
 - 认证只有 **`Cookie: MZSID=<sid>; login_auth=1`**
-- `sid` 就是 `u.zmengzhu.com/home/user/login` 返回的 `data.sid`
+- `sid` 就是 `u.zmengzhu.com<WORKDIR>/login` 返回的 `data.sid`
 
 用**任意一个已登录的普通用户账号**（本项目有 6,694 个）就能打通 1,365 个接口中的大部分只读面。
 
 ```python
-j = s.post("https://u.zmengzhu.com/home/user/login",
+j = s.post("https://u.zmengzhu.com<WORKDIR>/login",
            data={"phone": ph, "password": pw, "jump": "", "from": 1}).json()
 sid = j["data"]["sid"]
 CK = {"MZSID": sid, "login_auth": "1"}
-r = s.get("https://b.zmengzhu.com/home/user/getUserInfo", cookies=CK, ...)
+r = s.get("https://b.zmengzhu.com<WORKDIR>/getUserInfo", cookies=CK, ...)
 ```
 
 **踩过的坑**：`Set-Cookie` 下发的是 `MZSID`，不是 `sid`/`tk`。拿 `sid`/`tk` 当 header 或 cookie 名去请求 `b.zmengzhu.com` / `nu.zmengzhu.com` 全部 404 或 401，白跑两轮。**先看登录响应的 `Set-Cookie` 再决定 cookie 名。**
@@ -28,20 +28,20 @@ r = s.get("https://b.zmengzhu.com/home/user/getUserInfo", cookies=CK, ...)
 
 | 接口 | 鉴权 | 返回 |
 |---|---|---|
-| `GET /home/user/getUserInfo` | 登录态 | 本人资料（`signature` 真名、`product_level`、`role_type`） |
-| `GET /home/channel/mylist` | 登录态 | **该账号拥有的频道** `{list:[{id,name,uid,status,live_id}], channel_total}` ← 商家判定器 |
-| `GET /home/channel/getExportViewUserHeaders` | 登录态 | **观众导出 26 字段定义**（见 §2） |
+| `GET <WORKDIR>/getUserInfo` | 登录态 | 本人资料（`signature` 真名、`product_level`、`role_type`） |
+| `GET <WORKDIR>/mylist` | 登录态 | **该账号拥有的频道** `{list:[{id,name,uid,status,live_id}], channel_total}` ← 商家判定器 |
+| `GET <WORKDIR>/getExportViewUserHeaders` | 登录态 | **观众导出 26 字段定义**（见 §2） |
 | `GET /home/dataReport/userManageList?channel_id=<cid>` | **频道归属** | **观众明细行**（uid/phone/invite_people/IP/area/consume） |
-| `GET /home/channel/webinarDataList?channel_id=<cid>` | **频道归属** | 该频道所有活动（webinar）列表 |
-| `GET /home/channel/detail?channel_id=<cid>` | **频道归属** | 频道详情（别人的 → `无权限操作`） |
-| `POST /home/channel/update` | **频道归属** | 改频道（别人的 → `403 permission denied`） |
-| `GET /home/channel/getConfig?channel_id=<cid>` | **无校验** | 频道开关配置（id/is_show_total/…） |
-| `GET /home/channel/shareurl?channel_id=<cid>` | **无校验** | 分享短链，URL 里带 `i=<分享人 uid>` |
-| `GET /home/channel/getRefData` / `buildInfo` / `notices` | 无校验 | 静态字典/公告（无 PII） |
-| `GET /home/reports/list` | 登录态 | 本人报表列表 + **公开 CDN 下载地址** |
-| `GET /home/user/search?keyword=<手机号>` | **商家角色** | `403 当前账号无权查询用户`（普通账号+有频道的账号都不行） |
-| `POST /home/channel/create` / `batchAddChannel` | 付费版 | `999 非流量版本用户请联系运营小掌柜创建` |
-| `POST /home/subaccount/create` | 频道归属 | 需「关联直播间id」，参数名未破 |
+| `GET <WORKDIR>/webinarDataList?channel_id=<cid>` | **频道归属** | 该频道所有活动（webinar）列表 |
+| `GET <WORKDIR>/detail?channel_id=<cid>` | **频道归属** | 频道详情（别人的 → `无权限操作`） |
+| `POST <WORKDIR>/update` | **频道归属** | 改频道（别人的 → `403 permission denied`） |
+| `GET <WORKDIR>/getConfig?channel_id=<cid>` | **无校验** | 频道开关配置（id/is_show_total/…） |
+| `GET <WORKDIR>/shareurl?channel_id=<cid>` | **无校验** | 分享短链，URL 里带 `i=<分享人 uid>` |
+| `GET <WORKDIR>/getRefData` / `buildInfo` / `notices` | 无校验 | 静态字典/公告（无 PII） |
+| `GET <WORKDIR>/list` | 登录态 | 本人报表列表 + **公开 CDN 下载地址** |
+| `GET <WORKDIR>/search?keyword=<手机号>` | **商家角色** | `403 当前账号无权查询用户`（普通账号+有频道的账号都不行） |
+| `POST <WORKDIR>/create` / `batchAddChannel` | 付费版 | `999 非流量版本用户请联系运营小掌柜创建` |
+| `POST <WORKDIR>/create` | 频道归属 | 需「关联直播间id」，参数名未破 |
 
 **归属校验是硬的**：`channel_id` 只能填自己 `mylist` 里有的频道；填别人的恒 `无权限操作` / `403 permission denied`。参数别名（`channelId`/`cid`/`c_id`/`channel`/`id`）和双参数（自己的+目标的）都不绕。
 
@@ -85,17 +85,17 @@ sign_time 签到时间 / sign_content 签到内容 / medal_num 集章数量 / cl
 
 ## 4. 报表平面：导出任务 + 公开 CDN
 
-`GET /home/reports/list?page=1&limit=50` 返回 `{total, list:[{id,type,title,size,status,created_at,file_path}]}`。
+`GET <WORKDIR>/list?page=1&limit=50` 返回 `{total, list:[{id,type,title,size,status,created_at,file_path}]}`。
 
 - **`file_path` 指向 `https://reports.zmengzhu.com/business/<uid>/<MM>/<hash>/<文件名>`，该 CDN 完全不校验登录态** —— 不带 cookie 直接 GET 就 200 拿到文件。
-- 导出任务端点：`/home/clock/createExportTask`、`/home/salesman/listexport`、`/home/pickup/exportlist` 都返回「导出任务已创建」，任务随后出现在 `reports/list`。
+- 导出任务端点：`<WORKDIR>/createExportTask`、`<WORKDIR>/listexport`、`<WORKDIR>/exportlist` 都返回「导出任务已创建」，任务随后出现在 `reports/list`。
 - **但对不属于自己的频道，任务能建成、报表能生成、内容只有表头** —— 归属校验在查询层，不在任务层。所以「任务创建成功」≠「拿到数据」，必须打开文件看行数。
-- 已测导出端点 20 个可调用，含 `/home/channel/exportViewUserList`、`/home/channel/exportRecordViewUserList`、`/home/dataReport/userExport`、`/home/Dealer/exportLists`、`/home/salesmanmember/export`、`/home/portrait/exportData`、`/home/webinar/exportInviteUserList`。
+- 已测导出端点 20 个可调用，含 `<WORKDIR>/exportViewUserList`、`<WORKDIR>/exportRecordViewUserList`、`/home/dataReport/userExport`、`/home/Dealer/exportLists`、`<WORKDIR>/export`、`<WORKDIR>/exportData`、`<WORKDIR>/exportInviteUserList`。
 
 ## 5. 找「哪些账号是商家」—— 6,692 里 5 个
 
 ```python
-# 逐账号：登录 -> /home/channel/mylist -> channel_total > 0 ?
+# 逐账号：登录 -> <WORKDIR>/mylist -> channel_total > 0 ?
 ```
 
 实测 6,694 个撞开的观众账号里 **只有 5 个拥有频道（0.07%）**，其中 1 个有 2 个频道。绝大部分观众的 `role_type=0 / product_level=0`。
@@ -144,10 +144,10 @@ adminInfo:   {"uid":"<同一8位uid>","phone":"132****9051","username":"李远�
 | `nu.zmengzhu.com/home/*` | 全部 404（不是业务 API 域） |
 | `admin.zmengzhu.com/home/*` | 404 |
 | `modifyInfo` 传 `role_type`/`product_level`/`is_admin` | 回 200 ok 但**字段不落地**，复查仍是原值 |
-| `/home/user/getUserInfo?uid=` | 恒回本人（IDOR 不通） |
-| `u.zmengzhu.com/home/ajax/userinfo?uid=` | 恒回本人 |
-| `/home/channel/update` 改别人频道 uid | `403 permission denied` |
-| `/home/subaccount/create` 指定别人频道 | 卡在「关联直播间id」参数名 |
+| `<WORKDIR>/getUserInfo?uid=` | 恒回本人（IDOR 不通） |
+| `u.zmengzhu.com<WORKDIR>/userinfo?uid=` | 恒回本人 |
+| `<WORKDIR>/update` 改别人频道 uid | `403 permission denied` |
+| `<WORKDIR>/create` 指定别人频道 | 卡在「关联直播间id」参数名 |
 | `exportViewUserList?channel_id=&webinar_id=` | `活动ID不能为空`（参数名未破，且归属仍卡） |
 | 商家 SPA `b.zmengzhu.com/#/...` | 普通/个人商家账号被 302 去官网，UI 进不去；**但 API 能直接用** |
 | 公开播放器 `/p-b/*`、`/wap/*` 观众列表 | 只有 quickcomment/chattop/抽奖，**无观众名单接口** |

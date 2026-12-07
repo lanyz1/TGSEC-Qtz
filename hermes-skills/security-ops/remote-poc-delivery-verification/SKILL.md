@@ -1,5 +1,6 @@
 ---
 name: remote-poc-delivery-verification
+aliases: ["裸socket打https打不通", "怎么确认对面收到包", "包发出去对面没反应", "只有443端口的站怎么打"]
 description: Use when a raw-socket PoC must hit a TLS-only vhost.
 ---
 

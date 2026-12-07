@@ -1,5 +1,6 @@
 ---
 name: php-yii-audit
+aliases: ["yii这套代码怎么审", "访问控制没配全吧", "代码里的过滤规则在哪"]
 description: Yii 框架特效安全审计工具。针对 Yii（通常指 Yii2）访问控制（AccessControl/RBAC）、CSRF、输入过滤规则、输出编码策略、URL/重定向安全等进行白盒静态审计，并映射到通用漏洞类型体系（AUTH/CSRF/XSS/CFG/LOGIC 等）。
 ---
 

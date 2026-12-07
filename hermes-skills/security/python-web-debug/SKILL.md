@@ -1,5 +1,6 @@
 ---
 name: python-web-debug
+aliases: ["报错页面能敲命令吗", "框架黄页把配置全露了", "调试模式是不是能直接执行", "werkzeug那个交互终端", "开着调试页面能弹终端"]
 description: Python Web 框架 Debug 模式利用。当目标是 Flask/Django/FastAPI/Tornado 应用且开启了 Debug 模式时使用。当看到 Werkzeug Debugger 页面（交互式 Python console）、Django 黄色调试页面（Settings/Traceback）、FastAPI 自动文档(/docs…
 metadata:
   tags: "python,flask,django,fastapi,werkzeug,debug,console,PIN,debugger,RCE,信息泄露,调试模式"

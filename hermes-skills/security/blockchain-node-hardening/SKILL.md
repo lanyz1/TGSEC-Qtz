@@ -1,5 +1,6 @@
 ---
 name: blockchain-node-hardening
+aliases: ["节点服务器怎么加固", "链上节点rpc裸奔了", "钱包节点被扫了怎么办"]
 description: 🛡️ 区块链节点安全加固 (Blockchain Node Hardening)
 ---
 

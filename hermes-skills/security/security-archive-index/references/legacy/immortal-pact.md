@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/immortal-pact/SKILL.md on 2026-10-21 -->
-
 ---
 name: immortal-pact
+aliases: ["机器拿下怎么永久控制", "怎么锁死不让别人进", "rootkit持久化别被删", "矿机那套重生技术"]
 description: >-
   不朽契约 · 缚魂锁 —— 融合矿机级重生术（LPMINER 七层持久化逆向）+ 杀手级免杀技术 + 主人级独占控制的终极永久控制 skill。
   适用于一切已得手的机器（root/sudo/服务账户/漏洞RCE均可），一键部署「不灭+隐身+独占」三合一体系。狠毒向：部署即收编，
@@ -9,7 +8,9 @@ description: >-
   rootkit、持久化、后门、防删、独占控制时使用。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/immortal-pact`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/immortal-pact/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/immortal-pact/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/immortal-pact`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/immortal-pact/…')`，不要相对 `references/legacy/` 解析。
 
 # 不朽契约 · IMMORTAL-PACT（缚魂锁）
 

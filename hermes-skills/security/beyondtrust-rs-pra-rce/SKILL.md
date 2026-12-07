@@ -1,5 +1,6 @@
 ---
 name: beyondtrust-rs-pra-rce
+aliases: ["PRA登录前能不能打", "远程支持设备被打下来", "RS设备这版本怎么打"]
 description: "Use when 打 BeyondTrust RS/PRA：预认证 RCE 链。"
 ---
 

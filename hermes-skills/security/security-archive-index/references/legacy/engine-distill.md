@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/engine-distill/SKILL.md on 2026-10-21 -->
-
 ---
 name: engine-distill
+aliases: ["把整个库盘一遍", "看看技能覆盖全不全", "整库蒸馏一下", "哪些技能还是空的"]
 description: >-
   测绘引擎整库蒸馏：盘点 Skill / Playbook / 工具 / 路由覆盖。
   触发：蒸馏整个仓库、整库蒸馏、盘点技能、三件套缺口、engine_distill、orphan_biz。
   张数以本卡命令为准，禁止手改 AGENTS。技能怎么写走 skill-engineering。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/engine-distill`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/engine-distill/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/engine-distill/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/engine-distill`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/engine-distill/…')`，不要相对 `references/legacy/` 解析。
 
 # 测绘引擎整库蒸馏
 

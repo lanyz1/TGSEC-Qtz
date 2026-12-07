@@ -11,13 +11,13 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/nosql-injection/SKILL.md`
+- `<DSH_HOME>/skills/security/nosql-injection/SKILL.md`
 
 ## 汇总内容
 
 ### nosql-injection
 
-来源：`/root/.hermes/skills/security/nosql-injection/SKILL.md`
+来源：`<DSH_HOME>/skills/security/nosql-injection/SKILL.md`
 
 # NoSQL 注入完整手法
 

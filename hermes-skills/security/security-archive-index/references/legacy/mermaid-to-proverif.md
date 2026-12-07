@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/mermaid-to-proverif/SKILL.md on 2026-10-21 -->
-
 ---
 name: mermaid-to-proverif
+aliases: ["时序图转proverif", "协议图怎么验证", "mermaid图能转形式化吗", "协议安全性怎么形式验证"]
 description: >-
  测绘引擎·Translates Mermaid sequenceDiagrams describing cryptographic protocols into
  ProVerif formal verification models (.pv files). Use when generating a ProVerif model,
@@ -12,7 +11,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/mermaid-to-proverif`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/mermaid-to-proverif/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/mermaid-to-proverif/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/mermaid-to-proverif`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/mermaid-to-proverif/…')`，不要相对 `references/legacy/` 解析。
 
 # mermaid-to-proverif（测绘引擎）
 

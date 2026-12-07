@@ -1,5 +1,6 @@
 ---
 name: hackerone
+aliases: ["赏金项目范围在哪看", "这项目哪些资产能打", "别打到范围外的资产", "项目规则先读一遍"]
 description: HackerOne 赏金项目 scope-guard 流程 — 读取 program scope，强制 scope 与 program rules，再逐个把 in-scope asset 交给 pentest-flow
 requires_target: false
 ---

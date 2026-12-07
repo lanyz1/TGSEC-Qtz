@@ -1,5 +1,6 @@
 ---
 name: re-arm
+aliases: ["单片机固件怎么逆向", "stm32固件从哪看起", "Thumb和arm指令混着", "裸机固件先找向量表"]
 description: >
   ARM 架构逆向（非 Android）：Cortex-M/A 向量表、Thumb/ARM 切换、AAPCS 调用约定、位置相关代码重定位、MMIO 外设寄存器交叉。
   触发词：ARM、arm32、Cortex-M、Cortex-A、Thumb、AAPCS、嵌入式逆向、裸机固件、stm32、向量表。

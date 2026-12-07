@@ -6,7 +6,7 @@
 
 - **上传后 ls 大小不符 = 假警报**:本地 t95306_v6_merger.py 23,738B,主服显示 26,623B——一度怀疑覆盖失败,写 ssh_check_merger.py 验证。真相:CRLF/编码差异导致字节数不同,**内容正确**。
 - **真验证方法**:`py_compile` + grep 关键函数计数(`merge_8515_snap`/`check_gaps` 出现 2 次 = 定义+调用)即确认生效。**永远不要以文件大小判断上传结果**。
-- **密码认证失败 → 私钥**:ssh_check_merger.py 首版用 password=口令 认证失败(Authentication failed),改 `paramiko.Ed25519Key.from_private_key_file(r"C:\Users\Administrator\.ssh\v6_master_key")` 成功——主服只认私钥。
+- **密码认证失败 → 私钥**:ssh_check_merger.py 首版用 password=口令 认证失败(Authentication failed),改 `paramiko.Ed25519Key.from_private_key_file(r"C:\Users\<USER>\.ssh\v6_master_key")` 成功——主服只认私钥。
 - **sftp 读返回 bytes**:`s.open(p, "r").read()` 是 bytes,直接字符串 replace 报类型错误 → `.decode("utf-8", "replace")`。
 
 ## CRLF 匹配坑(patch 远程文件)

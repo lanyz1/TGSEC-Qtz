@@ -1,5 +1,6 @@
 ---
 name: scope-discipline-gate
+aliases: ["这目标在不在授权里", "授权书措辞怎么写的", "新增目标先看范围", "收编外卡前先对授权"]
 description: "Use when 收编外部卡或新增卡前扫授权范围措辞。三档判读+硬线。"
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: c-library-0day-pipeline
+aliases: ["C库怎么白盒挖洞", "静态扫完怎么人工过", "开源C库挖洞从哪下手", "挖C库0day的步骤"]
 description: "Use when 白盒挖 C 库 0day：静态筛查→人工三段→动态。"
 ---
 

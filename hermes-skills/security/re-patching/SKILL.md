@@ -1,5 +1,6 @@
 ---
 name: re-patching
+aliases: ["想把跳转改成nop", "爆破掉注册验证", "二进制打个补丁试试", "改个字节绕过校验"]
 description: 补丁制作：字节级 patch、指令重写。触发词：打补丁、patch、修改跳转、绕过验证、crack
 capabilities: [binary-patching]
 ---

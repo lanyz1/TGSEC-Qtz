@@ -1,5 +1,6 @@
 ---
 name: ml-webapp-write-to-rce
+aliases: ["Gradio上传能执行吗", "ML应用文件写入变RCE", "自定义节点能写文件吗"]
 description: Use when 打 ComfyUI/Gradio 等 ML Web 应用文件写→RCE.
 ---
 
@@ -48,7 +49,7 @@ curl -s 'http://T:8188/api/userdata/prestartup_scripts/zz.py'      # 回读验�
 ```
 
 - `dir` 被规整在 `user/default/` 之内。**注意它不报错,而是返回 200 后把整个绝对路径当字面子目录**——
-  即 `?dir=/home/jussi/.ssh` 会创建 `user/default//home/jussi/.ssh/` 并写进去,真正的 `.ssh` 一个字节没动。
+  即 `?dir=<WORKDIR>/.ssh` 会创建 `user/default/<WORKDIR>/.ssh/` 并写进去,真正的 `.ssh` 一个字节没动。
   判据:写完用**同一个字面 `dir` 路径**回读能读到,再用原生路径读为空 —— 两边一对照才知道没穿越。
   **只看 200 会得出「authorized_keys 已写入」的假结论**(本会话踩过)。
 - **但 `prestartup_scripts` 本身就是用户目录下的合法子目录,而 ComfyUI 启动时会执行其中所有 `.py`。**

@@ -1,5 +1,6 @@
 ---
 name: dogfood
+aliases: ["自己先点一遍找bug", "随便点点看有没有问题", "页面瞎点找报错", "测一轮把bug记下来"]
 description: "Exploratory QA of web apps: find bugs, evidence, reports."
 version: 1.0.0
 author: Teknium (teknium1), Hermes Agent

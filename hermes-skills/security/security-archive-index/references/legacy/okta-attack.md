@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/okta-attack/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/okta-attack/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/okta-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: okta-attack
+aliases: ["okta后台怎么摸进去", "能不能枚举出用户名", "mfa推送轰炸能过吗", "okta钓鱼页面怎么仿", "密码喷洒会不会锁号"]
 description: Okta-as-IdP red-team attack chain — tenant discovery, user enumeration (multiple vectors), authentication flow analysis (factors enumeration, push-notification fatigue, SMS bypass), password spray with lockout discipline, Okta-specific phishing primitives (kits, FastPass abuse, OIDC redirect_uri tampering), MFA enumeration, post-compromise admin API surface. Many enterprise orgs use Okta instead of (or alongside) Entra ID. Distinct endpoints, distinct rate-limiting, distinct factor flows. Use when recon shows `<tenant>.okta.com`, `<tenant>.okta-emea.com`, `<tenant>.oktapreview.com`, or autodiscover-style records pointing at Okta IdP.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -13,11 +9,16 @@ category: redteam
 tags: [okta, sso, attack, redteam]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/okta-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/okta-attack/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/okta-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/okta-attack/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/okta-attack/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/okta-attack/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/okta-attack/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/okta-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/okta-attack/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/okta-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/okta-attack/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/okta-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/okta-attack/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/okta-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/okta-attack/…')`，不要相对 `references/legacy/` 解析。
 
 ## When to use this skill
 

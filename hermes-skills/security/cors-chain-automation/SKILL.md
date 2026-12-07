@@ -1,5 +1,6 @@
 ---
 name: cors-chain-automation
+aliases: ["一批接口统一过跨域", "跨域批量筛可疑的", "先脚本筛再用浏览器验"]
 description: Use when a bounded list of authorized API endpoints needs consistent CORS triage before browser validation.
 version: 1.1.0
 revision_date: 2026-07-25

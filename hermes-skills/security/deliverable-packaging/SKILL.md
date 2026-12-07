@@ -1,5 +1,6 @@
 ---
 name: deliverable-packaging
+aliases: ["大文件怎么发群里", "dump太大怎么传", "报告打包发给客户", "几个G的包怎么给"]
 description: "Use when delivering big files or dumps to a chat."
 version: 0.1.0
 tags: [delivery, telegram, large-files, packaging, report, 分卷, 大文件投递, 投递, 战利品交付, tg, TG投递, 投递到tg, 分卷压缩, 大文件分卷, 发文件, 交付文件]

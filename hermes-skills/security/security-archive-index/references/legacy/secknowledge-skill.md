@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/secknowledge-skill/SKILL.md on 2026-10-21 -->
-
 ---
 name: secknowledge-skill
+aliases: ["实战渗透测试知识库", "乌云案例在哪查", "AI大模型怎么测", "挖洞案例库在哪"]
 description: >-
   测绘引擎·Web+AI 安全测试知识库。融合 WooYun 88,636 案例 + 先知 L1-L4 方法论 + GAARM 173 风险 + OWASP Top 10 (LL
   M/ASI/WSTG)。 TRIGGER when 任务是实战安全测试：渗透测试、漏洞挖掘/利用、红队攻防、安全审计 (SAST/DAST)、 CTF、AI/LLM 安全测试 
@@ -11,7 +10,9 @@ description: >-
   分析）→ deepaudit-code-audit - 仅引用 CVE 编号查文档…
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/secknowledge-skill`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/secknowledge-skill/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/secknowledge-skill/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/secknowledge-skill`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/secknowledge-skill/…')`，不要相对 `references/legacy/` 解析。
 
 # secknowledge-skill（测绘引擎）
 

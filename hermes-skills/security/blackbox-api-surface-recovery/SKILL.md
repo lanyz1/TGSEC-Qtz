@@ -1,5 +1,6 @@
 ---
 name: blackbox-api-surface-recovery
+aliases: ["没有文档怎么找隐藏接口", "只给一个json接口怎么扩", "返回里冒出没见过的字段"]
 description: "Use when a black-box JSON API hides endpoints or fields."
 version: 1.0.0
 tags: [pentest, api, fuzzing, parameter-discovery, error-oracle, middleware]

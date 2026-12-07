@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/quake/SKILL.md on 2026-10-21 -->
-
 ---
 name: quake
+aliases: ["360测绘搜资产怎么导", "测绘平台接口怎么调", "结果怎么批量导出", "查ip的指纹准不准"]
 description: 360Quake 网络空间测绘 — Chrome MCP 导航/JS fetch API/数据导出/精度分级
 metadata:
  type: skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/quake`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/quake/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/quake/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/quake`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/quake/…')`，不要相对 `references/legacy/` 解析。
 
 # quake — 360Quake 资产测绘 Skill
 

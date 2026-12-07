@@ -1,6 +1,6 @@
 # Qavlixor 卖家端 · 项目速查
 
-跨境电商卖家后台原型(类 Shopify / TikTok Shop 卖家中心)。金额单位统一 USDT。原型文件在 `C:\Users\Administrator\Desktop\`。
+跨境电商卖家后台原型(类 Shopify / TikTok Shop 卖家中心)。金额单位统一 USDT。原型文件在 `C:\Users\<USER>\Desktop\`。
 
 ## 已锁定的设计系统(用户确认,勿改)
 

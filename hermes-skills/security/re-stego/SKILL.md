@@ -1,5 +1,6 @@
 ---
 name: re-stego
+aliases: ["图片里是不是藏东西了", "文件尾部多出来的东西", "LSB隐写怎么提取", "音频里能藏数据吗"]
 type: atomic
 description: >
   隐写术检测与提取：文件尾附加、图片 LSB、音频与其他载体、提取验证。

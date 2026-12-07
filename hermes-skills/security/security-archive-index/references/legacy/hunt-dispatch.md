@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-dispatch/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-dispatch
 description: Skill-set loader for /hunt orchestrator. Fingerprints the target, picks the right platform attack skills, and loads the Red Team or WAPT skill set. Use when /hunt has just received a mode answer (redteam or wapt + blackbox|greybox) and needs to load the appropriate skills and print the taxonomy. Not for direct user invocation.
@@ -7,7 +5,9 @@ sources: community
 report_count: 0
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-dispatch`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-dispatch/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hunt-dispatch/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-dispatch`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-dispatch/…')`，不要相对 `references/legacy/` 解析。
 
 # hunt-dispatch
 

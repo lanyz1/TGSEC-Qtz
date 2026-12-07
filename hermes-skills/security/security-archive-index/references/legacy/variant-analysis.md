@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/variant-analysis/SKILL.md on 2026-10-21 -->
-
 ---
 name: variant-analysis
+aliases: ["这个洞别处还有没有", "同一个写法还有几处", "满代码库找同款漏洞", "这文件有洞别处呢", "文件里发现的这个bug"]
 description: >-
  测绘引擎·Hunts for the other instances of a bug already found — the variants of one root
  cause across a codebase. Use immediately after a vulnerability, logic bug, or bad
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/variant-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/variant-analysis/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/variant-analysis/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/variant-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/variant-analysis/…')`，不要相对 `references/legacy/` 解析。
 
 # variant-analysis（测绘引擎）
 

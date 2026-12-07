@@ -1,5 +1,6 @@
 ---
 name: ghost-bits-cast-attack
+aliases: ["Javachar转byte掉高位", "Unicode高八位被截断绕WAF", "Tomcat文件名截断绕过"]
 description: >-
   Ghost Bits / Cast Attack — Java char→byte 缩窄 WAF 绕过全链（Black Hat Asia 2026）：
   Java `char` 16-bit 静默缩窄为 8-bit byte，高 8 位（Ghost Bits）丢失后

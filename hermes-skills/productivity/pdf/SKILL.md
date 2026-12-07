@@ -1,5 +1,6 @@
 ---
 name: pdf
+aliases: ["pdf里能藏东西吗", "几个pdf合并一下", "pdf表单怎么填", "扫描件提取文字"]
 description: "PDF files: create, read, merge, fill, OCR, edit text."
 version: 1.1.0
 author: Nous Research

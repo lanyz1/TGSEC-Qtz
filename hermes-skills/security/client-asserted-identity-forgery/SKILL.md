@@ -1,5 +1,6 @@
 ---
 name: client-asserted-identity-forgery
+aliases: ["登录带一坨密文改改看", "客户端传的身份能伪造吗", "改blob冒充别人登录", "身份字段自己造一个"]
 description: "Use when login takes an opaque client blob; forge the id."
 version: 1.0.0
 tags: [pentest, auth, token-forgery, base64, session, ato, mobile-api]

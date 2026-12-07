@@ -1,5 +1,6 @@
 ---
 name: doris-unauth
+aliases: ["doris9030空口令能连不", "8030直接翻库", "doris没密码就进去了", "OLAP库把数据拉走"]
 description: >-
  Apache Doris 三板斧：9030 MySQL 协议 root 空口令直连、8030 HTTP API 未授权翻库、
  SQL 注入顺藤摸瓜，有写权限再 SELECT INTO OUTFILE 甩马。

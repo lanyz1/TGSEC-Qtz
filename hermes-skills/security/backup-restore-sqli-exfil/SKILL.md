@@ -1,5 +1,6 @@
 ---
 name: backup-restore-sqli-exfil
+aliases: ["后台备份功能能不能注", "导出功能传参有注入吗", "备份还原点能不能拿来打", "PHP后台导出点打注入"]
 description: Use when a PHP admin panel has backup/restore or export.
 ---
 

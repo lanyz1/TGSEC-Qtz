@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/note-taking/obsidian/SKILL.md on 2026-10-21 -->
-
 ---
 name: obsidian
+aliases: ["笔记库存在哪", "帮我搜一下笔记内容", "批量改笔记标题", "往库里加一条记录"]
 description: Read, search, create, and edit notes in the Obsidian vault.
 version: 1.0.0
 author: Teknium (teknium1), Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: []
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/note-taking/obsidian`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/note-taking/obsidian/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/note-taking/obsidian/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/note-taking/obsidian`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/note-taking/obsidian/…')`，不要相对 `references/legacy/` 解析。
 
 # Obsidian Vault
 

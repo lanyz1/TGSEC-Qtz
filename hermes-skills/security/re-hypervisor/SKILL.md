@@ -1,5 +1,6 @@
 ---
 name: re-hypervisor
+aliases: ["想查有没有虚拟机", "Xen这套怎么分析", "hypervisor藏哪了"]
 description: >
   虚拟化逆向：VT-x/SVM、hypervisor 检测、VMCS/EPT 分析，
   以及 Xen / QNX Hypervisor / Jailhouse / ACRN / Bao / Hyper-V·VMBus / XtratuM / LynxSecure / Quest-V 的分区与 vdev 语义。

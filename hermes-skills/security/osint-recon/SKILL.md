@@ -1,5 +1,6 @@
 ---
 name: osint-recon
+aliases: ["crt.sh查子域名", "whois反查同一个人", "开源情报先摸一遍"]
 description: >-
   测绘引擎四维侦察：服务器 / 网站 / 域名 /（条件）人员。
   用户提到 OSINT、开源情报、四维信息收集、WHOIS、crt.sh、旁站、作者追踪、

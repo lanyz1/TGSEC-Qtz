@@ -1,5 +1,6 @@
 ---
 name: black-market-platform-triage
+aliases: ["这站是不是搞黑产的", "黑产打包平台怎么拖客户包", "这个app是不是博彩马甲"]
 description: "Use when 判定某站/App 是否黑产，或从黑产打包平台横向取全部客户包。"
 version: 0.1.0
 tags: [blackmarket, triage, scam-platform, app-factory, packaging-platform, uniapp, flutter, ponzi, 资金盘, 定性]

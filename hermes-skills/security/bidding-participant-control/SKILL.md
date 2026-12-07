@@ -1,5 +1,6 @@
 ---
 name: bidding-participant-control
+aliases: ["竞价室里把对手踢出去", "参标方怎么临时管控", "封了对手账号怎么恢复", "审核驳回让对手参不了标"]
 description: "按业务杠杆阻断对手参标:可逆性分级+恢复流程。触发:竞价室,参标方管控,审核驳回。"
 version: 1.0.0
 license: MIT

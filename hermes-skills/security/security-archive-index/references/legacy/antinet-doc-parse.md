@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/antinet-doc-parse/SKILL.md on 2026-10-21 -->
-
 ---
 name: antinet-doc-parse
+aliases: ["把文档解析成结构化", "解析ppt提正文", "word文档拆成段落"]
 description: >-
  测绘引擎·将 PDF/PPT/Excel/Word 等多格式文档解析为结构化 Markdown，并输出元数据与解析置信度，作为 RAG 与四色卡片的数据底座。
 owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/antinet-doc-parse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/antinet-doc-parse/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/antinet-doc-parse/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/antinet-doc-parse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/antinet-doc-parse/…')`，不要相对 `references/legacy/` 解析。
 
 # antinet-doc-parse（测绘引擎）
 

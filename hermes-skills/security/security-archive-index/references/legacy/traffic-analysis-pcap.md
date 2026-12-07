@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/traffic-analysis-pcap/SKILL.md on 2026-10-21 -->
-
 ---
 name: traffic-analysis-pcap
+aliases: ["抓的包怎么分析", "wireshark过滤不会写", "pcap里把文件捞出来", "加密流量能解开吗", "隐蔽信道怎么看出来"]
 description: >-
   测绘引擎·Traffic analysis and PCAP forensics playbook. Use when analyzing network captures i
   ncluding Wireshark filters, protocol analysis (HTTP/DNS/FTP/SMTP/USB/WiFi), data extract
@@ -9,7 +8,9 @@ description: >-
   ysis.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/traffic-analysis-pcap`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/traffic-analysis-pcap/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/traffic-analysis-pcap/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/traffic-analysis-pcap`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/traffic-analysis-pcap/…')`，不要相对 `references/legacy/` 解析。
 
 # traffic-analysis-pcap（测绘引擎）
 

@@ -1,5 +1,6 @@
 ---
 name: register-bypass-idor
+aliases: ["注册完能越权拖库吗", "注册不验证手机号", "登进去拿别人订单", "内部视角批量拉数据"]
 description: "注册绕过IDOR数据提取: 平台注册无验证时→注册账号→内部视角IDOR批量拖库。"
 version: 1.0.0
 license: MIT

@@ -1,5 +1,6 @@
 ---
 name: genotoxic
+aliases: ["变异测试跑完一堆存活的", "看哪些变异体没被杀掉", "哪块代码压根没测试覆盖", "拿存活变异体挑误报"]
 description: >-
  测绘引擎·Graph-informed mutation testing triage. Parses codebases with Trailmark, runs
  mutation testing and necessist, then uses survived mutants, unnecessary test statements,

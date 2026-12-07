@@ -1,5 +1,6 @@
 ---
 name: pfsense-virtualbox-leftovers
+aliases: ["pfsense面板还有残留", "虚拟机里残留能打通吗", "那39条插值怎么打", "SAS1068那条路还能走"]
 description: "Use when 打 pfSense CE/Plus MIM 或 VirtualBox 7.2.20：39 条插值、九条 MIM 残留、SAS1068 guest→host 覆盖。"
 ---
 

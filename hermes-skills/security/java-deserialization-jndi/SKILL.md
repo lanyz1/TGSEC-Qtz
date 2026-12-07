@@ -1,5 +1,6 @@
 ---
 name: java-deserialization-jndi
+aliases: ["JNDI注入点在哪", "rmi和ldap回连不上", "gadget链怎么拼出来", "反序列化入口找不到"]
 description: "Use when 构造 Java 反序列化/JNDI 注入 RCE gadget 链。"
 version: 1.0.0
 tags: [java, deserialization, jndi, gadget, commons-collections, snakeyaml, fastjson, templatesimpl, ruoyi]

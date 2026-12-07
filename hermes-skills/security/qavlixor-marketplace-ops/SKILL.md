@@ -1,5 +1,6 @@
 ---
 name: qavlixor-marketplace-ops
+aliases: ["接手这个商城先看啥", "交接文档在哪", "这摊子怎么接过来", "刚来接手要读哪份文档"]
 description: >-
   测绘引擎·Use when taking over Qavlixor marketplace; read HANDOFF doc.
 owned: true

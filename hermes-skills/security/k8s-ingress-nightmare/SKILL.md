@@ -1,5 +1,6 @@
 ---
 name: k8s-ingress-nightmare
+aliases: ["入口控制器能直接RCE", "webhook8443能不能打", "不用认证就能打admission", "k8s入口那套有洞没"]
 description: IngressNightmare (CVE-2025-1974) — Kubernetes Ingress-NGINX Admission Controller 未授权 RCE。当目标 K8s 集群使用 ingress-nginx、发现 443/8443 端口的 admission webhook、或通过 Pod 网络可达 admission…
 metadata:
   tags: "k8s,kubernetes,ingress-nginx,cve-2025-1974,ingressnightmare,rce,admission,webhook,云原生"

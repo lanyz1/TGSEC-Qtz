@@ -1,5 +1,6 @@
 ---
 name: masked-pii-secondary-plane-harvest
+aliases: ["列表手机打码去台账捞", "换个接口拿完整手机", "台账接口没脱敏", "侧面接口吐完整数据"]
 description: "Use when list APIs mask phones: harvest ledger endpoints."
 version: 1.0.0
 tags: [masked-pii, secondary-endpoint, member-platform, victim-ledger, rate-limit-bucket, ato]

@@ -1,5 +1,6 @@
 ---
 name: skill-creator
+aliases: ["怎么新建一张卡", "技能性能怎么测", "写个新技能从哪下手"]
 description: >-
  测绘引擎·Create new skills, modify and improve existing skills, and measure skill
  performance. Use when users want to create a skill from scratch, edit, or optimize an

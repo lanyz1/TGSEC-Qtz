@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/mlops/llama-cpp/SKILL.md on 2026-10-21 -->
-
 ---
 name: llama-cpp
+aliases: ["本地CPU跑大模型", "GGUF模型去哪下", "自己机器离线跑模型", "量化模型怎么加载"]
 description: llama.cpp local GGUF inference + HF Hub model discovery.
 version: 2.1.2
 author: Orchestra Research
@@ -13,7 +12,9 @@ metadata:
     tags: [llama.cpp, GGUF, Quantization, Hugging Face Hub, CPU Inference, Apple Silicon, Edge Deployment, AMD GPUs, Intel GPUs, NVIDIA, URL-first]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/mlops/llama-cpp`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/mlops/llama-cpp/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/mlops/llama-cpp/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/mlops/llama-cpp`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/mlops/llama-cpp/…')`，不要相对 `references/legacy/` 解析。
 
 # llama.cpp + GGUF
 

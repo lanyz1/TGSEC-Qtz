@@ -1,5 +1,6 @@
 ---
 name: identity-federation
+aliases: ["单点登录能不能绕过去", "SAML断言能不能改", "OIDC换个token试试", "Passkey登录怎么打"]
 description: >-
   联邦身份路由卡。触发：SAML、OIDC、OAuth2 SSO、token 混淆、联邦认证、
   Passkey、WebAuthn、FIDO2、TLS 1.3 0-RTT、RFC9700。

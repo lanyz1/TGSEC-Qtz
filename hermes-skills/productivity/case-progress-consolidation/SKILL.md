@@ -1,5 +1,6 @@
 ---
 name: case-progress-consolidation
+aliases: ["整理下挖到哪些漏洞", "接手案卷先补漏", "进度清单捋一遍", "哪些站还没打完"]
 description: Use when 整理渗透进度/已挖漏洞清单或接手案卷补漏对账。
 ---
 

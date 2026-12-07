@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/slicing-code-context/SKILL.md on 2026-10-21 -->
-
 ---
 name: slicing-code-context
 description: >-
@@ -11,7 +9,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/slicing-code-context`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/slicing-code-context/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/slicing-code-context/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/slicing-code-context`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/slicing-code-context/…')`，不要相对 `references/legacy/` 解析。
 
 # slicing-code-context（测绘引擎）
 

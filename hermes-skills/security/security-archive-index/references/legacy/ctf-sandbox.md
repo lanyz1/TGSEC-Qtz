@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/ctf-sandbox/SKILL.md on 2026-10-21 -->
-
 ---
 name: ctf-sandbox
+aliases: ["这题该走哪条路", "AWD比赛怎么打", "多层编码先解哪层"]
 description: >-
   CTF / AWD / 靶场总路由。用户说 CTF、AWD、比赛题、靶场、
   highlight_file、多层编码、crypto_decode 时使用。
@@ -9,7 +8,9 @@ description: >-
   逆向分诊走 reverse-engineering。授权业务站不要用本卡替代专链。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ctf-sandbox`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ctf-sandbox/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/ctf-sandbox/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ctf-sandbox`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ctf-sandbox/…')`，不要相对 `references/legacy/` 解析。
 
 # CTF / 靶场（路由卡）
 

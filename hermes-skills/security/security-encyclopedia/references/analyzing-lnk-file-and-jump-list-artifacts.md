@@ -204,7 +204,7 @@ Processing 47 LNK files...
 
 --- LNK File: Q4_Report.xlsx.lnk ---
   Source:           C:\Evidence\Users\jsmith\Recent\Q4_Report.xlsx.lnk
-  Target Path:      C:\Users\jsmith\Downloads\Q4_Report.xlsm
+  Target Path:      C:\Users\<USER>\Downloads\Q4_Report.xlsm
   Target Created:   2024-01-15 14:33:45 UTC
   Target Modified:  2024-01-15 14:33:45 UTC
   Target Accessed:  2024-01-15 14:35:12 UTC
@@ -240,9 +240,9 @@ Processing 23 AutomaticDestinations files...
 --- Application: Microsoft Excel (AppID: 12dc1ea8e34b5a6) ---
   Entries: 15
   Most Recent:
-    Entry 0:  C:\Users\jsmith\Downloads\Q4_Report.xlsm         (2024-01-15 14:35:12 UTC)
+    Entry 0:  C:\Users\<USER>\Downloads\Q4_Report.xlsm         (2024-01-15 14:35:12 UTC)
     Entry 1:  \\FILESERV01\Finance\Budget_2024.xlsx             (2024-01-14 09:22:30 UTC)
-    Entry 2:  C:\Users\jsmith\Documents\Expenses\Dec2023.xlsx   (2024-01-10 16:45:00 UTC)
+    Entry 2:  C:\Users\<USER>\Documents\Expenses\Dec2023.xlsx   (2024-01-10 16:45:00 UTC)
 
 --- Application: Windows Explorer (AppID: f01b4d95cf55d32a) ---
   Entries: 28

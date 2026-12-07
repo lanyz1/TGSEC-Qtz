@@ -1,5 +1,6 @@
 ---
 name: site-triage-fast
+aliases: ["新目标先摸哪几步", "三分钟把面铺开", "管理后台到底登没登进去", "首轮该看哪些地方"]
 description: "Use when 拿到一个新站点要最快变成可打攻击面：3 分钟固定流水线（DNS/端口/HTTP/TLS/指纹/WAF/路径/登录口/JS）+ 管理面一键确认（六态判定，200≠管理面）。"
 version: 1.1.0
 tags: [recon, triage, fast, attack-surface, fingerprint, decision-tree, one-shot, admin-panel, admin-surface]

@@ -55,7 +55,7 @@ evil-winrm -i TARGET -u USER -p PASSWORD
 evil-winrm -i administrator.htb -u olivia -p ichliebedich
 ```
 
-Produces a prompt: `*Evil-WinRM* PS C:\Users\olivia\Documents>`
+Produces a prompt: `*Evil-WinRM* PS C:\Users\<USER>\Documents>`
 
 Verify WinRM access first with netexec before connecting:
 

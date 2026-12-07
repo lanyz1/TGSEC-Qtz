@@ -1,5 +1,6 @@
 ---
 name: spa-auth-gate-bypass
+aliases: ["登录页卡住进不去", "前端校验能不能绕过", "登进去一片空白", "路由守卫怎么绕过去"]
 description: "Use when an SPA auth gate blocks login."
 version: 1.0.0
 created_by: agent

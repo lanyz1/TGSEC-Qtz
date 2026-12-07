@@ -1,5 +1,6 @@
 ---
 name: wpda-anonymous-data-exfil
+aliases: ["wp数据插件没登录能读表", "appid挨个遍历拖数据", "表单接口绕过鉴权读全库", "wpda匿名克隆整张表"]
 description: >-
   WP Data Access (Premium) 插件匿名数据泄露全链：REST API anonymous authorization →
   app/get IDOR 主键遍历 → app/lov 绕过 defaultWhere → app/copy 匿名克隆 →

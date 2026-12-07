@@ -1,5 +1,6 @@
 ---
 name: data-ledger-integrity
+aliases: ["几份名单合一起怎么去重", "台账总数对不上", "合并完条数少了一截", "两个台账交集怎么算"]
 description: "Use when counting or merging PII ledgers and record sets."
 ---
 

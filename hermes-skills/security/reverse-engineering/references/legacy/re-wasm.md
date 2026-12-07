@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/re-wasm/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/re-wasm/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-wasm
@@ -6,7 +6,7 @@ description: WASM 逆向：格式解析、wasm2wat、浏览器侧。触发词：
 capabilities: [web-assembly]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/re-wasm`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-wasm/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/re-wasm`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-wasm/…')`，不要相对 `references/legacy/` 解析。
 
 # WebAssembly 逆向（WABT / wasmtime / Chrome DevTools）
 

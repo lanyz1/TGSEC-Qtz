@@ -1,5 +1,6 @@
 ---
 name: imunify360-direct-ip-bypass
+aliases: ["Imunify360拦了怎么绕", "反爬JS挑战过不去", "直连真实IP改Host", "wsidchk这玩意怎么破"]
 description: >-
   Imunify360 / OpenResty 反爬 JS 挑战绕过：通过直连真实 IP + Host 头欺骗
   完全绕过 Imunify360 的 bot-protection。适用于 Plesk/cPanel 生态中部署了

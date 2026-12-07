@@ -1,5 +1,6 @@
 ---
 name: admin-endpoint-privilege-triage
+aliases: ["低权限token能调通吗", "接口换个号就通了", "普通用户能调管理接口吗", "401的接口还有戏吗"]
 description: Use when an admin API 401/403 opens to a low-priv token.
 ---
 

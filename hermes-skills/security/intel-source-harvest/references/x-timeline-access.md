@@ -28,7 +28,7 @@
 关键：`auth_token` 是 **HttpOnly**，控制台 `document.cookie` 读不到，必须走 Network 面板或 Application → Cookies。
 
 ```bash
-X_AUTH_TOKEN='...' X_CT0='...' python3 /root/.hermes/scripts/x_full_pull.py
+X_AUTH_TOKEN='...' X_CT0='...' python3 <DSH_HOME>/scripts/x_full_pull.py
 ```
 
 脚本按 `next_token` 翻页（最多 40 页 × 100 条），翻到早于目标日期自动停，结果落 `/root/x_pull_out/<handle>.json`；验收三件套：**total / ≥窗口日期条数 / 日期区间**。

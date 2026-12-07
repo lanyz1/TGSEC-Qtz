@@ -11,15 +11,15 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/gambling-api-crypto-reversal/SKILL.md`
-- `/root/.hermes/skills/security/gambling-family-router/SKILL.md`
-- `/root/.hermes/skills/security/spa-protocol-reverse/SKILL.md`
+- `<DSH_HOME>/skills/security/gambling-api-crypto-reversal/SKILL.md`
+- `<DSH_HOME>/skills/security/gambling-family-router/SKILL.md`
+- `<DSH_HOME>/skills/security/spa-protocol-reverse/SKILL.md`
 
 ## 汇总内容
 
 ### gambling-api-crypto-reversal
 
-来源：`/root/.hermes/skills/security/gambling-api-crypto-reversal/SKILL.md`
+来源：`<DSH_HOME>/skills/security/gambling-api-crypto-reversal/SKILL.md`
 
 # Gambling Platform API Crypto & Signature Reversal
 
@@ -84,7 +84,7 @@ Pitfalls:
 
 ### gambling-family-router
 
-来源：`/root/.hermes/skills/security/gambling-family-router/SKILL.md`
+来源：`<DSH_HOME>/skills/security/gambling-family-router/SKILL.md`
 
 # 白标盘口家族路由（Cursor Skill · score≥5 实战级）
 
@@ -247,7 +247,7 @@ curl -sk "https://TARGET/" \
 
 ### spa-protocol-reverse
 
-来源：`/root/.hermes/skills/security/spa-protocol-reverse/SKILL.md`
+来源：`<DSH_HOME>/skills/security/spa-protocol-reverse/SKILL.md`
 
 # SPA 前端协议逆向（webpack 注入 + WS 帧协议 + 国密 clientapi）
 

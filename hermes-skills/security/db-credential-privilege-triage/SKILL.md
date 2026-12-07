@@ -1,5 +1,6 @@
 ---
 name: db-credential-privilege-triage
+aliases: ["这个库账号是不是root", "拿到的凭据能干嘛", "账号权限到底有多大", "是不是dba权限"]
 description: Use when DB credentials must be scoped to root or admin.
 metadata:
   tags:
@@ -104,7 +105,7 @@ UDF 和文件写全死**不代表这趟白来**。同一份 DB 凭据通常还�
 ```
 低权 Web shell / 普通账号
   └─ 读应用配置文件  ← 最高性价比的一步
-       /home/www/**/config.php、config/*.php、.env、local.properties
+       <WORKDIR>/**/config.php、config/*.php、.env、local.properties
        常见 $dbusername='root'; $dbpassword='...' 明文
   └─ DB root
        ├─ SELECT username,password,role,ban,last_login_ip FROM tbl_admin_account;

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/mlops/segment-anything/SKILL.md on 2026-10-21 -->
-
 ---
 name: segment-anything
+aliases: ["点一下把图抠出来", "框选自动分割图", "给个点就能分割", "图片自动抠图怎么跑"]
 description: "SAM: zero-shot image segmentation via points, boxes, masks."
 version: 1.0.0
 author: Orchestra Research
@@ -14,7 +13,9 @@ metadata:
 
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/mlops/segment-anything`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/mlops/segment-anything/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/mlops/segment-anything/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/mlops/segment-anything`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/mlops/segment-anything/…')`，不要相对 `references/legacy/` 解析。
 
 # Segment Anything Model (SAM)
 

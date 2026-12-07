@@ -1,5 +1,6 @@
 ---
 name: route-registration-order-auth-bypass
+aliases: ["整站401就它返回业务错", "路由忘挂鉴权", "注册顺序导致绕过", "唯独这个接口不用登录"]
 description: Use when 路由漏挂鉴权(整站401唯独它返业务错误). 注册顺序缺陷族.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: ios-webkit-hunt
+aliases: ["JSC引擎里挖UAF", "Safari一开就崩能打吗", "DOMUAF怎么利用", "浏览器里打苹果内核"]
 description: iOS WebKit漏洞挖掘与RCE攻击 — JIT/JSC/DOM UAF 浏览器 RCE 链
 ---
 

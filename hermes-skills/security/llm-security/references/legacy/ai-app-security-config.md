@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/ai-app-security-config/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/ai-app-security-config/SKILL.md on 2026-10-21 -->
 
 ---
 name: ai-app-security-config
 description: ⚙️ AI应用安全配置审计 (AI Application Security Configuration Audit)
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ai-app-security-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-app-security-config/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ai-app-security-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ai-app-security-config/…')`，不要相对 `references/legacy/` 解析。
 
 # ⚙️ AI应用安全配置审计 (AI Application Security Configuration Audit)
 # ⚙️ AI应用安全配置审计 (AI Application Security Configuration Audit)

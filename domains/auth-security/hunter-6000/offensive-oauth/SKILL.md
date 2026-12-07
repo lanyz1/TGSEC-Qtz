@@ -1,3 +1,8 @@
+---
+name: offensive-oauth
+description: "OAuth Security Testing"
+---
+
 # SKILL: OAuth Security Testing
 
 ## Metadata

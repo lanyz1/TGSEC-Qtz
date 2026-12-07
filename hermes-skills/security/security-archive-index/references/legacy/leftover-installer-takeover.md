@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/leftover-installer-takeover/SKILL.md on 2026-10-21 -->
-
 ---
 name: leftover-installer-takeover
+aliases: ["安装向导还活着", "install.php还能走一遍", "重装页面能直接进", "装完没删安装目录"]
 description: "Use when 目标暴露活体安装向导(install.php/setup.php)或重装面板。"
 license: MIT
 metadata:
@@ -10,7 +9,9 @@ metadata:
     related_skills: [admin-credential-hunt, admin-cred-and-auth-bypass, recon-discriminators]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/leftover-installer-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/leftover-installer-takeover/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/leftover-installer-takeover/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/leftover-installer-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/leftover-installer-takeover/…')`，不要相对 `references/legacy/` 解析。
 
 # 残留安装向导:判定、DB oracle 与安全推进
 

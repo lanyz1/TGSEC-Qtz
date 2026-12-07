@@ -1,5 +1,6 @@
 ---
 name: novnc-websockify-control
+aliases: ["网页上能看远程桌面", "5900端口能直连吗", "浏览器里点鼠标控机器", "vnc没密码直接进", "远程桌面连上去一片黑"]
 description: "Use when noVNC/websockify VNC found. Full desktop control."
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: k8s-mcp-server-sse-noauth
+aliases: ["8080的mcp没鉴权", "sse直接发sessionId", "tools调一下就能执行", "mcp不用登录就能用"]
 description: "Use when 8080 上跑 k8s-mcp-server <=1.0.25：/sse 免鉴权发 sessionId，tools/call 以集群权限执行。"
 version: 1.0.0
 revision_date: 2026-11-24

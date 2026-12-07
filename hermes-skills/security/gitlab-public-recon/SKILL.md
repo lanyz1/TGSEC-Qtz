@@ -1,5 +1,6 @@
 ---
 name: gitlab-public-recon
+aliases: ["gitlab里翻密钥", "公开仓库里找CItoken", "子域名是gitlab怎么翻", "代码库里搜到云密钥"]
 description: Mine GitLab for secrets, CI tokens when subdomain found.
 version: 1.1.0
 revision_date: 2026-07-25

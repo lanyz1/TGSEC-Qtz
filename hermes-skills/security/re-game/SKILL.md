@@ -1,5 +1,6 @@
 ---
 name: re-game
+aliases: ["Unity游戏怎么逆", "改内存改不动", "Lua脚本能扒出来吗", "手游反作弊绕不过", "游戏逆向UnityUnreal"]
 description: >
   游戏逆向：Unity/Unreal、Cheat Engine、Lua 脚本引擎、图形 Shader。触发词：游戏逆向、Unity、Unreal、Cheat Engine、内存修改、反作弊、Lua、LuaJIT、.luac、.jsc、脚本引擎、Shader、着色器、SPIR-V、DXIL、DXBC、GLSL
 capabilities: [game-analysis]

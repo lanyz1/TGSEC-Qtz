@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/symmetric-cipher-attacks/SKILL.md on 2026-10-21 -->
-
 ---
 name: symmetric-cipher-attacks
+aliases: ["填充Oracle能不能打", "ECB分块能不能拼接", "翻转一个字节改密文", "流密码密钥重用怎么破", "中间相遇怎么爆"]
 description: >-
   Symmetric cipher attack playbook. Use when exploiting block cipher mode
   weaknesses (CBC padding oracle, ECB cut-and-paste, bit flipping), stream
   cipher key reuse, or meet-in-the-middle attacks.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/symmetric-cipher-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/symmetric-cipher-attacks/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/symmetric-cipher-attacks/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/symmetric-cipher-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/symmetric-cipher-attacks/…')`，不要相对 `references/legacy/` 解析。
 
 
 # SKILL: Symmetric Cipher Attacks — Expert Cryptanalysis Playbook

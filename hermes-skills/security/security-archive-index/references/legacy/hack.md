@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/hack/SKILL.md on 2026-10-21 -->
-
 ---
 name: hack
+aliases: ["从哪开始测这个站", "先打哪个方向", "web测试该走哪张卡", "不知道用哪个手法"]
 description: >-
   测绘引擎·Entry P0 primary router for HackSkills. Use when the task involves web application 
   testing, API security assessment, recon, vulnerability triage, exploit path planning, or
    choosing the right next category skill before any deep topic skill.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hack/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hack/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hack/…')`，不要相对 `references/legacy/` 解析。
 
 # hack（测绘引擎）
 

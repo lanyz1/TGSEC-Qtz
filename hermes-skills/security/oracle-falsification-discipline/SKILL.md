@@ -1,5 +1,6 @@
 ---
 name: oracle-falsification-discipline
+aliases: ["状态码不一样能当判断依据吗", "这个oracle是不是假的", "先证伪再下结论", "锁定状态能拿来枚举用户吗"]
 description: "Use when 状态码或锁定态被当 oracle 判据 — 先证伪再用。"
 tags: [oracle, 430, 锁定, 账号枚举, 存在性, 归一化, 三值差分, 假阴性, 500]
 ---

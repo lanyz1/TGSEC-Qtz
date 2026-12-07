@@ -1,5 +1,6 @@
 ---
 name: client-side-crypto-forgery
+aliases: ["前端加密等于没加密", "js里解密逻辑扒出来", "自己加密一份骗后端", "密钥写在前端页面里"]
 description: Use when frontend JS decrypts data client-side.
 ---
 

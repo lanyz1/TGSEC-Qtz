@@ -1,5 +1,6 @@
 ---
 name: trusted-ip-header
+aliases: ["加个XFF头就过了", "403加个头就绕过去", "伪造来源IP绕过白名单", "只有内网能访问怎么绕"]
 description: >-
   授权目标上信任 IP 头旁路：X-Forwarded-For / X-Real-IP / True-Client-IP / Client-IP
   把 403 打成 200。HITCON IP 偽造同类。用户提到信任头、IP 伪造、XFF 白名单、

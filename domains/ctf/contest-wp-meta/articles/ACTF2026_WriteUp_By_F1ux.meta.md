@@ -17,7 +17,7 @@ attack_chain:
   - Misc Farthest2026: DOSEMU2 DOS 环境 cat 加 SUID, dos 不可直接读 /flag
   - 走 DJ64 loader: 构造 R.COM 调 int 0e6h al=60h ah=01h dx=0005h
   - 改 R.ELF 为 fake MZ 头 (0x86=STFLG1_NO32PL|SHM_EXCL|SHM_NEW_NS)
-  - dj64init_once() 内 fork+execve /usr/bin/cat /flag 重定向到 /home/dos/.dosemu/drive_c/OUT.TXT
+  - dj64init_once() 内 fork+execve /usr/bin/cat /flag 重定向到 <WORKDIR>/.dosemu/drive_c/OUT.TXT
   - VNC 上传: copy con A.TXT (hex) + g.com decoder + R.ELF
 key_payload: 'TenSEAL CKKS rank 同态 / QuadraticField + decimal sqrt 反推 / DJ64 STFLG1_NO32PL|SHM_EXCL|SHM_NEW_NS / SUID cat / DOSEMU2'
 one_liner: ACTF 2026 — 5 道 Crypto (inverse_pow + jail help('secret') + 低指 RSA 广播 + QuadraticField+decimal sqrt + TenSEAL CKKS 同态 rank) + Misc Farthest2026 DOSEMU2 DJ64 loader + SUID cat。

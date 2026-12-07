@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hash-attack-techniques/SKILL.md on 2026-10-21 -->
-
 ---
 name: hash-attack-techniques
 description: >-
@@ -8,7 +6,9 @@ description: >-
   of work in CTF and authorized testing scenarios.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hash-attack-techniques`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hash-attack-techniques/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hash-attack-techniques/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hash-attack-techniques`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hash-attack-techniques/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Hash Attack Techniques — Expert Cryptanalysis Playbook
 

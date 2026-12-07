@@ -1,5 +1,6 @@
 ---
 name: software-cracking
+aliases: ["卡密验证怎么绕", "破解收费软件咋整", "Electron程序怎么逆", "授权校验怎么patch"]
 description: >-
   测绘引擎·逆向桌面软件并绕过授权/卡密验证,Electron应用为主。CTF卡密题/破解收费工具时用。
 owned: true

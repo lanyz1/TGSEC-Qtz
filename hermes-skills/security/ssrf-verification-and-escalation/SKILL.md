@@ -1,5 +1,6 @@
 ---
 name: ssrf-verification-and-escalation
+aliases: ["链接参数疑似请求伪造怎么验证", "判断某个地址参数能不能打内网", "确认服务端请求漏洞并扩大利用", "从可疑链接参数验证到深入利用", "检测地址传参是否存在请求伪造"]
 description: "Use when a URL param may be SSRF: verify and escalate."
 version: 1.0.0
 tags: [security, ssrf, web, oob, verification]

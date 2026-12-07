@@ -1,5 +1,6 @@
 ---
 name: re-radare2
+aliases: ["r2命令行怎么看函数", "rizin这个怎么用", "不开IDA命令行分析"]
 description: >
   rizin/radare2 工作流：命令行分析、pdf、V 模式。
   触发词：radare2、rizin、rz、r2

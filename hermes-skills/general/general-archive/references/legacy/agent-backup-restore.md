@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/devops/agent-backup-restore/SKILL.md on 2026-10-21 -->
-
 ---
 name: agent-backup-restore
+aliases: ["agent记忆怎么备份", "技能脚本怎么恢复", "把agent家当打包", "密钥成果怎么存"]
 description: "Use when 备份/恢复/验证 agent 家当（技能+脚本+记忆+密钥+成果）。"
 version: 1.0.0
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/devops/agent-backup-restore`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/devops/agent-backup-restore/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/devops/agent-backup-restore/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/devops/agent-backup-restore`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/devops/agent-backup-restore/…')`，不要相对 `references/legacy/` 解析。
 
 # Agent 家当备份 / 恢复 / 深度验证
 

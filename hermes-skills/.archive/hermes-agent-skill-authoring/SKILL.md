@@ -1,5 +1,6 @@
 ---
 name: hermes-agent-skill-authoring
+aliases: ["技能文档格式怎么写", "仓库里加技能文件", "技能文件头部字段", "SKILL.md前面那段咋填"]
 description: "Author in-repo SKILL.md files: frontmatter and structure."
 version: 2.0.0
 author: Hermes Agent

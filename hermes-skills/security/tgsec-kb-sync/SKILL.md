@@ -1,5 +1,6 @@
 ---
 name: tgsec-kb-sync
+aliases: ["知识库怎么同步", "TGSEC库跟线上对不上", "kbdiff一下", "库里的东西更新了吗"]
 description: Use when syncing or diffing the TGSEC knowledge base.
 ---
 
@@ -29,7 +30,7 @@ git ls-tree -r --name-only origin/master | grep -c 'SKILL.md'
 ## 2. 动手前先备份
 ```bash
 mkdir -p /root/skillbak
-tar czf /root/skillbak/security_skills_$(date +%Y%m%d_%H%M).tar.gz -C /root/.hermes/skills security
+tar czf /root/skillbak/security_skills_$(date +%Y%m%d_%H%M).tar.gz -C <DSH_HOME>/skills security
 ```
 - 旧 clone 的未跟踪本地件也要留：`git status --porcelain | awk '$1=="??"'` → 拷进 `/root/skillbak/old_clone_untracked/`。
 - 备份**不得**放在 `~/.hermes/skills/` 下：`skill_view` 的裸名解析会 rglob 整棵树，`security.bak.*/<name>` 会被判成 Ambiguous（上游脚本自己也这么警告）。

@@ -1,5 +1,6 @@
 ---
 name: web-error-oracles
+aliases: ["报错页面能看出框架版本", "登录报错能枚举账号", "密码错和账号错提示不一样", "靠报错信息逆参数"]
 description: "框架/登录错误信息泄露做参数逆向与账号枚举"
 version: 1.0.0
 tags: [web, api-recon, auth-enum, thinkphp, error-oracle, lockout, captcha]

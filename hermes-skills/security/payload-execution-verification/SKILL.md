@@ -1,5 +1,6 @@
 ---
 name: payload-execution-verification
+aliases: ["存储型XSS到底执行没执行", "过了WAF要证明真能弹", "盲打收不到回显怎么办", "外带请求证明真执行了"]
 description: Use when 载荷过 WAF/落库后要证明真会执行(存储型 XSS/HTML 注入). 三证+浏览器自证+外带回路。
 ---
 

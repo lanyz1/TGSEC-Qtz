@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/productivity/box/SKILL.md on 2026-10-21 -->
-
 ---
 name: box
+aliases: ["网盘共享链接能翻目录吗", "云盘文件接口怎么测", "企业网盘搜索接口", "文件元数据能不能改"]
 description: Box manages cloud files, sharing, search, and metadata.
 version: 1.0.0
 author: Chris Kim (iskysun96), Hermes Agent
@@ -16,7 +15,9 @@ metadata:
     homepage: https://developer.box.com/
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/box`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/box/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/productivity/box/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/box`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/box/…')`，不要相对 `references/legacy/` 解析。
 
 # Box
 

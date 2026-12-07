@@ -1,19 +1,19 @@
-<!-- archived from /root/.hermes/skills/security/business-logic-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/business-logic-testing/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/business-logic-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: business-logic-testing
 description: 业务逻辑漏洞深度测试与利用专业技能：系统化方法论（状态机分析/前置后置条件/资金流数据流追踪）、0元支付/负数支付/价格篡改、竞态条件实战（HTTP/2单包攻击/末字节同步/TOCTOU/Double-Spend/限额绕过）、IDOR与逻辑组合链、积分优惠抽奖系统滥用、验证码与风控对抗（设备指纹/行为风控绕过）、业务流程劫持（审批流/多步骤订单）、AI/LLM应用业务逻辑漏洞（提示注入/RAG投毒/过度代理权）、AI辅助业务逻辑fuzz与竞态编排
 version: 3.0.0
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/business-logic-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/business-logic-testing/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/business-logic-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/business-logic-testing/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/business-logic-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/business-logic-testing/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/business-logic-testing/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/business-logic-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/business-logic-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/business-logic-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/business-logic-testing/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/business-logic-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/business-logic-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/business-logic-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/business-logic-testing/…')`，不要相对 `references/legacy/` 解析。
 
 # 业务逻辑漏洞深度测试与利用技能
 

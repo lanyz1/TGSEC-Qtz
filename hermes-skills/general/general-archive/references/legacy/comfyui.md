@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/creative/comfyui/SKILL.md on 2026-10-21 -->
-
 ---
 name: comfyui
+aliases: ["要出图怎么用这个", "跑个扩散工作流出视频", "工作流怎么配", "生成图片音频那个"]
 description: Generate images, video, and audio via diffusion workflows.
 version: 5.1.0
 author: [kshitijk4poor, alt-glitch, purzbeats]
@@ -29,7 +28,9 @@ metadata:
     category: creative
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/comfyui`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/comfyui/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/creative/comfyui/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/comfyui`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/comfyui/…')`，不要相对 `references/legacy/` 解析。
 
 # ComfyUI
 

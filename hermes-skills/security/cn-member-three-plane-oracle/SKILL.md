@@ -1,5 +1,6 @@
 ---
 name: cn-member-three-plane-oracle
+aliases: ["后台和分站是同一套", "会员端能登管理端吗", "三个端共用一个库", "分站账号登总后台试试"]
 description: "Use when a CN member SPA has admin/branch sibling planes."
 version: 1.0.0
 ---

@@ -18,7 +18,7 @@
 ## 验收命令
 
 ```bash
-cd /root/TGSEC-Qtzuu
+cd <REPO>
 python3 tools/ops/callability_gate.py --strict
 python3 tools/ops/resolve_asset_paths.py --top 5
 python3 tools/ops/absorption_audit.py --top 10

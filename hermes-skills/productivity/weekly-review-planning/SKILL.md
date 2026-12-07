@@ -1,6 +1,7 @@
 ---
 name: weekly-review-planning
-description: "Weekly reset: commitments, stalled work, next-week plan."
+aliases: ["帮我复盘下这周干了啥", "下周计划排一下", "这周卡住的事理一理"]
+description: "Weekly reset: commitments, stalled work, next-week plan. 口语：帮我做一下这周的复盘和下周计划"
 version: 0.1.0
 author: Ben Barclay (benbarclay), Hermes Agent
 license: MIT

@@ -1,5 +1,6 @@
 ---
 name: binary-parser-option-injection
+aliases: ["node解析库版本太老能打吗", "选项字符串拼进代码执行", "js里拼选项能命令执行吗"]
 description: "Use when Node 服务用 binary-parser <=2.3.0 且解析定义可控：选项字符串拼进 generateVariable 执行任意 JS。"
 version: 1.0.0
 revision_date: 2026-11-24

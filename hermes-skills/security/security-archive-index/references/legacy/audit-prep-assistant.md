@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/audit-prep-assistant/SKILL.md on 2026-10-21 -->
-
 ---
 name: audit-prep-assistant
+aliases: ["审计前先把环境备好", "先跑一遍静态分析工具", "代码库审计前准备"]
 description: >-
  测绘引擎·Prepares codebases for security review using Trail of Bits' checklist. Helps set
  review goals, runs static analysis tools, increases test coverage, removes dead code,
@@ -11,7 +10,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/audit-prep-assistant`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/audit-prep-assistant/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/audit-prep-assistant/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/audit-prep-assistant`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/audit-prep-assistant/…')`，不要相对 `references/legacy/` 解析。
 
 # audit-prep-assistant（测绘引擎）
 

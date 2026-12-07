@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/re-rust/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/re-rust/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-rust
@@ -6,7 +6,7 @@ description: Rust 二进制逆向：符号、monomorphization、所有权模式�
 capabilities: [lang-runtime-analysis]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/re-rust`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-rust/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/re-rust`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-rust/…')`，不要相对 `references/legacy/` 解析。
 
 # Rust 二进制逆向（符号解译 / monomorphization / 所有权）
 

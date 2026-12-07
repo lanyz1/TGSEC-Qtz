@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/account-opening-security/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/account-opening-security/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/account-opening-security/SKILL.md on 2026-10-21 -->
-
 ---
 name: account-opening-security
+aliases: ["远程开户能绕过去吗", "活体检测拿视频糊弄", "虚拟摄像头过KYC", "身份证照片糊弄OCR", "批量注册接口能刷吗"]
 description: >-
   开户安全测试全栈技能 — 覆盖金融/证券/银行/支付/加密货币平台的远程开户安全测试，
   包括KYC绕过、身份认证缺陷、活体检测绕过、虚拟摄像头注入、合成身份欺诈、
@@ -13,11 +9,16 @@ description: >-
 version: 1.0.0
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/account-opening-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/account-opening-security/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/account-opening-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/account-opening-security/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/account-opening-security/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/account-opening-security/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/account-opening-security/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/account-opening-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/account-opening-security/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/account-opening-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/account-opening-security/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/account-opening-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/account-opening-security/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/account-opening-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/account-opening-security/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: 开户安全测试 — Expert Attack Playbook
 

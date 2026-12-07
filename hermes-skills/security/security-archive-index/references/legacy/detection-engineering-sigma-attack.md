@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/detection-engineering-sigma-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: detection-engineering-sigma-attack
+aliases: ["Sigma规则怎么写", "Splunk查询怎么对ATT&CK", "紫队怎么对检测规则", "这条攻击对应哪个战术"]
 description: "Use when 写检测规则/狩猎:Sigma、Splunk SPL、ATT&CK映射、紫队。"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/detection-engineering-sigma-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/detection-engineering-sigma-attack/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/detection-engineering-sigma-attack/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/detection-engineering-sigma-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/detection-engineering-sigma-attack/…')`，不要相对 `references/legacy/` 解析。
 
 # 检测工程 · Sigma / SIEM 规则 / ATT&CK 紫队
 

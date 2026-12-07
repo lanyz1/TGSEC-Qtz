@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/creative/ascii-art/SKILL.md on 2026-10-21 -->
-
 ---
 name: ascii-art
+aliases: ["字符画怎么生成", "cowsay那头牛", "图片转成字符画", "终端打印个大字"]
 description: "ASCII art: pyfiglet, cowsay, boxes, image-to-ascii."
 version: 4.0.0
 author: 0xbyt4, Hermes Agent
@@ -15,7 +14,9 @@ metadata:
 
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/ascii-art`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/ascii-art/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/creative/ascii-art/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/ascii-art`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/ascii-art/…')`，不要相对 `references/legacy/` 解析。
 
 # ASCII Art Skill
 

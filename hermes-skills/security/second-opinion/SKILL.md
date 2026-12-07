@@ -1,5 +1,6 @@
 ---
 name: second-opinion
+aliases: ["找Gemini复核代码", "第二意见审这段改动", "未提交改动外部评审"]
 description: >-
  测绘引擎·Runs external LLM code reviews (OpenAI Codex or Google Gemini CLI) on uncommitted
  changes, branch diffs, or specific commits. Use when the user asks for a second opinion,

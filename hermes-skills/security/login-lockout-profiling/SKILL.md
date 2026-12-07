@@ -1,5 +1,6 @@
 ---
 name: login-lockout-profiling
+aliases: ["锁号按账号还是IP", "先摸清锁多久", "锁号范围怎么测", "锁几次锁多长时间"]
 description: Use when a login locks — profile scope, key, window first.
 ---
 

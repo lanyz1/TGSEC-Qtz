@@ -1,5 +1,6 @@
 ---
 name: qavlixor-marketplace
+aliases: ["商城那个补键还没弄", "上架页面审核过不了", "苹果精选那块改哪", "prisma结构改了要重跑"]
 description: >-
   测绘引擎·维护 Qavlixor 跨境商城 i18n 补键、AppleSelect、prisma dev schema、页面审核。
 owned: true

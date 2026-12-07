@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/kerberoast-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: kerberoast-attack
+aliases: ["有域账号能不能烤票", "SPN怎么找出来", "不用预认证的号能烤吗", "票据导出来离线跑", "域里哪些号能烤"]
 description: "Kerberoasting 与 AS-REP Roasting 完整攻击方法论。当拥有任意域用户凭据（Kerberoasting）或发现无需预认证的账户（AS-REP Roasting）时使用。覆盖 SPN 发现、票据请求、离线破解、AES vs RC4 策略选择"
 metadata:
   tags: "kerberoast,asrep,kerberos,spn,tgs,hashcat,域攻击,票据,服务账户,离线破解"
@@ -9,7 +8,9 @@ metadata:
   mitre_attack: "T1558.003,T1558.004"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/kerberoast-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/kerberoast-attack/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/kerberoast-attack/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/kerberoast-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/kerberoast-attack/…')`，不要相对 `references/legacy/` 解析。
 
 # Kerberoasting & AS-REP Roasting
 

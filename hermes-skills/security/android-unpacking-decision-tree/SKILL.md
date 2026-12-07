@@ -1,5 +1,6 @@
 ---
 name: android-unpacking-decision-tree
+aliases: ["apk加壳了怎么脱", "先看是什么壳再脱", "内存dump出来是dex", "脱壳脚本跑不起来", "frida回填class试过没"]
 description: Use when 安卓脱壳：先分诊(壳型/SO/Application)→root mem dump(不注入)→Frida 回填→产物验证树。
 ---
 

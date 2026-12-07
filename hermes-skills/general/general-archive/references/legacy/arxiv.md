@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/research/arxiv/SKILL.md on 2026-10-21 -->
-
 ---
 name: arxiv
+aliases: ["帮我搜篇论文", "按作者找论文", "找找那篇paper", "论文库里翻一下"]
 description: "Search arXiv papers by keyword, author, category, or ID."
 version: 1.0.0
 author: Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [pdf]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/research/arxiv`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/research/arxiv/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/research/arxiv/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/research/arxiv`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/research/arxiv/…')`，不要相对 `references/legacy/` 解析。
 
 # arXiv Research
 

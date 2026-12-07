@@ -1,5 +1,6 @@
 ---
 name: cognito-anon-pool-s3-takeover
+aliases: ["app里挖到身份池id", "匿名换aws临时凭据", "硬编码身份池id打桶", "从so里抠身份池id"]
 description: >-
   Use when 移动 App/SPA 里挖到硬编码 AWS Cognito IdentityPoolId 且允许未认证身份：两步匿名取临时
   AWS 凭据 → 打 S3 桶（列举/读/写/删）。含 AK 里的 .so/二进制提取、GetId+GetCredentialsForIdentity、

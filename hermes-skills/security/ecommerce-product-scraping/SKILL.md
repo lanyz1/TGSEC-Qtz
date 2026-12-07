@@ -1,5 +1,6 @@
 ---
 name: ecommerce-product-scraping
+aliases: ["把商品采成上架素材", "按模板出商品信息txt", "采集商品图片落地保存", "整站商品批量抓下来"]
 description: >-
   测绘引擎·采集电商商品成上架素材，JSON-LD/sitemap/图片落地/按模板出商品信息txt。
 owned: true

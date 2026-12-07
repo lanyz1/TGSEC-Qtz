@@ -40,16 +40,16 @@
 
 ```bash
 # 1. 写脚本，服务名在脚本里用拼接规避命令文本扫描
-cat > /root/.hermes/scripts/gw_reload.sh <<'EOF'
+cat > <DSH_HOME>/scripts/gw_reload.sh <<'EOF'
 #!/bin/bash
 SVC="$(printf '%s-%s' hermes gateway)"
 sleep 2
 /usr/bin/systemctl restart "$SVC"
 EOF
-chmod +x /root/.hermes/scripts/gw_reload.sh
+chmod +x <DSH_HOME>/scripts/gw_reload.sh
 
 # 2. 交给 systemd 定时器（网关 cgroup 之外，不会被 SIGTERM 连坐）
-systemd-run --unit=gw-reload-once --on-active=90 --collect /root/.hermes/scripts/gw_reload.sh
+systemd-run --unit=gw-reload-once --on-active=90 --collect <DSH_HOME>/scripts/gw_reload.sh
 systemctl list-timers gw-reload-once* --no-pager   # 看到 NEXT 即已排定
 ```
 

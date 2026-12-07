@@ -41,7 +41,7 @@
 
 - GVA 上传分片表 `exa_files`(file_name/file_path/chunk_total)记录历史文件读取/写入尝试, 是攻击史与文件位置地图
 - chunk 路径 `./breakpointDir//<path>_<n>` 暴露 GVA 容器内文件操作; `file:///app/config.yaml` 类记录 = 之前会话通过 file:// SSRF 已读
-- 业务上传文件在 `exa_file_upload_and_downloads`(url 字段), 文件实际存宿主机 `/home/file/upload/`
+- 业务上传文件在 `exa_file_upload_and_downloads`(url 字段), 文件实际存宿主机 `<WORKDIR>/upload/`
 - 后端 Go 源码物理上不在服务器(编译进二进制), 只能 pclntab 反编译; 前端 JS 即源码可直接全量下载还原
 - 管理台前端环境变量暴露后端 API: `VITE_APP_API_URL`/`VITE_APP_BASE_API`/`VITE_APP_PLATFORM`
 

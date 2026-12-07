@@ -1,5 +1,6 @@
 ---
 name: dev-artifact-source-disclosure
+aliases: ["git目录能直接下源码", "git泄露怎么dump", "源码被写文件写出来了", "调试接口能写文件吗"]
 description: "暴露.git/调试写文件/源码泄露:手工dump取源码与数据。"
 version: 1.0.0
 license: MIT

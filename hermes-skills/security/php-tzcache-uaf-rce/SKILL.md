@@ -1,5 +1,6 @@
 ---
 name: php-tzcache-uaf-rce
+aliases: ["开机日志把那块内存释放了", "第一个请求能触发UAF", "PHP8.3上打UAF", "刚启动那个请求能打吗"]
 description: "Use when PHP 8.2-8.5 on Apache prefork - startup error_log frees tzcache, first-request UAF."
 tags: [php, apache, mod-php, uaf, rce, preauth, tzcache, cve-2026-129496]
 ---
@@ -62,7 +63,7 @@ Content-Length: <超过 memory_limit 的 body>
 
 同批 7 个 Critical 的分档、版本矩阵、真假 PoC 甄别见 `php-2026-11-critical-wave`。本洞在该波里属 **D 档**（PoC 在但非纯 HTTP 可达）。
 
-nuclei：`/root/TGSEC-Qtzuu/domains/0day-exploits/php-2026-11/nuclei/129496/nuclei-template.yaml`（版本 + 暴露面，6 请求）。
+nuclei：`<REPO>/domains/0day-exploits/php-2026-11/nuclei/129496/nuclei-template.yaml`（版本 + 暴露面，6 请求）。
 
 ## 来源
 

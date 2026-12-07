@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/race-condition/SKILL.md on 2026-10-21 -->
-
 ---
 name: race-condition
+aliases: ["券并发能多领一张吗", "提现并发能不能重复提", "签到并发多领了", "串行被拒并发能过", "打了几次结果不稳定"]
 description: >-
  并发竞争条件漏洞：限制绕过（优惠券/积分/余额重复使用）、文件上传竞争、
  账户注册竞争、Turbo Intruder/并发工具。用户提到竞争条件/并发攻击/重复扣款 时使用。
 version: 1.0.0
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/race-condition`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/race-condition/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/race-condition/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/race-condition`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/race-condition/…')`，不要相对 `references/legacy/` 解析。
 
 # Skill: 并发竞争条件（Race Condition）
 

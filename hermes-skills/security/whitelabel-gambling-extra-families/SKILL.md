@@ -1,5 +1,6 @@
 ---
 name: whitelabel-gambling-extra-families
+aliases: ["daanrox那套站", "dingyi家族怎么打", "又一批白标站家族", "wali那套模板"]
 description: "白标博彩补充家族渗透时使用。触发: daanrox, lsmview, dingyi, nogle, wali。"
 version: 1.0.0
 license: MIT

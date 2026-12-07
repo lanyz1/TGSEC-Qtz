@@ -1,5 +1,6 @@
 ---
 name: anti-bot-wall-bypass
+aliases: ["js挑战过不去", "人机验证怎么过", "被bot墙挡住了", "五秒盾一直转圈", "cloudflare挡住爬虫"]
 description: "Use when a bot wall or JS challenge blocks a target."
 ---
 

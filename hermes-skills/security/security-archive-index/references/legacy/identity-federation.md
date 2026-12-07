@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/identity-federation/SKILL.md on 2026-10-21 -->
-
 ---
 name: identity-federation
+aliases: ["单点登录能不能绕过去", "SAML断言能不能改", "OIDC换个token试试", "Passkey登录怎么打"]
 description: >-
   联邦身份路由卡。触发：SAML、OIDC、OAuth2 SSO、token 混淆、联邦认证、
   Passkey、WebAuthn、FIDO2、TLS 1.3 0-RTT、RFC9700。
   grant_type=password 立刻切 oauth2-password-grant-login-testing。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/identity-federation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/identity-federation/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/identity-federation/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/identity-federation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/identity-federation/…')`，不要相对 `references/legacy/` 解析。
 
 # 联邦身份（路由卡）
 

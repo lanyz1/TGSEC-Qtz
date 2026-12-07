@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/token-integration-analyzer/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/token-integration-analyzer/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/token-integration-analyzer/SKILL.md on 2026-10-21 -->
-
 ---
 name: token-integration-analyzer
+aliases: ["这币是不是ERC20标准", "代币合约有没有后门", "owner能不能随便增发", "土狗币合约查一下", "持币地址集中不集中"]
 description: >-
  测绘引擎·Token integration and implementation analyzer based on Trail of Bits' token
  integration checklist. Analyzes token implementations for ERC20/ERC721 conformity,
@@ -15,11 +11,16 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/token-integration-analyzer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/token-integration-analyzer/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/token-integration-analyzer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/token-integration-analyzer/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/token-integration-analyzer/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/token-integration-analyzer/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/token-integration-analyzer/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/token-integration-analyzer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/token-integration-analyzer/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/token-integration-analyzer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/token-integration-analyzer/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/token-integration-analyzer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/token-integration-analyzer/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/token-integration-analyzer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/token-integration-analyzer/…')`，不要相对 `references/legacy/` 解析。
 
 # token-integration-analyzer（测绘引擎）
 

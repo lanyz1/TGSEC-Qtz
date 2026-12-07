@@ -846,7 +846,7 @@ rmdir /s /q "%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook"
 ```bat
 :: cipher /w：只对"卷上的空闲空间"做三遍覆写（0x00 → 0xFF → 随机），不能指定文件
 cipher /w:C:
-cipher /w:C:\Users\Administrator\Desktop
+cipher /w:C:\Users\<USER>\Desktop
 :: 说明：/w 的路径参数只用来定位卷，粒度是整卷空闲空间；对大卷耗时数小时
 
 :: SDelete（Sysinternals）：按文件覆写后删除，支持递归
@@ -2881,7 +2881,7 @@ Get-WinEvent -LogName "Microsoft-Windows-PowerShell/Operational" -FilterXPath "*
 :: ① 用已知恶意文件名造空壳（命中的是"文件名规则"，不是行为规则）
 fsutil file createnew C:\Windows\Temp\mimikatz.exe 0
 fsutil file createnew C:\Windows\Temp\procdump64.exe 0
-fsutil file createnew C:\Users\Public\Downloads\payload_enc.bin 0
+fsutil file createnew C:\Users\<USER>\Downloads\payload_enc.bin 0
 
 :: ② 给它们一个"像恶意"的熵值（0 字节文件的熵是 0，一眼假）
 powershell -c "$b=New-Object byte[] 65536; (New-Object Random).NextBytes($b); [IO.File]::WriteAllBytes('C:\Windows\Temp\payload_enc.bin',$b)"
@@ -2899,7 +2899,7 @@ copy C:\Windows\Temp\mimikatz.exe \\decoyhost01\c$\Windows\Temp\ >nul 2>&1
 net use \\decoyhost01\c$ /delete
 
 :: ⑤ 造"持久化"痕迹（注册表 Run 项指向不存在的文件，产生 4688 失败 + Defender 关注）
-reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v "OneDriveSync" /t REG_SZ /d "C:\Users\Public\sync.exe" /f
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v "OneDriveSync" /t REG_SZ /d "C:\Users\<USER>\sync.exe" /f
 reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v "OneDriveSync" /f
 ```
 
@@ -3073,7 +3073,7 @@ systemctl daemon-reload && systemctl enable --now nrpe-agent
 :: ① 用户态临时目录（最自然，几乎所有软件都在这留东西）
 set D=%LOCALAPPDATA%\Temp
 :: ② 公共目录（多用户共享，归属不清，分析者难定位"谁放的"）
-set D=C:\Users\Public\Downloads
+set D=C:\Users\<USER>\Downloads
 :: ③ 应用自己的数据目录（伪装成应用缓存，最容易被放过）
 set D=C:\ProgramData\Veeam\Backup
 :: ④ 回收站（"用户删掉的"，天然带"不要紧"的暗示）

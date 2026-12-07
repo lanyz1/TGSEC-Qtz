@@ -1,5 +1,6 @@
 ---
 name: mythware-classroom-rce
+aliases: ["极域教师端能打吗", "教室管理软件预认证打命令", "学生机管理端有洞吗", "极域那套怎么进"]
 description: "Use when 打极域课堂/Mythware 教师端：预认证 RCE。"
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: php-xss-audit
+aliases: ["输出点有没有转义", "这个参数回显到页面", "存储型XSS打后台", "模板输出没过滤"]
 description: PHP Web 源码 XSS 审计工具。识别用户输入进入输出上下文（HTML/属性/JS/URL/模板），分析转义与防护策略，输出可利用性分级、PoC 与修复建议（禁止省略）。
 ---
 

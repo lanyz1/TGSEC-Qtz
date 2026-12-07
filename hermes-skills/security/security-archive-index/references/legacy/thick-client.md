@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/thick-client/SKILL.md on 2026-10-21 -->
-
 ---
 name: thick-client
+aliases: ["桌面客户端怎么测", "Electron程序怎么逆", "asar包能解开吗", "客户端自动更新能劫持吗"]
 description: >-
   桌面厚客户端安全测试。触发：Electron、Qt、WinForms、WPF、
   C/S 客户端、asar、本地 SQLite、命名管道、自动更新通道。
   纯 Web 走业务专卡；纯协议走 protocol-reverse；.NET 程序并联 dotnet-reverse。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/thick-client`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/thick-client/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/thick-client/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/thick-client`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/thick-client/…')`，不要相对 `references/legacy/` 解析。
 
 # 厚客户端（Cursor Skill）
 

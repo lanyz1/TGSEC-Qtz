@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/contract-review/SKILL.md on 2026-10-21 -->
-
 ---
 name: contract-review
+aliases: ["帮我审下这份合同", "合同里风险条款标出来", "这份协议有没有坑", "合同加批注不动原文", "这份合同过一遍"]
 description: >-
  测绘引擎·Contract review skill that adds comment-based issue annotations without changing
  original text. Enforces a three-layer review (basic, business, legal), writes structured
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/contract-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/contract-review/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/contract-review/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/contract-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/contract-review/…')`，不要相对 `references/legacy/` 解析。
 
 # contract-review（测绘引擎）
 

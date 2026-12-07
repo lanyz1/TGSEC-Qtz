@@ -1,5 +1,6 @@
 ---
 name: member-hierarchy-ascent
+aliases: ["只能看自己下级怎么办", "上级手机号打码了", "一级一级往上爬权限", "团队接口只返回自己人"]
 description: "Use when 团队接口只能拉自己子树：上级明文脱敏差→逐级 ATO 爬升。"
 version: 0.1.0
 tags: [member-platform, hierarchy, ato, mlm, pii, team-api, desensitization, uni-app, fund-scam]

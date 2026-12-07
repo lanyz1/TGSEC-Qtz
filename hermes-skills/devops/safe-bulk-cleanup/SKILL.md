@@ -1,5 +1,6 @@
 ---
 name: safe-bulk-cleanup
+aliases: ["磁盘满了清哪些文件", "仓库太大怎么瘦身", "删无用文件腾空间", "哪些大文件能安全删"]
 description: Use when purging unused files, freeing disk space, or shrinking a bloated git repo.
 ---
 

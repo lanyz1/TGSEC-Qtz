@@ -1,5 +1,6 @@
 ---
 name: php-thinkphp-audit
+aliases: ["TP的批量赋值能不能用", "TP调试模式还开着没", "tp框架源码怎么过一遍", "这站是tp几版本", "后台登录能绕过吗"]
 description: ThinkPHP 框架特效安全审计工具。针对 ThinkPHP 常见的鉴权/CSRF/模板转义/ORM 写入（Mass Assignment）/调试与配置暴露等机制进行白盒静态审计，并映射到通用漏洞类型体系（AUTH/CSRF/TPL/XSS/LOGIC/CFG/SESS/SQL 等）。
 ---
 

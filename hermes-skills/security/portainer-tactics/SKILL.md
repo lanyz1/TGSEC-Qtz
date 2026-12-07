@@ -1,5 +1,6 @@
 ---
 name: portainer-tactics
+aliases: ["Portainer面板默认密码能进吗", "容器管理面板进后台了干啥", "docker面板能不能逃到宿主机", "Portainer弱口令试一下", "管理面板能挂宿主机目录吗"]
 description: |
   Portainer 后渗透方法论：默认凭据认证突破、用户枚举时间差攻击、Docker API特权容器逃逸RCE、宿主机文件系统挂载。
   当用户提到Portainer漏洞、Portainer RCE、Portainer Docker逃逸、Portainer认证绕过、Portainer利用、Portainer检测时，必须使用此技能。

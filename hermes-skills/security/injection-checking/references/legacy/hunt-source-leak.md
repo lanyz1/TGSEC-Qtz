@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/hunt-source-leak/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/hunt-source-leak/SKILL.md on 2026-10-21 -->
 
 ---
 name: hunt-source-leak
@@ -10,7 +10,7 @@ category: redteam
 tags: [source, leak, hunt, redteam]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-source-leak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-source-leak/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-source-leak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-source-leak/…')`，不要相对 `references/legacy/` 解析。
 
 # HUNT-SOURCE-LEAK — Source Code & Build Artifact Leakage
 

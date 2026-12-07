@@ -1,5 +1,6 @@
 ---
 name: linux-privilege-escalation
+aliases: ["低权shell怎么提上去", "容器里怎么逃到宿主机", "按内核版本找提权洞", "K8sPod能不能跑出去"]
 description: >-
   Linux / 容器 / K8s 权限提升。低权 shell 后按内核/glibc/OS 版本适配提权。
   触发：Linux 提权、LPE、SUID、sudo、GTFOBins、capabilities、cron、

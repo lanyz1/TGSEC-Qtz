@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/posture-assessment/SKILL.md on 2026-10-21 -->
-
 ---
 name: posture-assessment
+aliases: ["整体安全情况评估一下", "边界防护有没有漏", "权限控制做得怎么样", "这套系统安不安全"]
 description: >-
   Security posture assessment — automated security evaluation, boundary verification, access control audit. Trigger: assess posture, security assessment, posture check, boundary verify, access audit, 安全评估, 边界验证.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/posture-assessment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/posture-assessment/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/posture-assessment/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/posture-assessment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/posture-assessment/…')`，不要相对 `references/legacy/` 解析。
 
 # Security Posture Assessment
 

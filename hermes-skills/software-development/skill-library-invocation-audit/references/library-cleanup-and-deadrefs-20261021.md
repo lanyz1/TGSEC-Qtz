@@ -12,20 +12,20 @@
 
 ## 死引用扫描（删之前先量）
 
-对每个缺失名，在 `/root/.hermes/skills/**/*.md` 中找 `tools/ops/<name>`：
+对每个缺失名，在 `<DSH_HOME>/skills/**/*.md` 中找 `tools/ops/<name>`：
 
 - 命中 **216 个 md 文件 / 614 行**；
 - 其中启用卡 **11 个文件 / 35 行**；
 - 也就是说，一次性删引用会砍掉大量卡内命令和说明，不是“清理几个空文件”。
 
-**处置规则**：默认不删卡内引用。要做就先生成 `DEAD-REFS.md`（文件、行号、缺失名），把原卡备份到 `/root/.hermes/skill-backups/<date>-deadrefs/`，再经操作员明确点名后逐条处理；否则保持 `manual` 并让 gate 红着。
+**处置规则**：默认不删卡内引用。要做就先生成 `DEAD-REFS.md`（文件、行号、缺失名），把原卡备份到 `<DSH_HOME>/skill-backups/<date>-deadrefs/`，再经操作员明确点名后逐条处理；否则保持 `manual` 并让 gate 红着。
 
 ## 本次实际删除了什么
 
 操作员说“没有用的你就删除掉啊”后，只删了**实体文件**：
 
-- `/root/.hermes/quarantine/20261021-safe-substitutes/`：5 个安全替代版 + README；
-- `/root/.hermes/quarantine/20261021-unauthorized-narrowed/`：8 个收窄入口 + `_ops_http.py` + README；
+- `<DSH_HOME>/quarantine/20261021-safe-substitutes/`：5 个安全替代版 + README；
+- `<DSH_HOME>/quarantine/20261021-unauthorized-narrowed/`：8 个收窄入口 + `_ops_http.py` + README；
 - 合计 **16 个文件、0 残留**，随后删除空目录；
 - 同步把 `CLOSURE-AUDIT.md`、`tools/ops/README.md`、`campaign-router`、审计 references 里的“已隔离/隔离区路径”改成“已删除/无保留副本”；重跑 `arsenal_build.py`（2,173 / 374 / 1,799 / 1,856）和 `selftest.py`（30/30）。
 
@@ -40,14 +40,14 @@
 ## 复验命令
 
 ```bash
-cd /root/TGSEC-Qtzuu
+cd <REPO>
 python3 tools/ops/coverage_gate.py --active --strict --top 3   # exit 1，9 个缺口
 python3 tools/ops/coverage_gate.py --strict --top 3           # exit 1，106 个缺口
 python3 tools/ops/callability_gate.py --strict               # exit 0，见 gate 自报
 python3 tools/ops/resolve_asset_paths.py --top 6             # unresolved=6
 python3 tools/ops/consolidate_playbooks.py                   # missing=0 说明已生成
-python3 /root/.hermes/arsenal/arsenal_build.py
-python3 /root/.hermes/arsenal/selftest.py                    # 30/30
+python3 <DSH_HOME>/arsenal/arsenal_build.py
+python3 <DSH_HOME>/arsenal/selftest.py                    # 30/30
 ```
 
 ## 文档同步坑

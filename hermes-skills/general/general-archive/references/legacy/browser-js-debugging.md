@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/software-development/browser-js-debugging/SKILL.md on 2026-10-21 -->
-
 ---
 name: browser-js-debugging
+aliases: ["点按钮没反应", "网页报错抓console", "headless抓前端错误", "页面交互失效排查"]
 description: "网页JS报错/交互失效诊断: headless Chrome+CDP抓console错误。触发: 按钮不跳转。"
 version: 1.0.0
 author: Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     category: software-development
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/software-development/browser-js-debugging`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/browser-js-debugging/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/software-development/browser-js-debugging/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/software-development/browser-js-debugging`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/browser-js-debugging/…')`，不要相对 `references/legacy/` 解析。
 
 # 浏览器 JS 诊断(headless Chrome + CDP)
 

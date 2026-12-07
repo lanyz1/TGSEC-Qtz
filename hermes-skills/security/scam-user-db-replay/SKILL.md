@@ -1,5 +1,6 @@
 ---
 name: scam-user-db-replay
+aliases: ["诈骗app拉不了用户", "批量用户数据导不出来", "想扒诈骗后台用户库", "接口把批量查询封了"]
 description: "Use when a CN scam app blocks bulk user data."
 version: 1.0.0
 tags: [cn-scam, credential-replay, login-oracle, id-photo, team-tree, stored-xss, fastadmin]

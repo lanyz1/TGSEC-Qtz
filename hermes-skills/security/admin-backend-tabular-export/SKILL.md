@@ -1,5 +1,6 @@
 ---
 name: admin-backend-tabular-export
+aliases: ["后台数据全量拉下来", "导出成Excel交付", "把列表数据抓全存表"]
 description: Use when 把授权后台数据抓全并交付 Excel（全量拉本地/整理excel）。
 ---
 

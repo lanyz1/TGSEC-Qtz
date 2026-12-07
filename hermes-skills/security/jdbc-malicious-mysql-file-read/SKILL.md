@@ -1,5 +1,6 @@
 ---
 name: jdbc-malicious-mysql-file-read
+aliases: ["数据库连接测试能不能打", "填个jdbc让目标反连", "LOADDATA读文件怎么弄", "假MySQL服务端怎么起"]
 description: >-
   Use when 目标有「数据库连接测试」类未授权端点（JimuReport /jmreport/testConnection、报表/数据源管理、
   Druid 监控台）：填 jdbc:mysql://攻击机 让目标反连假 MySQL，服务端回 LOAD DATA LOCAL INFILE

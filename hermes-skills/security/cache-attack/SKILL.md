@@ -1,5 +1,6 @@
 ---
 name: cache-attack
+aliases: ["缓存HIT了能干嘛", "CDN缓存能不能投毒", "缓存投毒试一下", "响应头有缓存标记怎么打"]
 description: Poison CDN cache or deceive when X-Cache header is detected.
 version: 1.1.0
 revision_date: 2026-07-25

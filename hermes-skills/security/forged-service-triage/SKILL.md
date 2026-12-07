@@ -1,5 +1,6 @@
 ---
 name: forged-service-triage
+aliases: ["扫出来的服务是假的吧", "这个未授权是真的吗", "蜜罐还是真服务", "验证一下是不是伪造的"]
 description: "Use when unauth service found — verify forged vs real."
 ---
 

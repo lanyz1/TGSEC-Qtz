@@ -1,5 +1,6 @@
 ---
 name: finding-traffic-evidence-chain
+aliases: ["证据怎么跟流量绑一起", "报告要卡证据版本", "原始报文怎么导出", "快照哈希怎么校验"]
 description: "当要把漏洞发现与真实流量、命令输出绑成防篡改证据链、写报告要卡证据版本、事后要复盘或导出原始报文时加载本卡。覆盖发现入库的单事务落库、快照 SHA-256 内容寻址与 blob 落盘隔离、baseline/proof/verification/supporting 四种用途与全量排序校验、evidence_version 乐观锁与 report_evidence_version 门禁（旧写落 -1）、/api/exploration/findings/{id}/traffic 整组接口与 400/403/404/409/422 边界、24 小时宽限回收与归档重装。触发词：证据链、流量绑定、快照、证据版本、报告版本、导出报文、复盘取证。"
 sources: art-content, operator_experience
 ---

@@ -1,5 +1,6 @@
 ---
 name: defi-attack-patterns
+aliases: ["闪电贷攻击怎么复现", "预言机价格被操纵了", "MEV三明治怎么套利", "跨链桥漏洞怎么打", "治理提案被大户操纵"]
 description: >-
   测绘引擎·DeFi attack pattern playbook. Use when analyzing flash loan attacks, price oracle m
   anipulation, MEV sandwich attacks, governance exploits, bridge vulnerabilities, and toke

@@ -1,5 +1,6 @@
 ---
 name: hashcat-crack
+aliases: ["抓到哈希怎么破出密码", "ntlmv2拿什么跑明文", "tgs票据怎么离线破", "sha那串怎么还原明文"]
 description: 使用 hashcat 进行密码哈希离线破解。当获取到密码哈希（NTLM/NTLMv2/Kerberos TGS/AS-REP/SHA/MD5/bcrypt/NetNTLMv2）需要还原明文密码时使用。hashcat 是 GPU…
 metadata:
   tags: "hashcat,crack,hash,password,ntlm,kerberos,tgs,md5,sha,密码,破解,GPU,john,哈希"

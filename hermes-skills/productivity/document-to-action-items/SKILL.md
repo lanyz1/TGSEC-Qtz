@@ -1,5 +1,6 @@
 ---
 name: document-to-action-items
+aliases: ["从合同里抽截止日期", "文档里有哪些要办的事", "把义务条款挑出来", "找出文件里的任务和期限"]
 description: "Extract cited obligations, deadlines, tasks from documents."
 version: 0.1.0
 author: Ben Barclay (benbarclay), Hermes Agent

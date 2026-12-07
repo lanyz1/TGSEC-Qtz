@@ -1,5 +1,6 @@
 ---
 name: code-maturity-assessor
+aliases: ["代码成熟度打分", "给代码库评个分", "代码质量评估怎么做"]
 description: >-
  测绘引擎·Systematic code maturity assessment using Trail of Bits' 9-category framework.
  Analyzes codebase for arithmetic safety, auditing practices, access controls,

@@ -1,5 +1,6 @@
 ---
 name: authorized-bootkit-audit
+aliases: ["机器是不是中了bootkit", "查下UEFI有没有被改", "MBR被写过没有", "开机启动项里有异物", "主板固件里有没有马"]
 description: >-
   授权主机启动链审计。触发：bootkit、rootkit、MBR、UEFI 植入、EFI 启动项、NVRAM。
   默认只读。标记只写案卷，不改 MBR/ESP。

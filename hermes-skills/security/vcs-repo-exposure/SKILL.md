@@ -1,5 +1,6 @@
 ---
 name: vcs-repo-exposure
+aliases: ["git泄露扒源码", "dumper拉不下来源码", "站点下svn目录还在", "源码到手了怎么审"]
 description: "触发: .git/.svn 暴露、git-dumper 失败、源码到手要审。"
 version: 1.0.0
 license: MIT

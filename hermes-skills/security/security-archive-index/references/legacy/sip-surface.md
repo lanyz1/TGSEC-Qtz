@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/sip-surface/SKILL.md on 2026-10-21 -->
-
 ---
 name: sip-surface
+aliases: ["5060端口是干什么的", "电话交换机指纹怎么认", "语音网关后台怎么进", "网络电话那套怎么摸"]
 description: >-
   授权 SIP OPTIONS 指纹。触发：SIP、VoIP、5060、OPTIONS sip。
   FreePBX 后台走 freepbx-unauth-rce。禁止 INVITE/注册轰炸。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/sip-surface`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sip-surface/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/sip-surface/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/sip-surface`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/sip-surface/…')`，不要相对 `references/legacy/` 解析。
 
 # SIP 面（测绘引擎）
 

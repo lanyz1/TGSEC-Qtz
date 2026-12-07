@@ -1,5 +1,6 @@
 ---
 name: php-core-dos-toctou-2026
+aliases: ["PHP一崩worker全没了", "传个23字节就能打崩", "flock抢锁有没有条件竞争", "session文件被清空了", "GC双重释放能触发吗"]
 description: "Use when PHP worker churn/DoS is in scope — 23-byte C: crasher, GC double-free, flock TOCTOU, session-wipe."
 ---
 

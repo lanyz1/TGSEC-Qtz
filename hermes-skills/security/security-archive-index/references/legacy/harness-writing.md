@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/harness-writing/SKILL.md on 2026-10-21 -->
-
 ---
 name: harness-writing
+aliases: ["fuzz入口函数怎么写", "模糊测试的靶子函数怎么接数据", "给这个库写个fuzz入口"]
 description: >-
  测绘引擎·Techniques for writing effective fuzzing harnesses across languages. Use when
  creating new fuzz targets or improving existing harness code. --- # Writing Fuzzing
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/harness-writing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/harness-writing/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/harness-writing/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/harness-writing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/harness-writing/…')`，不要相对 `references/legacy/` 解析。
 
 # harness-writing（测绘引擎）
 

@@ -1,5 +1,6 @@
 ---
 name: mobile-app-center-config-reverse
+aliases: ["app拉配置带个加密code", "配置接口code参数加密", "app中心配置解不开"]
 description: Use when an app fetches an encrypted ?code= config.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: cs-saas-tenant-enumeration
+aliases: ["客服系统能不能跨租户", "改个租户ID能看到别家吗", "客服后台租户怎么区分", "这套客服SaaS有几个客户"]
 description: "Use when a target embeds a multi-tenant 客服 SaaS plane."
 version: 1.0.0
 tags: [pentest, support-chat, saas, multi-tenant, kefu, wiseengage, openkf, brand-farming]

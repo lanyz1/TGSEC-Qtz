@@ -1,5 +1,6 @@
 ---
 name: graphql-and-hidden-parameters
+aliases: ["graphql还有隐藏参数", "接口有没藏着的字段", "隐藏参数怎么挖出来"]
 description: >-
   GraphQL and hidden parameter testing playbook. Use when exploring introspection, batching, undocumented fields, hidden parameters, schema abuse, and GraphQL authorization gaps.
 ---

@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/classical-cipher-analysis/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/classical-cipher-analysis/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/classical-cipher-analysis/SKILL.md on 2026-10-21 -->
-
 ---
 name: classical-cipher-analysis
+aliases: ["维吉尼亚怎么解", "替换密码频率分析", "CTF密文没头绪"]
 description: >-
   Classical cipher analysis playbook. Use when encountering substitution
   ciphers, Vigenere, transposition, XOR, or encoded text in CTF challenges
@@ -12,11 +8,16 @@ description: >-
   cryptanalysis.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/classical-cipher-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/classical-cipher-analysis/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/classical-cipher-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/classical-cipher-analysis/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/classical-cipher-analysis/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/classical-cipher-analysis/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/classical-cipher-analysis/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/classical-cipher-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/classical-cipher-analysis/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/classical-cipher-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/classical-cipher-analysis/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/classical-cipher-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/classical-cipher-analysis/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/classical-cipher-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/classical-cipher-analysis/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Classical Cipher Analysis — Expert Cryptanalysis Playbook
 

@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/security-awareness-assessment/SKILL.md on 2026-10-21 -->
-
 ---
 name: security-awareness-assessment
+aliases: ["测员工会不会点钓鱼", "钓鱼演练命中率多少", "员工安全意识怎么打分"]
 description: 📊 员工安全意识评估 (Security Awareness Assessment)
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/security-awareness-assessment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/security-awareness-assessment/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/security-awareness-assessment/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/security-awareness-assessment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/security-awareness-assessment/…')`，不要相对 `references/legacy/` 解析。
 
 # 📊 员工安全意识评估 (Security Awareness Assessment)
 # 📊 员工安全意识评估 (Security Awareness Assessment)

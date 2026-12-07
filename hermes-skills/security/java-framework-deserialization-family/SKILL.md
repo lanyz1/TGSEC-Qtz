@@ -1,5 +1,6 @@
 ---
 name: java-framework-deserialization-family
+aliases: ["Spring内存马怎么打", "Shiro一直打不进去", "Fastjson版本怎么绕", "内存马会不会被杀"]
 description: "Java框架漏洞利用时使用。触发: Spring, Shiro, Fastjson, 内存马。"
 version: 1.0.0
 license: MIT

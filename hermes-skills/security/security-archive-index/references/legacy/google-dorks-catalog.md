@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/google-dorks-catalog/SKILL.md on 2026-10-21 -->
-
 ---
 name: google-dorks-catalog
+aliases: ["谷歌语法找配置文件", "搜到一堆泄露密钥", "用谷歌搜后台登录页", "谷歌语法搜密码文件"]
 description: "High-precision Google dorks for exposed configs, secrets, and credentials -- real-world validated"
 version: 1.1.0
 revision_date: 2026-07-25
@@ -13,7 +12,9 @@ tags: [meta, google-dorks, secrets, passive-recon, osint]
 category: meta
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/google-dorks-catalog`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/google-dorks-catalog/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/google-dorks-catalog/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/google-dorks-catalog`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/google-dorks-catalog/…')`，不要相对 `references/legacy/` 解析。
 
 # Google Dorks Catalog -- Exposed Configs & Secrets
 

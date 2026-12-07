@@ -1,5 +1,6 @@
 ---
 name: cloud-fleet-mass-scan
+aliases: ["整个云段扫一遍面板", "批量扫C段找后台", "扫出来一堆假服务", "云上主机批量探活"]
 description: "Use when 批量扫云段找面板池并剔除 mock 假服务。"
 version: 1.0.0
 license: MIT

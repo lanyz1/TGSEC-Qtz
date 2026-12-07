@@ -1,19 +1,19 @@
-<!-- archived from /root/.hermes/skills/security/intranet-penetration-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/intranet-penetration-testing/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/intranet-penetration-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: intranet-penetration-testing
 description: 内网渗透测试深度专业技能：本地信息收集与凭证窃取(mimikatz/LSASS/ntds.dit)、内网探测与隐藏隧道(frp/Chisel/DNS/ICMP)、Windows/Linux提权、横向移动矩阵(IPC/WMI/DCOM/PSEXEC)、AD域渗透与域控接管(Zerologon/Kerberoast/ADCS)、权限维持与痕迹清除、免杀与C2、AI大模型内网攻击面(Ollama/vLLM/向量数据库/RAG/MCP/Agent)、AI辅助红队作战(路径分析/免杀增强/自动化)
 version: 1.0.0
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/intranet-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/intranet-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/intranet-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/intranet-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/intranet-penetration-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/intranet-penetration-testing/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/intranet-penetration-testing/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/intranet-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/intranet-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/intranet-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/intranet-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/intranet-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/intranet-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/intranet-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/intranet-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
 
 # 内网渗透测试深度技能
 

@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/github/github-auth/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/github/github-auth/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/github/github-auth/SKILL.md on 2026-10-21 -->
-
 ---
 name: github-auth
+aliases: ["访问令牌和密钥怎么配", "https推代码老要token", "sshkey加不上怎么办", "gh登录一直失败"]
 description: "GitHub auth setup: HTTPS tokens, SSH keys, gh CLI login."
 version: 1.1.0
 author: Hermes Agent
@@ -16,11 +12,16 @@ metadata:
     related_skills: [github-pr-workflow, github-code-review, github-issues, github-repo-management]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/github/github-auth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/github/github-auth/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/github/github-auth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/github/github-auth/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/github/github-auth/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/github/github-auth/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/github/github-auth/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/github/github-auth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/github/github-auth/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/github/github-auth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/github/github-auth/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/github/github-auth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/github/github-auth/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/github/github-auth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/github/github-auth/…')`，不要相对 `references/legacy/` 解析。
 
 # GitHub Authentication Setup
 

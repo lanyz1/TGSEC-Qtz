@@ -1,5 +1,6 @@
 ---
 name: code-obfuscation-deobfuscation
+aliases: ["花指令壳怎么脱", "虚拟机保护怎么还原", "反混淆看不懂逻辑", "不透明谓词怎么处理"]
 description: >-
   测绘引擎·Code obfuscation analysis and deobfuscation playbook. Use when reversing binaries p
   rotected by junk code, opaque predicates, self-modifying code, control flow flattening, 

@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/type-juggling/SKILL.md on 2026-10-21 -->
-
 ---
 name: type-juggling
+aliases: ["PHP弱类型怎么绕", "双等号比较能不能绕过", "0e开头能不能撞", "传个数组绕过校验"]
 description: >-
   测绘引擎·PHP type juggling and weak comparison (`==`) bypass. Use when authentication, HMAC/
   signature checks, or token validation uses loose equality, numeric coercion, or hash com
   parisons without strict types — common in legacy PHP and CTF-style code paths.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/type-juggling`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/type-juggling/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/type-juggling/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/type-juggling`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/type-juggling/…')`，不要相对 `references/legacy/` 解析。
 
 # type-juggling（测绘引擎）
 

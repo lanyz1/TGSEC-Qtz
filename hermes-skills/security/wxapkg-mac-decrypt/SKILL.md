@@ -1,5 +1,6 @@
 ---
 name: wxapkg-mac-decrypt
+aliases: ["苹果版微信小程序包解开", "小程序包解密怎么搞", "V1MMWX加密包怎么破", "微信小程序包打不开"]
 description: >-
   Mac 微信小程序 wxapkg V1MMWX 加密包解密与解包。
   触发：Mac wxapkg / V1MMWX / 微信桌面版小程序包 / 56 31 4D 4D 57 58 / Mac WeChat decrypt。

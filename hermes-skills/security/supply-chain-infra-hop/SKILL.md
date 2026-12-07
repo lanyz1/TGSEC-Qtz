@@ -1,5 +1,6 @@
 ---
 name: supply-chain-infra-hop
+aliases: ["主站打不动换供应商下手", "代码仓库能不能登进去", "镜像仓库能不能拉下来", "日志库里拖一把数据", "运维那套栈有没有弱口令"]
 description: 主站加固打不动就打供应商运维栈(Gitea/Harbor/ES)→日志库拖库。
 version: 1.0.0
 license: MIT

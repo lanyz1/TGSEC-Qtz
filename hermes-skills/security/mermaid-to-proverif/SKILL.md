@@ -1,5 +1,6 @@
 ---
 name: mermaid-to-proverif
+aliases: ["时序图转proverif", "协议图怎么验证", "mermaid图能转形式化吗", "协议安全性怎么形式验证"]
 description: >-
  测绘引擎·Translates Mermaid sequenceDiagrams describing cryptographic protocols into
  ProVerif formal verification models (.pv files). Use when generating a ProVerif model,

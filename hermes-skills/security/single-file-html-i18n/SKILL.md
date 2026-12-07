@@ -1,5 +1,6 @@
 ---
 name: single-file-html-i18n
+aliases: ["html改多语言把js搞崩了", "单文件页面加i18n就白屏", "翻译完样式全乱了"]
 description: >-
   测绘引擎·Single-file HTML i18n breaks JS/CSS; AI agent handoff too.
 owned: true

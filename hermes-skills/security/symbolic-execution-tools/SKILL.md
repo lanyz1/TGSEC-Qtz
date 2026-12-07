@@ -1,5 +1,6 @@
 ---
 name: symbolic-execution-tools
+aliases: ["angr跑不出解怎么办", "约束求解解不出flag", "Z3卡住了怎么调", "用符号执行逆CTF题", "模拟执行跑飞了"]
 description: >-
   测绘引擎·Symbolic execution and constraint solving playbook. Use when solving CTF reversing 
   challenges, recovering keys, bypassing checks, or automating binary analysis with angr, 

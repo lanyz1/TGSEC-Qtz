@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/redteam-cmdi-detail-pack/SKILL.md on 2026-10-21 -->
-
 ---
 name: redteam-cmdi-detail-pack
 description: Domain routing and boundary guidance for authorized operating system command injection testing, including direct injection, blind injection, out-of-band…
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/redteam-cmdi-detail-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-cmdi-detail-pack/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/redteam-cmdi-detail-pack/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/redteam-cmdi-detail-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/redteam-cmdi-detail-pack/…')`，不要相对 `references/legacy/` 解析。
 
 # OS 命令注入测试
 

@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/js-secrets-extraction/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/js-secrets-extraction/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/js-secrets-extraction/SKILL.md on 2026-10-21 -->
-
 ---
 name: js-secrets-extraction
+aliases: ["js里有没有硬编码key", "前端包里有aksk吗", "sourcemap里翻密钥", "接口token写死在前端"]
 description: "Analyze JS bundles and source maps for hardcoded secrets, API keys, JWTs, and internal endpoints"
 version: 1.1.0
 revision_date: 2026-07-25
@@ -13,11 +9,16 @@ category: recon
 tags: [js, secrets, API-key, jwt, source-map, recon]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/js-secrets-extraction`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/js-secrets-extraction/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/js-secrets-extraction`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/js-secrets-extraction/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/js-secrets-extraction/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/js-secrets-extraction/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/js-secrets-extraction/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/js-secrets-extraction`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/js-secrets-extraction/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/js-secrets-extraction`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/js-secrets-extraction/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/js-secrets-extraction`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/js-secrets-extraction/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/js-secrets-extraction`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/js-secrets-extraction/…')`，不要相对 `references/legacy/` 解析。
 
 # JS Bundle & Source Map Analysis -- Secret Extraction
 

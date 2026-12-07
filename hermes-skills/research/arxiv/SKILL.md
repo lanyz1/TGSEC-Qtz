@@ -1,5 +1,6 @@
 ---
 name: arxiv
+aliases: ["帮我搜篇论文", "按作者找论文", "找找那篇paper", "论文库里翻一下"]
 description: "Search arXiv papers by keyword, author, category, or ID."
 version: 1.0.0
 author: Hermes Agent

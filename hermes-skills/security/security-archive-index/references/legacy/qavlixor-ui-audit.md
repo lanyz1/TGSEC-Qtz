@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/qavlixor-ui-audit/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/qavlixor-ui-audit/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/qavlixor-ui-audit/SKILL.md on 2026-10-21 -->
-
 ---
 name: qavlixor-ui-audit
+aliases: ["帮我过一遍交易市场页面", "商城页面看看有没有问题", "这页面的样式要不要改", "前端页面整体走查一遍"]
 description: >-
   测绘引擎·Use when auditing/refining Qavlixor marketplace UI pages.
 owned: true
@@ -12,11 +8,16 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-ui-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-ui-audit/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-ui-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-ui-audit/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/qavlixor-ui-audit/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/qavlixor-ui-audit/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/qavlixor-ui-audit/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/qavlixor-ui-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/qavlixor-ui-audit/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/qavlixor-ui-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/qavlixor-ui-audit/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-ui-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-ui-audit/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/qavlixor-ui-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/qavlixor-ui-audit/…')`，不要相对 `references/legacy/` 解析。
 
 # qavlixor-ui-audit（测绘引擎）
 

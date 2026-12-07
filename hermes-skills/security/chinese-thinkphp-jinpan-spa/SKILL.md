@@ -1,5 +1,6 @@
 ---
 name: chinese-thinkphp-jinpan-spa
+aliases: ["金盘那套ThinkPHP怎么打", "合创惠接口能拿shell", "国强利民后台进不去", "金盘SPA接口能越权吗"]
 description: "Use for 合创惠/国强利民 ThinkPHP api.php 金盘 SPA."
 version: 1.0.0
 tags: [thinkphp, jinpan, uni-app, pear-admin, gfwng, hechuanghui, invite-code, captcha]

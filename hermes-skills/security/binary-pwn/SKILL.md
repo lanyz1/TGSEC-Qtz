@@ -1,5 +1,6 @@
 ---
 name: binary-pwn
+aliases: ["有个二进制程序先看保护", "栈溢出点怎么找", "ROP链怎么拼", "远程打不通是不是偏移错了"]
 description: >-
  授权目标/靶场上的通用二进制 Pwn 初筛与作业路由：保护位、敏感字符串、ROP gadget 摘要。
  用户提到 pwn、ELF、ROP、checksec、栈溢出、二进制漏洞、objdump 逆向时使用。

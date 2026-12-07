@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/nine-stage-router/SKILL.md on 2026-10-21 -->
-
 ---
 name: nine-stage-router
+aliases: ["九阶段那套怎么走", "从信息收集到提权全套", "WAF绕不过看哪篇", "CDN溯源用哪个"]
 description: >-
  路由到 docs/learning/nine-stage 中的九阶段详解与通用安全 Skill。
  用户提到信息收集/漏洞扫描/GetShell/免杀/隧道/弱口令/提权/横向/辅助、
@@ -9,7 +8,9 @@ description: >-
  业务假支付/PocketBase/BPP/Spring Gateway 仍优先对应专用 skill/playbook。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/nine-stage-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nine-stage-router/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/nine-stage-router/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/nine-stage-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/nine-stage-router/…')`，不要相对 `references/legacy/` 解析。
 
 # 九阶段技能路由
 

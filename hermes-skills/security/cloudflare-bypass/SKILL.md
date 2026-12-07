@@ -1,5 +1,6 @@
 ---
 name: cloudflare-bypass
+aliases: ["挂CDN了怎么打", "找源站真实IP", "一直卡在人机验证", "429限流过不去", "那个clearance怎么拿"]
 description: >-
   Cloudflare 应对与绕过总技（决策树五路径）。目标挂 CF 时：先判打的是哪一层，再从
   5 条路径选一条：A.找源站直连 / B.伪造CF头绕源站403 / C.边缘绕过破429+OpenAPI /

@@ -365,7 +365,7 @@ finally:
 Resulting in:
 
 ```powershell
-PS C:\Users\ah\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption> python .\edge_com_abe.py
+PS C:\Users\<USER>\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption> python .\edge_com_abe.py
 Attempting to load type library from: C:\Program Files (x86)\Microsoft\Edge\Application\136.0.3240.64\elevation_service.exe
 Successfully loaded type library: ElevatorLib (Doc: 'Elevator 1.0 Type Library')
 

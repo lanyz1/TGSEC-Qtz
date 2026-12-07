@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/desktop-software-reversing/SKILL.md on 2026-10-21 -->
-
 ---
 name: desktop-software-reversing
+aliases: ["卡密怎么绕过", "Electron的asar怎么解", "客户端授权能破吗", "exe里有后门怎么查", "桌面包怎么反编译"]
 description: >-
   测绘引擎·逆向 Windows/Electron 软件:卡密授权绕过、asar 解包重打包、后门排查、CTF 提交包。
 owned: true
@@ -9,7 +8,9 @@ tier: ops
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/desktop-software-reversing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/desktop-software-reversing/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/desktop-software-reversing/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/desktop-software-reversing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/desktop-software-reversing/…')`，不要相对 `references/legacy/` 解析。
 
 # desktop-software-reversing（测绘引擎）
 

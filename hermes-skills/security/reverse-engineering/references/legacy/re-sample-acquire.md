@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/re-sample-acquire/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/re-sample-acquire/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-sample-acquire
@@ -10,7 +10,7 @@ description: >
 capabilities: [sample-acquisition]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/re-sample-acquire`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-sample-acquire/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/re-sample-acquire`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-sample-acquire/…')`，不要相对 `references/legacy/` 解析。
 
 # 样本现场采集（从现象到可用样本）
 

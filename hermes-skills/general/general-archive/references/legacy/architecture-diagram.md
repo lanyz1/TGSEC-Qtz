@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/creative/architecture-diagram/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/creative/architecture-diagram/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/creative/architecture-diagram/SKILL.md on 2026-10-21 -->
-
 ---
 name: architecture-diagram
+aliases: ["画个暗色架构图", "帮我把拓扑画成图", "云上架构出张示意图", "用HTML画基础设施图"]
 description: "Dark-themed SVG architecture/cloud/infra diagrams as HTML."
 version: 1.0.0
 author: Cocoon AI (hello@cocoon-ai.com), ported by Hermes Agent
@@ -17,11 +13,16 @@ metadata:
     related_skills: [concept-diagrams, excalidraw]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/architecture-diagram`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/architecture-diagram/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/creative/architecture-diagram`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/architecture-diagram/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/creative/architecture-diagram/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/creative/architecture-diagram/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/creative/architecture-diagram/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/architecture-diagram`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/architecture-diagram/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/architecture-diagram`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/architecture-diagram/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/architecture-diagram`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/architecture-diagram/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/architecture-diagram`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/architecture-diagram/…')`，不要相对 `references/legacy/` 解析。
 
 # Architecture Diagram Skill
 

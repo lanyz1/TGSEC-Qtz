@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/graph-evolution/SKILL.md on 2026-10-21 -->
-
 ---
 name: graph-evolution
+aliases: ["对比两个版本看多了哪些口子", "代码改版后多了什么洞", "比一下两个tag的代码差异", "两次提交之间结构变了啥"]
 description: >-
  测绘引擎·Compares Trailmark code graphs at two source code snapshots (git commits, tags, or
  directories) to surface security-relevant structural changes. Detects new attack paths,
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/graph-evolution`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/graph-evolution/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/graph-evolution/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/graph-evolution`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/graph-evolution/…')`，不要相对 `references/legacy/` 解析。
 
 # graph-evolution（测绘引擎）
 

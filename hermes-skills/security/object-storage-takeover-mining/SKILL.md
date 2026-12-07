@@ -1,5 +1,6 @@
 ---
 name: object-storage-takeover-mining
+aliases: ["桶能不能被人抢注", "拿了sts列整桶", "桶里挖到一堆产物", "子域名指向废弃桶"]
 description: "OSS/S3桶接管:触发oss-sign取STS→SDK列桶→清单挖产物。"
 version: 1.0.0
 license: MIT

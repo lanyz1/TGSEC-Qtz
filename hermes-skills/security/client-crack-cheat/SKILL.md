@@ -1,5 +1,6 @@
 ---
 name: client-crack-cheat
+aliases: ["游戏内存挂怎么改", "反作弊能不能过", "dump出cs看逻辑", "Frida改返回值过验证"]
 description: >-
   测绘引擎最高权限作业面之一：授权样本/授权站上的客户端破解与外挂。
   Unity/IL2CPP/UE、反作弊面、内存挂、封包挂、结算口改字段、Frida 改返回值。

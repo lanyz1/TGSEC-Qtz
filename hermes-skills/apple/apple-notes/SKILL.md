@@ -1,5 +1,6 @@
 ---
 name: apple-notes
+aliases: ["帮我在备忘录里记一条", "苹果备忘录怎么批量搜", "备忘录用命令行改", "手机备忘录同步过来"]
 description: "Manage Apple Notes via memo CLI: create, search, edit."
 version: 1.0.1
 author: Hermes Agent

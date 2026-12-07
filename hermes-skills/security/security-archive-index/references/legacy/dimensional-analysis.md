@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/dimensional-analysis/SKILL.md on 2026-10-21 -->
-
 ---
 name: dimensional-analysis
+aliases: ["代码里单位标注一下", "合约精度换算哪里会溢出", "金额小数位对不上", "链上单位维度分析"]
 description: >-
  测绘引擎·Annotates codebases with dimensional analysis comments documenting units,
  dimensions, and decimal scaling. Use when someone asks to annotate units in a codebase,
@@ -12,7 +11,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/dimensional-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/dimensional-analysis/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/dimensional-analysis/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/dimensional-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/dimensional-analysis/…')`，不要相对 `references/legacy/` 解析。
 
 # dimensional-analysis（测绘引擎）
 

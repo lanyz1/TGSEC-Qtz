@@ -1,5 +1,6 @@
 ---
 name: member-pii-reachability-audit
+aliases: ["姓名手机身份证能不能拿到", "会员三件套到底取不取到", "这组数据交付不了", "缺哪几个字段要说明"]
 description: "Use when delivering member PII trilogies or explaining gaps."
 version: 1.0.0
 tags: [pii, ledger, reachability, member-platform, delivery, gap-report]

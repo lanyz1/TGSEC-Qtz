@@ -1,5 +1,6 @@
 ---
 name: http-smuggling-protocol-abuse
+aliases: ["h2c能不能走私", "CRLF注入试试看", "Host头攻击怎么打", "协议层滥用怎么下手"]
 description: "HTTP走私/协议滥用时使用。触发: CL.TE, TE.CL, h2c走私, CRLF注入, Host头攻击。"
 version: 1.0.0
 license: MIT

@@ -1,5 +1,6 @@
 ---
 name: staff-review-xss-arming
+aliases: ["后台审核处打存储xss", "客服审核能弹窗吗", "员工审核界面xss", "审核通过触发xss"]
 description: Use when arming stored XSS via staff review/apply flows.
 version: 1.0.0
 license: MIT

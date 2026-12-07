@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/research/competitor-news-monitor/SKILL.md on 2026-10-21 -->
-
 ---
 name: competitor-news-monitor
+aliases: ["盯一下同行有没有大新闻", "关注那家公司最近动态", "看看竞品发了啥", "帮我把对手消息汇总"]
 description: "Watch named companies for material news; cited digests."
 version: 0.1.0
 author: Ben Barclay (benbarclay), Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [blogwatcher]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/research/competitor-news-monitor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/research/competitor-news-monitor/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/research/competitor-news-monitor/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/research/competitor-news-monitor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/research/competitor-news-monitor/…')`，不要相对 `references/legacy/` 解析。
 
 # Competitor News Monitor
 

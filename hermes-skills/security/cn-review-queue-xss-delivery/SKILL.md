@@ -1,5 +1,6 @@
 ---
 name: cn-review-queue-xss-delivery
+aliases: ["审核队列里打xss", "申请链接后台会点开", "审核页面执行我的url", "后台看我填的链接"]
 description: Use when a CN admin review queue renders applicant URLs.
 ---
 

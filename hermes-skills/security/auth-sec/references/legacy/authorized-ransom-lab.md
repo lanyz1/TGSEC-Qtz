@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/authorized-ransom-lab/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/authorized-ransom-lab/SKILL.md on 2026-10-21 -->
 
 ---
 name: authorized-ransom-lab
@@ -8,7 +8,7 @@ description: >-
   禁止动 / /etc 系统盘。不是对外发放的勒索构建器。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/authorized-ransom-lab`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/authorized-ransom-lab/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/authorized-ransom-lab`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/authorized-ransom-lab/…')`，不要相对 `references/legacy/` 解析。
 
 # 授权案卷勒索演练（测绘引擎）
 

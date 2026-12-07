@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/wolfstack-hardcoded-secret/SKILL.md on 2026-10-21 -->
-
 ---
 name: wolfstack-hardcoded-secret
+aliases: ["wolfstack默认密钥能直接进", "wsk密钥硬编码怎么用", "容器管理面没鉴权能exec", "拿集群密钥枚举容器"]
 description: >-
  授权目标上 WolfStack CVE-2026-73519：硬编码集群密钥 X-WolfStack-Secret 绕过鉴权，
  枚举容器并 exec。用户提到 WolfStack、CVE-2026-73519、X-WolfStack-Secret、
@@ -9,7 +8,9 @@ description: >-
  得壳后可读 .env 交接 fernet-session-decrypt / tg-cloud-panel。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/wolfstack-hardcoded-secret`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/wolfstack-hardcoded-secret/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/wolfstack-hardcoded-secret/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/wolfstack-hardcoded-secret`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/wolfstack-hardcoded-secret/…')`，不要相对 `references/legacy/` 解析。
 
 # WolfStack 硬编码集群密钥（Cursor Skill）
 

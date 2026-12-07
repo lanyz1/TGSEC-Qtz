@@ -1,5 +1,6 @@
 ---
 name: re-javacard
+aliases: ["SIM卡里的applet怎么读", "CAP文件怎么还原", "手机卡applet怎么逆向", "AID怎么找出来"]
 description: >
   Java Card / SIM 卡 applet 逆向：CAP 文件组件解析（规范 12 组件）、CAP 字节码（Java 子集）还原、AID 与安装参数、process(APDU) 分派。
   触发词：Java Card、javacard、CAP 文件、SIM 卡、USIM、applet、AID、银行卡、JCVM。

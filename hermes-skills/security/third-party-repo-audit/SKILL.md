@@ -1,5 +1,6 @@
 ---
 name: third-party-repo-audit
+aliases: ["下的仓库有没有后门", "跑之前先审一遍代码", "克隆的源码藏没藏东西", "这个依赖包干净吗"]
 description: >-
   测绘引擎·Audit a cloned/downloaded repo for backdoors before running.
 owned: true

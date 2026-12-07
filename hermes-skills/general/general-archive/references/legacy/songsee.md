@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/media/songsee/SKILL.md on 2026-10-21 -->
-
 ---
 name: songsee
+aliases: ["音频频谱怎么画", "mel特征提取用啥", "命令行看声谱图"]
 description: "Audio spectrograms/features (mel, chroma, MFCC) via CLI."
 version: 1.0.0
 author: community
@@ -15,7 +14,9 @@ prerequisites:
   commands: [songsee]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/media/songsee`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/media/songsee/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/media/songsee/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/media/songsee`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/media/songsee/…')`，不要相对 `references/legacy/` 解析。
 
 # songsee
 

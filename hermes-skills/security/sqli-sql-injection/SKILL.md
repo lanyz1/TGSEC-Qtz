@@ -1,5 +1,6 @@
 ---
 name: sqli-sql-injection
+aliases: ["sql注入完整打法", "查询参数直接进数据库", "带外注入怎么打"]
 description: >-
   SQL injection playbook. Use when input reaches SQL queries, authentication logic, sorting, filtering, reporting, or DB-specific blind and out-of-band execution paths.
 ---

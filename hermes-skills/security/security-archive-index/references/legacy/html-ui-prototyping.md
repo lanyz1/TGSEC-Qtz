@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/html-ui-prototyping/SKILL.md on 2026-10-21 -->
-
 ---
 name: html-ui-prototyping
+aliases: ["管理后台界面怎么排", "改一版后台页面看看", "后台页面反复调样式", "做个仪表盘页面"]
 description: >-
   测绘引擎·Use when building/iterating HTML admin-dashboard prototypes.
 owned: true
@@ -9,7 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/html-ui-prototyping`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/html-ui-prototyping/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/html-ui-prototyping/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/html-ui-prototyping`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/html-ui-prototyping/…')`，不要相对 `references/legacy/` 解析。
 
 # html-ui-prototyping（测绘引擎）
 

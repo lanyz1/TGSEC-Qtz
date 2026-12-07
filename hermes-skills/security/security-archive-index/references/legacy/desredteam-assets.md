@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/desredteam-assets/SKILL.md on 2026-10-21 -->
-
 ---
 name: desredteam-assets
+aliases: ["之前的资产放哪了", "desredteam目录怎么用", "上次的利用资产在哪", "宿主机对接经验有吗"]
 description: Use when 复用 DesRedTeam 资产, 查 desredteam_assets 目录或宿主机对接经验.
 tags: [desredteam, 资产复用, 红队平台, 工具注册表]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/desredteam-assets`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/desredteam-assets/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/desredteam-assets/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/desredteam-assets`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/desredteam-assets/…')`，不要相对 `references/legacy/` 解析。
 
 # DesRedTeam 资产对接(已落地)
 

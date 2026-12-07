@@ -1,5 +1,6 @@
 ---
 name: encrypted-js-shell-decoding
+aliases: ["JS整个文件被包壳了怎么还原", "登录算法藏在混淆里怎么抠", "前端JS混淆怎么解", "接口契约被加密JS挡住"]
 description: "Use when JS 整文件包壳需还原 API 契约与登录算法。"
 version: 1.0.0
 license: MIT

@@ -1,6 +1,6 @@
 ## Pitfalls
 
-- **Do NOT** use `os.path.expanduser('~')` inside `shutil` operations without checking it resolves first — on Windows it returns `C:\\Users\\<username>` which is correct.
+- **Do NOT** use `os.path.expanduser('~')` inside `shutil` operations without checking it resolves first — on Windows it returns `C:\Users\<USER>` which is correct.
 - **Do NOT** use `spawn` / `Popen` with a list on Windows for Node.js tools — `shell=True` with a string is more reliable.
 - **Do NOT** write `file:///` URLs manually for dynamic imports — use the regex conversion shown above to handle both absolute Windows paths and Unix paths.
 - **Do NOT** assume `process.env.HOME` exists on Windows — use `os.homedir()` from Python or `os.homedir()` from Node.js.

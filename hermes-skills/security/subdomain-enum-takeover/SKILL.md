@@ -1,5 +1,6 @@
 ---
 name: subdomain-enum-takeover
+aliases: ["子域枚举顺手查接管", "哪些子域能接管", "CNAME指到别人家", "枚举完回头看接管"]
 description: "子域名枚举与DNS接管检测时使用。触发: 子域名枚举, 子域爆破, subdomain, DNS接管。"
 version: 1.0.0
 license: MIT

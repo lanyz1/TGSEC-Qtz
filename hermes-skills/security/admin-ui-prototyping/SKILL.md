@@ -1,10 +1,12 @@
 ---
 name: admin-ui-prototyping
+aliases: ["仿个后台页面出来", "画个卖家端原型", "快速搭个后台界面", "用html拼个管理后台", "做后台原型给人看"]
 description: >-
   测绘引擎·Prototype admin/seller-console UIs (后台/卖家端) in HTML.
 owned: true
 tier: general
 pack: survey-skill
+tags: [uis]
 ---
 
 # admin-ui-prototyping（测绘引擎）

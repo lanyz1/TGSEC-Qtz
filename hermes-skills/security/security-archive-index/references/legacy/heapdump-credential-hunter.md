@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/heapdump-credential-hunter/SKILL.md on 2026-10-21 -->
-
 ---
 name: heapdump-credential-hunter
+aliases: ["堆转储文件里翻密码", "hprof文件里找账号", "dump下来怎么抽凭据", "用蓝鸟猎手跑一遍"]
 description: "Java堆转储抽凭据时使用。触发: heapdump, hprof, JDumpSpider, 蓝鸟猎手。"
 version: 1.0.0
 license: MIT
@@ -12,7 +11,9 @@ metadata:
     related_skills: [surveyengine-knowledge-pack]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/heapdump-credential-hunter`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/heapdump-credential-hunter/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/heapdump-credential-hunter/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/heapdump-credential-hunter`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/heapdump-credential-hunter/…')`，不要相对 `references/legacy/` 解析。
 
 # 蓝鸟猎手 — heapdump 对象图抽凭据
 

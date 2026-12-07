@@ -1,5 +1,6 @@
 ---
 name: cn-app-live-backend-discovery
+aliases: ["真后端地址找不到", "域名一直在换怎么跟", "App真实接口在哪", "抓包全是中转地址"]
 description: "Use when a CN app hides its live backend behind rotation."
 version: 1.0.0
 tags: [recon, cn, apk, flutter, openim, geo, xff, session]

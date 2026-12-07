@@ -1,5 +1,6 @@
 ---
 name: semgrep-rule-creator
+aliases: ["自己写静态扫描规则", "想加条自定义规则", "怎么盯住这种代码写法", "规则不会写求模板"]
 description: >-
  测绘引擎·Creates custom Semgrep rules for detecting security vulnerabilities, bug patterns,
  and code patterns. Use when writing Semgrep rules or building custom static analysis

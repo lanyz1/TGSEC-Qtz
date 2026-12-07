@@ -1,5 +1,6 @@
 ---
 name: upstream-sec-skill-registry
+aliases: ["去上游仓库拉点技能", "把别人家的技能库同步过来", "补库从哪几个源拉", "拉下来重复的怎么去掉"]
 description: Use when 要拉上游安全技能仓库补库。38 源索引+内容级去重闸。
 ---
 

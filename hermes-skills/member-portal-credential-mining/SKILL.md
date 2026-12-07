@@ -1,5 +1,6 @@
 ---
 name: member-portal-credential-mining
+aliases: ["后台进不去得要真账号", "会员后台没有账号密码", "怎么搞到能登录的号", "内部系统要真实账号"]
 description: Use when a closed member portal needs real accounts.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: fabio-path-acl-bypass
+aliases: ["Fabio的auth路由绕过", "fabio路径变体绕acl", "负载均衡auth被绕过"]
 description: "Use when 目标是 Fabio 负载均衡 <1.7.3：allow=/auth= 路由被 /./、//、%2e、/x/.. 路径变体绕过。"
 version: 1.0.0
 revision_date: 2026-11-24

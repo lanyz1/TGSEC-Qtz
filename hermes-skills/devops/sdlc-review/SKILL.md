@@ -1,5 +1,6 @@
 ---
 name: sdlc-review
+aliases: ["看板交接单怎么过", "验证完的结论往哪走", "把验证结果归档路由"]
 description: Review Kanban handoffs and route verified outcomes.
 version: 1.1.0
 author: Jakub Wolniewicz (@frizikk) + Hermes Agent

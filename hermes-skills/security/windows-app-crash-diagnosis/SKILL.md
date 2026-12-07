@@ -1,5 +1,6 @@
 ---
 name: windows-app-crash-diagnosis
+aliases: ["客户端一开就闪退", "程序老是崩怎么查", "软件点开就没了", "跑一会儿自己退出"]
 description: >-
   测绘引擎·Use when a Windows desktop app keeps crashing/闪退.
 owned: true

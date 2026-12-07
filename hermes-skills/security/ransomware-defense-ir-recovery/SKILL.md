@@ -1,5 +1,6 @@
 ---
 name: ransomware-defense-ir-recovery
+aliases: ["中了勒索病毒怎么恢复", "这勒索样本是哪个家族", "备份被加密了还能救吗", "勒索演练怎么取证"]
 description: "Use when 处置勒索/勒索演练:家族指纹、YARA、备份不可变、恢复。"
 ---
 

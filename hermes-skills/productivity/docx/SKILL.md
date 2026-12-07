@@ -1,5 +1,6 @@
 ---
 name: docx
+aliases: ["改Word文档", "批量填word模板", "读docx里的表格", "word加密打不开怎么办"]
 description: Create, read, edit, template, and review Word .docx files.
 version: 1.1.0
 author: Nous Research

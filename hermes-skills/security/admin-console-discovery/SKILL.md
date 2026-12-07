@@ -1,5 +1,6 @@
 ---
 name: admin-console-discovery
+aliases: ["找不到管理后台怎么办", "通配证书反查兄弟域", "vhost枚举找管理端"]
 description: "找不到管理端时用:通配证书反查兄弟域+vhost枚举。"
 version: 1.0.0
 license: MIT

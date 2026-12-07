@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/productivity/airtable/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/productivity/airtable/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/productivity/airtable/SKILL.md on 2026-10-21 -->
-
 ---
 name: airtable
+aliases: ["在线表格接口拉数据", "多维表格接口怎么调", "表格记录批量导入", "拿接口改表格里的行"]
 description: Airtable REST API via curl. Records CRUD, filters, upserts.
 version: 1.1.0
 author: community
@@ -19,11 +15,16 @@ metadata:
     homepage: https://airtable.com/developers/web/api/introduction
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/airtable`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/airtable/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/productivity/airtable`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/airtable/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/productivity/airtable/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/productivity/airtable/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/productivity/airtable/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/airtable`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/airtable/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/airtable`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/airtable/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/airtable`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/airtable/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/airtable`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/airtable/…')`，不要相对 `references/legacy/` 解析。
 
 # Airtable — Bases, Tables & Records
 

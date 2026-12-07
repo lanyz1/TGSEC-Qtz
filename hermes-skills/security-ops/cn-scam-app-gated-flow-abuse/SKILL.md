@@ -1,5 +1,6 @@
 ---
 name: cn-scam-app-gated-flow-abuse
+aliases: ["必须先上传才能往下走", "卡在上传这一步", "不传东西流程走不通", "上传后才解锁功能"]
 description: "Use when a CN scam app gates flows on uploads or review."
 version: 1.0.0
 tags: [cn-app, scam, kyc-bypass, upload-record, stored-xss, admin-panel, review-queue, flutter]

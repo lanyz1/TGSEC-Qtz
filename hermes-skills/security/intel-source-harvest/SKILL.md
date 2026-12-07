@@ -1,5 +1,6 @@
 ---
 name: intel-source-harvest
+aliases: ["情报源怎么吸收", "sitemap全量枚举", "挖到PoC落卡", "索引实测一遍"]
 description: "Use when 吸收情报源：sitemap 全量枚举→外链 PoC→落卡→索引实测。"
 ---
 
@@ -48,7 +49,7 @@ for m in re.findall(r'href="(https?://[^"]+)"', html):
 ### 5. 去重 + 落卡
 
 ```bash
-for c in <CVE...>; do echo "$c -> $(grep -rl "$c" --include=SKILL.md /root/.hermes/skills | wc -l)"; done
+for c in <CVE...>; do echo "$c -> $(grep -rl "$c" --include=SKILL.md <DSH_HOME>/skills | wc -l)"; done
 ```
 
 0 命中的才是真增量（本次 17 条里 16 条全新）。卡形态：**一个时间窗一张卡**，按面分组，每条固定四段（影响版本+修复版 / 前置配置 / 打哪 / KEV·PoC 状态），末尾一张现成 PoC 表，并在老卡（如 `cve-wave-2026-11`）加一行指针。
@@ -57,7 +58,7 @@ for c in <CVE...>; do echo "$c -> $(grep -rl "$c" --include=SKILL.md /root/.herm
 
 ```bash
 # triggers.json 补中英产品别名 → 重建 → 逐条实测
-cd /root/.hermes/arsenal && python3 arsenal_build.py      # ~70s
+cd <DSH_HOME>/arsenal && python3 arsenal_build.py      # ~70s
 python3 skill_find.py "Cisco ASA VPN 未授权 重载" --fast --top 1
 python3 skill_find.py "CVE-2026-34486" --fast --top 1
 ```

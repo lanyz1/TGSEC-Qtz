@@ -1,7 +1,7 @@
-<!-- archived from /root/.hermes/skills/security/java-frontend-audit/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/java-frontend-audit/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/java-frontend-audit/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/java-frontend-audit/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/java-frontend-audit/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/java-frontend-audit/SKILL.md on 2026-10-21 -->
 
 ---
 name: java-frontend-audit
@@ -15,11 +15,11 @@ metadata:
   category: code-audit
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/java-frontend-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/java-frontend-audit/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/java-frontend-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/java-frontend-audit/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/java-frontend-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/java-frontend-audit/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/java-frontend-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/java-frontend-audit/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/java-frontend-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/java-frontend-audit/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/java-frontend-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/java-frontend-audit/…')`，不要相对 `references/legacy/` 解析。
 
 # Java 前端安全类漏洞源码审计
 本 skill 聚焦源码层面判断"前端安全漏洞是否成立"，核心是验证用户输入在输出到 HTTP 响应（HTML/Header/Cookie/重定向）过程中的过滤与转义是否充分。构造 payload、绕 WAF 等运行时利用技术属于对应黑盒 exploit skill 范畴。

@@ -1,5 +1,6 @@
 ---
 name: php-framework-audit
+aliases: ["laravel白盒从哪里看", "thinkphp源码审计先看哪", "wordpress插件漏洞怎么查", "框架自带配置有没有坑", "blade模板会不会XSS"]
 description: |
   PHP 框架特定安全审计。当在 PHP 白盒审计中已识别目标使用特定框架、
   需要检查框架特有安全机制和常见配置缺陷时触发。

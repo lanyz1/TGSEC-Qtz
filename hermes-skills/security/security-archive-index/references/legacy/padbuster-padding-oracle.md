@@ -1,21 +1,22 @@
-<!-- archived from /root/.hermes/skills/security/padbuster-padding-oracle/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/padbuster-padding-oracle/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/padbuster-padding-oracle/SKILL.md on 2026-10-21 -->
-
 ---
 name: padbuster-padding-oracle
+aliases: ["CBC填充报错能解", "padbuster怎么跑", "密文能不能伪造", "填充预言机怎么打"]
 description: 使用 PadBuster 进行 Padding Oracle 攻击。当发现 Web 应用使用 CBC 模式加密且存在 Padding Oracle 漏洞时使用。PadBuster 可自动解密密文和伪造任意明文对应的合法密文…
 metadata:
   tags: "padbuster,padding oracle,CBC,加密,解密,Cookie伪造,AES,DES,密文,token"
   category: "tool"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/padbuster-padding-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/padbuster-padding-oracle/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/padbuster-padding-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/padbuster-padding-oracle/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/padbuster-padding-oracle/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/padbuster-padding-oracle/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/padbuster-padding-oracle/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/padbuster-padding-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/padbuster-padding-oracle/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/padbuster-padding-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/padbuster-padding-oracle/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/padbuster-padding-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/padbuster-padding-oracle/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/padbuster-padding-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/padbuster-padding-oracle/…')`，不要相对 `references/legacy/` 解析。
 
 # PadBuster Padding Oracle 攻击方法论
 

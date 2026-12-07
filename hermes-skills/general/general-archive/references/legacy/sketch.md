@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/creative/sketch/SKILL.md on 2026-10-21 -->
-
 ---
 name: sketch
+aliases: ["画几个页面草图对比", "先出三版设计看看", "快速做个原型页"]
 description: "Throwaway HTML mockups: 2-3 design variants to compare."
 version: 1.0.1
 author: Hermes Agent (adapted from gsd-build/get-shit-done)
@@ -13,7 +12,9 @@ metadata:
     related_skills: [spike, claude-design, popular-web-designs, excalidraw]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/sketch`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/sketch/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/creative/sketch/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/sketch`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/sketch/…')`，不要相对 `references/legacy/` 解析。
 
 # Sketch
 

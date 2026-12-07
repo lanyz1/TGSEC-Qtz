@@ -201,10 +201,10 @@ $mode = $ExecutionContext.SessionState.LanguageMode
 write-host $mode
 
 # Simple bypass, execute inside a System32 folder
-PS C:\> C:\Users\Public\check-mode.ps1
+PS C:\> C:\Users\<USER>\check-mode.ps1
 ConstrainedLanguage
 
-PS C:\> C:\Users\Public\System32\check-mode.ps1
+PS C:\> C:\Users\<USER>\System32\check-mode.ps1
 FullLanguagge
 ```
 
@@ -268,7 +268,7 @@ Start-Transcript -Path "C:\transcripts\transcript0.txt" -NoClobber
 Common locations for PowerShell transcripts outputs:
 
 ```ps1
-C:\Users\<USERNAME>\Documents\PowerShell_transcript.<HOSTNAME>.<RANDOM>.<TIMESTAMP>.txt
+C:\Users\<USER>\Documents\PowerShell_transcript.<HOSTNAME>.<RANDOM>.<TIMESTAMP>.txt
 C:\Transcripts\<DATE>\PowerShell_transcript.<HOSTNAME>.<RANDOM>.<TIMESTAMP>.txt
 ```
 
@@ -391,7 +391,7 @@ ETW (Event Tracing for Windows) is a Windows-based logging mechanism that provid
 You can see all the providers registered to Windows using: `logman query providers`
 
 ```ps1
-PS C:\Users\User\Documents> logman query providers
+PS C:\Users\<USER>\Documents> logman query providers
 
 Provider                                 GUID
 -------------------------------------------------------------------------------
@@ -408,7 +408,7 @@ ADOMD.1                                  {7EA56435-3F2F-3F63-A829-F0B35B5CAD41}
 We can get more information about the provider using:  `logman query providers {ProviderID}/Provider-Name`
 
 ```ps1
-PS C:\Users\User\Documents> logman query providers Microsoft-Antimalware-Scan-Interface
+PS C:\Users\<USER>\Documents> logman query providers Microsoft-Antimalware-Scan-Interface
 
 Provider                                 GUID
 -------------------------------------------------------------------------------
@@ -516,7 +516,7 @@ PS C:\> Set-MpPreference -ExclusionProcess "word.exe", "vmwp.exe"
 * Exclude a folder using WMI
 
 ```powershell
-PS C:\> WMIC /Namespace:\\root\Microsoft\Windows\Defender class MSFT_MpPreference call Add ExclusionPath="C:\Users\Public\wmic"
+PS C:\> WMIC /Namespace:\\root\Microsoft\Windows\Defender class MSFT_MpPreference call Add ExclusionPath="C:\Users\<USER>\wmic"
 ```
 
 * Remove signatures. **NOTE**: if Internet connection is present, they will be downloaded again.

@@ -1,5 +1,6 @@
 ---
 name: admin-login-oracle
+aliases: ["登录返回10002啥意思", "报错一样分不清成败", "登录口返回太模糊", "怎么能确定密码对了"]
 description: Use when admin login returns ambiguous 10002.
 version: 1.0.0
 license: MIT

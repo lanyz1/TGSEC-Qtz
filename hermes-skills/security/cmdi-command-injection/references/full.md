@@ -1,6 +1,6 @@
 # cmdi-command-injection — 全文续篇
 
-> 主卡保留前 10 节；本文件从第 11 节起。原文件：`/root/.hermes/skills/security/cmdi-command-injection/SKILL.md`
+> 主卡保留前 10 节；本文件从第 11 节起。原文件：`<DSH_HOME>/skills/security/cmdi-command-injection/SKILL.md`
 
 ## 10. PHP disable_functions BYPASS PATHS
 

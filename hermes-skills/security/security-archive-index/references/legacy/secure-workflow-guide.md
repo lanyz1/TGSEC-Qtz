@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/secure-workflow-guide/SKILL.md on 2026-10-21 -->
-
 ---
 name: secure-workflow-guide
+aliases: ["Slither扫合约", "以太坊合约安全流程", "可升级合约要查什么", "合约安全属性怎么写"]
 description: >-
  测绘引擎·Guides through Trail of Bits' 5-step secure development workflow. Runs Slither
  scans, checks special features (upgradeability/ERC conformance/token integration),
@@ -11,7 +10,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/secure-workflow-guide`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/secure-workflow-guide/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/secure-workflow-guide/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/secure-workflow-guide`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/secure-workflow-guide/…')`，不要相对 `references/legacy/` 解析。
 
 # secure-workflow-guide（测绘引擎）
 

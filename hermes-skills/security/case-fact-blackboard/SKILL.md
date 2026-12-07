@@ -1,5 +1,6 @@
 ---
 name: case-fact-blackboard
+aliases: ["之前确认过的事实记哪", "会话压缩后事实丢了", "把结论存到事实黑板", "跨会话别忘已确认的"]
 description: "Use when 跨会话保事实/抗压缩: 案卷事实黑板 fact_key+置信度。"
 ---
 

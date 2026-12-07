@@ -1,5 +1,6 @@
 ---
 name: cloud-cred-to-host-rce
+aliases: ["有AK怎么拿主机root", "云助手直接执行命令", "从云凭据打到服务器", "控制台里下发脚本"]
 description: "Use when 抓到云 AK-SK：用云助手直接拿主机 root。"
 ---
 

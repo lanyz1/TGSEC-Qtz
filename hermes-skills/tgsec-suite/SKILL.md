@@ -1,5 +1,6 @@
 ---
 name: tgsec-suite
+aliases: ["TGSEC套件怎么用", "攻击面该查哪些", "这套东西怎么查", "领域知识矩阵在哪"]
 description: "Use for attack-surface domain knowledge matrix."
 version: 1.3.0
 ---

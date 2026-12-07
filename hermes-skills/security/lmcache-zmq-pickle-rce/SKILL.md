@@ -1,5 +1,6 @@
 ---
 name: lmcache-zmq-pickle-rce
+aliases: ["推理缓存没认证就能收包", "缓存组件认证前能连吗", "大模型缓存层能打通吗", "反序列化点在哪找"]
 description: "Use when 打 LMCache/vLLM 缓存层：ZMQ pickle 预认证 RCE。"
 ---
 

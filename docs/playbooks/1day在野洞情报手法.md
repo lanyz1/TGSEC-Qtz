@@ -11,14 +11,14 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/1day-nuclei-kit/SKILL.md`
-- `/root/.hermes/skills/security/cve-daily-intel/SKILL.md`
+- `<DSH_HOME>/skills/security/1day-nuclei-kit/SKILL.md`
+- `<DSH_HOME>/skills/security/cve-daily-intel/SKILL.md`
 
 ## 汇总内容
 
 ### 1day-nuclei-kit
 
-来源：`/root/.hermes/skills/security/1day-nuclei-kit/SKILL.md`
+来源：`<DSH_HOME>/skills/security/1day-nuclei-kit/SKILL.md`
 
 # 1day / Nuclei 作业（Cursor Skill）
 
@@ -116,7 +116,7 @@ Phase 3 — Exploit match:
 
 ### cve-daily-intel
 
-来源：`/root/.hermes/skills/security/cve-daily-intel/SKILL.md`
+来源：`<DSH_HOME>/skills/security/cve-daily-intel/SKILL.md`
 
 # CVE 情报日报 → 可调用技能（Cursor Skill）
 

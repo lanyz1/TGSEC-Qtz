@@ -1,5 +1,6 @@
 ---
 name: mobile-guard-bypass-matrix
+aliases: ["app检测root怎么绕", "越狱检测过不去", "调试检测和代理检测怎么绕", "截屏检测和adbd检测"]
 description: Use when 移动 App 装了检测：越狱/root/篡改/注入/调试/代理/证书/截屏/adbd 九项的绕过点与工具。
 ---
 

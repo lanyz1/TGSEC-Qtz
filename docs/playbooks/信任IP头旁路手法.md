@@ -11,13 +11,13 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/trusted-ip-header/SKILL.md`
+- `<DSH_HOME>/skills/security/trusted-ip-header/SKILL.md`
 
 ## 汇总内容
 
 ### trusted-ip-header
 
-来源：`/root/.hermes/skills/security/trusted-ip-header/SKILL.md`
+来源：`<DSH_HOME>/skills/security/trusted-ip-header/SKILL.md`
 
 # 信任 IP 头旁路
 

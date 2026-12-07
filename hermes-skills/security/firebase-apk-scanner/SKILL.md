@@ -1,5 +1,6 @@
 ---
 name: firebase-apk-scanner
+aliases: ["apk里云库配置泄露", "安卓包扫开放数据库", "手机app存储桶能写吗", "拆包看后端配置", "到一个安卓安装包"]
 description: >-
  测绘引擎·Scans Android APKs for Firebase security misconfigurations including open
  databases, storage buckets, authentication issues, and exposed cloud functions. Use when

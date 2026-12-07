@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/mutation-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: mutation-testing
+aliases: ["跑mewt变异测试怎么配", "变异测试任务跑太久", "muton扫一半超时了", "变异测试范围怎么圈"]
 description: >-
  测绘引擎·Configures mewt or muton mutation testing campaigns — scopes targets, tunes
  timeouts, and optimizes long-running runs. Use when the user mentions mewt, muton,
@@ -10,7 +9,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/mutation-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/mutation-testing/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/mutation-testing/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/mutation-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/mutation-testing/…')`，不要相对 `references/legacy/` 解析。
 
 # mutation-testing（测绘引擎）
 

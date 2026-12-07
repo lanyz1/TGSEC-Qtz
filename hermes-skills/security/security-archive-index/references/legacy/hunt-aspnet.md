@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-aspnet/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-aspnet
 description: Hunt ASP.NET-specific surface — ViewState deserialization (signed-only vs encrypted), machineKey recovery, dual-parser MAC-bypass anti-pattern, request-validator bypass, trace.axd/elmah.axd disclosure, load-balanced ViewState cross-node failures, SafeControl enumeration via reflection, customErrors mode=Off stack-trace leaks, classic Webforms .aspx/.asmx/.svc surface. Built for ASP.NET Webforms + WCF + SharePoint farms.
@@ -10,7 +8,9 @@ category: redteam
 tags: [aspnet, hunt, redteam, web]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-aspnet`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-aspnet/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hunt-aspnet/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-aspnet`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-aspnet/…')`，不要相对 `references/legacy/` 解析。
 
 ## Crown Jewel Targets
 

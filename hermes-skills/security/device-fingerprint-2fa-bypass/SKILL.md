@@ -1,5 +1,6 @@
 ---
 name: device-fingerprint-2fa-bypass
+aliases: ["登录卡在设备指纹", "OTP验证怎么绕过", "换设备就要验证码", "指纹绑定能绕过吗"]
 description: "Use when login is gated by device fingerprint OTP."
 version: 1.0.0
 license: MIT

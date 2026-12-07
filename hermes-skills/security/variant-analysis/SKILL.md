@@ -1,5 +1,6 @@
 ---
 name: variant-analysis
+aliases: ["这个洞别处还有没有", "同一个写法还有几处", "满代码库找同款漏洞", "这文件有洞别处呢", "文件里发现的这个bug"]
 description: >-
  测绘引擎·Hunts for the other instances of a bug already found — the variants of one root
  cause across a codebase. Use immediately after a vulnerability, logic bug, or bad

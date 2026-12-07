@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/wycheproof/SKILL.md on 2026-10-21 -->
-
 ---
 name: wycheproof
+aliases: ["加密算法测例哪里找", "密码实现怎么验", "测试向量拿来跑一下", "加密库边界情况怎么测", "现成的攻击测试向量批量验一遍边角情况"]
 description: >-
  测绘引擎·Wycheproof provides test vectors for validating cryptographic implementations. Use
  when testing crypto code for known attacks and edge cases. --- # Wycheproof Wycheproof
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/wycheproof`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/wycheproof/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/wycheproof/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/wycheproof`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/wycheproof/…')`，不要相对 `references/legacy/` 解析。
 
 # wycheproof（测绘引擎）
 

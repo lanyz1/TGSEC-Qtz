@@ -1,5 +1,6 @@
 ---
 name: spa-admin-crypto-recon
+aliases: ["前端找不到后台入口", "接口参数全加密了怎么破", "后台路径藏在前端里", "单页应用登录怎么摸"]
 description: "Use when a SPA hides an admin panel or encrypts its API."
 version: 1.0.0
 license: MIT

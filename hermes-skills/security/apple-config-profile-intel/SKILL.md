@@ -1,5 +1,6 @@
 ---
 name: apple-config-profile-intel
+aliases: ["苹果描述文件能读出啥", "抓到个mobileconfig", "描述文件里有没有内网地址", "这站发苹果配置文件"]
 description: "Use when a target serves an Apple .mobileconfig profile."
 version: 1.0.0
 tags: [mobileconfig, pkcs7, plist, doh, origin-discovery, apple, infrastructure]

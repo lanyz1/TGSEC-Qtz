@@ -1,5 +1,6 @@
 ---
 name: path-traversal-lfi
+aliases: ["下载接口能读别的文件吗", "参数带路径试试穿越", "包含文件能不能读passwd", "解压的时候穿越目录"]
 description: >-
   Path traversal and LFI playbook. Use when file paths, download endpoints, include operations, archive extraction, or wrapper behavior may expose filesystem control.
 ---
@@ -134,7 +135,7 @@ C:\Windows\System32\config\SAM          ← NTLM hashes (often locked)
 C:\inetpub\wwwroot\web.config           ← ASP.NET DB connection strings
 C:\inetpub\wwwroot\global.asa
 C:\xampp\htdocs\wp-config.php
-C:\Users\Administrator\.ssh\id_rsa
+C:\Users\<USER>\.ssh\id_rsa
 C:\ProgramData\MySQL\MySQL Server 8\my.ini  ← MySQL config
 ```
 

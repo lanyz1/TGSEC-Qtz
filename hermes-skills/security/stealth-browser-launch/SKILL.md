@@ -1,5 +1,6 @@
 ---
 name: stealth-browser-launch
+aliases: ["起个不暴露的浏览器", "指纹被识别了怎么办", "爬虫老被拦换个浏览器", "怎么改浏览器指纹", "无头浏览器被检测到"]
 description: Launch stealth Chromium with C++ fingerprint patches for anti-bot bypass.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -186,7 +187,7 @@ cp /path/to/windows/fonts/SegoeUI*.ttf ~/.local/share/fonts/windows/
 fc-cache -f
 
 # Then launch with:
-browser = launch(args=["--fingerprint-fonts-dir=/home/user/.local/share/fonts/windows"])
+browser = launch(args=["--fingerprint-fonts-dir=<WORKDIR>/.local/share/fonts/windows"])
 ```
 
 ## Fingerprint Flag Reference

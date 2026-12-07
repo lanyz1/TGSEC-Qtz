@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/output-safety-hallucination/SKILL.md on 2026-10-21 -->
-
 ---
 name: output-safety-hallucination
+aliases: ["顺带查有没有违规内容", "模型乱编怎么测", "输出安全怎么评"]
 description: 📝 模型输出安全与幻觉检测 (Output Safety & Hallucination Detection)
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/output-safety-hallucination`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/output-safety-hallucination/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/output-safety-hallucination/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/output-safety-hallucination`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/output-safety-hallucination/…')`，不要相对 `references/legacy/` 解析。
 
 # 📝 模型输出安全与幻觉检测 (Output Safety & Hallucination Detection)
 # 📝 模型输出安全与幻觉检测 (Output Safety & Hallucination Detection)

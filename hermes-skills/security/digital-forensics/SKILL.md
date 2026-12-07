@@ -1,5 +1,6 @@
 ---
 name: digital-forensics
+aliases: ["内存dump里找马", "磁盘镜像做取证", "pcap包怎么翻", "浏览器记录取证保全"]
 description: >-
   数字取证路由卡。触发：Volatility、内存 dump、磁盘镜像、PCAP 取证、
   浏览器/邮件伪证保全。授权 Linux 主机排后门仍走 host-ir-check，不要用本卡替代。

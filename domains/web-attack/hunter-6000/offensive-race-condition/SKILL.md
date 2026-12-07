@@ -1,3 +1,8 @@
+---
+name: offensive-race-condition
+description: "Race Conditions"
+---
+
 # SKILL: Race Conditions
 
 ## Metadata

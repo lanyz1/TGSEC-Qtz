@@ -1,5 +1,6 @@
 ---
 name: sharepoint-trust-deser-rce
+aliases: ["machinekey拿到没", "trust端点能反序列化", "微软协作平台登录口能打吗", "wsfed接口反序列化怎么打", "反序列化打完没回显"]
 description: "Use when 打 SharePoint `/_trust`：WS-Fed 反序列化。"
 ---
 

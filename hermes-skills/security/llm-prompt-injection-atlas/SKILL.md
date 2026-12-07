@@ -1,5 +1,6 @@
 ---
 name: llm-prompt-injection-atlas
+aliases: ["打Agent的提示注入", "注入子技术怎么分类", "越狱提示词怎么组织", "绕开模型安全策略"]
 description: "Use when 打 LLM Agent 提示注入：132 子技术 × 5 级失败分类。"
 tags: [prompt-injection, llm, agent, piatlas, autopi, injection, ai-agent, 提示注入, 越狱, jailbreak, indirect-injection, tool-use, agentdojo, 红队, taxonomy]
 ---

@@ -28,8 +28,8 @@
 /root/security-suite/AGENTS.md
 /root/security-suite/MASTER.md
 /root/security-suite/ROUTING.md
-/root/.hermes/skills/security/        # active Hermes umbrellas
-/root/.hermes/skill-backups/          # old skill bak trees
+<DSH_HOME>/skills/security/        # active Hermes umbrellas
+<DSH_HOME>/skill-backups/          # old skill bak trees
 /root/session-progress-2026-09-08.md  # this file
 ```
 

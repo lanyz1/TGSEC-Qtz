@@ -1,3 +1,8 @@
+---
+name: offensive-shellcode
+description: "Shellcode"
+---
+
 # SKILL: Shellcode
 
 ## Metadata

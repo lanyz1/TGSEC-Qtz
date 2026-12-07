@@ -1,5 +1,6 @@
 ---
 name: ticketing-system-mining
+aliases: ["工单系统里能挖到啥", "客服平台翻历史聊天", "helpdesk里找内部文档", "工单里翻内部账号"]
 description: "Use when mining helpdesk/ticketing systems for intel."
 version: 0.1.0
 tags: [intel, ticketing, shortcut, jira, zendesk, credentials, mining]

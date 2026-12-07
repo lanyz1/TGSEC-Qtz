@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/cybersecurity-catalog/SKILL.md on 2026-10-21 -->
-
 ---
 name: cybersecurity-catalog
+aliases: ["有没有工控类技能", "39模块目录查一下", "我这边有没有SOC类", "取证技能有吗"]
 description: >-
  测绘引擎 39 模块网络安全分类目录。
  用户提到技能分类、39模块、PTES、信息搜集到治理合规、
@@ -9,7 +8,9 @@ description: >-
  假支付/盘口/TG 仍走 00 业务专卡，不要用百科替代专链。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/cybersecurity-catalog`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cybersecurity-catalog/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/cybersecurity-catalog/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/cybersecurity-catalog`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/cybersecurity-catalog/…')`，不要相对 `references/legacy/` 解析。
 
 # 39 模块分类目录（Cursor Skill）
 

@@ -1,5 +1,6 @@
 ---
 name: hfs2-unauth-template-rce
+aliases: ["看到文件服务器指纹怎么打", "模板注入直接拿shell", "任意文件读写能删吗", "这文件服务器能传文件吗"]
 description: Use when 目标出现 HFS/HFS2/HttpFileServer 指纹或要打文件服务器/内网换机站. 未授权模板注入 RCE + 任意文件读写删(CVE-2026-97359/97360), 含本机实测 payload 与负控.
 ---
 

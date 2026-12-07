@@ -1,5 +1,6 @@
 ---
 name: whgame-tp5-login-sqli
+aliases: ["网狐棋牌登录注入", "登录机器码能注吗", "QP库怎么脱出来", "棋牌后台数据库拿密码", "十六进制绕WAF盲注"]
 description: >-
  网狐棋牌 + ThinkPHP5 登录布尔盲注：Cocos/CashVegas、?data=base64、
  protocal=167、Machine 注入、QPAccountsDB/QPPlatformDB/QPTreasureDB/

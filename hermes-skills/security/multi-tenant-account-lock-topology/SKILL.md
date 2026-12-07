@@ -1,5 +1,6 @@
 ---
 name: multi-tenant-account-lock-topology
+aliases: ["锁账号只锁自己租户", "爆破把别人账号锁了怎么办", "租户的锁定策略怎么摸", "锁定是按租户分开算的"]
 description: "Use when a login lock is tenant-scoped: map lock keys."
 ---
 

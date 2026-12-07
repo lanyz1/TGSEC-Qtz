@@ -1,5 +1,6 @@
 ---
 name: scan-false-positive-gate
+aliases: ["批量扫出来几百条告警", "扫出来的洞是真是假", "告警太多要人工核", "怎么证明这个洞真的"]
 description: "Use when a batch scan shows hits: prove they are real."
 version: 1.0.0
 license: MIT

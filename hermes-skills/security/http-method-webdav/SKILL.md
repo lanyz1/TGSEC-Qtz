@@ -1,5 +1,6 @@
 ---
 name: http-method-webdav
+aliases: ["OPTIONS看允许哪些方法", "PUT直接传文件能成吗", "TRACE方法是不是开着", "列目录那个请求能发吗"]
 description: >-
   HTTP 方法与 WebDAV 面。触发：OPTIONS Allow、TRACE、TRACK、PUT 上传、
   PROPFIND、MKCOL、MOVE、WebDAV、XST。ownCloud 预签名走专卡。

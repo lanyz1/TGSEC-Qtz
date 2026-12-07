@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/media/gif-search/SKILL.md on 2026-10-21 -->
-
 ---
 name: gif-search
+aliases: ["找几个GIF表情包", "Tenor上搜动图", "curl下GIF", "要GIF素材"]
 description: "Search/download GIFs from Tenor via curl + jq."
 version: 1.1.0
 author: Hermes Agent
@@ -15,7 +14,9 @@ metadata:
     tags: [GIF, Media, Search, Tenor, API]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/media/gif-search`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/media/gif-search/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/media/gif-search/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/media/gif-search`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/media/gif-search/…')`，不要相对 `references/legacy/` 解析。
 
 # GIF Search (Tenor API)
 

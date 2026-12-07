@@ -1,5 +1,6 @@
 ---
 name: tikflow-prod-ops
+aliases: ["tikflow生产站怎么部署", "服务器上连库怎么查", "prisma加个账号", "节点上改完怎么重启"]
 description: >-
   测绘引擎·用 when tikflow 生产站部署/查库/账号管理。SSH+Node Prisma 全套。
 owned: true

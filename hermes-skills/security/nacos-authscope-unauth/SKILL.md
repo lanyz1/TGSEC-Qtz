@@ -1,5 +1,6 @@
 ---
 name: nacos-authscope-unauth
+aliases: ["nacos不用登录能建号", "nacos配置全读到了", "v3鉴权接口直接加管理员", "没凭证也能发全权限", "3x300323鉴权作"]
 description: >-
   Nacos 3.x（3.0.0~3.2.3）鉴权作用域错配：UserControllerV3/RoleControllerV3/PermissionControllerV3
   落在默认关闭的 OPEN_API 作用域，无需任何凭证即可建号 → 绑自定义角色 → 发 *:* 权限 → 登录 → 读写全部配置，

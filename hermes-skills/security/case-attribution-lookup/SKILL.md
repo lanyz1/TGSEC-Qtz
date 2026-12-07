@@ -1,5 +1,6 @@
 ---
 name: case-attribution-lookup
+aliases: ["这资产是哪个案卷的", "反查这台机器归哪案", "这个权限属于哪个案子", "目标归属对不上"]
 description: Use when 反查某权限/资产属于哪件案卷、核对目标归属。
 ---
 

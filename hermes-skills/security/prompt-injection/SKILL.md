@@ -1,5 +1,6 @@
 ---
 name: prompt-injection
+aliases: ["让AI读网页被带偏", "往文档里塞指令", "RAG投毒怎么搞", "AI工具链被劫持", "外部数据里藏指令"]
 description: "AI/LLM 间接 Prompt 注入攻击。当目标 AI 系统会处理外部数据源（网页、文档、邮件、数据库、API 返回）时使用。覆盖间接注入、工具链劫持、RAG 投毒、数据外泄等技术。OWASP LLM Top 10 #1 漏洞类别"
 metadata:
   tags: "ai,llm,prompt-injection,间接注入,RAG,投毒,工具调用,数据外泄,AI安全,Agent,插件"

@@ -1,5 +1,6 @@
 ---
 name: tg-bot-admin-panel
+aliases: ["机器人后台能不能群发", "群发点了没反应", "SPA后台自动化点不动", "后台服务是不是挂了"]
 description: TG bot 管理后台渗透与运营验证：broadcast/群发、Playwright SPA 后台驱动、服务端故障判定。
 ---
 

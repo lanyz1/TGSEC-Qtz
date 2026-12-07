@@ -1,5 +1,6 @@
 ---
 name: parallel-harvest-pipeline-ops
+aliases: ["几十个worker一起跑采集", "并发爬一半全挂了", "批量喷号把目标打锁了", "并行管线跑着跑着断了"]
 description: "Use when 几十个 worker 并行跑同一采集/喷号爬取管线。"
 version: 1.0.0
 tags: [多worker, 并行采集, OOM, 队列过期, 限流配额, 交付串行化, watchdog, 长跑管线]

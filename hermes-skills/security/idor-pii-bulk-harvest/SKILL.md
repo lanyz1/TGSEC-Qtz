@@ -1,5 +1,6 @@
 ---
 name: idor-pii-bulk-harvest
+aliases: ["接口返回一堆文件链接", "id换个值能下别人文件", "批量拉用户资料", "文件URL能不能遍历"]
 description: "Use when an ID-referencing API endpoint leaks file URLs."
 version: 0.1.0
 tags: [idor, oracle, pii, ocr, enumeration, sqlite, harvest]

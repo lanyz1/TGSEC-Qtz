@@ -1,5 +1,6 @@
 ---
 name: re-gdb
+aliases: ["gdb挂上去看看", "pwndbg怎么读内存", "进程attach不上", "调试attach"]
 description: >
   GDB/pwndbg/gef 调试：attach、断点、内存读写。
   触发词：gdb、调试、pwndbg、attach

@@ -1,5 +1,6 @@
 ---
 name: upsnap-unauth-rce
+aliases: ["唤醒面板没登录就能进", "局域网开机那套没认证", "面板初始管理员能直接建", "远程唤醒服务未授权打命令"]
 description: >-
  授权目标上 UpSnap（Wake-on-LAN）未认证初始超管衔接到 wake_cmd RCE：
  CVE-2026-49819 / CVE-2026-49481。用户提到 UpSnap、init-superuser、wake_cmd、

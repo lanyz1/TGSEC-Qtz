@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/productivity/batch-scanned-ocr/SKILL.md on 2026-10-21 -->
-
 ---
 name: batch-scanned-ocr
+aliases: ["扫描件批量识别文字", "一堆扫描件要OCR", "中文扫描件识别不准"]
 description: "Use when 批量 OCR 扫描件/图片型中文 PDF 时. RapidOCR+fitz 批量纪律."
 version: 1.0.0
 author: Hermes Agent
@@ -12,7 +11,9 @@ metadata:
     related_skills: [ocr-and-documents]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/batch-scanned-ocr`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/batch-scanned-ocr/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/productivity/batch-scanned-ocr/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/batch-scanned-ocr`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/batch-scanned-ocr/…')`，不要相对 `references/legacy/` 解析。
 
 # 批量扫描件 OCR(RapidOCR + PyMuPDF)
 

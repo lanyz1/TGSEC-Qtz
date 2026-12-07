@@ -1,5 +1,6 @@
 ---
 name: admin-spa-auth-mining
+aliases: ["单页后台的接口怎么挖", "spa后台登录逻辑藏在哪", "前端包里找鉴权接口", "后台单页应用接口全扒出来", "spa后台的token怎么发"]
 description: Use when an admin SPA hides its API and auth gate.
 ---
 

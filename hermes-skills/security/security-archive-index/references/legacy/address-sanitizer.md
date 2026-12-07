@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/address-sanitizer/SKILL.md on 2026-10-21 -->
-
 ---
 name: address-sanitizer
+aliases: ["跑fuzz报内存越界", "堆溢出崩溃怎么定位", "ASan编译参数怎么加", "释放后又用了直接崩"]
 description: >-
  测绘引擎·AddressSanitizer detects memory errors during fuzzing. Use when fuzzing C/C++ code
  to find buffer overflows and use-after-free bugs. --- # AddressSanitizer (ASan)
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/address-sanitizer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/address-sanitizer/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/address-sanitizer/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/address-sanitizer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/address-sanitizer/…')`，不要相对 `references/legacy/` 解析。
 
 # address-sanitizer（测绘引擎）
 

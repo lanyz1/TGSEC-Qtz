@@ -1,5 +1,6 @@
 ---
 name: trailmark-finding-triage
+aliases: ["这条告警到底真不真", "扫描报的洞能不能打", "入口点能不能走到这", "这个点值不值得挖"]
 description: >-
  测绘引擎·Performs graph-assisted triage of a single security finding, SARIF result, weAudit
  annotation, suspicious function, or report excerpt using Trailmark reachability,

@@ -4,7 +4,7 @@
 
 92 张 `SKILL.md` 曾 >30KB；用 `tools/ops/split_oversized_cards.py` 做**内容保持**拆分：
 
-- 原文件先复制到 `/root/.hermes/skill-backups/20261021-oversized/<category>/<card>/SKILL.md`。
+- 原文件先复制到 `<DSH_HOME>/skill-backups/20261021-oversized/<category>/<card>/SKILL.md`。
 - 主卡保留 YAML frontmatter、H2 之前的引言，并追加 `## Section index`（带 `<!-- split-index -->` 标记）。
 - 每个 H2 节原文移入 `references/split-NN-<slug>.md`；不重写、不摘要、不改语义。
 - 结果：92 张主卡合计 **5,140,169 → 219,325 bytes**；**0 张 >30KB**，最大 **29,815 bytes**（`aig-agent-redteam`）。
@@ -21,7 +21,7 @@
 - 主卡包含每个 reference 的相对链接；
 - 无缺失文件、无断链。
 
-结果：**92/92，0 错误**。报告：`/root/.hermes/arsenal/oversized-split-20261021.json`。
+结果：**92/92，0 错误**。报告：`<DSH_HOME>/arsenal/oversized-split-20261021.json`。
 
 ## 检索层适配（关键）
 
@@ -40,12 +40,12 @@
 ## 复跑
 
 ```bash
-cd /root/TGSEC-Qtzuu
+cd <REPO>
 python3 tools/ops/split_oversized_cards.py                 # dry run
 python3 tools/ops/split_oversized_cards.py --apply --limit 1
 python3 tools/ops/split_oversized_cards.py --apply          # 会跳过已有 split-index 标记
-python3 /root/.hermes/arsenal/arsenal_build.py
-python3 /root/.hermes/arsenal/selftest.py
+python3 <DSH_HOME>/arsenal/arsenal_build.py
+python3 <DSH_HOME>/arsenal/selftest.py
 ```
 
 ## 注意

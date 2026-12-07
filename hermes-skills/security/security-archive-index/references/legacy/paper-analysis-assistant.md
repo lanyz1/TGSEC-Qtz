@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/paper-analysis-assistant/SKILL.md on 2026-10-21 -->
-
 ---
 name: paper-analysis-assistant
+aliases: ["论文链接丢进去自动出总结", "论文转播客和PPT", "帮我分析这篇论文"]
 description: >-
  测绘引擎·根据arXiv论文网址自动下载PDF并进行多维度分析，包括文本提取、词频分析、语音播报、播客对话生成、交互式网页、PPT、总结图和引用分析
 owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/paper-analysis-assistant`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/paper-analysis-assistant/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/paper-analysis-assistant/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/paper-analysis-assistant`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/paper-analysis-assistant/…')`，不要相对 `references/legacy/` 解析。
 
 # paper-analysis-assistant（测绘引擎）
 

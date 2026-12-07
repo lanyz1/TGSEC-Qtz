@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/macos-process-injection/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/macos-process-injection/SKILL.md on 2026-10-21 -->
 
 ---
 name: macos-process-injection
@@ -6,7 +6,7 @@ description: >-
   macOS process injection playbook. Use when you need to inject code into running or launching macOS processes via dylib hijacking, DYLD environment variables, XPC exploitation, Mach port manipulation, or Electron/Chromium abuse.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/macos-process-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/macos-process-injection/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/macos-process-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/macos-process-injection/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: macOS Process Injection — Expert Attack Playbook
 

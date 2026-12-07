@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/productivity/xlsx/SKILL.md on 2026-10-21 -->
-
 ---
 name: xlsx
+aliases: ["excel批量改数据", "xlsx里加一列", "读表算数怎么写"]
 description: Create, read, edit Excel .xlsx workbooks and CSVs.
 version: 1.1.0
 author: Nous Research
@@ -14,7 +13,9 @@ metadata:
     related_skills: [docx, pdf, powerpoint]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/xlsx`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/xlsx/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/productivity/xlsx/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/xlsx`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/xlsx/…')`，不要相对 `references/legacy/` 解析。
 
 # Xlsx Skill
 

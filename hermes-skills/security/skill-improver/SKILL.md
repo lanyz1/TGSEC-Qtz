@@ -1,5 +1,6 @@
 ---
 name: skill-improver
+aliases: ["卡质量不行怎么改", "自动跑修卡循环", "技能描述反复改不好"]
 description: >-
  测绘引擎·Iteratively reviews and fixes Claude Code skill quality issues until they meet
  standards. Runs automated fix-review cycles using the skill-reviewer agent. Use to fix
@@ -8,6 +9,7 @@ description: >-
  improvement loop'. NOT for one-time reviews—use /skill-reviewer directly.
 owned: true
 pack: survey-skill
+tags: [reviews, fixes, claude]
 ---
 
 # skill-improver（测绘引擎）

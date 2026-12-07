@@ -1,5 +1,6 @@
 ---
 name: file-write-pivot
+aliases: ["能写文件但没shell", "任意写文件怎么提权", "写计划任务拿权限", "只能写不能执行咋办"]
 description: "Use when you have arbitrary file write but no shell."
 version: 1.0.0
 tags: [pentest, file-write, upload, rce, pivot, oracle]

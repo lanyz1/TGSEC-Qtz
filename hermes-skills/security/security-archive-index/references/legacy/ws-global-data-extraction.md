@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/ws-global-data-extraction/SKILL.md on 2026-10-21 -->
-
 ---
 name: ws-global-data-extraction
+aliases: ["长连接全量数据怎么拉", "注册绕过拉全量数据", "长连接服务数据导不下来", "接口并发批量拉数据"]
 description: WS 协议全局数据接口批量提取(注册绕过+并发+池子估算)。
 version: 1.0.0
 license: MIT
@@ -9,7 +8,9 @@ platforms: [windows, linux, macos]
 
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ws-global-data-extraction`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ws-global-data-extraction/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/ws-global-data-extraction/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ws-global-data-extraction`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ws-global-data-extraction/…')`，不要相对 `references/legacy/` 解析。
 
 # WS 协议全局数据接口批量提取 Skill
 

@@ -1,5 +1,6 @@
 ---
 name: data-gap-closure-verification
+aliases: ["缺的列能不能补上", "这个字段到底有没有值", "值域能不能证伪", "客户问缺口怎么答"]
 description: Use when 客户问缺的列能不能补齐:数据缺口核验与值域证伪。
 triggers: 缺的列能不能补齐, 缺口核验, 列覆盖率, 缺列, 补不齐, 数据缺口, 字段缺失核验
 ---

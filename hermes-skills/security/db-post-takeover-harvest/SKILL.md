@@ -1,5 +1,6 @@
 ---
 name: db-post-takeover-harvest
+aliases: ["有库密码了先捞什么", "全库手机号身份证怎么找", "把资金流水拉出来", "库里pii都在哪张表"]
 description: "已持库凭据时用:全库PII测绘+资金流重建+写入门闸。"
 ---
 

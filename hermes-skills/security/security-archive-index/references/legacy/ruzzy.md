@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/ruzzy/SKILL.md on 2026-10-21 -->
-
 ---
 name: ruzzy
+aliases: ["Ruby代码怎么fuzz", "Ruby扩展模糊测试", "拿ruzzy跑一段Ruby", "Ruby里怎么找崩溃"]
 description: >-
  测绘引擎·Ruzzy is a coverage-guided Ruby fuzzer by Trail of Bits. Use for fuzzing pure Ruby
  code and Ruby C extensions. --- # Ruzzy Ruzzy is a coverage-guided fuzzer for Ruby built
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ruzzy`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ruzzy/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/ruzzy/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ruzzy`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ruzzy/…')`，不要相对 `references/legacy/` 解析。
 
 # ruzzy（测绘引擎）
 

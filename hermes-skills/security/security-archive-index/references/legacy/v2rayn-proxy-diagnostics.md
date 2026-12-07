@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/v2rayn-proxy-diagnostics/SKILL.md on 2026-10-21 -->
-
 ---
 name: v2rayn-proxy-diagnostics
+aliases: ["这台机器上代理开着TUN", "开了TUN网就跑不动", "代理上传慢是TUN的锅吗", "本地代理卡怎么排查"]
 description: >-
   测绘引擎·Use when diagnosing v2rayN proxy/TUN slowdowns on this PC.
 owned: true
@@ -9,7 +8,9 @@ tier: ops
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/v2rayn-proxy-diagnostics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/v2rayn-proxy-diagnostics/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/v2rayn-proxy-diagnostics/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/v2rayn-proxy-diagnostics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/v2rayn-proxy-diagnostics/…')`，不要相对 `references/legacy/` 解析。
 
 # v2rayn-proxy-diagnostics（测绘引擎）
 
@@ -23,7 +24,7 @@ pack: survey-skill
 
 # v2rayN Proxy Diagnostics (Windows)
 
-User's proxy is v2rayN at `C:\Users\Administrator\Desktop\新v2包\v2rayN-windows-64-SelfContained` (shortcut "v2rayN.exe - 快捷方式"). Core facts:
+User's proxy is v2rayN at `C:\Users\<USER>\Desktop\新v2包\v2rayN-windows-64-SelfContained` (shortcut "v2rayN.exe - 快捷方式"). Core facts:
 
 - Two cores run simultaneously, started together: **xray** (SOCKS inbound **127.0.0.1:10808**, the everyday proxy) and **sing-box** (**10814**, used by TUN). Both live under the v2rayN `bin\` folder.
 - **TUN mode is ON** (`guiConfigs\guiNConfig.json` → `TunModeItem.EnableTun=true`, StrictRoute=true). TUN = system-wide proxy: ALL traffic goes through the proxy chain. **User REQUIRES TUN to stay on (防封, avoids AI-agent bans) — never propose turning it off.**(2026-10-02 实测: 平时运行时 EnableTun=false、系统代理键 ProxyEnable=0 两个开关都关着——开关状态按用户习惯随手切,别擅自改。)

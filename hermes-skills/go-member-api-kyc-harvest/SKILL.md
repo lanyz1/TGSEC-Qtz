@@ -1,5 +1,6 @@
 ---
 name: go-member-api-kyc-harvest
+aliases: ["会员接口返回身份证", "能批量拉实名信息吗", "接口吐出姓名身份证号", "实名接口没做鉴权"]
 description: "Use when a member API exposes KYC (realName/realIdCard); harvest at scale."
 version: 0.1.0
 tags: [member-api, kyc-harvest, idcard, bankcard, weak-password, openim, s3-bucket]

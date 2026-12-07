@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/ctf-flag-hunting/SKILL.md on 2026-10-21 -->
-
 ---
 name: ctf-flag-hunting
+aliases: ["拿到shell找不到flag", "ls一圈没看见flag", "flag会不会在环境变量", "全盘搜flag怎么搜"]
 description: "CTF 挑战中的 Flag 搜索策略。当通过 RCE/LFI/SQLi/webshell 等方式获得目标访问权限后、使用常规 ls/cat 命令找不到 flag 时使用。覆盖文件系统、数据库、环境变量、源码、内存等所有 flag 可能的存储位置。按成功率排序的搜索优先级——先试标准路径，再搜索全盘"
 metadata:
   tags: "ctf,flag,搜索,hunting,文件系统,数据库,环境变量,rce,getflag"
   category: "ctf"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ctf-flag-hunting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ctf-flag-hunting/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/ctf-flag-hunting/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ctf-flag-hunting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ctf-flag-hunting/…')`，不要相对 `references/legacy/` 解析。
 
 # CTF Flag 搜索策略
 

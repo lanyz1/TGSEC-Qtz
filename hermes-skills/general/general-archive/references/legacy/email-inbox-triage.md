@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/email/email-inbox-triage/SKILL.md on 2026-10-21 -->
-
 ---
 name: email-inbox-triage
+aliases: ["邮件太多怎么理出头绪", "哪些邮件要优先回", "帮我回邮件别踩坑", "收件箱一堆线程怎么排"]
 description: "Triage an inbox: prioritize threads, draft replies safely."
 version: 0.1.0
 author: Ben Barclay (benbarclay), Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [himalaya, google-workspace]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/email/email-inbox-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/email/email-inbox-triage/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/email/email-inbox-triage/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/email/email-inbox-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/email/email-inbox-triage/…')`，不要相对 `references/legacy/` 解析。
 
 # Email Inbox Triage
 

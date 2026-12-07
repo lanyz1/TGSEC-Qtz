@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/libafl/SKILL.md on 2026-10-21 -->
-
 ---
 name: libafl
+aliases: ["想自己写个fuzzer用啥库", "要定制变异器怎么搞", "非标准目标怎么做模糊测试"]
 description: >-
  测绘引擎·LibAFL is a modular fuzzing library for building custom fuzzers. Use for advanced
  fuzzing needs, custom mutators, or non-standard fuzzing targets. --- # LibAFL LibAFL is
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/libafl`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/libafl/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/libafl/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/libafl`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/libafl/…')`，不要相对 `references/legacy/` 解析。
 
 # libafl（测绘引擎）
 

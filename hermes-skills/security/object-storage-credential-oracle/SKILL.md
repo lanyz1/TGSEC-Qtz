@@ -1,5 +1,6 @@
 ---
 name: object-storage-credential-oracle
+aliases: ["ak对不对怎么判断", "只有accesskey没secret", "云存储密钥是不是真的", "aksk能不能用试一下"]
 description: "Use when S3/MinIO creds unknown: AK existence oracle."
 version: 1.0.0
 tags: [s3, minio, oss, object-storage, credential, accesskey, sigv4, oracle, 对象存储, 凭据判定, 默认口令]

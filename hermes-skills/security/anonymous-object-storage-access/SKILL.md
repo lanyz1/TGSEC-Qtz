@@ -1,5 +1,6 @@
 ---
 name: anonymous-object-storage-access
+aliases: ["oss桶能直接列目录", "s3桶匿名可写", "minio没密码能进", "存储桶匿名可读怎么办"]
 description: "Use when S3/MinIO/OSS bucket is anonymously accessible. 对象存储匿名可读/可写桶、列桶、Cognito 匿名换凭据。"
 version: 1.0.0
 tags: [pentest, s3, minio, oss, object-storage, bucket, misconfig, 对象存储, 匿名桶, 列桶, cognito, 匿名访问, 匿名列桶, 未授权列桶, oss未授权, 存储桶, 公开桶, 公开读, 列目录]

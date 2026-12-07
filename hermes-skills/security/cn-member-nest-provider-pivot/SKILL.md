@@ -1,5 +1,6 @@
 ---
 name: cn-member-nest-provider-pivot
+aliases: ["会员接口通了但拿不到root", "打进去了想提权", "只能读数据想拿服务器", "接口通了但主机进不去"]
 description: "Use when Nest member API punched but root sealed."
 version: 1.0.0
 tags: [nestjs, member-api, totp, bt-panel, whmcs, provider-pivot, delivery]

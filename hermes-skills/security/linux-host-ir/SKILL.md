@@ -1,5 +1,6 @@
 ---
 name: linux-host-ir
+aliases: ["怀疑机器上被人留了后门", "查有没有潜伏的进程", "主机被入侵了怎么排查", "看看有没有可疑的定时任务"]
 description: Use when a Linux host may run an implant or backdoor.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: verified-egress-brute
+aliases: ["换代理池爆破登录", "出口IP轮换着撞库", "爆破怎么确认代理没死", "代理挂了还能接着撞吗"]
 description: Use when brute-forcing a login through rotating egress.
 tags: [brute, tor, rate-limit, egress, auth]
 ---

@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/hunt-html-injection/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/hunt-html-injection/SKILL.md on 2026-10-21 -->
 
 ---
 name: hunt-html-injection
@@ -7,7 +7,7 @@ sources: hackerone_public, public_research
 report_count: 6
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-html-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-html-injection/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-html-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-html-injection/…')`，不要相对 `references/legacy/` 解析。
 
 ## What is HTML Injection
 

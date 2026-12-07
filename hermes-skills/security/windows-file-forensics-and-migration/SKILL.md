@@ -1,5 +1,6 @@
 ---
 name: windows-file-forensics-and-migration
+aliases: ["文件删了还能捞回来吗", "回收站清空了怎么还原", "挪文件报WinError5", "原来路径下找不到文件了", "批量移动提示拒绝访问"]
 description: "文件被删/消失/回收站还原/批量移动报WinError5时用:回收站$I取证+安全迁移。"
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: metabase-dwh-exfil
+aliases: ["metabase能拖全库吗", "metabase拿数据仓库", "100万条限制怎么绕", "metabase导出数据"]
 description: "Use when Metabase creds: dump full DWH, 1M-cap bypass."
 version: 0.1.0
 tags: [metabase, snowflake, dwh, exfil, bulk-export, bi-tool]

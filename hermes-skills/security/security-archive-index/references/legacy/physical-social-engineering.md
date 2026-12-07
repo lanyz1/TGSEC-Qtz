@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/physical-social-engineering/SKILL.md on 2026-10-21 -->
-
 ---
 name: physical-social-engineering
+aliases: ["能混进大楼吗", "冒充运维进机房", "前台能不能忽悠进去", "工牌混进去试试"]
 description: 🏢 物理渗透与社会工程 (Physical Social Engineering)
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/physical-social-engineering`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/physical-social-engineering/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/physical-social-engineering/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/physical-social-engineering`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/physical-social-engineering/…')`，不要相对 `references/legacy/` 解析。
 
 # 🏢 物理渗透与社会工程 (Physical Social Engineering)
 # 🏢 物理渗透与社会工程 (Physical Social Engineering)

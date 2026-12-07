@@ -1,5 +1,6 @@
 ---
 name: java-frontend-audit
+aliases: ["页面输出有没有XSS", "跳转链接能不能外跳", "session固定怎么利用"]
 description: |
   Java 源码前端安全类漏洞审计。当在 Java 白盒审计中需要检测前端安全漏洞时触发。
   覆盖 5 类风险: XSS(JSP/Thymeleaf/FreeMarker 输出转义)、CSRF(Spring Security/自定义 Token)、

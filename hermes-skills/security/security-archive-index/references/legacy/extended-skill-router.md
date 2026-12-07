@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/extended-skill-router/SKILL.md on 2026-10-21 -->
-
 ---
 name: extended-skill-router
+aliases: ["扩展包有没有芋道TMA", "白标盘口哪张卡", "家族站加密参数怎么解"]
 description: >-
  路由到 docs/learning/extended-pack 的 120 张白标/家族业务卡（芋道TMA、Qzino、
  1Z/曼巴/鼎艺、加密网关、TG系统选择云控、易支付后台、FastAdmin代付）。
@@ -11,7 +10,9 @@ description: >-
  假支付/Actuator/GVA/ACG/Sticker云控仍优先对应专用 Skill。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/extended-skill-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/extended-skill-router/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/extended-skill-router/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/extended-skill-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/extended-skill-router/…')`，不要相对 `references/legacy/` 解析。
 
 # 扩展技能包路由（测绘引擎）
 

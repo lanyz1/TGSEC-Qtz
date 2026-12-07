@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/software-development/simplify-code/SKILL.md on 2026-10-21 -->
-
 ---
 name: simplify-code
+aliases: ["把刚改的代码清一遍", "开几个agent收拾代码", "最近提交的冗余删一下"]
 description: "Parallel 4-agent cleanup of recent code changes."
 version: 1.1.0
 author: Hermes Agent (inspired by Claude Code /simplify)
@@ -13,7 +12,9 @@ metadata:
     related_skills: [requesting-code-review, test-driven-development]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/software-development/simplify-code`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/simplify-code/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/software-development/simplify-code/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/software-development/simplify-code`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/simplify-code/…')`，不要相对 `references/legacy/` 解析。
 
 # Simplify Code — Parallel Review & Cleanup
 

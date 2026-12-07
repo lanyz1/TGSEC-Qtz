@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/case-triage/SKILL.md on 2026-10-21 -->
-
 ---
 name: case-triage
+aliases: ["这堆站先打哪个", "案卷分个ABC级", "进不去的先冷冻", "复工要满足什么条件", "半吊子站怎么排队"]
 description: >-
  案卷可打性分级 A/B/C、复工条件、当前攻击手法索引。
  在用户提到 triage、定级、瓶颈、进不去、冷冻、复工条件、
@@ -9,7 +8,9 @@ description: >-
  开新案或暂停后整理案卷时也应主动套用。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/case-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/case-triage/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/case-triage/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/case-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/case-triage/…')`，不要相对 `references/legacy/` 解析。
 
 # 案卷 Triage（A/B/C）
 

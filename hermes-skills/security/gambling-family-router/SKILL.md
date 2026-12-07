@@ -1,5 +1,6 @@
 ---
 name: gambling-family-router
+aliases: ["这盘是哪个白标家族", "曼巴系还是鼎艺系", "绑卡才能充是哪个盘", "vite签名前端怎么认"]
 category: business-logic
 priority: P1
 description: >-

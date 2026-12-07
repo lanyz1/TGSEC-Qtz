@@ -1,5 +1,6 @@
 ---
 name: cn-member-frontapi-reversal
+aliases: ["前端接口加密怎么解", "请求体加密看不懂", "报错信息能判断真假", "加密参数怎么还原"]
 description: "Use when 打中国会员盘 /front-api。加密体还原+错误阶梯+假阳性判定。"
 version: 1.0.0
 tags: [front-api, ruoyi-vue-plus, uni-app, aes-ecb, sa-token, 会员盘, 资金盘, 字段契约, 假阳性]

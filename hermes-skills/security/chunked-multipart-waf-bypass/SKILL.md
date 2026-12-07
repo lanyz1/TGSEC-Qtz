@@ -1,5 +1,6 @@
 ---
 name: chunked-multipart-waf-bypass
+aliases: ["上传被WAF拦了", "分块传能过WAF吗", "multipart被拦怎么绕", "chunked上传绕过"]
 description: Use when a WAF blocks upload bodies; chunked bypass.
 ---
 

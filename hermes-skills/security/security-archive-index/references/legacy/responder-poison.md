@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/responder-poison/SKILL.md on 2026-10-21 -->
-
 ---
 name: responder-poison
+aliases: ["内网抓一堆NTLM哈希", "LLMNR投毒怎么用", "中间人投毒拿凭据", "抓到哈希怎么用"]
 description: 使用 Responder 进行 LLMNR/NBT-NS/MDNS 投毒和 NTLMv2 哈希捕获。当处于 Windows 域网络中、需要被动捕获凭据或进行中间人攻击时使用。Responder…
 metadata:
   tags: "responder,llmnr,nbt-ns,mdns,ntlm,ntlmv2,poison,投毒,中间人,wpad,hash,凭据捕获"
   category: "tool"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/responder-poison`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/responder-poison/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/responder-poison/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/responder-poison`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/responder-poison/…')`，不要相对 `references/legacy/` 解析。
 
 # Responder LLMNR/NBT-NS 投毒
 

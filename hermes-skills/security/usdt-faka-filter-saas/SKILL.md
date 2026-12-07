@@ -1,5 +1,6 @@
 ---
 name: usdt-faka-filter-saas
+aliases: ["发卡站那套usdt收款", "订单回调能不能改", "发卡商城订单能白嫖吗", "过滤那套服务怎么打"]
 description: "Use when USDT faka, epusdt, order store, or filter SaaS."
 version: 1.0.0
 tags: [faka, dujiaoka, xiaoqi, epusdt, usdt, filter-saas, exeprog, appfilter, fixed-address, marketing-shell]

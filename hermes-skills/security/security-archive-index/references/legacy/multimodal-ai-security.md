@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/multimodal-ai-security/SKILL.md on 2026-10-21 -->
-
 ---
 name: multimodal-ai-security
+aliases: ["发张图能不能骗过模型", "多模态大模型怎么打", "视觉模型提示注入试试", "图片里藏指令能生效吗"]
 description: 🎨 多模态AI安全 (Multimodal AI Security)
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/multimodal-ai-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/multimodal-ai-security/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/multimodal-ai-security/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/multimodal-ai-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/multimodal-ai-security/…')`，不要相对 `references/legacy/` 解析。
 
 # 🎨 多模态AI安全 (Multimodal AI Security)
 # 🎨 多模态AI安全 (Multimodal AI Security)

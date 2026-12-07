@@ -1,5 +1,6 @@
 ---
 name: classical-cipher-analysis
+aliases: ["维吉尼亚怎么解", "替换密码频率分析", "CTF密文没头绪"]
 description: >-
   Classical cipher analysis playbook. Use when encountering substitution
   ciphers, Vigenere, transposition, XOR, or encoded text in CTF challenges

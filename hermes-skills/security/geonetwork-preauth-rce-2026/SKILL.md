@@ -1,5 +1,6 @@
 ---
 name: geonetwork-preauth-rce-2026
+aliases: ["那个地理目录系统能RCE", "地理元数据站能打穿", "地理服务器那套未授权能打吗", "地图目录站不用登录能执行命令", "那个元数据管理站有洞没"]
 description: "Use when 目标跑 GeoNetwork（未认证 RCE 链）。"
 version: 1.0.0
 tags: [geonetwork, geoserver, cve-2026-63219, cve-2026-58400, 63219, 58400, unauth, preauth, rce, formatter, upload, xsl, xslt, saxon, java-extension, spring, java, 4-4-11, formatteradminapi, preauthorize, geospatial, metadata-catalog]

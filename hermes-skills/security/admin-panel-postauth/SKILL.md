@@ -1,5 +1,6 @@
 ---
 name: admin-panel-postauth
+aliases: ["后台进去了先看啥", "拿到后台找上传点", "后台里翻数据库密码", "进后台找命令执行", "后台翻出aksk和库口令"]
 description: "Use when you have web admin access: triage, upgrade, clean."
 version: 1.0.0
 tags: [pentest, admin, post-auth, laravel, upload, cleanup]

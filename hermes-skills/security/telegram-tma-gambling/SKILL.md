@@ -1,5 +1,6 @@
 ---
 name: telegram-tma-gambling
+aliases: ["qzino那个赌bot怎么打", "tma博彩站加密参数逆向", "上传被封了怎么绕", "支付通道能测吗", "socks5换IP绕过封禁"]
 description: >-
  授权目标上 Qzino 系 Telegram Mini App 赌 bot：title Qzino、POST /api.html、
  AES-CBC+MD5 salt、initData 短窗登录、未授权 randbet/上传、WAF bypass 上传、

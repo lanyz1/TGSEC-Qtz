@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/modern-python/SKILL.md on 2026-10-21 -->
-
 ---
 name: modern-python
+aliases: ["python项目用啥包管理", "别再用pip和black了", "新python项目怎么搭", "从poetry迁到uv"]
 description: >-
  测绘引擎·Configures Python projects with modern tooling (uv, ruff, ty). Use when creating
  projects, writing standalone scripts, or migrating from pip/Poetry/mypy/black.
@@ -9,7 +8,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/modern-python`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/modern-python/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/modern-python/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/modern-python`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/modern-python/…')`，不要相对 `references/legacy/` 解析。
 
 # modern-python（测绘引擎）
 

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/mlops/audiocraft/SKILL.md on 2026-10-21 -->
-
 ---
 name: audiocraft
+aliases: ["文字生成音乐", "跑个MusicGen出曲子", "生成一段音效怎么弄"]
 description: "AudioCraft: MusicGen text-to-music, AudioGen text-to-sound."
 version: 1.0.0
 author: Orchestra Research
@@ -14,7 +13,9 @@ metadata:
 
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/mlops/audiocraft`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/mlops/audiocraft/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/mlops/audiocraft/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/mlops/audiocraft`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/mlops/audiocraft/…')`，不要相对 `references/legacy/` 解析。
 
 # AudioCraft: Audio Generation
 

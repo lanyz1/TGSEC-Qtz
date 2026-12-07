@@ -1,5 +1,6 @@
 ---
 name: mobile-ssl-traffic-analysis
+aliases: ["app流量加密看不懂", "flutter的ssl怎么定位", "抓手机加密流量从哪起", "加密流量Flutter"]
 description: "Use when 抓 App 加密流量：Flutter SSL 定位 + Frida。"
 ---
 

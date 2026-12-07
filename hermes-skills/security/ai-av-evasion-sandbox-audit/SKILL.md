@@ -1,5 +1,6 @@
 ---
 name: ai-av-evasion-sandbox-audit
+aliases: ["AI写的免杀马能用吗", "免杀工具跑沙箱验证", "生成的马过不了杀软", "这免杀到底真不真"]
 description: Use when 审计AI生成的免杀工具包:沙箱隔离验证与证伪。
 ---
 

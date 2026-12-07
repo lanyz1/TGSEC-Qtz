@@ -1,5 +1,6 @@
 ---
 name: public-bucket-credential-mining
+aliases: ["公开桶里翻用户上传", "对象存储里挖密钥", "bucket里全是身份证", "公开bucket怎么翻凭证"]
 description: Use when a public bucket holds user uploads; harvest creds.
 ---
 

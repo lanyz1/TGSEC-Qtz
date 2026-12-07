@@ -1,5 +1,6 @@
 ---
 name: webapp-blackbox-audit
+aliases: ["黑盒测个站从哪下手", "只给域名怎么测", "授权黑盒测试什么流程", "没有源码怎么审"]
 description: Use for authorized black-box audits of live web apps.
 ---
 

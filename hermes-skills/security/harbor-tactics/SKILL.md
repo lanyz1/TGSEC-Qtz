@@ -1,5 +1,6 @@
 ---
 name: harbor-tactics
+aliases: ["harbor默认密码没改", "镜像仓库匿名能拉吗", "harbor后台怎么进去", "往镜像里塞后门", "仓库webhook能不能滥用"]
 description: "Harbor 容器镜像仓库攻击。当发现目标运行 Harbor 实例、默认凭据 admin/Harbor12345 未修改、Harbor API 暴露、或需要从 Harbor 窃取镜像或注入后门时使用。覆盖未授权访问与公开仓库枚举、默认凭据攻击、镜像后门注入（供应链攻击）、Webhook 滥用、复制策略利用（跨仓库数据窃取）、镜像扫描绕过"
 metadata:
   tags: "harbor,container-registry,镜像仓库,docker-registry,admin,Harbor12345,webhook,replication,供应链攻击,镜像后门"

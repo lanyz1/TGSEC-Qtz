@@ -1,5 +1,6 @@
 ---
 name: kvm-escape-trilogy-2026
+aliases: ["虚机里想逃到宿主", "kvm逃逸怎么打", "出了guest怎么碰宿主内核"]
 description: "Use when KVM 虚机要逃逸到宿主内核。"
 version: 1.0.0
 tags: [kvm, qemu, escape, guest-to-host, vgic, vgic-its, its, arm64, x86, race, double-put, itscape, januscape, zapscape, v4bel, hyunwoo-kim, 46316, 53359, 64561, cwe-362, multi-tenant]

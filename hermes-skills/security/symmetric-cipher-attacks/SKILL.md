@@ -1,5 +1,6 @@
 ---
 name: symmetric-cipher-attacks
+aliases: ["填充Oracle能不能打", "ECB分块能不能拼接", "翻转一个字节改密文", "流密码密钥重用怎么破", "中间相遇怎么爆"]
 description: >-
   Symmetric cipher attack playbook. Use when exploiting block cipher mode
   weaknesses (CBC padding oracle, ECB cut-and-paste, bit flipping), stream

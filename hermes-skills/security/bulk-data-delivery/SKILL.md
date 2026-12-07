@@ -1,5 +1,6 @@
 ---
 name: bulk-data-delivery
+aliases: ["大文件怎么传", "大包MD5校验", "几十G怎么交"]
 description: "Use when delivering big data files. Chunking, hosts, MD5."
 version: 0.1.0
 tags: [delivery, telegram, gofile, zstd, split, md5, 分卷, 大文件, 投递]

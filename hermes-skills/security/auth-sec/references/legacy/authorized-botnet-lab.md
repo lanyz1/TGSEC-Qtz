@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/authorized-botnet-lab/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/authorized-botnet-lab/SKILL.md on 2026-10-21 -->
 
 ---
 name: authorized-botnet-lab
@@ -8,7 +8,7 @@ description: >-
   不是 P2P 传播，不带 DDoS 模块。implant 不进 git。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/authorized-botnet-lab`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/authorized-botnet-lab/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/authorized-botnet-lab`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/authorized-botnet-lab/…')`，不要相对 `references/legacy/` 解析。
 
 # 授权 C2 舰队（测绘引擎）
 

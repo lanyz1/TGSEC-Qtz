@@ -1,5 +1,6 @@
 ---
 name: external-skill-library-intake
+aliases: ["别的agent技能库怎么导入", "技能库导出怎么接", "把别人skill库搬过来", "外部技能库怎么吸收"]
 description: "Use when absorbing another agent's skill-library export."
 version: 0.1.0
 tags: [skills, intake, diff, dedupe, hermes]

@@ -150,7 +150,7 @@ curl -s https://canarytokens.org/generate -F 'type=slack_api' \
 
 # Kubeconfig canary (fires when used against the kube API)
 curl -s https://canarytokens.org/generate -F 'type=kubeconfig' \
-  -F 'email=soc@example.com' -F 'memo=Decoy kubeconfig in /home/deploy/.kube/config'
+  -F 'email=soc@example.com' -F 'memo=Decoy kubeconfig in <WORKDIR>/.kube/config'
 ```
 Commit decoy `.env` / `kubeconfig` files only to repos and hosts you instrument, never to public repos.
 

@@ -1,5 +1,6 @@
 ---
 name: apk-redteam-pipeline
+aliases: ["apk自动下下来拆", "jadx反编译一整批包", "包里grep出密钥和地址", "Frida脚本挂上去试"]
 description: End-to-end Android APK red-team pipeline — automated APK acquisition (Play Store + apkpure + apkmirror fallback), jadx decompilation, secret/URL/JWT/Firebase grep, pinned-cert extraction, exported-component enumeration, Frida runtime instrumentation templates, intent-injection probes. Built from an authorized external red-team engagement where 7 APKs were pulled manually, 4 download attempts truncated, and a hardcoded JWT + 30 internal API endpoints were recovered from one of the apps. Use when target has a mobile app catalogue (Play Store developer page), when you find an APK URL hosted on a web server, or when post-recon mentions "mobile app" in scope.
 version: 1.1.0
 revision_date: 2026-07-25

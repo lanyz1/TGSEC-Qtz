@@ -1,7 +1,7 @@
 # Workstation cleanup run — 2026-09-11 (Telegram "擎天柱" operator box)
 
 ## Box layout (verify before assuming)
-- 3 Hermes profiles share /root: default (this chat), /root/.hermes-botA, /root/.hermes-botB — resident gateways; **never touch**, read-only checks only.
+- 3 Hermes profiles share /root: default (this chat), <DSH_HOME>-botA, <DSH_HOME>-botB — resident gateways; **never touch**, read-only checks only.
 - Services to re-verify after any cleanup: hermes gateways (`pgrep -af 'hermes.*gateway'`), trae server (/root/.trae-server node procs), MySQL (BT panel: mysqld_safe + mysqld, socket /tmp/mysql.sock, port 3306), tor.
 - /tmp infrastructure never in scope: *.sock (mysql.sock, php-cgi-74.sock, site_total.sock), systemd-private-*, snap-private-tmp, rockyou.txt.
 
@@ -16,7 +16,7 @@
 - security-suite.bak.20260904065637 (63M) + hermes-backup (44M) + hermes-reinstall-backup — stale Sep-4 backups (suite is git-backed).
 - 11 × *-pentest workspaces (433M; sf8709 379M) → small files archived (32 archive dirs / 39M total).
 - 20 × /tmp campaign dirs (~475M; skhe_roslyn1 429M) → same archive treatment.
-- /root/.hermes/state.db.corrupt_* ×4 (+wal) 130M — corrupt rebuild corpses.
+- <DSH_HOME>/state.db.corrupt_* ×4 (+wal) 130M — corrupt rebuild corpses.
 - Kept: /root/tools (SecLists 2.5G + jadx), security-suite, skill-source repos (AboutSecurity, Black-cat, Claude-BugHunter, SecAtlas, Stopen, TORCH, exploitarium, hack-skills, reverse-skill(s), web-sec, SQL-Wordlist), go/, nuclei-templates/, epusdt-v1/-src, db_backups, ssyq-*.csv, /tmp/{idv,pwtool,pvenv,socksvenv,trae,tousphl,bingfa_new}.
 
 ## Provenance checks that cleared the way (reusable recipes)

@@ -1,5 +1,6 @@
 ---
 name: re-attribution
+aliases: ["这波攻击是谁干的", "想溯源到具体组织", "基础设施怎么串起来", "归因报告要写置信度"]
 type: atomic
 description: >
   威胁归因方法论：钻石模型、基础设施图谱、置信度分级与归因报告。

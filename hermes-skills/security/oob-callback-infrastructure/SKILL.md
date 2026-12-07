@@ -1,5 +1,6 @@
 ---
 name: oob-callback-infrastructure
+aliases: ["无回显怎么搭外带通道", "自己搭个dnslog平台", "盲注要个回连地址", "不出网怎么把数据收回来"]
 description: Use when a blind vuln needs an out-of-band callback.
 ---
 

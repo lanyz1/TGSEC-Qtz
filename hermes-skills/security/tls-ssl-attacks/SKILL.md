@@ -1,5 +1,6 @@
 ---
 name: tls-ssl-attacks
+aliases: ["Heartbleed还能打吗", "testssl扫一遍看看", "证书钉扎怎么绕", "0RTT重放能成吗", "攻击方法论POODLE"]
 description: |
   TLS/SSL 攻击方法论：POODLE、DROWN、Heartbleed、BEAST、CRIME/BREACH、
   Logjam、FREAK、Sweet32、ROBOT、Raccoon、证书钉扎绕过、0-RTT 重放、

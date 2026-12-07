@@ -1,5 +1,6 @@
 ---
 name: encrypted-admin-api-recon
+aliases: ["后台登录被锁了怎么绕", "加密的管理接口怎么摸", "adminapi登录锁死怎么办", "后台登不进去还能测啥"]
 description: "Use when an encrypted admin API's login is locked."
 version: 1.0.0
 license: MIT

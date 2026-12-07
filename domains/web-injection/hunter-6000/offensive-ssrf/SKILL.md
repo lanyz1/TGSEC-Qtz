@@ -1,3 +1,8 @@
+---
+name: offensive-ssrf
+description: "Server-Side Request Forgery (SSRF)"
+---
+
 # SKILL: Server-Side Request Forgery (SSRF)
 
 ## Metadata

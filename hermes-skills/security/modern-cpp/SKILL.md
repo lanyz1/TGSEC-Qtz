@@ -1,5 +1,6 @@
 ---
 name: modern-cpp
+aliases: ["c++代码怎么写现代点", "裸指针换成智能指针", "老c++代码重构一下", "新写的c++用什么标准"]
 description: >-
  测绘引擎·Guides C++ code toward modern idioms (C++20/23/26). Use when writing new C++ code,
  modernizing legacy patterns, or working on security-critical C++. Replaces raw pointers

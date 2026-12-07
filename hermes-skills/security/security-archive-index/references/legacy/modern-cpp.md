@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/modern-cpp/SKILL.md on 2026-10-21 -->
-
 ---
 name: modern-cpp
+aliases: ["c++代码怎么写现代点", "裸指针换成智能指针", "老c++代码重构一下", "新写的c++用什么标准"]
 description: >-
  测绘引擎·Guides C++ code toward modern idioms (C++20/23/26). Use when writing new C++ code,
  modernizing legacy patterns, or working on security-critical C++. Replaces raw pointers
@@ -11,7 +10,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/modern-cpp`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/modern-cpp/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/modern-cpp/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/modern-cpp`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/modern-cpp/…')`，不要相对 `references/legacy/` 解析。
 
 # modern-cpp（测绘引擎）
 

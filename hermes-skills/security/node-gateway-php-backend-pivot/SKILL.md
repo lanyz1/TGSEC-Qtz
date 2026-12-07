@@ -1,5 +1,6 @@
 ---
 name: node-gateway-php-backend-pivot
+aliases: ["node网关后面是laravel", "从前端网关打到php接口", "网关只做转发能绕过吗", "Express挡在前面怎么打"]
 description: Use when Express fronts a PHP/Laravel API.
 ---
 

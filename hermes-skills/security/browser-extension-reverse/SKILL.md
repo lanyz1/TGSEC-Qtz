@@ -1,5 +1,6 @@
 ---
 name: browser-extension-reverse
+aliases: ["crx包怎么拆", "浏览器插件逆向", "MV3扩展怎么调试", "恶意插件看它偷啥"]
 description: >-
   浏览器扩展逆向。触发：crx、xpi、Chrome/Firefox 扩展、MV3、
   service_worker、host_permissions、<all_urls>、恶意扩展。

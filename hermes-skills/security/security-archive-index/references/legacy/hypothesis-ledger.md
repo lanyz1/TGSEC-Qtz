@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/hypothesis-ledger/SKILL.md on 2026-10-21 -->
-
 ---
 name: hypothesis-ledger
+aliases: ["开几条线并行怎么记线索", "打两小时没进展先记一下", "同一个接口别重复打了", "怀疑被限流了记下来"]
 description: >-
   测绘引擎假设账本。用户提到假设驱动、ledger.jsonl、观察复现影响、
   证伪、provisional、confirmed、案件黑板、L2 状态机、
@@ -11,7 +10,9 @@ description: >-
   旧名 `pentest-redteam` 已并入本卡。公开仓对照见 `公开仓对照补强手法.md` §4。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hypothesis-ledger`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hypothesis-ledger/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hypothesis-ledger/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hypothesis-ledger`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hypothesis-ledger/…')`，不要相对 `references/legacy/` 解析。
 
 # 假设驱动作业账本
 

@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/partial-phone-oracle/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/partial-phone-oracle/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/partial-phone-oracle/SKILL.md on 2026-10-21 -->
-
 ---
 name: partial-phone-oracle
+aliases: ["验证码接口只回显后四位", "掩码手机号怎么还原", "后四位反查完整手机号", "短信提示xxxx后面的数字"]
 description: >-
   手机号后N位泄露 Oracle + OSINT 交叉比对完整手机号。
   适用场景：OTP 触发接口返回 "XXXXXX1234"（掩码手机号），
@@ -17,11 +13,16 @@ version: 1.0.0
 case: psagot_20260914
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/partial-phone-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/partial-phone-oracle/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/partial-phone-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/partial-phone-oracle/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/partial-phone-oracle/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/partial-phone-oracle/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/partial-phone-oracle/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/partial-phone-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/partial-phone-oracle/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/partial-phone-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/partial-phone-oracle/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/partial-phone-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/partial-phone-oracle/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/partial-phone-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/partial-phone-oracle/…')`，不要相对 `references/legacy/` 解析。
 
 # 手机号后N位 Oracle + OSINT 交叉比对
 

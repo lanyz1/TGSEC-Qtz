@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/object-matrix-authz/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/object-matrix-authz/SKILL.md on 2026-10-21 -->
 
 ---
 name: object-matrix-authz
@@ -12,7 +12,7 @@ description: >-
  文件配置接口、COS/OSS 账号钥、TG 养号 session 库时使用。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/object-matrix-authz`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/object-matrix-authz/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/object-matrix-authz`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/object-matrix-authz/…')`，不要相对 `references/legacy/` 解析。
 
 # 对象矩阵（身份错位）
 

@@ -1,5 +1,6 @@
 ---
 name: domain-owner-credential-recon
+aliases: ["查域名注册人邮箱", "域名whois邮箱能进吗", "找站长邮箱撞密码", "域名持有人邮箱翻一遍"]
 description: "Use when hunting a domain owner's mailbox or registrar."
 version: 1.0.0
 license: MIT

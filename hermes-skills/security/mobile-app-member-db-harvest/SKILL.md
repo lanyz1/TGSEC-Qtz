@@ -1,5 +1,6 @@
 ---
 name: mobile-app-member-db-harvest
+aliases: ["从app后端把会员库拖下来", "会员数据导出要补PII", "增量核对会员有没有漏"]
 description: Use when 从 App 后端拖全量会员库并回填 PII 与增量核对。
 version: 1.0.0
 license: MIT

@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/windows-bsod-shutdown-forensics/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/windows-bsod-shutdown-forensics/SKILL.md on 2026-10-21 -->
 
 ---
 name: windows-bsod-shutdown-forensics
 description: Use when 查电脑何时关机/重启或蓝屏原因. 事件时间线→minidump 解析→归因到具体驱动+时间戳关联.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/windows-bsod-shutdown-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-bsod-shutdown-forensics/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/windows-bsod-shutdown-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/windows-bsod-shutdown-forensics/…')`，不要相对 `references/legacy/` 解析。
 
 # Windows 蓝屏 / 异常关机重启 诊断
 
@@ -17,7 +17,7 @@ description: Use when 查电脑何时关机/重启或蓝屏原因. 事件时间�
 - 聊天里**先结论后证据**：时间线表（时刻 / 🔴异常🟢干净 / 说明）+ 根因 + 证据 + 处置建议。
 - 归因要到**具体驱动名 + 模块内偏移**，不许收在「可能是驱动问题」。
 - 证据分级：调用栈帧归属 > 样本文件时间戳 > 崩溃时进程列表 > 猜测；不确定写「嫌疑」不写「确定」。
-- 同时落一份 md 到 `C:\Users\Administrator\Desktop\电脑蓝屏崩溃诊断_<yyyymmdd>.md`，聊天里用 `MEDIA:<绝对路径>` 附上；报告必须带「取证命令」段，便于复核。
+- 同时落一份 md 到 `C:\Users\<USER>\Desktop\电脑蓝屏崩溃诊断_<yyyymmdd>.md`，聊天里用 `MEDIA:<绝对路径>` 附上；报告必须带「取证命令」段，便于复核。
 - 建议要给可执行动作（修复/卸载具体组件、`mdsched.exe`、`chkdsk C: /scan`、更新显卡驱动），并主动问是否要 WinDbg 符号级定位。
 
 ## Step 1 时间线与性质判定

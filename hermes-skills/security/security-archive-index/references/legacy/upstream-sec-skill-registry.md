@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/upstream-sec-skill-registry/SKILL.md on 2026-10-21 -->
-
 ---
 name: upstream-sec-skill-registry
+aliases: ["去上游仓库拉点技能", "把别人家的技能库同步过来", "补库从哪几个源拉", "拉下来重复的怎么去掉"]
 description: Use when 要拉上游安全技能仓库补库。38 源索引+内容级去重闸。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/upstream-sec-skill-registry`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/upstream-sec-skill-registry/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/upstream-sec-skill-registry/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/upstream-sec-skill-registry`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/upstream-sec-skill-registry/…')`，不要相对 `references/legacy/` 解析。
 
 # 上游安全技能源索引与增量收割
 

@@ -1,5 +1,6 @@
 ---
 name: cicd-pipeline-attack
+aliases: ["流水线能打吗", "Jenkinsfile能利用吗", "Atlantis能打进去"]
 description: CI/CD 流水线与供应链攻击方法论。当发现目标使用 GitHub Actions/Jenkins/GitLab CI/CircleCI/Terraform Cloud/Atlantis 等 CI/CD 系统、需要测试流水线安全性、或发现 .github/workflows/Jenkinsfile/.gitlab-ci.yml…
 metadata:
   tags: "cicd,pipeline,github-actions,jenkins,gitlab,terraform,atlantis,supply-chain,PPE,poisoned-pipeline,secrets,VCS,webhook,CI/CD攻击,供应链,流水线"
@@ -153,7 +154,7 @@ I-PPE 的局限性在于攻击者只能访问流水线原本就加载的 Secrets
 - 双重 base64 编码进一步绕过掩码：`echo '${{ toJson(secrets) }}' | base64 -w0 | base64 -w0`
 
 **文件系统：**
-- 临时脚本文件：`/home/runner/work/_temp/*`（GitHub Actions 存储渲染后的脚本）
+- 临时脚本文件：`<WORKDIR>/work/_temp/*`（GitHub Actions 存储渲染后的脚本）
 - 进程内存：`gcore` 或 `/proc/<pid>/mem` 读取 Runner.Worker/Runner.Listener 进程中的明文 Secrets
 
 **无法直接外传时：**

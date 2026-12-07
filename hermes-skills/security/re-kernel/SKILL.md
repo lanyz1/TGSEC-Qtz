@@ -1,5 +1,6 @@
 ---
 name: re-kernel
+aliases: ["驱动的sys文件怎么分析", "内核模块怎么逆", "rootkit藏在核心里怎么找", "内核驱动怎么调试"]
 description: >
   内核逆向（跨平台）：Windows 驱动（.sys/IRP/SSDT）、Linux 内核模块（.ko/ET_REL/LKM/rootkit）、
   macOS KEXT 与 System Extension/DriverKit、Android GKI/vendor module、seL4（capability 系统）、
@@ -16,6 +17,7 @@ description: >
   HelenOS、fibril、DDF、Redox、scheme、Haiku、device_node、z/OS、TCB、SRB、cross-memory、IBM i、single-level storage、OpenVMS、AST、$QIO、unikernel、Unikraft、MirageOS。
   English triggers: kernel module, driver reversing, LKM, kext, rootkit, GKI, seL4, capability system, capDL, Fuchsia, Zircon, handle, driver framework, FIDL, FreeBSD, KLD, SYSINIT, linker set, illumos, Solaris, DDI, dev_ops, cb_ops, OpenBSD, KARL, autoconf, pledge, NetBSD, kmod, Genode, session, quota, MINIX, reincarnation server, grant, 9P, Plan 9, namespace, HelenOS, fibril, DDF, Redox, scheme, Haiku, device node, z/OS, TCB, SRB, cross-memory, IBM i, single-level storage, OpenVMS, AST, QIO, unikernel, Unikraft, MirageOS.
 capabilities: [kernel-analysis]
+tags: [跨平, 内核]
 ---
 
 # 内核逆向（跨平台）

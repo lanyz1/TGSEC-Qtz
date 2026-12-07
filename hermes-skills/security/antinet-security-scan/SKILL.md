@@ -1,5 +1,6 @@
 ---
 name: antinet-security-scan
+aliases: ["上传文件先扫一遍", "文档入库前查毒", "文件安全扫描没过", "url丢进去扫一遍"]
 description: >-
  测绘引擎·对进入系统的文件或 URL 执行安全与合规扫描，输出 pass/reject 判定与扫描报告，作为所有文档处理的强制前置关卡。
 owned: true

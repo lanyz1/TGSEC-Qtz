@@ -1,5 +1,6 @@
 ---
 name: hash-identify
+aliases: ["这串哈希是什么算法", "32位那个是md5吗", "看着像bcrypt帮我认下", "ntlm哈希长什么样"]
 description: >-
   哈希族识别：bcrypt / crypt / JWT / MD5 / SHA / NTLM / argon2。
   触发：这是什么哈希、hash identifier、口令哈希识别。不是 GPU 爆破。

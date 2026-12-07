@@ -1,5 +1,6 @@
 ---
 name: telegram-account-management
+aliases: ["TG号丢了怎么找回", "改绑手机号收不到码", "二步验证邮箱忘了", "tg号被改绑了怎么弄回"]
 description: >-
   测绘引擎·Telegram 改绑手机号/丢号找回/2FA 恢复邮箱边界. 官方FAQ核实.
 owned: true

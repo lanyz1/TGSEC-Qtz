@@ -335,7 +335,7 @@ Get-WmiEvent -Name WmiBackdoor | Remove-WmiObject
 ```
 当前用户:
   %APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup
-  C:\Users\<USERNAME>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup
+  C:\Users\<USER>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup
 
 所有用户 (需管理员):
   C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup

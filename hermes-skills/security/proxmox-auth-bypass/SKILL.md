@@ -1,5 +1,6 @@
 ---
 name: proxmox-auth-bypass
+aliases: ["PVE免密登录", "8006端口tfa绕过", "Proxmox直接拿root票据", "虚拟化面板不用密码进"]
 description: >-
  Proxmox VE 7.0~8.0.3 免密认证绕过（CVE-2023-54391，CVSS 9.8）：
  单请求 tfa-challenge 参数绕过密码验证，直接获取 root@pam 全权票据。

@@ -1,5 +1,6 @@
 ---
 name: dns-rebinding-attacks
+aliases: ["dns重绑定打内网", "浏览器里访问内网服务", "前端请求能不能绕同源"]
 description: >-
   测绘引擎·DNS rebinding attack playbook. Use when testing applications that trust DNS resolut
   ion for origin checks, interact with internal services from browser context, or when SSR

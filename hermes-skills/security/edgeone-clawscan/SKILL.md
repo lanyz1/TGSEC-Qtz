@@ -1,5 +1,6 @@
 ---
 name: edgeone-clawscan
+aliases: ["装完OpenClaw先扫一遍", "给自己AI环境做体检", "技能里有没有后门"]
 version: 1.0.15
 author: aigsec/Tencent Zhuque Lab
 license: MIT

@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/productivity/google-workspace/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/productivity/google-workspace/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/productivity/google-workspace/SKILL.md on 2026-10-21 -->
-
 ---
 name: google-workspace
+aliases: ["用命令行读gmail", "谷歌邮箱批量拉邮件", "workspace日历怎么调", "gws工具怎么用"]
 description: "Gmail, Calendar, Drive, Docs, Sheets via gws CLI or Python."
 version: 1.2.0
 author: Nous Research
@@ -22,11 +18,16 @@ metadata:
     related_skills: [himalaya]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/google-workspace`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/google-workspace/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/productivity/google-workspace`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/google-workspace/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/productivity/google-workspace/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/productivity/google-workspace/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/productivity/google-workspace/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/google-workspace`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/google-workspace/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/google-workspace`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/google-workspace/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/google-workspace`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/google-workspace/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/google-workspace`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/google-workspace/…')`，不要相对 `references/legacy/` 解析。
 
 # Google Workspace
 

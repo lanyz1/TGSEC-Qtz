@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/supply-chain-infra-hop/SKILL.md on 2026-10-21 -->
-
 ---
 name: supply-chain-infra-hop
+aliases: ["主站打不动换供应商下手", "代码仓库能不能登进去", "镜像仓库能不能拉下来", "日志库里拖一把数据", "运维那套栈有没有弱口令"]
 description: 主站加固打不动就打供应商运维栈(Gitea/Harbor/ES)→日志库拖库。
 version: 1.0.0
 license: MIT
@@ -12,7 +11,9 @@ metadata:
     related_skills: [admin-console-discovery, docker-image-extraction, cloud-credential-leak-exploitation, middleware-unauth-family, recon-discriminators, vcs-repo-exposure, userdata-grab]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/supply-chain-infra-hop`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/supply-chain-infra-hop/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/supply-chain-infra-hop/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/supply-chain-infra-hop`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/supply-chain-infra-hop/…')`，不要相对 `references/legacy/` 解析。
 
 # 供应链横切：应用面打不动，去打供应商的运维栈
 

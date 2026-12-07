@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/web-deserialization/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/web-deserialization/SKILL.md on 2026-10-21 -->
 
 ---
 name: web-deserialization
 description: "Web反序列化家族: PHP对象注入/Java gadget/pickle, 入口清单+ILIAS未认证链。触发: deserialization, unserialize, ysoserial, gadget chain, phar。"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/web-deserialization`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web-deserialization/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/web-deserialization`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/web-deserialization/…')`，不要相对 `references/legacy/` 解析。
 
 # Web 反序列化家族(Deserialization)
 

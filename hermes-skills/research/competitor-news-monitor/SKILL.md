@@ -1,5 +1,6 @@
 ---
 name: competitor-news-monitor
+aliases: ["盯一下同行有没有大新闻", "关注那家公司最近动态", "看看竞品发了啥", "帮我把对手消息汇总"]
 description: "Watch named companies for material news; cited digests."
 version: 0.1.0
 author: Ben Barclay (benbarclay), Hermes Agent

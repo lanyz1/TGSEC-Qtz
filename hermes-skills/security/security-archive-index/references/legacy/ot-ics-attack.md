@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/ot-ics-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: ot-ics-attack
+aliases: ["PLC能不能写", "HMI怎么打进去", "IT到OT怎么跨", "工控协议怎么利用"]
 description: "OT/ICS 工控系统攻击方法论。当目标涉及 SCADA/DCS/PLC 系统、发现 Modbus/DNP3/OPC UA/EtherNet-IP 等工控协议、或需要评估关键基础设施安全时使用。覆盖工控协议利用、PLC 攻击、HMI 渗透、IT/OT 边界突破"
 metadata:
   tags: "ot,ics,scada,plc,modbus,dnp3,opc-ua,hmi,工控,工业控制,关键基础设施"
@@ -9,7 +8,9 @@ metadata:
   mitre_attack: "T0800,T0801,T0802,T0803,T0831,T0855"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ot-ics-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ot-ics-attack/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/ot-ics-attack/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ot-ics-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ot-ics-attack/…')`，不要相对 `references/legacy/` 解析。
 
 # OT/ICS 工控系统攻击方法论
 

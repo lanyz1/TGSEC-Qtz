@@ -1,5 +1,6 @@
 ---
 name: middleware-unauth
+aliases: ["mongo没密码能进吗", "9200未授权能读吗", "11211直接连", "es没鉴权能翻数据"]
 description: >-
  授权目标 MongoDB 27017 / Elasticsearch 9200 / Memcached 11211 未授权只读。
  用户提到 Mongo 未授权、ES 未鉴权、9200、11211、中间件未授权时使用。

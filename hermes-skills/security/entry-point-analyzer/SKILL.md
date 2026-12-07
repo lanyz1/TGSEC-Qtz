@@ -1,5 +1,6 @@
 ---
 name: entry-point-analyzer
+aliases: ["合约里哪些函数改状态", "外部能调的入口在哪", "这合约谁都能调吗", "权限函数都列出来", "审智能合约时"]
 description: >-
  测绘引擎·Analyzes smart contract codebases to identify state-changing entry points for
  security auditing. Detects externally callable functions that modify state, categorizes

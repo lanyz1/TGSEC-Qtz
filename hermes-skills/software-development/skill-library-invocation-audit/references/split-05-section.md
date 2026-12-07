@@ -3,7 +3,7 @@
 合并/迁移后，卡内绝对路径会失效；`skill_find` 仍能命中，但卡里的 `run:`/`read:` 可能全是空路径。本次 0day 卡整卡指向旧仓就是实例：索引正常、执行全断。
 
 ```bash
-python3 /root/.hermes/skills/software-development/skill-library-invocation-audit/scripts/audit_skill_paths.py
+python3 <DSH_HOME>/skills/software-development/skill-library-invocation-audit/scripts/audit_skill_paths.py
 ```
 
 发现 MISSING 先修卡，再重建 `arsenal.db`/`vuln.db`/`repo.db`。路径审计是重建前置，不是可选项。
@@ -22,16 +22,16 @@ python3 /root/.hermes/skills/software-development/skill-library-invocation-audit
 
 ```python
 import glob, os, re, yaml
-cfg = yaml.safe_load(open('/root/.hermes/config.yaml'))
+cfg = yaml.safe_load(open('<DSH_HOME>/config.yaml'))
 dis = set(cfg.get('skills', {}).get('disabled', []))
 pat = re.compile(r'(?:tools/ops|docs/playbooks)/[A-Za-z0-9_.\-/]+\.(?:py|md)')
 refs = set()
-for p in glob.glob('/root/.hermes/skills/**/SKILL.md', recursive=True):
+for p in glob.glob('<DSH_HOME>/skills/**/SKILL.md', recursive=True):
     if os.path.basename(os.path.dirname(p)) in dis:
         continue
     refs.update(pat.findall(open(p, encoding='utf-8', errors='ignore').read()))
 for r in sorted(refs):
-    hit = any(os.path.exists(os.path.join(base, r)) for base in ('/root/TGSEC-Qtzuu', '/root'))
+    hit = any(os.path.exists(os.path.join(base, r)) for base in ('<REPO>', '/root'))
     if not hit:
         print('MISS', r)
 ```
@@ -81,7 +81,7 @@ for r in sorted(refs):
 可直接跑（全库口径，含归档卡）：
 
 ```bash
-cd /root/TGSEC-Qtzuu
+cd <REPO>
 python3 tools/ops/coverage_gate.py --top 20
 python3 tools/ops/coverage_gate.py --strict   # 仍有死引用时 exit 1
 ```
@@ -89,7 +89,7 @@ python3 tools/ops/coverage_gate.py --strict   # 仍有死引用时 exit 1
 启用卡单独口径（必须和全库分开报）：
 
 ```bash
-python3 /root/.hermes/skills/software-development/skill-library-invocation-audit/scripts/audit_enabled_ops_coverage.py --top 20
+python3 <DSH_HOME>/skills/software-development/skill-library-invocation-audit/scripts/audit_enabled_ops_coverage.py --top 20
 python3 .../audit_enabled_ops_coverage.py --all --json
 ```
 

@@ -1,5 +1,6 @@
 ---
 name: hermes-windows-cn-install
+aliases: ["墙内Windows上装它", "国内装不上怎么办", "装到一半卡住了", "Windows装完起不来"]
 description: >-
   测绘引擎·Use when installing Hermes on Windows behind GFW.
 owned: true

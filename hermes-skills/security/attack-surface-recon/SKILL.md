@@ -1,5 +1,6 @@
 ---
 name: attack-surface-recon
+aliases: ["开局先摸一遍资产", "FOFA上搜一手", "子域名先跑一遍", "看看是不是挂了CDN", "宝塔面板指纹怎么认"]
 description: >-
   侦察/攻击面测绘:被动whois/amass/crt.sh/FOFA/Shodan,主动subfinder/httpx/naabu/katana/nuclei,DNS地域/CDN/Nginx catch-all/宝塔/UniApp指纹。开局第一动作,认知写入项目黑板。Use when starting recon, asset mapping, fingerprinting, or CDN/DNS bypass discovery.
 metadata:

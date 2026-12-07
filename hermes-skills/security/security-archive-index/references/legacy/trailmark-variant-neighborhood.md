@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/trailmark-variant-neighborhood/SKILL.md on 2026-10-21 -->
-
 ---
 name: trailmark-variant-neighborhood
+aliases: ["这个洞别处还有没有", "同类函数都找出来", "兄弟函数是不是也有", "顺着调用找变种"]
 description: >-
  测绘引擎·Expands one confirmed or suspected vulnerability into a Trailmark graph
  neighborhood of variant candidates by finding sibling functions, shared callers and
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/trailmark-variant-neighborhood`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/trailmark-variant-neighborhood/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/trailmark-variant-neighborhood/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/trailmark-variant-neighborhood`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/trailmark-variant-neighborhood/…')`，不要相对 `references/legacy/` 解析。
 
 # trailmark-variant-neighborhood（测绘引擎）
 

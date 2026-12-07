@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/hp-deskjet-4900-print-fix/SKILL.md on 2026-10-21 -->
-
 ---
 name: hp-deskjet-4900-print-fix
+aliases: ["惠普打印机打不出纸", "打印机IPP连不上", "惠普那台打印机报错", "打印驱动装不上"]
 description: >-
   测绘引擎·Use when HP Deskjet 4900 print fails. IPP driver broken.
 owned: true
@@ -9,7 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hp-deskjet-4900-print-fix`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hp-deskjet-4900-print-fix/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hp-deskjet-4900-print-fix/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hp-deskjet-4900-print-fix`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hp-deskjet-4900-print-fix/…')`，不要相对 `references/legacy/` 解析。
 
 # hp-deskjet-4900-print-fix（测绘引擎）
 

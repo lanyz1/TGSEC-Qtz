@@ -1,5 +1,6 @@
 ---
 name: backend-channel-triage
+aliases: ["同一个站后面几套后端", "请求到底被哪层WAF挡的", "换条路径就通了怎么回事", "这个域名指到哪个后端在答"]
 description: Use when 一台主机后面可能有多套后端/WAF:通道矩阵分诊(谁在答/哪层挡).
 ---
 

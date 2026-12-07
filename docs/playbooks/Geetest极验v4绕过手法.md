@@ -11,13 +11,13 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/geetest-captcha-bypass/SKILL.md`
+- `<DSH_HOME>/skills/security/geetest-captcha-bypass/SKILL.md`
 
 ## 汇总内容
 
 ### geetest-captcha-bypass
 
-来源：`/root/.hermes/skills/security/geetest-captcha-bypass/SKILL.md`
+来源：`<DSH_HOME>/skills/security/geetest-captcha-bypass/SKILL.md`
 
 # GeeTest v3 (极验) 滑块验证码自动化
 

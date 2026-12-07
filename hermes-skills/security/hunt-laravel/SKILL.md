@@ -1,5 +1,6 @@
 ---
 name: hunt-laravel
+aliases: ["报错页把env全打出来了", "调试模式开了能看源码吗", "队列面板没密码能进", "签名URL改了还能用吗", "这套PHP框架怎么打"]
 description: Hunt Laravel specific vulnerabilities — Debug mode leakage (APP_DEBUG=true exposes full stack trace + env vars), Laravel Telescope/Horizon dashboard unauthorized access, Ignition RCE (CVE-2021-3129), Signed URL manipulation, Queue Worker abuse, mass assignment via Eloquent, deserialization via cookies, .env file exposure. Use when target runs Laravel (PHP) — detected via X-Powered-By, Laravel session cookies, or /storage/ paths.
 version: 1.1.0
 revision_date: 2026-07-25

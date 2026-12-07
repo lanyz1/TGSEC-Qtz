@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-clickjacking/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-clickjacking
 description: "Hunt Clickjacking — missing X-Frame-Options / CSP frame-ancestors lets an attacker embed the target page in an invisible iframe and trick victims into clicking buttons they cannot see (UI redressing). Targets: login flows, money transfers, account settings, OAuth confirmation pages. Confirm by fetching the page, then PROVE it frames in a real browser and a sensitive state-changing action survives the cross-site context (SameSite cookies / framebusting JS can defeat it) — header-absence alone is not a finding."
@@ -7,7 +5,9 @@ sources: hackerone_public, public_research
 report_count: 6
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-clickjacking`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-clickjacking/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hunt-clickjacking/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-clickjacking`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-clickjacking/…')`，不要相对 `references/legacy/` 解析。
 
 ## What is Clickjacking
 

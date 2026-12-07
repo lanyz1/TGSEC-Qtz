@@ -1,5 +1,6 @@
 ---
 name: exchange-attack
+aliases: ["看到owa登录页了", "exchange在内网怎么打", "邮件服务器能动手吗", "443指纹是exchange"]
 description: Microsoft Exchange 邮件服务器攻击方法论。当发现 OWA(Outlook Web App) 登录页面、Exchange 管理面板、443 端口运行 Exchange、或内网中发现 Exchange 服务器时使用。当端口扫描发现 25/443/587/993/995 且指纹为 Exchange…
 metadata:
   tags: "exchange,owa,ecp,proxylogon,proxyshell,proxynotshell,outlook,邮件,autodiscover,NTLM,域渗透,CVE-2021-26855"

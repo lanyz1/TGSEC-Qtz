@@ -1,5 +1,6 @@
 ---
 name: client-runtime-config-mining
+aliases: ["包里翻运行时配置", "客户端配置里带密钥", "启动配置泄露内网地址", "配置项能不能改环境"]
 description: "Use when a client bundle carries runtime config."
 version: 1.0.0
 tags: [recon, bundle, h5, spa, apk, dnsswitch, antiblock, whitelist, config]

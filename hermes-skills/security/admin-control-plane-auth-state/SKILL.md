@@ -1,5 +1,6 @@
 ---
 name: admin-control-plane-auth-state
+aliases: ["token本地没过期却登不上", "jwt还没过期就失效了", "凭证解出来能用但被拒", "后台老是把我踢下线"]
 description: Use when an admin JWT is offline-valid but rejected live.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: spring-cas-initpwd-ato
+aliases: ["单点登录怎么打进去", "改密码接口越权", "路径加js绕过403", "验证码自动识别登超管", "教育平台那套单点登录"]
 description: >-
   Spring Boot + CAS 教育/SaaS 平台渗透链：`;.js` Actuator/Swagger 403 绕过 →
   Prometheus 全量路由枚举 → 学生票越权 admin API（initPassword IDOR）→

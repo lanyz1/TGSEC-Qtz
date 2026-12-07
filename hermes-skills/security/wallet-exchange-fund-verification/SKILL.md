@@ -1,5 +1,6 @@
 ---
 name: wallet-exchange-fund-verification
+aliases: ["伪造JWT看钱包余额", "TRON热钱包怎么查余额", "这个是不是资金盘", "链上热钱包有多少钱"]
 description: "资金面验证: 伪造JWT读钱包资产、链上热钱包TRON/BSC查余额、资金盘定性。触发: 钱包, 热钱包, 资金盘。"
 ---
 

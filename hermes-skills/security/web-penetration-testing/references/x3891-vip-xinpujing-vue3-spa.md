@@ -291,7 +291,7 @@ import subprocess, time, urllib.request, json, websocket
 # 1. 杀所有现有Chrome进程（避免端口冲突）
 # 2. 启动带 debugging 端口的 Chrome
 chrome_path = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-user_dir = r"C:\Users\Administrator\Desktop\chrome_debug"
+user_dir = r"C:\Users\<USER>\Desktop\chrome_debug"
 cmd = [
     chrome_path,
     "--remote-debugging-port=9222",

@@ -1,5 +1,6 @@
 ---
 name: aliyun-esa-bluecoat-waf-bypass
+aliases: ["POST带JSON就被WAF拦", "只放GET不放POST怎么绕", "那个WAF挡post包", "传JSON被拦了怎么过"]
 description: "Use when ESA or BlueCoat WAF blocks POST+JSON."
 ---
 

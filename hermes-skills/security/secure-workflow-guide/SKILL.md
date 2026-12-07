@@ -1,5 +1,6 @@
 ---
 name: secure-workflow-guide
+aliases: ["Slither扫合约", "以太坊合约安全流程", "可升级合约要查什么", "合约安全属性怎么写"]
 description: >-
  测绘引擎·Guides through Trail of Bits' 5-step secure development workflow. Runs Slither
  scans, checks special features (upgradeability/ERC conformance/token integration),

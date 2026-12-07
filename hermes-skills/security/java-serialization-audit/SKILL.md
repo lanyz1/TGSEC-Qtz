@@ -1,5 +1,6 @@
 ---
 name: java-serialization-audit
+aliases: ["代码里哪里在反序列化", "模板注入能不能执行", "原生反序列化点怎么找"]
 description: |
   Java 源码序列化类漏洞审计。当在 Java 白盒审计中需要检测序列化/反序列化相关漏洞时触发。
   覆盖 3 类风险: Java 原生反序列化(ObjectInputStream/Gadget Chain/ysoserial)、

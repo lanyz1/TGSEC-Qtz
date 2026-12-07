@@ -1,5 +1,6 @@
 ---
 name: go-binary-reverse
+aliases: ["go程序怎么逆", "符号被剥了怎么找函数", "pclntab恢复函数名", "go二进制找不到main"]
 description: "Use when reversing Go binaries: pclntab, envelopes."
 version: 1.0.0
 tags: [reverse, golang, pclntab, capstone, c2, agent, tauri]

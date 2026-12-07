@@ -1,5 +1,6 @@
 ---
 name: upload-rce-layer-triage
+aliases: ["传上去了但没回显", "马传上不执行卡在哪", "三道关到底卡哪一步", "上传成功还是拿不到shell"]
 description: "Use when an upload won't yield a shell: triage 3 gates."
 metadata:
   tags: "file upload,webshell,upload bypass,chunked,multipart,waf bypass,宝塔,thinkphp,getimagesize,polyglot,.pht,nginx php-fpm,move_uploaded_file"

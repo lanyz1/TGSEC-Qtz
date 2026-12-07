@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/admin-ui-prototyping/SKILL.md on 2026-10-21 -->
-
 ---
 name: admin-ui-prototyping
+aliases: ["仿个后台页面出来", "画个卖家端原型", "快速搭个后台界面", "用html拼个管理后台", "做后台原型给人看"]
 description: >-
   测绘引擎·Prototype admin/seller-console UIs (后台/卖家端) in HTML.
 owned: true
@@ -9,7 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/admin-ui-prototyping`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/admin-ui-prototyping/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/admin-ui-prototyping/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/admin-ui-prototyping`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/admin-ui-prototyping/…')`，不要相对 `references/legacy/` 解析。
 
 # admin-ui-prototyping（测绘引擎）
 

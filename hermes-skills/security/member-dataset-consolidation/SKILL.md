@@ -1,5 +1,6 @@
 ---
 name: member-dataset-consolidation
+aliases: ["几批数据怎么合并", "导出的表去重拼一起", "拉回来的档案怎么对齐", "多份数据拼成一份"]
 description: "Use when merging harvests into a full member dataset."
 version: 1.0.0
 tags: [pentest, data-harvest, pii, ledger, mask, org-graph, spray]

@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/attack-chain/SKILL.md on 2026-10-21 -->
-
 ---
 name: attack-chain
+aliases: ["这条路有产出别换", "打不下去才换面", "信息收集到提权怎么串", "整条攻击路径怎么排"]
 description: >-
   攻击路径总指挥 — 深度优先、链式组合、反散弹。
   核心纪律：有产出的路不许换、每个发现回查组合链、卡住才换面。
   覆盖信息收集→突破→提权→横向。免杀/C2 走 edr-bypass-re。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/attack-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/attack-chain/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/attack-chain/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/attack-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/attack-chain/…')`，不要相对 `references/legacy/` 解析。
 
 # Attack Chain — 攻击路径总指挥
 

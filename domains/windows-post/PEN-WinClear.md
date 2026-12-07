@@ -47,7 +47,7 @@ reg delete "HKCU\Software\Microsoft\Terminal Server Client\Default" /f
 ```
 
 - 登录事件在 Security 4624（LogonType 10 = RDP）
-- 蓝队取证还会看 `C:\Users\<user>\AppData\Local\Microsoft\Terminal Server Client\Cache\`（画面缓存，删不掉操作痕迹就清理用户目录）
+- 蓝队取证还会看 `C:\Users\<USER>\AppData\Local\Microsoft\Terminal Server Client\Cache\`（画面缓存，删不掉操作痕迹就清理用户目录）
 
 ## 0x05 文件与执行痕迹
 | 痕迹点 | 位置 | 说明 |

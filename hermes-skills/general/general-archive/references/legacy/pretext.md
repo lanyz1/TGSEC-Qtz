@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/creative/pretext/SKILL.md on 2026-10-21 -->
-
 ---
 name: pretext
+aliases: ["做个浏览器演示页看看", "纯文本排版怎么渲染", "不靠DOM能不能排版", "页面上文字错位怎么调"]
 description: Build creative browser demos with DOM-free text layout.
 version: 1.0.0
 author: Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [p5js, claude-design, excalidraw, architecture-diagram]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/pretext`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/pretext/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/creative/pretext/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/pretext`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/pretext/…')`，不要相对 `references/legacy/` 解析。
 
 # Pretext Creative Demos
 

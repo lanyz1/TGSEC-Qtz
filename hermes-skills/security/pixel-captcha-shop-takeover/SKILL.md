@@ -1,5 +1,6 @@
 ---
 name: pixel-captcha-shop-takeover
+aliases: ["发卡站像素验证码", "tg登录发卡站能接管吗", "验证码绕过拿发卡后台", "发卡商城账号被顶"]
 description: Use when a faka shop uses pixel captcha or TG OAuth.
 ---
 

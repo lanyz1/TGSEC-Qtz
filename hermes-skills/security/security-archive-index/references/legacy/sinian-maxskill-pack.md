@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/sinian-maxskill-pack/SKILL.md on 2026-10-21 -->
-
 ---
 name: sinian-maxskill-pack
+aliases: ["思念那138张卡在哪", "技能包138张怎么排", "思念全套卡清单"]
 description: Use when 查思念maxskill整包(138卡)导航与吸收清单。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/sinian-maxskill-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sinian-maxskill-pack/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/sinian-maxskill-pack/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/sinian-maxskill-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/sinian-maxskill-pack/…')`，不要相对 `references/legacy/` 解析。
 
 # 思念maxskill 整包导航
 

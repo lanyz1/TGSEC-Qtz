@@ -1,5 +1,6 @@
 ---
 name: crypto-protocol-diagram
+aliases: ["把协议画成时序图", "握手流程理一下", "代码里的协议流程画出来", "密钥交换画个图"]
 description: >-
  测绘引擎·Extracts protocol message flow from source code, RFCs, academic papers, pseudocode,
  informal prose, ProVerif (.pv), or Tamarin (.spthy) models and generates Mermaid

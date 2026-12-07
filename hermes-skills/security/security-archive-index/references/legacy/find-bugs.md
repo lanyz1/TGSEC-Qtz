@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/find-bugs/SKILL.md on 2026-10-21 -->
-
 ---
 name: find-bugs
+aliases: ["帮我过一遍改动", "当前分支有没有漏洞", "这段提交有问题吗", "代码审计看这次改动"]
 description: >-
  测绘引擎·Find bugs, security vulnerabilities, and code quality issues in local branch
  changes. Use when asked to review changes, find bugs, security review, or audit code on
@@ -10,7 +9,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/find-bugs`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/find-bugs/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/find-bugs/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/find-bugs`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/find-bugs/…')`，不要相对 `references/legacy/` 解析。
 
 # find-bugs（测绘引擎）
 

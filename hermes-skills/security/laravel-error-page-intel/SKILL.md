@@ -1,5 +1,6 @@
 ---
 name: laravel-error-page-intel
+aliases: ["报错页面把路径全爆了", "开了debug的laravel站", "whoops错误页能读到啥", "错误页里翻数据库密码"]
 description: "Use when a Laravel app runs APP_DEBUG: mine its error page."
 version: 1.0.0
 created_by: agent

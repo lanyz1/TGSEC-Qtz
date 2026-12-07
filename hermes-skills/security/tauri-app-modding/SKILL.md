@@ -1,5 +1,6 @@
 ---
 name: tauri-app-modding
+aliases: ["tauri打包的桌面端能改吗", "桌面客户端源码怎么加功能", "二次开发桌面程序", "改一下这个客户端界面"]
 description: >-
   测绘引擎·Use when extending a Tauri 2 desktop app from source.
 owned: true

@@ -1,5 +1,6 @@
 ---
 name: platform-backend-triangulation
+aliases: ["怎么确认是同一个后台", "管理后台在哪藏着", "两个站是不是一套后端", "换个域名还是那台机"]
 description: Use when proving one backend or locating the admin panel.
 ---
 

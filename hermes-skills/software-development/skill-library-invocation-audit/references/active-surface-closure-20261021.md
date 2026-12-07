@@ -16,12 +16,12 @@
 闸门：
 
 ```bash
-cd /root/TGSEC-Qtzuu
+cd <REPO>
 python3 tools/ops/coverage_gate.py --active --strict   # 当前 exit 1，缺 9 个
 python3 tools/ops/coverage_gate.py --strict           # exit 1，缺 106 个（多数在 disabled/legacy）
 ```
 
-`--active` 直接读 `/root/.hermes/arsenal/arsenal.db` 的 `status='enabled'`，不依赖临时 `/tmp/enabled.py`。两个闸门正交：`--active --strict` 管当前作战面，`--strict` 管全库；报告必须分开写。**回滚后两个都红，不能再说启用面 100%。**
+`--active` 直接读 `<DSH_HOME>/arsenal/arsenal.db` 的 `status='enabled'`，不依赖临时 `/tmp/enabled.py`。两个闸门正交：`--active --strict` 管当前作战面，`--strict` 管全库；报告必须分开写。**回滚后两个都红，不能再说启用面 100%。**
 
 ## 本轮新增入口（回滚后删除 13 个 + 公共层也删除）
 

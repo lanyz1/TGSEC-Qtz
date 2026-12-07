@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/large-file-intake/SKILL.md on 2026-10-21 -->
-
 ---
 name: large-file-intake
+aliases: ["gofile链接怎么下", "这个包太大怎么拉下来", "发个大文件链接给你", "几百兆的压缩包怎么搞"]
 description: "Use when user sends a big-file link (gofile) to ingest."
 version: 0.1.0
 tags: [gofile, download, intake, telegram, zip]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/large-file-intake`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/large-file-intake/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/large-file-intake/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/large-file-intake`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/large-file-intake/…')`，不要相对 `references/legacy/` 解析。
 
 # 大文件入站：从文件托管链接取回数据
 

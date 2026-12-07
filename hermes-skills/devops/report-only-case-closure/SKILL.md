@@ -1,5 +1,6 @@
 ---
 name: report-only-case-closure
+aliases: ["结项只留报告行不行", "案子收尾报告交了就走", "只交报告不留别的"]
 description: "Use when closing a case keeping only reports."
 version: 1.0.0
 tags: [cleanup, engagement-closure, reports-only, disk-reclaim]

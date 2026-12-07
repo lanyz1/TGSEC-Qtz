@@ -35,8 +35,8 @@ echo "<pubkey>" | base64 -d   # 验证 updater 公钥为 minisign 格式
 
 ### 数据与配置位置（release 版，非 dev）
 
-- 数据目录：`C:\Users\<user>\.cc-panes\`
-- 配置文件：`C:\Users\<user>\.cc-panes\config.toml`（含 `[wallpaper]` 段）
+- 数据目录：`C:\Users\<USER>\.cc-panes\`
+- 配置文件：`C:\Users\<USER>\.cc-panes\config.toml`（含 `[wallpaper]` 段）
 - 壁纸库目录：`<data_dir>/wallpapers/`（配置只存相对文件名）
 - SQLite：`~/.cc-panes/data.db`；运行时 daemon manifest `~/.cc-panes/runtime/daemon-manifest.json`
 - orchestrator 端口：`~/.cc-panes/mcp-orchestrator.json`（动态端口，如 47821）

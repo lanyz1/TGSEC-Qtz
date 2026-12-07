@@ -82,6 +82,6 @@ proxy running v2rayN (xray/sing-box).
 ## Environment facts that bit (Windows/MSYS)
 
 - PowerShell `$pid` is read-only — use another variable name
-- MSYS `/tmp/x.ps1` fails in PowerShell `-File`; write scripts to `C:\Users\...\Temp\`
+- MSYS `/tmp/x.ps1` fails in PowerShell `-File`; write scripts to `C:\Users\<USER>\Temp\`
 - CJK filenames (轻云/极速v2) break MSYS `ls`/`find`; use PowerShell cmdlets for those paths
 - Do not kill/restart the target process without user approval; restart regenerates the token

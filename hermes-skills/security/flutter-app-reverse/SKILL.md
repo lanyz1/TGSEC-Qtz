@@ -1,5 +1,6 @@
 ---
 name: flutter-app-reverse
+aliases: ["libapp.so怎么反编译", "手机包反编译看逻辑", "blutter跑一下看符号", "把apk里的so逆向"]
 description: "Use when reversing Flutter apps via libapp.so/blutter."
 version: 1.0.0
 tags: [reverse, flutter, dart, blutter, mobile, apk]

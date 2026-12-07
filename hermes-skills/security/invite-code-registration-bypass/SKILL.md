@@ -1,5 +1,6 @@
 ---
 name: invite-code-registration-bypass
+aliases: ["注册必须填邀请码", "随便编个邀请码试试", "邀请码能不能爆破", "注册包把邀请码删了重放"]
 description: "Use when registration needs an invite code (邀请码)."
 version: 0.1.0
 tags: [invite-code, 邀请码, registration-bypass, fund-scam, 资金盘, white-label, brand-family, membership-api, userdata-grab]

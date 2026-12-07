@@ -540,12 +540,12 @@ Nginx `alias` off-by-slash — when an `alias` directive is missing a trailing s
 ```nginx
 # Vulnerable config
 location /static {
-    alias /home/app/static/;
+    alias <WORKDIR>/static/;
 }
 ```
 
 ```
-# Request appends `../settings.py` to /home/app/static/ → /home/app/settings.py
+# Request appends `../settings.py` to <WORKDIR>/static/ → <WORKDIR>/settings.py
 GET /static../settings.py
 ```
 

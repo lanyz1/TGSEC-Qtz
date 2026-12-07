@@ -1,5 +1,6 @@
 ---
 name: vhost-enumeration
+aliases: ["旁站虚拟主机怎么找", "Host头爆破找内网站点", "证书里翻出别的域名", "同一IP还挂着别的站"]
 description: Discover hidden virtual hosts via Host header fuzzing and SSL certificate parsing.
 version: 1.1.0
 revision_date: 2026-07-25

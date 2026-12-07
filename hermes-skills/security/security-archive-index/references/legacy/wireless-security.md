@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/wireless-security/SKILL.md on 2026-10-21 -->
-
 ---
 name: wireless-security
+aliases: ["无线整块怎么测", "nfc门禁卡能复制吗", "无人机图传能截吗", "软件无线电怎么上手", "无线键鼠能监听吗"]
 description: >-
   测绘引擎·无线安全测试全栈：WiFi安全(WPA2/WPA3/PMKID/WPS)/蓝牙安全(BLE/Classic)/ZigBee/Z-Wave/NFC/RFID/无线键盘鼠
   标/2026最新无线攻击/5G安全/卫星通信/无人机安全/软件定义无线电
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/wireless-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/wireless-security/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/wireless-security/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/wireless-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/wireless-security/…')`，不要相对 `references/legacy/` 解析。
 
 # wireless-security（测绘引擎）
 

@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/redteam-infra-opsec/SKILL.md on 2026-10-21 -->
-
 ---
 name: redteam-infra-opsec
+aliases: ["自己的C2怎么藏", "代理服务器怎么自检", "payload托管放哪安全", "基础设施收尾怎么清"]
 description: "Use when 部署/自检/收尾自建红队基础设施（代理、payload 托管、常驻服务）。"
 version: 1.0.0
 tags: [redteam, opsec, infrastructure, systemd, exposure, housekeeping]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/redteam-infra-opsec`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-infra-opsec/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/redteam-infra-opsec/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/redteam-infra-opsec`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/redteam-infra-opsec/…')`，不要相对 `references/legacy/` 解析。
 
 # 红队自建基础设施：部署 / 暴露面自检 / 收尾
 

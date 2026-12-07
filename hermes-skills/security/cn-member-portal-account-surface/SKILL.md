@@ -1,5 +1,6 @@
 ---
 name: cn-member-portal-account-surface
+aliases: ["白标会员站怎么进", "门户站账号能注册吗", "会员门户登录口在哪", "白标站后台在哪"]
 description: "Use when attacking a CN white-label member portal."
 version: 1.0.0
 tags: [pentest, cn, whitelabel, account, api, upload]

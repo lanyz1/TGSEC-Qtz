@@ -1,5 +1,6 @@
 ---
 name: phalapi-alias-traversal
+aliases: ["static下的php会不会泄露", "静态目录能读到源码吗", "接口框架静态文件报错带路径"]
 description: Use when /static/*.php leaks PHP-FPM on a PHP API.
 ---
 

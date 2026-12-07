@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/admin-panel-login-triage/SKILL.md on 2026-10-21 -->
-
 ---
 name: admin-panel-login-triage
+aliases: ["后台登录口先摸一遍", "试密码会不会锁号", "登录失败几次会封", "后台登录先看什么", "管理员账号先枚举一下"]
 description: "Use when attacking an admin/login panel or lockout."
 version: 0.1.0
 author: Hermes Agent
@@ -12,7 +11,9 @@ metadata:
     related_skills: [aspnet-viewstate-hunt, laravel-pentest, recon-discriminators, cdn-origin-tracing]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/admin-panel-login-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/admin-panel-login-triage/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/admin-panel-login-triage/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/admin-panel-login-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/admin-panel-login-triage/…')`，不要相对 `references/legacy/` 解析。
 
 # Admin/Login Panel Triage
 

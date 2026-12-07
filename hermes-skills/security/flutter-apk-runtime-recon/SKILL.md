@@ -1,5 +1,6 @@
 ---
 name: flutter-apk-runtime-recon
+aliases: ["App装手机上抓接口", "跑起来看它调哪些接口", "抓包看App请求了啥", "手机应用跑起来摸接口"]
 description: "Use when a Flutter APK must yield API contract/secrets."
 version: 1.0.0
 tags: [flutter, apk, blutter, mobile, recon, api]

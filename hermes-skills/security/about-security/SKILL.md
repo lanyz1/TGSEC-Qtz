@@ -1,5 +1,6 @@
 ---
 name: about-security
+aliases: ["打点技能和payload库", "渗透步骤手册在哪", "payload去哪找", "结构化打点资料"]
 description: "Use for structured pentest skills and payloads."
 version: 1.0.0
 ---
@@ -42,7 +43,7 @@ read_file(/root/AboutSecurity/Payload/xss/xxx.txt)
 
 ## SQLi wordlist delta (2026-09-08)
 
-- Suite: `/root/TGSEC-Qtzuu/domains/web-injection/Payload/sqli/sql-wordlist-orwa.txt` (1080)
+- Suite: `<REPO>/domains/web-injection/Payload/sqli/sql-wordlist-orwa.txt` (1080)
 - Unique vs prior: `payload-orwa-unique.txt` (835)
 - Full 1.3M dump: `/root/SQL-Wordlist/everything.txt` (path only)
 

@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/metabase-dwh-exfil/SKILL.md on 2026-10-21 -->
-
 ---
 name: metabase-dwh-exfil
+aliases: ["metabase能拖全库吗", "metabase拿数据仓库", "100万条限制怎么绕", "metabase导出数据"]
 description: "Use when Metabase creds: dump full DWH, 1M-cap bypass."
 version: 0.1.0
 tags: [metabase, snowflake, dwh, exfil, bulk-export, bi-tool]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/metabase-dwh-exfil`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/metabase-dwh-exfil/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/metabase-dwh-exfil/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/metabase-dwh-exfil`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/metabase-dwh-exfil/…')`，不要相对 `references/legacy/` 解析。
 
 # Metabase → 数据仓库全量导出（认证态批量收割）
 

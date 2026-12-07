@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/tikflow-prod-ops/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/tikflow-prod-ops/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/tikflow-prod-ops/SKILL.md on 2026-10-21 -->
-
 ---
 name: tikflow-prod-ops
+aliases: ["tikflow生产站怎么部署", "服务器上连库怎么查", "prisma加个账号", "节点上改完怎么重启"]
 description: >-
   测绘引擎·用 when tikflow 生产站部署/查库/账号管理。SSH+Node Prisma 全套。
 owned: true
@@ -12,11 +8,16 @@ tier: ops
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/tikflow-prod-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tikflow-prod-ops/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/tikflow-prod-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tikflow-prod-ops/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/tikflow-prod-ops/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/tikflow-prod-ops/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/tikflow-prod-ops/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tikflow-prod-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tikflow-prod-ops/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tikflow-prod-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tikflow-prod-ops/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/tikflow-prod-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tikflow-prod-ops/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tikflow-prod-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tikflow-prod-ops/…')`，不要相对 `references/legacy/` 解析。
 
 # tikflow-prod-ops（测绘引擎）
 

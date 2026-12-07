@@ -11,17 +11,17 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/agent-probe/SKILL.md`
-- `/root/.hermes/skills/security/pentest-methodology/SKILL.md`
-- `/root/.hermes/skills/security/pentest-working-report/SKILL.md`
-- `/root/.hermes/skills/security/vuln-report-reproduction/SKILL.md`
-- `/root/.hermes/skills/security/autonomous-social-engagement/references/full.md`
+- `<DSH_HOME>/skills/security/agent-probe/SKILL.md`
+- `<DSH_HOME>/skills/security/pentest-methodology/SKILL.md`
+- `<DSH_HOME>/skills/security/pentest-working-report/SKILL.md`
+- `<DSH_HOME>/skills/security/vuln-report-reproduction/SKILL.md`
+- `<DSH_HOME>/skills/security/autonomous-social-engagement/references/full.md`
 
 ## 汇总内容
 
 ### agent-probe
 
-来源：`/root/.hermes/skills/security/agent-probe/SKILL.md`
+来源：`<DSH_HOME>/skills/security/agent-probe/SKILL.md`
 
 # Skill: 博彩站代理商账号体系探针
 
@@ -202,7 +202,7 @@ curl -s "https://TARGET/api/game/agent/all-users" -H "Authorization: Bearer $AGT
 
 ### pentest-methodology
 
-来源：`/root/.hermes/skills/security/pentest-methodology/SKILL.md`
+来源：`<DSH_HOME>/skills/security/pentest-methodology/SKILL.md`
 
 # 渗透总控方法论
 
@@ -307,7 +307,7 @@ python3 tools/ops/object_matrix.py check --case <案>
 
 ### pentest-working-report
 
-来源：`/root/.hermes/skills/security/pentest-working-report/SKILL.md`
+来源：`<DSH_HOME>/skills/security/pentest-working-report/SKILL.md`
 
 # 打站过程报告 (Working Pentest Report)
 
@@ -347,7 +347,7 @@ Use when user asks 「整理完整报告发我md」/「出个总结报告」/「
 
 ### vuln-report-reproduction
 
-来源：`/root/.hermes/skills/security/vuln-report-reproduction/SKILL.md`
+来源：`<DSH_HOME>/skills/security/vuln-report-reproduction/SKILL.md`
 
 # vuln-report-reproduction（测绘引擎）
 
@@ -430,11 +430,11 @@ Use when user asks 「整理完整报告发我md」/「出个总结报告」/「
 
 ### references
 
-来源：`/root/.hermes/skills/security/autonomous-social-engagement/references/full.md`
+来源：`<DSH_HOME>/skills/security/autonomous-social-engagement/references/full.md`
 
 # autonomous-social-engagement — 全文续篇
 
-> 主卡保留前 7 节；本文件从第 8 节起。原文件：`/root/.hermes/skills/security/autonomous-social-engagement/SKILL.md`
+> 主卡保留前 7 节；本文件从第 8 节起。原文件：`<DSH_HOME>/skills/security/autonomous-social-engagement/SKILL.md`
 
 ## Phase 4: 钓鱼链构造
 

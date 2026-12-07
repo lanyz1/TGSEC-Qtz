@@ -1,5 +1,6 @@
 ---
 name: business-contract-drafting
+aliases: ["分成合同怎么写才不背锅", "这合同有没有诈骗风险", "带教合同条款要改", "咨询合同红线在哪"]
 description: >-
   测绘引擎·Use when 草拟/修改合作、分成、带教类合同或咨询合同法律风险(诈骗/传销/刑民界限)。含条款设计与红线。
 owned: true

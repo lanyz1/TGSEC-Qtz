@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/codegen-module-db-pivot/SKILL.md on 2026-10-21 -->
-
 ---
 name: codegen-module-db-pivot
+aliases: ["autoCode那里能不能注库", "导入excel那模块打数据库", "代码生成器配的dbName能改", "导出功能带出数据库"]
 description: "代码生成/导入导出模块打数据库。触发: autoCode, importExcel, dbName"
 version: 1.0.0
 license: MIT
 
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/codegen-module-db-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/codegen-module-db-pivot/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/codegen-module-db-pivot/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/codegen-module-db-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/codegen-module-db-pivot/…')`，不要相对 `references/legacy/` 解析。
 
 # 代码生成 / 导入导出模块 → 数据库直通
 

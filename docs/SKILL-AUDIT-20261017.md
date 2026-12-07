@@ -1,6 +1,6 @@
 # 技能库逐卡审计报告（2026-10-17）
 
-范围：`/root/.hermes/skills` 全库 **2,137 张 SKILL.md** + **5,125 份 references**。
+范围：`<DSH_HOME>/skills` 全库 **2,137 张 SKILL.md** + **5,125 份 references**。
 方法：不按名字/标题判定，逐卡读正文——正文长行指纹（≥40 字符行 hash 集合）、H2 段结构差分、全库交叉引用扫描、YAML 解析、连续 8 行块重复检测、占位词/乱码/密钥模式扫描、脚本路径存在性核验。
 
 ## 一、删除的 21 张：逐张回查原件
@@ -95,7 +95,7 @@
 
 ## 十一、仓库侧同步（2026-10-17）
 
-本地 `~/.hermes/skills` 的 5 张分册卡已同步回 `/root/TGSEC-Qtzuu` 对应域路径；仓库里另有 2 张只在发布套件中存在、同样 >200KB 的 sinian 供应商卡，一并拆分：
+本地 `~/.hermes/skills` 的 5 张分册卡已同步回 `<REPO>` 对应域路径；仓库里另有 2 张只在发布套件中存在、同样 >200KB 的 sinian 供应商卡，一并拆分：
 
 - `domains/other/src-methods/_vendor/sinian/sinian-sinian-omnipotent/SKILL.md`：728,838 → 30,846 B + 9 份 references
 - `domains/windows-post/hunter-6000/offensive-windows-boundaries/SKILL.md`：567,524 → 5,211 B + 9 份

@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/software-development/rebranding-open-source-tool/SKILL.md on 2026-10-21 -->
-
 ---
 name: rebranding-open-source-tool
+aliases: ["开源工具换个名字", "把logo和品牌改掉", "工具去品牌化怎么做", "改成自己团队的版本"]
 description: Use when 把开源工具去品牌化/洗白成自己的名字与logo。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/software-development/rebranding-open-source-tool`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/rebranding-open-source-tool/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/software-development/rebranding-open-source-tool/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/software-development/rebranding-open-source-tool`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/rebranding-open-source-tool/…')`，不要相对 `references/legacy/` 解析。
 
 # 去品牌化/洗白开源工具
 

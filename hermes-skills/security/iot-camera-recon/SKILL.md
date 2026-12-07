@@ -1,5 +1,6 @@
 ---
 name: iot-camera-recon
+aliases: ["554开着能不能进", "海康摄像头弱口令", "ONVIF扫出来一堆", "RTSP拉流看画面"]
 description: Attack cameras via RTSP, ONVIF, Axis config when 554 open.
 version: 1.1.0
 revision_date: 2026-07-25

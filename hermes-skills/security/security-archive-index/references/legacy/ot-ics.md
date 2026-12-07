@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/ot-ics/SKILL.md on 2026-10-21 -->
-
 ---
 name: ot-ics
+aliases: ["502端口开着是PLC吗", "工控网段怎么摸", "组态王页面能进去", "Modbus只读读过程值"]
 description: >-
   工控 / OT / ICS 路由卡。触发：SCADA、PLC、RTU、Modbus、IEC 62443、
   工控网、工业防火墙。网站案默认降权。全文在 CSS 19，不要当 Web 主刀。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ot-ics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ot-ics/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/ot-ics/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ot-ics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ot-ics/…')`，不要相对 `references/legacy/` 解析。
 
 # 工控 / OT（路由卡）
 

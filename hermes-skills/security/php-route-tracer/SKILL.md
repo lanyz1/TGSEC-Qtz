@@ -1,5 +1,6 @@
 ---
 name: php-route-tracer
+aliases: ["这个路由走到哪个sink", "参数一路传到哪去了", "从入口追到数据库操作", "这个参数能控到哪一步", "handler往下追数据流"]
 description: PHP Web 路由到 Sink 的多层数据流追踪工具。根据用户指定路由，追踪从 handler 到最终敏感操作点，输出层级证据、参数变量追踪、可控性分析（不做漏洞结论）。
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: zero-hole-app-layer-pivot
+aliases: ["接口层全没洞怎么办", "这个面打不动换哪打", "业务API全白给还看啥"]
 description: Use when an API layer yields zero holes to pivot surfaces.
 version: 1.0.0
 license: MIT

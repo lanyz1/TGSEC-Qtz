@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/memory-forensics-evasion/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/memory-forensics-evasion/SKILL.md on 2026-10-21 -->
 
 ---
 name: memory-forensics-evasion
@@ -9,7 +9,7 @@ metadata:
   mitre_attack: "T1055,T1070.004,T1014,T1620,T1055.012"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/memory-forensics-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/memory-forensics-evasion/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/memory-forensics-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/memory-forensics-evasion/…')`，不要相对 `references/legacy/` 解析。
 
 # 内存取证与反内存取证
 

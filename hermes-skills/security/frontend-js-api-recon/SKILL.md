@@ -1,5 +1,6 @@
 ---
 name: frontend-js-api-recon
+aliases: ["从JS里挖接口", "前端代码里找API表", "反混淆看有哪些接口", "接口映射表怎么扒"]
 description: "Use when 前端JS反混淆挖API攻击面：endPoint映射表/OAuth/DRF认证识别。"
 version: 1.0.0
 ---

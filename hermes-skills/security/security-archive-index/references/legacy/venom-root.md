@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/venom-root/SKILL.md on 2026-10-21 -->
-
 ---
 name: venom-root
+aliases: ["投毒拿root一条龙", "模型投毒怎么搞", "pickle投毒能落地吗", "提权到root还要不死"]
 description: >-
   毒牙 · 投毒夺root全链术 v2.6 —— 供应链投毒（模型/.pth/依赖/镜像/配置钩子）+ CVE真弹药（内核/用户态/容器逃逸/AI基建RCE）
   + 免杀工程（随机名/伪装/mtime/进程名）+ 不死之身（8路触发+4层备份+互保+chattr锁）+ 通杀（三init/三态下载/base64引号免疫）。
   从「能碰文件」到「永久root」的一条龙杀伤链。用户提到投毒、夺root、提权、CVE利用、免杀、持久化、pickle投毒、模型投毒、依赖投毒时使用。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/venom-root`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/venom-root/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/venom-root/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/venom-root`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/venom-root/…')`，不要相对 `references/legacy/` 解析。
 
 # 毒牙 · VENOM-ROOT v2.6（投毒夺root全链术）
 

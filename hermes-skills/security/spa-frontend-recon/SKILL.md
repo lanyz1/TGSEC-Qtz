@@ -1,5 +1,6 @@
 ---
 name: spa-frontend-recon
+aliases: ["单页站先怎么摸底", "服务端渲染里带了数据", "前端资源里翻签名逻辑", "单页应用信息收集"]
 description: "Recon SPA sites via SSR payload, JS chunks, API signing."
 version: 1.0.0
 author: Hermes Agent

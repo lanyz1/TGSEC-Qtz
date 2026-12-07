@@ -1,5 +1,6 @@
 ---
 name: windows-printer-troubleshooting
+aliases: ["打印机打一半卡住了", "打印队列卡死怎么清", "打印任务删不掉", "重启还是显示脱机"]
 description: >-
   测绘引擎·Use when Windows printer stops mid-print or queue is stuck.
 owned: true

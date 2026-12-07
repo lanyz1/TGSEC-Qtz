@@ -1,5 +1,6 @@
 ---
 name: ai-av-evasion-optimized
+aliases: ["AI生成免杀loader", "Shellcode怎么过杀软", "免杀怎么绕EDR", "间接系统调用免杀"]
 description: 使用AI生成免杀Loader和处理Shellcode，结合Indirect Syscall、ETW补丁、Module Stomping、字符串加密、IPv4混淆等免杀技术绕过主流杀软和EDR检测
 version: 5.2
 date: 2026-08-10

@@ -1,8 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/bb-methodology/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/bb-methodology/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/bb-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: bb-methodology
 description: Use at the START of any bug bounty hunting session, when switching targets, or when feeling lost about what to do next. Master orchestrator that combines the 5-phase non-linear hunting workflow with the critical thinking framework (developer psychology, anomaly detection, What-If experiments). Routes to all other skills based on current hunting phase. Also use when asking "what should I do next" or "where am I in the process."
@@ -13,11 +8,16 @@ category: redteam
 tags: [bug-bounty, methodology, recon, redteam]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/bb-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/bb-methodology/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/bb-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/bb-methodology/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/bb-methodology/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/bb-methodology/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/bb-methodology/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/bb-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/bb-methodology/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/bb-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/bb-methodology/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/bb-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/bb-methodology/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/bb-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/bb-methodology/…')`，不要相对 `references/legacy/` 解析。
 
 # Bug Bounty Methodology: Workflow + Mindset
 

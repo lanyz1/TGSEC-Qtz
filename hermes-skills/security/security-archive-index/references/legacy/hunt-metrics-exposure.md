@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-metrics-exposure/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-metrics-exposure
 description: "Hunt public /metrics, /health, and actuator endpoints leaking AI usage, DB pools, and operational intelligence."
@@ -10,7 +8,9 @@ category: redteam
 tags: [metrics, exposure, hunt, redteam]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-metrics-exposure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-metrics-exposure/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hunt-metrics-exposure/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-metrics-exposure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-metrics-exposure/…')`，不要相对 `references/legacy/` 解析。
 
 ## When to Use
 

@@ -1,3 +1,8 @@
+---
+name: offensive-advanced-redteam
+description: "Advanced Redteam Ops"
+---
+
 # SKILL: Advanced Redteam Ops
 
 ## Metadata

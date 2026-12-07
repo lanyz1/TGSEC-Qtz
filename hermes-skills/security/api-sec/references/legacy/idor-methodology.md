@@ -1,7 +1,7 @@
-<!-- archived from /root/.hermes/skills/security/idor-methodology/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/idor-methodology/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/idor-methodology/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/idor-methodology/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/idor-methodology/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/idor-methodology/SKILL.md on 2026-10-21 -->
 
 ---
 name: idor-methodology
@@ -11,11 +11,11 @@ metadata:
   category: "exploit"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/idor-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/idor-methodology/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/idor-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/idor-methodology/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/idor-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/idor-methodology/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/idor-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/idor-methodology/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/idor-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/idor-methodology/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/idor-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/idor-methodology/…')`，不要相对 `references/legacy/` 解析。
 
 # IDOR 不安全直接对象引用方法论
 

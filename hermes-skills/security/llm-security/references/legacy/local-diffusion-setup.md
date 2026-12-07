@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/local-diffusion-setup/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/local-diffusion-setup/SKILL.md on 2026-10-21 -->
 
 ---
 name: local-diffusion-setup
@@ -9,7 +9,7 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/local-diffusion-setup`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/local-diffusion-setup/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/local-diffusion-setup`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/local-diffusion-setup/…')`，不要相对 `references/legacy/` 解析。
 
 # local-diffusion-setup（测绘引擎）
 
@@ -35,7 +35,7 @@ pack: survey-skill
 
 ## Verified environment (2026-08)
 - GPU: NVIDIA RTX 5080 16GB VRAM (`nvidia-smi`), CUDA driver 13.x; AMD iGPU also present
-- uv at `C:\Users\Administrator\AppData\Local\hermes\bin\uv`; Python 3.11 (`python`); D drive ~614G free
+- uv at `C:\Users\<USER>\AppData\Local\hermes\bin\uv`; Python 3.11 (`python`); D drive ~614G free
 - comfy-cli installs to `~/.local/bin` which is NOT on PATH → `export PATH="$HOME/.local/bin:$PATH"` in every shell call after `uv tool install comfy-cli`
 - Network: HuggingFace direct BLOCKED; hf-mirror.com reachable (~4s); proxy at 127.0.0.1:10808 (http + socks5)
 

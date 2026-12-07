@@ -1,5 +1,6 @@
 ---
 name: cross-chain-bridge-security
+aliases: ["跨链桥合约有没有问题", "MEV抢跑怎么防", "桥被打过没有"]
 description: ⚡ MEV与跨链桥安全 (MEV & Cross-Chain Bridge Security)
 ---
 

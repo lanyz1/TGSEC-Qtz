@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/information-disclosure-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: information-disclosure-methodology
 description: Web 应用敏感信息泄露检测与利用。当发现 .git/.svn 目录、备份文件路径(.bak/.zip/.tar.gz)、.env 配置文件、Swagger/OpenAPI 文档、debug…
@@ -8,7 +6,9 @@ metadata:
   category: "exploit"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/information-disclosure-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/information-disclosure-methodology/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/information-disclosure-methodology/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/information-disclosure-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/information-disclosure-methodology/…')`，不要相对 `references/legacy/` 解析。
 
 # 信息泄露方法论
 

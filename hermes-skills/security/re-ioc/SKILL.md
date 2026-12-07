@@ -1,5 +1,6 @@
 ---
 name: re-ioc
+aliases: ["提取IOC写报告", "YARA规则怎么写", "样本hash整理一下", "分析报告要哪些内容"]
 description: >
   IOC 提取与 YARA 规则、报告结构。
   触发词：IOC、YARA、写规则、分析报告、hash列表

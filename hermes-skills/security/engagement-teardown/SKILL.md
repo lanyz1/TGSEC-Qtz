@@ -1,5 +1,6 @@
 ---
 name: engagement-teardown
+aliases: ["活儿完了收摊", "打完了收尾清场", "结束要把环境恢复", "收工把东西都撤了"]
 description: "Use when a pentest engagement ends: stop, clean up, switch."
 version: 1.0.0
 tags: [pentest, cleanup, teardown, hygiene]

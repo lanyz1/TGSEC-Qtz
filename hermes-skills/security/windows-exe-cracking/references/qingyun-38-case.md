@@ -67,7 +67,7 @@ Nuitka 编译后**中文业务字符串完整保留**,用 UTF-8 正则提取:
 
 ### 机制
 程序启动时 `secrets.token_urlsafe()` 生成 43 字符 token,写入
-`C:\Users\<user>\.jla_app\.webview2_token`,pywebview 窗口以
+`C:\Users\<USER>\.jla_app\.webview2_token`,pywebview 窗口以
 `?webview2_token=<token>` 打开本地页面;服务端校验 URL 参数 == 文件内容,
 不匹配就渲染"不支持的浏览器"页。**UA 伪装完全无效,靠的就是这个 token。**
 

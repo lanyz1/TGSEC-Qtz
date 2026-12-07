@@ -1,5 +1,6 @@
 ---
 name: captcha-gated-api-claim-chain
+aliases: ["领奖接口被码挡住", "点选验证码过不去", "环境字段校验卡住领奖"]
 description: "Use when 领奖端点被环境字段闸门+图像点选验证码挡住。"
 version: 1.0.0
 license: MIT

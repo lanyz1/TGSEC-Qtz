@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/software-development/windows-scheduled-task-ops/SKILL.md on 2026-10-21 -->
-
 ---
 name: windows-scheduled-task-ops
+aliases: ["这计划任务是谁建的", "定时弹窗怎么查", "任务还在跑吗", "计划任务改个入口", "任务触发器怎么改"]
 description: Use when 排查 Windows 计划任务(定时弹窗/某任务是什么/还在跑吗)。盘点→判读→证据→改入口。
 version: 1.0.0
 author: hermes-agent
@@ -12,7 +11,9 @@ metadata:
     related_skills: [windows-console-flash-forensics, remote-daemon-ops, monitoring-pipeline-ops]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/software-development/windows-scheduled-task-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/windows-scheduled-task-ops/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/software-development/windows-scheduled-task-ops/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/software-development/windows-scheduled-task-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/windows-scheduled-task-ops/…')`，不要相对 `references/legacy/` 解析。
 
 # Windows 计划任务运维与判读
 

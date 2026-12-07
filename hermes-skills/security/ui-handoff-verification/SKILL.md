@@ -1,5 +1,6 @@
 ---
 name: ui-handoff-verification
+aliases: ["界面基线怎么交接", "别人接手的页面怎么验", "交接完界面跑不起来", "把界面基线发给另一个模型"]
 description: >-
   测绘引擎·Use when handing a UI baseline to another AI coder.
 owned: true

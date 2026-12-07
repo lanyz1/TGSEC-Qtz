@@ -1,12 +1,13 @@
 ---
 name: security-suite-fusion
+aliases: ["几个仓库并成一套", "工具合到TGSEC里", "开源火力怎么整合", "仓库合成一个平台"]
 description: "Use when fusing repos into TGSEC or Claude open-fire."
 version: 1.0.0
 ---
 
 # TGSEC Suite Fusion & Claude Open-Fire
 
-Absorb external security repos into `/root/TGSEC-Qtzuu` and wire Claude Code
+Absorb external security repos into `<REPO>` and wire Claude Code
 for authorized live pentest (Black-cat pattern).
 
 ## User corrections (bind)
@@ -34,7 +35,7 @@ See `references/claude-code-blackcat-wiring.md`.
 
 ```bash
 npm i -g @anthropic-ai/claude-code
-cd /root/TGSEC-Qtzuu && bash scripts/ensure-claude-pentest.sh
+cd <REPO> && bash scripts/ensure-claude-pentest.sh
 claude   # /skill pentest-redteam
 ```
 

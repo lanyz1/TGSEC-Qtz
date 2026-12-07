@@ -1,5 +1,6 @@
 ---
 name: rate-limit-throughput-engineering
+aliases: ["扫目录被限速卡住", "每个ip只能打这么多下", "限速了怎么把速度提上去", "并发一高就被拦下来"]
 description: "Use when a per-IP rate limit caps enumeration."
 version: 1.0.0
 tags: [rate-limit, enumeration, throughput, 429, proxy, quota, bruteforce, otp]

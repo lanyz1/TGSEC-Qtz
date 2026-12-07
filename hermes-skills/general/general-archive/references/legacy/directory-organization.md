@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/productivity/directory-organization/SKILL.md on 2026-10-21 -->
-
 ---
 name: directory-organization
+aliases: ["桌面乱得不行了", "下载文件夹整理一下", "帮我理理这些乱七八糟的文件"]
 description: Use when tidying a cluttered dir (desktop/downloads).
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/directory-organization`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/directory-organization/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/productivity/directory-organization/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/directory-organization`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/directory-organization/…')`，不要相对 `references/legacy/` 解析。
 
 # 目录整理 / 桌面归档
 

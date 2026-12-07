@@ -1,5 +1,6 @@
 ---
 name: songwriting-and-ai-music
+aliases: ["Suno提示词怎么写", "AI写歌怎么弄", "写曲prompt怎么编"]
 description: "Songwriting craft and Suno AI music prompts."
 version: 1.0.0
 author: Teknium (teknium1), Hermes Agent

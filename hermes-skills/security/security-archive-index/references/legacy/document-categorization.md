@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/document-categorization/SKILL.md on 2026-10-21 -->
-
 ---
 name: document-categorization
+aliases: ["zip里一堆文件怎么分类", "批量识别文档内容改名", "压缩包里的合同自动归档", "把文档读出来按内容分堆"]
 description: >-
   测绘引擎·Extract documents from zip archives, read their contents across formats (PDF,
   images, text), classify them by content signature, and assign meaningful names —
@@ -11,7 +10,9 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/document-categorization`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/document-categorization/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/document-categorization/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/document-categorization`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/document-categorization/…')`，不要相对 `references/legacy/` 解析。
 
 # document-categorization（测绘引擎）
 

@@ -1,5 +1,6 @@
 ---
 name: wallet-core-reverse
+aliases: ["APK里libwallet.so怎么逆", "助记词生成逻辑在哪", "BIP39派生审一下", "keystore加密怎么破"]
 description: >-
   加密钱包 App 核心库逆向 — BIP39/BIP32 助记词生成、密钥派生、Keystore 加密审计。
   触发：APK/IPA 含 libtcx / libwallet / libcore / libtoken .so；

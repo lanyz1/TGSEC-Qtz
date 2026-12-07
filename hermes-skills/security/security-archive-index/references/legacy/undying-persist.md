@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/undying-persist/SKILL.md on 2026-10-21 -->
-
 ---
 name: undying-persist
+aliases: ["root进去后怎么留后门", "后门被删了还能复活吗", "多路后门怎么埋", "持久化怎么做到不灭"]
 description: >-
   已取得 root 主机的「不灭生根」持久化体系 v2：多路后门植入、重生与反清除。触发: 持久化, 后门, 重生, 驻留。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/undying-persist`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/undying-persist/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/undying-persist/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/undying-persist`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/undying-persist/…')`，不要相对 `references/legacy/` 解析。
 
 # 不灭生根 · 后门植入与重生体系 v2（undying-persist）
 

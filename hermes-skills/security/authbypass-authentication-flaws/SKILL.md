@@ -1,5 +1,6 @@
 ---
 name: authbypass-authentication-flaws
+aliases: ["登录框能不能绕过", "改个返回包就进去了", "MFA那步能跳过吗", "密码重置逻辑有洞吗"]
 description: >-
   测绘引擎·Authentication bypass testing playbook. Use when assessing login flows, password re
   set logic, account recovery, MFA bypass, token predictability, brute-force resistance, a

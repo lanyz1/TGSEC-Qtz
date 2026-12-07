@@ -1,5 +1,6 @@
 ---
 name: oob-exfil-kit
+aliases: ["dns隧道怎么把数据带出来", "命令没回显怎么外带", "qname编码怎么解", "curl包装能不能外带"]
 description: >-
   授权 RCE 无回显外带：DNS 分片、HTTP curl 包装、解码 qname。
   触发：DNS 隧道、OOB、无回显 RCE、dnslog。

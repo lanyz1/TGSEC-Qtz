@@ -1,5 +1,6 @@
 ---
 name: audit-prep-assistant
+aliases: ["审计前先把环境备好", "先跑一遍静态分析工具", "代码库审计前准备"]
 description: >-
  测绘引擎·Prepares codebases for security review using Trail of Bits' checklist. Helps set
  review goals, runs static analysis tools, increases test coverage, removes dead code,

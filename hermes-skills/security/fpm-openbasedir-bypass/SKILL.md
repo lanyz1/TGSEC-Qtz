@@ -1,5 +1,6 @@
 ---
 name: fpm-openbasedir-bypass
+aliases: ["PHP目录限制怎么绕", "本地socket直连读文件", "读不到别的目录", "禁用的函数清了也没用"]
 description: >-
   PHP-FPM Unix Socket 直连绕过 open_basedir 限制: 通过 stream_socket_client 连接本地
   FPM socket, 利用 PHP_ADMIN_VALUE 覆盖 open_basedir=/, 实现任意文件读取。

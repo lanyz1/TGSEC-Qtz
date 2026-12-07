@@ -1,5 +1,6 @@
 ---
 name: re-hw-chip
+aliases: ["芯片怎么开盖", "PCB走线怎么追", "想做故障注入", "侧信道能打吗"]
 type: atomic
 description: >
   物理层硬件逆向：去封装、裸片分析、探针与 FIB、PCB 电路分析、硬件木马检测。

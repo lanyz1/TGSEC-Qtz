@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/software-development/inspecting-hermes-desktop-dom/SKILL.md on 2026-10-21 -->
-
 ---
 name: inspecting-hermes-desktop-dom
+aliases: ["CDP看桌面DOM", "Hermes界面元素怎么查", "连上去看渲染树"]
 description: "Read the live Hermes desktop DOM/CSS over CDP."
 version: 1.0.0
 author: Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [node-inspect-debugger, systematic-debugging, dogfood]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/software-development/inspecting-hermes-desktop-dom`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/inspecting-hermes-desktop-dom/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/software-development/inspecting-hermes-desktop-dom/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/software-development/inspecting-hermes-desktop-dom`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/inspecting-hermes-desktop-dom/…')`，不要相对 `references/legacy/` 解析。
 
 # Inspecting the live Hermes desktop DOM
 

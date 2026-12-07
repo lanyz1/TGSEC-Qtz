@@ -1,5 +1,6 @@
 ---
 name: minecraft-resource-pack-rce
+aliases: ["打MC客户端", "资源包字体能RCE", "minecraft服务器怎么打", "RCON逐face触发"]
 description: Use when 打 Minecraft Java 客户端：服务器资源包字体→FreeType RCE。含 pack 结构、server.properties、RCON 逐 face 触发时序。
 version: 1.0.0
 revision_date: 2026-11-25
@@ -196,4 +197,4 @@ for ch, delay in (("F", 0.65), ("A", 1.2)):
 
 - `references/pack-anatomy.md` — 144 face 包逐表实测数据、fpgm 指令统计、glyph 结构
 - `freetype-shz-oob-write` 卡 — 根因、补丁差分、原语表、检测脚本
-- 本机语料：`/root/TGSEC-Qtzuu/domains/0day-exploits/_auto-poc/minecraft2shell/`（README、poc.py、bootstrap.py、resource-pack.zip）
+- 本机语料：`<REPO>/domains/0day-exploits/_auto-poc/minecraft2shell/`（README、poc.py、bootstrap.py、resource-pack.zip）

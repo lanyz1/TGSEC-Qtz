@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/lowcode-admin-data-exfil/SKILL.md on 2026-10-21 -->
-
 ---
 name: lowcode-admin-data-exfil
+aliases: ["后台导出功能直接脱库", "导出表格把全表拖走", "导出接口能不能拖全量", "低代码后台权限边界怎么看"]
 description: "低代码后台导出模板脱库+权限边界测绘。触发: 脱库, GVA, 导出接口。"
 version: 1.0.0
 license: MIT
 
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/lowcode-admin-data-exfil`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/lowcode-admin-data-exfil/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/lowcode-admin-data-exfil/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/lowcode-admin-data-exfil`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/lowcode-admin-data-exfil/…')`，不要相对 `references/legacy/` 解析。
 
 # 低代码后台「导出/导入」接口的数据外泄与权限边界测绘
 

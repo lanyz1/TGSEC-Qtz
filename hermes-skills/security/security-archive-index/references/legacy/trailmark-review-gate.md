@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/trailmark-review-gate/SKILL.md on 2026-10-21 -->
-
 ---
 name: trailmark-review-gate
+aliases: ["合代码前先跑个检查", "这次提交删了鉴权没", "改动里有没有新入口", "发版前看看多了啥入口"]
 description: >-
  测绘引擎·Runs a Trailmark structural review gate over a branch, pull request, fix commit,
  release diff, or git ref range to detect new entrypoints, new tainted paths, removed
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/trailmark-review-gate`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/trailmark-review-gate/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/trailmark-review-gate/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/trailmark-review-gate`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/trailmark-review-gate/…')`，不要相对 `references/legacy/` 解析。
 
 # trailmark-review-gate（测绘引擎）
 

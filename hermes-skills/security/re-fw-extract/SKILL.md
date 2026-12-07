@@ -1,5 +1,6 @@
 ---
 name: re-fw-extract
+aliases: ["binwalk拆不开", "固件怎么解包", "hex文件怎么还原", "拿到固件先干啥"]
 description: >
   固件提取与解包：binwalk/unblob、magic 扫描、字节序。
   触发词：固件、binwalk、解包固件、firmware、IoT、MCU、8051、AVR、PIC、MSP430、Intel HEX、.hex

@@ -1,5 +1,6 @@
 ---
 name: test-driven-development
+aliases: ["先写测试再写代码", "红绿重构怎么走", "改代码前先补测试", "单测跑不过怎么办"]
 description: "TDD: enforce RED-GREEN-REFACTOR, tests before code."
 version: 1.1.0
 author: Hermes Agent (adapted from obra/superpowers)

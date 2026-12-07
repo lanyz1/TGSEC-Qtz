@@ -1,5 +1,6 @@
 ---
 name: servicemesh-tactics
+aliases: ["集群里有istio怎么打", "sidecar注入能绕过吗", "Envoy那块有洞吗", "扫到linkerd命名空间"]
 description: Service Mesh 攻击方法论（Istio/Linkerd/Envoy）。当目标 Kubernetes 集群部署了 Service Mesh、发现 istio-system/linkerd 命名空间、Envoy Sidecar…
 metadata:
   tags: "service-mesh,istio,linkerd,envoy,sidecar,gateway,virtualservice,destinationrule,authorization-policy,横向移动"

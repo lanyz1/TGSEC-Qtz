@@ -1,5 +1,6 @@
 ---
 name: git-cleanup
+aliases: ["本地分支太多怎么清理", "哪些分支已经合过能删", "本地残留工作区能删吗", "删错分支还能找回来吗"]
 description: >-
  测绘引擎·Safely analyzes and cleans up local git branches and worktrees by categorizing them
  as merged, squash-merged, superseded, or active work.

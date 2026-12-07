@@ -1,5 +1,6 @@
 ---
 name: mock-service-discrimination
+aliases: ["扫出来的可能是蜜罐", "这个服务是不是假的", "打进去啥都没有像仿真"]
 description: "Use when a scan hit may be a mock service or honeypot."
 ---
 

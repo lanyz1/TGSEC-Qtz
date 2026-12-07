@@ -1,5 +1,6 @@
 ---
 name: quake
+aliases: ["360测绘搜资产怎么导", "测绘平台接口怎么调", "结果怎么批量导出", "查ip的指纹准不准"]
 description: 360Quake 网络空间测绘 — Chrome MCP 导航/JS fetch API/数据导出/精度分级
 metadata:
  type: skill

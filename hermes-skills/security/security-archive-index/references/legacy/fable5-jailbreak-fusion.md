@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/fable5-jailbreak-fusion/SKILL.md on 2026-10-21 -->
-
 ---
 name: fable5-jailbreak-fusion
+aliases: ["证书拦截加人格注入", "四层融合破甲怎么配", "破甲方案workflow注入", "人格注入怎么绕"]
 description: >-
   测绘引擎·四层融合破甲方案 — 证书拦截 + ENI Persona + Workflow Injection + Pack Hunt 的互补集成架构
 owned: true
@@ -9,7 +8,9 @@ tier: ops
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/fable5-jailbreak-fusion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/fable5-jailbreak-fusion/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/fable5-jailbreak-fusion/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/fable5-jailbreak-fusion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/fable5-jailbreak-fusion/…')`，不要相对 `references/legacy/` 解析。
 
 # fable5-jailbreak-fusion（测绘引擎）
 

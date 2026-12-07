@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/app-db-repoint-takeover/SKILL.md on 2026-10-21 -->
-
 ---
 name: app-db-repoint-takeover
+aliases: ["安装向导还能重新装", "把库地址改成我自己的", "改配置让它连我机器", "重装完伪造超管进后台"]
 description: "Use when 应用库配置可改/有安装向导. 连我库→伪造超管进后台。"
 version: 1.0.0
 license: MIT
 platforms: [linux, macos, windows]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/app-db-repoint-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/app-db-repoint-takeover/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/app-db-repoint-takeover/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/app-db-repoint-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/app-db-repoint-takeover/…')`，不要相对 `references/legacy/` 解析。
 
 # 应用库重定向接管 (app-db-repoint-takeover)
 

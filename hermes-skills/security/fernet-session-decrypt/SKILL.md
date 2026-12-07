@@ -1,5 +1,6 @@
 ---
 name: fernet-session-decrypt
+aliases: ["gAAAAA密文怎么解", "session串解不开", "拿密钥解session", "telethon登录串解不出来", "缺密钥登不上tg"]
 description: >-
  授权物资上 Fernet 加密的 Telethon/Pyrogram session_string（gAAAAA...）碰撞解密：
  从 .env / Vite@fs / 主机读盘收集 ENCRYPTION_KEY，解出可外连明文 session。

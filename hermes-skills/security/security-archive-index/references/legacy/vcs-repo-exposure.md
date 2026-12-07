@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/vcs-repo-exposure/SKILL.md on 2026-10-21 -->
-
 ---
 name: vcs-repo-exposure
+aliases: ["git泄露扒源码", "dumper拉不下来源码", "站点下svn目录还在", "源码到手了怎么审"]
 description: "触发: .git/.svn 暴露、git-dumper 失败、源码到手要审。"
 version: 1.0.0
 license: MIT
@@ -12,7 +11,9 @@ metadata:
     related_skills: [sensitive-dir-credential-hunt, recon-discriminators, path-traversal-pentest, php-security-audit]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/vcs-repo-exposure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/vcs-repo-exposure/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/vcs-repo-exposure/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/vcs-repo-exposure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/vcs-repo-exposure/…')`，不要相对 `references/legacy/` 解析。
 
 # 暴露的版本控制仓库(.git / .svn):判定 → dump → 枢纽 → 审计
 

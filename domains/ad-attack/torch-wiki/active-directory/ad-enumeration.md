@@ -81,7 +81,7 @@ Set-ADAccountPassword -Identity victim_user -Reset -NewPassword $Password
 
 ```bash
 # Generate username list from real names
-./username-anarchy -i /home/user/names.txt
+./username-anarchy -i <WORKDIR>/names.txt
 
 # Enumerate valid usernames without password (Kerberos AS-REQ)
 ./kerbrute_linux_amd64 userenum --dc 10.129.201.57 --domain inlanefreight.local names.txt

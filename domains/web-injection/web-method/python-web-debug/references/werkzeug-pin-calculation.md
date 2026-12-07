@@ -24,7 +24,7 @@ probably_public_bits = [
 - `modpath`: 从错误页面 traceback 中找到 flask 的 `app.py` 路径
   - 典型值: `/usr/local/lib/python3.x/dist-packages/flask/app.py`
   - Docker 中: `/usr/local/lib/python3.11/site-packages/flask/app.py`
-  - venv 中: `/home/user/venv/lib/python3.x/site-packages/flask/app.py`
+  - venv 中: `<WORKDIR>/venv/lib/python3.x/site-packages/flask/app.py`
 
 ### 2. private_bits
 

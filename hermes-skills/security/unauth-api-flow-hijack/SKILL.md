@@ -1,5 +1,6 @@
 ---
 name: unauth-api-flow-hijack
+aliases: ["没登录能走完整个流程", "多步接口不带token能过", "下单流程不用登录", "接口分几步走完不用认证"]
 description: Exploit unauthenticated multi-step API flows without credentials.
 version: 1.1.0
 revision_date: 2026-07-25

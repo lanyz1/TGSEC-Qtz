@@ -1,5 +1,6 @@
 ---
 name: icp-canister-recon
+aliases: ["canister上的接口怎么找", "icp0.io资产怎么批量扫", "这个容器归属是谁的", "ICP上能枚举多少容器"]
 description: "Use when 目标在 ICP(*.icp0.io / canister)：接口、资产、归属与批量枚举。"
 version: 1.0.0
 tags: [icp, internet-computer, canister, icp0, candid, asset-canister, attribution, hosting-factory, principal]

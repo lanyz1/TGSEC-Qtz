@@ -51,7 +51,7 @@ done < .git/secret-denylist.txt
 仓库是脱敏副本，本机 `~/.hermes/skills` 是作战原值库。改仓库副本后**必须**改本机同名文件：
 
 ```python
-ROOTS=["<repo>/hermes-skills", "/root/.hermes/skills"]
+ROOTS=["<repo>/hermes-skills", "<DSH_HOME>/skills"]
 for r in ROOTS:
     p=os.path.join(r,"security/<card>/SKILL.md")
     s=open(p,encoding="utf-8").read().replace(OLD,NEW)

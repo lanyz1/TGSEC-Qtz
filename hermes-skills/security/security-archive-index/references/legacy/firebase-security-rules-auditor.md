@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/firebase-security-rules-auditor/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/firebase-security-rules-auditor/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/firebase-security-rules-auditor/SKILL.md on 2026-10-21 -->
-
 ---
 name: firebase-security-rules-auditor
+aliases: ["安全规则能绕过吗", "规则里能不能提权", "读写规则不一致咋测", "匿名就能读全表吗"]
 description: >-
  测绘引擎·Audits Firebase (Firestore, Cloud Storage) security rules for vulnerabilities,
  privilege escalation, role bypasses, create vs update inconsistencies, resource
@@ -16,11 +12,16 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/firebase-security-rules-auditor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/firebase-security-rules-auditor/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/firebase-security-rules-auditor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/firebase-security-rules-auditor/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/firebase-security-rules-auditor/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/firebase-security-rules-auditor/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/firebase-security-rules-auditor/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/firebase-security-rules-auditor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/firebase-security-rules-auditor/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/firebase-security-rules-auditor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/firebase-security-rules-auditor/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/firebase-security-rules-auditor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/firebase-security-rules-auditor/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/firebase-security-rules-auditor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/firebase-security-rules-auditor/…')`，不要相对 `references/legacy/` 解析。
 
 # firebase-security-rules-auditor（测绘引擎）
 

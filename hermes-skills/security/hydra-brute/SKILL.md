@@ -1,5 +1,6 @@
 ---
 name: hydra-brute
+aliases: ["ssh密码能不能爆破", "rdp弱口令喷洒怎么跑", "mysql3306能爆破吗", "撞库跑哪个工具快"]
 description: "使用 Hydra 进行在线密码暴力破解。当需要对 SSH/FTP/HTTP/SMB/RDP/MySQL/MSSQL 等服务进行密码爆破、密码喷洒、凭据填充时使用。Hydra 是最经典的在线暴力破解工具，支持 50+ 协议。任何涉及在线密码爆破、登录破解、协议暴力测试的场景都应使用此技能"
 metadata:
   tags: "hydra,brute,password,暴力破解,密码爆破,SSH,FTP,HTTP,SMB,RDP,MySQL,密码喷洒,凭据填充"

@@ -1,5 +1,6 @@
 ---
 name: multitenant-saas-tenant-enumeration
+aliases: ["白标站背后是不是同一套", "怎么把租户全枚举出来", "换个子域名还是同一家", "多租户站点怎么分清谁是谁"]
 description: "Use when white-label sites share one SaaS backend."
 version: 1.0.0
 tags: [saas, multi-tenant, attribution, kefu, openim, tenant, 站群, 白标, uid镜像, jwt密钥复用, 同号越权, 镜像钥匙]

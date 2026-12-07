@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/cod-shop-ops/SKILL.md on 2026-10-21 -->
-
 ---
 name: cod-shop-ops
+aliases: ["投手工作台改价", "落地页组件编辑器", "商城后台改价不同步", "组件编辑器改页面"]
 description: COD商城系统后台/组件编辑器/前台迭代运维。触发 落地页/组件编辑器/投手工作台/改价不同步。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/cod-shop-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cod-shop-ops/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/cod-shop-ops/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/cod-shop-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/cod-shop-ops/…')`，不要相对 `references/legacy/` 解析。
 
 # COD 商城系统运维迭代(后台/组件编辑器/前台同步)
 

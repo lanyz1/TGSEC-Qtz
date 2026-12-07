@@ -1,5 +1,6 @@
 ---
 name: edge-js-challenge-execution
+aliases: ["WAF弹JS挑战页怎么过", "跑它那段JS拿cookie", "边缘WAF五秒盾卡住", "挑战页的cookie怎么算"]
 description: "Use when 边缘 WAF 下发 JS 挑战页：跑它的 JS 拿 cookie。"
 ---
 

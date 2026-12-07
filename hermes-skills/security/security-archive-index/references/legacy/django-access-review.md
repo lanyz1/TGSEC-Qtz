@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/django-access-review/SKILL.md on 2026-10-21 -->
-
 ---
 name: django-access-review
+aliases: ["django越权查别人订单", "接口能不能看别人数据", "视图有没有做权限校验", "多租户数据串了", "普通用户能不能越权改别人的订单"]
 description: >-
  测绘引擎·Django access control and IDOR security review. Use when reviewing Django views,
  DRF viewsets, ORM queries, or any Python/Django code handling user authorization.
@@ -11,7 +10,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/django-access-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/django-access-review/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/django-access-review/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/django-access-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/django-access-review/…')`，不要相对 `references/legacy/` 解析。
 
 # django-access-review（测绘引擎）
 

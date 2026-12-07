@@ -1,5 +1,6 @@
 ---
 name: 2fa-bypass
+aliases: ["双因素怎么绕过去", "OTP能爆破吗", "验证码改个包就过了", "备份码哪里能拿到", "密码重置绕过双因素"]
 description: >-
  2FA/MFA 完全绕过手法：OTP 暴力破解（无速率限制）、
  Response Manipulation（改 false→true）、

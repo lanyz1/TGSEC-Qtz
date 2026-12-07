@@ -1,5 +1,6 @@
 ---
 name: coverage-analysis
+aliases: ["fuzz跑到哪些代码", "看覆盖率找卡点", "模糊测试覆盖率上不去"]
 description: >-
  测绘引擎·Coverage analysis measures code exercised during fuzzing. Use when assessing
  harness effectiveness or identifying fuzzing blockers. --- # Coverage Analysis Coverage

@@ -1,5 +1,6 @@
 ---
 name: browser-automation-playwright-cli
+aliases: ["playwright命令行怎么用", "复用登录态抓页面", "录制页面交互", "拦请求改返回"]
 description: "用 playwright-cli 驱动真实浏览器做登录态复现、页面交互录制、请求拦截与 mock、trace 与视频取证、生成可跑测试时加载。覆盖 open/goto/click/type/fill/drag/snapshot 命令、元素 ref 与选择器策略、storage-state 复用登录态、request mocking、session 管理、running-code 内联执行、test generation 与 tracing 配置。配 9 篇 reference，逐条给命令与参数。"
 sources: art-content, operator_experience
 ---

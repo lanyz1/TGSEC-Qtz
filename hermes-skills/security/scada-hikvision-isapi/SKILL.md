@@ -1,5 +1,6 @@
 ---
 name: scada-hikvision-isapi
+aliases: ["海康接口能列用户吗", "摄像头接口怎么枚举", "工控网里的摄像头怎么摸", "海康设备未授权接口"]
 description: Enumerate Hikvision ISAPI endpoints on SCADA and IoT web interfaces.
 version: 1.1.0
 revision_date: 2026-07-25

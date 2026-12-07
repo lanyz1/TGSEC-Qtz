@@ -1,5 +1,6 @@
 ---
 name: sqlite-db-purge-and-recovery
+aliases: ["数据库清空还能救吗", "清理本地状态库并修复损坏", "数据库文件损坏了怎么救回来", "把状态库清空重置的活儿", "本地小型数据库清库与恢复"]
 description: "Use when purging a SQLite state DB or hitting malformed."
 version: 1.0.0
 tags: [sqlite, state-db, vacuum, malformed, integrity-check, trace-purge, recovery, hermes]
@@ -26,7 +27,7 @@ tags: [sqlite, state-db, vacuum, malformed, integrity-check, trace-purge, recove
 
 ```python
 import binascii, os, sqlite3
-DB = "/root/.hermes/state.db"
+DB = "<DSH_HOME>/state.db"
 KW = [binascii.unhexlify(h).decode() for h in ("...hex...",)]   # 关键词绝不进 argv
 
 # 0) 基线 + 持锁者

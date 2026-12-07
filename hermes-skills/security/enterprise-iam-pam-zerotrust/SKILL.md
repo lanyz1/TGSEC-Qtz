@@ -1,5 +1,6 @@
 ---
 name: enterprise-iam-pam-zerotrust
+aliases: ["Vault里密钥能掏出来吗", "零信任怎么绕过去", "SSO断言能不能伪造", "MFA有没有软柿子", "堡垒机权限怎么提"]
 description: "Use when 打IAM/PAM/零信任:Vault、SSO断言、MFA弱面、微隔离。"
 ---
 

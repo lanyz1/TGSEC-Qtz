@@ -1,5 +1,6 @@
 ---
 name: contract-review
+aliases: ["帮我审下这份合同", "合同里风险条款标出来", "这份协议有没有坑", "合同加批注不动原文", "这份合同过一遍"]
 description: >-
  测绘引擎·Contract review skill that adds comment-based issue annotations without changing
  original text. Enforces a three-layer review (basic, business, legal), writes structured

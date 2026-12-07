@@ -1,5 +1,6 @@
 ---
 name: full-dataset-export-ops
+aliases: ["接口只能分页怎么拉全", "数据导出没导完", "要拿完整的数据集", "翻到最后一页还差数据", "导出结果对不上总数"]
 description: "Use when exporting an API dataset to full completeness."
 version: 0.1.0
 tags: [全库导出, 拖库, 并发扫描, 边界证实, 源站直连, 吞吐]

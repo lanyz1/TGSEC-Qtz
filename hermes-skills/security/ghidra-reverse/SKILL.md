@@ -1,5 +1,6 @@
 ---
 name: ghidra-reverse
+aliases: ["没IDA用Ghidra反编译", "Ghidra无头批量反编译", "ghidriff比对两个版本", "Go程序先恢复符号"]
 description: >-
   测绘引擎 Ghidra 开源反编译。analyzeHeadless、ghidriff、无 IDA、批量反编译。
   有 IDA MCP 走 ida-reverse；CLI 快侦走 radare2；Go/Rust 先恢复符号。

@@ -1,5 +1,6 @@
 ---
 name: sub2api-plugin-rce
+aliases: ["AI转API那站能打吗", "插件没验签能执行", "插件目录能写马吗", "订阅转接口那站"]
 description: 打 sub2api/AI 订阅转 API 站：未签名插件执行到 RCE。
 version: 1.0.0
 author: TGSEC

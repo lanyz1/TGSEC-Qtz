@@ -1,5 +1,6 @@
 ---
 name: engagement-progress-resumption
+aliases: ["看看任务打到哪了", "接着上次继续干", "重启后进度还在吗", "这活儿还剩多少没弄"]
 description: Use when 用户问「查看任务进度」或要求接着上次继续。从磁盘与上一轮会话重建现状。
 ---
 

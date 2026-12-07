@@ -507,7 +507,7 @@ domainName:"evil-c2.example.com"
 destinationIP:"198.51.100.42"
 url:"http://evil-c2.example.com/gate.php"
 # File paths (use double backslash to escape)
-filePath:"C:\\Users\\Public\\payload.exe"
+filePath:"C:\\Users\\<USER>\\payload.exe"
 ```
 <!-- src: standard/analyst/ti-anyrun-lookup/SKILL.md · 15420B -->
 

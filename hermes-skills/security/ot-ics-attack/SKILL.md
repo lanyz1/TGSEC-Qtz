@@ -1,5 +1,6 @@
 ---
 name: ot-ics-attack
+aliases: ["PLC能不能写", "HMI怎么打进去", "IT到OT怎么跨", "工控协议怎么利用"]
 description: "OT/ICS 工控系统攻击方法论。当目标涉及 SCADA/DCS/PLC 系统、发现 Modbus/DNP3/OPC UA/EtherNet-IP 等工控协议、或需要评估关键基础设施安全时使用。覆盖工控协议利用、PLC 攻击、HMI 渗透、IT/OT 边界突破"
 metadata:
   tags: "ot,ics,scada,plc,modbus,dnp3,opc-ua,hmi,工控,工业控制,关键基础设施"

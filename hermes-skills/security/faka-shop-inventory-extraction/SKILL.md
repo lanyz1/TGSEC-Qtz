@@ -1,5 +1,6 @@
 ---
 name: faka-shop-inventory-extraction
+aliases: ["发卡站把库存全拉出来", "没卖的卡密怎么提", "ACG商城库存提取", "发卡库存能全导出吗"]
 description: "Use when a faka/ACG shop must yield its unsold stock."
 version: 1.0.0
 tags: [pentest, faka, acg, inventory, stock, card-secret, shared-api, delivery]

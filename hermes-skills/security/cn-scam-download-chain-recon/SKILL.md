@@ -1,5 +1,6 @@
 ---
 name: cn-scam-download-chain-recon
+aliases: ["从下载页摸真实站", "资金盘下载页找后端", "IM下载链接追到主站", "下载页跳转摸真实域名"]
 description: Use when 从CN资金盘/IM下载页摸真实站点与后端。
 tags: [recon, cn, scam, mobileconfig, apk, waf, egress, register]
 ---

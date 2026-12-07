@@ -1,7 +1,7 @@
 ---
 name: qavlixor-ui-audit
-description: >-
-  测绘引擎·Use when auditing/refining Qavlixor marketplace UI pages.
+aliases: ["帮我过一遍交易市场页面", "商城页面看看有没有问题", "这页面的样式要不要改", "前端页面整体走查一遍"]
+description: 测绘引擎·Use when auditing/refining Qavlixor marketplace UI pages. 口语：帮我过一遍那个交易市场的页面
 owned: true
 tier: general
 pack: survey-skill

@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/dotnet-ashx-fintech-idor/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/dotnet-ashx-fintech-idor/SKILL.md on 2026-10-21 -->
 
 ---
 name: dotnet-ashx-fintech-idor
@@ -11,7 +11,7 @@ description: >-
   通用 IDOR 走 idor-bola-chain；ASP.NET ViewState 走 aspnet-viewstate-hunt。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/dotnet-ashx-fintech-idor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/dotnet-ashx-fintech-idor/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/dotnet-ashx-fintech-idor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/dotnet-ashx-fintech-idor/…')`，不要相对 `references/legacy/` 解析。
 
 # .NET ashx 金融平台 IDOR 链
 

@@ -1,5 +1,6 @@
 ---
 name: go-admin-panel-audit
+aliases: ["go写的中文后台带waf", "后台有验证码怎么爆破", "国产后台登录口怎么绕", "管理后台被waf拦了"]
 description: Use when hitting a Go/CN admin panel with WAF and captcha.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: ctf-web-lab
+aliases: ["靶场注入怎么打", "联合注入怎么读flag", "这关先测注入吗"]
 description: >-
   测绘引擎·Use when attacking CTF web labs. SQLi→UNION→SQLite→flag.
 owned: true

@@ -1,5 +1,6 @@
 ---
 name: autojs-pro-crack
+aliases: ["Auto.js脚本卡密怎么破", "卡密验证在云端脚本里", "这个APK卡密能绕过吗", "指令下发那段能不能改"]
 description: "破Auto.js系App: 卡密验证在云端JS脚本+指令下发。触发: Auto.js, 卡密破解, APK破解。"
 ---
 

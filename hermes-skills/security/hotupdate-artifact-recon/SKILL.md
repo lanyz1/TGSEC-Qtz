@@ -1,5 +1,6 @@
 ---
 name: hotupdate-artifact-recon
+aliases: ["wgt包解出来看什么", "热更新包里挖接口", "App热更包怎么拆", "包里藏的后端地址"]
 description: "Use when mining a mobile hot-update bundle (.wgt)."
 ---
 

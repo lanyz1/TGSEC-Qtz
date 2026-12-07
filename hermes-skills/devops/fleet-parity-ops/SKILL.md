@@ -1,5 +1,6 @@
 ---
 name: fleet-parity-ops
+aliases: ["几台机器技能库不一样", "插件层各机器对不上", "多机同步对齐一下", "两台机器配置不一致"]
 description: Use when 多机技能库/插件层要同步对齐(fleet parity).
 ---
 
@@ -46,9 +47,9 @@ PW = os.environ["FLEET_PASS"]
 ## 一、判定：四件套，缺一件就是「没同步」
 
 ```bash
-find /root/.hermes/skills -name SKILL.md | wc -l                       # 卡数
-ls -l /root/.hermes/arsenal/{route.py,routing.json,test_route.py}      # 路由三件套
-ls /root/.hermes/plugins/                                              # 插件目录
+find <DSH_HOME>/skills -name SKILL.md | wc -l                       # 卡数
+ls -l <DSH_HOME>/arsenal/{route.py,routing.json,test_route.py}      # 路由三件套
+ls <DSH_HOME>/plugins/                                              # 插件目录
 python3 - <<'PY'
 import yaml, os
 c = yaml.safe_load(open(os.path.expanduser('~/.hermes/config.yaml')))
@@ -126,7 +127,7 @@ removed 行数 ≤ 2  且  远端行数 > 本机行数 * 1.2   → 取远端（�
 大包全走跳板：
 
 ```bash
-tar -I 'gzip -1' -cf pkg.tgz -C /root/.hermes skills    # 275M 约 13s
+tar -I 'gzip -1' -cf pkg.tgz -C <DSH_HOME> skills    # 275M 约 13s
 scp pkg.tgz root@<jump>:/tmp/                            # 61s
 ssh root@<jump> 'sshpass -p "$FLEET_PASS" scp /tmp/pkg.tgz root@<target>:/tmp/'   # ~2min
 ```
@@ -173,7 +174,7 @@ systemctl --user show -p ActiveEnterTimestamp --value hermes-gateway.service   #
 
 ```python
 import importlib.util
-spec = importlib.util.spec_from_file_location('asr', '/root/.hermes/plugins/auto-skill-recall/__init__.py')
+spec = importlib.util.spec_from_file_location('asr', '<DSH_HOME>/plugins/auto-skill-recall/__init__.py')
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 out = m.on_pre_llm_call(user_message="目标是 FastAdmin 会员 H5 端, 登录接口有验证码")
 print(type(out), list(out))            # <class 'dict'> ['context']
@@ -215,8 +216,8 @@ for n in set(c1) | set(c2):
 ```
 skill_view(name='skill-library-invocation-audit')
 → Ambiguous skill name: 2 skills match
-   /root/.hermes/skills/security/skill-library-invocation-audit/SKILL.md
-   /root/.hermes/skills/software-development/skill-library-invocation-audit/SKILL.md
+   <DSH_HOME>/skills/security/skill-library-invocation-audit/SKILL.md
+   <DSH_HOME>/skills/software-development/skill-library-invocation-audit/SKILL.md
 → Refusing to guess — load one explicitly by its categorized path
 ```
 
@@ -224,7 +225,7 @@ skill_view(name='skill-library-invocation-audit')
 
 ```bash
 # 四台各跑一遍，结果必须全为空
-find /root/.hermes/skills -name SKILL.md | awk -F/ '{print $(NF-1)}' | sort | uniq -d
+find <DSH_HOME>/skills -name SKILL.md | awk -F/ '{print $(NF-1)}' | sort | uniq -d
 ```
 
 处置：同 md5 删非主目录那份；异内容先 `diff` 按行数多保留；删前 `tar` 备份 + 操作员点名（别在同步脚本里静默删）。
@@ -245,7 +246,7 @@ find /root/.hermes/skills -name SKILL.md | awk -F/ '{print $(NF-1)}' | sort | un
 
 ```bash
 scp pkg.tgz root@host:/tmp/pkg.tgz          # 传好了
-ssh root@host 'cat > /tmp/pkg.tgz && tar -xzf /tmp/pkg.tgz -C /root/.hermes/skills'
+ssh root@host 'cat > /tmp/pkg.tgz && tar -xzf /tmp/pkg.tgz -C <DSH_HOME>/skills'
 #                  ^^^^^^^^^^^^^^^^^^^ ssh 不喂 stdin，cat 立即 EOF → 覆盖成 0 字节
 # 报：gzip: stdin: unexpected end of file / tar: Child returned status 1
 ```
@@ -258,8 +259,8 @@ ssh root@host 'cat > /tmp/pkg.tgz && tar -xzf /tmp/pkg.tgz -C /root/.hermes/skil
 # 错：目录名还叫 cve-2026-114938-java4shell，name 已改成 cve-java4shell
 find . -name SKILL.md | xargs -n1 dirname | grep -E 'cve-java4shell$'   # 空
 # 对：
-grep -rl -E '^name: (cve-java4shell|cve-php2shell)$' /root/.hermes/skills --include=SKILL.md \
-  | xargs -r -n1 dirname | sed 's|^/root/.hermes/skills/||'
+grep -rl -E '^name: (cve-java4shell|cve-php2shell)$' <DSH_HOME>/skills --include=SKILL.md \
+  | xargs -r -n1 dirname | sed 's|^<DSH_HOME>/skills/||'
 [ -z "$paths" ] && { echo "NO CARDS MATCHED"; exit 1; }   # 必须显式报错，别让 tar 自己说
 ```
 
@@ -441,11 +442,11 @@ diff  = 两边都有但 sha256 不同
 
 ```python
 payload = base64.b64encode(tar_bytes)
-cmd = ["sshpass", "-p", PW, "ssh"] + SSH + ["root@host", "base64 -d | tar xzf - -C /root/.hermes/skills"]
+cmd = ["sshpass", "-p", PW, "ssh"] + SSH + ["root@host", "base64 -d | tar xzf - -C <DSH_HOME>/skills"]
 subprocess.run(cmd, input=payload, capture_output=True)     # stdin 喂，不进 argv
 
 # 两跳：stdin 会自然透传，内层只需要一条同样的解码管道
-outer = "sshpass -p %s ssh %s root@%s %s" % (shlex.quote(PW), " ".join(SSH), target, shlex.quote("base64 -d | tar xzf - -C /root/.hermes/skills"))
+outer = "sshpass -p %s ssh %s root@%s %s" % (shlex.quote(PW), " ".join(SSH), target, shlex.quote("base64 -d | tar xzf - -C <DSH_HOME>/skills"))
 cmd = ["sshpass", "-p", PW, "ssh"] + SSH + ["root@" + jump, outer]
 ```
 
@@ -453,12 +454,12 @@ cmd = ["sshpass", "-p", PW, "ssh"] + SSH + ["root@" + jump, outer]
 
 ### 9.3 多余文件隔离，不删
 
-远端独有文件 → `mv` 到 `/root/.hermes/skills_quarantine_<date>/<原相对路径>`，保留层级。实测 `.31/.60/.149` 共隔离 65 个（含 `.archive` 旧 references、`api-contract-mining` 旧目录）。删了就没法回滚，也没法回答「你把我哪张卡弄没了」。
+远端独有文件 → `mv` 到 `<DSH_HOME>/skills_quarantine_<date>/<原相对路径>`，保留层级。实测 `.31/.60/.149` 共隔离 65 个（含 `.archive` 旧 references、`api-contract-mining` 旧目录）。删了就没法回滚，也没法回答「你把我哪张卡弄没了」。
 
 ### 9.4 推完立刻重建，四个数逐台对齐
 
 ```bash
-cd /root/.hermes/arsenal && TGSEC_REPO=/root/TGSEC-Qtzuu /usr/bin/python3 arsenal_build.py
+cd <DSH_HOME>/arsenal && TGSEC_REPO=<REPO> /usr/bin/python3 arsenal_build.py
 # 三台输出必须同为：total 2883 / enabled 683 / disabled 2200 / legacy 1856
 ```
 

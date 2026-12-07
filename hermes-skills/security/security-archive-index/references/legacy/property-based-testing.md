@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/property-based-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: property-based-testing
+aliases: ["自动生成一堆输入测", "属性测试用例怎么写", "随机输入跑测试靠谱吗", "合约不变量怎么测"]
 description: >-
  测绘引擎·Writes, reviews, and debugs property-based tests — Hypothesis, fast-check,
  proptest, jqwik, rapid, and Echidna or Medusa for Solidity invariants. Use whenever
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/property-based-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/property-based-testing/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/property-based-testing/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/property-based-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/property-based-testing/…')`，不要相对 `references/legacy/` 解析。
 
 # property-based-testing（测绘引擎）
 

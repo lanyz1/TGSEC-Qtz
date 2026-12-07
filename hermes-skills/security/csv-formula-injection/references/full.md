@@ -1,6 +1,6 @@
 # csv-formula-injection — 全文续篇
 
-> 主卡保留前 10 节；本文件从第 11 节起。原文件：`/root/.hermes/skills/security/csv-formula-injection/SKILL.md`
+> 主卡保留前 10 节；本文件从第 11 节起。原文件：`<DSH_HOME>/skills/security/csv-formula-injection/SKILL.md`
 
 ## 10. 2026 EMERGING TECHNIQUES
 

@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/re-license/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/re-license/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-license
@@ -6,7 +6,7 @@ description: 授权验证逻辑分析：注册校验定位。触发词：注册�
 capabilities: [license-analysis]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/re-license`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-license/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/re-license`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-license/…')`，不要相对 `references/legacy/` 解析。
 
 # 授权验证逻辑分析（注册校验定位）
 

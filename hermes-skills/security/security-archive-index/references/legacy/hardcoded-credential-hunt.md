@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/hardcoded-credential-hunt/SKILL.md on 2026-10-21 -->
-
 ---
 name: hardcoded-credential-hunt
+aliases: ["前端js里翻到密码", "页面源码里有硬编码口令", "接口返回里带账号密码", "html表单里写死密码"]
 description: Detect hardcoded passwords in HTML forms, JavaScript, and API responses.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -16,7 +15,9 @@ related_skills:
   - source-leak-hunt
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hardcoded-credential-hunt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hardcoded-credential-hunt/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hardcoded-credential-hunt/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hardcoded-credential-hunt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hardcoded-credential-hunt/…')`，不要相对 `references/legacy/` 解析。
 
 # Hardcoded Credential Hunt
 

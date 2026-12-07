@@ -1,5 +1,6 @@
 ---
 name: masked-pii-join-recovery
+aliases: ["靠另一张明文表关联", "打码表跟明文表join", "关联一下还原身份", "明文表能补全打码"]
 description: "Use when masked PII needs bulk recovery via plaintext join."
 version: 0.1.0
 tags: [mask, pii, join, demask, idor, delivery, provenance]

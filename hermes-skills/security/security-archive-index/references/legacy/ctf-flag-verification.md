@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/ctf-flag-verification/SKILL.md on 2026-10-21 -->
-
 ---
 name: ctf-flag-verification
+aliases: ["这个flag是真的吗", "提交前先验一下", "flag是不是少了字符", "base64解出来不全"]
 description: CTF/靶场 Flag 强制验证流程。当通过**任何方式**发现疑似 flag 字符串（含 flag{、FLAG{、ctf{ 等格式）时**必须立即**使用此 skill 验证，不要直接提交。防止因字符截断、编码错误、HTML 实体、base64 不完整解码、hex 截断等原因导致提交错误 flag。即使 flag…
 metadata:
   tags: "ctf,flag,验证,capture the flag,靶场,flag验证,sqli,rce,lfi,file-read,提交,flag{,疑似flag,flag格式,flag截断,编码还原,hex,base64解码,字符截断,HTML实体,提取验证"
   category: "ctf"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ctf-flag-verification`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ctf-flag-verification/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/ctf-flag-verification/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ctf-flag-verification`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ctf-flag-verification/…')`，不要相对 `references/legacy/` 解析。
 
 # CTF Flag 验证方法论
 

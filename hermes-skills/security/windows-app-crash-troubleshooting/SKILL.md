@@ -1,5 +1,6 @@
 ---
 name: windows-app-crash-troubleshooting
+aliases: ["双击没反应怎么办", "崩溃日志在哪看", "闪退原因怎么定位", "重装完还是崩"]
 description: >-
   测绘引擎·Use when a Windows app闪退/crashes: diagnose and fix.
 owned: true

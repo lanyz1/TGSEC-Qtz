@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/data-privacy-compliance-ops/SKILL.md on 2026-10-21 -->
-
 ---
 name: data-privacy-compliance-ops
+aliases: ["等保要的那套材料", "这批数据要不要脱敏", "dlp会不会拦这个", "合规上这算不算敏感数据"]
 description: "Use when 数据安全/隐私/合规映射:DLP、脱敏、等保、CVSS优先级。"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/data-privacy-compliance-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/data-privacy-compliance-ops/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/data-privacy-compliance-ops/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/data-privacy-compliance-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/data-privacy-compliance-ops/…')`，不要相对 `references/legacy/` 解析。
 
 # 数据安全与合规交付（渗透/众测视角）
 

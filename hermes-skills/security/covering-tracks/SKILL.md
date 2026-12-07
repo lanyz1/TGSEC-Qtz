@@ -1,5 +1,6 @@
 ---
 name: covering-tracks
+aliases: ["拿完shell怎么清日志", "对抗取证要删哪些", "痕迹清理先后顺序", "操作记录怎么抹掉"]
 description: Use when 拿到 shell 后要清痕或对抗取证。证据源清单+顺序+边界。
 ---
 

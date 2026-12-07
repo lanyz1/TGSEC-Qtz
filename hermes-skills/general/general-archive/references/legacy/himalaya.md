@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/email/himalaya/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/email/himalaya/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/email/himalaya/SKILL.md on 2026-10-21 -->
-
 ---
 name: himalaya
+aliases: ["终端里收发邮件", "命令行连IMAP收信", "用命令行发SMTP邮件", "linux上直接读邮箱"]
 description: "Himalaya CLI: IMAP/SMTP email from terminal."
 version: 1.1.0
 author: community
@@ -18,11 +14,16 @@ prerequisites:
   commands: [himalaya]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/email/himalaya`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/email/himalaya/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/email/himalaya`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/email/himalaya/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/email/himalaya/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/email/himalaya/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/email/himalaya/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/email/himalaya`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/email/himalaya/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/email/himalaya`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/email/himalaya/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/email/himalaya`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/email/himalaya/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/email/himalaya`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/email/himalaya/…')`，不要相对 `references/legacy/` 解析。
 
 # Himalaya Email CLI
 

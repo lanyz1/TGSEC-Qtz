@@ -1,5 +1,6 @@
 ---
 name: totp-gate-bypass
+aliases: ["动态码能绕过去吗", "2FA把后台锁死了", "验证码接口能不能爆破", "跳过谷歌验证进后台", "totp2fa"]
 description: Use when a TOTP/2FA gate blocks an admin login.
 version: 1.0.0
 tags: [security, auth, totp, 2fa, fastadmin, thinkphp]

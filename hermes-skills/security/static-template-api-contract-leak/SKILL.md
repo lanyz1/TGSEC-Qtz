@@ -1,5 +1,6 @@
 ---
 name: static-template-api-contract-leak
+aliases: ["老php站js里全是接口", "easyui系统怎么打", "静态模板泄露接口名", "前端js暴露出动作名"]
 description: 老式PHP/iframe/easyui系统打不进去时用:无鉴权静态模板+JS泄露完整API契约与动作名。
 ---
 

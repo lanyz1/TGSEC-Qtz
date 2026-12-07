@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/attack-router/SKILL.md on 2026-10-21 -->
-
 ---
 name: attack-router
+aliases: ["不知道先打哪面", "丢个IP过来先干啥", "这活该上哪张卡", "打不穿从哪下手"]
 description: >-
   测绘引擎九阶段攻击链总路由。授权渗透/侦察/红队一句话任务时先读本卡，
   再跳本库 .cursor/skills 专卡。触发：一句话安全任务、九阶段、意图分发、attack router。
@@ -12,7 +11,9 @@ platforms: [linux, macos, windows]
 
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/attack-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/attack-router/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/attack-router/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/attack-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/attack-router/…')`，不要相对 `references/legacy/` 解析。
 
 # Attack Router — 一句话安全任务自动分发
 

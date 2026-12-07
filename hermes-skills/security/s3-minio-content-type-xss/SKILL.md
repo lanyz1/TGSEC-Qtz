@@ -1,5 +1,6 @@
 ---
 name: s3-minio-content-type-xss
+aliases: ["桶里传个html能弹窗吗", "公开桶改类型打存储型", "改响应类型让浏览器执行", "传到桶里的页面能直接打开"]
 description: Exploit public bucket Content-Type override for stored XSS on target origin.
 version: 1.1.0
 revision_date: 2026-07-25

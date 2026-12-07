@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/supply-chain-risk-auditor/SKILL.md on 2026-10-21 -->
-
 ---
 name: supply-chain-risk-auditor
+aliases: ["帮我审一下依赖有没有雷", "锁文件里有没有后门包", "这个包发布者是不是同一个人", "装包的时候会跑脚本吗", "上游项目是不是没人维护了"]
 description: >-
  测绘引擎·Audits a project's dependencies for supply-chain risk: version-matched advisories
  for direct dependencies and the full lockfile tree, abandoned or archived upstreams, npm
@@ -12,7 +11,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/supply-chain-risk-auditor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/supply-chain-risk-auditor/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/supply-chain-risk-auditor/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/supply-chain-risk-auditor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/supply-chain-risk-auditor/…')`，不要相对 `references/legacy/` 解析。
 
 # supply-chain-risk-auditor（测绘引擎）
 

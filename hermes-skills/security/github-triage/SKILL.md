@@ -1,5 +1,6 @@
 ---
 name: github-triage
+aliases: ["把仓库的issue都过一遍", "自动合机器人提的pr", "没人看的pr派个人审", "已经修好的issue关掉"]
 description: >-
  测绘引擎·Triages a repository's open GitHub issues and pull requests via the gh CLI.
  Optionally reviews and merges ready PRs — incrementally merging passing automated/bot

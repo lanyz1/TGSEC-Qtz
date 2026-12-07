@@ -1,5 +1,6 @@
 ---
 name: re-iot-proto
+aliases: ["MQTT未授权能订阅吗", "抓蓝牙广播看配对", "门禁卡能不能复制", "APDU指令怎么发", "智能门锁协议怎么分析"]
 description: >
   物联网协议：MQTT/CoAP/BLE/Zigbee；BLE 链路层（广播解析/配对加密）与 NFC/智能卡（ISO14443/APDU/MIFARE）。
   触发词：MQTT、CoAP、BLE、Zigbee、物联网协议、IoT协议、BLE链路、BLE嗅探、广播解析、配对加密、GATT、NFC、智能卡、MIFARE、APDU、ISO14443

@@ -4,7 +4,7 @@
 
 ## 1. 突破口：打码手机号的多候选
 
-公开频道页 `pageInfo.adminInfo` 给出 `phone: 132****9051`。用 `u.zmengzhu.com/home/user/login` 三态 oracle 暴力 `132XXXX9051`：
+公开频道页 `pageInfo.adminInfo` 给出 `phone: 132****9051`。用 `u.zmengzhu.com<WORKDIR>/login` 三态 oracle 暴力 `132XXXX9051`：
 
 - **必须扫完全部 10,000 组合并收集所有命中，绝不 break**
 - 实测该掩码下有 **11 个**已注册号码（见 SKILL.md §1.6 列表）
@@ -31,16 +31,16 @@
 ## 3. 登录后确认归属
 
 ```python
-POST https://u.zmengzhu.com/home/user/login
+POST https://u.zmengzhu.com<WORKDIR>/login
      phone=13217899051&password=123456789&jump=&from=1
 # 200 -> data.sid；Set-Cookie: MZSID=<sid>; login_auth=1
 ```
 
 ```
-GET https://u.zmengzhu.com/home/user/info   (带 MZSID)
+GET https://u.zmengzhu.com<WORKDIR>/info   (带 MZSID)
 -> uid=38989356  username=李远森  nickname=国民经济发展官方会议  product_level=2
 
-GET https://b.zmengzhu.com/home/channel/mylist   (带 MZSID)
+GET https://b.zmengzhu.com<WORKDIR>/mylist   (带 MZSID)
 -> [{id:5018113, name:国民经济发展官方会议频道, status:2}]
 ```
 
@@ -90,10 +90,10 @@ Object(s.f)("exportViewUserList", { channel_id: <cid>, ticket_id: <tid>,
 ## 6. 报表是异步生成的
 
 ```
-GET /home/channel/exportViewUserList?...   -> {"code":200,"msg":"ok","data":{}}
+GET <WORKDIR>/exportViewUserList?...   -> {"code":200,"msg":"ok","data":{}}
 ```
 
-返回 200 只代表**任务已入队**。报表出现在 `/home/reports/list` 里，但 **`size` 先是 `0`**，约 20–25 秒后才变成真实大小：
+返回 200 只代表**任务已入队**。报表出现在 `<WORKDIR>/list` 里，但 **`size` 先是 `0`**，约 20–25 秒后才变成真实大小：
 
 ```
 尝试1: size=0
@@ -110,7 +110,7 @@ GET /home/channel/exportViewUserList?...   -> {"code":200,"msg":"ok","data":{}}
 
 ## 7. 搜索权限要 `product_level >= 2`
 
-`/home/user/search?keyword=<手机号或盟主号>` 是**全平台用户查询**（不是自己的观众），返回：
+`<WORKDIR>/search?keyword=<手机号或盟主号>` 是**全平台用户查询**（不是自己的观众），返回：
 
 ```json
 {"code":200,"data":{"nickname":"26063蔡建华","avatar":"...","phone":"132****9051","uid":"8072739"}}
@@ -174,7 +174,7 @@ for f in os.listdir(chunk_dir):
 | `channel/update` 改频道 uid | `403 permission denied` |
 | 换 IP 头绕过搜索限速 | 无效（按账号） |
 | 重登重置搜索配额 | 无效 |
-| `/home/accountlevel/add` 自升企业版 | 需未知参数，chunk 里无调用点 |
+| `<WORKDIR>/add` 自升企业版 | 需未知参数，chunk 里无调用点 |
 | 扫 6,694 账号的 `product_level` | 只有 1 个额外高级号（吴永均，已知） |
 | `recordDataList`（回放） | `411 无权限操作` |
 | `webinarDataList` 多场 | 该频道只有 1 场 |

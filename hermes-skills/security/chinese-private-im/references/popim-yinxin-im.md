@@ -57,7 +57,7 @@
 
 ## 8. 工程坑（血泪）
 - **长脚本别接 `| head` / `| tail`**：SIGPIPE 会在脚本末尾落盘前把它杀死（本战役丢过一次全量 dump）→ 一律 `> file` 重定向，随后读文件
-- Hermes 终端安全层会拦内联超长/heredoc 命令（存 /root/.hermes/cache/blocked-scripts/）→ 先 write_file 落脚本再执行
+- Hermes 终端安全层会拦内联超长/heredoc 命令（存 <DSH_HOME>/cache/blocked-scripts/）→ 先 write_file 落脚本再执行
 - `curl --resolve` 的 `"$host:443:$ip"` 整串必须加引号，否则拼接错误全 000
 - ddddocr 解 4 位图形码稳定；每发请求前重新取码，提交带 captcha_id
 - 顶号验证：拿 Redis 里某 uid 的 token + 该 uid 的 login_device 里 device_id 作 X-D-ID → 直接以该用户身份调用（本案例 staff 客服号实测 ok）

@@ -1,5 +1,6 @@
 ---
 name: phoenix-forge
+aliases: ["挖矿木马怎么驻留下来的", "显卡被跑满了怎么排查", "矿机进程清了又起来", "fguard那套怎么查"]
 description: "Use when deploying or hunting GPU-miner persistence kits (phoenix-forge / fguard family)."
 ---
 

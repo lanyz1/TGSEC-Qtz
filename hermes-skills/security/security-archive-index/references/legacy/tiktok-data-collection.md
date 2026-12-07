@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/tiktok-data-collection/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/tiktok-data-collection/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/tiktok-data-collection/SKILL.md on 2026-10-21 -->
-
 ---
 name: tiktok-data-collection
+aliases: ["爬TikTok粉丝列表", "SSR解析用户信息", "抓Cookie绕过签名", "作品数据怎么批量撸"]
 description: >-
   测绘引擎·采集 TikTok 账号数据(粉丝/作品)。SSR解析用户信息+CDP抓Cookie+页面fetch绕过签名。
 owned: true
@@ -12,11 +8,16 @@ tier: ops
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/tiktok-data-collection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tiktok-data-collection/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/tiktok-data-collection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tiktok-data-collection/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/tiktok-data-collection/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/tiktok-data-collection/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/tiktok-data-collection/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tiktok-data-collection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tiktok-data-collection/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tiktok-data-collection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tiktok-data-collection/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/tiktok-data-collection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tiktok-data-collection/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tiktok-data-collection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tiktok-data-collection/…')`，不要相对 `references/legacy/` 解析。
 
 # tiktok-data-collection（测绘引擎）
 

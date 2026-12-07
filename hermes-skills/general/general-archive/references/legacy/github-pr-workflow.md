@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/github/github-pr-workflow/SKILL.md on 2026-10-21 -->
-
 ---
 name: github-pr-workflow
+aliases: ["开分支到合并整个流程", "pr卡在ci怎么办", "提了pr怎么合进去", "拉分支提交到合并"]
 description: "GitHub PR lifecycle: branch, commit, open, CI, merge."
 version: 1.1.0
 author: Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [github-auth, github-code-review]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/github/github-pr-workflow`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/github/github-pr-workflow/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/github/github-pr-workflow/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/github/github-pr-workflow`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/github/github-pr-workflow/…')`，不要相对 `references/legacy/` 解析。
 
 # GitHub Pull Request Workflow
 

@@ -1,5 +1,6 @@
 ---
 name: io-t-communication-security
+aliases: ["物联网协议怎么抓包", "mqtt没密码能连吗", "摄像头通信协议怎么分析", "zigbee空口怎么嗅探"]
 description: 🌐 物联网通信协议安全 (IoT Communication Security)
 ---
 

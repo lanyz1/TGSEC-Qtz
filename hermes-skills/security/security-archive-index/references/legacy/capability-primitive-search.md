@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/capability-primitive-search/SKILL.md on 2026-10-21 -->
-
 ---
 name: capability-primitive-search
+aliases: ["没rce怎么拼出来", "低危漏洞凑一起打", "读写执行原语拼rce"]
 description: >-
   能力原语+状态空间搜索:read/write/exec/ssrf等原语凑RCE等式A-F,低危映射,正反向搜索,跨域兑现。Use when no single RCE, chaining low-severity vulns, or deriving novel attack chains.
 metadata:
   tags: [渗透测试, penetration-testing, 红队]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/capability-primitive-search`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/capability-primitive-search/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/capability-primitive-search/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/capability-primitive-search`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/capability-primitive-search/…')`，不要相对 `references/legacy/` 解析。
 
 ## 能力原语 + 状态空间搜索
 

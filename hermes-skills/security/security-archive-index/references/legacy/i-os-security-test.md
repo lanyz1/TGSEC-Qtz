@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/i-os-security-test/SKILL.md on 2026-10-21 -->
-
 ---
 name: i-os-security-test
+aliases: ["iOS包怎么脱壳", "越狱机上怎么跑测试", "ipa包怎么逆向看逻辑", "iOS抓包抓不到怎么办"]
 description: 🍎 iOS安全测试 (iOS Security Testing)
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/i-os-security-test`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/i-os-security-test/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/i-os-security-test/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/i-os-security-test`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/i-os-security-test/…')`，不要相对 `references/legacy/` 解析。
 
 # 🍎 iOS安全测试 (iOS Security Testing)
 # 🍎 iOS安全测试 (iOS Security Testing)

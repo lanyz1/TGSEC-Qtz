@@ -91,11 +91,11 @@ $ nm hello_ocaml | grep -wE 'main|_start'
 
 ```
 $ file hello_bc
-hello_bc: a /home/user/.opam/default/bin/ocamlrun script executable (binary data)
+hello_bc: a <WORKDIR>/.opam/default/bin/ocamlrun script executable (binary data)
                                    ↑ file 直接识别脚本头（示例路径为脱敏占位）
 
 $ xxd -l 64 hello_bc
-00000000: 2321 2f68 6f6d 652f 7573 6572 2f2e 6f70  #!/home/user/.op
+00000000: 2321 2f68 6f6d 652f 7573 6572 2f2e 6f70  #!<WORKDIR>/.op
 00000010: 616d 2f64 6566 6175 6c74 2f62 696e 2f6f  am/default/bin/o
 00000020: 6361 6d6c 7275 6e0a 5400 0000 df02 0000  camlrun.T.......
 00000030: 0000 0000 5700 0000 0100 0f00 1000 0000  ....W...........

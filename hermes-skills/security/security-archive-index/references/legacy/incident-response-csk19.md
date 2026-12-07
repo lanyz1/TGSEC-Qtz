@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/incident-response-csk19/SKILL.md on 2026-10-21 -->
-
 ---
 name: incident-response-csk19
+aliases: ["工控被打应急预案", "PLC被搞了怎么处理", "厂区网络被入侵", "工控应急流程怎么走"]
 description: 🚨 工控安全应急预案 (ICS Incident Response)
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/incident-response-csk19`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/incident-response-csk19/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/incident-response-csk19/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/incident-response-csk19`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/incident-response-csk19/…')`，不要相对 `references/legacy/` 解析。
 
 # 🚨 工控安全应急预案 (ICS Incident Response)
 # 🚨 工控安全应急预案 (ICS Incident Response)

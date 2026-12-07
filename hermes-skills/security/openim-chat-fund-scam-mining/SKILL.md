@@ -1,5 +1,6 @@
 ---
 name: openim-chat-fund-scam-mining
+aliases: ["资金盘后台用户表在哪", "想把KYC资料全导出来", "杀猪盘后台会员数据怎么拉", "平台会员身份资料能批量导吗"]
 description: "Use when openim-chat fund-scam platform. Dumps users/KYC."
 version: 1.0.0
 tags: [openim, fund-scam, jinpan, member-api, kyc, idcard, s3, jwt]

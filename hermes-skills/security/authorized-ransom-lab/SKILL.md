@@ -1,5 +1,6 @@
 ---
 name: authorized-ransom-lab
+aliases: ["勒索加密演练怎么跑", "只在案卷目录里加密", "勒索信模板在哪", "加密完能不能解回来", "演练别碰系统盘"]
 description: >-
   授权案卷内勒索演练。触发：ransomware、勒索构建、加密演练、ransom note、恢复演练。
   只加密 exports/bot-recovery/<案>/测绘/ransom_lab/inbox，钥落盘并带解密器。

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/dependency-confusion/SKILL.md on 2026-10-21 -->
-
 ---
 name: dependency-confusion
+aliases: ["内部包名抢注怎么试", "npm私包被投毒了", "pip源指向公网会怎样", "依赖混淆怎么打内网", "公司私服包名能抢注吗"]
 description: >-
   测绘引擎·Supply-chain testing via package-manager dependency confusion: when internal packag
   e names resolve to attacker-controlled public registries, leading to malicious install a
@@ -9,7 +8,9 @@ description: >-
   rized red-team supply-chain exercises.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/dependency-confusion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/dependency-confusion/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/dependency-confusion/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/dependency-confusion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/dependency-confusion/…')`，不要相对 `references/legacy/` 解析。
 
 # dependency-confusion（测绘引擎）
 

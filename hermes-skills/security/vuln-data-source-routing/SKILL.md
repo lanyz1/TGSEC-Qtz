@@ -1,5 +1,6 @@
 ---
 name: vuln-data-source-routing
+aliases: ["ghsa和osv哪个数据全", "批量拉漏洞数据选哪个源", "cvss分数怎么对不上"]
 description: "Use when 批量拉生态漏洞数据：GHSA vs OSV 选源与 cvss 坑。"
 ---
 
@@ -109,7 +110,7 @@ SKILL.md 里只要一行指针指向 references，不要把批量清单塞进正
 ## 五、落盘后的验收
 
 ```bash
-python3 /root/.hermes/arsenal/skill_find.py "<口语查询>"   # 命中首位才算挂上
+python3 <DSH_HOME>/arsenal/skill_find.py "<口语查询>"   # 命中首位才算挂上
 ```
 
 检索不中时**只补 `triggers.json`**，不硬改 description。
@@ -126,7 +127,7 @@ python3 /root/.hermes/arsenal/skill_find.py "<口语查询>"   # 命中首位才
 >     d[k] = (old + " " + add).strip()
 > ```
 
-补完必须重建索引（`python3 /root/.hermes/arsenal/arsenal_build.py`），然后跑口语查询验证 TOP1。
+补完必须重建索引（`python3 <DSH_HOME>/arsenal/arsenal_build.py`），然后跑口语查询验证 TOP1。
 
 ## 六、回报格式
 

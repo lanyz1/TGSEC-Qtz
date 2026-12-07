@@ -1,8 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/security-arsenal/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/security-arsenal/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/security-arsenal/SKILL.md on 2026-10-21 -->
-
 ---
 name: security-arsenal
 description: Security payloads, bypass tables, wordlists, gf pattern names, always-rejected bug list, and conditionally-valid-with-chain table. Use when you need specific payloads for XSS/SSRF/SQLi/XXE/NoSQLi/command injection/SSTI/IDOR/path-traversal/HTTP smuggling/WebSocket/MFA bypass, bypass techniques, or to check if a finding is submittable. Also use when asked about what NOT to submit.
@@ -13,11 +8,16 @@ category: redteam
 tags: [arsenal, tools, security, redteam]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/security-arsenal`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/security-arsenal/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/security-arsenal`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/security-arsenal/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/security-arsenal/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/security-arsenal/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/security-arsenal/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/security-arsenal`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/security-arsenal/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/security-arsenal`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/security-arsenal/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/security-arsenal`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/security-arsenal/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/security-arsenal`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/security-arsenal/…')`，不要相对 `references/legacy/` 解析。
 
 # SECURITY ARSENAL
 

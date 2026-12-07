@@ -1,5 +1,6 @@
 ---
 name: wordpress-cors-xmlrpc-rce-chain
+aliases: ["cors加xmlrpc能串起来吗", "跨域配置能一路打到命令执行吗", "xmlrpc加跨域能不能提权", "wp跨域加xmlrpc能连起来吗"]
 description: Use when verified WordPress CORS, XML-RPC, role, upload, and execution behaviors may form one authorized attack path.
 version: 2.0.0
 license: MIT

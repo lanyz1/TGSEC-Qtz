@@ -19,7 +19,7 @@
 3. **middleware matcher 漏根路径**:`/admin/:path*` 不匹配 `/admin` 本身;`/login`、`/account` 等买家路径也要进 matcher,否则域名隔离不生效。matcher 需显式列 `/admin`、`/login`、`/register`、`/products` 等。
 4. **守卫死循环(ERR_TOO_MANY_REDIRECTS)**:会话角色守卫(非 admin 会话访问 /admin → 清 cookie 跳登录)必须**排除开放页**(`/admin/login`、`/admin/notifications`、`/seller/login`、`/seller/register`、onboarding),否则买家 cookie 访问登录页也被重定向 → 死循环。
 5. **会话角色守卫必要性**:旧买家 cookie(domain .qavlixor.com 共享)访问管理端 → AdminLayout 权限 null → 管理端全 404("哪个都进不去")。守卫:非 admin 会话访问 /admin → 清 cookie + 跳 /admin/login。
-6. **/agent 守卫禁止用邮箱后缀判断**(`email.endsWith("@globalmart.test")`):root/种子账号能进,但自定义邮箱客服(如 <EMAIL-REDACTED>)被踢 → 跳 /login(买家路径)→ middleware 拦 → 死循环。**改为查 AdminUser 表**(在职员工即可进),跳转目标用 `/admin/login?next=...`。
+6. **/agent 守卫禁止用邮箱后缀判断**(`email.endsWith("@globalmart.test")`):root/种子账号能进,但自定义邮箱客服(如 10086111@123456.com)被踢 → 跳 /login(买家路径)→ middleware 拦 → 死循环。**改为查 AdminUser 表**(在职员工即可进),跳转目标用 `/admin/login?next=...`。
 7. 子域名根路径/买家路径一律重定向:admin 域名下非 /admin、/agent、/api、/_next 的路径 → `redirect /admin`;seller 域名同理。
 
 ## 翻译键插入规则(python 脚本,两次踩坑)

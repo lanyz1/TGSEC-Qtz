@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/steganography-techniques/SKILL.md on 2026-10-21 -->
-
 ---
 name: steganography-techniques
+aliases: ["图片里藏了东西怎么挖", "LSB隐写怎么看", "这图是不是夹了数据", "音频里有没有藏东西", "零宽字符里藏了啥"]
 description: >-
   测绘引擎·Steganography detection and extraction playbook. Use when analyzing images (LSB, PN
   G chunks, JPEG DCT, EXIF), audio (spectrogram, DTMF), files (polyglots, appended data, A
   DS), and text (whitespace, zero-width, homoglyphs) for hidden data.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/steganography-techniques`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/steganography-techniques/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/steganography-techniques/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/steganography-techniques`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/steganography-techniques/…')`，不要相对 `references/legacy/` 解析。
 
 # steganography-techniques（测绘引擎）
 

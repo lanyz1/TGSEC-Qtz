@@ -1,5 +1,6 @@
 ---
 name: find-bugs
+aliases: ["帮我过一遍改动", "当前分支有没有漏洞", "这段提交有问题吗", "代码审计看这次改动"]
 description: >-
  测绘引擎·Find bugs, security vulnerabilities, and code quality issues in local branch
  changes. Use when asked to review changes, find bugs, security review, or audit code on

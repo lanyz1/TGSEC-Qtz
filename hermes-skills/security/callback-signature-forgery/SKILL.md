@@ -1,5 +1,6 @@
 ---
 name: callback-signature-forgery
+aliases: ["支付回调伪造到账", "验签绕过能不能行", "回调签名验不过咋办", "改金额回调还认吗"]
 description: "触发: paymentCallback, 回调伪造, 验签绕过, 签名验证失败. 验签绕过方法论。"
 tags: [回调伪造, 验签绕过, 签名验证失败, 支付回调, 签名伪造, paymentCallback]
 ---

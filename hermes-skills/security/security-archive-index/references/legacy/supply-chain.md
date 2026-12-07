@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/supply-chain/SKILL.md on 2026-10-21 -->
-
 ---
 name: supply-chain
+aliases: ["私有仓库包名被人抢注", "npm装个包就中招了", "CI流水线能不能投毒", "打个包把木马塞进去", "构建服务器能不能拿下"]
 description: "Supply chain attack — dependency confusion, typosquatting, CI/CD pipeline injection, package manager poisoning, code signing abuse. Trigger: supply chain, dependency…"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/supply-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/supply-chain/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/supply-chain/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/supply-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/supply-chain/…')`，不要相对 `references/legacy/` 解析。
 
 # 供应链攻击(包仓库 / 构建流水线 / AI Agent 化)
 

@@ -1,5 +1,6 @@
 ---
 name: redteam-opsec
+aliases: ["打太快被防火墙封了", "IP被封了怎么绕", "流量混淆怎么弄", "踩点痕迹留太多", "反取证要注意啥"]
 description: >-
  OPSEC隐蔽作战纪律:IP黑名单绕过,速率时序,流量混淆,最小足迹,反取证,渐进暴露。Use when maintaining stealth, bypassing IP bans, or planning covert red-team ops.
 tags: [渗透测试, penetration-testing, 红队]

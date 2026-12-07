@@ -1,5 +1,6 @@
 ---
 name: engagement-pause-resume
+aliases: ["先停一下回头接着打", "今天不打了明天继续", "打到一半要暂停", "活干一半先存个档"]
 description: "Use when pausing an engagement to resume later."
 version: 1.0.0
 tags: [pentest, handoff, cleanup, resume, ops]

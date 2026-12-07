@@ -1,5 +1,6 @@
 ---
 name: encrypted-api-spa
+aliases: ["encrypt网关返回base64怎么解", "加密密钥没鉴权能直接拿吗", "companycode头是干嘛的", "kaiyuancp白标怎么认"]
 description: >-
  授权目标上 Web SPA 加密网关：/app-api/encrypt 返回 base64、sk_encrypt.json
  未授权密钥、companycode 头、kaiyuancp 白标。

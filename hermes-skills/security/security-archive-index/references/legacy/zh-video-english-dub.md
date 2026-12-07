@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/zh-video-english-dub/SKILL.md on 2026-10-21 -->
-
 ---
 name: zh-video-english-dub
+aliases: ["中文视频转英文版", "短视频自动配英文音", "转录完自己配音那种"]
 description: >-
   测绘引擎·Use when 中文短视频转英文版. whisper转录+edge-tts配音+demucs分离+ffmpeg合成.
 owned: true
@@ -9,7 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/zh-video-english-dub`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/zh-video-english-dub/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/zh-video-english-dub/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/zh-video-english-dub`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/zh-video-english-dub/…')`，不要相对 `references/legacy/` 解析。
 
 # zh-video-english-dub（测绘引擎）
 

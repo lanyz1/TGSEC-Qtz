@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/software-development/codebase-inspection/SKILL.md on 2026-10-21 -->
-
 ---
 name: codebase-inspection
+aliases: ["想统计代码行数", "看看仓库有多少行", "各语言代码占比怎么数", "源码规模评估一下"]
 description: "Inspect codebases w/ pygount: LOC, languages, ratios."
 version: 1.0.0
 author: Hermes Agent
@@ -15,7 +14,9 @@ prerequisites:
   commands: [pygount]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/software-development/codebase-inspection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/codebase-inspection/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/software-development/codebase-inspection/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/software-development/codebase-inspection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/codebase-inspection/…')`，不要相对 `references/legacy/` 解析。
 
 # Codebase Inspection with pygount
 

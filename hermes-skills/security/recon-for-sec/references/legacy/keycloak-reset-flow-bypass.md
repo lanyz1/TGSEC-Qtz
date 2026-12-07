@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/keycloak-reset-flow-bypass/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/keycloak-reset-flow-bypass/SKILL.md on 2026-10-21 -->
 
 ---
 name: keycloak-reset-flow-bypass
 description: "Use when Keycloak found. Reset-credentials bypass."
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/keycloak-reset-flow-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/keycloak-reset-flow-bypass/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/keycloak-reset-flow-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/keycloak-reset-flow-bypass/…')`，不要相对 `references/legacy/` 解析。
 
 # CVE-2026-18963 Keycloak Reset-Credentials Flow Bypass → ATO
 

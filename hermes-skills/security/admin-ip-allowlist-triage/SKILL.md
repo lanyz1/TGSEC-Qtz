@@ -1,5 +1,6 @@
 ---
 name: admin-ip-allowlist-triage
+aliases: ["后台只允许内网IP", "XFF能不能绕过白名单", "登录被IP限制住了", "换台机器再试试登录"]
 description: "Use when an admin login is blocked by an IP allowlist."
 version: 1.0.0
 tags: [admin, ip-allowlist, whitelist, login, oracle, spring, spa-bundle]

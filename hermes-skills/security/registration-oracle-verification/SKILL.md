@@ -1,5 +1,6 @@
 ---
 name: registration-oracle-verification
+aliases: ["怎么确认这个账号存在", "注册报错能当探测用", "注册接口判断用户在不在", "闭源库里验证ID存不存在"]
 description: Use when proving an ID exists in a closed platform DB.
 ---
 

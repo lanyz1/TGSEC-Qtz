@@ -1,5 +1,6 @@
 ---
 name: spring-security-csrf-bypass
+aliases: ["全站403打不动", "分析台403过不去", "Forbidden分析台"]
 description: 触发词 CSRF/403 Forbidden/分析台。Spring Security 全站 CSRF 攻坚方法论。
 ---
 

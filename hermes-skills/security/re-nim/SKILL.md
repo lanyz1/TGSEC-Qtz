@@ -1,5 +1,6 @@
 ---
 name: re-nim
+aliases: ["运行时是怎么认出来的", "异常和GC路径怎么跟", "这语言编译的样本怎么逆", "入口NimMain怎么找", "字符串结构看着不对"]
 type: atomic
 description: >
   Nim 编译产物逆向：运行时识别、NimString 结构、异常与 GC 路径。

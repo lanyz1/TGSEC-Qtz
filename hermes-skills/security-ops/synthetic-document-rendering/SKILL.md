@@ -1,5 +1,6 @@
 ---
 name: synthetic-document-rendering
+aliases: ["生成的证件OCR认不出来", "证件图过不了机器识别", "渲染出来糊了怎么办", "OCR老是识别失败", "怎么调参数让它认得"]
 description: Use when a synthetic ID image must pass OCR.
 ---
 

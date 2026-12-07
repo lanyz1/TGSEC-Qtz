@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/creative/excalidraw/SKILL.md on 2026-10-21 -->
-
 ---
 name: excalidraw
+aliases: ["手绘风格架构图怎么画", "画个流程图交报告", "出个时序图给客户"]
 description: "Hand-drawn Excalidraw JSON diagrams (arch, flow, seq)."
 version: 1.0.1
 author: Hermes Agent
@@ -15,7 +14,9 @@ metadata:
 
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/excalidraw`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/excalidraw/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/creative/excalidraw/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/excalidraw`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/excalidraw/…')`，不要相对 `references/legacy/` 解析。
 
 # Excalidraw Diagram Skill
 

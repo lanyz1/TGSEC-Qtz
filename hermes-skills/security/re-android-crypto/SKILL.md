@@ -1,5 +1,6 @@
 ---
 name: re-android-crypto
+aliases: ["keystore里的密钥怎么用", "加密调用能不能hook一下", "密钥别名怎么找出来"]
 type: atomic
 description: >
   Android 加密体系审计（crypto audit）：AndroidKeyStore 密钥体系分析（别名/算法/用途/硬件背书）、

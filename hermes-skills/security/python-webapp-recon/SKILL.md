@@ -1,5 +1,6 @@
 ---
 name: python-webapp-recon
+aliases: ["接口都藏在哪", "怎么把api全翻出来", "js里能不能找到接口路径", "响应快慢能判断用户存不存在"]
 description: "Recon Flask/FastAPI + JS web apps: API surface, timing enum."
 ---
 

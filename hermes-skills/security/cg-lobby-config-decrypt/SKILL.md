@@ -1,5 +1,6 @@
 ---
 name: cg-lobby-config-decrypt
+aliases: ["博彩大厅配置解不开", "OSS上那坨密文怎么解", "AES解出来的api域名", "体验号怎么弄到手"]
 description: >-
   测绘引擎·白标博彩大厅AES配置解密。OSS密文→ECB解api_domain→体验号。
 ---

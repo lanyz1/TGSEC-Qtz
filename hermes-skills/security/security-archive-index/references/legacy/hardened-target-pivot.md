@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/hardened-target-pivot/SKILL.md on 2026-10-21 -->
-
 ---
 name: hardened-target-pivot
+aliases: ["从官网找兄弟域打最弱的", "前端接口摸清再打后台", "主站打不动换旁站"]
 description: "从前端打后端:榨前端映射+挖兄弟域打最弱站。"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hardened-target-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hardened-target-pivot/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hardened-target-pivot/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hardened-target-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hardened-target-pivot/…')`，不要相对 `references/legacy/` 解析。
 
 # 硬化目标横向扩展 (Hardened Target → Estate Pivot)
 

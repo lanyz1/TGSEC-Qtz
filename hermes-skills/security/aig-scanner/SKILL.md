@@ -1,5 +1,6 @@
 ---
 name: aig-scanner
+aliases: ["扫一下AI服务有没有洞", "AI接口漏洞能扫吗", "朱雀那个AI体检怎么跑", "大模型越狱测一下", "扫描前要先配个地址"]
 version: 1.0.3
 author: aigsec/Tencent Zhuque Lab
 license: MIT

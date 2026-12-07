@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/ssi-esi-injection/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/ssi-esi-injection/SKILL.md on 2026-10-21 -->
 
 ---
 name: ssi-esi-injection
@@ -8,7 +8,7 @@ description: >-
   模板引擎走 ssti-exploit；Java EL 走 expression-language-injection。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ssi-esi-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ssi-esi-injection/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ssi-esi-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ssi-esi-injection/…')`，不要相对 `references/legacy/` 解析。
 
 # SSI / ESI 注入
 

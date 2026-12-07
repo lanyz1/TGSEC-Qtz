@@ -182,7 +182,7 @@ mount -t nfs TARGET:/home /mnt/home
 
 ## PaperCut Print Deploy Privilege Escalation (Bamboo HTB)
 
-Root-owned systemd service (`pc-print-deploy`) runs binaries from a user-owned directory (`/home/papercut/`). The `server-command` shell script, owned by the `papercut` user, executes as root during certain admin operations. Modify this user-owned script to inject a payload, then trigger execution via admin API.
+Root-owned systemd service (`pc-print-deploy`) runs binaries from a user-owned directory (`<WORKDIR>/`). The `server-command` shell script, owned by the `papercut` user, executes as root during certain admin operations. Modify this user-owned script to inject a payload, then trigger execution via admin API.
 
 ```bash
 # Modify user-owned script that root executes

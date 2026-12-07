@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/sarif-parsing/SKILL.md on 2026-10-21 -->
-
 ---
 name: sarif-parsing
+aliases: ["静态扫描结果怎么读", "扫出来的告警合并去重", "扫描报告格式统一一下"]
 description: >-
  测绘引擎·Parses and processes SARIF files from static analysis tools like CodeQL, Semgrep,
  or other scanners. Triggers on "parse sarif", "read scan results", "aggregate findings",
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/sarif-parsing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sarif-parsing/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/sarif-parsing/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/sarif-parsing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/sarif-parsing/…')`，不要相对 `references/legacy/` 解析。
 
 # sarif-parsing（测绘引擎）
 

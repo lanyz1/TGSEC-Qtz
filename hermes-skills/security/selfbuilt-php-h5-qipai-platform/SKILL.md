@@ -1,5 +1,6 @@
 ---
 name: selfbuilt-php-h5-qipai-platform
+aliases: ["棋牌H5怎么打", "房卡平台注入点在哪", "验证码是明文的能撞", "自研PHP棋牌站入口"]
 category: security
 description: "自研 PHP H5 棋牌/房卡平台渗透用: 静态入口→真API→双引号定界符SQLi→明文验证码ATO。"
 tags: [pentest, php, h5, qipai, sqli, waf-bypass]

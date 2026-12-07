@@ -284,11 +284,11 @@ $RequestParams = @{
 Tokens are stored by default on the disk in you use **Azure Cloud Shell**. They canbe extracted by dumping the content of the storage account.
 
 * az cli
-    * az cli stores access tokens in clear text in **accessTokens.json** in the directory `C:\Users\<username>\.Azure`
+    * az cli stores access tokens in clear text in **accessTokens.json** in the directory `C:\Users\<USER>\.Azure`
     * azureProfile.json in the same directory contains information about subscriptions.
 
 * Az PowerShell
-    * Az PowerShell stores access tokens in clear text in **TokenCache.dat** in the directory `C:\Users\<username>\.Azure`
+    * Az PowerShell stores access tokens in clear text in **TokenCache.dat** in the directory `C:\Users\<USER>\.Azure`
     * It also stores **ServicePrincipalSecret** in clear-text in **AzureRmContext.json**
     * Users can save tokens using `Save-AzContext`
 

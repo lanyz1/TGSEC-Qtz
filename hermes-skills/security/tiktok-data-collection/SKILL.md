@@ -1,5 +1,6 @@
 ---
 name: tiktok-data-collection
+aliases: ["爬TikTok粉丝列表", "SSR解析用户信息", "抓Cookie绕过签名", "作品数据怎么批量撸"]
 description: >-
   测绘引擎·采集 TikTok 账号数据(粉丝/作品)。SSR解析用户信息+CDP抓Cookie+页面fetch绕过签名。
 owned: true

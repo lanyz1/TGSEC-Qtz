@@ -1,6 +1,7 @@
 ---
 name: directory-organization
-description: Use when tidying a cluttered dir (desktop/downloads).
+aliases: ["桌面乱得不行了", "下载文件夹整理一下", "帮我理理这些乱七八糟的文件"]
+description: Use when tidying a cluttered dir (desktop/downloads). 口语：我桌面和下载文件夹乱得不行了
 ---
 
 # 目录整理 / 桌面归档

@@ -1,5 +1,6 @@
 ---
 name: imessage
+aliases: ["用imsg收短信", "macOS发短信的脚本", "mac上收短信怎么搞", "用命令行发苹果短信", "想读手机里的短信记录"]
 description: Send and receive iMessages/SMS via the imsg CLI on macOS.
 version: 1.0.0
 author: Hermes Agent

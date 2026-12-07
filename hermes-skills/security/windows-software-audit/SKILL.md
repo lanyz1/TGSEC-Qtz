@@ -1,5 +1,6 @@
 ---
 name: windows-software-audit
+aliases: ["机器上装了哪些软件", "导出软件清单给客户", "统计安装列表做迁移", "看看有没有装老版本运行库"]
 description: >-
   测绘引擎·Comprehensive software inventory on Windows and Linux migration compatibility
   assessment. Uses winget list, registry queries, start menu inspection, and dev tool
@@ -7,6 +8,7 @@ description: >-
 owned: true
 tier: ops
 pack: survey-skill
+tags: [inventory]
 ---
 
 # windows-software-audit（测绘引擎）
@@ -115,7 +117,7 @@ When the user has a suspicious `.lnk` / `.exe` on the Desktop (common: repackage
 powershell -NoProfile -Command "
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 \$sh = New-Object -ComObject WScript.Shell
-\$lnk = \$sh.CreateShortcut('C:\Users\<user>\Desktop\<name>.lnk')
+\$lnk = \$sh.CreateShortcut('C:\Users\<USER>\Desktop\<name>.lnk')
 Write-Output ('TargetPath: ' + \$lnk.TargetPath)
 Write-Output ('WorkingDirectory: ' + \$lnk.WorkingDirectory)
 Write-Output ('IconLocation: ' + \$lnk.IconLocation)

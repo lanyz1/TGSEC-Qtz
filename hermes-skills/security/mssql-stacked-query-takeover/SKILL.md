@@ -1,5 +1,6 @@
 ---
 name: mssql-stacked-query-takeover
+aliases: ["堆叠注入拿到sa权限", "注入点能不能接管整个库", "通过注入直连1433拖库", "sqlserver堆叠注入怎么用"]
 description: MSSQL sa账号+堆叠查询接管：PDO sqlsrv堆叠注入→sysadmin→xp_cmdshell→直连1433全速外带数据库
 ---
 # MSSQL 堆叠查询打穿链（Stacked Query → sysadmin → 直连拖库）

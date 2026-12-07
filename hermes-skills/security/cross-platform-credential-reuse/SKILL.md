@@ -1,5 +1,6 @@
 ---
 name: cross-platform-credential-reuse
+aliases: ["A站账号能登B站吗", "同一家公司的两个站撞库", "这套密码换个平台还能进", "把用户库拿来试另一个站"]
 description: "Use when 同运营方多平台, 要把A站用户库撞成B站权限。"
 version: 1.0.0
 tags: [pentest, credential-reuse, login-oracle, password-dump, rate-limit, captcha]

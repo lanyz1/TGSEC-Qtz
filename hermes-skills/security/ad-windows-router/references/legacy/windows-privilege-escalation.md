@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/windows-privilege-escalation/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/windows-privilege-escalation/SKILL.md on 2026-10-21 -->
 
 ---
 name: windows-privilege-escalation
@@ -7,7 +7,7 @@ description: >-
 tags: [域内提权, 普通用户提权, 提权, 令牌窃取, potato, 服务配置]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/windows-privilege-escalation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-privilege-escalation/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/windows-privilege-escalation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/windows-privilege-escalation/…')`，不要相对 `references/legacy/` 解析。
 
 
 # SKILL: Windows Local Privilege Escalation — Expert Attack Playbook
@@ -84,7 +84,7 @@ wmic qfe list                      & REM Installed patches
 ```cmd
 netstat -ano                       & REM Listening ports + PIDs
 cmdkey /list                       & REM Stored credentials
-dir C:\Users\*\AppData\Local\Microsoft\Credentials\*
+dir C:\Users\<USER>\AppData\Local\Microsoft\Credentials\*
 reg query "HKLM\SOFTWARE\Microsoft\Windows NT\Currentversion\Winlogon" 2>nul
 ```
 

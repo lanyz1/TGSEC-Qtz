@@ -1,5 +1,6 @@
 ---
 name: re-tracing
+aliases: ["看它调了哪些系统调用", "跟一下进程的系统调用", "库函数调用能不能监控", "程序卡在哪个调用上"]
 description: >
   系统调用/函数调用跟踪：strace/ltrace/dtruss。
   触发词：strace、跟踪系统调用、ltrace、API监控

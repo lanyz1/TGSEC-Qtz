@@ -1,6 +1,8 @@
 ---
 name: supply-chain
+aliases: ["私有仓库包名被人抢注", "npm装个包就中招了", "CI流水线能不能投毒", "打个包把木马塞进去", "构建服务器能不能拿下"]
 description: "Supply chain attack — dependency confusion, typosquatting, CI/CD pipeline injection, package manager poisoning, code signing abuse. Trigger: supply chain, dependency…"
+tags: [dependency, confusion]
 ---
 
 # 供应链攻击(包仓库 / 构建流水线 / AI Agent 化)

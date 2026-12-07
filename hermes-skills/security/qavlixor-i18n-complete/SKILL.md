@@ -1,5 +1,6 @@
 ---
 name: qavlixor-i18n-complete
+aliases: ["翻译还差几种语言", "新加的中文没翻译", "六种语言的键补齐没有", "文案加完要过一遍翻译"]
 description: >-
   测绘引擎·用 when qavlixor 任务收尾需把所有新增内容纳入 6 语言翻译体系。扫描新中文文案→结构化→补键→验证。
 owned: true

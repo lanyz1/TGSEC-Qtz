@@ -1,5 +1,6 @@
 ---
 name: linux-disk-reclaim
+aliases: ["磁盘满了怎么清出来", "VPS空间不够用了", "查哪个目录最占地方", "日志把盘塞爆了怎么办"]
 description: "Use when a Linux/VPS disk is filling: reclaim space."
 version: 0.1.0
 tags: [disk, cleanup, vps, ops, cache, teardown]

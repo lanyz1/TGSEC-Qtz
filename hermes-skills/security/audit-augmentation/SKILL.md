@@ -1,5 +1,6 @@
 ---
 name: audit-augmentation
+aliases: ["SARIF结果怎么并进去", "静态扫描结果导进图", "把扫描结果挂到代码图上"]
 description: >-
  测绘引擎·Augments Trailmark code graphs with external audit findings from SARIF static
  analysis results, weAudit annotation files, and version-gated Trailmark 0.4.x

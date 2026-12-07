@@ -1,5 +1,6 @@
 ---
 name: tg-card-license-backend
+aliases: ["卡密授权后台怎么进", "launchtoken没签名能绕", "cloudconfig里翻密钥", "群发卡密系统爆破一下"]
 description: "TG群发卡密授权后台渗透: launch-token无签名绕HMAC、cloud-config密钥泄露。"
 version: 2.0.0
 license: MIT

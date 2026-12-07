@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/callback-signature-forgery/SKILL.md on 2026-10-21 -->
-
 ---
 name: callback-signature-forgery
+aliases: ["支付回调伪造到账", "验签绕过能不能行", "回调签名验不过咋办", "改金额回调还认吗"]
 description: "触发: paymentCallback, 回调伪造, 验签绕过, 签名验证失败. 验签绕过方法论。"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/callback-signature-forgery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/callback-signature-forgery/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/callback-signature-forgery/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/callback-signature-forgery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/callback-signature-forgery/…')`，不要相对 `references/legacy/` 解析。
 
 # 回调签名伪造 / 验签绕过 (Callback Signature Forgery)
 

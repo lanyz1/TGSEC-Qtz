@@ -1,18 +1,19 @@
-<!-- archived from /root/.hermes/skills/security/tiktok-im-protocol/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/tiktok-im-protocol/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/tiktok-im-protocol/SKILL.md on 2026-10-21 -->
-
 ---
 name: tiktok-im-protocol
+aliases: ["ws/v2消息发不出去", "照着悟空抄个聊天", "私信发出去没回执"]
 description: TikTok IM 私信协议逆向与悟空聊天复刻。触发 tiktok im, ws/v2, pbbp2。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/tiktok-im-protocol`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tiktok-im-protocol/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/tiktok-im-protocol`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tiktok-im-protocol/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/tiktok-im-protocol/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/tiktok-im-protocol/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/tiktok-im-protocol/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tiktok-im-protocol`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tiktok-im-protocol/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tiktok-im-protocol`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tiktok-im-protocol/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/tiktok-im-protocol`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tiktok-im-protocol/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tiktok-im-protocol`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tiktok-im-protocol/…')`，不要相对 `references/legacy/` 解析。
 
 # TikTok IM 私信协议 + 悟空聊天复刻(实战全通)
 

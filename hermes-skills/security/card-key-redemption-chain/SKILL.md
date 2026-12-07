@@ -1,5 +1,6 @@
 ---
 name: card-key-redemption-chain
+aliases: ["卡密兑换成母号", "卡密换json导入面板", "兑换接口怎么打", "演示导入面板走一遍"]
 description: Use when 卡密要兑换成 JSON/母号并演示导入面板。
 ---
 

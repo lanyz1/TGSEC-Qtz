@@ -1,5 +1,6 @@
 ---
 name: bulk-extraction-integrity
+aliases: ["拖库前先验真", "全量拉数据怎么验全", "拉完数据核对", "数据完整性怎么保"]
 description: "Use when 拖库/拉全量:先验真、验全、验负。"
 version: 1.0.0
 license: MIT

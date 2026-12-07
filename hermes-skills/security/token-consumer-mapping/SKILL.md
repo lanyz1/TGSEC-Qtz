@@ -1,5 +1,6 @@
 ---
 name: token-consumer-mapping
+aliases: ["这个token谁在用", "令牌权限范围多大", "拿到token不知道谁能用", "这串令牌哪个系统认"]
 description: "Use when a token's consumer and scope are unknown."
 version: 1.0.0
 tags: [jwt, token, credential, scope, admin, audit-log, redteam]

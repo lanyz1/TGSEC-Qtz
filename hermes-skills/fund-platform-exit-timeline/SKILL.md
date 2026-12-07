@@ -1,5 +1,6 @@
 ---
 name: fund-platform-exit-timeline
+aliases: ["这盘什么时候跑的", "跑路时间怎么定", "提现一直不到账", "证明平台压根没打款"]
 description: "Use when dating a fund scam's rug and proving non-payment."
 version: 1.0.0
 tags: [fund-scam, jinpan, timeline, rug-pull, reconciliation, victim-cohort, deliverable]

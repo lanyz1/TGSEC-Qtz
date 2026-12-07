@@ -1,5 +1,6 @@
 ---
 name: idor-broken-object-authorization
+aliases: ["对象ID没做权限校验", "换个租户ID能读到数据", "字段能越权写进去吗", "只校验登录没校验归属"]
 description: >-
   IDOR and broken object authorization testing playbook. Use when requests expose object identifiers, tenant boundaries, writable fields, or missing object-level authorization checks.
 tags: [idor, 越权, 改userId, 遍历订单, 水平越权, BOLA, 对象级授权]

@@ -1,5 +1,6 @@
 ---
 name: file-upload-webshell
+aliases: ["上传马怎么绕过", "图片马还能用吗", "双重扩展名传上去", "上传点被WAF拦了"]
 description: >-
  文件上传漏洞与 WebShell 投放：MIME 绕过、双重扩展名、图片马、竞争条件、
  WAF 绕过上传、各语言 WebShell。用户提到文件上传/WebShell/图片马/shell上传 时使用。

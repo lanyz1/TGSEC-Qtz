@@ -1,5 +1,6 @@
 ---
 name: network-tunneling
+aliases: ["frp隧道怎么搭", "chisel连不上怎么回事", "内网怎么把流量穿出来", "dns隧道能出网吗"]
 description: 内网隧道与代理技术：Chisel/FRP/Ligolo-ng/NPS/SSH 反向隧道/DNS 隧道(dnscat2/iodine)/ICMP 隧道 的部署、用法与场景选型。触发关键词：隧道、代理、穿透、chisel、frp、ligolo、反向代理、内网访问、SOCKS。
 tags: [ncat, --proxy]
 ---

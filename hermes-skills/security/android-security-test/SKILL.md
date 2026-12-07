@@ -1,5 +1,6 @@
 ---
 name: android-security-test
+aliases: ["安卓手机安全测一遍", "测安卓app有没有洞", "手机端渗透从哪下手", "安卓端一堆问题怎么查"]
 description: 📱 Android安全测试 (Android Security Testing)
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: tg-bot-operations
+aliases: ["采集机不推数据了", "数据池合并脚本怎么跑", "机器人采集管道断了", "数据机器人怎么加固"]
 description: 触发 tg bot/采集机/merger/数据池. TG数据机器人运维 采集管道+交互+加固
 ---
 

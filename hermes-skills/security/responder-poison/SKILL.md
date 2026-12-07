@@ -1,5 +1,6 @@
 ---
 name: responder-poison
+aliases: ["内网抓一堆NTLM哈希", "LLMNR投毒怎么用", "中间人投毒拿凭据", "抓到哈希怎么用"]
 description: 使用 Responder 进行 LLMNR/NBT-NS/MDNS 投毒和 NTLMv2 哈希捕获。当处于 Windows 域网络中、需要被动捕获凭据或进行中间人攻击时使用。Responder…
 metadata:
   tags: "responder,llmnr,nbt-ns,mdns,ntlm,ntlmv2,poison,投毒,中间人,wpad,hash,凭据捕获"

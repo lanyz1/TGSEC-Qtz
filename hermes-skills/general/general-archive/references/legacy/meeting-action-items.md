@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/productivity/meeting-action-items/SKILL.md on 2026-10-21 -->
-
 ---
 name: meeting-action-items
+aliases: ["会议记录整理成待办", "会后把结论和负责人列出来", "纪要转成工单", "把会议要点变成任务"]
 description: "Turn meeting notes into cited decisions, owners, tickets."
 version: 0.1.0
 author: Ben Barclay (benbarclay), Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [teams-meeting-pipeline, google-workspace, notion]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/meeting-action-items`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/meeting-action-items/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/productivity/meeting-action-items/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/meeting-action-items`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/meeting-action-items/…')`，不要相对 `references/legacy/` 解析。
 
 # Meeting Action Items
 

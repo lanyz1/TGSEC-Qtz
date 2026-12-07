@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/offensive-open-redirect/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/offensive-open-redirect/SKILL.md on 2026-10-21 -->
 
 ---
 name: offensive-open-redirect
 description: "Open redirect vulnerability checklist: parameter identification, bypass techniques (URL encoding, double slashes, CRLF injection, protocol handlers), chaining with OAuth/SSRF, and impact escalation paths. Use for web app testing and bug bounty open redirect discovery."
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/offensive-open-redirect`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-open-redirect/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-open-redirect`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-open-redirect/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Open Redirect Vulnerabilities
 

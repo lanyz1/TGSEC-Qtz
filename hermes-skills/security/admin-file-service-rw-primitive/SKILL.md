@@ -1,5 +1,6 @@
 ---
 name: admin-file-service-rw-primitive
+aliases: ["文件服务basePath能改", "后台能不能任意读文件", "能不能写个马进去", "文件下载能穿到别的目录"]
 description: Use when 后台文件服务 basePath 可控：任意读写原语与天花板判定。
 version: 1.0.0
 license: MIT

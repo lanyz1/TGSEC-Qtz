@@ -1,5 +1,6 @@
 ---
 name: reset-token-disclosure-ato
+aliases: ["找回密码接口吐出token", "没登录就把别人账号接管", "重置密码能直接登进去", "密码重置接口回显密钥"]
 description: "找密接口回显 reset_token → 未授权账号接管(ATO)。"
 ---
 

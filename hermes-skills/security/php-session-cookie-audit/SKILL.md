@@ -1,5 +1,6 @@
 ---
 name: php-session-cookie-audit
+aliases: ["session固定怎么利用", "cookie没secure有啥风险", "jwt签名没校验能改吗", "记住登录那个token安全吗"]
 description: PHP Web 源码会话与 Cookie 安全审计工具。识别 session 固定、Cookie flags 不安全、JWT 验证缺陷与记住登录风险，输出分级、PoC 与修复建议（禁止省略）。
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: single-file-html-batch-editing
+aliases: ["单文件html批量改", "一个html原型改几十处", "批量替换别把页面搞崩"]
 description: >-
   测绘引擎·Use when batch-editing a single-file HTML prototype.
 owned: true

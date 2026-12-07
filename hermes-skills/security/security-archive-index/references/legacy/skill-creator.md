@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/skill-creator/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/skill-creator/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/skill-creator/SKILL.md on 2026-10-21 -->
-
 ---
 name: skill-creator
+aliases: ["怎么新建一张卡", "技能性能怎么测", "写个新技能从哪下手"]
 description: >-
  测绘引擎·Create new skills, modify and improve existing skills, and measure skill
  performance. Use when users want to create a skill from scratch, edit, or optimize an
@@ -14,11 +10,16 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/skill-creator`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/skill-creator/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/skill-creator`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/skill-creator/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/skill-creator/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/skill-creator/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/skill-creator/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/skill-creator`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/skill-creator/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/skill-creator`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/skill-creator/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/skill-creator`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/skill-creator/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/skill-creator`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/skill-creator/…')`，不要相对 `references/legacy/` 解析。
 
 # skill-creator（测绘引擎）
 

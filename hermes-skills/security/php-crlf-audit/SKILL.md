@@ -1,5 +1,6 @@
 ---
 name: php-crlf-audit
+aliases: ["参数能不能塞进响应头", "换行符注入改响应头", "CRLF分割响应能成吗", "回车换行过滤做了没", "响应头里能注cookie吗"]
 description: PHP Web 源码 CRLF/响应分割审计工具。识别用户输入进入 HTTP 响应头，分析换行/控制字符过滤与编码，输出分级、PoC 与修复建议（禁止省略）。
 ---
 

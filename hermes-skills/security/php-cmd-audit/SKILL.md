@@ -1,5 +1,6 @@
 ---
 name: php-cmd-audit
+aliases: ["命令拼接的地方怎么找", "exec里的参数能控制吗", "这套代码有没有命令注入", "用户输入进system了没"]
 description: PHP Web 源码命令注入审计工具。识别命令执行 Sink（exec/system/shell_exec 等），追踪用户输入进入命令拼接，输出可利用性分级、PoC 与修复建议（禁止省略）。
 ---
 

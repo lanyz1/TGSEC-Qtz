@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/docs-generator/SKILL.md on 2026-10-21 -->
-
 ---
 name: docs-generator
+aliases: ["打完写个报告", "把这次测试写成文档", "渗透完出份正式报告", "生成README和接口文档"]
 description: |
  Creates task-oriented technical documentation with progressive disclosure. Use when writing READMEs, API docs, architecture docs, or markdown documentation.
  Also use this skill at the END of any completed reverse engineering, penetration testing, CTF, or security analysis task to generate a formal report in the user's project directory.
  Trigger keywords: 写报告, 写文档, 出报告, writeup, 技术文档, report, documentation.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/docs-generator`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/docs-generator/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/docs-generator/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/docs-generator`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/docs-generator/…')`，不要相对 `references/legacy/` 解析。
 
 # Technical Documentation
 

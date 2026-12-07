@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/local-dev-server-ops/SKILL.md on 2026-10-21 -->
-
 ---
 name: local-dev-server-ops
+aliases: ["本地项目起服务打不开", "开发服务器怎么启动", "本地端口访问不了", "项目跑起来一片空白"]
 description: >-
   测绘引擎·Use when opening or checking a local web project/dev server.
 owned: true
@@ -9,7 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/local-dev-server-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/local-dev-server-ops/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/local-dev-server-ops/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/local-dev-server-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/local-dev-server-ops/…')`，不要相对 `references/legacy/` 解析。
 
 # local-dev-server-ops（测绘引擎）
 
@@ -28,7 +29,7 @@ Recurring task class: user says 「打开本地XX项目」/「启动XX」/「查
 ## Workflow
 
 1. **Locate the project** — don't trust names alone:
-   - `search_files(target='files')` on `C:\Users\Administrator\Desktop` AND `D:\` with likely names (中文拼音/英文/品牌名都试).
+   - `search_files(target='files')` on `C:\Users\<USER>\Desktop` AND `D:\` with likely names (中文拼音/英文/品牌名都试).
    - Desktop folder is usually the ACTIVE copy; `D:\Codex\*` is often a STALE duplicate — confirm via git log dates / file mtimes (e.g. D:\Codex\touliu 6/29 vs Desktop\touliu 7/31).
    - Folder names can mislead: `D:\Codex\tiktok` actually holds Qavlixor code. Peek inside before trusting a name.
    - Project requirement/ops docs may live in a separate folder (e.g. Desktop\出海\ for TikFlow: touliu.txt=需求, tk账号.txt, tk一些网站.txt).

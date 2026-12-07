@@ -1,5 +1,6 @@
 ---
 name: php-bypass
+aliases: ["命令执行函数被禁了", "马传上去了但跑不了命令", "传了马但执行函数被禁", "系统命令函数全禁了怎么绕", "只能读当前目录别的读不了"]
 description: "PHP 安全特性绕过：disable_functions 和 open_basedir 限制突破。当已获取 webshell 但命令执行函数被禁用或文件操作被 open_basedir 限制时使用"
 metadata:
   tags: "disable_functions,open_basedir,php,bypass,rce,webshell,LD_PRELOAD,putenv,FFI,iconv,imagick,绕过,沙箱逃逸"

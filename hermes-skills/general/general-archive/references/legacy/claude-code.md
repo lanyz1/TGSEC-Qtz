@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/autonomous-ai-agents/claude-code/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/autonomous-ai-agents/claude-code/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/autonomous-ai-agents/claude-code/SKILL.md on 2026-10-21 -->
-
 ---
 name: claude-code
+aliases: ["命令行里让它写代码", "让它自己改代码提PR", "AI自动改代码开分支", "叫它把功能写完提交"]
 description: "Delegate coding to Claude Code CLI (features, PRs)."
 version: 2.2.1
 author: Hermes Agent + Teknium
@@ -16,11 +12,16 @@ metadata:
     related_skills: [codex, hermes-agent, opencode]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/autonomous-ai-agents/claude-code`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/autonomous-ai-agents/claude-code/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/autonomous-ai-agents/claude-code`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/autonomous-ai-agents/claude-code/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/autonomous-ai-agents/claude-code/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/autonomous-ai-agents/claude-code/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/autonomous-ai-agents/claude-code/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/autonomous-ai-agents/claude-code`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/autonomous-ai-agents/claude-code/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/autonomous-ai-agents/claude-code`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/autonomous-ai-agents/claude-code/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/autonomous-ai-agents/claude-code`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/autonomous-ai-agents/claude-code/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/autonomous-ai-agents/claude-code`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/autonomous-ai-agents/claude-code/…')`，不要相对 `references/legacy/` 解析。
 
 # Claude Code — Hermes Orchestration Guide
 

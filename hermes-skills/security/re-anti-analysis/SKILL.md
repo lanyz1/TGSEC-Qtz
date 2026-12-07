@@ -1,5 +1,6 @@
 ---
 name: re-anti-analysis
+aliases: ["看着像加壳了怎么脱", "脱完壳还是花指令", "反调试一直被我踩到", "这壳是什么牌子的"]
 type: gateway
 description: >
   反分析对抗网关。编排：壳识别 → 简单壳脱壳 → 强壳脱壳 → 反混淆。

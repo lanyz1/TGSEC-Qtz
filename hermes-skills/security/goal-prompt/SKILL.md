@@ -1,10 +1,7 @@
 ---
 name: goal-prompt
-description: >-
- 测绘引擎·Drafts copy-paste-ready /goal commands for goal mode in Claude Code and Codex. Use
- when the user asks to create, write, rewrite, improve, compress, clean up, or prepare a
- goal prompt, goal condition, /goal command, goal-mode objective, or copy-ready
- long-running task objective.
+aliases: ["帮我写个长跑任务目标", "怎么让claude一直跑", "长任务的目标条件怎么写", "把这任务压成一句目标"]
+description: 测绘引擎·Drafts copy-paste-ready /goal commands for goal mode in Claude Code and Codex. Use when the user asks to create, write, rewrite, improve, compress, clean up, or prepare a goal prompt, goal condition, /goal command, goal-mode objective, or copy-ready long-running task objective. 口语：帮我把长跑任务的执行目标整理成一段可以直接粘贴进命令行工具的指令
 owned: true
 pack: survey-skill
 ---

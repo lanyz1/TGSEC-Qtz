@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/github/github-issue-to-pr/SKILL.md on 2026-10-21 -->
-
 ---
 name: github-issue-to-pr
+aliases: ["从issue直接提个pr", "issue改完怎么验证", "修完issue提pr跑CI", "接着issue做完整改动"]
 description: "Carry a GitHub issue to a verified PR with honest CI state."
 version: 0.1.0
 author: Ben Barclay (benbarclay), Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [github-issues, github-pr-workflow, systematic-debugging, test-driven-development, requesting-code-review]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/github/github-issue-to-pr`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/github/github-issue-to-pr/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/github/github-issue-to-pr/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/github/github-issue-to-pr`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/github/github-issue-to-pr/…')`，不要相对 `references/legacy/` 解析。
 
 # GitHub Issue to Pull Request
 

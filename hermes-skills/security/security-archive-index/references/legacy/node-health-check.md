@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/node-health-check/SKILL.md on 2026-10-21 -->
-
 ---
 name: node-health-check
+aliases: ["全局自检跑一遍", "开工前先检查装备", "节点健康检查修一下", "哪台节点挂了"]
 description: Use when 主人下发「全局自检/自检」或开工前核验装备——跑分层节点健康自检与就地修复。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/node-health-check`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/node-health-check/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/node-health-check/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/node-health-check`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/node-health-check/…')`，不要相对 `references/legacy/` 解析。
 
 # node-health-check — 节点健康自检与装备核验
 

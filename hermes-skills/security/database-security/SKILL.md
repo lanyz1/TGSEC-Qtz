@@ -1,5 +1,6 @@
 ---
 name: database-security
+aliases: ["数据库端口怎么打", "6379能干什么", "mongo没密码怎么办", "es未授权能读什么", "3306弱口令试一下"]
 description: >-
   测绘引擎·数据库安全测试全栈：SQL注入/NoSQL注入/数据库配置审计/权限提升/数据库横向移动/存储过程后门/2026最新数据库攻击/云数据库安全/Redis/MongoD
   B/Elasticsearch/PostgreSQL/MySQL/Oracle/MSSQL/Cassandra

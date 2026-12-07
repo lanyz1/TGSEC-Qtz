@@ -1,5 +1,6 @@
 ---
 name: pic-shellcode-agent
+aliases: ["位置无关的马怎么写", "shellcode免杀怎么搞", "间接syscall绕edr", "sleepmask睡眠混淆"]
 description: Use when 做 PIC shellcode C2/免杀：位置无关约束、FNV-1a 解析、间接 syscall、sleep mask、栈伪造(Draugr)、Crystal Palace。
 ---
 

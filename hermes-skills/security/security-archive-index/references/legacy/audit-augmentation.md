@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/audit-augmentation/SKILL.md on 2026-10-21 -->
-
 ---
 name: audit-augmentation
+aliases: ["SARIF结果怎么并进去", "静态扫描结果导进图", "把扫描结果挂到代码图上"]
 description: >-
  测绘引擎·Augments Trailmark code graphs with external audit findings from SARIF static
  analysis results, weAudit annotation files, and version-gated Trailmark 0.4.x
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/audit-augmentation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/audit-augmentation/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/audit-augmentation/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/audit-augmentation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/audit-augmentation/…')`，不要相对 `references/legacy/` 解析。
 
 # audit-augmentation（测绘引擎）
 

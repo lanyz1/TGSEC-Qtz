@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/electron-app-source-recon/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/electron-app-source-recon/SKILL.md on 2026-10-21 -->
 
 ---
 name: electron-app-source-recon
 description: Electron 应用源码深挖与复刻。触发 Electron 源码分析、复刻国产软件、全量源码走读。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/electron-app-source-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/electron-app-source-recon/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/electron-app-source-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/electron-app-source-recon/…')`，不要相对 `references/legacy/` 解析。
 
 # Electron 应用源码深挖/复刻(脚本化全量走读)
 

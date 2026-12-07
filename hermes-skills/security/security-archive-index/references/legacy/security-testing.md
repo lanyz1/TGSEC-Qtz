@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/security-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: security-testing
 description: 🔧 PLC与RTU安全测试 (PLC & RTU Security Testing)
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/security-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/security-testing/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/security-testing/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/security-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/security-testing/…')`，不要相对 `references/legacy/` 解析。
 
 # 🔧 PLC与RTU安全测试 (PLC & RTU Security Testing)
 # 🔧 PLC与RTU安全测试 (PLC & RTU Security Testing)

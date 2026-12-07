@@ -1,5 +1,6 @@
 ---
 name: re-ios
+aliases: ["ipa包怎么分析", "越狱机连不上", "苹果ipa包怎么拆", "越狱手机上跑应用", "把应用头文件导出来"]
 description: >
   iOS 应用分析：Mach-O、class-dump、越狱环境。
   触发词：ios逆向、ipa、class-dump、越狱

@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/multi-layer-network/SKILL.md on 2026-10-21 -->
-
 ---
 name: multi-layer-network
+aliases: ["从dmz进内网怎么搭隧道", "多层防火墙怎么穿过去", "跳板机上架个socks", "内网跨网段怎么打进去"]
 description: "多层网络渗透与隧道搭建。当需要从 DMZ 跳转到内网、跨网段渗透、或目标在多层防火墙/网络分区后面时使用。覆盖代理搭建(frp/chisel/SSH)、多跳隧道链、端口转发、SOCKS 代理。从边界突破到域控的完整多层攻击路径"
 metadata:
   tags: "pivot,proxy,tunnel,multi-layer,lateral,隧道,代理,端口转发,frp,chisel,ssh,socks,内网穿透,跳板,DMZ"
   category: "lateral"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/multi-layer-network`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/multi-layer-network/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/multi-layer-network/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/multi-layer-network`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/multi-layer-network/…')`，不要相对 `references/legacy/` 解析。
 
 # 多层网络渗透方法论
 

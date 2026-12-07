@@ -1,5 +1,6 @@
 ---
 name: windows-tool-packaging-distribution
+aliases: ["python脚本打包成exe", "工具怎么发给客户直接跑", "打包成单个文件不报毒", "客户机器没环境怎么运行"]
 description: >-
   测绘引擎·Package Python tools as Windows exe for customers.
 owned: true

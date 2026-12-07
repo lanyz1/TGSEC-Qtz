@@ -1,5 +1,6 @@
 ---
 name: ios-harvest-chain-recon
+aliases: ["这台机器真能收苹果吗", "苹果收割链后台长啥样", "挂着苹果RCE的站能打通吗", "这种收割平台是不是假的"]
 description: >-
   测绘引擎·iOS收割链侦查与真伪甄别。Use when 分析服务器上的iOS RCE/收割平台能否真实收割。
 ---

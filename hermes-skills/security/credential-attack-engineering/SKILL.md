@@ -1,5 +1,6 @@
 ---
 name: credential-attack-engineering
+aliases: ["散落凭据怎么验证", "试密码别把号锁死", "低副作用探活凭据"]
 description: "Use when 凭据验证/密码喷洒：散落凭据最小副作用探针。"
 version: 1.0.0
 tags: [pentest, credentials, brute-force, spray, paramiko, hydra, rate-limit]

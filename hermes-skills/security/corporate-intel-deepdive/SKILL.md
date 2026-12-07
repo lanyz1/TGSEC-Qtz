@@ -1,5 +1,6 @@
 ---
 name: corporate-intel-deepdive
+aliases: ["查这家公司底细", "工商登记信息在哪查", "这公司股东都有谁", "招股书里能翻到啥"]
 description: "Company/deal/industry research beyond news: filings, registries, newsrooms."
 version: 0.1.0
 author: Hermes Agent

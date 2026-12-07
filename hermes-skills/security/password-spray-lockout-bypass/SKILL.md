@@ -1,5 +1,6 @@
 ---
 name: password-spray-lockout-bypass
+aliases: ["喷密码喷到锁号了", "密码喷洒怎么绕锁定", "撞几次就锁号怎么办", "换个用户名接着喷"]
 description: "Use when a login locks out during password spraying."
 version: 0.1.0
 author: Hermes Agent

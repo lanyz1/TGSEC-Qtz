@@ -1,21 +1,22 @@
-<!-- archived from /root/.hermes/skills/security/nginx-proxy-manager-tactics/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/nginx-proxy-manager-tactics/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/nginx-proxy-manager-tactics/SKILL.md on 2026-10-21 -->
-
 ---
 name: nginx-proxy-manager-tactics
+aliases: ["81端口那个反代面板", "反代管理后台默认密码", "面板登进去能改转发吗", "NPM后台进得去吗"]
 description: Use when 目标为 Nginx Proxy Manager(:81/openresty)——NPM 渗透速查。
 version: 1.0
 author: yingying
 license: MIT
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/nginx-proxy-manager-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nginx-proxy-manager-tactics/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/nginx-proxy-manager-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nginx-proxy-manager-tactics/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/nginx-proxy-manager-tactics/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/nginx-proxy-manager-tactics/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/nginx-proxy-manager-tactics/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/nginx-proxy-manager-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/nginx-proxy-manager-tactics/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/nginx-proxy-manager-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/nginx-proxy-manager-tactics/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/nginx-proxy-manager-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nginx-proxy-manager-tactics/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/nginx-proxy-manager-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/nginx-proxy-manager-tactics/…')`，不要相对 `references/legacy/` 解析。
 
 # Nginx Proxy Manager (NPM) 渗透速查
 

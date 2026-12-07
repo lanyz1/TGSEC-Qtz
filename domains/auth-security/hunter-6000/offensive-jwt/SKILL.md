@@ -1,3 +1,8 @@
+---
+name: offensive-jwt
+description: "JSON Web Tokens (JWT) Security"
+---
+
 # SKILL: JSON Web Tokens (JWT) Security
 
 ## Metadata

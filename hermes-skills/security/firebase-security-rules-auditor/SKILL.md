@@ -1,5 +1,6 @@
 ---
 name: firebase-security-rules-auditor
+aliases: ["安全规则能绕过吗", "规则里能不能提权", "读写规则不一致咋测", "匿名就能读全表吗"]
 description: >-
  测绘引擎·Audits Firebase (Firestore, Cloud Storage) security rules for vulnerabilities,
  privilege escalation, role bypasses, create vs update inconsistencies, resource

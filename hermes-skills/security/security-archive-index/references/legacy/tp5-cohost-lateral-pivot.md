@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/tp5-cohost-lateral-pivot/SKILL.md on 2026-10-21 -->
-
 ---
 name: tp5-cohost-lateral-pivot
+aliases: ["宝塔同服其他站怎么接管", "共享主机从这站跳到那站", "tp5上传拿shell后横向"]
 description: >-
   ThinkPHP 5.x 共享主机横向穿透: 弱口令+零过滤上传→webshell→无open_basedir横向读全盘→同服C2/其他站全链接管。
   触发: ThinkPHP 5.x, 菠菜站, 共享主机, 横向穿透, 同服多站, open_basedir, disable_functions, 宝塔面板。
@@ -13,7 +12,9 @@ metadata:
   cvss_equivalent: "9.8"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/tp5-cohost-lateral-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tp5-cohost-lateral-pivot/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/tp5-cohost-lateral-pivot/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tp5-cohost-lateral-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tp5-cohost-lateral-pivot/…')`，不要相对 `references/legacy/` 解析。
 
 # ThinkPHP 5.x 共享主机横向穿透 (tp5-cohost-lateral-pivot)
 

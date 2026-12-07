@@ -1,5 +1,6 @@
 ---
 name: jwt-oauth-token-attacks
+aliases: ["oauth绑定能换账号吗", "三方登录绑到我自己号", "claim里角色能改吗", "签名算法能不能换"]
 description: >-
   JWT and OAuth token attack playbook. Use when validating token trust, signing algorithms, key handling, claim abuse, bearer flows, and OAuth account-binding weaknesses.
 ---

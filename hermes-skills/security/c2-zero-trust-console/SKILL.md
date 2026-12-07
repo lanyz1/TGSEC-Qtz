@@ -1,5 +1,6 @@
 ---
 name: c2-zero-trust-console
+aliases: ["端口敲不开怎么办", "控制台敲门敲不进去", "nftables全DROP怎么进", "SPAKE2认证怎么过"]
 description: >-
   打授权目标上的 C2 零信任控制台：nftables 黑洞、两步 API 敲门、CF 仅回源、
   时间窗 HMAC / SPAKE2、Vue Console / PTY 8889 / WebRTC H.264、内存沙箱。

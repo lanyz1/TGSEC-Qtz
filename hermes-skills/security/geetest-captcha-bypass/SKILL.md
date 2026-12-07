@@ -1,5 +1,6 @@
 ---
 name: geetest-captcha-bypass
+aliases: ["极验滑块怎么过", "登录卡极验怎么办", "v4的id能自己签吗", "极验v3离线能算吗"]
 description: "Use when GeeTest 极验 captcha gates a login or API. v3 offline md5, v4 captcha_id self-ticket, headed slider."
 version: 1.0.0
 license: MIT

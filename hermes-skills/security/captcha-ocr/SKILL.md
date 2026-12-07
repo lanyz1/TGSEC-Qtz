@@ -1,5 +1,6 @@
 ---
 name: captcha-ocr
+aliases: ["ddddocr识别图片码", "登录验证码识别过", "图形码ocr怎么接", "滑块点选不归这个管"]
 description: >-
  授权目标上的图形验证码 OCR（ddddocr）与旁路分流。用户提到验证码、captcha、
  ddddocr、登录码、OCR 过验证码时使用。滑块/点选/GeeTest 走 captcha_auto.py，

@@ -1,7 +1,11 @@
 ---
 name: active-directory-acl-abuse
+aliases: ["域内写权限能提权吗", "有改别人密码的权限", "域控上给了写权限"]
 description: >-
   Active Directory ACL abuse playbook. Use when exploiting misconfigured AD permissions including GenericAll, WriteDACL, DCSync rights, shadow credentials, LAPS reading, GPO abuse, and BloodHound-guided attack paths.
+  中文说法：AD ACL 滥用、写权限、滥用写权限提权、域内 ACL 提权、GenericAll、
+  WriteDACL、ForceChangePassword、GenericWrite、影子凭据、DCSync 权限。
+tags: [ACL, 写权限, 域内提权]
 ---
 
 # SKILL: AD ACL Abuse — Expert Attack Playbook

@@ -1,5 +1,6 @@
 ---
 name: skill-library-digest
+aliases: ["把装了的技能都过一遍", "库里都有啥技能", "想系统学一遍技能库"]
 description: >-
   测绘引擎·Use when user asks to learn all installed skills.
 owned: true

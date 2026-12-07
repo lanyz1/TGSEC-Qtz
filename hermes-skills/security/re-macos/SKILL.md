@@ -1,5 +1,6 @@
 ---
 name: re-macos
+aliases: ["苹果app怎么逆向", "entitlements怎么看", "签名公证怎么绕过", "钥匙串里的密码怎么读", "TCC弹窗怎么绕过去"]
 type: atomic
 description: >
   macOS 原生应用逆向：App Bundle/签名公证、entitlements、沙箱与 TCC、钥匙串与 Secure Enclave。

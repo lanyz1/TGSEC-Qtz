@@ -1,5 +1,6 @@
 ---
 name: nine-stage-auto-router
+aliases: ["不知道用哪个技能", "这活该打哪张卡", "帮我分流一下工具链", "关键词能匹配到哪个打法"]
 description: "授权渗透意图分流路由器：按用户关键词快速定位本库最匹配的 Skill/Playbook，覆盖 API/注入/认证/业务/云/移动/逆向/Telegram/Web3 全链。触发：不知道用哪个技能、打哪个卡、工具链分流、intent dispatch。"
 ---
 # 授权渗透意图分流路由器

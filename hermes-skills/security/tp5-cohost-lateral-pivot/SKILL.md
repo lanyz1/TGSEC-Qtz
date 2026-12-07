@@ -1,5 +1,6 @@
 ---
 name: tp5-cohost-lateral-pivot
+aliases: ["宝塔同服其他站怎么接管", "共享主机从这站跳到那站", "tp5上传拿shell后横向"]
 description: >-
   ThinkPHP 5.x 共享主机横向穿透: 弱口令+零过滤上传→webshell→无open_basedir横向读全盘→同服C2/其他站全链接管。
   触发: ThinkPHP 5.x, 菠菜站, 共享主机, 横向穿透, 同服多站, open_basedir, disable_functions, 宝塔面板。

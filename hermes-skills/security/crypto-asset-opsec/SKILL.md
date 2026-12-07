@@ -1,5 +1,6 @@
 ---
 name: crypto-asset-opsec
+aliases: ["USDT被冻结怎么办", "混币器现在还能用吗", "冷钱包怎么放才安全", "链上痕迹怎么抹掉"]
 description: "混币/抗冻结/抗追踪/隐私币/冷钱包/链上追踪。触发: 混币, 消除痕迹, USDT冻结, XMR, Tether。"
 ---
 

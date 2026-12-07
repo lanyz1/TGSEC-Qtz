@@ -1,5 +1,6 @@
 ---
 name: re-python
+aliases: ["pyc能给反编译吗", "python写的东西怎么拆", "pyinstaller打的包怎么解", "exe是py打包的怎么拆", "pyc反编译出来乱码"]
 type: atomic
 description: >
   Python 打包/混淆样本分析：PyInstaller/PyArmor/Nuitka/Cython 解包、pyc 版本识别与反编译。

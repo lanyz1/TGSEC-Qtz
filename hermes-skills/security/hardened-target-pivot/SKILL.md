@@ -1,5 +1,6 @@
 ---
 name: hardened-target-pivot
+aliases: ["从官网找兄弟域打最弱的", "前端接口摸清再打后台", "主站打不动换旁站"]
 description: "从前端打后端:榨前端映射+挖兄弟域打最弱站。"
 ---
 

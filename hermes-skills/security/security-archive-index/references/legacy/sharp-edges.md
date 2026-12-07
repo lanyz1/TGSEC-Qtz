@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/sharp-edges/SKILL.md on 2026-10-21 -->
-
 ---
 name: sharp-edges
+aliases: ["这个接口设计有坑", "默认配置不安全", "API容易用错的地方", "加密库接口太反人类"]
 description: >-
  测绘引擎·Identifies error-prone APIs, dangerous configurations, and footgun designs that
  enable security mistakes. Use when reviewing API designs, configuration schemas,
@@ -12,7 +11,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/sharp-edges`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sharp-edges/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/sharp-edges/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/sharp-edges`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/sharp-edges/…')`，不要相对 `references/legacy/` 解析。
 
 # sharp-edges（测绘引擎）
 

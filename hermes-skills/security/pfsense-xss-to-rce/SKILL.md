@@ -1,5 +1,6 @@
 ---
 name: pfsense-xss-to-rce
+aliases: ["pfsense后台弹个xss", "xss打到命令执行", "防火墙后台存XSS", "从pfsense后台拿root"]
 description: "Use when pfSense found. Stored XSS to RCE chain."
 ---
 # CVE-2024-46538 pfSense Stored XSS → RCE

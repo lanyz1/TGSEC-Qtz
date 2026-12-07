@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/kafka-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: kafka-attack
+aliases: ["9092消息队列没密码", "消息队列里能翻到啥", "broker不用密码直接进", "connect暴露了能打吗", "schema注册中心暴露了"]
 description: Apache Kafka 未授权访问与利用。当发现目标开放 9092 端口、Kafka Broker 无认证、Schema Registry 或 Kafka Connect 暴露、或需要从 Kafka…
 metadata:
   tags: "kafka,9092,zookeeper,2181,topic,consumer-group,schema-registry,kafka-connect,broker,acl,消息队列"
   category: "exploit"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/kafka-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/kafka-attack/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/kafka-attack/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/kafka-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/kafka-attack/…')`，不要相对 `references/legacy/` 解析。
 
 # Apache Kafka 未授权访问与利用
 

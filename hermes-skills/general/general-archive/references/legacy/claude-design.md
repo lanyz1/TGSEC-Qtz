@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/creative/claude-design/SKILL.md on 2026-10-21 -->
-
 ---
 name: claude-design
+aliases: ["帮我做个落地页原型", "一张HTML出设计稿", "让它出个deck页面", "一次性页面直接生成"]
 description: Design one-off HTML artifacts (landing, deck, prototype).
 version: 1.1.0
 author: BadTechBandit
@@ -13,7 +12,9 @@ metadata:
     related_skills: [design-md, popular-web-designs, excalidraw, architecture-diagram]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/claude-design`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/claude-design/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/creative/claude-design/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/claude-design`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/claude-design/…')`，不要相对 `references/legacy/` 解析。
 
 # Claude Design for CLI/API Agents
 

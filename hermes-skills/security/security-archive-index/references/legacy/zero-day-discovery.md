@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/zero-day-discovery/SKILL.md on 2026-10-21 -->
-
 ---
 name: zero-day-discovery
+aliases: ["没公开洞只能自己挖", "补丁差分能挖出洞吗", "自己挖0day从哪下手", "nday怎么武器化"]
 description: >-
   0day自主发现引擎:变体分析/补丁间隙/差分/Fuzzing/污点推理/N-day武器化/猎人思维。Use when public vulns not found and need to discover 0day or weaponize N-day.
 metadata:
   tags: [渗透测试, penetration-testing, 红队]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/zero-day-discovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/zero-day-discovery/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/zero-day-discovery/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/zero-day-discovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/zero-day-discovery/…')`，不要相对 `references/legacy/` 解析。
 
 ## 0day 自主发现引擎（全网搜不到漏洞时自己挖）
 

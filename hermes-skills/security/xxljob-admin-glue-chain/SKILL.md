@@ -1,5 +1,6 @@
 ---
 name: xxljob-admin-glue-chain
+aliases: ["xxljob默认密码能进吗", "调度中心9997能进吗", "GLUE任务下发命令", "xxljob后台能执行shell吗"]
 description: >-
   XXL-JOB 调度中心组合链：默认 admin/123456、/xxl-job-admin/、:9997、
   jobgroup/pageList、GLUE_SHELL、GLUE_PYTHON、jobinfo/add、jobinfo/trigger、

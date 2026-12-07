@@ -1,10 +1,12 @@
 ---
 name: modern-python
+aliases: ["python项目用啥包管理", "别再用pip和black了", "新python项目怎么搭", "从poetry迁到uv"]
 description: >-
  测绘引擎·Configures Python projects with modern tooling (uv, ruff, ty). Use when creating
  projects, writing standalone scripts, or migrating from pip/Poetry/mypy/black.
 owned: true
 pack: survey-skill
+tags: [projects]
 ---
 
 # modern-python（测绘引擎）

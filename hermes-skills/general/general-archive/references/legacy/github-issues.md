@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/github/github-issues/SKILL.md on 2026-10-21 -->
-
 ---
 name: github-issues
+aliases: ["批量打标签分派issue", "新建issue怎么弄", "issue太多怎么分类", "把issue派给人"]
 description: "Create, triage, label, assign GitHub issues via gh or REST."
 version: 1.1.0
 author: Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [github-auth, github-pr-workflow]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/github/github-issues`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/github/github-issues/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/github/github-issues/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/github/github-issues`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/github/github-issues/…')`，不要相对 `references/legacy/` 解析。
 
 # GitHub Issues Management
 

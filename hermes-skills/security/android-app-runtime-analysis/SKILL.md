@@ -1,5 +1,6 @@
 ---
 name: android-app-runtime-analysis
+aliases: ["模拟器里跑APK", "ADBKeyboard自动输入", "frida远程连手机", "App跑起来怎么hook"]
 description: "Android App 运行时分析:模拟器驱动+ADBKeyboard+frida -H。"
 ---
 

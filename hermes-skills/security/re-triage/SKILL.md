@@ -1,5 +1,6 @@
 ---
 name: re-triage
+aliases: ["先看看这文件到底是啥", "算个sha256对一下", "strings里有没有线索", "这文件是哪个架构的"]
 description: >
   文件初步勘察：file/哈希(sha256/md5)/熵/strings/架构识别。
   触发词：先看看这文件、triage、初勘、这是什么文件、hash

@@ -1,5 +1,6 @@
 ---
 name: api-error-oracle-mapping
+aliases: ["报错信息能摸出接口", "改参数看报错猜字段", "黑盒接口靠回显试探", "400报错把参数结构吐出来"]
 description: "Use when mapping a blackbox API by its error responses."
 version: 1.0.0
 tags: [api, oracle, recon, blackbox, laravel, thinkphp, sanctum, csrf, enumeration]

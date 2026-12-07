@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/stealth-browser-launch/SKILL.md on 2026-10-21 -->
-
 ---
 name: stealth-browser-launch
+aliases: ["起个不暴露的浏览器", "指纹被识别了怎么办", "爬虫老被拦换个浏览器", "怎么改浏览器指纹", "无头浏览器被检测到"]
 description: Launch stealth Chromium with C++ fingerprint patches for anti-bot bypass.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -17,7 +16,9 @@ related_skills:
   - proxy-geoip-automation
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/stealth-browser-launch`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/stealth-browser-launch/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/stealth-browser-launch/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/stealth-browser-launch`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/stealth-browser-launch/…')`，不要相对 `references/legacy/` 解析。
 
 # Stealth Browser Launch
 
@@ -190,7 +191,7 @@ cp /path/to/windows/fonts/SegoeUI*.ttf ~/.local/share/fonts/windows/
 fc-cache -f
 
 # Then launch with:
-browser = launch(args=["--fingerprint-fonts-dir=/home/user/.local/share/fonts/windows"])
+browser = launch(args=["--fingerprint-fonts-dir=<WORKDIR>/.local/share/fonts/windows"])
 ```
 
 ## Fingerprint Flag Reference

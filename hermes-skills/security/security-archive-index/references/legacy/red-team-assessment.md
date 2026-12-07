@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/red-team-assessment/SKILL.md on 2026-10-21 -->
-
 ---
 name: red-team-assessment
+aliases: ["整个项目从哪下手", "外网打点全流程", "渗透项目怎么排期", "红队评估先干啥"]
 description: "红队评估全流程方法论。当开始一个完整的渗透测试项目/红队评估、需要从侦察到报告的完整流程编排时使用。适用于外网打点、安全评估项目、定期渗透测试。本技能负责任务调度——具体漏洞利用调用专项 skills，不要在本技能内做深度漏洞测试"
 metadata:
   tags: "red-team,assessment,渗透测试,安全评估,全流程,外网打点,automation,pentest"
   category: "general"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/red-team-assessment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/red-team-assessment/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/red-team-assessment/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/red-team-assessment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/red-team-assessment/…')`，不要相对 `references/legacy/` 解析。
 
 # 红队评估全流程方法论
 

@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/account-enumeration-oracles/SKILL.md on 2026-10-21 -->
-
 ---
 name: account-enumeration-oracles
+aliases: ["怎么判断账号存不存在", "先枚举用户名再撞", "登录报错不一样能枚举吗", "账号存在性怎么测"]
 description: "打认证面时先找账号存在性 oracle 枚举真名，再定向撞弱口令。"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/account-enumeration-oracles`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/account-enumeration-oracles/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/account-enumeration-oracles/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/account-enumeration-oracles`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/account-enumeration-oracles/…')`，不要相对 `references/legacy/` 解析。
 
 # account-enumeration-oracles
 

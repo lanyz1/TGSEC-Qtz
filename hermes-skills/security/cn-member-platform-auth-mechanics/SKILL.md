@@ -1,5 +1,6 @@
 ---
 name: cn-member-platform-auth-mechanics
+aliases: ["会员平台登录怎么绕", "token能不能伪造", "认证那块怎么打", "登录态能不能复用"]
 description: "Use when attacking CN member-platform auth/data planes."
 version: 0.1.0
 tags: [auth, captcha, account-enumeration, lockout, member-platform, cn]
@@ -233,7 +234,7 @@ window.highDefenseApi = "https://154.38.99.90:8088";</script>
 配套两条同轮实测的假阳性判据：
 
 - **管理面：200 + 与首页同 MD5 = SPA fallback，不是后台**。9 个路径（`/admin` `/admin/login` `/manage` `/system/login` `/houtai` `/guanli` `/backend` `/console`）× 3 域全 200，但 MD5 全部等于首页 `4d14a6ac51e1` ⇒ 管理端 false；`.php` 路径真 404 才算差异信号。
-- **`?uid=` 类接口先验「响应是否有差异」再喊 IDOR**：`u.zmengzhu.com/home/user/info?uid=<任意>` 回 200 且字段齐全，但 91 次不同 uid 的响应去重后 `distinct uid=1 / phone=1 / nickname=1` ⇒ 忽略参数、恒回登录者本人。**IDOR 的判据是「不同 id 拿到不同数据」，不是「200 且字段多」**。
+- **`?uid=` 类接口先验「响应是否有差异」再喊 IDOR**：`u.zmengzhu.com<WORKDIR>/info?uid=<任意>` 回 200 且字段齐全，但 91 次不同 uid 的响应去重后 `distinct uid=1 / phone=1 / nickname=1` ⇒ 忽略参数、恒回登录者本人。**IDOR 的判据是「不同 id 拿到不同数据」，不是「200 且字段多」**。
 
 明细：`references/xx6-relieves-round4-base-rotation.md`。
 

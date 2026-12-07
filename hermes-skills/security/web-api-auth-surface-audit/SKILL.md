@@ -1,5 +1,6 @@
 ---
 name: web-api-auth-surface-audit
+aliases: ["接口越权能不能批量跑", "拿到id能查别人订单吗", "后台接口鉴权有没有漏", "这接口换个人token还能用吗"]
 description: "Use when auditing web/API auth surfaces, mass-extracting gated records, or resolving platform identifiers into identities."
 version: 1.3.0
 tags: [pentest, api, auth, unauthenticated, idor, bruteforce, captcha, enumeration, oracle, im]

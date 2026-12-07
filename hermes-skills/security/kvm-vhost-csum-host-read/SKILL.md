@@ -1,5 +1,6 @@
 ---
 name: kvm-vhost-csum-host-read
+aliases: ["拿到guestroot后怎么打宿主", "vhost那个越界读怎么用", "网卡校验和能泄露宿主内存", "这个洞怎么调参数"]
 description: >-
   Use when 已拿 KVM/QEMU 虚机 guest root，要打宿主内核：vhost-net CHECKSUM_PARTIAL 的 IHL 改写
   (0x45→0x4f) 让宿主在 60B 头后写入 12B 越界，泄露 32B 宿主内存（CVE-2026-99999 / PwnEscape）。

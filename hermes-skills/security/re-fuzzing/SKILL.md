@@ -1,5 +1,6 @@
 ---
 name: re-fuzzing
+aliases: ["跑afl怎么起", "想用fuzz挖洞", "语料怎么准备", "覆盖率上不去"]
 description: >
   覆盖率引导模糊测试：AFL++/libFuzzer/honggfuzz、插桩与语料初始化、
   afl-fuzz 运行参数、覆盖率(afl-cov)、字典/结构化输入。

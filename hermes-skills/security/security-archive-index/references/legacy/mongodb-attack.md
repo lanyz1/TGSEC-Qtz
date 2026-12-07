@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/mongodb-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: mongodb-attack
+aliases: ["27017没密码能进", "mongo库直接连上去了", "登录框试试nosql注入", "mongo没开认证"]
 description: MongoDB 未授权访问与 NoSQL 注入利用。当发现目标开放 27017 端口、MongoDB 服务无认证、Web 应用使用 MongoDB 后端存在 NoSQL 注入、或需要从 MongoDB…
 metadata:
   tags: "mongodb,mongo,27017,nosql,nosql-injection,$ne,$regex,$where,mapreduce,gridfs,未授权,mongodump"
   category: "exploit"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/mongodb-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/mongodb-attack/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/mongodb-attack/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/mongodb-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/mongodb-attack/…')`，不要相对 `references/legacy/` 解析。
 
 # MongoDB 未授权访问与 NoSQL 注入利用
 

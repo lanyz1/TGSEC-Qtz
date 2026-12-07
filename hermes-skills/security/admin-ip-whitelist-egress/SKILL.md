@@ -1,5 +1,6 @@
 ---
 name: admin-ip-whitelist-egress
+aliases: ["报错10014是啥意思", "429限流打不动了", "IP白名单锁死了", "出口IP被拉黑了"]
 description: "Use when admin IP whitelist/lockout (10014/429/430)."
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: cdn-geo-block-subdomain-pivot
+aliases: ["国内站直接567封我IP", "同IP换个域名就通了", "主站403换子站试试", "被地域封了换个子域名", "567403s"]
 description: "Use when a CN site 567/403s your IP; pivot hosts."
 version: 1.0.0
 tags: [recon, cdn, geoblock, china, api]

@@ -1,5 +1,6 @@
 ---
 name: java-file-audit
+aliases: ["上传点传上去落哪", "文件读取能不能穿目录", "zip解压会不会穿出去", "写文件能不能落马"]
 description: |
   Java 源码文件操作类漏洞审计。当在 Java 白盒审计中需要检测文件相关漏洞时触发。
   覆盖 5 类文件风险: 任意文件上传(MultipartFile/Servlet Part/类型绕过)、任意文件读取(NIO/IO流/路径穿越)、

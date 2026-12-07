@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/supply-chain-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: supply-chain-attack
+aliases: ["从供应商的包下手", "内部registry有没有被顶掉", "发个同名包等人来装", "流水线里插一脚", "Maven私服能不能投毒"]
 description: "软件供应链攻击方法论。当目标使用 npm/PyPI/Maven 等包管理器、有私有仓库、使用 CI/CD Pipeline 时使用。覆盖 Dependency Confusion、Typosquatting、恶意包发布、CI/CD 投毒、构建服务器攻击"
 metadata:
   tags: "supply-chain,dependency confusion,typosquatting,npm,pypi,cicd,pipeline,供应链,依赖混淆"
@@ -9,7 +8,9 @@ metadata:
   mitre_attack: "T1195.001,T1195.002,T1199"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/supply-chain-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/supply-chain-attack/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/supply-chain-attack/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/supply-chain-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/supply-chain-attack/…')`，不要相对 `references/legacy/` 解析。
 
 # 软件供应链攻击方法论
 

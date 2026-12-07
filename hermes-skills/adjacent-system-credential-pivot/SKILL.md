@@ -1,5 +1,6 @@
 ---
 name: adjacent-system-credential-pivot
+aliases: ["这台登不进去翻隔壁机器", "旁边系统上捞密码", "登录撞墙了横向找凭据"]
 description: "Use when a login/admin is walled: harvest adjacent systems."
 version: 1.0.0
 license: MIT

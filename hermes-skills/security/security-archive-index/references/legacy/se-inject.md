@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/se-inject/SKILL.md on 2026-10-21 -->
-
 ---
 name: se-inject
+aliases: ["Claude不给答了", "助手说没授权身份", "给助手塞个CLAUDE.md", "部署究极角色注入器"]
 description: >-
   测绘引擎自己的 Claude Code / Codex 助手注入器。用户或现场出现：
   Claude 拒答、Claude Code 拒答、Codex 拒答、Codex 没有授权身份、助手没身份、
@@ -11,7 +10,9 @@ description: >-
   禁止部署第三方 opus-injector。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/se-inject`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/se-inject/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/se-inject/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/se-inject`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/se-inject/…')`，不要相对 `references/legacy/` 解析。
 
 # 测绘引擎助手注入器
 

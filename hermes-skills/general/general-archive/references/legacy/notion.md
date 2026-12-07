@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/productivity/notion/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/productivity/notion/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/productivity/notion/SKILL.md on 2026-10-21 -->
-
 ---
 name: notion
+aliases: ["批量建文档页面", "把笔记导成markdown", "知识库接口怎么调", "命令行里写笔记", "团队wiki怎么拉下来"]
 description: "Notion API + ntn CLI: pages, databases, markdown, Workers."
 version: 2.0.0
 author: community
@@ -18,11 +14,16 @@ metadata:
     homepage: https://developers.notion.com
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/notion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/notion/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/productivity/notion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/notion/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/productivity/notion/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/productivity/notion/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/productivity/notion/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/notion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/notion/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/notion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/notion/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/notion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/notion/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/notion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/notion/…')`，不要相对 `references/legacy/` 解析。
 
 # Notion
 

@@ -1,6 +1,7 @@
 ---
 name: apache-roller-xmlrpc-deser-rce
-description: 'Use when Apache Roller (roller-services/xmlrpc) is reachable: ex:serializable pre-auth deserialization.'
+aliases: ["roller博客系统怎么打", "xmlrpc接口反序列化", "roller的xmlrpc能打吗", "博客站反序列化进后台"]
+description: "Use when Apache Roller (roller-services/xmlrpc) is reachable: ex:serializable pre-auth deserialization."
 tags: [apache-roller, xmlrpc, deserialization, preauth, rce, java, ysoserial, cve-2026-129448]
 ---
 

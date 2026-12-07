@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/mlops/weights-and-biases/SKILL.md on 2026-10-21 -->
-
 ---
 name: weights-and-biases
+aliases: ["实验记录往哪传", "跑sweep参数怎么配", "模型版本怎么登记", "训练曲线在哪看"]
 description: "W&B: log ML experiments, sweeps, model registry, dashboards."
 version: 1.0.1
 author: Orchestra Research
@@ -14,7 +13,9 @@ metadata:
 
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/mlops/weights-and-biases`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/mlops/weights-and-biases/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/mlops/weights-and-biases/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/mlops/weights-and-biases`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/mlops/weights-and-biases/…')`，不要相对 `references/legacy/` 解析。
 
 # Weights & Biases: ML Experiment Tracking & MLOps
 

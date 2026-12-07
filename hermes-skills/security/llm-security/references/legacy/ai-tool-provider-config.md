@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/ai-tool-provider-config/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/ai-tool-provider-config/SKILL.md on 2026-10-21 -->
 
 ---
 name: ai-tool-provider-config
@@ -9,7 +9,7 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ai-tool-provider-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-tool-provider-config/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ai-tool-provider-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ai-tool-provider-config/…')`，不要相对 `references/legacy/` 解析。
 
 # ai-tool-provider-config（测绘引擎）
 
@@ -55,7 +55,7 @@ UPDATE providers SET is_current = 1 WHERE id = '<provider_id>';
 ### 新增 Provider（Python）
 ```python
 import sqlite3, json, time
-conn = sqlite3.connect(r'C:\Users\Administrator\.cc-switch\cc-switch.db')
+conn = sqlite3.connect(r'C:\Users\<USER>\.cc-switch\cc-switch.db')
 cursor = conn.cursor()
 provider_id = f"provider-{int(time.time()*1000)}"
 settings = {"auth": {"OPENAI_API_KEY": "sk-..."}, "config": "model = \"gpt-5.5\"\n[model_providers.custom]\nname = \"Provider\"\nbase_url = \"https://api.example.com/v1\"\nwire_api = \"responses\"\nrequires_openai_auth = true\n"}

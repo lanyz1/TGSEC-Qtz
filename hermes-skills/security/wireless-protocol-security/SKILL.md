@@ -1,5 +1,6 @@
 ---
 name: wireless-protocol-security
+aliases: ["蓝牙锁能不能开", "zigbee网关怎么打", "ble设备怎么读写", "智能家居协议怎么测"]
 description: 📶 BLE/Zigbee/Z-Wave无线安全测试 (Wireless Protocol Security Testing)
 ---
 

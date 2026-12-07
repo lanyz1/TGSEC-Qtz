@@ -26,7 +26,7 @@ scripts/wl-add.sh ignore cucm-uds paskolos             # suppress box-specific n
 (surfaced at SessionStart by engagement-init) reads `0 0` until a genuinely NEW token appears - no nag.
 `wordlist-suggest.py` mines `targets/*/` (paths/walkthrough/state/log) for path+param tokens NOT
 already listed, and is **leak-safe**: it drops anything that is an IP, a scope host/domain, the
-engagement name, a flag, or a filesystem path (etc/home/root/...). It only SUGGESTS - you curate
+engagement name, a flag, or a filesystem path (etc<WORKDIR>/...). It only SUGGESTS - you curate
 (so client-specific branding never lands in this tracked, shippable list). `wl-add.sh` dedups + sorts.
 
 ## Client-data boundary

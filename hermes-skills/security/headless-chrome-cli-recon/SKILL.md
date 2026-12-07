@@ -1,5 +1,6 @@
 ---
 name: headless-chrome-cli-recon
+aliases: ["不开devtools怎么抓xhr", "无头浏览器抓接口", "js页面接口怎么全抓下来"]
 description: Use when a JS page's XHRs must be captured without CDP.
 ---
 

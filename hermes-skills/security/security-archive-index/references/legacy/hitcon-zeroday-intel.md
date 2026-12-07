@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/hitcon-zeroday-intel/SKILL.md on 2026-10-21 -->
-
 ---
 name: hitcon-zeroday-intel
+aliases: ["台湾漏洞通报站怎么翻", "ZD通报列表怎么学", "把公开漏洞抄进仓库", "照着通报复现漏洞"]
 description: >-
   从 HITCON ZeroDay（zeroday.hitcon.org）公开列表学习漏洞手法并落本库 Skill：
   分类、对缺口写专卡、禁止把通报厂商扩进 scope。用户提到 HITCON ZeroDay、
@@ -9,7 +8,9 @@ description: >-
   扫授权站复现走 hitcon_chain_probe（Ollama / 4577 / xmlrpc / 客户端状态 / 敏感目录 / 重置 token）。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hitcon-zeroday-intel`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hitcon-zeroday-intel/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hitcon-zeroday-intel/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hitcon-zeroday-intel`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hitcon-zeroday-intel/…')`，不要相对 `references/legacy/` 解析。
 
 # HITCON ZeroDay 情报 → 本库技能
 

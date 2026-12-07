@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/autonomous-ai-agents/hermes-performance-tuning/SKILL.md on 2026-10-21 -->
-
 ---
 name: hermes-performance-tuning
+aliases: ["压缩太慢怎么办", "换个快的摘要模型", "摘要模型换成非推理的", "辅助模型调快点"]
 description: "压缩慢时用: Hermes压缩/辅助模型性能调优, 摘要模型换非推理快模型。"
 version: 1.0.0
 author: Hermes Agent
@@ -12,7 +11,9 @@ metadata:
     tags: [hermes, compression, performance, tuning, aux-model, configuration]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/autonomous-ai-agents/hermes-performance-tuning`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/autonomous-ai-agents/hermes-performance-tuning/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/autonomous-ai-agents/hermes-performance-tuning/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/autonomous-ai-agents/hermes-performance-tuning`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/autonomous-ai-agents/hermes-performance-tuning/…')`，不要相对 `references/legacy/` 解析。
 
 # Hermes 上下文压缩与辅助模型性能调优
 

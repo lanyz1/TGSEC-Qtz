@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/defi-attack-patterns/SKILL.md on 2026-10-21 -->
-
 ---
 name: defi-attack-patterns
+aliases: ["闪电贷攻击怎么复现", "预言机价格被操纵了", "MEV三明治怎么套利", "跨链桥漏洞怎么打", "治理提案被大户操纵"]
 description: >-
   测绘引擎·DeFi attack pattern playbook. Use when analyzing flash loan attacks, price oracle m
   anipulation, MEV sandwich attacks, governance exploits, bridge vulnerabilities, and toke
   n standard edge cases in decentralized finance protocols.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/defi-attack-patterns`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/defi-attack-patterns/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/defi-attack-patterns/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/defi-attack-patterns`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/defi-attack-patterns/…')`，不要相对 `references/legacy/` 解析。
 
 # defi-attack-patterns（测绘引擎）
 

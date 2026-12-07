@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/testing-handbook-generator/SKILL.md on 2026-10-21 -->
-
 ---
 name: testing-handbook-generator
+aliases: ["照着手册生成技能", "把appsec指南做成技能", "给工具写个测试技能", "handbook里的工具怎么测"]
 description: >-
  测绘引擎·Meta-skill that analyzes the Trail of Bits Testing Handbook (appsec.guide) and
  generates Claude Code skills for security testing tools and techniques. Use when
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/testing-handbook-generator`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/testing-handbook-generator/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/testing-handbook-generator/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/testing-handbook-generator`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/testing-handbook-generator/…')`，不要相对 `references/legacy/` 解析。
 
 # testing-handbook-generator（测绘引擎）
 

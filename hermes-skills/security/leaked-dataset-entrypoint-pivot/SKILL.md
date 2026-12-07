@@ -1,5 +1,6 @@
 ---
 name: leaked-dataset-entrypoint-pivot
+aliases: ["有份数据导出怎么找入口", "从泄露数据反推接口", "手里有库怎么回去打", "这堆数据对应哪个站"]
 description: Use when 有数据导出，要反推它的公网 API 入口并打穿。
 version: 1.0.0
 author: TGSEC

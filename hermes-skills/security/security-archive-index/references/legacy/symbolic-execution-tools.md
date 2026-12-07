@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/symbolic-execution-tools/SKILL.md on 2026-10-21 -->
-
 ---
 name: symbolic-execution-tools
+aliases: ["angr跑不出解怎么办", "约束求解解不出flag", "Z3卡住了怎么调", "用符号执行逆CTF题", "模拟执行跑飞了"]
 description: >-
   测绘引擎·Symbolic execution and constraint solving playbook. Use when solving CTF reversing 
   challenges, recovering keys, bypassing checks, or automating binary analysis with angr, 
   Z3, or Unicorn Engine.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/symbolic-execution-tools`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/symbolic-execution-tools/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/symbolic-execution-tools/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/symbolic-execution-tools`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/symbolic-execution-tools/…')`，不要相对 `references/legacy/` 解析。
 
 # symbolic-execution-tools（测绘引擎）
 

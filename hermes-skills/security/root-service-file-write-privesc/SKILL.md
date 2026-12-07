@@ -1,5 +1,6 @@
 ---
 name: root-service-file-write-privesc
+aliases: ["软链接打到root权限", "服务往我可控目录写文件", "写文件那下能不能提权", "root跑的服务写日志"]
 description: "Use when a root-run service writes files: symlink to root."
 version: 1.0.0
 tags: [privesc, root, linux, symlink, file-write, java, upload, app-service]
@@ -20,7 +21,7 @@ find /etc -writable -type f 2>/dev/null
 ```
 
 命中特征（国内游戏/博彩/客服类机器几乎必中）：
-- `root ... java -cp /home/server/xxx.jar`（后台/游戏服）
+- `root ... java -cp <WORKDIR>/xxx.jar`（后台/游戏服）
 - `root ... php start.php`（Workerman 客服 IM）
 - 世界可写的 `lobbyGame.jar` / `start.sh` / `local.properties` / 业务静态目录
 

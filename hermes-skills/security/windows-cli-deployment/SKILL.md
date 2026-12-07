@@ -1,5 +1,6 @@
 ---
 name: windows-cli-deployment
+aliases: ["node工具在win上跑不起来", "命令行工具装不上", "npm装的命令找不到", "模块导入路径报错"]
 description: >-
   测绘引擎·Deploy and fix Linux-originated CLI tools (especially Node.js) on Windows under
   Hermes Agent. Covers terminal fallback via Python subprocess, ESM import path patching,

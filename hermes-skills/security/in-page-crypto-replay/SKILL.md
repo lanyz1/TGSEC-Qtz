@@ -1,5 +1,6 @@
 ---
 name: in-page-crypto-replay
+aliases: ["前端加密的包怎么重放", "登录密码前端加密了", "抓的包加密改不了", "JS里找到加密函数"]
 description: "Use when frontend-encrypted APIs block scripted replay."
 version: 1.0.0
 license: MIT

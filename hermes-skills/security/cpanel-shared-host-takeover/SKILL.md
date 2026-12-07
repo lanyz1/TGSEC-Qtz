@@ -1,5 +1,6 @@
 ---
 name: cpanel-shared-host-takeover
+aliases: ["cpanel虚机怎么提权", "共享主机跨账号进后台", "虚拟主机上传后拿整台"]
 description: "Use when a cPanel/WHM shared host: upload RCE → account radius → .env/DB → hidden SSH."
 ---
 

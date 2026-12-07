@@ -1,5 +1,6 @@
 ---
 name: cdn-mirror-front-differential
+aliases: ["同一个站两个镜像不一样", "镜像站POST能过这边不行", "镜像前端封我不封他", "两边镜像策略对不上"]
 description: "Use when CDN mirror fronts differ on POST policy or IP ban."
 version: 1.0.0
 tags: [pentest, cdn, mirror, brute, ban, egress, admin]

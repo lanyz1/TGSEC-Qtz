@@ -1,5 +1,6 @@
 ---
 name: space-search-engine-enhance
+aliases: ["测绘语法怎么写", "批量采集额度不够用", "360测绘怎么翻页"]
 description: "360Quake/FOFA测绘时使用。触发: quake.360, Quake语法, FOFA批采。"
 version: 1.0.0
 license: MIT

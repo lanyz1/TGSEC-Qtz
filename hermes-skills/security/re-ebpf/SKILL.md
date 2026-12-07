@@ -1,5 +1,6 @@
 ---
 name: re-ebpf
+aliases: ["bpftool反汇编看指令", "这程序挂了一堆kprobe", "eBPF里藏的东西怎么挖", "EDR的hook被改了"]
 description: >
   eBPF 程序逆向与对抗分析：BPF-64 指令集、progs/maps 关联、bpftool 反汇编、跟踪取证/恶意样本/EDR 对抗三用途。
   触发词：eBPF、BPF、bpftool、bcc、libbpf、xlated、BPF 指令、bpf hook、EDR 对抗、tracepoint、kprobe。

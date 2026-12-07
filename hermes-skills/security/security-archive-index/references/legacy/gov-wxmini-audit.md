@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/gov-wxmini-audit/SKILL.md on 2026-10-21 -->
-
 ---
 name: gov-wxmini-audit
+aliases: ["粤省事小程序怎么审", "政务小程序国密怎么破", "微警小程序抓包看啥", "居住证接口越权查人", "小程序里的凭证怎么抠"]
 description: >-
   政务微信小程序安全审计专项：WePolice/粤省事/粤信签 认证流、
   SM2/SM4 国密加密面、tokenRequired 猎杀、MMKV JWT 提取、
@@ -11,7 +10,9 @@ description: >-
   前置：wxapkg 已解包（Mac 走 wxapkg-mac-decrypt），目标在 scope。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/gov-wxmini-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/gov-wxmini-audit/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/gov-wxmini-audit/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/gov-wxmini-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/gov-wxmini-audit/…')`，不要相对 `references/legacy/` 解析。
 
 
 # gov-wxmini-audit — 政务微信小程序安全审计

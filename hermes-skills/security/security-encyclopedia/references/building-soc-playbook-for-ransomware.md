@@ -201,8 +201,8 @@ Get-NetTCPConnection | Export-Csv "C:\IR\netstat_$(hostname).csv"
 winpmem_mini_x64.exe C:\IR\memory_$(hostname).raw
 
 # Collect ransomware artifacts
-Copy-Item "C:\Users\*\Desktop\*README*" "C:\IR\ransom_notes\" -Recurse
-Copy-Item "C:\Users\*\Desktop\*.encrypted" "C:\IR\encrypted_samples\" -Force
+Copy-Item "C:\Users\<USER>\Desktop\*README*" "C:\IR\ransom_notes\" -Recurse
+Copy-Item "C:\Users\<USER>\Desktop\*.encrypted" "C:\IR\encrypted_samples\" -Force
 
 # Capture event logs
 wevtutil epl Security "C:\IR\Security_$(hostname).evtx"

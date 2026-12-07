@@ -1,5 +1,6 @@
 ---
 name: constant-time-analysis
+aliases: ["密码代码有没有时序泄露", "比较密钥为啥不等长", "密钥走分支时间差能测吗", "这段加密代码有侧信道吗"]
 description: >-
   测绘引擎·Detects timing side-channel vulnerabilities in cryptographic code. Use when
   implementing or reviewing crypto code, encountering division on secrets,

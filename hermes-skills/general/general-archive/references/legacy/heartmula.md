@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/media/heartmula/SKILL.md on 2026-10-21 -->
-
 ---
 name: heartmula
+aliases: ["输入歌词直接出歌", "类似Suno的写歌工具", "拿歌词生成一首歌", "做首歌要填什么标签"]
 description: "HeartMuLa: Suno-like song generation from lyrics + tags."
 version: 1.0.0
 platforms: [linux, macos, windows]
@@ -11,7 +10,9 @@ metadata:
     related_skills: [audiocraft]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/media/heartmula`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/media/heartmula/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/media/heartmula/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/media/heartmula`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/media/heartmula/…')`，不要相对 `references/legacy/` 解析。
 
 # HeartMuLa - Open-Source Music Generation
 

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/online-credential-stuffing/SKILL.md on 2026-10-21 -->
-
 ---
 name: online-credential-stuffing
+aliases: ["拿泄露的库去撞一下", "弱口令批量试会不会锁号", "撞中了怎么把数据拉出来", "账号能不能直接接管"]
 description: 在线撞库与账号接管，泄露账号枚举+弱密码爆破+命中数据提取。触发撞库弱口令。
 version: 1.0.0
 author: Hermes Agent
@@ -14,7 +13,9 @@ metadata:
     related_skills: [wasm-ws-protocol-crack, password-cracking, vip-bypass]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/online-credential-stuffing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/online-credential-stuffing/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/online-credential-stuffing/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/online-credential-stuffing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/online-credential-stuffing/…')`，不要相对 `references/legacy/` 解析。
 
 # 在线撞库与账号接管 Skill
 

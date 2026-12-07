@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/research/grounded-citations/SKILL.md on 2026-10-21 -->
-
 ---
 name: grounded-citations
+aliases: ["回答要有出处能查", "结论得给引用来源", "别瞎编要能溯源"]
 description: "Ground answers and documents in cited, verifiable sources."
 version: 1.1.0
 author: Hermes Agent + Teknium
@@ -14,7 +13,9 @@ metadata:
     related_skills: [arxiv, pdf]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/research/grounded-citations`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/research/grounded-citations/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/research/grounded-citations/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/research/grounded-citations`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/research/grounded-citations/…')`，不要相对 `references/legacy/` 解析。
 
 # Grounded Citations
 

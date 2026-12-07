@@ -1,5 +1,6 @@
 ---
 name: http2-specific-attacks
+aliases: ["HTTP/2有什么特别打法", "h2c升级能走私吗", "伪头注入试试", "HPACK压缩能不能搞事"]
 description: >-
   测绘引擎·HTTP/2 protocol-specific attack playbook. Use when the target supports HTTP/2 and y
   ou need to exploit binary framing, HPACK compression, h2c upgrade smuggling, pseudo-head

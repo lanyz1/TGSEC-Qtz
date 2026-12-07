@@ -1,5 +1,6 @@
 ---
 name: spa-request-contract-extraction
+aliases: ["黑盒拿不到请求参数", "从打包文件反推请求", "接口参数怎么凑出来", "不知道请求体长啥样"]
 description: "Use when 黑盒探测拿不到 API 请求契约, 从 SPA bundle 反推调用点。"
 version: 1.0.0
 license: MIT

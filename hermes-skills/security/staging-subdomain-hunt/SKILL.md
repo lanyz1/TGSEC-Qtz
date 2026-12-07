@@ -1,5 +1,6 @@
 ---
 name: staging-subdomain-hunt
+aliases: ["主站上waf找测试域名", "用crt.sh找staging", "生产打不动找测试站"]
 description: Hunt staging via crt.sh when production is WAF-hardened.
 version: 1.1.0
 revision_date: 2026-07-25

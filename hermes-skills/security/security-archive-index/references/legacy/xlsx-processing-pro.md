@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/xlsx-processing-pro/SKILL.md on 2026-10-21 -->
-
 ---
 name: xlsx-processing-pro
+aliases: ["表格清洗怎么做", "excel公式批量算", "csv合并到一起", "给表格加个图表"]
 description: >-
  测绘引擎·Use this skill any time a spreadsheet file is the primary input or output. This
  means any task where the user wants to: open, read, edit, or fix an existing .xlsx,
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/xlsx-processing-pro`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xlsx-processing-pro/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/xlsx-processing-pro/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/xlsx-processing-pro`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xlsx-processing-pro/…')`，不要相对 `references/legacy/` 解析。
 
 # xlsx（测绘引擎）
 

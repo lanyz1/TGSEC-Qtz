@@ -1,5 +1,6 @@
 ---
 name: php-deser-audit
+aliases: ["unserialize哪里能控", "魔术方法链怎么串", "cookie反序列化能不能打", "有没有现成的pop链", "反序列化入口怎么找"]
 description: PHP Web 源码反序列化/对象注入审计工具。识别 unserialize 注入点与可控数据来源，追踪魔术方法链，输出可利用性分级、PoC 与修复建议（禁止省略）。
 ---
 

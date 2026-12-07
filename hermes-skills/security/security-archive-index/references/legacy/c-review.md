@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/c-review/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/c-review/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/c-review/SKILL.md on 2026-10-21 -->
-
 ---
 name: c-review
+aliases: ["C代码内存漏洞怎么看", "源码审UAF怎么找", "整数溢出该审哪里", "C服务端程序审一遍"]
 description: >-
  测绘引擎·Performs comprehensive C/C++ security review for memory corruption, integer
  overflows, race conditions, and platform-specific vulnerabilities. Use when auditing
@@ -14,11 +10,16 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/c-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/c-review/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/c-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/c-review/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/c-review/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/c-review/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/c-review/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/c-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/c-review/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/c-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/c-review/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/c-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/c-review/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/c-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/c-review/…')`，不要相对 `references/legacy/` 解析。
 
 # c-review（测绘引擎）
 

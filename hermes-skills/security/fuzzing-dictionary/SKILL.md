@@ -1,5 +1,6 @@
 ---
 name: fuzzing-dictionary
+aliases: ["fuzz跑不出东西加点字典", "给fuzzer喂点关键词", "协议字段的字典去哪找"]
 description: >-
  测绘引擎·Fuzzing dictionaries guide fuzzers with domain-specific tokens. Use when fuzzing
  parsers, protocols, or format-specific code. --- # Fuzzing Dictionary A fuzzing

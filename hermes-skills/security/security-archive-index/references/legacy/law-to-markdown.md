@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/law-to-markdown/SKILL.md on 2026-10-21 -->
-
 ---
 name: law-to-markdown
+aliases: ["法条转成markdown", "mineru没装怎么搞", "lawtomarkdown怎么打"]
 description: >-
  测绘引擎·将法条/规范文件（.txt/.docx/.pdf）转为 Markdown。适用于用户要求“法条转 markdown”“pdf/docx 转 markdown”。处理
  .pdf/.docx 时先检查是否已安装 mineru-ocr skill；未安装先引导安装，安装后优先用 mineru-ocr；仅在用户明确同意时再用本地回退方案。
@@ -9,7 +8,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/law-to-markdown`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/law-to-markdown/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/law-to-markdown/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/law-to-markdown`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/law-to-markdown/…')`，不要相对 `references/legacy/` 解析。
 
 # law-to-markdown（测绘引擎）
 

@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/bugcrowd-reporting/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/bugcrowd-reporting/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/bugcrowd-reporting/SKILL.md on 2026-10-21 -->
-
 ---
 name: bugcrowd-reporting
+aliases: ["Bugcrowd报告怎么交", "VRT分类找不到", "严重性被低估怎么争", "OOS条款怎么反驳"]
 description: "Bugcrowd-specific reporting tactics complementing report-writing: VRT category search-and-fallback strategy when no exact match exists, manual severity override when VRT defaults underrate impact, severity-request paragraph as first body section, OOS-clause rebuttal templates (rate limiting on auth-flow endpoints, debug-info framing, user-enumeration with sensitive PII, theoretical-issue counter), chained-finding cross-reference patterns, target selection for QA-vs-prod programs, researcher-side hygiene (Bugcrowdninja email alias, account state restoration, friendly-tester posture). Use when filing a Bugcrowd submission, when VRT default seems wrong, when triager closes as OOS or downgrades severity, when chaining linked submissions, or when scope distinguishes production from QA. Pairs with report-writing and triage-validation."
 version: 1.1.0
 revision_date: 2026-07-25
@@ -13,11 +9,16 @@ category: redteam
 tags: [bugcrowd, reporting, bug-bounty, redteam]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/bugcrowd-reporting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/bugcrowd-reporting/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/bugcrowd-reporting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/bugcrowd-reporting/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/bugcrowd-reporting/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/bugcrowd-reporting/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/bugcrowd-reporting/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/bugcrowd-reporting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/bugcrowd-reporting/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/bugcrowd-reporting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/bugcrowd-reporting/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/bugcrowd-reporting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/bugcrowd-reporting/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/bugcrowd-reporting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/bugcrowd-reporting/…')`，不要相对 `references/legacy/` 解析。
 
 # BUGCROWD REPORTING — Program-Specific Tactics
 

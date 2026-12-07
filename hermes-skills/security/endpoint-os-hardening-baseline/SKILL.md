@@ -1,5 +1,6 @@
 ---
 name: endpoint-os-hardening-baseline
+aliases: ["国产OS怎么做基线核查", "CIS基线怎么跑", "主机加固检查用啥工具"]
 description: "Use when 加固/基线核查:CIS、Lynis、oscap、kube-bench、国产OS。"
 ---
 

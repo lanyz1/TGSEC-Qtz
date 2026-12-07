@@ -1,5 +1,6 @@
 ---
 name: re-proto-rev
+aliases: ["自定义协议怎么还原", "用scapy把消息拼出来", "协议状态机怎么画", "报文结构怎么拆"]
 description: >
   协议状态机重建：Scapy 解析、消息结构。
   触发词：协议逆向、状态机、scapy、自定义协议

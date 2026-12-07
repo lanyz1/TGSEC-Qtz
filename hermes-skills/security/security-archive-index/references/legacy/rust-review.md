@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/rust-review/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/rust-review/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/rust-review/SKILL.md on 2026-10-21 -->
-
 ---
 name: rust-review
+aliases: ["这段unsafe会不会出事", "crate有没有内存安全问题", "并发那块有没有坑", "这段FFI调用安全吗"]
 description: >-
  测绘引擎·Performs comprehensive Rust security review for safe/unsafe boundary issues, memory
  safety in unsafe blocks, concurrency hazards, panic-induced DoS, FFI safety, and async
@@ -14,11 +10,16 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/rust-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/rust-review/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/rust-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/rust-review/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/rust-review/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/rust-review/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/rust-review/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/rust-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/rust-review/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/rust-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/rust-review/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/rust-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/rust-review/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/rust-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/rust-review/…')`，不要相对 `references/legacy/` 解析。
 
 # rust-review（测绘引擎）
 

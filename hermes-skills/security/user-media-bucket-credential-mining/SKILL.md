@@ -1,5 +1,6 @@
 ---
 name: user-media-bucket-credential-mining
+aliases: ["桶里有明文的账号密码", "用户上传目录翻到密钥", "媒体存储里躺着配置密码"]
 description: "Use when an exposed media bucket may leak plaintext creds."
 version: 1.0.0
 tags: [pentest, object-storage, bucket, minio, s3, kyc, ocr, credential, account-takeover, 用户上传, 注册截图, 凭据, 会员平台, 拖库]

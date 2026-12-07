@@ -1,5 +1,6 @@
 ---
 name: re-swift
+aliases: ["Swift的符号怎么还原", "swiftdemangle怎么搞", "闭包捕获看不懂", "跟ObjC互操作那块怎么认"]
 type: atomic
 description: >
   Swift 二进制逆向：mangling 解码、协议 witness table、闭包捕获、ObjC 互操作。

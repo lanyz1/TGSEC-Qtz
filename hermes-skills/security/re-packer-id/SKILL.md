@@ -1,5 +1,6 @@
 ---
 name: re-packer-id
+aliases: ["这程序加壳了没", "怎么看是不是UPX加的", "节区名一个都不认识", "入口点看着有点怪"]
 description: 壳与混淆器识别：签名/节名/EP/熵。触发词：查壳、加壳识别、packer、壳名、UPX
 capabilities: [unpack]
 ---

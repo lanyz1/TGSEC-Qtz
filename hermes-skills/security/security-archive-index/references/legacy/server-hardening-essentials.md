@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/server-hardening-essentials/SKILL.md on 2026-10-21 -->
-
 ---
 name: server-hardening-essentials
+aliases: ["生产机器怎么加固", "SSH还在用密码登", "fail2ban装了没封住", "服务器扫出一堆端口", "nginx开了gzip有没有事"]
 description: >-
   测绘引擎·加固 Linux 生产服务器（SSH 密钥+fail2ban+nginx gzip/ETag+端口探测）。
 owned: true
@@ -9,7 +8,9 @@ tier: ops
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/server-hardening-essentials`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/server-hardening-essentials/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/server-hardening-essentials/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/server-hardening-essentials`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/server-hardening-essentials/…')`，不要相对 `references/legacy/` 解析。
 
 # server-hardening-essentials（测绘引擎）
 

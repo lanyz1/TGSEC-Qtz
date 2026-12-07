@@ -1,5 +1,6 @@
 ---
 name: admin-clone-credential-replay
+aliases: ["后台登录锁了拿克隆站爆破", "克隆一份登录页慢慢试", "账号被锁用镜像站点撞"]
 description: Use when admin login is locked; crack via owned clone.
 version: 1.0.0
 tags: [admin, lockout, credential-replay, laravel, whitelabel, cdn, brute-force]

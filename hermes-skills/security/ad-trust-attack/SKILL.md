@@ -1,5 +1,6 @@
 ---
 name: ad-trust-attack
+aliases: ["父子域怎么往上提", "跨林攻击怎么打", "SIDHistory塞进去", "单向信任能利用吗", "子域管怎么打父域"]
 description: "域信任关系攻击。当目标存在多域/多林环境时使用。包含父子域提权（Golden Ticket + ExtraSid）、跨林攻击（SID History/MSSQL Trust Links）、单向信任利用。已获取子域 Domain Admin 或发现信任关系时优先加载。"
 metadata:
   tags: "domain-trust,forest-trust,child-parent,extrasid,sid-filtering,golden-ticket,diamond-ticket,raiseChild,cross-forest,trust-enumeration,kerberos"

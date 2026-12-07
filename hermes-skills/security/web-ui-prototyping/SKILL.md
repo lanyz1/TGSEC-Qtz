@@ -1,5 +1,6 @@
 ---
 name: web-ui-prototyping
+aliases: ["帮我画个后台原型", "商家中心页面怎么设计", "管理后台界面出个草图"]
 description: >-
   测绘引擎·Web UI prototypes: seller-center/admin design & iteration.
 owned: true

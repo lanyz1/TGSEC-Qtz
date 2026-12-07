@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/evasion/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/evasion/SKILL.md on 2026-10-21 -->
 
 ---
 name: evasion
@@ -6,7 +6,7 @@ description: >-
  测绘引擎·Skill: 对抗规避（Evasion）
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/evasion/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/evasion/…')`，不要相对 `references/legacy/` 解析。
 
 # Skill: 对抗规避（Evasion）
 

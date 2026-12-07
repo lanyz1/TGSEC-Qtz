@@ -1,5 +1,6 @@
 ---
 name: laravel-sanctum-api-surface-audit
+aliases: ["sanctum接口越权测一遍", "会员api能不能查别人订单", "换个id能不能看到别人数据", "接口面怎么先摸清楚"]
 description: Laravel/Sanctum 会员 API 面测绘与越权审计时用。
 ---
 

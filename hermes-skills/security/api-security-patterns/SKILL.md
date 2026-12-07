@@ -1,5 +1,6 @@
 ---
 name: api-security-patterns
+aliases: ["JWT能不能伪造", "token过期还能不能用", "接口鉴权是怎么设计的", "多租户数据会不会串", "跨域配置有没有放开"]
 description: >-
   测绘引擎·Designs and documents authentication, authorization, and security patterns for any
   API. Use whenever the user asks about OAuth 2.0, JWT, API keys, RBAC, ABAC, rate

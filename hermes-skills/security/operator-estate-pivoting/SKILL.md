@@ -1,5 +1,6 @@
 ---
 name: operator-estate-pivoting
+aliases: ["主站打不动从旁边资产绕", "同伙的其它站能不能先进", "目标太硬了换条路进", "运营方别的域名有没有软柿子"]
 description: "Use when a target is hardened: pivot the operator estate."
 version: 1.0.0
 tags: [pentest, recon, pivot, reverse-ip, credential-reuse, rate-limit]

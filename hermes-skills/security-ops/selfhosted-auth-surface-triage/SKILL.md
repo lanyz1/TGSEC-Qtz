@@ -1,5 +1,6 @@
 ---
 name: selfhosted-auth-surface-triage
+aliases: ["登录口先摸一遍", "自建系统认证怎么理", "有几个登录入口", "先看认证能不能绕"]
 description: Use when triaging a self-hosted app's auth surface.
 ---
 

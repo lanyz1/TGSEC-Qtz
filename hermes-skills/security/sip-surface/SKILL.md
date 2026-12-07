@@ -1,5 +1,6 @@
 ---
 name: sip-surface
+aliases: ["5060端口是干什么的", "电话交换机指纹怎么认", "语音网关后台怎么进", "网络电话那套怎么摸"]
 description: >-
   授权 SIP OPTIONS 指纹。触发：SIP、VoIP、5060、OPTIONS sip。
   FreePBX 后台走 freepbx-unauth-rce。禁止 INVITE/注册轰炸。

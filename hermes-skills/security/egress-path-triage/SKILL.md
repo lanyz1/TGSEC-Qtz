@@ -1,5 +1,6 @@
 ---
 name: egress-path-triage
+aliases: ["探测超时到底通不通", "200也可能是假的", "怎么判断是不是误报", "响应不对劲先分清哪种"]
 description: Use when a probe times out or 200 hides a false positive.
 version: 1.0.0
 tags: [network, recon, proxy, allowlist, false-positive, vpn]

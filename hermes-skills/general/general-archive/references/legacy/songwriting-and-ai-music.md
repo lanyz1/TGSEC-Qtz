@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/creative/songwriting-and-ai-music/SKILL.md on 2026-10-21 -->
-
 ---
 name: songwriting-and-ai-music
+aliases: ["Suno提示词怎么写", "AI写歌怎么弄", "写曲prompt怎么编"]
 description: "Songwriting craft and Suno AI music prompts."
 version: 1.0.0
 author: Teknium (teknium1), Hermes Agent
@@ -18,7 +17,9 @@ triggers:
   - AI music generation
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/songwriting-and-ai-music`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/songwriting-and-ai-music/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/creative/songwriting-and-ai-music/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/songwriting-and-ai-music`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/songwriting-and-ai-music/…')`，不要相对 `references/legacy/` 解析。
 
 # Songwriting & AI Music Generation
 

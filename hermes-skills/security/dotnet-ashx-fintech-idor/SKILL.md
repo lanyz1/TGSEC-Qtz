@@ -1,5 +1,6 @@
 ---
 name: dotnet-ashx-fintech-idor
+aliases: ["ashx改userid看别人数据", "投顾平台越权查用户", "金融站点批量枚举userid", "改个userid看到付费客户"]
 description: >-
   .NET ashx Handler 金融/投顾/证券平台 IDOR 链：无鉴权 userid 枚举、多子系统交叉收割、
   金融元数据(fundAccount/hasOrder/depositStatus)付费客户批量识别。

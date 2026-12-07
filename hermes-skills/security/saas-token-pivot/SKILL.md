@@ -1,5 +1,6 @@
 ---
 name: saas-token-pivot
+aliases: ["捡到token怎么用", "这个令牌能不能横向", "拿到SaaS令牌往下打", "token还有效吗怎么验"]
 description: "Use when SaaS tokens harvested. Validate, mine, pivot."
 version: 0.1.0
 tags: [slack, clickup, resend, openai, tokens, pivot, docs-mining]

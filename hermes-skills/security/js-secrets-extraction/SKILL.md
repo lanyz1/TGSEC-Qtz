@@ -1,5 +1,6 @@
 ---
 name: js-secrets-extraction
+aliases: ["js里有没有硬编码key", "前端包里有aksk吗", "sourcemap里翻密钥", "接口token写死在前端"]
 description: "Analyze JS bundles and source maps for hardcoded secrets, API keys, JWTs, and internal endpoints"
 version: 1.1.0
 revision_date: 2026-07-25

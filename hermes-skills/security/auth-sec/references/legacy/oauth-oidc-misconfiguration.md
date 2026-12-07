@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/oauth-oidc-misconfiguration/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/oauth-oidc-misconfiguration/SKILL.md on 2026-10-21 -->
 
 ---
 name: oauth-oidc-misconfiguration
@@ -6,7 +6,7 @@ description: >-
   OAuth and OIDC misconfiguration testing playbook. Use when reviewing redirect URI handling, state and nonce validation, PKCE, token audience, callback binding, and identity-provider trust flaws.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/oauth-oidc-misconfiguration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/oauth-oidc-misconfiguration/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/oauth-oidc-misconfiguration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/oauth-oidc-misconfiguration/…')`，不要相对 `references/legacy/` 解析。
 
 
 # SKILL: OAuth and OIDC Misconfiguration — Redirects, PKCE, Scopes, and Token Binding

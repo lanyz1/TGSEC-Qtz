@@ -1,5 +1,6 @@
 ---
 name: ascii-video
+aliases: ["视频转成字符动画", "把mp4做成字符版", "字符画视频怎么弄", "有声视频能转字符吗"]
 description: "ASCII video: convert video/audio to colored ASCII MP4/GIF."
 version: 1.0.0
 author: SHL0MS, Hermes Agent

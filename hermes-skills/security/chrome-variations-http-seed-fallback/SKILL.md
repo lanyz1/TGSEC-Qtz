@@ -1,5 +1,6 @@
 ---
 name: chrome-variations-http-seed-fallback
+aliases: ["Chrome种子拉不下来", "HTTPS种子失败走HTTP", "Chrome配置被降级", "158之前版本种子问题"]
 description: "Use when 在链路中间打 Chrome：158.0.8127.88 之前 HTTPS seed 失败会明文 HTTP 重试并接受配置。"
 version: 1.0.0
 revision_date: 2026-11-24

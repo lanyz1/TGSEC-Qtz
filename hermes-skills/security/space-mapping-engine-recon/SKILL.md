@@ -1,5 +1,6 @@
 ---
 name: space-mapping-engine-recon
+aliases: ["用测绘引擎找后台", "搜bot面板怎么搜", "怎么找真实源站", "测绘找后台入口"]
 description: "空间测绘引擎(Shodan/Fofa/Censys)找bot面板/后台/源站, 含各引擎语法与额度坑。"
 ---
 

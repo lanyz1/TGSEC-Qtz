@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/consensus-security-analysis/SKILL.md on 2026-10-21 -->
-
 ---
 name: consensus-security-analysis
+aliases: ["区块链共识层怎么打", "出块节点能不能操纵", "共识机制有没有洞", "pow和pos那块看什么"]
 description: 🔗 共识机制安全分析 (Consensus Mechanism Security)
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/consensus-security-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/consensus-security-analysis/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/consensus-security-analysis/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/consensus-security-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/consensus-security-analysis/…')`，不要相对 `references/legacy/` 解析。
 
 # 🔗 共识机制安全分析 (Consensus Mechanism Security)
 # 🔗 共识机制安全分析 (Consensus Mechanism Security)

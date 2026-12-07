@@ -1,5 +1,6 @@
 ---
 name: comfyui-image-decoder-rce
+aliases: ["传图能rce吗", "Pillow解码图片越界", "j2k上传打执行", "解码上传图能拿shell"]
 description: "Use when ComfyUI/Pillow 解码上传图：J2K 越界写 RCE。"
 ---
 

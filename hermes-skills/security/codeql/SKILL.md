@@ -1,5 +1,6 @@
 ---
 name: codeql
+aliases: ["建库扫一遍漏洞", "这个仓库有没有污点分析", "静态扫描找可疑数据流"]
 description: >-
  测绘引擎·Scans a codebase for security vulnerabilities using CodeQL's interprocedural data
  flow and taint tracking analysis. Triggers on "run codeql", "codeql scan", "build codeql

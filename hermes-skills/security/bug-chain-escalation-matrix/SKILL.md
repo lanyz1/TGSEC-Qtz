@@ -1,5 +1,6 @@
 ---
 name: bug-chain-escalation-matrix
+aliases: ["低危怎么串成高危", "小漏洞拼大链", "单点怎么升级", "从信息泄露打到RCE"]
 description: Use when 低危单点要拼成严重链：15 条链式与升级阶梯。
 category: security
 tags: "利用链,chain,升级,escalation,影响放大,impact,SSRF,IDOR,ATO,subdomain takeover,OAuth,缓存投毒,请求走私,CVSS"

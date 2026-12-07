@@ -1,5 +1,6 @@
 ---
 name: php-open-redirect-audit
+aliases: ["跳转参数能改成外站吗", "location头能不能控", "登录后跳转有没有白名单", "开放重定向源码怎么找"]
 description: PHP Web 源码开放重定向审计工具。识别用户可控重定向目的地进入 header Location/跳转函数，分析校验与 allowlist，输出分级、PoC 与修复建议（禁止省略）。
 ---
 

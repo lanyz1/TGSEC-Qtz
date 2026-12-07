@@ -1,5 +1,6 @@
 ---
 name: web-market-research
+aliases: ["翻墙搜海外客户资料", "用谷歌查目标市场规模", "墙外搜行业数据怎么搜"]
 description: >-
   测绘引擎·Use when estimating a market via web search behind GFW.
 owned: true

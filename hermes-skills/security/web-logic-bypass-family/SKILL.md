@@ -1,5 +1,6 @@
 ---
 name: web-logic-bypass-family
+aliases: ["原型链污染怎么打", "批量赋值能不能改管理员", "开放重定向能跳到哪", "类型混淆绕过校验"]
 description: "业务逻辑漏洞测试时使用。触发: 类型混淆, 原型链污染, Mass Assignment, 开放重定向。"
 version: 1.0.0
 license: MIT

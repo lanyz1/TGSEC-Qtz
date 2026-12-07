@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/xxljob-postex-infra-chain/SKILL.md on 2026-10-21 -->
-
 ---
 name: xxljob-postex-infra-chain
+aliases: ["GLUE拿到shell之后干啥", "xxljob的jar里翻配置", "从xxljob翻云AK"]
 description: >-
   XXL-JOB 后渗透基础设施链：GLUE 拿到 shell 后的完整后渗透路径。
   JAR 反编译提 application.yml、JDBC 侧向移动、Redis session 劫持、
@@ -11,7 +10,9 @@ description: >-
   RuoYi Redis session、login_tokens、JDBC 侧向、JWT secret 伪造。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/xxljob-postex-infra-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xxljob-postex-infra-chain/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/xxljob-postex-infra-chain/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/xxljob-postex-infra-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xxljob-postex-infra-chain/…')`，不要相对 `references/legacy/` 解析。
 
 # XXL-JOB 后渗透 → 基础设施全链
 

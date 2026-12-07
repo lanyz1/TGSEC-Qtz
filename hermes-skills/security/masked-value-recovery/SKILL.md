@@ -1,5 +1,6 @@
 ---
 name: masked-value-recovery
+aliases: ["一堆打码和哈希怎么还原", "脱敏值还原成明文", "哈希跑出明文", "打码的个人信息还原"]
 description: "Use when masked or hashed PII needs plaintext recovery."
 version: 0.1.0
 tags: [mask, oracle, pii, hash, enumeration, icontains]

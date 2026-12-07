@@ -1,5 +1,6 @@
 ---
 name: smart-home-connected-vehicle-security
+aliases: ["智能门锁能不能破", "车机系统怎么测", "智能家居设备怎么打"]
 description: 🏠 智能家居与车联网安全 (Smart Home & Connected Vehicle Security)
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: spark-42-vuln-matrix
+aliases: ["大数据面板没鉴权", "RPC直接读文件", "REST接口鉴权失效", "大数据平台能写文件"]
 description: "Use when 打 Apache Spark 4.2.0 大数据面板：未授权 RPC 读文件、REST 鉴权失效、Connect/History 写文件。9 条。"
 ---
 

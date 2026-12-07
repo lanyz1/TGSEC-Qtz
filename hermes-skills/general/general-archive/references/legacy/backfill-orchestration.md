@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/data-engineering/backfill-orchestration/SKILL.md on 2026-10-21 -->
-
 ---
 name: backfill-orchestration
+aliases: ["漏采的数据怎么补回来", "几台机器一起跑补齐", "定时任务怎么常态化补", "缺口太多一台跑不过来"]
 description: 补漏/漏采缺口多机并行补齐编排(N台worker增量写回+cron常态化)。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/data-engineering/backfill-orchestration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/data-engineering/backfill-orchestration/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/data-engineering/backfill-orchestration/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/data-engineering/backfill-orchestration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/data-engineering/backfill-orchestration/…')`，不要相对 `references/legacy/` 解析。
 
 # 多机并行数据补漏编排(Backfill Orchestration)
 

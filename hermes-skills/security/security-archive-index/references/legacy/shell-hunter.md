@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/shell-hunter/SKILL.md on 2026-10-21 -->
-
 ---
 name: "shell-hunter"
+aliases: ["找一个能用的webshell", "SRC黑盒怎么挖", "绕过WAF传shell", "CDN后面怎么找真实IP", "白盒审计挖0day"]
 description: 思念Shell打野 — 国家级 APT 攻防 + SRC 漏洞挖掘大师技能。覆盖黑盒 SRC 挖洞、白盒 0day 审计、WebShell 全链路、WAF 绕过、CDN 溯源、APT 攻击链与 MITRE…
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/shell-hunter`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/shell-hunter/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/shell-hunter/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/shell-hunter`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/shell-hunter/…')`，不要相对 `references/legacy/` 解析。
 
 # 思念Shell打野 · 国家级 APT 攻防与 SRC 漏洞挖掘大师
 

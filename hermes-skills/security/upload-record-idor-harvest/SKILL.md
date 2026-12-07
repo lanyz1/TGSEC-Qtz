@@ -1,5 +1,6 @@
 ---
 name: upload-record-idor-harvest
+aliases: ["想批量收集里面的材料", "文件编号是自增的怎么刷", "把别人传的证件全下下来"]
 description: "Use when an app binds uploads by sequential record ID."
 tags: [idor, 任意文件读取, cor_id, 上传记录, 身份证, dump, 全量文件]
 ---

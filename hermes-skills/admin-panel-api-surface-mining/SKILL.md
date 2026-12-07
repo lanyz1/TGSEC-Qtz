@@ -1,5 +1,6 @@
 ---
 name: admin-panel-api-surface-mining
+aliases: ["后台的js里翻接口", "admin子域前端包里找api", "单页后台接口怎么扒", "bundle里翻出隐藏接口", "管理后台接口从哪找"]
 description: "Use when 有 admin 子域 SPA 后台需从 bundle 挖 API。"
 version: 1.0.0
 ---

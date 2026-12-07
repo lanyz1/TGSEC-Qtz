@@ -1,5 +1,6 @@
 ---
 name: argocd-tactics
+aliases: ["发版平台Redis投毒", "k8s发布平台未授权接口", "拿下发版平台就能控集群"]
 description: |
   ArgoCD 后渗透方法论：Redis缓存投毒集群接管、SSO认证绕过、未授权API枚举、恶意Application部署、Webhook SSRF、默认凭据利用。
   当用户提到ArgoCD漏洞、ArgoCD利用、ArgoCD RCE、ArgoCD Redis、ArgoCD未授权、ArgoCD检测、GitOps安全时，必须使用此技能。

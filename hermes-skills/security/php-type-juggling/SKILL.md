@@ -1,5 +1,6 @@
 ---
 name: php-type-juggling
+aliases: ["两个md5相等怎么绕", "密码比较用双等号", "0e开头的哈希碰撞", "数字判断能不能绕过"]
 description: PHP 类型杂耍（Type Juggling）和 Magic Hash 攻击方法论。当目标是 PHP 应用且存在密码比较、哈希校验、认证逻辑时使用。当看到 PHP `==` 松散比较、MD5/SHA1 哈希校验、strcmp 比较、JSON 输入处理、is_numeric…
 metadata:
   tags: "php,type juggling,magic hash,loose comparison,strcmp,md5,sha1,0e,松散比较,认证绕过,弱类型"

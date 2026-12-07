@@ -312,3 +312,12 @@ Auditing a smart contract?
     ├── Mythril for symbolic execution
     └── Echidna for fuzzing invariants
 ```
+
+---
+
+## 工具（上游收割补充）
+
+- 链上取证：`MEV-Inspect`、`Dune Analytics`（资金流、套利窗口与攻击者画像）
+- 本地复现：`Foundry/Anvil`（fork 主网）；已有 `Slither` / `Mythril`
+- 前端/钱包面：`Ethers.js` / `Web3.js` 调用参数篡改、`WalletConnect` 会话劫持
+- 节点面：`Teku` / `Prysm`（ETH 客户端 RPC 暴露与未授权 API）

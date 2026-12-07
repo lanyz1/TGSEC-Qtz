@@ -1,5 +1,6 @@
 ---
 name: crossborder-contract-compliance
+aliases: ["分成合同有没有坑", "收U的税怎么算", "这合同刑不刑", "跨境合作合同怎么审"]
 description: >-
   测绘引擎·Use when 草拟/审查合作分成合同或问刑民/USDT/税务风险.
 owned: true

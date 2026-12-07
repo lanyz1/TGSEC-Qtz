@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/phishing-simulation/SKILL.md on 2026-10-21 -->
-
 ---
 name: phishing-simulation
+aliases: ["内部钓鱼演练怎么做", "发一批测试钓鱼邮件", "看看哪些人点了链接", "钓鱼演练的打开率怎么统计"]
 description: 🎣 钓鱼邮件模拟 (Phishing Simulation)
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/phishing-simulation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/phishing-simulation/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/phishing-simulation/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/phishing-simulation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/phishing-simulation/…')`，不要相对 `references/legacy/` 解析。
 
 # 🎣 钓鱼邮件模拟 (Phishing Simulation)
 # 🎣 钓鱼邮件模拟 (Phishing Simulation)

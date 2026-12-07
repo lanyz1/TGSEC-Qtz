@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/grpc-reflection-hunt/SKILL.md on 2026-10-21 -->
-
 ---
 name: grpc-reflection-hunt
+aliases: ["50051端口怎么探", "grpc反射能列服务吗", "grpcurl连上去看什么", "grpc健康检查没鉴权"]
 description: >-
   gRPC / grpc-web / grpc-gateway 猎面：grpc-status 指纹、Health 未授权、
   反射列服务、HTTP JSON 转码打内部方法。触发：:50051、grpc-status、grpcurl、
@@ -9,7 +8,9 @@ description: >-
   禁止 HTTP/2 Rapid Reset。文档面仍走 api-recon-and-docs。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/grpc-reflection-hunt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/grpc-reflection-hunt/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/grpc-reflection-hunt/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/grpc-reflection-hunt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/grpc-reflection-hunt/…')`，不要相对 `references/legacy/` 解析。
 
 # gRPC 猎面（Cursor Skill）
 

@@ -1,5 +1,6 @@
 ---
 name: php-security-audit
+aliases: ["php源码查越权怎么查", "登录鉴权有没有绕过点", "php源码整体过一遍"]
 description: Audit PHP web app source for vulns (IDOR, SQLi, auth).
 ---
 

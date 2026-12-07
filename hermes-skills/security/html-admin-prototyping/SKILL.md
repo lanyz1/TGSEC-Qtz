@@ -1,5 +1,6 @@
 ---
 name: html-admin-prototyping
+aliases: ["先搭个后台页面试试", "卖家后台页面怎么写", "后台管理页原型拼一个", "随便画个管理界面"]
 description: >-
   测绘引擎·Admin/dashboard HTML prototypes (卖家端). Minimal first.
 owned: true

@@ -1,5 +1,6 @@
 ---
 name: component-vuln-intel
+aliases: ["这个组件版本有哪些cve", "识别到框架先搜洞", "框架版本怎么查漏洞"]
 description: >-
   联网情报收集:识别组件后必做CVE/搜索引擎/中文社区/GitHub PoC/资产引擎/即时情报/依赖扩展+受阻换路。Use when a framework/component/version is identified and must search before exploit.
 metadata:

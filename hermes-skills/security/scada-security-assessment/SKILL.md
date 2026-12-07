@@ -1,5 +1,6 @@
 ---
 name: scada-security-assessment
+aliases: ["工控系统怎么测", "现场scada评估流程", "上位机和plc怎么查", "工控网络先摸一遍"]
 description: ⚙️ SCADA系统安全评估 (SCADA System Security Assessment)
 ---
 

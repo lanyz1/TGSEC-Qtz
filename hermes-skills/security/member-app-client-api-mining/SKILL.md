@@ -1,5 +1,6 @@
 ---
 name: member-app-client-api-mining
+aliases: ["APP客户端接口挖数据", "抓app的client接口", "从APP里扒接口", "手机上那个app接口怎么挖"]
 description: "Use when mining a CN member app /client API for data."
 version: 1.0.0
 license: MIT

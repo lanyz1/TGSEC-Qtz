@@ -1,5 +1,6 @@
 ---
 name: terraform-tactics
+aliases: ["找到tfstate文件了", "terraform状态文件里有啥", "改基础设施配置提权", "iac仓库能不能打"]
 description: Terraform 状态文件与基础设施即代码攻击。当发现目标使用 Terraform 管理基础设施、找到 terraform.tfstate 文件、可访问远程 State 后端（S3/Consul/HTTP）、或可修改 Terraform…
 metadata:
   tags: "terraform,tfstate,iac,infrastructure-as-code,state-file,tfvars,provider,module,supply-chain,hcl"

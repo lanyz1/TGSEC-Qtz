@@ -37,7 +37,7 @@ cd $HOME\security-suite
 curl -fsSL https://cdn.jsdelivr.net/gh/lanyz1/TGSEC-Qtzuu@master/scripts/install-linux.sh | bash
 ```
 
-装好后文件夹一般在：`C:\Users\你的用户名\security-suite` 或 `~/security-suite`
+装好后文件夹一般在：`C:\Users\<USER>\security-suite` 或 `~/security-suite`
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: cots-vendor-source-audit
+aliases: ["国产成品系统源码怎么审", "厂商源码拿到手了", "这套系统是不是同一套源码", "国产商业系统拆站"]
 description: Use when 打国产商业成品系统：厂商源码+拆站判定。
 version: 0.1.0
 tags: [cots, vendor-source, whitebox, fastadmin, thinkphp, teardown, widget-token]

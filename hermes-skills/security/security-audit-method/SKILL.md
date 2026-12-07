@@ -1,5 +1,6 @@
 ---
 name: security-audit-method
+aliases: ["全库源码怎么审", "审计台账怎么记", "finding三态怎么定"]
 description: "Use when 全库源码审计：覆盖台账 + 三态 finding 契约。"
 ---
 

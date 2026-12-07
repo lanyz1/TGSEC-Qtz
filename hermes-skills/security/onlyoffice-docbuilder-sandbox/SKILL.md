@@ -1,5 +1,6 @@
 ---
 name: onlyoffice-docbuilder-sandbox
+aliases: ["onlyoffice能执行命令吗", "docbuilder能不能读文件", "文档服务怎么往下打", "文档预览会不会出网"]
 description: OnlyOffice docbuilder 代码执行/文件读。触发:onlyoffice,docbuilder。
 ---
 

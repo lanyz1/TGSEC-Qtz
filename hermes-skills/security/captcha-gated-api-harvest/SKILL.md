@@ -1,5 +1,6 @@
 ---
 name: captcha-gated-api-harvest
+aliases: ["验证码挡着还能刷数", "换票闭环怎么弄", "枚举哪个字段能过", "免鉴权接口取数"]
 description: 人机验证挡住的免鉴权接口取数:换票闭环+读码吐吞+枚举轴判定。
 ---
 

@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/security-skill-library/SKILL.md on 2026-10-21 -->
-
 ---
 name: security-skill-library
+aliases: ["技能库怎么整理", "技能镜像放哪了", "实战案例归到哪", "技能包太乱想收拾"]
 description: 触发词:整理技能库,更新技能库,技能整理,组织安全技能。维护 D:\博彩通杀\技能库\ 技能镜像与实战案例集。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/security-skill-library`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/security-skill-library/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/security-skill-library/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/security-skill-library`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/security-skill-library/…')`，不要相对 `references/legacy/` 解析。
 
 # Security Skill Library (安全技能库整理)
 

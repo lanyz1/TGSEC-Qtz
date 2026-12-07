@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/legal/china-court-docs/SKILL.md on 2026-10-21 -->
-
 ---
 name: china-court-docs
+aliases: ["罚款决定书看不懂", "复议申请书怎么写", "法院电子送达怎么查", "执行信息网上查不到案子"]
 description: "罚款决定书/法院文书解读与复议申请书起草。触发: 罚款决定书, 复议, 民诉法, 电子送达, 执行信息公开网。"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/legal/china-court-docs`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/legal/china-court-docs/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/legal/china-court-docs/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/legal/china-court-docs`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/legal/china-court-docs/…')`，不要相对 `references/legacy/` 解析。
 
 # 中国法院文书解读与复议/应诉文书起草
 

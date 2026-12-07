@@ -1,18 +1,19 @@
-<!-- archived from /root/.hermes/skills/security/reset-token-disclosure-ato/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/reset-token-disclosure-ato/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/reset-token-disclosure-ato/SKILL.md on 2026-10-21 -->
-
 ---
 name: reset-token-disclosure-ato
+aliases: ["找回密码接口吐出token", "没登录就把别人账号接管", "重置密码能直接登进去", "密码重置接口回显密钥"]
 description: "找密接口回显 reset_token → 未授权账号接管(ATO)。"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/reset-token-disclosure-ato`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/reset-token-disclosure-ato/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/reset-token-disclosure-ato`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/reset-token-disclosure-ato/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/reset-token-disclosure-ato/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/reset-token-disclosure-ato/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/reset-token-disclosure-ato/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/reset-token-disclosure-ato`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/reset-token-disclosure-ato/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/reset-token-disclosure-ato`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/reset-token-disclosure-ato/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/reset-token-disclosure-ato`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/reset-token-disclosure-ato/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/reset-token-disclosure-ato`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/reset-token-disclosure-ato/…')`，不要相对 `references/legacy/` 解析。
 
 # 找密令牌泄漏 → 未授权账号接管(ATO)
 

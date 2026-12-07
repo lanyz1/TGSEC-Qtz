@@ -1,5 +1,6 @@
 ---
 name: allowlist-egress-discovery
+aliases: ["登录框之前就被IP拦了", "白名单没加进去登不上", "后台只让特定IP进", "怎么查自己的出口IP"]
 description: Use when IP allowlist blocks admin login before password.
 version: 1.0.0
 tags: [allowlist, egress, proxy, login, oracle, admin]

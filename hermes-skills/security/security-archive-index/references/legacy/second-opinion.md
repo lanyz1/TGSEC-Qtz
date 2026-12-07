@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/second-opinion/SKILL.md on 2026-10-21 -->
-
 ---
 name: second-opinion
+aliases: ["找Gemini复核代码", "第二意见审这段改动", "未提交改动外部评审"]
 description: >-
  测绘引擎·Runs external LLM code reviews (OpenAI Codex or Google Gemini CLI) on uncommitted
  changes, branch diffs, or specific commits. Use when the user asks for a second opinion,
@@ -10,7 +9,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/second-opinion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/second-opinion/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/second-opinion/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/second-opinion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/second-opinion/…')`，不要相对 `references/legacy/` 解析。
 
 # second-opinion（测绘引擎）
 

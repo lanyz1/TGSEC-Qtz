@@ -1,5 +1,6 @@
 ---
 name: windows-narrator-lockscreen-bypass
+aliases: ["锁屏讲读器能点出cmd", "win11锁屏怎么绕过去", "有物理接触但进不去系统", "讲述人设置里能开命令行吗"]
 description: "Use when 有物理接触的 Windows 11 锁屏：Narrator 设置窗口逃逸到 WsiAccount 执行代码，绕过 BitLocker 前置。"
 version: 1.0.0
 revision_date: 2026-11-24

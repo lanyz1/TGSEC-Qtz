@@ -1,5 +1,6 @@
 ---
 name: batch-scanned-ocr
+aliases: ["扫描件批量识别文字", "一堆扫描件要OCR", "中文扫描件识别不准"]
 description: "Use when 批量 OCR 扫描件/图片型中文 PDF 时. RapidOCR+fitz 批量纪律."
 version: 1.0.0
 author: Hermes Agent

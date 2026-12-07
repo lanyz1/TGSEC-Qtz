@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/productivity/weekly-review-planning/SKILL.md on 2026-10-21 -->
-
 ---
 name: weekly-review-planning
+aliases: ["帮我复盘下这周干了啥", "下周计划排一下", "这周卡住的事理一理"]
 description: "Weekly reset: commitments, stalled work, next-week plan."
 version: 0.1.0
 author: Ben Barclay (benbarclay), Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [obsidian, notion, airtable, google-workspace, email-inbox-triage]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/weekly-review-planning`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/weekly-review-planning/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/productivity/weekly-review-planning/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/weekly-review-planning`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/weekly-review-planning/…')`，不要相对 `references/legacy/` 解析。
 
 # Weekly Review and Planning
 

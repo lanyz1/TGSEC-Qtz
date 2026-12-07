@@ -1,5 +1,6 @@
 ---
 name: kerberoast-attack
+aliases: ["有域账号能不能烤票", "SPN怎么找出来", "不用预认证的号能烤吗", "票据导出来离线跑", "域里哪些号能烤"]
 description: "Kerberoasting 与 AS-REP Roasting 完整攻击方法论。当拥有任意域用户凭据（Kerberoasting）或发现无需预认证的账户（AS-REP Roasting）时使用。覆盖 SPN 发现、票据请求、离线破解、AES vs RC4 策略选择"
 metadata:
   tags: "kerberoast,asrep,kerberos,spn,tgs,hashcat,域攻击,票据,服务账户,离线破解"

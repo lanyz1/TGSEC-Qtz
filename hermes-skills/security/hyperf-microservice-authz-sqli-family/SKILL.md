@@ -1,5 +1,6 @@
 ---
 name: hyperf-microservice-authz-sqli-family
+aliases: ["自研PHP微服务鉴权能绕吗", "RPC接口有原始SQL注入", "微服务之间调用没鉴权", "鉴权挂了是不是全放开"]
 description: Use when 打自研 PHP 微服务 fail-open 鉴权+RPC原始SQL注入。
 ---
 

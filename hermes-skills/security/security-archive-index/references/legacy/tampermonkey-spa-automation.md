@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/tampermonkey-spa-automation/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/tampermonkey-spa-automation/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/tampermonkey-spa-automation/SKILL.md on 2026-10-21 -->
-
 ---
 name: tampermonkey-spa-automation
+aliases: ["油猴脚本注入单页应用", "Vue页面抓不到token", "油猴拦截接口请求", "单页轮询怎么写", "脚本一刷新就失效"]
 description: >-
   测绘引擎·Techniques for writing and debugging Tampermonkey user scripts against Single Page
   Applications (Vue/React) — API interception, token extraction, polling fallbacks, and
@@ -14,11 +10,16 @@ tier: ops
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/tampermonkey-spa-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tampermonkey-spa-automation/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/tampermonkey-spa-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tampermonkey-spa-automation/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/tampermonkey-spa-automation/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/tampermonkey-spa-automation/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/tampermonkey-spa-automation/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tampermonkey-spa-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tampermonkey-spa-automation/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tampermonkey-spa-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tampermonkey-spa-automation/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/tampermonkey-spa-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tampermonkey-spa-automation/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tampermonkey-spa-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tampermonkey-spa-automation/…')`，不要相对 `references/legacy/` 解析。
 
 # tampermonkey-spa-automation（测绘引擎）
 

@@ -1,5 +1,6 @@
 ---
 name: capability-primitive-search
+aliases: ["没rce怎么拼出来", "低危漏洞凑一起打", "读写执行原语拼rce"]
 description: >-
   能力原语+状态空间搜索:read/write/exec/ssrf等原语凑RCE等式A-F,低危映射,正反向搜索,跨域兑现。Use when no single RCE, chaining low-severity vulns, or deriving novel attack chains.
 metadata:

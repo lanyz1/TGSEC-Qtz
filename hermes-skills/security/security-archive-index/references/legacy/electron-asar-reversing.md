@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/electron-asar-reversing/SKILL.md on 2026-10-21 -->
-
 ---
 name: electron-asar-reversing
+aliases: ["asar包解开看授权逻辑", "软件卡密怎么破", "机器码绑定绕不过去", "electron程序怎么逆向"]
 description: >-
   测绘引擎·Use when cracking Electron/asar desktop apps (卡密/授权/机器码绑定).
 owned: true
@@ -9,7 +8,9 @@ tier: ops
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/electron-asar-reversing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/electron-asar-reversing/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/electron-asar-reversing/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/electron-asar-reversing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/electron-asar-reversing/…')`，不要相对 `references/legacy/` 解析。
 
 # electron-asar-reversing（测绘引擎）
 

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/third-party-repo-audit/SKILL.md on 2026-10-21 -->
-
 ---
 name: third-party-repo-audit
+aliases: ["下的仓库有没有后门", "跑之前先审一遍代码", "克隆的源码藏没藏东西", "这个依赖包干净吗"]
 description: >-
   测绘引擎·Audit a cloned/downloaded repo for backdoors before running.
 owned: true
@@ -9,7 +8,9 @@ tier: ops
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/third-party-repo-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/third-party-repo-audit/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/third-party-repo-audit/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/third-party-repo-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/third-party-repo-audit/…')`，不要相对 `references/legacy/` 解析。
 
 # third-party-repo-audit（测绘引擎）
 

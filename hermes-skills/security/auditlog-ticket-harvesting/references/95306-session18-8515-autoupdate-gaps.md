@@ -43,7 +43,7 @@ rsync(merger 内):根级文件(非目录)直接 get 到 /data_raw/<机器名>/ �
 首次实测:8515 index 36 项目/108 包件;gaps = 26 项目包件缺口 / 0 企业缺口。
 
 ## 部署要点(踩坑)
-- **主服 SSH 必须用私钥 C:\Users\Administrator\.ssh\v6_master_key 连接**(密码认证直接失败)。
+- **主服 SSH 必须用私钥 C:\Users\<USER>\.ssh\v6_master_key 连接**(密码认证直接失败)。
 - **主服时区 = UTC**(比北京慢 8 小时,日志时间对不上先换算)。
 - **bot 真身 = /opt/v6/pix_bot_server.py,不是 pix_bot_v3.py!** 上传 v3.py 不生效(进程跑的是 server.py)。改主服文件:读→replace→写回(避免覆盖主服独有改动);文件是 CRLF 行尾,**先 code.replace("\r\n","\n") 再匹配**,写回后 py_compile 验证。
 - merger 由 cron `*/5 * * * *` 跑(非常驻,单实例);部署后手动跑一次或等下一轮(rsync 4 台约 3-4 分钟)。

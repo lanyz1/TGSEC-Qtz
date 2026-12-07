@@ -1,5 +1,6 @@
 ---
 name: heapdump-lanniao-hunter
+aliases: ["堆转储里翻数据库密码", "内存快照里捞云AK", "上传的堆文件怎么抽凭据", "堆镜像里有redis口令吗"]
 description: "Use when heapdump/.hprof exposed: 蓝鸟猎手对象图抽凭据,禁只扫字节。heapdump 里找数据库密码/Redis 口令/云 AK。"
 ---
 

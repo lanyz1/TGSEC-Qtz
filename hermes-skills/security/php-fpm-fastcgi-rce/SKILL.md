@@ -1,5 +1,6 @@
 ---
 name: php-fpm-fastcgi-rce
+aliases: ["FPM能不能打到命令执行", "9000端口能连上吗", "FPM打进去怎么提权", "绕过disablefun"]
 description: "打 PHP-FPM/FastCGI: open_basedir 绕过+disable_functions RCE。"
 version: 1.0.0
 license: MIT

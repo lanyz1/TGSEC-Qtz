@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/local-resources/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/local-resources/SKILL.md on 2026-10-21 -->
 
 ---
 name: local-resources
@@ -8,7 +8,7 @@ metadata:
   tags: "dictionary,wordlist,payload,poc,ffuf,spray,resource,字典,工具"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/local-resources`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/local-resources/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/local-resources`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/local-resources/…')`，不要相对 `references/legacy/` 解析。
 
 # 本地资源库导航
 

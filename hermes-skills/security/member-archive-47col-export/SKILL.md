@@ -1,5 +1,6 @@
 ---
 name: member-archive-47col-export
+aliases: ["后台能导玩家档案吗", "会员库四十七列怎么导", "导出来的表格少字段", "后台导出功能在哪"]
 description: Use when 白标会员库导出后台 47 列玩家档案。
 triggers: 47列, 会员档案, 玩家列表导出, 会员表模板, MobileList, 脱库整理, 按表格格式整理
 ---

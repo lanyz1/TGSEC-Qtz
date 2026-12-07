@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/aflpp/SKILL.md on 2026-10-21 -->
-
 ---
 name: aflpp
+aliases: ["多核跑fuzz怎么配", "AFL++怎么起", "C项目模糊测试", "用什么fuzzer挖洞"]
 description: >-
  测绘引擎·AFL++ is a fork of AFL with better fuzzing performance and advanced features. Use
  for multi-core fuzzing of C/C++ projects. --- # AFL++ AFL++ is a fork of the original
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/aflpp`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/aflpp/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/aflpp/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/aflpp`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/aflpp/…')`，不要相对 `references/legacy/` 解析。
 
 # aflpp（测绘引擎）
 

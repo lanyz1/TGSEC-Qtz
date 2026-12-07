@@ -1,5 +1,6 @@
 ---
 name: cn-geo-gated-platform-access
+aliases: ["管理接口只让国内访问", "IP被限制了怎么进", "挂个国内节点再打", "海外IP打不开后台"]
 description: "Use when a CN platform geo- or IP-blocks its admin API."
 version: 1.0.0
 tags: [cn, geo-block, ip-allowlist, waf, domain-rotation, admin-api, invite-code, apk-bait]

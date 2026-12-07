@@ -1,5 +1,6 @@
 ---
 name: re-android-native
+aliases: ["so里jni怎么注册的", "把so抠出来看看", "native层逻辑怎么跟", "ida打开so找不到函数"]
 description: >
   Android 原生库 JNI 逆向：so 提取、JNI 注册还原、Native 逻辑分析。
   触发词：JNI、.so、Android native、xhook、IDA so

@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/app-layer-login-ratelimit/SKILL.md on 2026-10-21 -->
-
 ---
 name: app-layer-login-ratelimit
+aliases: ["登几次就被锁了", "全局401中间件怎么绕", "验证码能不能绕过", "撞库被限速了怎么办"]
 description: "Use when login lockout or global 401 write middleware."
 version: 0.1.0
 tags: [ratelimit, xff, login, auth-middleware, secret-gate, python-panel]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/app-layer-login-ratelimit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/app-layer-login-ratelimit/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/app-layer-login-ratelimit/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/app-layer-login-ratelimit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/app-layer-login-ratelimit/…')`，不要相对 `references/legacy/` 解析。
 
 # App-layer 登录限速键 · 全局写中间件路由预言机
 

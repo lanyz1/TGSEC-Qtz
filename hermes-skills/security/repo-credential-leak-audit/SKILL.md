@@ -1,5 +1,6 @@
 ---
 name: repo-credential-leak-audit
+aliases: ["代码仓库里翻到密钥", "git历史里有密码吗", "翻提交记录找凭据", "仓库泄露的AK能确认吗"]
 description: Use when checking if a repo leaked a specific credential.
 version: 1.0.0
 revision_date: 2026-10-17

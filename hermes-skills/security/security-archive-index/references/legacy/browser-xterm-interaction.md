@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/browser-xterm-interaction/SKILL.md on 2026-10-21 -->
-
 ---
 name: browser-xterm-interaction
+aliases: ["网页里那个终端怎么操作", "在线IDE终端读输出", "xterm拿终端回显"]
 description: Playwright Browser MCP 与 xterm.js 终端交互方法论。当需要通过浏览器操作网页内嵌终端、CTF 靶场伪终端、Cloud Shell、在线 IDE 中的终端时使用。覆盖终端内容读取（5 种方法）、命令执行、输出捕获、screenshot…
 metadata:
   tags: "browser,playwright,xterm,web-terminal,xtermjs,浏览器终端"
   category: "tool"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/browser-xterm-interaction`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/browser-xterm-interaction/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/browser-xterm-interaction/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/browser-xterm-interaction`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/browser-xterm-interaction/…')`，不要相对 `references/legacy/` 解析。
 
 # Playwright Browser MCP × Web 终端交互
 

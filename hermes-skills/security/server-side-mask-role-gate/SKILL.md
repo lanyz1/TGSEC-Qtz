@@ -1,5 +1,6 @@
 ---
 name: server-side-mask-role-gate
+aliases: ["接口只返打码的手机号", "脱敏数据还能还原吗", "打码身份证号有戏吗", "先看角色权限再谈还原"]
 description: "Use when 服务端遮罩的 PII 只回打码值：先判角色门再谈还原。"
 version: 0.1.0
 tags: [mask, pii, bola, role-gate, jwt, delivery]

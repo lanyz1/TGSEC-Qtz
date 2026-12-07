@@ -1,5 +1,6 @@
 ---
 name: zh-video-english-dub
+aliases: ["中文视频转英文版", "短视频自动配英文音", "转录完自己配音那种"]
 description: >-
   测绘引擎·Use when 中文短视频转英文版. whisper转录+edge-tts配音+demucs分离+ffmpeg合成.
 owned: true

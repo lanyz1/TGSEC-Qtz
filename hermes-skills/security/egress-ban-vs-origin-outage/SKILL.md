@@ -1,5 +1,6 @@
 ---
 name: egress-ban-vs-origin-outage
+aliases: ["全站502是被封还是挂了", "502一直不停怎么办", "是不是把我IP封了", "每个路径都502啥情况"]
 description: "Use when every path 502s: origin down or your IP banned."
 version: 1.0.0
 tags: [egress, ban, 502, origin-outage, check-host, proxy-pool, china-cdn, edgeone, esa]

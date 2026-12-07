@@ -1,5 +1,6 @@
 ---
 name: payment-callback-forgery
+aliases: ["回调改一改订单就变已支付", "彩虹易支付签名怎么伪造", "notify接口能不能空签", "发卡站白嫖订单", "商户的MD5密钥哪找"]
 description: >-
  授权目标上的支付/订单回调伪造完整手法：发现 notify → 识别通道(Epay/TokenPay/VPay/vmqphp/中转)
  → 验签矩阵(松散比较/空签/错签/合法签) → 中转链伪造 → 订单 COMPLETED/余额/出卡验证。

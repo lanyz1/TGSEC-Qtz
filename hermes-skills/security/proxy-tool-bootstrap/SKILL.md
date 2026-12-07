@@ -1,5 +1,6 @@
 ---
 name: proxy-tool-bootstrap
+aliases: ["被封了403怎么换路", "工具全没了怎么现场装", "要个外带OOB域名", "字典不够自己生成"]
 description: >-
   自找代理+工具自举:SOCKS5/HTTP/Tor换路序列,工具Python自举,字典自生成,OOB基础设施。Use when blocked by 403/429/WAF/timeout, missing tools, or needing OOB confirmation.
 metadata:

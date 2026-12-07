@@ -1,5 +1,6 @@
 ---
 name: report-writing
+aliases: ["H1上报告怎么写", "赏金报告标题怎么起", "漏洞报告要写人话", "impact怎么写才给分", "提交前要检查什么"]
 description: Bug bounty report writing for H1/Bugcrowd/Intigriti/Immunefi — report templates, human tone guidelines, impact-first writing, CVSS 3.1 scoring, title formula, impact statement formula, severity decision guide, downgrade counters, pre-submit checklist. Use after validating a finding and before submitting. Never use "could potentially" — prove it or don't report.
 version: 1.1.0
 revision_date: 2026-07-25

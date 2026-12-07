@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/cred-spray/SKILL.md on 2026-10-21 -->
-
 ---
 name: cred-spray
+aliases: ["拿密码去别的机器试", "怎么喷不锁账号", "撞库怕把号锁了", "同一个密码到处试"]
 description: "凭据喷洒与复用攻击。当已收集到用户名/密码/哈希后，需要验证凭据在其他服务/主机上是否有效时使用。覆盖密码喷洒策略（避免锁定）、凭据复用检测、PTH/PTK 攻击。用于扩大控制范围"
 metadata:
   tags: "credential,spray,brute,凭据喷洒,password spray,密码复用,pth,pass the hash,ntlm"
   category: "lateral"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/cred-spray`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cred-spray/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/cred-spray/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/cred-spray`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/cred-spray/…')`，不要相对 `references/legacy/` 解析。
 
 # 凭据喷洒攻击方法论
 

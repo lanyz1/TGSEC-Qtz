@@ -1,5 +1,6 @@
 ---
 name: cybersecurity-catalog
+aliases: ["有没有工控类技能", "39模块目录查一下", "我这边有没有SOC类", "取证技能有吗"]
 description: >-
  测绘引擎 39 模块网络安全分类目录。
  用户提到技能分类、39模块、PTES、信息搜集到治理合规、

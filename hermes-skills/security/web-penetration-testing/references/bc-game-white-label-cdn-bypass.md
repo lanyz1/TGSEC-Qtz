@@ -49,7 +49,7 @@ window._hdrs=[];var _set=XMLHttpRequest.prototype.setRequestHeader;XMLHttpReques
 - 错误格式 `{"timestamp":...,"status":401,"error":"Unauthorized","path":"/auth/register"}` = Spring Boot(网关/过滤器 401)。
 - **401 全端点 vs 404 区分**:401 = 路由存在但全局认证过滤器拦截(所有 /api/auth/* 都是 401 → 这些端点存在,只差认证头);404 JSON `{"code":1901,"msg":"Oops, coco is gone!"}` = 应用层自定义 404(路径不存在);404 nginx HTML = 网关层不存在。
 - 开放端点示例(游客可访问):`/api/account/get/`、`/api/user/amount/`(多币种余额)、`/api/account/device/isRegistered`、`/api/game/support/*`、`/api/payment/deposit/history/`、`/api/payment/withdraw/history/`。
-- 高额榜单/最近中奖接口(`/api/game/support/home/v2/high-rollers/`、`/v3/recent-big-wins/`)泄露玩家昵称+金额 = 隐私信息泄露,可作报告素材。
+- 高额榜单/最近中奖接口(`/api/game/support<WORKDIR>/high-rollers/`、`/v3/recent-big-wins/`)泄露玩家昵称+金额 = 隐私信息泄露,可作报告素材。
 - SPA catch-all 干扰:`/actuator`、`/swagger` 等返回 200 + HTML(index.html)= 前端路由捕获,**不是真实后端端点**;真实后端在 `/api/` 前缀下,探测要带 /api/。
 
 ## 6. 陷阱

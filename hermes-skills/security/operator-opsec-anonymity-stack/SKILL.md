@@ -1,5 +1,6 @@
 ---
 name: operator-opsec-anonymity-stack
+aliases: ["操作的时候怎么不被溯源", "七层匿名栈怎么搭", "身份分舱怎么做才不串", "打的时候怎么把自己藏住"]
 description: Use when 操作者隐匿/反溯源：七层匿名栈与身份分舱
 ---
 

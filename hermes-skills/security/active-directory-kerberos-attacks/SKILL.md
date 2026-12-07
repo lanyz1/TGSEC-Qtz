@@ -1,8 +1,11 @@
 ---
 name: active-directory-kerberos-attacks
+aliases: ["kerberoast爆破SPN", "SPN服务账号怎么找", "黄金票据怎么造出来", "服务票据离线跑密码"]
 description: >-
   Kerberos attack playbook for Active Directory. Use when targeting AD authentication via AS-REP roasting, Kerberoasting, golden/silver/diamond tickets, delegation abuse, or pass-the-ticket attacks.
-tags: [kerberoasting, kerberoast, asreproast, as-rep, 域内认证, 票据, 域内提权]
+  中文说法：kerberoast 拿 SPN 爆破、SPN 服务账号枚举、GetUserSPNs、
+  AS-REP 爆破、服务票据离线爆破。
+tags: [kerberoasting, kerberoast, asreproast, as-rep, 域内认证, 票据, 域内提权, spn, getuserspns, 爆破]
 ---
 
 # SKILL: Kerberos Attack Playbook — Expert AD Attack Guide

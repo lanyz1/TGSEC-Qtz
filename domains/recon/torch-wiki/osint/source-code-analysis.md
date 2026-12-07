@@ -169,7 +169,7 @@ mv ./snyk /usr/local/bin/
 docker run -it \
     -e "SNYK_TOKEN=<TOKEN>" \
     -v "<PROJECT_DIRECTORY>:/project" \
-    -v "/home/user/.gradle:/home/node/.gradle" \
+    -v "<WORKDIR>/.gradle:<WORKDIR>/.gradle" \
 snyk/snyk:gradle:6.4 test --org=my-org-name
 ```
 

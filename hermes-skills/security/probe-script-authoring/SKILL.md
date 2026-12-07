@@ -1,5 +1,6 @@
 ---
 name: probe-script-authoring
+aliases: ["写个探针脚本", "1day模板怎么加路由", "脚本里授权闸门怎么加", "探测脚本模板放哪"]
 description: Use when 写 tools/ops 探针脚本、加 1day 模板路由或自检授权闸门。
 ---
 

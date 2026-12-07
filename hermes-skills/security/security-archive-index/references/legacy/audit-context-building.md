@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/audit-context-building/SKILL.md on 2026-10-21 -->
-
 ---
 name: audit-context-building
+aliases: ["审计前先看懂代码", "这函数干啥的先摸清", "不熟的代码怎么开审"]
 description: >-
  测绘引擎·Understand a codebase before looking for bugs in it - what each function assumes,
  what it guarantees, and what it depends on elsewhere. Use when starting an audit, threat
@@ -11,7 +10,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/audit-context-building`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/audit-context-building/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/audit-context-building/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/audit-context-building`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/audit-context-building/…')`，不要相对 `references/legacy/` 解析。
 
 # audit-context-building（测绘引擎）
 

@@ -1,5 +1,6 @@
 ---
 name: unauth-rce-2026-11-pack
+aliases: ["2026年11月那批未授权打点", "最近那批不用登录就能打", "未授权直接命令执行", "这批rce能不能打通"]
 description: "Use when 撞到 2026-11 未授权 RCE 集中包。"
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: claude-bughunter
+aliases: ["漏洞赏金怎么挖", "已披露报告哪里找", "SRC报告能复现吗", "bounty目标怎么选"]
 description: "Use for bug bounty and disclosed-report hunts."
 version: 1.0.0
 ---

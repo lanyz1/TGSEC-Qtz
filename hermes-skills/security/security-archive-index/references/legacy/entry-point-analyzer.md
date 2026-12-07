@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/entry-point-analyzer/SKILL.md on 2026-10-21 -->
-
 ---
 name: entry-point-analyzer
+aliases: ["合约里哪些函数改状态", "外部能调的入口在哪", "这合约谁都能调吗", "权限函数都列出来", "审智能合约时"]
 description: >-
  测绘引擎·Analyzes smart contract codebases to identify state-changing entry points for
  security auditing. Detects externally callable functions that modify state, categorizes
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/entry-point-analyzer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/entry-point-analyzer/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/entry-point-analyzer/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/entry-point-analyzer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/entry-point-analyzer/…')`，不要相对 `references/legacy/` 解析。
 
 # entry-point-analyzer（测绘引擎）
 

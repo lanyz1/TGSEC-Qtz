@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/buyer-facing-api-unauth-chain/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/buyer-facing-api-unauth-chain/SKILL.md on 2026-10-21 -->
 
 ---
 name: buyer-facing-api-unauth-chain
@@ -6,7 +6,7 @@ description: >-
   Use when 只有买家/公开前端 API 可打（商家后台全 401）时：买家面未鉴权链 + 应用层节流记账键伪造。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/buyer-facing-api-unauth-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/buyer-facing-api-unauth-chain/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/buyer-facing-api-unauth-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/buyer-facing-api-unauth-chain/…')`，不要相对 `references/legacy/` 解析。
 
 # buyer-facing-api-unauth-chain
 

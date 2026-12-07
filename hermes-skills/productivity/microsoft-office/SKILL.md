@@ -1,5 +1,6 @@
 ---
 name: microsoft-office
+aliases: ["office文档怎么读", "生成word报告", "改excel表格", "word文档内容提取"]
 description: Create, read, and edit Word, PowerPoint, and Excel files.
 version: 2.0.0
 author: Nous Research

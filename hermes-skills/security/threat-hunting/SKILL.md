@@ -1,5 +1,6 @@
 ---
 name: threat-hunting
+aliases: ["蓝队怎么主动猎杀", "Sigma规则怎么写", "SIEM查询怎么设计", "这个告警能检出吗"]
 description: Use for blue-team threat hunting, detection engineering with Sigma/YARA, SIEM query design, and incident detection validation.
 ---
 

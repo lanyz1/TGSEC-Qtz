@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/qavlixor-order-gen-rules/SKILL.md on 2026-10-21 -->
-
 ---
 name: qavlixor-order-gen-rules
+aliases: ["后台手动开单怎么走", "生成订单规则在哪看", "改订单会不会串到别的模块", "订单生成完还要对哪些账"]
 description: >-
   测绘引擎·用 when 修改 qavlixor 订单生成(管理端生成订单)相关功能。生成规则+全链路联动+改动检查清单。
 owned: true
@@ -9,7 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-order-gen-rules`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-order-gen-rules/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/qavlixor-order-gen-rules/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/qavlixor-order-gen-rules`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/qavlixor-order-gen-rules/…')`，不要相对 `references/legacy/` 解析。
 
 # qavlixor-order-gen-rules（测绘引擎）
 

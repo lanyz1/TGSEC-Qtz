@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/gfw-proxy-downloads/SKILL.md on 2026-10-21 -->
-
 ---
 name: gfw-proxy-downloads
+aliases: ["被墙的文件下不下来", "挂本地代理下APK", "下release一直超时"]
 description: >-
   测绘引擎·Use when downloading GFW-blocked files/APKs via local proxy.
 owned: true
@@ -9,7 +8,9 @@ tier: ops
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/gfw-proxy-downloads`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/gfw-proxy-downloads/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/gfw-proxy-downloads/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/gfw-proxy-downloads`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/gfw-proxy-downloads/…')`，不要相对 `references/legacy/` 解析。
 
 # gfw-proxy-downloads（测绘引擎）
 

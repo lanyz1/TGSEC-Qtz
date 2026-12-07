@@ -1,5 +1,6 @@
 ---
 name: xlsx-processing-pro
+aliases: ["表格清洗怎么做", "excel公式批量算", "csv合并到一起", "给表格加个图表"]
 description: >-
  测绘引擎·Use this skill any time a spreadsheet file is the primary input or output. This
  means any task where the user wants to: open, read, edit, or fix an existing .xlsx,

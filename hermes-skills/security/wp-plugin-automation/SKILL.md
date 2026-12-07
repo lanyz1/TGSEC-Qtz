@@ -1,5 +1,6 @@
 ---
 name: wp-plugin-automation
+aliases: ["批量跑wp插件cve", "几百个站自动测插件洞", "脚本自动扒插件版本", "readme.txt批量读版本"]
 description: "Scripts and workflows to batch-test popular WordPress plugin CVEs across hundreds of domains. Covers automated plugin detection, version extraction from readme.txt, CVE matching against a curated matrix of high-impact plugin vulnerabilities (ElementsKit, Revslider, WPDM, Gravity Forms, Contact Form 7, Jetpack, WP File Manager, GSpeech), and exploitation PoC generation. Use after initial WordPress detection recon — when you have a target list of WP domains and need to find which specific plugin CVEs are exploitable at scale."
 version: 1.1.0
 revision_date: 2026-07-25

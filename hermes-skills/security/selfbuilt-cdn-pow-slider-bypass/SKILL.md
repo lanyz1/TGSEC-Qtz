@@ -1,5 +1,6 @@
 ---
 name: selfbuilt-cdn-pow-slider-bypass
+aliases: ["自建CDN又是算力又是滑块", "滑块加算力怎么过", "验证码拼图过不去", "两层校验卡死了"]
 description: Use when a self-built CDN gates with PoW plus slider.
 category: security
 ---

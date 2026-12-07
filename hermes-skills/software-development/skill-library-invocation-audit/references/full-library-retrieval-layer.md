@@ -6,11 +6,11 @@
 
 | 文件 | 作用 |
 |---|---|
-| `/root/.hermes/arsenal/arsenal_build.py` | 遍历全部 `SKILL.md`，解析 frontmatter、启用状态、legacy 路径、标题、摘要，写 `arsenal.db` |
-| `/root/.hermes/arsenal/skill_find.py` | 查询、打分、阶段过滤、深搜，输出状态 + load 命令 + `body_path` |
+| `<DSH_HOME>/arsenal/arsenal_build.py` | 遍历全部 `SKILL.md`，解析 frontmatter、启用状态、legacy 路径、标题、摘要，写 `arsenal.db` |
+| `<DSH_HOME>/arsenal/skill_find.py` | 查询、打分、阶段过滤、深搜，输出状态 + load 命令 + `body_path` |
 | `/usr/local/bin/skill_find` | shell 包装，直接 `skill_find "..."` |
-| `/root/.hermes/arsenal/selftest.py` | 30 条实战问句路由回归 |
-| `/root/.hermes/arsenal/fix_legacy_paths2.py` | 给 legacy 卡插入原目录提示（幂等） |
+| `<DSH_HOME>/arsenal/selftest.py` | 30 条实战问句路由回归 |
+| `<DSH_HOME>/arsenal/fix_legacy_paths2.py` | 给 legacy 卡插入原目录提示（幂等） |
 
 ## 数据模型
 
@@ -37,7 +37,7 @@
 legacy 副本在 `<目录卡>/references/legacy/<旧卡名>.md`，但卡内 `references/...`、`scripts/...`、`templates/...` 相对**原目录**。每张 legacy 卡在 frontmatter 闭区间后插入：
 
 ```markdown
-> 归档卡：原目录 `/root/.hermes/skills/security/<旧卡名>`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<原目录>/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/<旧卡名>`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<原目录>/…')`，不要相对 `references/legacy/` 解析。
 ```
 
 **踩过的坑**：legacy 文件开头有 `<!-- archived from ... -->`，若只判断 `startswith('---')` 会走 else，把提示追加到 EOF，等于没加。必须正则找 frontmatter 的 `^---$` 开/闭区间，插在闭区间后；`fix_legacy_paths2.py` 已幂等。
@@ -47,8 +47,8 @@ legacy 副本在 `<目录卡>/references/legacy/<旧卡名>.md`，但卡内 `ref
 ## 验收
 
 ```bash
-python3 /root/.hermes/arsenal/arsenal_build.py
-python3 /root/.hermes/arsenal/selftest.py
+python3 <DSH_HOME>/arsenal/arsenal_build.py
+python3 <DSH_HOME>/arsenal/selftest.py
 ```
 
 - `total=2173 enabled=374 disabled=1799 legacy=1856`；1,856 张 legacy 全部有 catalog + body_path，0 缺失。

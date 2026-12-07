@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/asset-family-expansion-and-triage/SKILL.md on 2026-10-21 -->
-
 ---
 name: asset-family-expansion-and-triage
+aliases: ["从域名反查一堆站", "白标站群怎么捞", "全端口扫完先筛哪个", "扩出来的资产先看谁"]
 description: "Use when 从已知域/IP 反查扩出同族资产(同源站白标站群/全端口)并初筛新面服务。"
 version: 1.0.0
 tags: [recon, expansion, asset-family, port-service, egress, whitelabel]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/asset-family-expansion-and-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/asset-family-expansion-and-triage/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/asset-family-expansion-and-triage/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/asset-family-expansion-and-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/asset-family-expansion-and-triage/…')`，不要相对 `references/legacy/` 解析。
 
 # 资产族扩线 + 新面服务初筛
 

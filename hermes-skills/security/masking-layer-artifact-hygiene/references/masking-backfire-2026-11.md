@@ -34,7 +34,7 @@ cve-2026-<num>-react-server-components-rce  → cve-react-server-components-rce
 
 ```python
 import glob, re
-for p in glob.glob('/root/.hermes/skills/**/SKILL.md', recursive=True):
+for p in glob.glob('<DSH_HOME>/skills/**/SKILL.md', recursive=True):
     t = open(p, encoding='utf-8').read()
     head = t[:400]
     if re.search(r'(?m)^name:\s*cve-2026-\d{6}-', head):
@@ -50,7 +50,7 @@ for p in glob.glob('/root/.hermes/skills/**/SKILL.md', recursive=True):
 
 ```python
 import re
-cp = '/root/.hermes/config.yaml'
+cp = '<DSH_HOME>/config.yaml'
 raw = open(cp, encoding='utf-8').read()
 PAT = re.compile(r'cve-20\d\d-\d{6}-(moodle-qbank-sqli|fortisiem-grpc-rce|wp-brotli-rce)')
 new_raw, n = PAT.subn(lambda m: 'cve-' + m.group(1), raw)
@@ -62,7 +62,7 @@ open(cp, 'w', encoding='utf-8').write(new_raw)
 
 ### 3. 四机分发
 
-打包用 `grep -rl '^name: cve-java4shell$' /root/.hermes/skills` **找卡**（不是 `find` 目录名，
+打包用 `grep -rl '^name: cve-java4shell$' <DSH_HOME>/skills` **找卡**（不是 `find` 目录名，
 因为目录名还是旧的、name 已经变了），`tar -czf` → scp → 远端 `tar -xzf` → 各自重建索引。
 
 ## 第二个坑：scp 已经传了，远端命令不能再 `cat >`

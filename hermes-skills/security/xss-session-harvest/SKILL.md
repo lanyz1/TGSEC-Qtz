@@ -1,5 +1,6 @@
 ---
 name: xss-session-harvest
+aliases: ["存储型打运营cookie", "钓管理员登录态", "偷后台会话怎么搞", "盲打收管理员会话"]
 description: "Use when harvesting operator sessions via stored XSS."
 version: 0.1.0
 tags: [xss, session-harvest, admin-panel, payload-delivery, https-hook]

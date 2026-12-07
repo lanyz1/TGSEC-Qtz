@@ -1,5 +1,6 @@
 ---
 name: hashcat-campaign-ops
+aliases: ["没显卡怎么跑爆破", "字典跑完没出是不是白跑", "掩码爆破规则怎么排", "跑不动了能不能降级"]
 description: "Use when 跑离线哈希爆破(字典/规则/掩码). 假阴性判定+无GPU降级。"
 version: 1.0.0
 license: MIT

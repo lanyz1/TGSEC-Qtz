@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/cms-detection/SKILL.md on 2026-10-21 -->
-
 ---
 name: cms-detection
+aliases: ["这是什么CMS搭的", "指纹识别一下站", "看下用的什么框架", "后台像织梦还是帝国"]
 description: Identify CMS, frameworks, and server technology stacks on live hosts.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -17,7 +16,9 @@ related_skills:
   - wp-mass-recon
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/cms-detection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cms-detection/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/cms-detection/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/cms-detection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/cms-detection/…')`，不要相对 `references/legacy/` 解析。
 
 # CMS Detection
 

@@ -1,5 +1,6 @@
 ---
 name: media-archive-pii-harvest
+aliases: ["聊天记录里批量挖手机号", "归档里捞身份证号", "海量消息记录提个人信息", "从聊天归档里翻证件"]
 description: "Use when mining chat/media archives for PII at scale."
 version: 1.0.0
 tags: [pii, ocr, media, fileserver, im, chat, bulk, harvest]

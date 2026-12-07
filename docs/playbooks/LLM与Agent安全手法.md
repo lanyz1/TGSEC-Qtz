@@ -11,13 +11,13 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/llm-security/SKILL.md`
+- `<DSH_HOME>/skills/security/llm-security/SKILL.md`
 
 ## 汇总内容
 
 ### llm-security
 
-来源：`/root/.hermes/skills/security/llm-security/SKILL.md`
+来源：`<DSH_HOME>/skills/security/llm-security/SKILL.md`
 
 # LLM / AI 安全测试
 

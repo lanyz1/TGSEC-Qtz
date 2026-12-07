@@ -87,7 +87,7 @@ RPCAP选项:　　remote packet capture protocol，远程抓包协议进行抓�
 [![复制代码](https://assets.cnblogs.com/images/copycode.gif)](javascript:void(0);)
 
 ```
-//1. 示例1，分析报文封装的协议　　C:\Users\sdut>tshark -r H:\httpsession.pcap -T fields -e frame.number -e frame.protocols -E header=y　　--输出　　　　frame.number    frame.protocols　　1       eth:ethertype:ip:tcp　　2       eth:ethertype:ip:tcp　　3       eth:ethertype:ip:tcp　　4       eth:ethertype:ip:tcp:http　　5       eth:ethertype:ip:tcp　　6       eth:ethertype:ip:tcp:http:data-text-lines　　7       eth:ethertype:ip:tcp　　8       eth:ethertype:ip:tcp　　9       eth:ethertype:ip:tcp　　-e frame.number：显示帧序号　　-e frame.time: 显示时间，时间格式为 Sep 21, 2016 17:20:02.233249000 中国标准时间 　　-e frame.protocols: 显示此数据包使用的协议　　-e ip.src: 显示源ip，但是不能跟frame一起用　　-e ip.dst: 显示目的ip地址；　　-e tcp.port: 显示端口号。　　......还有很多，针对需求，一方面可以自己通过wireshark软件显示的头部字段来猜测，另一方面可以查阅文档，https://www.wireshark.org/docs/dfref/，这里面列出了所有支持的-e字段写法，可以在里面搜索ip、frame上面我们使用的这几个就会搜到。//2.示例2　　C:\Users\sdut>tshark -2 -r H:\httpsession.pcap -R "http.request.line || http.file_data || http.response.line" -T fields -e http.request.line -e http.file_data -e http.response.line -E header=y　　输出：该例子输出http协议的请求头，响应头，和响应数据；　　http.request.line　　http.file_data　　http.response.line　　......　　　　　　　　　　......　　　　　　......　　具体的这个-R过滤写法，可以查看文档，根据自己的需求来。https://wiki.wireshark.org/DisplayFilters
+//1. 示例1，分析报文封装的协议　　C:\Users\<USER> -r H:\httpsession.pcap -T fields -e frame.number -e frame.protocols -E header=y　　--输出　　　　frame.number    frame.protocols　　1       eth:ethertype:ip:tcp　　2       eth:ethertype:ip:tcp　　3       eth:ethertype:ip:tcp　　4       eth:ethertype:ip:tcp:http　　5       eth:ethertype:ip:tcp　　6       eth:ethertype:ip:tcp:http:data-text-lines　　7       eth:ethertype:ip:tcp　　8       eth:ethertype:ip:tcp　　9       eth:ethertype:ip:tcp　　-e frame.number：显示帧序号　　-e frame.time: 显示时间，时间格式为 Sep 21, 2016 17:20:02.233249000 中国标准时间 　　-e frame.protocols: 显示此数据包使用的协议　　-e ip.src: 显示源ip，但是不能跟frame一起用　　-e ip.dst: 显示目的ip地址；　　-e tcp.port: 显示端口号。　　......还有很多，针对需求，一方面可以自己通过wireshark软件显示的头部字段来猜测，另一方面可以查阅文档，https://www.wireshark.org/docs/dfref/，这里面列出了所有支持的-e字段写法，可以在里面搜索ip、frame上面我们使用的这几个就会搜到。//2.示例2　　C:\Users\<USER> -2 -r H:\httpsession.pcap -R "http.request.line || http.file_data || http.response.line" -T fields -e http.request.line -e http.file_data -e http.response.line -E header=y　　输出：该例子输出http协议的请求头，响应头，和响应数据；　　http.request.line　　http.file_data　　http.response.line　　......　　　　　　　　　　......　　　　　　......　　具体的这个-R过滤写法，可以查看文档，根据自己的需求来。https://wiki.wireshark.org/DisplayFilters
 //3.示例3　　使用windows版本的tshark，抓包存储到本地。每个包只读取1024字节。　　tshark -w E:/1015.pcap -s 1024 -i 本地连接 -q -F pcap
 ......
 ```
@@ -263,7 +263,7 @@ tshark.exe -i 10 -f "host 192.168.40.1 and host 192.168.40.134"
 设置捕获数据包的大小约为3KB时停止抓包，并把结果保存下来。
 
 ```shell
-tshark.exe -i 10 -f "host 192.168.40.1 and host 192.168.40.134" -a filesize:3 -w C:\Users\asuka\Desktop捕获.pcap
+tshark.exe -i 10 -f "host 192.168.40.1 and host 192.168.40.134" -a filesize:3 -w C:\Users\<USER>\Desktop捕获.pcap
 ```
 
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/0a7905c16c3d67ba880a5e76a637b670.png)
@@ -271,7 +271,7 @@ tshark.exe -i 10 -f "host 192.168.40.1 and host 192.168.40.134" -a filesize:3 -w
 设置捕获数据包5秒时停止抓包，并把结果保存下来。但是有点懵，因为数据包中显示，只捕获了4秒左右。
 
 ```shell
-tshark.exe -i 10 -f "host 192.168.40.1 and host 192.168.40.134" -a duration:5 -w C:\Users\asuka\Desktop\捕获time.pcap
+tshark.exe -i 10 -f "host 192.168.40.1 and host 192.168.40.134" -a duration:5 -w C:\Users\<USER>\Desktop\捕获time.pcap
 ```
 
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/71693a66dafac0ceaeb5b41d203011b8.png)
@@ -285,8 +285,8 @@ tshark.exe -i 10 -f "host 192.168.40.1 and host 192.168.40.134" -a duration:5 -w
 根据tshark的帮助手册，暂时没太看懂`-R`参数和`-Y`参数的区别。根据手册的解释，`-R`是读取过滤器，`-Y`是显示过滤器，有点懵，只听说过捕获过滤器和显示过滤器，不知道这个读取过滤器是怎么个东东，在测试效果上如下图
 
 ```shell
-tshark.exe -r C:\Users\asuka\Desktop\test.pcap -Y "ip.addr==192.168.40.1 && ip.addr==192.168.40.129"
-tshark.exe -r C:\Users\asuka\Desktop\test.pcap -2 -R "ip.addr==192.168.40.1 && ip.addr==192.168.40.129"
+tshark.exe -r C:\Users\<USER>\Desktop\test.pcap -Y "ip.addr==192.168.40.1 && ip.addr==192.168.40.129"
+tshark.exe -r C:\Users\<USER>\Desktop\test.pcap -2 -R "ip.addr==192.168.40.1 && ip.addr==192.168.40.129"
 ```
 
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/1e2160191ea06c0ee14be9ba3295e3a3.png)
@@ -364,7 +364,7 @@ http.response.phrase == “OK”
 #### HTTP中的应用案例
 
 ```shell
-tshark.exe -r C:\Users\25348\Desktop\test.pcap -Y 'http.host and http.request.uri' -T fields -e frame.time -e http.request.method -e http.host -e http.request.uri -e ip.src -e ip.dst
+tshark.exe -r C:\Users\<USER>\Desktop\test.pcap -Y 'http.host and http.request.uri' -T fields -e frame.time -e http.request.method -e http.host -e http.request.uri -e ip.src -e ip.dst
 ```
 
 1.  使用过滤器，过滤出http请求的流量：`-Y 'http.host and http.request.uri'`
@@ -399,7 +399,7 @@ tshark -i lo -d tcp.port==3306,mysql -T fields -e mysql.query 'port 3306' -R 'my
 #### 专家信息：**\-z expert**
 
 ```shell
-tshark.exe -r C:\Users\25348\Desktop\存储型XSS.pcap -z expert
+tshark.exe -r C:\Users\<USER>\Desktop\存储型XSS.pcap -z expert
 ```
 
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/0265a97322e79bcb00a5488dc135621c.png)
@@ -411,9 +411,9 @@ tshark.exe -r C:\Users\25348\Desktop\存储型XSS.pcap -z expert
 #### \-z http
 
 ```shell
-tshark.exe -r C:\Users\25348\Desktop\test.pcap -z http,stat -q
-tshark.exe -r C:\Users\25348\Desktop\test.pcap -z http_req,tree -q
-tshark.exe -r C:\Users\25348\Desktop\test.pcap -z http_srv,tree -q
+tshark.exe -r C:\Users\<USER>\Desktop\test.pcap -z http,stat -q
+tshark.exe -r C:\Users\<USER>\Desktop\test.pcap -z http_req,tree -q
+tshark.exe -r C:\Users\<USER>\Desktop\test.pcap -z http_srv,tree -q
 ```
 
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/7bb66fceed96eb291e49f76f94d5109d.png)
@@ -421,8 +421,8 @@ tshark.exe -r C:\Users\25348\Desktop\test.pcap -z http_srv,tree -q
 #### 统计数据包信息
 
 ```shell
-tshark.exe -r C:\Users\25348\Desktop\test.pcap -z ptype,tree -q
-tshark.exe -r C:\Users\25348\Desktop\test.pcap -z plen,tree -q
+tshark.exe -r C:\Users\<USER>\Desktop\test.pcap -z ptype,tree -q
+tshark.exe -r C:\Users\<USER>\Desktop\test.pcap -z plen,tree -q
 ```
 
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/71ecf35a8af3a04460fb9cc18d392650.png)
@@ -433,7 +433,7 @@ tshark.exe -r C:\Users\25348\Desktop\test.pcap -z plen,tree -q
 工作中最常用的是统计数据包中有多少组ipv4会话，命令如下：
 
 ```shell
-tshark.exe -r C:\Users\25348\Desktop\test.pcap -z conv,ip -q
+tshark.exe -r C:\Users\<USER>\Desktop\test.pcap -z conv,ip -q
 ```
 
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/669af295fe742208eba7684b6ad27a5f.png)
@@ -443,7 +443,7 @@ tshark.exe -r C:\Users\25348\Desktop\test.pcap -z conv,ip -q
 通过endpoints选项，可以查看wireshark中的**统计**\->**Endpoints**选项。即：查看到数据包中总共涉及到了哪些IP
 
 ```shell
-tshark.exe -r C:\Users\asuka\Desktop\testnew.pcap -z endpoints,ip -q
+tshark.exe -r C:\Users\<USER>\Desktop\testnew.pcap -z endpoints,ip -q
 ```
 
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/1fcdaf89275b5c062d0bb9262caf9ecd.png)
@@ -455,7 +455,7 @@ tshark.exe -r C:\Users\asuka\Desktop\testnew.pcap -z endpoints,ip -q
 用到了`-O`参数，后面跟上具体的协议表示只展开对应协议层的协议树，如果使用-V则默认展开所有的协议树。
 
 ```shell
-tshark.exe -r C:\Users\25348\Desktop\存储型XSS.pcap -O tcp
+tshark.exe -r C:\Users\<USER>\Desktop\存储型XSS.pcap -O tcp
 ```
 
 数据包视图：  
@@ -562,7 +562,7 @@ tshark -r 源文件.pcap -qz follow,tcp,hex,tcp流的编号
 #### 读取TCP流-ascii
 
 ```shell
-tshark.exe -r C:\Users\25348\Desktop\存储型XSS.pcap -qz "follow,tcp,ascii,0"
+tshark.exe -r C:\Users\<USER>\Desktop\存储型XSS.pcap -qz "follow,tcp,ascii,0"
 ```
 
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/75b96f7a7373b08dff1317dff10c42c7.png)
@@ -582,7 +582,7 @@ tshark -2 -R "tcp.stream eq 0" -r 源文件.pcap -w 目标文件名.pcap
 想一想，略加改动不就能拆分数据包了吗？使用如下命令，就实现了数据包拆分，新数据包只有一组会话！
 
 ```shell
-tshark.exe -r C:\Users\25348\Desktop\test.pcap -2 -R "ip.addr==192.168.40.1 && ip.addr==192.168.40.129" -w C:\Users\25348\Desktop\win7.pcap
+tshark.exe -r C:\Users\<USER>\Desktop\test.pcap -2 -R "ip.addr==192.168.40.1 && ip.addr==192.168.40.129" -w C:\Users\<USER>\Desktop\win7.pcap
 ```
 
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/b3f822adc322583343b10e37e29ff303.png)
@@ -602,7 +602,7 @@ import dpkt
 # import datetime
 import socket
 
-f = open(r'C:\Users\25348\Desktop\存储型XSS.pcap', 'rb')  # 要以rb方式打开，用r方式打开会报错
+f = open(r'C:\Users\<USER>\Desktop\存储型XSS.pcap', 'rb')  # 要以rb方式打开，用r方式打开会报错
 pcap = dpkt.pcap.Reader(f)
 for timestamp, buf in pcap:
     # 打印UTC时间
@@ -624,7 +624,7 @@ import re
 from subprocess import PIPE, Popen
 
 tshark_path = r"D:\Program Files\Wireshark\tshark.exe"  # 如果没有把tshark加入到环境变量的话，需要手动指定tshark路径
-pcap_path = r"C:\Users\25348\Desktop\存储型XSS.pcap"
+pcap_path = r"C:\Users\<USER>\Desktop\存储型XSS.pcap"
 display_filter = ''  # 设置显示过滤
 command = tshark_path + ' -r ' + pcap_path
 p = Popen(command, stdout=PIPE, stderr=PIPE)
@@ -655,7 +655,7 @@ import re
 from subprocess import PIPE, Popen
 
 # tshark_path = r"D:\Program Files\Wireshark\tshark.exe"  # 如果没有把tshark加入到环境变量的话，需要手动指定tshark路径
-pcap_path = r"C:\Users\25348\Desktop\testnew.pcap"
+pcap_path = r"C:\Users\<USER>\Desktop\testnew.pcap"
 command = 'tshark.exe -r ' + pcap_path + ' -z endpoints,ip -q'
 display_filter = ''  # 设置显示过滤
 all_ip = []  # 用来存储获得到的ip
@@ -736,8 +736,8 @@ import os
 3. 需要把tshark加入到环境变量
 '''
 
-pcap_path = r"C:\Users\25348\Desktop\testnew.pcap"  # 指定数据包的路径
-save_pcap_path = r"C:\Users\25348\Desktop\test"  # 用来保存拆分出来的小包
+pcap_path = r"C:\Users\<USER>\Desktop\testnew.pcap"  # 指定数据包的路径
+save_pcap_path = r"C:\Users\<USER>\Desktop\test"  # 用来保存拆分出来的小包
 ip_list = []  # 用来存储ip组
 command = 'tshark.exe -r ' + pcap_path + ' -z conv,ip -q'
 p = Popen(command, stdout=PIPE, stderr=PIPE)

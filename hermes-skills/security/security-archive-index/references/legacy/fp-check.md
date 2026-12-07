@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/fp-check/SKILL.md on 2026-10-21 -->
-
 ---
 name: fp-check
+aliases: ["这个洞是不是误报", "帮我确认下真能打", "扫出来的得验一下", "到底真洞还是假洞"]
 description: >-
  测绘引擎·Systematically verifies suspected security bugs to eliminate false positives,
  producing a TRUE POSITIVE or FALSE POSITIVE verdict with documented evidence for each.
@@ -12,7 +11,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/fp-check`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/fp-check/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/fp-check/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/fp-check`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/fp-check/…')`，不要相对 `references/legacy/` 解析。
 
 # fp-check（测绘引擎）
 

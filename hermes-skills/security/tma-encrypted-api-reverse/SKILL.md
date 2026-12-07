@@ -1,5 +1,6 @@
 ---
 name: tma-encrypted-api-reverse
+aliases: ["TMA接口加密怎么破", "initData校验能绕吗", "ECDH密钥怎么还原", "自研加密接口怎么逆"]
 description: Use when 打 TMA 自研加密 API:ECDH/AES-GCM/HMAC+initData。
 ---
 

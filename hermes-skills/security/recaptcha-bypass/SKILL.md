@@ -1,5 +1,6 @@
 ---
 name: recaptcha-bypass
+aliases: ["谷歌验证码过不去", "图块选择怎么自动点", "音频验证能转文字过吗", "注册卡在人机验证"]
 description: "自动化 reCAPTCHA v2/v3 绕过：YOLO 图块识别 + 音频 ASR 转写。触发：reCAPTCHA/Google 验证码/图块选择/音频挑战。"
 version: 2.0.0
 license: MIT

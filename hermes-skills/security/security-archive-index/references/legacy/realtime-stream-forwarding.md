@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/realtime-stream-forwarding/SKILL.md on 2026-10-21 -->
-
 ---
 name: realtime-stream-forwarding
+aliases: ["把日志实时推到TG", "目标机器日志转发到bot", "实时流怎么导出来推送", "日志接机器人上能配吗"]
 description: Use when 要把目标系统实时流导出并推送到 TG bot。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/realtime-stream-forwarding`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/realtime-stream-forwarding/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/realtime-stream-forwarding/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/realtime-stream-forwarding`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/realtime-stream-forwarding/…')`，不要相对 `references/legacy/` 解析。
 
 # 实时流导出转发（Realtime Stream Forwarding）
 

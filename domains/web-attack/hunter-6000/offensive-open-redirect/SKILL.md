@@ -1,3 +1,8 @@
+---
+name: offensive-open-redirect
+description: "Open Redirect Vulnerabilities"
+---
+
 # SKILL: Open Redirect Vulnerabilities
 
 ## Metadata

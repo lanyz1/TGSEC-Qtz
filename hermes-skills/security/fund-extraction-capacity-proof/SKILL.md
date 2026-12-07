@@ -1,5 +1,6 @@
 ---
 name: fund-extraction-capacity-proof
+aliases: ["这盘到底能提多少钱", "平台存量资金有多少", "能提出来的上限是多少", "不算流水只看余额"]
 description: "Use when 要回答平台实际能提多少钱。存量非流水。"
 version: 1.0.0
 license: MIT

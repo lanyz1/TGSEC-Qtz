@@ -1,5 +1,6 @@
 ---
 name: spa-source-leak-endpoint-mining
+aliases: ["前端源码泄露挖接口", "打包分片里找后端地址", "工程根目录泄露了", "从泄露的前端找接口"]
 description: "Use when SPA 工程根/chunk 泄露需挖后端端点。"
 version: 1.0.0
 tags: [pentest, web, spa, vite, javascript, api, recon, endpoint]

@@ -1,5 +1,6 @@
 ---
 name: monitoring-plane-unauth-recon
+aliases: ["prometheus没鉴权能拉指标", "exporter接口直接能读", "监控面把内网拓扑摸出来"]
 description: Use when 目标开 Prometheus/Grafana/exporter 面. 零鉴权取数+拓扑.
 tags: [grafana, prometheus, 监控面, 默认口令, 弱口令, grafana默认口令, 未授权取数, exporter]
 ---

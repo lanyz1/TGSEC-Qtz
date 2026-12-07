@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/dwarf-expert/SKILL.md on 2026-10-21 -->
-
 ---
 name: dwarf-expert
+aliases: ["二进制里看调试信息", "dwarfdump查调试段", "debug段里翻结构体", "怎么解析调试信息树"]
 description: >-
  测绘引擎·Analyzes DWARF debug information in compiled binaries. Use when inspecting .debug_*
  sections, DIE trees, or DW_TAG_/DW_AT_ entries with dwarfdump/llvm-dwarfdump or readelf,
@@ -11,7 +10,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/dwarf-expert`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/dwarf-expert/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/dwarf-expert/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/dwarf-expert`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/dwarf-expert/…')`，不要相对 `references/legacy/` 解析。
 
 # dwarf-expert（测绘引擎）
 

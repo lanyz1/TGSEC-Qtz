@@ -1,5 +1,6 @@
 ---
 name: express-admin-path-case-bypass
+aliases: ["后台路由404但存在", "admin路径大小写绕过", "边缘把admin路由拦了", "后台页面边缘404"]
 description: Use when admin SPA routes 404 at the edge.
 ---
 

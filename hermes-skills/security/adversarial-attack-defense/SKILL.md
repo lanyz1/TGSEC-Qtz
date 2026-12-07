@@ -1,5 +1,6 @@
 ---
 name: adversarial-attack-defense
+aliases: ["怎么让模型判断出错", "对抗样本防御怎么绕", "模型被攻击怎么防", "给图片加噪声骗模型"]
 description: 🛡️ 模型对抗攻击与防御 (Adversarial Attack & Defense)
 ---
 

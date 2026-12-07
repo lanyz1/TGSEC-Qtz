@@ -1,5 +1,6 @@
 ---
 name: sqlmap-tamper-kit
+aliases: ["tamper脚本怎么选", "waf绕过注入跑不动", "sqlmap参数怎么拼"]
 description: >-
  sqlmap 选项手册与 tamper 著译：按 WAF 推荐 tamper、拼 cmdline、查 --hpp/--cookie/-p 等专题。
  用户提到 sqlmap、tamper、space2comment、WAF 绕过注入、SQLMAP 图形解说时使用。

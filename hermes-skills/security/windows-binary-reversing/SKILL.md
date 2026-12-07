@@ -1,5 +1,6 @@
 ---
 name: windows-binary-reversing
+aliases: ["客户端要输卡密怎么搞", "程序拖进IDA看什么", "授权校验在哪下的断", "没壳的exe怎么跟"]
 description: "Reverse Windows EXEs to bypass license/card-key checks."
 version: 1.0.0
 license: MIT

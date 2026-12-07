@@ -1,5 +1,6 @@
 ---
 name: vector-forge
+aliases: ["密码算法实现哪家漏测", "变异测试没杀掉的分支", "加密库没覆盖的路径", "生成的用例补哪个洞"]
 description: >-
  测绘引擎·Mutation-driven test vector generation. Finds implementations of a cryptographic
  algorithm or protocol, runs mutation testing to identify escaped mutants, then generates

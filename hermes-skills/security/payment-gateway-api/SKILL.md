@@ -1,5 +1,6 @@
 ---
 name: payment-gateway-api
+aliases: ["拿到支付接口密钥了", "短信网关账号能干嘛", "这个key能查余额吗", "支付渠道凭据能测什么"]
 description: "验证支付/短信网关 API 凭据并探测账户能力"
 ---
 

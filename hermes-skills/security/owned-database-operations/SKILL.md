@@ -1,5 +1,6 @@
 ---
 name: owned-database-operations
+aliases: ["拿到库了怎么导数据", "导完怎么核对条数", "写操作怎么把关"]
 description: "Use when you hold DB access: export, verify, gate writes."
 ---
 

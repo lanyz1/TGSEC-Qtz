@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/creative/design-md/SKILL.md on 2026-10-21 -->
-
 ---
 name: design-md
+aliases: ["设计规范文件怎么写", "token导出成md", "这套设计token怎么导出", "规范文件怎么校验"]
 description: Author/validate/export Google's DESIGN.md token spec files.
 version: 1.1.0
 author: Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [popular-web-designs, claude-design, excalidraw, architecture-diagram]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/design-md`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/design-md/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/creative/design-md/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/design-md`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/design-md/…')`，不要相对 `references/legacy/` 解析。
 
 # DESIGN.md Skill
 

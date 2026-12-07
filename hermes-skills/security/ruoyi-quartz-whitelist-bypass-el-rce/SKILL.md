@@ -1,5 +1,6 @@
 ---
 name: ruoyi-quartz-whitelist-bypass-el-rce
+aliases: ["定时任务白名单能绕吗", "计划任务里塞命令", "若依定时任务能执行吗", "往job的调用目标里写东西", "数据库能写就能打定时任务"]
 description: "若依定时任务白名单绕过→Jakarta EL/JdbcRowSetImpl RCE：创建合法job→DB直写invoke_target→run不校验→RCE。适用RuoYi 3.x/4.x + 数据库可写场景。"
 version: 1.0.0
 license: MIT

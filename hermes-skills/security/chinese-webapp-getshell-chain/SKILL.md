@@ -1,5 +1,6 @@
 ---
 name: chinese-webapp-getshell-chain
+aliases: ["PHP后台传马没回显", "后台登进去想提权", "国产后台登进去想拿权限", "PHP后台传个马能不能跑", "后台头像上传能执行吗"]
 description: "Use when pwning a Chinese PHP admin panel (ThinkPHP)."
 version: 1.0.0
 tags: [pentest, thinkphp, weengine, baota, upload, rce, getshell, webshell, admin-panel]

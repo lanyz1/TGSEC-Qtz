@@ -1,5 +1,6 @@
 ---
 name: live-meeting-audience-osint
+aliases: ["直播会议观众名单怎么扒", "会议签到的人手机号", "在线研讨会参会人信息", "把参会名单导出来"]
 description: "Use when scraping zmengzhu live-meeting audience PII."
 version: 0.1.0
 tags: [osint, live-stream, zmengzhu, ruizaiyun, audience, pii, fund-scam, meeting, chat-history]
@@ -91,11 +92,11 @@ SSO 登录名是 `third_uid=<brand>_<userid>`，所以这类用户进直播间�
 
 | 接口 | 鉴权 | 返回 |
 |---|---|---|
-| `GET /home/channel/mylist` | 登录态 | 该账号拥有的频道 → **商家判定器**（6,694 个观众号里只有 5 个有频道，0.07%） |
+| `GET <WORKDIR>/mylist` | 登录态 | 该账号拥有的频道 → **商家判定器**（6,694 个观众号里只有 5 个有频道，0.07%） |
 | `GET /home/dataReport/userManageList?channel_id=<cid>` | **频道归属** | **观众明细行**（`uid`/`phone`/`invite_people`/`latest_access_ip`/`latest_access_area`/`consume_amount`） |
-| `GET /home/channel/getExportViewUserHeaders` | 登录态 | **观众导出 26 字段**：盟主号/昵称/**手机号**/**门店名称**/**团长姓名**/**首次邀约人UID**/首次邀约人/人气数/地理位置/观看IP/消费总金额 —— 用户要的姓名+手机号+上下级一个不少 |
+| `GET <WORKDIR>/getExportViewUserHeaders` | 登录态 | **观众导出 26 字段**：盟主号/昵称/**手机号**/**门店名称**/**团长姓名**/**首次邀约人UID**/首次邀约人/人气数/地理位置/观看IP/消费总金额 —— 用户要的姓名+手机号+上下级一个不少 |
 
-补充平面：`/home/reports/list` 给出导出报表列表，`file_path` 指向 `reports.zmengzhu.com/business/<uid>/…`，**该 CDN 不校验登录态，不带 cookie 直接 GET 就是 200**；但导出任务对不属于自己的频道会「建成成功、报表只有表头」——**归属校验在查询层不在任务层，任务创建成功 ≠ 拿到数据，必须打开文件数行数**。
+补充平面：`<WORKDIR>/list` 给出导出报表列表，`file_path` 指向 `reports.zmengzhu.com/business/<uid>/…`，**该 CDN 不校验登录态，不带 cookie 直接 GET 就是 200**；但导出任务对不属于自己的频道会「建成成功、报表只有表头」——**归属校验在查询层不在任务层，任务创建成功 ≠ 拿到数据，必须打开文件数行数**。
 
 两个硬边界：① `channel_id` 只能填自己 `mylist` 里的频道，别人的恒 `无权限操作` / `403 permission denied`，参数别名和双参数都不绕；② `userManageList` **只按 `channel_id` 过滤，`webinar_id` 被完全忽略**（传自己的 channel + 别人的 webinar 返回的还是自己的数据）—— 想拿目标频道数据，唯一前提是拿到**那个频道的管理员账号**。
 
@@ -112,7 +113,7 @@ SSO 登录名是 `third_uid=<brand>_<userid>`，所以这类用户进直播间�
 
 **运营者密码是硬边界（旧结论，2026-11-11 已推翻，见下）**：对 `132****9051`（uid 38989356，product_level=2）跑完 `000000-999999` 全六位 + 姓名拼音簇（liyuansen/lys/lyc/yuansen/guomin/gmjj/jingji/gmfz ± 123/123456/520/1314/888/666/2024-2026/9051/0767）+ 手机号变体，共 **10 万+ 条，20 线程 65 req/s、26 分钟跑完，零命中**。结论：**真实运营者的密码不是六位纯数字也不是姓名拼音**，这类账号不要再用数字字典耗时间（28 分钟/轮）；要么换目标（找有频道的兄弟商家），要么走密码重置/社工面。另：他手机号在目标站 / mlzg / tzzg 全部「用户不存在」，运营号与业务号分离，跨平台密码复用这条路也不通。
 
-**报表列表的 `size` 单位是 KB，不是 MB**：`/home/reports/list` 里 `656.5` 实际是 656 KB、`488.4` 是 488 KB、`2049.5` 是 2 MB。旧记录「161.3MB 实际 0.2MB 的显示 bug」应更正为**看错单位**。判据：`Range: bytes=0-0` 读 `Content-Range` 的总字节数，别信 `size` 字面；也别因为 `size=0` 就以为失败——导出是异步的，轮询到非 0 再下。
+**报表列表的 `size` 单位是 KB，不是 MB**：`<WORKDIR>/list` 里 `656.5` 实际是 656 KB、`488.4` 是 488 KB、`2049.5` 是 2 MB。旧记录「161.3MB 实际 0.2MB 的显示 bug」应更正为**看错单位**。判据：`Range: bytes=0-0` 读 `Content-Range` 的总字节数，别信 `size` 字面；也别因为 `size=0` 就以为失败——导出是异步的，轮询到非 0 再下。
 
 **⚠️ 推翻（2026-11-11 实测）：运营者账号已拿下，密码 `123456789`。** 上一轮「10 万条零命中」的字典有个结构性盲区——只跑了 **6 位零填充 `000000`–`999999`**，漏掉 7–9 位纯数字。`123456789` 这种递增连号是这类老板账号的高频口令，必须单独进字典（同理 `111111111`/`1234567890`/`888888888`）。
 
@@ -138,7 +139,7 @@ SSO 登录名是 `third_uid=<brand>_<userid>`，所以这类用户进直播间�
 商家端要 `app_secret` 走不通时，**别停在三级校验**：同一套 SaaS 的**用户面**完全敞开。
 
 ```
-POST https://u.zmengzhu.com/home/user/login
+POST https://u.zmengzhu.com<WORKDIR>/login
      phone=<11位手机号>&password=<明文>&jump=&from=1
 ```
 
@@ -148,7 +149,7 @@ POST https://u.zmengzhu.com/home/user/login
   - `{"code":401,"msg":"用户密码错误"}` → 已注册、密码不对
   - `{"code":200,"data":{"sid":"<40hex>","tk":"<urlencode-base64>"}}` → 登录成功；`Set-Cookie: MZSID=<sid>; login_auth=1`
 
-登录后 `GET https://u.zmengzhu.com/home/user/info`（带 MZSID）返回：
+登录后 `GET https://u.zmengzhu.com<WORKDIR>/info`（带 MZSID）返回：
 
 ```json
 {"signature":"王洪花", "phone":"13504883468", "uid":"40214695",
@@ -190,8 +191,8 @@ POST https://u.zmengzhu.com/home/user/login
    → 口径：**nickname 只能当「候选姓名」泛用，不能当关键人的权威姓名**。团队长/运营者这类关键对象一律用**目标站自己的 `getUserInfo.realname`** 确认（目标站 token 能回明文姓名+身份证）。本 session 曾把「周波莉」当最大团队长报出去，后用目标站 token 纠正为「邢俊鸽」。
 
 其它边界（都实测过，省一轮）：
-- 普通用户登录成功会跳 `www.zmengzhu.com` 官网；`/home/user/index`、`/home/user/account` 全 404 —— **用户面只有 `login` + `info` 两个有用的口**，没有个人中心/团队页。
-- `/home/user/info` **完全忽略 `uid`/`phone`/`user_id` 任何参数**，恒回登录者本人 → IDOR 不通，只能“每个号登一次”。
+- 普通用户登录成功会跳 `www.zmengzhu.com` 官网；`<WORKDIR>/index`、`<WORKDIR>/account` 全 404 —— **用户面只有 `login` + `info` 两个有用的口**，没有个人中心/团队页。
+- `<WORKDIR>/info` **完全忽略 `uid`/`phone`/`user_id` 任何参数**，恒回登录者本人 → IDOR 不通，只能“每个号登一次”。
 - `b.zmengzhu.com` 未登录/非商家会 302 回官网，SPA 不会把签名逻辑交出来；`/api/*` 的 appid 校验本身是 oracle：`无效的appid`（假） vs `缺少签名字段sign`（真）——**appid 真假不用 secret 就能确认**；sign 试满 30 种组合（md5(appid)、md5(appid+ts)、md5(ts+appid)、sha1、大写、13 位毫秒戳…）全 `签名校验失败`。
 - **SaaS 厂商自己的测试环境是另一个面**：商家端 bundle 里 grep 域名能挖出 `admin.t.dar100.cn` / `u.t.dar100.cn` / `b.t.dar100.cn`（同一台 `192.144.176.44`，MySQL 3306 + Redis 6379 公网开放，弱口令未中）。运营商后台 `mz.zmengzhu.com/admin` 与 `admin.t.dar100.cn` 是同一套 Metronic 登录页：**限速按用户名归一化计数**（`admin`/`Admin`/`ADMIN` 共用一条，5 次错锁 900 秒），**不存在的用户名也照样锁 → 没有用户名 oracle**；ddddocr 识别验证码通过率约 70%，回 `验证码错误` = OCR 没过，回 `用户名或密码错误` 才是真的试了一次密码。
 
@@ -561,7 +562,7 @@ www.shiatzychen.com.a1.initmm.com
 - 会员站 oracle 明细：`references/china-fund-scam-member-oracles.md`
 - JSONP/历史接口实测：`references/zmengzhu-jsonp-history-2026-11.md`
 - **SaaS 控制面 + 目标站防护矩阵**：`references/zmengzhu-saas-plane-2026-11.md`（`service` 配置块、`smb.*` 三层租户 ID、商家端/管理端入口、18 个面的负面结果——同类 TP5.1+宝塔 栈直接照表停手转 SaaS 侧）
-- **用户面登录 + 真名 oracle + 平台后台限速剖面**：`references/zmengzhu-user-plane-2026-11.md`（`u.zmengzhu.com/home/user/login` 无验证码三态 oracle、`/home/user/info` 的 `signature` 真名、`recommend_uid=1` 负结果、appid 真假 oracle、`dar100.cn` 测试环境、`mz.admin` 按用户名的锁定）
+- **用户面登录 + 真名 oracle + 平台后台限速剖面**：`references/zmengzhu-user-plane-2026-11.md`（`u.zmengzhu.com<WORKDIR>/login` 无验证码三态 oracle、`<WORKDIR>/info` 的 `signature` 真名、`recommend_uid=1` 负结果、appid 真假 oracle、`dar100.cn` 测试环境、`mz.admin` 按用户名的锁定）
 - **全量跑完的产出系数 + 总表合并口径**：`references/zmengzhu-fullrun-merge-2026-11.md`（72.8% 撞开率的组成、真名过滤口径、`org_tree_raw.json` 的 `under[]` 提边、手机号为主键的多源合并与列定义、`org_tree_full.json` 被覆盖空的教训）
 - **号段块扫 + JSONL 落地 + 昵称提真名 + 三要素 oracle 全流程**：`references/zmengzhu-block-scan-2026-11.md`
 - **商家端 `/home/*` 平面（推翻三级校验死路）+ 观众表 26 字段 + 运营者身份反解**：`references/zmengzhu-merchant-plane-2026-11.md`（MZSID cookie、`userManageList` 归属矩阵、报表公开 CDN、打码手机号 781 次暴力、IP 整数解码、已证伪清单）

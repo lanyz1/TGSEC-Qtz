@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/autonomous-ai-agents/merge-reconciler/SKILL.md on 2026-10-21 -->
-
 ---
 name: merge-reconciler
+aliases: ["合并冲突谁来判", "agent合并打架了", "两边改冲突了咋办", "合并冲突怎么裁决"]
 description: "Neutral third-party resolution of agent merge conflicts."
 version: 1.0.0
 author: Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [hermes-agent]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/autonomous-ai-agents/merge-reconciler`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/autonomous-ai-agents/merge-reconciler/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/autonomous-ai-agents/merge-reconciler/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/autonomous-ai-agents/merge-reconciler`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/autonomous-ai-agents/merge-reconciler/…')`，不要相对 `references/legacy/` 解析。
 
 # Merge Reconciler
 

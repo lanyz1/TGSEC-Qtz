@@ -1,5 +1,6 @@
 ---
 name: detection-engineering-sigma-attack
+aliases: ["Sigma规则怎么写", "Splunk查询怎么对ATT&CK", "紫队怎么对检测规则", "这条攻击对应哪个战术"]
 description: "Use when 写检测规则/狩猎:Sigma、Splunk SPL、ATT&CK映射、紫队。"
 ---
 

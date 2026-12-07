@@ -1,5 +1,6 @@
 ---
 name: spec-to-code-compliance
+aliases: ["代码和文档对不上", "实现跟白皮书差多少", "照着协议文档核代码", "哪些需求根本没实现"]
 description: >-
  测绘引擎·Check code against the documentation that specifies it - which requirements hold,
  which the code contradicts, which are absent, and what the code does that no document

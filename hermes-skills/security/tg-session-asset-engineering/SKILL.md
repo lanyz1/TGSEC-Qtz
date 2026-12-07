@@ -1,5 +1,6 @@
 ---
 name: tg-session-asset-engineering
+aliases: ["session怎么批量验证存活", "号库session还能用多少", "session转成平台json"]
 description: TG账号session资产工程：AuthKey收割/存活验证/StringSession与平台JSON转换交付。
 ---
 

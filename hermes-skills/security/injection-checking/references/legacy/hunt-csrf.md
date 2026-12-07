@@ -1,7 +1,7 @@
-<!-- archived from /root/.hermes/skills/security/hunt-csrf/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/hunt-csrf/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/hunt-csrf/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/hunt-csrf/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/hunt-csrf/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/hunt-csrf/SKILL.md on 2026-10-21 -->
 
 ---
 name: hunt-csrf
@@ -10,11 +10,11 @@ sources: github, hackerone_public, bugcrowd_public, github_security_advisories
 report_count: 18
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-csrf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-csrf/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-csrf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-csrf/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-csrf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-csrf/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-csrf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-csrf/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-csrf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-csrf/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-csrf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-csrf/…')`，不要相对 `references/legacy/` 解析。
 
 ## Shortcut: a raw HTTP client beats a real cross-origin page for header-check CSRF
 

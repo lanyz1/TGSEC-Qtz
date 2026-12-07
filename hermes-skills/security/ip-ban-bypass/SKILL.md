@@ -1,5 +1,6 @@
 ---
 name: ip-ban-bypass
+aliases: ["IP被拉黑了", "换个出口IP再试", "跳板机挂socks5绕", "IP封了怎么解封"]
 description: "Use when IP风控/拉黑/换出口/解封。诊断→跳板探测→paramiko SOCKS5隧道换出口。"
 ---
 

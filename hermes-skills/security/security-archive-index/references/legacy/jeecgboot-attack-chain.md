@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/jeecgboot-attack-chain/SKILL.md on 2026-10-21 -->
-
 ---
 name: jeecgboot-attack-chain
+aliases: ["积木报表注入怎么打", "Jeecg一套打下来怎么串", "不进后台能不能打"]
 description: "Use when pentesting JeecgBoot apps: unauth SQLi chain."
 version: 1.0.0
 tags: [security, pentest, jeecg, jeecgboot, sqli]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/jeecgboot-attack-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/jeecgboot-attack-chain/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/jeecgboot-attack-chain/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/jeecgboot-attack-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/jeecgboot-attack-chain/…')`，不要相对 `references/legacy/` 解析。
 
 # JeecgBoot 攻击链（3.7.x 实测）
 

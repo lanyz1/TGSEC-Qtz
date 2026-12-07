@@ -1,5 +1,6 @@
 ---
 name: jingsoft-merchant-platform
+aliases: ["鲸商城商家后台怎么进", "自动发卡平台支付回调", "邀请码注册能刷吗", "云月那套发卡站"]
 description: >-
   测绘引擎·鲸商城PRO（jingsoft）发卡平台渗透手册。应对云月/秋月系自动发卡平台，商家后台/支付/邀请码注册/未授权接口。
 ---

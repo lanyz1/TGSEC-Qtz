@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/software-development/unfamiliar-codebase-onboarding/SKILL.md on 2026-10-21 -->
-
 ---
 name: unfamiliar-codebase-onboarding
+aliases: ["接手陌生代码怎么读", "给我一份代码使用说明", "新项目从哪看起", "陌生代码库快速上手"]
 description: Read an unfamiliar codebase and deliver a usage guide.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/software-development/unfamiliar-codebase-onboarding`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/unfamiliar-codebase-onboarding/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/software-development/unfamiliar-codebase-onboarding/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/software-development/unfamiliar-codebase-onboarding`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/unfamiliar-codebase-onboarding/…')`，不要相对 `references/legacy/` 解析。
 
 # 陌生代码库 / 交付物通读 → 使用指南
 

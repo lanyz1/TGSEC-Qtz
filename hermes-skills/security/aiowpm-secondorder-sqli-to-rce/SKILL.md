@@ -1,5 +1,6 @@
 ---
 name: aiowpm-secondorder-sqli-to-rce
+aliases: ["备份迁移插件能打吗", "那个导出备份插件偷key", "迁移插件二次注入拿shell", "Migration窃"]
 description: "Use when 打 All-in-One WP Migration：窃 key 到 RCE。"
 ---
 

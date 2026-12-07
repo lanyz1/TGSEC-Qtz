@@ -1,6 +1,7 @@
 ---
 name: telegram-batch-login
-description: Use when 批量做 TG 号：发码→取码源→代理直登→导 session。
+aliases: ["要批量做一批TG号", "接码平台批量登tg", "批量登录导session", "一次上一百个tg号"]
+description: Use when 批量做 TG 号：发码→取码源→代理直登→导 session。 口语：要批量做一批TG号
 ---
 
 # 批量做 TG 号（发码 → 码源取码 → 直登 → 导 session）

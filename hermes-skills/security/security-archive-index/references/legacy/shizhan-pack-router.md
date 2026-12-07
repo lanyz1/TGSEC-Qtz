@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/shizhan-pack-router/SKILL.md on 2026-10-21 -->
-
 ---
 name: shizhan-pack-router
+aliases: ["实战技能包在哪找", "401403那篇长文在哪", "Host头攻击的卡放哪了"]
 description: >-
   实战技能包路由。用户提到实战技能包、Ghost Bits、401-403、
   type juggling、Host 头攻击、XSS/SQLi 长文时使用。
   别名 stub 走专卡；长文在 docs/learning/shizhan-pack/。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/shizhan-pack-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/shizhan-pack-router/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/shizhan-pack-router/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/shizhan-pack-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/shizhan-pack-router/…')`，不要相对 `references/legacy/` 解析。
 
 # 实战技能包路由
 

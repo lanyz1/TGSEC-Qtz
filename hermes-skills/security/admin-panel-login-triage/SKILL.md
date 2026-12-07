@@ -1,5 +1,6 @@
 ---
 name: admin-panel-login-triage
+aliases: ["后台登录口先摸一遍", "试密码会不会锁号", "登录失败几次会封", "后台登录先看什么", "管理员账号先枚举一下"]
 description: "Use when attacking an admin/login panel or lockout."
 version: 0.1.0
 author: Hermes Agent

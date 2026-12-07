@@ -1,5 +1,6 @@
 ---
 name: browser-reverse-mcp
+aliases: ["Firefox里断点抓加密", "hookXHR看请求", "MCP驱动浏览器逆向", "动态hook加密函数"]
 description: "通过 frx-director MCP 驱动 Firefox 浏览器自动化逆向：XHR 拦截、JS 断点、动态 hook、加密协议分析。触发：需要浏览器级动态分析/加密逆向/anti-bot 场景。"
 version: 1.0.0
 created_by: agent

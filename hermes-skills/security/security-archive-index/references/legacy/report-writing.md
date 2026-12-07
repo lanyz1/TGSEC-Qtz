@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/report-writing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/report-writing/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/report-writing/SKILL.md on 2026-10-21 -->
-
 ---
 name: report-writing
+aliases: ["H1上报告怎么写", "赏金报告标题怎么起", "漏洞报告要写人话", "impact怎么写才给分", "提交前要检查什么"]
 description: Bug bounty report writing for H1/Bugcrowd/Intigriti/Immunefi — report templates, human tone guidelines, impact-first writing, CVSS 3.1 scoring, title formula, impact statement formula, severity decision guide, downgrade counters, pre-submit checklist. Use after validating a finding and before submitting. Never use "could potentially" — prove it or don't report.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -13,11 +9,16 @@ category: redteam
 tags: [report, writing, redteam]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/report-writing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/report-writing/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/report-writing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/report-writing/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/report-writing/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/report-writing/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/report-writing/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/report-writing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/report-writing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/report-writing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/report-writing/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/report-writing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/report-writing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/report-writing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/report-writing/…')`，不要相对 `references/legacy/` 解析。
 
 # REPORT WRITING
 

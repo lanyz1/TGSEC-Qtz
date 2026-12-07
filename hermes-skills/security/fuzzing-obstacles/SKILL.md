@@ -1,5 +1,6 @@
 ---
 name: fuzzing-obstacles
+aliases: ["fuzz卡在校验和过不去", "有crc校验怎么fuzz", "覆盖率一直上不去", "把校验先patch掉"]
 description: >-
  测绘引擎·Techniques for patching code to overcome fuzzing obstacles. Use when checksums,
  global state, or other barriers block fuzzer progress. --- # Overcoming Fuzzing

@@ -1,5 +1,6 @@
 ---
 name: token-integration-analyzer
+aliases: ["这币是不是ERC20标准", "代币合约有没有后门", "owner能不能随便增发", "土狗币合约查一下", "持币地址集中不集中"]
 description: >-
  测绘引擎·Token integration and implementation analyzer based on Trail of Bits' token
  integration checklist. Analyzes token implementations for ERC20/ERC721 conformity,

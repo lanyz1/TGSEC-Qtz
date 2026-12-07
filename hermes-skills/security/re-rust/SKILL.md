@@ -1,5 +1,6 @@
 ---
 name: re-rust
+aliases: ["Rust编译的怎么找main", "满屏的符号看不懂", "cargo产物怎么逆向", "所有权那套在汇编里啥样"]
 description: Rust 二进制逆向：符号、monomorphization、所有权模式。触发词：Rust、rust、Rust二进制、cargo
 capabilities: [lang-runtime-analysis]
 ---

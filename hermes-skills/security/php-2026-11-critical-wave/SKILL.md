@@ -1,5 +1,6 @@
 ---
 name: php-2026-11-critical-wave
+aliases: ["11月那批PHP高危怎么排", "PHP新漏洞先打哪个", "哪些PHP版本中招了", "这波PHP洞要不要跟进"]
 description: "Use when triaging PHP 2026-11 critical CVE wave."
 tags: [php, cve2026, phpaftershell, session, serializer, serializer-mismatch, upload-progress, unserialize, uaf, use-after-free, fastcgi, smuggling, request-smuggling, php-fpm, keep-conn, tzcache, backtrace, fatal-error-backtrace, magic-method, __call, __callStatic, shutdown, session-shutdown, worker-reuse, pop-chain, 致命错误回溯, 魔术方法, 会话关闭, 序列化错配, 请求走私, 时区缓存, 会话文件, 126714, 115560, 129474, 129496, 129182, 129481, 129289]
 ---
@@ -47,7 +48,7 @@ GHSA-fm2m-fjf5-v3cp。CWE-367 / CWE-662。**PHP 4.1.0 起就存在**。
 
 判据（三请求法）：同一 SID 依次 carrier → replacement → consumer，consumer 里 `$_SESSION['evil']` 拿到对象即成立。
 
-PoC：`/root/TGSEC-Qtzuu/domains/0day-exploits/php-2026-11/126714-phpaftershell/`
+PoC：`<REPO>/domains/0day-exploits/php-2026-11/126714-phpaftershell/`
 - `evenomn_http_attack.py` 纯 HTTP 远程 OOM 竞态（R_p=34M, R_final=38M 不触发 ftruncate；X 落 SHORT 24M 区；`note = b"C"*off + blob + b"c"*(LONG-off-len(blob))`）
 - `evenomn_tp_chain_builder.php` ThinkPHP 5.0.24 POP 链 3 KB 实测打通
 - `evenomn_verify_unit.py` 单请求验证（不靠竞态）
@@ -162,7 +163,7 @@ GHSA-gr4f-wgx5-jpfv。启动期 warning 把 timezone cache 分配在 startup mem
 
 ## 8. nuclei 批量扫
 
-模板在 `/root/TGSEC-Qtzuu/domains/0day-exploits/php-2026-11/nuclei/`（10 个 CVE / 15 个模板）。
+模板在 `<REPO>/domains/0day-exploits/php-2026-11/nuclei/`（10 个 CVE / 15 个模板）。
 
 ```bash
 nuclei -l urls.txt -nmhe -timeout 25 \

@@ -1,18 +1,19 @@
-<!-- archived from /root/.hermes/skills/security/phishing-infrastructure/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/phishing-infrastructure/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/phishing-infrastructure/SKILL.md on 2026-10-21 -->
-
 ---
 name: phishing-infrastructure
+aliases: ["钓鱼站怎么搭起来", "发信域名和邮箱怎么配", "钓鱼用的服务器买哪种", "仿站要提前准备什么"]
 description: ⚙️ 钓鱼基础设施搭建 (Phishing Infrastructure)
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/phishing-infrastructure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/phishing-infrastructure/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/phishing-infrastructure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/phishing-infrastructure/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/phishing-infrastructure/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/phishing-infrastructure/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/phishing-infrastructure/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/phishing-infrastructure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/phishing-infrastructure/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/phishing-infrastructure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/phishing-infrastructure/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/phishing-infrastructure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/phishing-infrastructure/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/phishing-infrastructure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/phishing-infrastructure/…')`，不要相对 `references/legacy/` 解析。
 
 # ⚙️ 钓鱼基础设施搭建 (Phishing Infrastructure)
 # ⚙️ 钓鱼基础设施搭建 (Phishing Infrastructure)

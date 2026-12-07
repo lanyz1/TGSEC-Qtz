@@ -352,7 +352,7 @@ Appium is an open-source project and ecosystem of related software, designed to 
 
 ```ps1
 export JAVA_HOME=/usr/lib/jvm/default-java
-export ANDROID_HOME=/home/user/Android/Sdk/
+export ANDROID_HOME=<WORKDIR>/Android/Sdk/
 wget https://github.com/google/bundletool/releases/download/1.17.1/bundletool-all-1.17.1.jar
 sudo mv bundletool-all-1.17.1.jar /usr/local/bin
 appium driver install uiautomator2

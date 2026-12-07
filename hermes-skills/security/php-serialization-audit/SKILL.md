@@ -1,5 +1,6 @@
 ---
 name: php-serialization-audit
+aliases: ["反序列化入口在哪找", "phar能不能触发魔术方法", "xml外部实体能不能读文件", "twig模板注入能打吗", "unserialize参数用户可控吗"]
 description: |
   PHP 源码序列化与模板类漏洞审计。当在 PHP 白盒审计中需要检测反序列化、XML 解析或模板注入漏洞时触发。
   覆盖 3 类风险: PHP 反序列化(unserialize/phar 反序列化/POP 链构造)、

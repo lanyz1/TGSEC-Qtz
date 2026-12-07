@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/proxy-tool-bootstrap/SKILL.md on 2026-10-21 -->
-
 ---
 name: proxy-tool-bootstrap
+aliases: ["被封了403怎么换路", "工具全没了怎么现场装", "要个外带OOB域名", "字典不够自己生成"]
 description: >-
   自找代理+工具自举:SOCKS5/HTTP/Tor换路序列,工具Python自举,字典自生成,OOB基础设施。Use when blocked by 403/429/WAF/timeout, missing tools, or needing OOB confirmation.
 metadata:
   tags: [渗透测试, penetration-testing, 红队]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/proxy-tool-bootstrap`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/proxy-tool-bootstrap/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/proxy-tool-bootstrap/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/proxy-tool-bootstrap`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/proxy-tool-bootstrap/…')`，不要相对 `references/legacy/` 解析。
 
 ## 自找代理 + 工具自举（被拦换路，没工具自己写）
 

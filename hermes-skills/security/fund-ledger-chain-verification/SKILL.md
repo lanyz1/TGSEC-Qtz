@@ -1,5 +1,6 @@
 ---
 name: fund-ledger-chain-verification
+aliases: ["说的金额链上对不上", "充值记录去链上查", "钱包地址余额对不对", "报表数字要上链核一遍"]
 description: "Use when reported fund figures must be proven on-chain."
 version: 1.0.0
 tags: [pentest, fund-platform, tron, evm, btc, money-laundering, forensics]

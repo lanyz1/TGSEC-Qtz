@@ -1,5 +1,6 @@
 ---
 name: php-fpm-unread-body-smuggling
+aliases: ["body里塞fastcgi请求", "nginx后面fastcgi复用连接", "fastcgi请求藏body里打"]
 description: >-
  Use when 目标 PHP-FPM/LSAPI 前置了 nginx/Apache/HAProxy 且可能开后端长连接：
  CVE-2026-129289（CVSS 9.2，CWE-444/670）未读 HTTP body 未丢弃 + FastCGI 连接复用 → 攻击者

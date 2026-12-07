@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/asn-infrastructure-mapping/SKILL.md on 2026-10-21 -->
-
 ---
 name: asn-infrastructure-mapping
+aliases: ["按ASN把网段铺开", "反查DNS扩资产", "整个C段都扫一遍", "这家单位有多少网段"]
 description: Map organization IP infrastructure via ASN, CIDR, TLD expansion, and reverse DNS.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -17,7 +16,9 @@ related_skills:
   - port-mass-scan
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/asn-infrastructure-mapping`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/asn-infrastructure-mapping/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/asn-infrastructure-mapping/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/asn-infrastructure-mapping`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/asn-infrastructure-mapping/…')`，不要相对 `references/legacy/` 解析。
 
 # ASN Infrastructure Mapping
 

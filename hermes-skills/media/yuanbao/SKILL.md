@@ -1,5 +1,6 @@
 ---
 name: yuanbao
+aliases: ["元宝群里怎么@人", "元宝群成员怎么查", "元宝群发消息", "元宝群信息拉一下"]
 description: "Yuanbao (元宝) groups: @mention users, query info/members."
 version: 1.0.0
 platforms: [linux, macos, windows]

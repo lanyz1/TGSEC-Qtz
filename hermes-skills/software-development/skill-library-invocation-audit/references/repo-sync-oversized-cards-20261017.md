@@ -2,7 +2,7 @@
 
 ## 为什么单独立档
 
-`~/.hermes/skills` 与发布仓 `/root/TGSEC-Qtzuu` 的 `domains/**/SKILL.md` 是两套独立文件。
+`~/.hermes/skills` 与发布仓 `<REPO>` 的 `domains/**/SKILL.md` 是两套独立文件。
 本地把 5 张 >200KB 巨卡拆完后，仓库仍有 **7 张 >200KB**：5 张同名副本 + 2 张本地根本没有的 sinian 供应商卡。
 只量本地树会误判「已修完」。
 
@@ -25,8 +25,8 @@
 ### 1. 双树量体积
 
 ```bash
-find /root/.hermes/skills -name SKILL.md -size +200k -printf '%s %p\n' | sort -rn
-cd /root/TGSEC-Qtzuu
+find <DSH_HOME>/skills -name SKILL.md -size +200k -printf '%s %p\n' | sort -rn
+cd <REPO>
 git ls-files | grep -E '/(sinian-omnipotent|offensive-windows-boundaries|offensive-windows-mitigations|offensive-crash-analysis|offensive-basic-exploitation)/SKILL\.md$'
 find domains -name SKILL.md -size +200k -printf '%s %p\n' | sort -rn
 ```
@@ -89,12 +89,12 @@ PY
 ### 6. 提交与推送
 
 ```bash
-cd /root/TGSEC-Qtzuu
+cd <REPO>
 git add -A
 git diff --cached --name-only | wc -l          # 真实文件数；git status 对未跟踪目录只显示 1 行
 git diff --cached --name-only | grep '/references/' | wc -l
 git commit -m "fix(skills): 7 张 >200KB 巨型 SKILL.md 分册 + <date> 技能库体检报告"
-python3 /root/tgsec-guard/scan_push.py /root/TGSEC-Qtzuu
+python3 /root/tgsec-guard/scan_push.py <REPO>
 git push origin master
 git ls-remote origin refs/heads/master | cut -f1   # 必须 == git rev-parse HEAD
 git status --porcelain=v1 | wc -l                # 必须 0

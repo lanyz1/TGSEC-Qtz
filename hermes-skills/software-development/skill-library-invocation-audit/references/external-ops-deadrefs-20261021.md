@@ -13,7 +13,7 @@ TGSEC 知识卡大量使用 `tools/ops/<script>.py` 作为执行入口；2026-10
 - 全库（含归档）唯一 `tools/ops/*.py` 引用：**226 个，0 存在**
 - 启用卡唯一 `tools/ops/*.py` 引用：**114 个，114 缺失**
 - 启用卡 `docs/playbooks/*.md` 引用：**88 个唯一路径，87 缺失**
-- 真实可执行层：`/root/TGSEC-Qtzuu/.claude/skills/pentest-redteam/scripts/tools/` — 29 个纯标准库脚本
+- 真实可执行层：`<REPO>/.claude/skills/pentest-redteam/scripts/tools/` — 29 个纯标准库脚本
 - 案卷账本：同目录上一级 `case_ledger.py`
 
 高频缺失入口（括号内为引用文件数）：
@@ -33,17 +33,17 @@ TGSEC 知识卡大量使用 `tools/ops/<script>.py` 作为执行入口；2026-10
 
 ```python
 import glob, os, re, yaml
-cfg = yaml.safe_load(open('/root/.hermes/config.yaml'))
+cfg = yaml.safe_load(open('<DSH_HOME>/config.yaml'))
 dis = set(cfg.get('skills', {}).get('disabled', []))
 pat = re.compile(r'(?:tools/ops|docs/playbooks)/[A-Za-z0-9_.\-/]+\.(?:py|md)')
 refs = set()
-for p in glob.glob('/root/.hermes/skills/**/SKILL.md', recursive=True):
+for p in glob.glob('<DSH_HOME>/skills/**/SKILL.md', recursive=True):
     if os.path.basename(os.path.dirname(p)) in dis:
         continue
     refs.update(pat.findall(open(p, encoding='utf-8', errors='ignore').read()))
 missing = []
 for r in sorted(refs):
-    if not any(os.path.exists(os.path.join(base, r)) for base in ('/root/TGSEC-Qtzuu', '/root')):
+    if not any(os.path.exists(os.path.join(base, r)) for base in ('<REPO>', '/root')):
         missing.append(r)
 print('active refs', len(refs), 'missing', len(missing))
 for r in missing:
@@ -54,9 +54,9 @@ for r in missing:
 
 ```bash
 # 子域/端口/目录/注入/SSRF/JWT/IDOR/CMS 等
-python3 /root/TGSEC-Qtzuu/.claude/skills/pentest-redteam/scripts/tools/subdomain_enum.py example.com
-python3 /root/TGSEC-Qtzuu/.claude/skills/pentest-redteam/scripts/tools/port_scanner.py -t example.com
-python3 /root/TGSEC-Qtzuu/.claude/skills/pentest-redteam/scripts/tools/dir_brute.py -u https://example.com
+python3 <REPO>/.claude/skills/pentest-redteam/scripts/tools/subdomain_enum.py example.com
+python3 <REPO>/.claude/skills/pentest-redteam/scripts/tools/port_scanner.py -t example.com
+python3 <REPO>/.claude/skills/pentest-redteam/scripts/tools/dir_brute.py -u https://example.com
 
 # 已装二进制
 nuclei -u https://example.com -ni -duc -tags cve -severity critical,high

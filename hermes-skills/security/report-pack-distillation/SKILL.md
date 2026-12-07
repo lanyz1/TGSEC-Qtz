@@ -1,5 +1,6 @@
 ---
 name: report-pack-distillation
+aliases: ["战报整理成手法卡", "报告包拆开抽漏洞点", "把审计报告落成卡片", "报告里的小节怎么提炼"]
 description: Use when 把战报/审计报告包蒸馏成手法卡并落库验证。解包去重→抽漏洞小节→按根因落卡→口语检索闭环→台账。
 ---
 
@@ -106,7 +107,7 @@ C 档：只有标题 + PoC 目录               → 要进目录读 README
 ## 5. 检索闭环（不做等于没落）
 
 ```bash
-cd /root/.hermes/arsenal && timeout 500 python3 arsenal_build.py   # 看 total / published bytes
+cd <DSH_HOME>/arsenal && timeout 500 python3 arsenal_build.py   # 看 total / published bytes
 python3 skill_find.py "独角数卡 回调改sign 白嫖卡密" --fast --top 1   # 每条新卡口语验证，必须 TOP1
 ```
 

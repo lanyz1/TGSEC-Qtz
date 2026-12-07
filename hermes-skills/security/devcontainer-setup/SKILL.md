@@ -1,5 +1,6 @@
 ---
 name: devcontainer-setup
+aliases: ["搭个隔离开发环境", "沙箱工作区怎么建", "项目里加容器开发环境", "持久化卷怎么挂"]
 description: >-
  测绘引擎·Creates devcontainers with Claude Code, language-specific tooling
  (Python/Node/Rust/Go), and persistent volumes. Use when adding devcontainer support to a
@@ -7,6 +8,7 @@ description: >-
  Code workspaces.
 owned: true
 pack: survey-skill
+tags: [claude]
 ---
 
 # devcontainer-setup（测绘引擎）
@@ -281,8 +283,8 @@ Pattern for new mounts in `devcontainer.json`:
 ```
 
 Common additions:
-- `source={{PROJECT_SLUG}}-cargo-${devcontainerId},target=/home/vscode/.cargo,type=volume` (Rust)
-- `source={{PROJECT_SLUG}}-go-${devcontainerId},target=/home/vscode/go,type=volume` (Go)
+- `source={{PROJECT_SLUG}}-cargo-${devcontainerId},target=<WORKDIR>/.cargo,type=volume` (Rust)
+- `source={{PROJECT_SLUG}}-go-${devcontainerId},target=<WORKDIR>/go,type=volume` (Go)
 
 ---
 

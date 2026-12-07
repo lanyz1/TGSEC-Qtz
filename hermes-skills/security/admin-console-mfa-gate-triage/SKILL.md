@@ -1,5 +1,6 @@
 ---
 name: admin-console-mfa-gate-triage
+aliases: ["后台要密码加动态码", "有TOTP还有锁定怎么进", "双因素后台登录卡住"]
 description: Use when an admin login has password+TOTP+lockout.
 version: 1.0.0
 license: MIT

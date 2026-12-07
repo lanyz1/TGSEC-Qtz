@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/deepaudit-code-audit/SKILL.md on 2026-10-21 -->
-
 ---
 name: deepaudit-code-audit
+aliases: ["代码审计怎么跑起来", "白盒审计先看哪个文件", "本地搭个审计沙箱", "Ollama能审源码吗"]
 description: >-
  使用测绘引擎内嵌的 DeepAudit（tools/deepaudit）做白盒代码审计：
  本地 SAST 流水线、知识摘要落案卷、Docker 全栈 Agent/沙箱启动。
@@ -10,7 +9,9 @@ description: >-
  线上黑盒仍优先业务专用 Skill / Spring Gateway playbook。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/deepaudit-code-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/deepaudit-code-audit/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/deepaudit-code-audit/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/deepaudit-code-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/deepaudit-code-audit/…')`，不要相对 `references/legacy/` 解析。
 
 # DeepAudit × 测绘引擎
 

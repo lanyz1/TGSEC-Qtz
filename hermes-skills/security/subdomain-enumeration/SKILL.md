@@ -1,5 +1,6 @@
 ---
 name: subdomain-enumeration
+aliases: ["证书透明查子域", "crt.sh拉一遍子域", "开局先把子域列出来", "被动源拉子域名"]
 description: Map subdomains via crt.sh and subfinder at recon kickoff.
 version: 1.1.0
 revision_date: 2026-07-25

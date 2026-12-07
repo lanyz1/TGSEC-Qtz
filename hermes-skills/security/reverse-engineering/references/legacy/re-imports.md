@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/re-imports/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/re-imports/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-imports
@@ -8,7 +8,7 @@ description: >
 capabilities: [pe-parser, elf-parser]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/re-imports`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-imports/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/re-imports`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-imports/…')`，不要相对 `references/legacy/` 解析。
 
 # 导入导出表与库指纹
 

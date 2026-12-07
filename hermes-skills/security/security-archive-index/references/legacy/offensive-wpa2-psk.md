@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/offensive-wpa2-psk/SKILL.md on 2026-10-21 -->
-
 ---
 name: offensive-wpa2-psk
 description: "WPA/WPA2-PSK attack methodology — four-way handshake capture via targeted deauthentication, PMKID attacks (no client required), hcxdumptool / hcxpcapngtool conversion to hashcat hc22000 format, GPU-accelerated cracking with dictionary, mask, and rule-based attacks, vendor default-PSK generators (UPC, Sky, BT, etc.), 802.11r FT key cracking, opportunistic key cache analysis, and signal-level optimization. Use when the in-scope network is WPA/WPA2 Personal — the most common consumer/SMB encryption mode."
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/offensive-wpa2-psk`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-wpa2-psk/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/offensive-wpa2-psk/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-wpa2-psk`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-wpa2-psk/…')`，不要相对 `references/legacy/` 解析。
 
 # WPA/WPA2-PSK Attacks
 

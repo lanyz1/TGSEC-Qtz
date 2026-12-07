@@ -83,7 +83,7 @@ Test matcher with a hit/miss table (8/8 expected) before wiring audio.
 
 Source acquisition: Douyin auto-download blocked (yt-dlp needs fresh cookies; headless
 browser blob download does not persist). Ask user to save locally and provide the path
-(their file landed at `C:\Users\Administrator\.hermes\desktop-attachments\<hash>.mp4`).
+(their file landed at `C:\Users\<USER>\.hermes\desktop-attachments\<hash>.mp4`).
 
 Separation when BGM spans the whole clip:
 ```
@@ -130,7 +130,7 @@ for i, out in enumerate(cv.inference_zero_shot(
 ```
 Note: `pip install` into the Hermes-derived venv lands packages in Hermes' site-packages —
 imports still work from `D:\xibei\venv\Scripts\python.exe` ONLY if PYTHONPATH is cleared;
-a fresh system-python venv (`C:\Users\...\Python312\python.exe -m venv`) avoids the whole class.
+a fresh system-python venv (`C:\Users\<USER>\Python312\python.exe -m venv`) avoids the whole class.
 
 ## Process hygiene during playback tests
 

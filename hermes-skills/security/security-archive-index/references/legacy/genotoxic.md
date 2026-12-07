@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/genotoxic/SKILL.md on 2026-10-21 -->
-
 ---
 name: genotoxic
+aliases: ["变异测试跑完一堆存活的", "看哪些变异体没被杀掉", "哪块代码压根没测试覆盖", "拿存活变异体挑误报"]
 description: >-
  测绘引擎·Graph-informed mutation testing triage. Parses codebases with Trailmark, runs
  mutation testing and necessist, then uses survived mutants, unnecessary test statements,
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/genotoxic`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/genotoxic/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/genotoxic/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/genotoxic`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/genotoxic/…')`，不要相对 `references/legacy/` 解析。
 
 # genotoxic（测绘引擎）
 

@@ -1,5 +1,6 @@
 ---
 name: engagement-trace-purge
+aliases: ["收网把痕迹擦干净", "打完别留东西", "日志文件都清掉", "怎么证明没残留", "路径字符串自查一遍"]
 description: Use when 收网要把案卷痕迹删干净。七层清理（文件/环境/日志/对话库/备份/Agent 沉淀），strings 自证零残留。
 version: 1.1.0
 tags: [pentest, cleanup, hygiene, state-db, privacy]
@@ -109,7 +110,7 @@ VACUUM;
 ## 验证：只认 strings
 
 ```bash
-strings /root/.hermes/state.db | grep -cE '<本案域名|手机号|品牌名>'
+strings <DSH_HOME>/state.db | grep -cE '<本案域名|手机号|品牌名>'
 ```
 
 必须是 **0**。SQL 查询归零**不代表**文件里没有：

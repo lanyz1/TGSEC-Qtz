@@ -1,3 +1,8 @@
+---
+name: offensive-osint
+description: "OSINT Tools"
+---
+
 # SKILL: OSINT Tools
 
 ## Metadata

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/attack-patterns-reference/SKILL.md on 2026-10-21 -->
-
 ---
 name: attack-patterns-reference
+aliases: ["这个洞算哪一类", "打出来的行为怎么归类", "验完的洞该用哪张卡", "wp插件漏洞怎么定性"]
 description: Use when classifying a verified web or WordPress behavior and selecting a related validation skill.
 version: 1.2.0
 license: MIT
@@ -23,7 +22,9 @@ related_skills:
   - xmlrpc-exploitation
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/attack-patterns-reference`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/attack-patterns-reference/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/attack-patterns-reference/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/attack-patterns-reference`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/attack-patterns-reference/…')`，不要相对 `references/legacy/` 解析。
 
 # Attack Patterns Reference
 

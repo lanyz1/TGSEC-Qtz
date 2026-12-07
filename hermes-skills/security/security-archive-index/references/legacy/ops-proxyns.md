@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/ops-proxyns/SKILL.md on 2026-10-21 -->
-
 ---
 name: ops-proxyns
+aliases: ["全局流量怎么强制走tor", "静态编译的程序怎么走代理", "proxychains挂不上的怎么办", "怎么防止DNS泄露", "用网络命名空间做全局代理"]
 description: "Kernel-level proxy protection via proxy-ns — forces ALL traffic (TCP/UDP/DNS) through Tor using Linux network namespaces. Unlike proxychains, this works with Go/Rust/static binaries, prevents DNS leaks, and is impossible for applications to bypass. Includes Tor circuit rotation, IPv6 leak prevention, stealth headers, and jitter configuration. Use AT THE START of any pentest or recon engagement — before any probes that could leak your source IP. Setup once at the beginning of a session and run the entire toolchain inside the proxy-ns shell."
 version: 1.1.0
 revision_date: 2026-07-25
@@ -10,7 +9,9 @@ category: redteam
 tags: [ops, proxyns, redteam, infrastructure]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ops-proxyns`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ops-proxyns/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/ops-proxyns/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ops-proxyns`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ops-proxyns/…')`，不要相对 `references/legacy/` 解析。
 
 # OPS-PROXYNS — Kernel-Level Proxy / OPSEC Protection
 

@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/adcs-certipy-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: adcs-certipy-attack
+aliases: ["Certipy怎么跑起来", "证书模板ESC全打一遍", "域里CA服务器在哪", "中继到证书服务申请"]
 description: Active Directory Certificate Services (ADCS) 证书攻击。当发现域内有 CA 服务器、ADCS Web Enrollment、证书模板配置错误时使用。覆盖 ESC1-ESC11 所有证书滥用路径、Certipy 工具链、证书伪造、NTLM 中继到…
 metadata:
   tags: "adcs,certipy,certificate,证书,ca,esc1,esc2,esc3,esc4,esc8,域控,活动目录,证书攻击,pkinit,certifried,CVE-2022-26923,dnshostname"
   category: "lateral"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/adcs-certipy-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/adcs-certipy-attack/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/adcs-certipy-attack/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/adcs-certipy-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/adcs-certipy-attack/…')`，不要相对 `references/legacy/` 解析。
 
 # ADCS 证书攻击方法论
 

@@ -1,5 +1,6 @@
 ---
 name: cdn-waf-admin-gate-triage
+aliases: ["后台登录口在CDN后面", "管理口套了WAF怎么打", "后台被CDN挡了进不去", "管理员入口躲在CDN后"]
 description: "Use when an admin gate sits behind CDN/WAF layers."
 version: 1.0.0
 tags: [pentest, waf, cdn, admin-panel, thinkphp, fastadmin, triage]

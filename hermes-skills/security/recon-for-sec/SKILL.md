@@ -1,5 +1,6 @@
 ---
 name: recon-for-sec
+aliases: ["从哪开始摸资产", "第一步先探什么", "资产测绘怎么铺开", "打点前先摸清家底"]
 description: >-
   Entry P1 category router for reconnaissance and methodology. Use when mapping
   scope, discovering assets, fingerprinting technology, building endpoint

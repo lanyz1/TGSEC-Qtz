@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/vector-forge/SKILL.md on 2026-10-21 -->
-
 ---
 name: vector-forge
+aliases: ["密码算法实现哪家漏测", "变异测试没杀掉的分支", "加密库没覆盖的路径", "生成的用例补哪个洞"]
 description: >-
  测绘引擎·Mutation-driven test vector generation. Finds implementations of a cryptographic
  algorithm or protocol, runs mutation testing to identify escaped mutants, then generates
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/vector-forge`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/vector-forge/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/vector-forge/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/vector-forge`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/vector-forge/…')`，不要相对 `references/legacy/` 解析。
 
 # vector-forge（测绘引擎）
 

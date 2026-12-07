@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/saas-token-pivot/SKILL.md on 2026-10-21 -->
-
 ---
 name: saas-token-pivot
+aliases: ["捡到token怎么用", "这个令牌能不能横向", "拿到SaaS令牌往下打", "token还有效吗怎么验"]
 description: "Use when SaaS tokens harvested. Validate, mine, pivot."
 version: 0.1.0
 tags: [slack, clickup, resend, openai, tokens, pivot, docs-mining]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/saas-token-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/saas-token-pivot/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/saas-token-pivot/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/saas-token-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/saas-token-pivot/…')`，不要相对 `references/legacy/` 解析。
 
 # SaaS 令牌落地后：验证 → 挖掘 → 横向
 

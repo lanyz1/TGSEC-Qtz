@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/wi-fi-security-audit/SKILL.md on 2026-10-21 -->
-
 ---
 name: wi-fi-security-audit
+aliases: ["公司wifi能不能蹭进去", "wifi密码能不能跑出来", "无线这块怎么测", "办公网wifi强度怎么样"]
 description: 📶 Wi-Fi安全审计 (Wi-Fi Security Audit)
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/wi-fi-security-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/wi-fi-security-audit/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/wi-fi-security-audit/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/wi-fi-security-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/wi-fi-security-audit/…')`，不要相对 `references/legacy/` 解析。
 
 # 📶 Wi-Fi安全审计 (Wi-Fi Security Audit)
 # 📶 Wi-Fi安全审计 (Wi-Fi Security Audit)

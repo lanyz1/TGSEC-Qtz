@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/codex-desktop-recovery/SKILL.md on 2026-10-21 -->
-
 ---
 name: codex-desktop-recovery
+aliases: ["桌面版会话列表空了", "历史会话全丢了怎么恢复", "索引库重建一下", "app里会话记录没了"]
 description: >-
   测绘引擎·Use when Codex 桌面App会话列表空了/历史会话丢失. 重建UI索引库.
 owned: true
@@ -9,7 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/codex-desktop-recovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/codex-desktop-recovery/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/codex-desktop-recovery/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/codex-desktop-recovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/codex-desktop-recovery/…')`，不要相对 `references/legacy/` 解析。
 
 # codex-desktop-recovery（测绘引擎）
 
@@ -34,7 +35,7 @@ UI 索引库 `sqlite/codex-dev.db` 的 `local_thread_catalog` 表被重建/损�
 - App 更新/重装后侧边栏列表只剩几条旧记录
 - 需要确认 Codex 桌面版会话数据是否可恢复
 
-## 数据布局（CODEX_HOME = C:\Users\Administrator\.codex）
+## 数据布局（CODEX_HOME = C:\Users\<USER>\.codex）
 
 | 文件 | 角色 | 判断依据 |
 |---|---|---|

@@ -1,5 +1,6 @@
 ---
 name: druid-console-unauth
+aliases: ["druid未授权怎么绕WAF", "druid被拦了试编码", "%64ruid绕过试试", "监控台只读那四张表"]
 description: "打 Druid 监控控制台未授权时用:%64ruid 绕 WAF,只读四表拿内网坐标。"
 version: 1.0.0
 license: MIT

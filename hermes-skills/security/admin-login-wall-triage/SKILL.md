@@ -1,5 +1,6 @@
 ---
 name: admin-login-wall-triage
+aliases: ["登录口有WAF拦着", "验证码识别过不去", "登录请求直接被拦", "一提交就被挡回来"]
 description: Use when an admin login is blocked by WAF or captcha.
 ---
 

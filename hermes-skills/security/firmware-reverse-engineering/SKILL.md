@@ -1,5 +1,6 @@
 ---
 name: firmware-reverse-engineering
+aliases: ["固件逆向从哪下手", "拆开固件看程序", "固件里的后门怎么找", "反编译固件二进制"]
 description: 🔧 固件逆向与分析 (Firmware Reverse Engineering)
 ---
 

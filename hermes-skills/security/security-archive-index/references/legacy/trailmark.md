@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/trailmark/SKILL.md on 2026-10-21 -->
-
 ---
 name: trailmark
+aliases: ["整个仓库调用关系拉一下", "谁调了这个函数", "污点能传到哪", "改一行影响面多大", "代码属性图怎么建"]
 description: >-
  测绘引擎·Builds and queries multi-language source and binary code graphs for security
  analysis. Includes pre-analysis passes for blast radius, taint propagation, privilege
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/trailmark`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/trailmark/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/trailmark/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/trailmark`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/trailmark/…')`，不要相对 `references/legacy/` 解析。
 
 # trailmark（测绘引擎）
 

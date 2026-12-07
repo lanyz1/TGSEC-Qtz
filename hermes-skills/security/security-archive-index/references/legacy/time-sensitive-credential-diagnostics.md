@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/time-sensitive-credential-diagnostics/SKILL.md on 2026-10-21 -->
-
 ---
 name: time-sensitive-credential-diagnostics
+aliases: ["OTP一直提示错误", "时间戳签名对不上", "服务器时钟差几秒", "TOTP验证码老过期"]
 description: "Use when TOTP/OTP/时间戳签名被拒:先校服务器时钟再重算。"
 version: 1.0.0
 license: MIT
@@ -12,7 +11,9 @@ metadata:
     related_skills: [signed-api-gate-oracle-hunt, 2fa-otp-bypass, captcha-registration-bypass]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/time-sensitive-credential-diagnostics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/time-sensitive-credential-diagnostics/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/time-sensitive-credential-diagnostics/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/time-sensitive-credential-diagnostics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/time-sensitive-credential-diagnostics/…')`，不要相对 `references/legacy/` 解析。
 
 # 时间敏感凭据被拒的诊断序(TOTP / OTP / 时间戳签名 / nonce / TTL)
 

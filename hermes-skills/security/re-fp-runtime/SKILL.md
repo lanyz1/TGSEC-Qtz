@@ -1,5 +1,6 @@
 ---
 name: re-fp-runtime
+aliases: ["Haskell编译的怎么逆", "OCaml程序看不明白", "一堆闭包怎么理清", "thunk套thunk怎么跟"]
 type: atomic
 description: >
   函数式语言运行时逆向（Haskell/OCaml）：闭包/堆对象模型、调用约定、数据流优先策略。

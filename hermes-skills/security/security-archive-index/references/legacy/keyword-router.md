@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/keyword-router/SKILL.md on 2026-10-21 -->
-
 ---
 name: keyword-router
+aliases: ["这手法该用哪张卡", "不知道用哪个技能", "只丢了个工具名怎么查", "选哪个技能打"]
 description: >-
   用户只丢工具名或手法名、还没给 URL 时的分流入口。
   触发：不知道用哪张卡、技能路由、选哪个技能、手法名分流、keyword router。
@@ -9,7 +8,9 @@ description: >-
   Actuator/Gateway/Doris/Nacos/假支付 等有专卡的信号不要停在本卡。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/keyword-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/keyword-router/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/keyword-router/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/keyword-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/keyword-router/…')`，不要相对 `references/legacy/` 解析。
 
 # 关键词分流（Cursor Skill）
 

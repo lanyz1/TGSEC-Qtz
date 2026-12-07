@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/tiandun-reversing/SKILL.md on 2026-10-21 -->
-
 ---
 name: tiandun-reversing
+aliases: ["天盾卡密怎么破", "易语言验证软件逆一下", "一调试就0xc000041d", "天盾网络验证自毁"]
 description: 天盾网络验证系统逆向破解。触发天盾验证/卡密验证/易语言验证软件/0xc000041d反调试自毁。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/tiandun-reversing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tiandun-reversing/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/tiandun-reversing/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tiandun-reversing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tiandun-reversing/…')`，不要相对 `references/legacy/` 解析。
 
 # 天盾(Tiandun)网络验证系统逆向
 

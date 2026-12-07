@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/creative/manim-video/SKILL.md on 2026-10-21 -->
-
 ---
 name: manim-video
+aliases: ["manim做个数学动画", "3b1b那种视频怎么搞", "算法可视化动画", "manim渲染不出来"]
 description: "Manim CE animations: 3Blue1Brown math/algo videos."
 version: 1.0.0
 author: SHL0MS, Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: []
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/manim-video`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/manim-video/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/creative/manim-video/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/manim-video`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/manim-video/…')`，不要相对 `references/legacy/` 解析。
 
 # Manim Video Production Pipeline
 

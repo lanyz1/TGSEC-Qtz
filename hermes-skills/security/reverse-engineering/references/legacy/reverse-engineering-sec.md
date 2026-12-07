@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/reverse-engineering-sec/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/reverse-engineering-sec/SKILL.md on 2026-10-21 -->
 
 ---
 name: reverse-engineering-sec
 description: "SKILL: 逆向工程 — 专家攻击手册"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/reverse-engineering-sec`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/reverse-engineering-sec/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/reverse-engineering-sec`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/reverse-engineering-sec/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: 逆向工程 — 专家攻击手册
 

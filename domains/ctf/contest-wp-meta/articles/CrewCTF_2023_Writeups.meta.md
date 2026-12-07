@@ -42,7 +42,7 @@ const { FLAG } = await import(`http://${PROVIDER_HOST}/?token=${PROVIDER_TOKEN}`
 ```
 - SSRF：PROVIDER_HOST 可被控制
 - 提供恶意 HTTP server，返回构造模块读取 flag
-- Deno 模块缓存路径：`/home/app/.cache/deno/{deps,npm,gen,registries}`
+- Deno 模块缓存路径：`<WORKDIR>/.cache/deno/{deps,npm,gen,registries}`
 
 ## 评分
 - quality: low（仅 31 行，纯代码片段 + 简单分析）

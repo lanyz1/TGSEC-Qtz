@@ -1,7 +1,7 @@
-<!-- archived from /root/.hermes/skills/security/csrf-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/csrf-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/csrf-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/csrf-testing/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/csrf-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/csrf-testing/SKILL.md on 2026-10-21 -->
 
 ---
 name: csrf-testing
@@ -9,11 +9,11 @@ description: CSRF跨站请求伪造高级攻防专业技能：GET/POST/JSON/Flas
 version: 3.0.0
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/csrf-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/csrf-testing/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/csrf-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/csrf-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/csrf-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/csrf-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/csrf-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/csrf-testing/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/csrf-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/csrf-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/csrf-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/csrf-testing/…')`，不要相对 `references/legacy/` 解析。
 
 # CSRF跨站请求伪造深度攻防测试技能
 

@@ -1,5 +1,6 @@
 ---
 name: fleet-task-shutdown
+aliases: ["把所有任务全停了", "收网一键停机", "kill掉所有bot进程", "连远程节点一起清干净"]
 description: "停止所有进程任务/收网/停机时用: kill-switch全机清扫,含其他bot与远程节点。"
 ---
 

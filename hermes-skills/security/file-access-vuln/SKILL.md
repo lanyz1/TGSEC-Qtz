@@ -1,5 +1,6 @@
 ---
 name: file-access-vuln
+aliases: ["下载点能读别的文件吗", "文件包含怎么测", "上传流程走一遍", "预览接口能穿越吗"]
 description: >-
   Entry P1 category router for file access and upload workflows. Use when
   testing download endpoints, file paths, local file inclusion, upload flows,

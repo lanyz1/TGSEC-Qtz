@@ -1,5 +1,12 @@
 ---
 name: webview-deeplink-bridge
+description: >-
+  Android WebView / Deeplink / JsBridge / NanoHTTPD 攻击面完整卡。
+  静态桥面识别 + adb 命令 + intent 构造 + WebView file:// 访问 +
+  JsBridge 方法枚举 + NanoHTTPD 本地服务探测 + 验证页 harness。
+  触发：Deeplink/JsBridge/loadUrl extra/文件域/NanoHTTPD/addJavascriptInterface。
+  先 apk-recon；L2 后必须 harness（验证页+adb）。--collect 回传实验室。
+aliases: ["app里h5能不能读文件", "jsbridge方法怎么枚举", "deeplink能不能拉起页面", "本地http服务能访问吗"]
 category: mobile-pentest
 priority: P1
 score: 6
@@ -20,12 +27,6 @@ metadata:
   version: "2.0"
   updated: "2026-09-04"
   author: SurveyEngine
-description: >-
-  Android WebView / Deeplink / JsBridge / NanoHTTPD 攻击面完整卡。
-  静态桥面识别 + adb 命令 + intent 构造 + WebView file:// 访问 +
-  JsBridge 方法枚举 + NanoHTTPD 本地服务探测 + 验证页 harness。
-  触发：Deeplink/JsBridge/loadUrl extra/文件域/NanoHTTPD/addJavascriptInterface。
-  先 apk-recon；L2 后必须 harness（验证页+adb）。--collect 回传实验室。
 globs:
   - "*.apk"
   - "*.java"

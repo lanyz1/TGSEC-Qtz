@@ -1,5 +1,6 @@
 ---
 name: mcp-http-sse-client
+aliases: ["接MCP的事件流老断", "握手失败会话失效咋排", "SSE连上了收不到消息"]
 description: "要接 MCP 服务器的 HTTP/SSE 传输、做 JSON-RPC 关联与重连、处理流式事件与超时、排查握手失败或会话失效时加载。给两条传输形态：单端点 POST 帧与事件流双答、legacy 端点公告与会话标识、会话头的捕获与 DELETE 收尾；给自增 id 配对、pending 表按 id 分发、多行 data 串接与 8MB 单行上限、心跳注释行不触发分帧、120s 超时与 1s 关流、三层错误面逐层判据、串行锁与断线单槽、七条失败模式。"
 sources: art-content, operator_experience
 ---

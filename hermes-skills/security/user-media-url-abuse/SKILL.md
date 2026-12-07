@@ -1,5 +1,6 @@
 ---
 name: user-media-url-abuse
+aliases: ["头像地址能填外部链接", "用户填的图片地址可控", "改个图片地址打到内网", "媒体链接能换成内网地址"]
 description: "Use when an app stores user-supplied media URLs."
 version: 1.0.0
 tags: [pentest, upload, kyc, oss, sts, beacon, phishing, ssrf]

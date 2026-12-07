@@ -1,5 +1,6 @@
 ---
 name: large-file-intake
+aliases: ["gofile链接怎么下", "这个包太大怎么拉下来", "发个大文件链接给你", "几百兆的压缩包怎么搞"]
 description: "Use when user sends a big-file link (gofile) to ingest."
 version: 0.1.0
 tags: [gofile, download, intake, telegram, zip]

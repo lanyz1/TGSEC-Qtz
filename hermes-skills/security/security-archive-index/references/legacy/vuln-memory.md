@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/vuln-memory/SKILL.md on 2026-10-21 -->
-
 ---
 name: vuln-memory
+aliases: ["挖洞记忆怎么存下来", "上次那个思路能召回吗", "四层记忆到底怎么用"]
 description: 仿生人类四层记忆模型漏洞挖掘记忆系统。在漏洞挖掘工作流中按四层（瞬时/工作/短时/长时）调用 vulnmem CLI 进行记忆的写入、分级、融合、召回与固化。所有需要"思考"的步骤（LOP 深浅分类、场景融合、实体关系蒸馏）由 Claude Code…
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/vuln-memory`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/vuln-memory/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/vuln-memory/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/vuln-memory`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/vuln-memory/…')`，不要相对 `references/legacy/` 解析。
 
 # 四层记忆 × Claude Code 漏洞挖掘
 

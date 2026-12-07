@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/re-deobfuscate/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/re-deobfuscate/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-deobfuscate
@@ -6,7 +6,7 @@ description: 反混淆：花指令、控制流平坦化、字符串加密。触�
 capabilities: [deobfuscation]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/re-deobfuscate`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-deobfuscate/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/re-deobfuscate`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-deobfuscate/…')`，不要相对 `references/legacy/` 解析。
 
 # 反混淆（花指令 / 控制流平坦化 / 字符串加密）
 

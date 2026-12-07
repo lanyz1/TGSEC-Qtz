@@ -1,6 +1,7 @@
 ---
 name: batch-corpus-pipeline-ops
-description: "Use for long batch pipelines over 10k items on tight disk."
+aliases: ["上万条语料跑长批处理", "磁盘快满了长任务怎么跑", "十万条数据分批往下跑", "跑到一半中断了怎么续"]
+description: Use for long batch pipelines over 10k items on tight disk. 口语：上万条语料跑长批处理
 version: 0.1.0
 tags: [pipeline, batch, throughput, disk-pressure, resume, process-management]
 ---

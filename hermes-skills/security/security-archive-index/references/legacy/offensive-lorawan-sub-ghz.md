@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/offensive-lorawan-sub-ghz/SKILL.md on 2026-10-21 -->
-
 ---
 name: offensive-lorawan-sub-ghz
 description: "LoRaWAN and sub-GHz (433 / 868 / 915 MHz) attack methodology — LoRaWAN ABP/OTAA join attack, network/session key reuse, frame counter replay, downlink injection on TTN/Helium-style networks, sub-GHz protocol replay (KeeLoq garage doors, fixed-code remotes, TPMS spoofing, smart plug telemetry), HackRF / RTL-SDR / Flipper Zero workflows, signal analysis with Inspectrum / Universal Radio Hacker, and reconstruction of proprietary packet formats. Use for LoRaWAN deployments (smart cities, asset tracking, industrial telemetry), or any wireless device using the unlicensed 433/868/915 MHz bands (garage openers, doorbells, IoT sensors, RC equipment)."
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/offensive-lorawan-sub-ghz`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-lorawan-sub-ghz/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/offensive-lorawan-sub-ghz/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-lorawan-sub-ghz`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-lorawan-sub-ghz/…')`，不要相对 `references/legacy/` 解析。
 
 # LoRaWAN & Sub-GHz Attacks
 

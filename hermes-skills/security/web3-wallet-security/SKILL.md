@@ -1,5 +1,6 @@
 ---
 name: web3-wallet-security
+aliases: ["钱包签名钓鱼怎么审", "DApp前端签名有坑吗", "浏览器钱包授权有啥风险", "前端合约交互被改过"]
 description: 🖥️ Web3前端与钱包安全 (Web3 Frontend & Wallet Security)
 ---
 

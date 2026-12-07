@@ -1,5 +1,6 @@
 ---
 name: diagramming-code
+aliases: ["把代码调用关系画成图", "生成个类图看看结构", "模块依赖图能画吗", "复杂的地方标个热力图"]
 description: >-
  测绘引擎·Generates Mermaid diagrams from Trailmark code graphs. Produces call graphs, class
  hierarchies, module dependency maps, containment diagrams, complexity heatmaps, and

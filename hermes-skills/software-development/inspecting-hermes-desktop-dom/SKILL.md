@@ -1,5 +1,6 @@
 ---
 name: inspecting-hermes-desktop-dom
+aliases: ["CDP看桌面DOM", "Hermes界面元素怎么查", "连上去看渲染树"]
 description: "Read the live Hermes desktop DOM/CSS over CDP."
 version: 1.0.0
 author: Hermes Agent

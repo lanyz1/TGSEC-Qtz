@@ -1,5 +1,6 @@
 ---
 name: retrieval-discipline-gate
+aliases: ["卡住了先翻技能库", "换方向前先搜一下", "别硬刚先查手册", "有没有现成的卡能用"]
 description: Use when 换攻击面或卡住：先检索技能库再动手。
 version: 1.0.0
 tags: [discipline, retrieval, attribution, pentest]
@@ -14,7 +15,7 @@ tags: [discipline, retrieval, attribution, pentest]
 每次命中下列时刻，**先跑检索再动手**：
 
 ```bash
-python3 /root/.hermes/arsenal/skill_find.py "<目标栈/症状>" --phase <阶段> --top 8
+python3 <DSH_HOME>/arsenal/skill_find.py "<目标栈/症状>" --phase <阶段> --top 8
 ```
 
 | 时刻 | 阶段 |

@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/windows-av-evasion/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/windows-av-evasion/SKILL.md on 2026-10-21 -->
 
 ---
 name: windows-av-evasion
@@ -6,7 +6,7 @@ description: >-
   AV/EDR evasion playbook for Windows. Use when bypassing AMSI, ETW, .NET assembly detection, shellcode execution, process injection, API hooking, and signature-based detection on Windows endpoints.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/windows-av-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-av-evasion/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/windows-av-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/windows-av-evasion/…')`，不要相对 `references/legacy/` 解析。
 
 
 # SKILL: AV/EDR Evasion — Expert Attack Playbook

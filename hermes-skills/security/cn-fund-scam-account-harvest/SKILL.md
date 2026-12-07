@@ -1,5 +1,6 @@
 ---
 name: cn-fund-scam-account-harvest
+aliases: ["诈骗App里捞账号", "想批量拿用户手机号", "把库里的会员拖出来", "盘里账号怎么扒"]
 description: "Use when harvesting accounts from a CN scam app."
 version: 1.0.0
 tags: [pentest, china, scam-app, credential-replay, user-enumeration, stored-xss]

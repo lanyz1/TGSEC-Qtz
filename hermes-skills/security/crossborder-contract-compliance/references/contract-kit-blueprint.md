@@ -1,7 +1,7 @@
 # 跨境电商合作合同套件蓝图（2026-08 合并后最终版）
 
-位置：`C:\Users\Administrator\Desktop\跨境电商合作合同套件`
-生成脚本：`C:\Users\Administrator\AppData\Local\Temp\build_contracts.py`（01-06+08）
+位置：`C:\Users\<USER>\Desktop\跨境电商合作合同套件`
+生成脚本：`C:\Users\<USER>\AppData\Local\Temp\build_contracts.py`（01-06+08）
 + `gen_overview.py`（07总览）。改合同 = patch 脚本 → 重跑两个脚本 → docx_read 验证。
 坑：文件被 Word 打开时保存报 PermissionError（目录出现 ~$ 锁文件）→ 先让用户关闭 Word。
 坑：patch 的 old_string 含重复模式时 fuzzy 匹配可能插错位置 → 大段插入后 read_file 确认。

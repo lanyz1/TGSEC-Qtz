@@ -1,5 +1,6 @@
 ---
 name: k8s-istio-bypass
+aliases: ["istio拦下来全是403", "sidecar在怎么绕策略", "UID1337能过授权", "网格策略怎么绕过去"]
 description: Istio Service Mesh 安全策略绕过。当目标 K8s 集群使用 Istio、请求被 AuthorizationPolicy 拒绝（403 RBAC denied）、或发现 Envoy sidecar 时使用。核心手法：UID 1337 绕过…
 metadata:
   tags: "k8s,kubernetes,istio,envoy,service-mesh,authorizationpolicy,bypass,策略绕过,服务网格"

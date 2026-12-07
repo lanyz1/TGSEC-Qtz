@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/redis-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: redis-attack
+aliases: ["6379没密码能进", "redis未授权怎么写马", "redis能写定时任务吗", "redis主从复制打命令"]
 description: "Redis 未授权访问与利用。当发现目标开放 6379 端口、Redis 服务无认证或弱密码、需要从 Redis 获取敏感数据或实现远程命令执行时使用。覆盖未授权访问、数据窃取、crontab 写入 RCE、主从复制 RCE、模块加载 RCE、webshell 写入、SSH 公钥注入、Lua 脚本注入、Pub/Sub 窃听、持久化文件利用"
 metadata:
   tags: "redis,6379,未授权,rce,主从复制,crontab,webshell,ssh-key,lua,module-load,redis-rogue-server"
   category: "exploit"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/redis-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redis-attack/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/redis-attack/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/redis-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/redis-attack/…')`，不要相对 `references/legacy/` 解析。
 
 # Redis 未授权访问与利用
 

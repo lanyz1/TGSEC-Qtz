@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/chinese-cms-365jz/SKILL.md on 2026-10-21 -->
-
 ---
 name: chinese-cms-365jz
+aliases: ["365建站这套站群", "配资站用的365cms", "365jz后台怎么进", "站群站群一起打"]
 description: "Use when pentesting 365jz/365建站 CMS sites (站群/配资)."
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/chinese-cms-365jz`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/chinese-cms-365jz/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/chinese-cms-365jz/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/chinese-cms-365jz`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/chinese-cms-365jz/…')`，不要相对 `references/legacy/` 解析。
 
 # 365建站 / 365jz 源码系统 — 渗透手册
 

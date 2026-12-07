@@ -1,5 +1,6 @@
 ---
 name: admin-panel-link-hijack
+aliases: ["把后台链接全改成跳转", "后台超链接全指到一个地址", "链接劫持跳到钓鱼页", "后台里的链接能不能改", "让他点后台链接就跳走"]
 description: "Hijack admin-panel links to one redirect URL."
 version: 1.0.0
 tags: [pentest, admin-panel, link-hijack, redirect, h5, gambling, cdn]

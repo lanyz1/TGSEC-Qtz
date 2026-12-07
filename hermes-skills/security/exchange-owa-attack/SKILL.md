@@ -1,5 +1,6 @@
 ---
 name: exchange-owa-attack
+aliases: ["owa泄露域账号", "拿owa页面爆破密码", "邮件子域NTLM泄露"]
 description: Exchange/OWA NTLM AD leak, spray attack when mail subdomain.
 version: 1.1.0
 revision_date: 2026-07-25

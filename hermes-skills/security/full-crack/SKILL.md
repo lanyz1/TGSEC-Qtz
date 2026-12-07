@@ -1,5 +1,6 @@
 ---
 name: full-crack
+aliases: ["密码哈希怎么跑完", "从抓到hash到出明文", "字典跑完没出结果", "跑不出来换什么模式", "全套破解先跑哪步"]
 description: >-
   Complete cracking workflow chain. Trigger: full crack, complete crack, crack workflow, fully crack, 完整破解, 全套破解, 破解工作流.
 ---

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/trailmark-finding-triage/SKILL.md on 2026-10-21 -->
-
 ---
 name: trailmark-finding-triage
+aliases: ["这条告警到底真不真", "扫描报的洞能不能打", "入口点能不能走到这", "这个点值不值得挖"]
 description: >-
  测绘引擎·Performs graph-assisted triage of a single security finding, SARIF result, weAudit
  annotation, suspicious function, or report excerpt using Trailmark reachability,
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/trailmark-finding-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/trailmark-finding-triage/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/trailmark-finding-triage/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/trailmark-finding-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/trailmark-finding-triage/…')`，不要相对 `references/legacy/` 解析。
 
 # trailmark-finding-triage（测绘引擎）
 

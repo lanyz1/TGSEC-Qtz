@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/productivity/maps/SKILL.md on 2026-10-21 -->
-
 ---
 name: maps
+aliases: ["地址转经纬度", "查一下poi", "路线规划怎么调"]
 description: "Geocode, POIs, routes, timezones via OpenStreetMap/OSRM."
 version: 1.2.0
 author: Mibayy
@@ -15,7 +14,9 @@ metadata:
     supersedes: [find-nearby]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/maps`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/maps/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/productivity/maps/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/maps`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/maps/…')`，不要相对 `references/legacy/` 解析。
 
 # Maps Skill
 

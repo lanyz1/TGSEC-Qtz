@@ -30,7 +30,7 @@ ShowDoc 是一个开源的在线共享文档工具。在 <= 3.2.5 版本中存�
 
 ```bash
 # 示例 SQL 注入 payload
-sqlmap -u "http://target/index.php?s=/home/page/uploadImg" --cookie="PHPSESSID=xxx" --level=3
+sqlmap -u "http://target/index.php?s=<WORKDIR>/uploadImg" --cookie="PHPSESSID=xxx" --level=3
 ```
 
 ## 验证方法

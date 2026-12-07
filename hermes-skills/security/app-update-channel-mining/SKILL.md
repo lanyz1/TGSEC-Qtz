@@ -1,5 +1,6 @@
 ---
 name: app-update-channel-mining
+aliases: ["热更新通道能不能劫持", "OTA下发地址在哪", "更新包能不能替换", "热更接口有没有验签"]
 description: "Use when an app ships a hot-update / OTA channel."
 version: 0.1.0
 tags: [mobile, hot-update, ota, capacitor, codepush, shorebird, electron, tauri, version-chain, frontend-diff]

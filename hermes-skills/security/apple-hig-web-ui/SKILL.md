@@ -1,5 +1,6 @@
 ---
 name: apple-hig-web-ui
+aliases: ["界面照苹果那套做", "做成iOS那种风格", "后台页面要苹果风", "苹果官网那种设计感"]
 description: >-
   测绘引擎·Use when designing web UIs — user prefers Apple HIG style.
 owned: true

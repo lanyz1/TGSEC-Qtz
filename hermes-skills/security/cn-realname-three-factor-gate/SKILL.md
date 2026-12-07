@@ -1,5 +1,6 @@
 ---
 name: cn-realname-three-factor-gate
+aliases: ["实名要姓名身份证手机", "三要素对不上过不去", "实名认证一直卡住", "姓名身份证手机号都要"]
 description: "Use when CN realname gate checks name+ID+phone."
 version: 1.0.0
 tags: [cn, realname, kyc, three-factor, registration-gate, fund-scam, member-api]

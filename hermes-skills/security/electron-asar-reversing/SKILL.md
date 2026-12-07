@@ -1,5 +1,6 @@
 ---
 name: electron-asar-reversing
+aliases: ["asar包解开看授权逻辑", "软件卡密怎么破", "机器码绑定绕不过去", "electron程序怎么逆向"]
 description: >-
   测绘引擎·Use when cracking Electron/asar desktop apps (卡密/授权/机器码绑定).
 owned: true

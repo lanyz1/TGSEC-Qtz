@@ -17,16 +17,16 @@ promise; a dead path makes the technique unusable even when the write-up is good
    remove the line and route to the live index (`vuln_find` / `repo_find`).
 5. Rebuild and regress-test:
    ```bash
-   python3 /root/.hermes/arsenal/arsenal_build.py
-   python3 /root/.hermes/arsenal/vuln_build.py
-   python3 /root/.hermes/arsenal/repo_build.py
-   python3 /root/.hermes/arsenal/selftest.py   # must stay route-hit 30/30
+   python3 <DSH_HOME>/arsenal/arsenal_build.py
+   python3 <DSH_HOME>/arsenal/vuln_build.py
+   python3 <DSH_HOME>/arsenal/repo_build.py
+   python3 <DSH_HOME>/arsenal/selftest.py   # must stay route-hit 30/30
    ```
 
 ## Case: `/root/security-suite`
 
 - Upstream 0day cards pointed at `/root/security-suite`; the directory did not exist.
-- Real tree: `/root/TGSEC-Qtzuu/domains/0day-exploits` (135MB, 13,686 files,
+- Real tree: `<REPO>/domains/0day-exploits` (135MB, 13,686 files,
   960 product-CVE dirs, 1,189 Python files).
 - Fixed 19 skill files by replacing the root, then rewrote the 0day card's usage
   section to go through `vuln_find` instead of assuming a fixed layout.

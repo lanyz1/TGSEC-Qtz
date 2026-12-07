@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/smart-home-connected-vehicle-security/SKILL.md on 2026-10-21 -->
-
 ---
 name: smart-home-connected-vehicle-security
+aliases: ["智能门锁能不能破", "车机系统怎么测", "智能家居设备怎么打"]
 description: 🏠 智能家居与车联网安全 (Smart Home & Connected Vehicle Security)
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/smart-home-connected-vehicle-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/smart-home-connected-vehicle-security/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/smart-home-connected-vehicle-security/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/smart-home-connected-vehicle-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/smart-home-connected-vehicle-security/…')`，不要相对 `references/legacy/` 解析。
 
 # 🏠 智能家居与车联网安全 (Smart Home & Connected Vehicle Security)
 # 🏠 智能家居与车联网安全 (Smart Home & Connected Vehicle Security)

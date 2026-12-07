@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/generating-forensic-timelines-with-hayabusa/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/generating-forensic-timelines-with-hayabusa/SKILL.md on 2026-10-21 -->
 
 ---
 name: generating-forensic-timelines-with-hayabusa
 description: Run Hayabusa against collected Windows EVTX files to apply Sigma detection rules and produce a prioritized, chronological CSV/JSON timeline with severity…
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/generating-forensic-timelines-with-hayabusa`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/generating-forensic-timelines-with-hayabusa/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/generating-forensic-timelines-with-hayabusa`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/generating-forensic-timelines-with-hayabusa/…')`，不要相对 `references/legacy/` 解析。
 
 # Generating Forensic Timelines with Hayabusa
 

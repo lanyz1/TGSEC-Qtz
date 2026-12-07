@@ -97,7 +97,7 @@ SKILL.md 里单独一节写这些，比堆 300 张 CTF 卡有用。
 **差值口径（本次真踩）**：算两套语料差额**不能按文件名**。`Vuln/ai/dify/DIFY-RSC-DESER-RCE.md` 与库内 `CVE-2025-55182.md` 是同一洞的两个视图，按 basename 比会多报 1 篇「缺口」。按 **CVE ID / frontmatter id / 正文 hash** 去重后再算。同理：卡名差集为 0 不代表没吸收（可能同族不同名），卡名全不同也不代表都该吸收。
 
 **落卡后**：
-1. `python3 /root/.hermes/skills/security/external-repo-absorption/scripts/arsenal_add_cards.py <SKILL.md...>` 增量插，秒级完成
+1. `python3 <DSH_HOME>/skills/security/external-repo-absorption/scripts/arsenal_add_cards.py <SKILL.md...>` 增量插，秒级完成
 2. 往 TGSEC `Vuln/` 补了文档 → `vuln_build.py` 全量重建，`vuln_find <CVE>` 必须 #1 命中
 3. `skill_find "<产品> <症状>"` 新卡必须 #1，**给分数**，别说「应该能搜到」
 4. `selftest.py` 30/30；miss 项按「漏洞库有 PoC、技能库无卡」补（本次 `confluence rce` 29/30 → 补 `atlassian-confluence-pentest` → 30/30）

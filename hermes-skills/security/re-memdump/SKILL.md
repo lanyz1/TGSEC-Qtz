@@ -1,5 +1,6 @@
 ---
 name: re-memdump
+aliases: ["怎么把整个内存抓下来", "从内存里抠DEX", "内存里的密钥怎么找", "gcore转储怎么用"]
 description: >
   内存转储与提取：默认转储优先(gcore)，直读特例。
   触发词：内存转储、dump内存、找密钥、DEX提取

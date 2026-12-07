@@ -1,5 +1,6 @@
 ---
 name: xslt-injection
+aliases: ["样式表注入怎么测", "document读文件", "报表模板能注入吗"]
 description: >-
   测绘引擎·XSLT injection testing: processor fingerprinting, XXE and document() SSRF, EXSLT wr
   ite primitives, PHP/Java/.NET extension RCE surfaces. Use when user-controlled XSLT/styl

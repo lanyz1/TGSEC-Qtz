@@ -1,3 +1,8 @@
+---
+name: offensive-deserialization
+description: "Insecure Deserialization"
+---
+
 # SKILL: Insecure Deserialization
 
 ## Metadata

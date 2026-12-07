@@ -1,5 +1,6 @@
 ---
 name: campaign-stop-and-switch
+aliases: ["换目标怎么切过去", "打不动了收工换站", "先停一下别打了"]
 description: "Use when stopping a campaign or switching targets."
 ---
 

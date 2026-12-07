@@ -1,5 +1,6 @@
 ---
 name: scam-app-distribution-tracing
+aliases: ["假app是从哪下的", "下载页背后的接口在哪", "骗子app域名溯源", "app落地页真实地址"]
 description: "Use when a scam app download hides its real site/API."
 version: 1.0.0
 license: MIT

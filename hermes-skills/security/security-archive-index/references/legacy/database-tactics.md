@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/database-tactics/SKILL.md on 2026-10-21 -->
-
 ---
 name: database-tactics
+aliases: ["扫到6379了", "27017能连上吗", "1433没口令直接进", "数据库端口一通先干嘛", "redis未授权写公钥"]
 description: "数据库服务攻击方法论。当发现 Redis(6379)、MSSQL(1433)、PostgreSQL(5432)、MySQL(3306)、MongoDB(27017) 等数据库端口时使用。覆盖未授权访问、弱口令爆破、命令执行、文件读写、提权。任何涉及数据库攻击、数据库提权、数据库利用的场景都应使用此技能"
 metadata:
   tags: "database,redis,mssql,postgresql,mysql,mongodb,数据库,未授权,命令执行,提权,6379,1433,5432,3306"
   category: "postexploit"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/database-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/database-tactics/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/database-tactics/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/database-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/database-tactics/…')`，不要相对 `references/legacy/` 解析。
 
 # 数据库服务攻击方法论
 

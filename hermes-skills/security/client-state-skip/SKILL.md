@@ -1,5 +1,6 @@
 ---
 name: client-state-skip
+aliases: ["改个isPaid就免费了", "前端改会员状态", "免费骑乘那种逻辑洞", "验证状态本地能改"]
 description: >-
   授权目标上客户端状态窜改：verified/paid/vip/canRide 只在前端改、后端缺前置检查。
   HITCON ZD-2026-00974 免费骑乘、购物逻辑漏洞同类。用户提到客户端窜改、验证状态可改、

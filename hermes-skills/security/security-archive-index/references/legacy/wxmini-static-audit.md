@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/wxmini-static-audit/SKILL.md on 2026-10-21 -->
-
 ---
 name: wxmini-static-audit
+aliases: ["小程序源码怎么审", "小程序接口地址在哪找", "小程序密钥怎么挖", "小程序包解开看什么", "微信小程序静态审计wxapk"]
 description: >-
   微信小程序静态审计：wxapkg/unveilr、wx.request、AppSecret、云函数、BaseURL。
   触发：微信小程序/wxapkg/unveilr/wx.request/__APPID__/wxml。
@@ -9,7 +8,9 @@ description: >-
   不是 TG Mini App（芋道 TMA），不是网页 JS。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/wxmini-static-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/wxmini-static-audit/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/wxmini-static-audit/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/wxmini-static-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/wxmini-static-audit/…')`，不要相对 `references/legacy/` 解析。
 
 # wxmini-static-audit — 微信小程序静态审计
 

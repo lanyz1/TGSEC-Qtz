@@ -1,5 +1,6 @@
 ---
 name: okta-attack
+aliases: ["okta后台怎么摸进去", "能不能枚举出用户名", "mfa推送轰炸能过吗", "okta钓鱼页面怎么仿", "密码喷洒会不会锁号"]
 description: Okta-as-IdP red-team attack chain — tenant discovery, user enumeration (multiple vectors), authentication flow analysis (factors enumeration, push-notification fatigue, SMS bypass), password spray with lockout discipline, Okta-specific phishing primitives (kits, FastPass abuse, OIDC redirect_uri tampering), MFA enumeration, post-compromise admin API surface. Many enterprise orgs use Okta instead of (or alongside) Entra ID. Distinct endpoints, distinct rate-limiting, distinct factor flows. Use when recon shows `<tenant>.okta.com`, `<tenant>.okta-emea.com`, `<tenant>.oktapreview.com`, or autodiscover-style records pointing at Okta IdP.
 version: 1.1.0
 revision_date: 2026-07-25

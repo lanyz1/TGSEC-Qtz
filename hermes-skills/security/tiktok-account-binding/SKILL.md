@@ -1,5 +1,6 @@
 ---
 name: tiktok-account-binding
+aliases: ["账号一直卡绑定中", "改代理就提示必填", "采集老是超时", "绑定中一直不动"]
 description: >-
   测绘引擎·用 when 排查 TikFlow 绑定账号卡"绑定中"或改代理必填/采集超时。
 owned: true

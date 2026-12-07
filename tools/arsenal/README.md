@@ -21,7 +21,7 @@
 
 ## 部署
 
-所有脚本的路径都可用环境变量覆盖（默认 `/root/.hermes`，换用户/换机不用改代码）：
+所有脚本的路径都可用环境变量覆盖（默认 `<DSH_HOME>`，换用户/换机不用改代码）：
 `ARSENAL_SKILLS`（技能树）· `ARSENAL_DIR`（本目录）· `ARSENAL_DB`（索引）· `ARSENAL_ROUTE_EVAL`（评测器）。
 
 ```bash

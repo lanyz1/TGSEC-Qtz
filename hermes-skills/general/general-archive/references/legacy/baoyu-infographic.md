@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/creative/baoyu-infographic/SKILL.md on 2026-10-21 -->
-
 ---
 name: baoyu-infographic
+aliases: ["做张信息图放报告里", "报告里配个可视化图", "这张图用什么排版好", "信息图风格怎么选"]
 description: "Infographics: 21 layouts x 21 styles (信息图, 可视化)."
 version: 1.56.1
 author: 宝玉 (JimLiu)
@@ -13,7 +12,9 @@ metadata:
     homepage: https://github.com/JimLiu/baoyu-skills#baoyu-infographic
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/baoyu-infographic`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/baoyu-infographic/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/creative/baoyu-infographic/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/baoyu-infographic`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/baoyu-infographic/…')`，不要相对 `references/legacy/` 解析。
 
 # Infographic Generator
 

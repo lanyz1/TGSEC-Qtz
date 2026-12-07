@@ -1,5 +1,6 @@
 ---
 name: geofenced-target-access
+aliases: ["只有那个国家的IP回包", "墙外访问直接超时", "本地出口才连得通", "换出口IP才通"]
 description: "Use when a target only answers from one country's IP."
 version: 0.2.0
 tags: [pentest, cloudflare, geofence, egress, proxy-pool, recon]

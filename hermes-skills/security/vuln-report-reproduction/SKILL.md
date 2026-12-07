@@ -1,5 +1,6 @@
 ---
 name: vuln-report-reproduction
+aliases: ["照报告复现一遍", "报告里说的洞真能打吗", "把报告里的点扩一扩"]
 description: >-
   测绘引擎·当用户发漏洞报告要求深度复现时使用。验证报告声明、扩展攻击面。
 ---

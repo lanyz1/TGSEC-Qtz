@@ -1,5 +1,6 @@
 ---
 name: rate-limit-quota-engineering
+aliases: ["爆破提示请求太频繁", "验证码一分钟只能发一次", "配额用完了怎么继续", "按账号限流怎么绕过去"]
 description: "Use when a per-IP rate cap throttles brute force."
 version: 1.0.0
 tags: [rate-limit, 429, quota, throughput, brute-force, enumeration, pacing, proxy-pool, socks5, 电路隔离, isolate-socks-auth, tor, 配额绕过]

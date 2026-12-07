@@ -1,5 +1,6 @@
 ---
 name: alipay-merchant-api-credential-ops
+aliases: ["有商户私钥能干嘛", "支付宝商户验签怎么过", "拿商户号查账单", "私钥调支付接口"]
 description: 'Use when holding 支付宝商户 app_id/RSA私钥: 验签/权限/账单.'
 tags: [支付宝, OpenAPI, RSA2, 证书模式, 代付, 转账权限, 对账单, 四方支付, 跑分]
 ---

@@ -1,5 +1,6 @@
 ---
 name: webapp-api-crypto-reverse
+aliases: ["接口data是密文怎么破", "前端SM4加密怎么还原", "webpack里找加密函数", "登录参数加密怎么逆向"]
 description: "破解前端加密API协议(SM4/AES, webpack chunk逆向)。触发: 加密接口, data密文, SM4。"
 ---
 

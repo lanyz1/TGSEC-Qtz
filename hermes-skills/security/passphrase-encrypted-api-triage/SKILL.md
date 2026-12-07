@@ -1,5 +1,6 @@
 ---
 name: passphrase-encrypted-api-triage
+aliases: ["接口返回全是Salted开头", "每个包都是密文看不懂", "响应加密了怎么解开", "口令加密的返回怎么处理"]
 description: "Use when every API response is a CryptoJS Salted__ blob."
 version: 0.1.0
 tags: [cryptojs, openssl, salted, api-envelope, auth-oracle, jwt, nodejs]

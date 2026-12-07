@@ -1,5 +1,6 @@
 ---
 name: middleware-tactics
+aliases: ["tomcat后台怎么进", "部署war拿shell", "weblogic弱口令", "中间件解析漏洞打点"]
 description: "中间件漏洞利用方法论。当发现 Tomcat/WebLogic/JBoss/WildFly/IIS/Nginx/Apache 等 Web 中间件时使用。覆盖管理后台弱口令、部署 WAR/JSP webshell、解析漏洞、配置错误利用、AJP 协议利用。任何涉及中间件、应用服务器、解析漏洞的场景都应使用此技能"
 metadata:
   tags: "middleware,tomcat,weblogic,jboss,wildfly,iis,nginx,apache,中间件,解析漏洞,war,部署,管理后台,ajp"

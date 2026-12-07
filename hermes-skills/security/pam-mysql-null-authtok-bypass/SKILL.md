@@ -1,5 +1,6 @@
 ---
 name: pam-mysql-null-authtok-bypass
+aliases: ["SSH随便输个密码就进去了", "数据库密码是空的反而能登", "pammysql那套集中认证", "空密码账户拿任意密码进"]
 description: >-
  Use when 目标 Linux/BSD 用 pam-mysql 做集中认证（SSH/FTP/SMTP AUTH 接 MySQL 用户库）：
  CVE-2026-124749 布尔取反导致 PAM_DISALLOW_NULL_AUTHTOK 失效，数据库中 SQL NULL 密码账户

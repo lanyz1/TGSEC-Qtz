@@ -87,4 +87,4 @@ iptables-save > /etc/iptables/rules.v4   # 持久化（apt-get install iptables-
 
 - 生产注册测试账号需邮箱验证码（`请填写邮箱验证码`）——**绕过模式**：生产 DB 直插测试买家（`user.upsert` + sha256 哈希密码 + status=active）→ 登录 → 跑通链路 → **测完禁用（status=disabled）+ 清数据**（buyerWallet 清零、buyerRecharge/paymentIntent deleteMany）。2026-08-07 已用此模式跑通充值全链路：充值 66 → 余额 0 + 单 pending → 财务确认（POST /api/admin/pay-intents/[intentNo]）→ 余额 66 + approved + txHash ✅
 - 登录限流：每 IP 20/分、每账号 10/分——密集测试会 429
-- 新管理密码交付：明文只放桌面 txt 文件（`C:\Users\Administrator\Desktop\Qavlixor管理密码.txt`）+ 聊天一次；work/ 临时 JSON 用完删
+- 新管理密码交付：明文只放桌面 txt 文件（`C:\Users\<USER>\Desktop\Qavlixor管理密码.txt`）+ 聊天一次；work/ 临时 JSON 用完删

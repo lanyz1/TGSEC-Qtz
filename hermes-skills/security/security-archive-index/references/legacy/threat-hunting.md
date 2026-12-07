@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/threat-hunting/SKILL.md on 2026-10-21 -->
-
 ---
 name: threat-hunting
+aliases: ["蓝队怎么主动猎杀", "Sigma规则怎么写", "SIEM查询怎么设计", "这个告警能检出吗"]
 description: Use for blue-team threat hunting, detection engineering with Sigma/YARA, SIEM query design, and incident detection validation.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/threat-hunting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/threat-hunting/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/threat-hunting/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/threat-hunting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/threat-hunting/…')`，不要相对 `references/legacy/` 解析。
 
 # Threat Hunting & Detection Engineering
 

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/media/yuanbao/SKILL.md on 2026-10-21 -->
-
 ---
 name: yuanbao
+aliases: ["元宝群里怎么@人", "元宝群成员怎么查", "元宝群发消息", "元宝群信息拉一下"]
 description: "Yuanbao (元宝) groups: @mention users, query info/members."
 version: 1.0.0
 platforms: [linux, macos, windows]
@@ -11,7 +10,9 @@ metadata:
     related_skills: []
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/media/yuanbao`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/media/yuanbao/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/media/yuanbao/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/media/yuanbao`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/media/yuanbao/…')`，不要相对 `references/legacy/` 解析。
 
 # Yuanbao Group Interaction
 

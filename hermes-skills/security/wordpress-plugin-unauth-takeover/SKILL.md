@@ -1,5 +1,6 @@
 ---
 name: wordpress-plugin-unauth-takeover
+aliases: ["ussync弱密钥伪造登录", "6storage只填邮箱就登进去", "预约插件没登录改已付", "wp插件不用账号接管后台"]
 description: >-
  授权目标上 WordPress 插件未认证接管/假付：CVE-2026-15341 User Session Synchronizer
  弱 AES 种 cookie、CVE-2026-15303 6Storage 按邮箱登录、CVE-2026-14484 RapiSafe

@@ -1,5 +1,6 @@
 ---
 name: phone-screen-mirroring-windows
+aliases: ["手机投屏到电脑怎么弄", "爱思投屏报错连不上", "安卓手机远程控制电脑", "iPhone投屏画面出不来"]
 description: >-
   测绘引擎·Use when 用户要把 iPhone/安卓投屏或远程控制到 Windows 电脑,或爱思投屏报错排查.
 owned: true

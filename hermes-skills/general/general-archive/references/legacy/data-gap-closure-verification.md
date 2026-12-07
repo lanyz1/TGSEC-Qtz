@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/productivity/data-gap-closure-verification/SKILL.md on 2026-10-21 -->
-
 ---
 name: data-gap-closure-verification
+aliases: ["缺的列能不能补上", "这个字段到底有没有值", "值域能不能证伪", "客户问缺口怎么答"]
 description: Use when 客户问缺的列能不能补齐:数据缺口核验与值域证伪。
 triggers: 缺的列能不能补齐, 缺口核验, 列覆盖率, 缺列, 补不齐, 数据缺口, 字段缺失核验
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/data-gap-closure-verification`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/data-gap-closure-verification/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/productivity/data-gap-closure-verification/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/data-gap-closure-verification`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/data-gap-closure-verification/…')`，不要相对 `references/legacy/` 解析。
 
 # 数据缺口可补性核验（把「补不了」做成有据的结论）
 

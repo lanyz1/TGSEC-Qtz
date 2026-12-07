@@ -1,5 +1,6 @@
 ---
 name: testing-handbook-generator
+aliases: ["照着手册生成技能", "把appsec指南做成技能", "给工具写个测试技能", "handbook里的工具怎么测"]
 description: >-
  测绘引擎·Meta-skill that analyzes the Trail of Bits Testing Handbook (appsec.guide) and
  generates Claude Code skills for security testing tools and techniques. Use when
@@ -9,6 +10,7 @@ description: >-
  handbook content - User mentions "testing handbook", "app…
 owned: true
 pack: survey-skill
+tags: [trail, analyzes]
 ---
 
 # testing-handbook-generator（测绘引擎）

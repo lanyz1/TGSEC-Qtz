@@ -20,7 +20,27 @@ import os, sys, json, glob, time, sqlite3, subprocess, io, contextlib, re, hashl
 
 ARS = os.environ.get("ARSENAL_DIR", "/root/.hermes/arsenal")
 DB = os.path.join(ARS, "arsenal.db")
-SK = os.environ.get("ARSENAL_SKILLS", "/root/.hermes/skills")
+# 卡根与 arsenal_build.py 同口径（双根）：ARSENAL_ROOTS="a;b" 显式给多个根；
+# 未设时默认 <KB>/hermes-skills + <KB>/cards（KB = ARS 的上一级）；老的单根写法
+# ARSENAL_SKILLS 仍然生效——它替换 hermes-skills，cards 根照旧补上。
+# 不能 `from arsenal_build import resolve_roots`：那边是脚本，import 会当场重建整库。
+KB = os.path.abspath(os.environ.get("ARSENAL_KB") or os.path.dirname(ARS))
+
+
+def resolve_roots():
+    env = os.environ.get("ARSENAL_ROOTS")
+    if env:
+        return [os.path.abspath(p.strip()) for p in env.split(";") if p.strip()]
+    base = [os.path.join(KB, "hermes-skills"), os.path.join(KB, "cards")]
+    legacy = os.environ.get("ARSENAL_SKILLS")
+    if legacy:
+        base[0] = os.path.abspath(legacy)
+    return base
+
+
+ROOTS = resolve_roots()
+SK = ROOTS[0] if ROOTS else os.path.dirname(ARS)  # 老变量：ROUTE_EVAL 默认路径仍按技能根推
+STUB_RE = re.compile(r"^superseded_by:[ \t]*(\S*)", re.M)
 EVAL = os.path.join(ARS, "eval_baseline.json")
 GATE_JSON = os.path.join(ARS, "gate_last.json")
 STATE = os.path.join(ARS, "gate_state.json")
@@ -45,23 +65,128 @@ def card_name(path):
         head = open(path, encoding="utf-8", errors="replace").read(1200)
     except OSError:
         return os.path.basename(os.path.dirname(path))
+    if head[:1] == "\ufeff":  # 148 张 SKILL.md 带 BOM；不剥掉首行就不是 '-'，frontmatter 整块失效
+        head = head[1:]
     m = re.search(r"^name:\s*['\"]?([\w.\-]+)", head, re.M)
     return m.group(1) if m else os.path.basename(os.path.dirname(path))
 
 
-# ---------- 1. 结构完整性 ----------
+def stub_target(path):
+    """stub 卡的 superseded_by 目标；空串=不是 stub。目标可能写成 `cards/inject/sqli` 这种路径。"""
+    try:
+        head = open(path, encoding="utf-8", errors="replace").read(4000)
+    except OSError:
+        return ""
+    m = STUB_RE.search("\n".join(head.splitlines()[:8]))
+    return m.group(1).strip().strip("\"'") if m else ""
+
+
+def is_stub(path):
+    """stub = frontmatter 前 8 行出现 ^superseded_by: 的指针卡；构建时整根跳过、不进索引。"""
+    return bool(stub_target(path))
+
+
+def body_len(path):
+    """与构建 _body_len 同口径：frontmatter 之后的正文 + references/*.md。
+    同名去重靠它比长短，口径不一致就会算出跟索引不一样的保留者，凭空报 mismatch。"""
+    try:
+        text = open(path, encoding="utf-8", errors="replace").read()
+    except OSError:
+        return 0
+    if text[:1] == "\ufeff":
+        text = text[1:]
+    end = text.find("\n---", 3)
+    body = text[end + 4:] if (text.startswith("---") and end >= 0) else text
+    refs = []
+    rd = os.path.join(os.path.dirname(path), "references")
+    if os.path.isdir(rd):
+        for rp in sorted(glob.glob(os.path.join(rd, "*.md"))):
+            try:
+                refs.append(open(rp, encoding="utf-8", errors="replace").read())
+            except OSError:
+                pass
+    return len(body + "\n\n" + "\n\n".join(refs))
+
+
+def norm(p):
+    return os.path.normcase(os.path.abspath(p)) if p else ""
+
+
+def disp(p):
+    try:
+        return os.path.relpath(p, KB).replace("\\", "/")
+    except ValueError:
+        return p
+
+
+# ---------- 1. 结构完整性（双根口径，与 arsenal_build.py 对齐）----------
 # 只认真正的文件：仓里曾混进一个名为 SKILL.md 的符号链接（指向案卷机私有目录），
 # glob 会把目录/悬空链接也算成一张卡，凭空造出「磁盘有、索引无」。
-paths = [p for p in glob.glob(os.path.join(SK, "**", "SKILL.md"), recursive=True) if os.path.isfile(p)]
-disk = {card_name(p): p for p in paths}
-rows = [dict(r) for r in db.execute(
-    "select name,status,description,tags,body_path,catalog,legacy,headings from skills")]
+# 扫描规则逐条照抄构建：跳过 references/ 与 .curator_backups/ 下的 SKILL.md → 剔除 stub →
+# 按 name 去重（正文更长者胜、等长则 cards 根胜）。落选者构建写进 alt_path，所以它也算
+# 「索引里有」；只有整条路径在磁盘上不存在了才算 dangling。
+stubs_skipped = 0
+stub_map = {}       # stub 卡名 -> superseded_by 目标名（基线里的旧卡名顺着它落到现役卡）
+paths, role_of = [], {}
+for R in ROOTS:
+    if not os.path.isdir(R):
+        probs.append(f"卡根不存在：{R}（ARSENAL_ROOTS / ARSENAL_SKILLS 配错，索引建得再对也调不到）")
+        continue
+    role = "cards" if os.path.basename(R.rstrip("/\\")).lower() == "cards" else "skills"
+    n_this = 0
+    for p in glob.glob(os.path.join(R, "**", "SKILL.md"), recursive=True):
+        if not os.path.isfile(p):
+            continue
+        parts = os.path.relpath(p, R).split(os.sep)
+        if "references" in parts or ".curator_backups" in parts:
+            continue
+        tgt = stub_target(p)
+        if tgt:
+            stubs_skipped += 1
+            stub_map[card_name(p)] = tgt.replace("\\", "/").rstrip("/").split("/")[-1] or tgt
+            continue
+        paths.append(p)
+        role_of[norm(p)] = role
+        n_this += 1
+    facts.append(f"卡根 {os.path.basename(R)}：{role} {n_this} 张")
+
+
+def rank_of(q):
+    return (-body_len(q), 0 if role_of.get(norm(q)) == "cards" else 1)
+
+
+disk = {}           # name -> 去重后的保留路径（= 构建应该写进 skills.path 的那份）
+alt_paths = set()   # 同名撞名里被「正文更短」淘汰掉的路径（构建写进 alt_path）
+for p in paths:
+    n = card_name(p)
+    if n not in disk:
+        disk[n] = p
+        continue
+    if rank_of(p) < rank_of(disk[n]):
+        alt_paths.add(norm(disk[n]))
+        disk[n] = p
+    else:
+        alt_paths.add(norm(p))
+disk_all = {norm(p) for p in paths}
+disk_win = {norm(p) for p in disk.values()}
+try:
+    rows = [dict(r) for r in db.execute(
+        "select name,status,description,tags,path,body_path,catalog,legacy,headings,alt_path from skills")]
+except sqlite3.OperationalError as e:
+    probs.append(f"skills 表取不到 path/alt_path（{e}）：索引还是旧的单根结构，重跑 arsenal_build.py")
+    rows = [dict(r) for r in db.execute(
+        "select name,status,description,tags,body_path,catalog,legacy,headings from skills")]
 dbn = {r["name"] for r in rows}
-facts.append(f"索引 {len(dbn)} 卡 / 磁盘 {len(disk)} 张 SKILL.md（递归）")
-if dbn - set(disk):
-    probs.append(f"索引有、磁盘无 {len(dbn - set(disk))} 张：{sorted(dbn - set(disk))[:6]}")
-if set(disk) - dbn:
-    probs.append(f"磁盘有、索引无 {len(set(disk) - dbn)} 张：{sorted(set(disk) - dbn)[:6]}")
+index_paths = {norm(r["path"]) for r in rows if r.get("path")}
+index_paths |= {norm(r["alt_path"]) for r in rows if r.get("alt_path")}
+facts.append(f"索引 {len(dbn)} 卡 / 磁盘 {len(disk)} 张 SKILL.md（{len(ROOTS)} 根，"
+             f"剔 stub {stubs_skipped}、同名去重落选 {len(alt_paths)}）")
+if disk_win - index_paths:
+    miss = [disp(p) for p in sorted(disk_win - index_paths)]
+    probs.append(f"磁盘有、索引无 {len(miss)} 张（重建没把新卡吸进索引）：{miss[:6]}")
+if index_paths - disk_all:
+    dang = [disp(p) for p in sorted(index_paths - disk_all)]
+    probs.append(f"索引有、磁盘无 {len(dang)} 张（dangling：卡已移走/变成 stub，索引没跟着重建）：{dang[:6]}")
 
 missing_body = [r["name"] for r in rows if not (r["body_path"] and os.path.exists(r["body_path"]))]
 if missing_body:
@@ -107,11 +232,26 @@ except ImportError:
 SKIP = {"selftest": [], "phase": 0, "core": 0, "total": 0}
 
 
+def resolve_expect(ex):
+    """stub 不入索引以后，基线里指向旧卡名的 expect 必须顺着 superseded_by 落到现役卡，
+    否则门禁会把「已合并」报成「路由退化」（实测 heapdump/oauth/idor/waf 四条全是这种假红）。
+    目标可能写成 `cards/inject/sqli` 这种路径，扫描时已归一成卡名；链式跟，最多 6 跳。"""
+    out = []
+    for n in ex:
+        cur, hops = n, 0
+        while cur in stub_map and hops < 6:
+            cur = stub_map[cur]
+            hops += 1
+        if cur not in out:
+            out.append(cur)
+    return out
+
+
 def _partition(items):
     keep, skip = [], []
     for it in items:
-        ex = it.get("expect") or []
-        (keep if any(e in disk for e in ex) else skip).append(it)
+        ex = sorted(set(list(it.get("expect") or []) + resolve_expect(it.get("expect") or [])))
+        (keep if any(e in dbn for e in ex) else skip).append(dict(it, expect=ex))
     return keep, skip
 
 
@@ -119,6 +259,18 @@ def _hard_enough(n, total, floor=0.8):
     """样本不足时把基线降为「仅记录」：拿 7 条基线套 95% 阈值是统计学表演，
     只会制造「缺卡」假红。全量库上 n/total=100%，行为与旧门禁完全一致。"""
     return total > 0 and n >= total * floor
+
+
+def _verdict(msg, hard=True):
+    """硬判 / 只记录。样本不足（缺卡）本来就不判死；portable 层级同理——基线是在案卷机
+    全量库上标定的，本机一旦缺卡，IDF/词表分布就不同，硬判只会制造假红（词召回那段
+    已经因为同一个原因改成只记录）。full 层级（一条基线都不缺）行为与旧门禁完全一致。"""
+    if not hard:
+        warns.append("（参考，样本不足不判死）" + msg)
+    elif SKIP.get("total", 0):
+        warns.append("（参考，portable 缺 %d 条基线，只记录不判死）%s" % (SKIP["total"], msg))
+    else:
+        probs.append(msg)
 
 
 st = subprocess.run([sys.executable, os.path.join(ARS, "selftest.py"), "--json"],
@@ -185,10 +337,10 @@ for phase in ("recon", "auth", "injection"):
                      f"实考 {len(keep)} 条{'，硬判' if hard else '，样本不足仅记录'}")
     if t3 < n3:
         msg = f"{phase} TOP3 {t3}/{n3} 未满分（卡在本机却掉出前三，路由退化）"
-        (probs if hard else warns).append(msg if hard else "（参考）" + msg)
+        _verdict(msg, hard)
     if t1 < n3 - 1:
         msg = f"{phase} TOP1 {t1}/{n1} 低于 {n3-1}/{n3}（同族互抢过多）"
-        (probs if hard else warns).append(msg if hard else "（参考）" + msg)
+        _verdict(msg, hard)
 
 # 96 条全 phase 覆盖集（neutral，不带阶段先验）：扩了基线 5 倍，专查“换了说法就调不到”。
 CORE = os.path.join(ARS, "eval_core.json")
@@ -218,7 +370,7 @@ if os.path.exists(CORE):
                          + (f"（{len(skip)} 条缺卡不适用{'，硬判' if hard else '，样本不足仅记录'}）" if skip else ""))
             if t3 < n3 * 0.95:
                 msg = f"core TOP3 {t3}/{n3} 低于 95%（卡在本机却召不回，真实说法召回退化）"
-                (probs if hard else warns).append(msg if hard else "（参考）" + msg)
+                _verdict(msg, hard)
         # 只看 TOP3 不看 TOP1：泛卡/总路由卡排第一常常是正确的（captcha、container-security-testing）
 
 # ---------- 3. 新卡吸收有效性（内容指纹比对） ----------
@@ -401,4 +553,9 @@ if probs:
     sys.exit(1)
 print("GATE OK（%s%s）· " % (TIER, "，%d 条基线不适用" % SKIP["total"] if TIER == "portable" else "")
       + " | ".join(facts))
+# 通过时也把告警打出来：portable 层级下评测差值只记录不判死，如果不显式打一行，
+# 绿了就等于把「召回在掉」这件事藏起来了（数字仍全在 facts 与 gate_last.json 里）。
+if not QUIET:
+    for w in warns:
+        print(f"  ! {w}")
 sys.exit(0)

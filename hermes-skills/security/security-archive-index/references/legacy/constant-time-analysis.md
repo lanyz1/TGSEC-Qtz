@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/constant-time-analysis/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/constant-time-analysis/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/constant-time-analysis/SKILL.md on 2026-10-21 -->
-
 ---
 name: constant-time-analysis
+aliases: ["密码代码有没有时序泄露", "比较密钥为啥不等长", "密钥走分支时间差能测吗", "这段加密代码有侧信道吗"]
 description: >-
   测绘引擎·Detects timing side-channel vulnerabilities in cryptographic code. Use when
   implementing or reviewing crypto code, encountering division on secrets,
@@ -15,11 +11,16 @@ tier: ops
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/constant-time-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/constant-time-analysis/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/constant-time-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/constant-time-analysis/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/constant-time-analysis/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/constant-time-analysis/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/constant-time-analysis/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/constant-time-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/constant-time-analysis/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/constant-time-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/constant-time-analysis/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/constant-time-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/constant-time-analysis/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/constant-time-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/constant-time-analysis/…')`，不要相对 `references/legacy/` 解析。
 
 # constant-time-analysis（测绘引擎）
 

@@ -1,5 +1,6 @@
 ---
 name: security-kb-ingest
+aliases: ["把仓库吞进技能库", "安全仓库怎么变成技能", "新仓库怎么入库", "一堆仓库怎么收进来"]
 description: "Use when absorbing security repos into skills."
 version: 1.0.0
 ---

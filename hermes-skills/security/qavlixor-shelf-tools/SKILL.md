@@ -1,5 +1,6 @@
 ---
 name: qavlixor-shelf-tools
+aliases: ["批量上品素材怎么传", "上架工具一传就报错", "表格导进去上架失败", "卖家上品那两个坑"]
 description: >-
   测绘引擎·Use when Qavlixor 卖家批量上品(素材→Excel→上架工具链)或维护/排障上品工具。含上传两大坑。
 owned: true

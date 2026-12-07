@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/report-generate/SKILL.md on 2026-10-21 -->
-
 ---
 name: report-generate
+aliases: ["渗透报告怎么写", "漏洞评级怎么算分", "报告里修复建议咋写", "出份正式评估报告"]
 description: "渗透测试报告生成。当完成安全评估需要输出正式报告时使用。覆盖报告结构模板、风险评级标准（CVSS）、漏洞描述写法、修复建议规范。适用于正式渗透测试报告和红队评估报告"
 metadata:
   tags: "report,报告,summary,documentation,渗透测试报告,风险评级,修复建议"
   category: "general"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/report-generate`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/report-generate/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/report-generate/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/report-generate`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/report-generate/…')`，不要相对 `references/legacy/` 解析。
 
 # 渗透测试报告生成方法论
 

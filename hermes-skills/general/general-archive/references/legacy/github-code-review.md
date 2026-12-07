@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/github/github-code-review/SKILL.md on 2026-10-21 -->
-
 ---
 name: github-code-review
+aliases: ["帮我看看这个pr的diff", "在pr里留行内评论", "代码评审怎么提意见", "pr改动怎么逐行提"]
 description: "Review PRs: diffs, inline comments via gh or REST."
 version: 1.1.0
 author: Hermes Agent
@@ -13,7 +12,9 @@ metadata:
     related_skills: [github-auth, github-pr-workflow]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/github/github-code-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/github/github-code-review/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/github/github-code-review/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/github/github-code-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/github/github-code-review/…')`，不要相对 `references/legacy/` 解析。
 
 # GitHub Code Review
 

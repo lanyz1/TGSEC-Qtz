@@ -1,5 +1,6 @@
 ---
 name: desktop-software-reversing
+aliases: ["卡密怎么绕过", "Electron的asar怎么解", "客户端授权能破吗", "exe里有后门怎么查", "桌面包怎么反编译"]
 description: >-
   测绘引擎·逆向 Windows/Electron 软件:卡密授权绕过、asar 解包重打包、后门排查、CTF 提交包。
 owned: true

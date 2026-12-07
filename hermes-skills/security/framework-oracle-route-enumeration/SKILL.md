@@ -1,5 +1,6 @@
 ---
 name: framework-oracle-route-enumeration
+aliases: ["目录扫出来全是404", "换什么路径都404", "框架路由猜不到", "扫目录一点反馈没有"]
 description: "Use when dir-scanning an app yields uniform 404s."
 version: 1.0.0
 tags: [route-enumeration, cms, oracle, admin-discovery, multi-tenant, header-routing]

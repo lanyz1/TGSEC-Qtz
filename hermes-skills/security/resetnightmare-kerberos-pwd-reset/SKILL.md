@@ -1,5 +1,6 @@
 ---
 name: resetnightmare-kerberos-pwd-reset
+aliases: ["域内想直接改别人密码", "不用旧密码重置域账号", "强制改域用户口令", "拿到域管改别人的密"]
 description: "Use when 域内要重置任意账号口令（无需旧口令）。"
 version: 1.0.0
 tags: [resetnightmare, kerberos, changepw, kadmin, upn, userprincipalname, nt-enterprise, samaccountname, active-directory, ad, dc, password-reset, account-takeover, cve-2026-27912, 27912, genericwrite]

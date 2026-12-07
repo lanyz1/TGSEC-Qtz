@@ -1,5 +1,6 @@
 ---
 name: snapshot-vs-live-db-triage
+aliases: ["这数据库是快照还是活的", "怎么证明数据不是快照", "这库是不是实时的"]
 description: "Use when a dump must be proven live, not a snapshot."
 version: 1.0.0
 tags: [快照, 生产库, 全量, 缺口, vhost, KYC, OCR, token作用域]

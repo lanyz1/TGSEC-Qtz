@@ -11,13 +11,13 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/epay-admin-pentest/SKILL.md`
+- `<DSH_HOME>/skills/security/epay-admin-pentest/SKILL.md`
 
 ## 汇总内容
 
 ### epay-admin-pentest
 
-来源：`/root/.hermes/skills/security/epay-admin-pentest/SKILL.md`
+来源：`<DSH_HOME>/skills/security/epay-admin-pentest/SKILL.md`
 
 # 彩虹易支付 / 启易付 (四方支付) 后台渗透
 

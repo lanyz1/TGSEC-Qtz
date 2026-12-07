@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/code-obfuscate/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/code-obfuscate/SKILL.md on 2026-10-21 -->
 
 ---
 name: code-obfuscate
@@ -6,7 +6,7 @@ description: >-
   Code obfuscation and deobfuscation — control flow, string encryption, instruction substitution. Trigger: obfuscate code, deobfuscate, code obfuscation, control flow flatten, string encrypt, 代码混淆, 去混淆.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/code-obfuscate`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/code-obfuscate/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/code-obfuscate`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/code-obfuscate/…')`，不要相对 `references/legacy/` 解析。
 
 # Code Obfuscation / Deobfuscation
 

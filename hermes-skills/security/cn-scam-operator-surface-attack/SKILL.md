@@ -1,5 +1,6 @@
 ---
 name: cn-scam-operator-surface-attack
+aliases: ["玩家接口锁死了", "玩家api调不动", "运营接口能不能打", "玩家端没权限怎么进后台"]
 description: Use when a CN scam platform's player API is locked.
 ---
 

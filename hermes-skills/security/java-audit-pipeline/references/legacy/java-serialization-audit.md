@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/java-serialization-audit/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/java-serialization-audit/SKILL.md on 2026-10-21 -->
 
 ---
 name: java-serialization-audit
@@ -13,7 +13,7 @@ metadata:
   category: code-audit
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/java-serialization-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/java-serialization-audit/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/java-serialization-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/java-serialization-audit/…')`，不要相对 `references/legacy/` 解析。
 
 # Java 序列化类漏洞源码审计
 本 skill 聚焦源码层面判断"反序列化/XXE/SSTI 是否成立"，核心工作是：白盒确认反序列化入口点、追踪数据来源、评估 classpath 中可用 Gadget 链、验证 XML 解析器安全配置、检查模板引擎渲染上下文。构造 exploit payload、远程利用链发送等运行时黑盒技术属于对应 exploit skill 范畴。

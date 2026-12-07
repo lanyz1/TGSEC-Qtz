@@ -1,5 +1,6 @@
 ---
 name: db-traffic-mitm-capture
+aliases: ["容器里怎么抓pg密码", "旁路抓redis认证", "截到scram认证能解吗", "进容器了怎么抓库流量"]
 description: 容器内被动MITM截获DB流量(PG/Redis)与SCRAM认证。Use when已控容器内需拿DB数据。
 ---
 

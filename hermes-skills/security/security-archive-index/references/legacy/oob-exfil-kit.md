@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/oob-exfil-kit/SKILL.md on 2026-10-21 -->
-
 ---
 name: oob-exfil-kit
+aliases: ["dns隧道怎么把数据带出来", "命令没回显怎么外带", "qname编码怎么解", "curl包装能不能外带"]
 description: >-
   授权 RCE 无回显外带：DNS 分片、HTTP curl 包装、解码 qname。
   触发：DNS 隧道、OOB、无回显 RCE、dnslog。
   默认不绑 53、不洪水。DNSlog ≠ GetShell。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/oob-exfil-kit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/oob-exfil-kit/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/oob-exfil-kit/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/oob-exfil-kit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/oob-exfil-kit/…')`，不要相对 `references/legacy/` 解析。
 
 # OOB 外带（测绘引擎）
 

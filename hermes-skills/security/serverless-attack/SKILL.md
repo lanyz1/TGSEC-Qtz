@@ -1,5 +1,6 @@
 ---
 name: serverless-attack
+aliases: ["云函数能不能打", "API网关后面是函数", "腾讯云函数怎么测", "拿到云AK能干嘛", "函数角色权限给太大"]
 description: Serverless/云函数安全测试与攻击。当目标涉及 AWS Lambda、腾讯云 SCF、阿里云 FC、Azure Functions 等 Serverless 服务时使用。当发现 API Gateway 后端是 Lambda/SCF 触发、通过 cloud-aksk-exploit…
 metadata:
   tags: "serverless,lambda,scf,云函数,function,api gateway,事件注入,环境变量,runtime,layer,触发器,临时凭据"

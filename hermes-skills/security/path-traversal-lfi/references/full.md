@@ -1,6 +1,6 @@
 # path-traversal-lfi — 全文续篇
 
-> 主卡保留前 14 节；本文件从第 15 节起。原文件：`/root/.hermes/skills/security/path-traversal-lfi/SKILL.md`
+> 主卡保留前 14 节；本文件从第 15 节起。原文件：`<DSH_HOME>/skills/security/path-traversal-lfi/SKILL.md`
 
 ## 14. WINDOWS-SPECIFIC LFI TECHNIQUES
 

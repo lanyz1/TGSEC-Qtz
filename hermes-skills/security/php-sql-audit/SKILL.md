@@ -1,5 +1,6 @@
 ---
 name: php-sql-audit
+aliases: ["源码里哪能注SQL", "审一遍PHP的注入点", "这段SQL到底能不能注", "注入点有没有回显"]
 description: PHP Web 源码 SQL 注入漏洞审计工具。从源码中识别所有 SQL 执行点并分析注入风险，输出可利用性分级、PoC 与修复建议（禁止省略）。
 ---
 

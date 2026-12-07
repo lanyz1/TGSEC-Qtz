@@ -1,5 +1,6 @@
 ---
 name: tunneling-and-pivoting
+aliases: ["打了点怎么继续往里走", "多层内网怎么穿", "ssh隧道怎么开", "代理链怎么配", "chisel怎么用"]
 description: >-
   Tunneling and pivoting playbook. Use when establishing network tunnels through compromised hosts including SSH tunneling, Chisel, Ligolo-ng, socat, DNS/ICMP/HTTP tunneling, ProxyChains, and multi-layer pivoting strategies.
 ---

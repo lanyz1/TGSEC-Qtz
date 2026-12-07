@@ -1,5 +1,6 @@
 ---
 name: masked-phone-login-completion
+aliases: ["手机打码但知道密码哈希", "弱哈希能还原手机号", "知道md5补全手机号", "打码手机号登录补全"]
 description: "Use when phones are masked but a weak hash is known."
 version: 1.0.0
 license: MIT

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/data-exfiltration-ops/SKILL.md on 2026-10-21 -->
-
 ---
 name: data-exfiltration-ops
+aliases: ["数据怎么带出去", "DNS隧道能通吗", "走CDN域前置外传", "S3预签名当死信箱", "图片隐写藏数据"]
 description: |
   数据外泄全方法论：DNS 隧道（dnscat2/iodine/dns2tcp）、HTTPS 隧道（域前置/CDN 滥用）、
   ICMP 隧道（icmpsh/ptunnel-ng）、云存储死信箱（S3/Azure/GCS 预签名 URL）、
@@ -14,7 +13,9 @@ description: |
 version: "1.0"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/data-exfiltration-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/data-exfiltration-ops/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/data-exfiltration-ops/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/data-exfiltration-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/data-exfiltration-ops/…')`，不要相对 `references/legacy/` 解析。
 
 # 数据外泄 — 红队方法论
 

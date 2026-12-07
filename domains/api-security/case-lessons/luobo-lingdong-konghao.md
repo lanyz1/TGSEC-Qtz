@@ -7,7 +7,7 @@
 
 ## Key findings (distilled)
 
-- 影响**: **严重 PII 泄露** — 约 2 万+ 条记录, 估算涉及数亿条手机号数据; 任意人可枚举 ID 批量下载客户检测的手机号文件。同时泄露服务器路径 `/home/ruoyi/uploadPath/` (确认 RuoYi 部署)。
+- 影响**: **严重 PII 泄露** — 约 2 万+ 条记录, 估算涉及数亿条手机号数据; 任意人可枚举 ID 批量下载客户检测的手机号文件。同时泄露服务器路径 `<WORKDIR>/uploadPath/` (确认 RuoYi 部署)。
 - `datasource.json`: `jdbc:mysql://127.0.0.1:33306/number-check-mini` (用户 `root`)
 - `sql.json`: 完整 SQL 历史 (RuoYi 全表结构: `sys_user`, `sys_oper_log`, `sys_job_log`, `sys_file`, `customer_chat_message`; 观察到 1594 次文件上传、13672 次定时任务执行)
 - `GET /number-check/portal/selectContentList?pageSize=100` → 未鉴权返回 90 条内容记录 (含 `/profile/upload/YYYY/MM/DD/` 上传路径)

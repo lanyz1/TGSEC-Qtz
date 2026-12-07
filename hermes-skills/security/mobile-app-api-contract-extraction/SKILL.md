@@ -1,5 +1,6 @@
 ---
 name: mobile-app-api-contract-extraction
+aliases: ["APK里怎么扒接口和密钥", "从包里面提取接口契约", "反编译找baseURL"]
 description: Use when an APK must yield its API contract or keys.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: masked-userdump-forensics
+aliases: ["dump出来全是打码的", "手机号中间四位星号", "名字打成李星星", "导出数据全脱敏了"]
 description: Use when a dump returns masked PII (李**/138****6781).
 version: 1.0.0
 license: MIT

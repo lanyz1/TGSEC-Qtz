@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/github/github-repo-management/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/github/github-repo-management/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/github/github-repo-management/SKILL.md on 2026-10-21 -->
-
 ---
 name: github-repo-management
+aliases: ["克隆仓库换远端", "怎么fork别人仓库", "发个release怎么弄", "仓库的远端怎么改"]
 description: "Clone/create/fork repos; manage remotes, releases."
 version: 1.1.0
 author: Hermes Agent
@@ -16,11 +12,16 @@ metadata:
     related_skills: [github-auth, github-pr-workflow, github-issues]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/github/github-repo-management`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/github/github-repo-management/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/github/github-repo-management`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/github/github-repo-management/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/github/github-repo-management/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/github/github-repo-management/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/github/github-repo-management/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/github/github-repo-management`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/github/github-repo-management/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/github/github-repo-management`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/github/github-repo-management/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/github/github-repo-management`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/github/github-repo-management/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/github/github-repo-management`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/github/github-repo-management/…')`，不要相对 `references/legacy/` 解析。
 
 # GitHub Repository Management
 

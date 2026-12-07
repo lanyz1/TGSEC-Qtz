@@ -1,5 +1,6 @@
 ---
 name: keycloak-reset-flow-bypass
+aliases: ["keycloak重置密码能绕过", "忘记密码那步能不能跳", "改密码不验旧密码", "认证面板的重置流程要绕"]
 description: "Use when Keycloak found. Reset-credentials bypass."
 ---
 # CVE-2026-18963 Keycloak Reset-Credentials Flow Bypass → ATO

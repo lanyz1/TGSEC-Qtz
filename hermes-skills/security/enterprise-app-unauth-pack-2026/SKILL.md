@@ -1,5 +1,6 @@
 ---
 name: enterprise-app-unauth-pack-2026
+aliases: ["这套应用不用登录就能进", "rConfig后台能绕过吗", "Contao那套有没有洞", "企业应用未授权面怎么打"]
 description: "Use when 打企业应用未授权面（EPM/rConfig/Contao）。"
 version: 1.0.0
 tags: [ivanti, ivanti-epm, endpoint-manager, cve-2024-29824, zdi-24-507, wsevents, asmx, sqli, rce, rconfig, rconfig-core, horizon, redis, queue-poisoning, cwe-502, deserialization, contao, contao-cms, tpl-editor, privilege-escalation, basercms, realpath-bypass, git-lfs, git-lfs-ssh, command-injection, cwe-78, webmin, shorewall, stored-xss, dell, powerstore, sdnas, nslookup-host, unauth, preauth, 8-2-19, 5-3-50, 3-8-0, 2-670]

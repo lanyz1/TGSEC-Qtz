@@ -1,5 +1,6 @@
 ---
 name: wifi-wireless
+aliases: ["抓个握手包跑密码", "WPA握手包怎么抓", "做个钓鱼热点行不行", "无线网卡怎么开监听"]
 description: >-
   Wi-Fi / 无线审计路由卡。触发：WPA、握手包、rogue AP、无线安全。
   网站案默认降权。全文 CSS 11。禁止对未授权频谱做攻击性测试。

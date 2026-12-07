@@ -1,5 +1,6 @@
 ---
 name: nginx-h2-reusable-conn-uaf
+aliases: ["http2半截帧把进程打崩", "复用连接把worker打挂", "1.31版本h2能打崩", "开http2的连接复用会崩"]
 description: >-
   Use when 目标跑 nginx 1.31.x 且开 http_v2：半截 HEADERS 帧让连接带 stream 还留 reusable，
   上游连接触发自 drain → worker UAF 崩（123633）。
@@ -50,7 +51,7 @@ freed by: ngx_destroy_pool <- ngx_http_free_request <- ngx_http_v2_close_stream
 ## 复现（仓内自带可控 lab）
 
 ```bash
-cd /root/TGSEC-Qtzuu/domains/0day-exploits/gh-2026-batch/nexxus67__CVE-2026-123633-PoC
+cd <REPO>/domains/0day-exploits/gh-2026-batch/nexxus67__CVE-2026-123633-PoC
 make test          # ASan 差分：1.31.8 崩 8/8，1.31.9 崩 0/8
 ./run.sh 8 20 64 30   # 参数：trials / deadline_s / worker_connections / fillers
 make test-native   # 非 ASan 原生 SIGSEGV：debug 8/8，release 5/8

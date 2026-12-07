@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/client-state-skip/SKILL.md on 2026-10-21 -->
-
 ---
 name: client-state-skip
+aliases: ["改个isPaid就免费了", "前端改会员状态", "免费骑乘那种逻辑洞", "验证状态本地能改"]
 description: >-
   授权目标上客户端状态窜改：verified/paid/vip/canRide 只在前端改、后端缺前置检查。
   HITCON ZD-2026-00974 免费骑乘、购物逻辑漏洞同类。用户提到客户端窜改、验证状态可改、
   免费骑乘、逻辑漏洞、isPaid、isVerified 时使用。默认不耗余额下单。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/client-state-skip`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/client-state-skip/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/client-state-skip/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/client-state-skip`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/client-state-skip/…')`，不要相对 `references/legacy/` 解析。
 
 # 客户端状态窜改 → 后端缺检
 

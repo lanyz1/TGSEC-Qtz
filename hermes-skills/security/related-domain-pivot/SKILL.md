@@ -1,5 +1,6 @@
 ---
 name: related-domain-pivot
+aliases: ["同主体还有哪些域名", "从子公司域名横向找", "兄弟域名怎么摸出来", "多入口资产怎么梳理"]
 description: "Use when mapping sibling domains or multi-entry fleets."
 ---
 

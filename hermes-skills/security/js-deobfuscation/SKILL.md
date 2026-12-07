@@ -1,5 +1,6 @@
 ---
 name: js-deobfuscation
+aliases: ["js混淆得看不懂", "obfuscator混淆怎么还原", "这段js怎么反混淆", "变量名全是乱码怎么读"]
 description: "Use when target JS is heavily obfuscated (obfuscator.io)."
 ---
 

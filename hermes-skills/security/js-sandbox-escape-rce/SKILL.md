@@ -1,5 +1,6 @@
 ---
 name: js-sandbox-escape-rce
+aliases: ["在线执行js能逃出来吗", "vm2沙箱能绕吗", "插件系统能打到宿主机吗", "原型链污染能到rce吗"]
 description: >-
   Use when 目标有「技能系统 / 插件 / 在线执行 JS」沙箱（vm2、node:vm、isolated-vm、Function 白名单）：
   从原型链污染或 constructor chain 逃逸到宿主，落到服务器 RCE，且同一产品多实例通用。

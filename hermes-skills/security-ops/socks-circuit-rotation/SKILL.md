@@ -1,5 +1,6 @@
 ---
 name: socks-circuit-rotation
+aliases: ["登录次数限制怎么绕", "换IP接着爆破", "代理池轮换继续试"]
 description: "Use when a per-IP login limit caps credential testing."
 ---
 

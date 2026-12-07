@@ -1,5 +1,6 @@
 ---
 name: security-scanning
+aliases: ["nmap扫完接着上什么", "漏洞扫描走哪套", "批量打点用什么扫", "扫资产和漏扫一条龙"]
 description: >-
   测绘引擎·漏洞扫描与自动化安全测试全栈/Nmap/Nessus/OpenVAS/Nuclei/Acunetix/Burp Suite/2026最新扫描技术/AI驱动漏洞发现/持
   续安全扫描/DAST/SAST/IAST

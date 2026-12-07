@@ -1,5 +1,6 @@
 ---
 name: hunt-prototype-pollution
+aliases: ["原型链污染能不能打XSS", "合并参数能不能污染原型", "前端原型污染能弹窗吗"]
 description: Hunt client-side and server-side prototype pollution for XSS, auth bypass, and RCE.
 category: redteam
 version: 1.1.0

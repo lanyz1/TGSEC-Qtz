@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/trx-energy-bot-reversing/SKILL.md on 2026-10-21 -->
-
 ---
 name: trx-energy-bot-reversing
+aliases: ["TG机器人签名怎么算", "initData怎么伪造", "能量租赁机器人能刷吗", "机器人接口能白嫖吗"]
 description: >-
   测绘引擎·TRON能量租赁机器人与Telegram Bot逆向。应对 trx.vin 系能量机器人、TG bot 攻击面、签名算法逆向、initData伪造。来自TRX.VIN
   实战。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/trx-energy-bot-reversing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/trx-energy-bot-reversing/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/trx-energy-bot-reversing/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/trx-energy-bot-reversing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/trx-energy-bot-reversing/…')`，不要相对 `references/legacy/` 解析。
 
 # trx-energy-bot-reversing（测绘引擎）
 

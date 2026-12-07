@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/hunt-prototype-pollution/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-prototype-pollution
+aliases: ["原型链污染能不能打XSS", "合并参数能不能污染原型", "前端原型污染能弹窗吗"]
 description: Hunt client-side and server-side prototype pollution for XSS, auth bypass, and RCE.
 category: redteam
 version: 1.1.0
@@ -16,7 +15,9 @@ related_skills:
   - hunt-api-misconfig
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-prototype-pollution`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-prototype-pollution/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hunt-prototype-pollution/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-prototype-pollution`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-prototype-pollution/…')`，不要相对 `references/legacy/` 解析。
 
 # Prototype Pollution Hunting
 

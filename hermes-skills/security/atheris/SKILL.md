@@ -1,5 +1,6 @@
 ---
 name: atheris
+aliases: ["Python代码怎么跑模糊测试", "给这个库做fuzz", "覆盖率模糊测试怎么起"]
 description: >-
  测绘引擎·Atheris is a coverage-guided Python fuzzer based on libFuzzer. Use for fuzzing pure
  Python code and Python C extensions. --- # Atheris Atheris is a coverage-guided Python

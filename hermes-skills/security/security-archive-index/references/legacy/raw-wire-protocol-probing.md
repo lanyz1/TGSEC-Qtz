@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/raw-wire-protocol-probing/SKILL.md on 2026-10-21 -->
-
 ---
 name: raw-wire-protocol-probing
+aliases: ["客户端说协议版本不支持", "老服务连不进去怎么办", "直接发裸包试一下协议", "老版本认证能不能爆破"]
 description: "客户端库拒连老旧服务时用:裸 wire 协议指纹+认证爆破。触发 wire version/SCRAM。"
 version: 1.0.0
 license: MIT
@@ -12,7 +11,9 @@ metadata:
     related_skills: [network-pentest, middleware-unauth-family, password-cracking, heapdump-credential-hunter]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/raw-wire-protocol-probing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/raw-wire-protocol-probing/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/raw-wire-protocol-probing/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/raw-wire-protocol-probing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/raw-wire-protocol-probing/…')`，不要相对 `references/legacy/` 解析。
 
 # 裸 wire 协议探测与认证测试 (Raw Wire-Protocol Probing)
 

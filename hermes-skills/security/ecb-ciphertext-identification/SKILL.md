@@ -1,5 +1,6 @@
 ---
 name: ecb-ciphertext-identification
+aliases: ["密文一看就是ECB", "数据库字段密文怎么认模式", "块重复猜出是ECB", "没源码怎么破字段密文"]
 description: >-
   黑盒密文分析四步法：识别 AES/SM4-ECB 加密的数据库字段密文。
   通过块复用模式、共享前缀深度、已知明文对照确认 ECB 模式。

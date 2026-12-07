@@ -1,5 +1,6 @@
 ---
 name: re-tee
+aliases: ["SMC调用怎么找", "设备密钥存哪了", "安全世界代码怎么逆", "可信应用怎么扒出来", "trustzone那块怎么下手"]
 description: >
   TEE/TrustZone 逆向：OP-TEE 架构、可信应用（Trusted App）、secure storage、SMC 接口与设备密钥。
   触发词：TEE、TrustZone、OP-TEE、可信应用、Trusted App、secure world、SMC、安全存储、secure storage、设备密钥

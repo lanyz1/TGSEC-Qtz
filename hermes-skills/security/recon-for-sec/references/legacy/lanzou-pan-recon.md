@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/lanzou-pan-recon/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/lanzou-pan-recon/SKILL.md on 2026-10-21 -->
 
 ---
 name: lanzou-pan-recon
 description: "Use when 解析蓝奏云(lanzou)分享做分发挖掘. 列目录+直链协议+acw_sc__v2."
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/lanzou-pan-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/lanzou-pan-recon/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/lanzou-pan-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/lanzou-pan-recon/…')`，不要相对 `references/legacy/` 解析。
 
 # 蓝奏云分享解析与分发挖掘
 

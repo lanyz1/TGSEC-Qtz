@@ -316,7 +316,7 @@ COMrade ABE isn't a magic bullet though – if a Type Library is missing or heav
 ## Appendix: Python Script - Regular Output
 
 ```
-PS C:\Users\ah\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption> python .\comrade_abe.py
+PS C:\Users\<USER>\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption> python .\comrade_abe.py
 
 -------------------------------------------------------------------------------------------
 
@@ -377,7 +377,7 @@ Examples:
 ## Appendix: Python Script - Regular Output
 
 ```
-PS C:\Users\ah\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption> python .\comrade_abe.py chrome --scan
+PS C:\Users\<USER>\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption> python .\comrade_abe.py chrome --scan
 
 -------------------------------------------------------------------------------------------
 
@@ -445,7 +445,7 @@ _________  ________      _____                    .___          _____ __________
 ## Appendix: Python Script - Verbose Output
 
 ```
-PS C:\Users\ah\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption> python .\comrade_abe.py chrome --scan --verbose
+PS C:\Users\<USER>\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption> python .\comrade_abe.py chrome --scan --verbose
 
 -------------------------------------------------------------------------------------------
 

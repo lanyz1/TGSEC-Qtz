@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/cognito-health-leak/SKILL.md on 2026-10-21 -->
-
 ---
 name: cognito-health-leak
+aliases: ["health接口把密钥带出来", "健康检查泄露管理员邮箱", "用户池id明文吐出来", "未授权接口带出加密密钥"]
 description: >-
   /health 或 /ciam/health 端点未授权泄露 AWS Cognito client_id/client_secret/user_pool_id/管理员邮箱。
   用户提到 Cognito 凭据泄露、health端点泄密、AWS用户池、client_secret明文、
@@ -9,7 +8,9 @@ description: >-
   与 cognito-unauth-s3-chain(IdentityPool→S3)互补。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/cognito-health-leak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cognito-health-leak/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/cognito-health-leak/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/cognito-health-leak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/cognito-health-leak/…')`，不要相对 `references/legacy/` 解析。
 
 # AWS Cognito Health 端点凭据泄露
 

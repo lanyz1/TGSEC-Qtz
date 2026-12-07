@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/trailmark-structural/SKILL.md on 2026-10-21 -->
-
 ---
 name: trailmark-structural
+aliases: ["热点函数都列出来", "把项目结构全量跑一遍", "权限边界在哪能看到", "哪些函数最危险"]
 description: >-
  测绘引擎·Runs full Trailmark structural analysis by building a graph, running
  `preanalysis()`, and reporting hotspots, taint, blast radius, privilege boundaries,
@@ -13,7 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/trailmark-structural`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/trailmark-structural/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/trailmark-structural/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/trailmark-structural`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/trailmark-structural/…')`，不要相对 `references/legacy/` 解析。
 
 # trailmark-structural（测绘引擎）
 

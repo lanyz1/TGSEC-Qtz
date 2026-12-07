@@ -1,5 +1,6 @@
 ---
 name: cbh-engine-architecture
+aliases: ["想搭个自动化扫描引擎", "扫描加技能路由怎么设计", "覆盖率闸怎么卡", "自动化渗透引擎怎么分层"]
 description: "Use when 建渗透自动化引擎：确定性扫描+技能路由+覆盖率闸。"
 tags: [engine, automation, skill-routing, coverage-gate, deterministic, cbh, claude-bughunter, 引擎, 编排, 映射表, curl-probe, closure, 覆盖率, scope, 自动化渗透]
 ---

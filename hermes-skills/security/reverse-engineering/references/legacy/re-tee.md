@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/re-tee/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/re-tee/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-tee
@@ -8,7 +8,7 @@ description: >
 capabilities: [tee-analysis]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/re-tee`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-tee/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/re-tee`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-tee/…')`，不要相对 `references/legacy/` 解析。
 
 # TEE / TrustZone 逆向（OP-TEE / Trusted App / secure storage）
 

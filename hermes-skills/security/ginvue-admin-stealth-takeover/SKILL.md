@@ -1,5 +1,6 @@
 ---
 name: ginvue-admin-stealth-takeover
+aliases: ["GVA注册个号改成超管", "authorityId888植入管理员", "伪造adminJWT进后台"]
 description: >-
  GIN-VUE-ADMIN 管理面静默提权：开放注册写 authorityId=888 植入超管 →
  getSystemConfig 泄 JWT 密钥 → 伪造 admin JWT；可选 setUserAuthority 二次植入；

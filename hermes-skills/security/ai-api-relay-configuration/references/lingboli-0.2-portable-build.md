@@ -5,11 +5,11 @@
 ## 安装与结构
 
 - **安装包**：`绫波丽0.2.exe` = Nullsoft Installer self-extracting archive（内置 Python 便携版，无需本机 Python）
-- **安装位置**：`%LOCALAPPDATA%\绫波丽\`（即 `C:\Users\<user>\AppData\Local\绫波丽\`）
+- **安装位置**：`%LOCALAPPDATA%\绫波丽\`（即 `C:\Users\<USER>\AppData\Local\绫波丽\`）
 - **桌面快捷方式** `绫波丽.lnk` → 目标 `%LOCALAPPDATA%\绫波丽\绫波丽.exe`，描述 `绫波丽@zxwn520`（作者水印），无启动参数
 
 ```
-C:\Users\<user>\AppData\Local\绫波丽\
+C:\Users\<USER>\AppData\Local\绫波丽\
 ├── 绫波丽.exe          (12.5MB 启动器, PE32+ GUI)
 ├── 卸载绫波丽.exe       (NSIS 卸载器)
 ├── 绫波丽.ico

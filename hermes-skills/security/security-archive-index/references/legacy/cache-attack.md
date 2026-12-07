@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/cache-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: cache-attack
+aliases: ["缓存HIT了能干嘛", "CDN缓存能不能投毒", "缓存投毒试一下", "响应头有缓存标记怎么打"]
 description: Poison CDN cache or deceive when X-Cache header is detected.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -16,7 +15,9 @@ related_skills:
   - staging-subdomain-hunt
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/cache-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cache-attack/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/cache-attack/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/cache-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/cache-attack/…')`，不要相对 `references/legacy/` 解析。
 
 # Cache Attack Skill
 

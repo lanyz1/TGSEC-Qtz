@@ -1,5 +1,6 @@
 ---
 name: cf-hidden-origin-tracing
+aliases: ["CF后面的站找真实IP", "绕Cloudflare直连源站", "CF挡着怎么摸源站", "cloudflare站怎么溯源"]
 description: "Use when tracing real origin behind Cloudflare. CF 后面的站找真实 IP/源站 IP、绕 CF 直连源站。"
 tags: [真实IP, 源站IP, 找源站, CF背后, 绕CF, origin, cloudflare]
 ---

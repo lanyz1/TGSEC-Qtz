@@ -1,5 +1,6 @@
 ---
 name: attck-ttp-and-atomic-validation
+aliases: ["这动作对应哪个TTP", "原子测试怎么跑", "检测规则拿什么验", "attck编号在哪查"]
 description: 映射 ATT&CK TTP / 验证检测规则时用：attck+atomicredteam。
 ---
 

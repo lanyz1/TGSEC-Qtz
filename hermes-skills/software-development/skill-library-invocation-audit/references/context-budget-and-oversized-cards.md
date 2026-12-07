@@ -17,7 +17,7 @@
 命令：
 
 ```bash
-rm -f /root/.hermes/.skills_prompt_snapshot.json
+rm -f <DSH_HOME>/.skills_prompt_snapshot.json
 /usr/local/lib/hermes-agent/venv/bin/hermes prompt-size --json
 ```
 

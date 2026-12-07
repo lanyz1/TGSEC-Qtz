@@ -1,5 +1,6 @@
 ---
 name: ai-security-gaarm
+aliases: ["GAARM矩阵怎么查", "打AI应用按哪套来", "AI渗透测试清单", "Agent和MCP都有哪些打法"]
 description: "Use when 打 AI 应用/模型/MCP/Agent：GAARM 矩阵 33 篇。"
 ---
 

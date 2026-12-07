@@ -1,5 +1,6 @@
 ---
 name: email-inbox-triage
+aliases: ["邮件太多怎么理出头绪", "哪些邮件要优先回", "帮我回邮件别踩坑", "收件箱一堆线程怎么排"]
 description: "Triage an inbox: prioritize threads, draft replies safely."
 version: 0.2.0
 author: Ben Barclay (benbarclay), Hermes Agent

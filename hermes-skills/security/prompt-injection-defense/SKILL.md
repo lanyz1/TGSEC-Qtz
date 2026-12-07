@@ -1,5 +1,6 @@
 ---
 name: prompt-injection-defense
+aliases: ["怎么防提示注入", "AI被人塞指令怎么挡", "上线前测一下注入", "提示注入防护怎么做"]
 description: 🧪 LLM提示注入与安全防护 (Prompt Injection & Defense)
 ---
 

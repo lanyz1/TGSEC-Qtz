@@ -1,5 +1,6 @@
 ---
 name: gcp-security-assessment
+aliases: ["GCP安全评估怎么做", "谷歌云配置怎么查", "云上桶权限怎么排查"]
 description: 🟢 GCP安全评估 (GCP Security Assessment)
 ---
 

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/stock-analysis/SKILL.md on 2026-10-21 -->
-
 ---
 name: stock-analysis
+aliases: ["帮我看看这只票走势", "明天这股能涨吗", "缺口支撑位在哪", "算下这票的支撑压力"]
 description: >-
   测绘引擎·股票个股分析，实时获取价格涨跌幅，计算技术指标和支撑位，识别缺口并判断支撑压力，智能预测未来3天走势并给出操作建议
 owned: true
@@ -9,7 +8,9 @@ tier: ops
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/stock-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/stock-analysis/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/stock-analysis/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/stock-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/stock-analysis/…')`，不要相对 `references/legacy/` 解析。
 
 # stock-analysis（测绘引擎）
 

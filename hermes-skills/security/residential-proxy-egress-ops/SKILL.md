@@ -1,5 +1,6 @@
 ---
 name: residential-proxy-egress-ops
+aliases: ["住宅代理轮换过WAF", "代理池被墙了换IP", "换出口IP绕防护", "住宅IP池怎么转"]
 description: "Use when rotating residential proxies against a WAF."
 version: 1.0.0
 tags: [proxy, egress, waf, rotation, triage, china]

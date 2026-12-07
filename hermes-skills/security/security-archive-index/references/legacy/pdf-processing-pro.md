@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/pdf-processing-pro/SKILL.md on 2026-10-21 -->
-
 ---
 name: pdf-processing-pro
+aliases: ["批量处理带表格表单的文档", "扫描件文字识别并校验的活", "大批量文档自动化处理流程", "复杂文档解析提取表单和表格", "生产环境文档处理流水线"]
 description: >-
  测绘引擎·Production-ready PDF processing with forms, tables, OCR, validation, and batch
  operations. Use when working with complex PDF workflows in production environments,
@@ -10,7 +9,9 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/pdf-processing-pro`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/pdf-processing-pro/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/pdf-processing-pro/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/pdf-processing-pro`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/pdf-processing-pro/…')`，不要相对 `references/legacy/` 解析。
 
 # pdf-processing-pro（测绘引擎）
 

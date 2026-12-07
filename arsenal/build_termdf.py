@@ -4,7 +4,7 @@ token 口径：ASCII 词 + CJK 全二元组（覆盖 2 字词与 3+ 字词的子
 """
 import os, re, sqlite3, time, collections
 
-DB = os.environ.get("ARSENAL_DB", "/root/.hermes/arsenal/arsenal.db")
+DB = os.environ.get("ARSENAL_DB") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "arsenal.db")
 ASCII = re.compile(r"[a-z0-9][a-z0-9_.\-/]{0,40}")
 CJK = re.compile(r"[\u4e00-\u9fff]")
 

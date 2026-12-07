@@ -1,5 +1,6 @@
 ---
 name: re-keygen
+aliases: ["注册机算法怎么还原", "序列号怎么算出来的", "想写个注册机", "授权码生成规律怎么找"]
 description: 注册机算法还原。触发词：注册机、keygen、算法还原、序列号生成
 capabilities: [license-analysis]
 ---

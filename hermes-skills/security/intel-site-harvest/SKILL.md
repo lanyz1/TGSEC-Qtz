@@ -1,5 +1,6 @@
 ---
 name: intel-site-harvest
+aliases: ["情报站全量抓", "sitemap枚举一遍", "外链挖PoC", "站点爬完落卡"]
 description: Use when 情报站全量采集落卡：sitemap 枚丙+外链挖 PoC。
 ---
 
@@ -62,7 +63,7 @@ curl -sL https://raw.githubusercontent.com/<owner>/<repo>/<branch>/README.md    
 
 ```bash
 for c in CVE-2026-110264 CVE-2026-34486; do
-  echo "$c -> $(grep -rl "$c" /root/.hermes/skills --include=SKILL.md | wc -l)"
+  echo "$c -> $(grep -rl "$c" <DSH_HOME>/skills --include=SKILL.md | wc -l)"
 done
 ```
 

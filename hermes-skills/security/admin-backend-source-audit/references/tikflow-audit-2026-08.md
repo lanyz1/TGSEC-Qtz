@@ -1,6 +1,6 @@
 # TikFlow 投流 SaaS 全量审计(2026-08)
 
-项目:`C:\Users\Administrator\Desktop\touliu`(TikFlow — TikTok 海外投流 SaaS;Next.js 14 + Prisma SQLite + 自研 bcrypt/JWT 认证;注意 D:\Codex\touliu 是旧副本)
+项目:`C:\Users\<USER>\Desktop\touliu`(TikFlow — TikTok 海外投流 SaaS;Next.js 14 + Prisma SQLite + 自研 bcrypt/JWT 认证;注意 D:\Codex\touliu 是旧副本)
 范围:16 个 API 路由 + lib(auth/wallet/campaign/payments/engine/admin/tiktok) + schema + middleware + cron;vitest 82/82 通过,未改代码。
 
 ## 严重

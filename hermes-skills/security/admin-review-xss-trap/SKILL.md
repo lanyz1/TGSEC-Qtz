@@ -1,5 +1,6 @@
 ---
 name: admin-review-xss-trap
+aliases: ["后台打不进就埋xss", "进不去后台等管理员审", "后台够不着用存储xss钓", "给审核后台下xss套", "后台摸不到就等他来看"]
 description: "Use when admin panel unreachable: stored-XSS trap."
 version: 1.0.0
 tags: [xss, stored-xss, admin-panel, exfil, cn-platform]

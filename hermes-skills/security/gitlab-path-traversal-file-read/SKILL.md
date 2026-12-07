@@ -1,5 +1,6 @@
 ---
 name: gitlab-path-traversal-file-read
+aliases: ["gitlab不用登录读文件", "提交接口能穿越读passwd", "自建gitlab任意文件读取", "读服务器上任意文件"]
 description: >-
   GitLab CE/EE CVE-2026-85706 — Repository Commits API 路径穿越任意文件读取。
   CVSS 10.0，未认证单请求即读服务器任意文件。CISA KEV 2026-09-11。

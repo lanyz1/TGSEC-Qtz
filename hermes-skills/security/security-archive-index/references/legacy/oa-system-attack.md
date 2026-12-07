@@ -1,14 +1,15 @@
-<!-- archived from /root/.hermes/skills/security/oa-system-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: oa-system-attack
+aliases: ["致远那套OA怎么打", "泛微登录页有洞吗", "用友nc默认口令", "通达OA上传点", "蓝凌后台进不去"]
 description: 国产 OA/内网系统漏洞利用。当在内网发现致远(Seeyon)、泛微(Weaver/E-cology)、用友(Yonyou/NC/U8)、蓝凌(Landray)、通达(Tongda)、万户(Ezoffice)、金蝶(Kingdee)、红帆(iOffice) 等国产 OA 系统时使用。覆盖各系统的典型漏洞、默认口令、RCE…
 metadata:
   tags: "oa,seeyon,致远,泛微,weaver,ecology,用友,yonyou,nc,蓝凌,landray,通达,tongda,万户,金蝶,内网,国产系统,办公系统"
   category: "lateral"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/oa-system-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/oa-system-attack/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/oa-system-attack/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/oa-system-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/oa-system-attack/…')`，不要相对 `references/legacy/` 解析。
 
 # 国产 OA/内网系统漏洞利用
 

@@ -1,5 +1,6 @@
 ---
 name: spa-crypto-auth-recon
+aliases: ["登录请求加密了怎么逆", "前端框架站点接口怎么找", "wasm加密传输怎么绕", "云控平台登录怎么打"]
 description: >-
   测绘引擎·现代SPA+加密云控平台登录侦察打法。从React前端提取API、探测base路径、甄别Wasm加密传输层。
 ---

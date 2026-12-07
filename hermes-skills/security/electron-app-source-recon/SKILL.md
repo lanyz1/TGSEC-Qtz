@@ -1,5 +1,6 @@
 ---
 name: electron-app-source-recon
+aliases: ["想把国产客户端源码扒出来", "electron应用怎么反编译", "客户端源码能全量走读吗", "asar包解开看源码"]
 description: Electron 应用源码深挖与复刻。触发 Electron 源码分析、复刻国产软件、全量源码走读。
 ---
 

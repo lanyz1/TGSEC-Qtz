@@ -1,5 +1,6 @@
 ---
 name: android-dropper-unpack
+aliases: ["APK是个壳里面藏东西", "脱壳看真实payload", "壳里加密的dex怎么拿出来", "安装包只有薄薄一层壳"]
 description: "Use when an APK is a thin shell with encrypted payload."
 version: 1.0.0
 tags: [android, apk, dropper, shell, xor, jadx, accessibility-service, clipboard-hijack]

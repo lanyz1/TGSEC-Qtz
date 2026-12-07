@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/credential-harvest/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/credential-harvest/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/credential-harvest/SKILL.md on 2026-10-21 -->
-
 ---
 name: credential-harvest
+aliases: ["本地管理员后抓密码", "浏览器存的密码怎么读", "navicat密码怎么解密", "lsass转储被拦了"]
 description: >-
   内网凭据收割全集：LSASS转储+LSA防护绕过、LaZagne全量收割、
   Token窃取(incognito)、DPAPI解密、浏览器凭据(HackBrowserData/SharpWeb/SharpDPAPI)、
@@ -18,11 +14,16 @@ metadata:
   source_ref: "域渗透一条龙手册 §1.4 / §2.1"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/credential-harvest`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/credential-harvest/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/credential-harvest`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/credential-harvest/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/credential-harvest/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/credential-harvest/SKILL.md on 2026-10-21 -->
+
+<!-- archived from <DSH_HOME>/skills/security/credential-harvest/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/credential-harvest`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/credential-harvest/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/credential-harvest`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/credential-harvest/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/credential-harvest`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/credential-harvest/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/credential-harvest`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/credential-harvest/…')`，不要相对 `references/legacy/` 解析。
 
 # 凭据收割全集（credential-harvest）
 

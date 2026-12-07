@@ -1,5 +1,6 @@
 ---
 name: source-to-card-absorption
+aliases: ["这篇文章怎么变成卡", "看到好文章想存成技能卡", "把仓库里的打法吸收进来", "外部文章入库成卡"]
 description: Use when 把外部文章/仓库吸收成技能卡：抓取→判值→建卡→索引→入库。
 metadata:
   hermes:
@@ -157,9 +158,9 @@ find /root/absorb_<date>/src -type f | wc -l                            # 与 un
 ## 5. 索引 + 检索验证（不做等于没吸收）
 
 ```bash
-/usr/bin/python3 /root/.hermes/arsenal/arsenal_build.py      # 全量重建（输出 cards/enabled/disabled/legacy）
-TGSEC_REPO=/root/TGSEC-Qtzuu /usr/bin/python3 /root/.hermes/arsenal/repo_build.py   # 仓库域有增改必跑，否则静默 0 条
-python3 /root/.hermes/arsenal/skill_find.py "<该卡触发词>" --phase <phase>   # 必须排第一
+/usr/bin/python3 <DSH_HOME>/arsenal/arsenal_build.py      # 全量重建（输出 cards/enabled/disabled/legacy）
+TGSEC_REPO=<REPO> /usr/bin/python3 <DSH_HOME>/arsenal/repo_build.py   # 仓库域有增改必跑，否则静默 0 条
+python3 <DSH_HOME>/arsenal/skill_find.py "<该卡触发词>" --phase <phase>   # 必须排第一
 ```
 
 - `repo.db` 的 `path` 列存**绝对路径**；核对用 `path like '%/<domain>%'`，别按 `domains/<x>/%` 相对前缀查（会查出 0 条，误判没索引）。
@@ -176,16 +177,16 @@ python3 /root/.hermes/arsenal/skill_find.py "<该卡触发词>" --phase <phase> 
 `hermes-skills/` 是技能唯一源，仓库镜像它；`.claude/.cursor/.agents/.codex/.gemini/skills` 是派生副本（gitignore）。
 
 ```bash
-cd /root/TGSEC-Qtzuu && cp -r ~/.hermes/skills/<cat>/<name> hermes-skills/<cat>/ && \
+cd <REPO> && cp -r ~/.hermes/skills/<cat>/<name> hermes-skills/<cat>/ && \
   git add -A hermes-skills/<cat>/<name> && git commit -m "feat: 吸收 <name>（<硬数据一句话>）" && git push origin master
 cd /root/absorb2 && set -a && . /root/.deploy_env && set +a && python3 repo_pull_fleet.py   # 三台 --ff-only
 ```
 
 - 推送前两道闸**单跑**（别 `&&` 串，回显会被截）：
   ```bash
-  cd /root/TGSEC-Qtzuu && bash .git/hooks/pre-push origin git@github.com:lanyz1/TGSEC-Qtzuu.git
+  cd <REPO> && bash .git/hooks/pre-push origin git@github.com:lanyz1/TGSEC-Qtzuu.git
   # 期望 pre-push 脱敏闸 OK / rc=0
-  python3 /root/tgsec-guard/scan_push.py /root/TGSEC-Qtzuu
+  python3 /root/tgsec-guard/scan_push.py <REPO>
   # 期望 VERDICT: clear to push；[urlcred] 这类 WARN 是手册里 user:pass@host 语料示例，不阻塞
   ```
   命中明文凭据就替换成 `[REDACTED]`，别绕过 hook。
@@ -215,7 +216,7 @@ cd /root/absorb2 && set -a && . /root/.deploy_env && set +a && python3 repo_pull
 - 同一目录塞多篇（`persistence/` 下 3 篇）不能拿目录名当 key：按文件名精确后缀分派（`-LINUX.md` / `-WIN-KERNEL.md` / `-WIN-LINUX.md`），
   或直接走指纹匹配。`WIN-LINUX` 含 `LINUX` 子串，用 `in` 判断会把用户层那篇错派成 Linux 篇。
 - 超长内联命令（多段 `$(...)` 加 `[ "$a" = "$b" ]` 条件）会被 hardline 拦成
-  `BLOCKED (hardline): command parser limit`；命令已存到 `/root/.hermes/cache/blocked-scripts/blocked-*.sh`，
+  `BLOCKED (hardline): command parser limit`；命令已存到 `<DSH_HOME>/cache/blocked-scripts/blocked-*.sh`，
   直接 `bash <该路径>` 就跑（同一操作，不是被禁）。同类验证改成先写脚本文件再跑。
 
 ## 案例

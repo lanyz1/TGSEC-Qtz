@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/hackerone/SKILL.md on 2026-10-21 -->
-
 ---
 name: hackerone
+aliases: ["赏金项目范围在哪看", "这项目哪些资产能打", "别打到范围外的资产", "项目规则先读一遍"]
 description: HackerOne 赏金项目 scope-guard 流程 — 读取 program scope，强制 scope 与 program rules，再逐个把 in-scope asset 交给 pentest-flow
 requires_target: false
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hackerone`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hackerone/…')`，不要相对 `references/legacy/` 解析。
+<!-- archived from <DSH_HOME>/skills/security/hackerone/SKILL.md on 2026-10-21 -->
+
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hackerone`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hackerone/…')`，不要相对 `references/legacy/` 解析。
 
 # HackerOne 赏金 scope-guard Skill
 

@@ -1,5 +1,6 @@
 ---
 name: code-audit
+aliases: ["审源码找漏洞", "白盒审计怎么做", "对照wooyun案例审代码", "把源码丢进来审计"]
 description: |
   Professional code security audit skill covering 55+ vulnerability types.
   Enhanced with WooYun 88,636 real-world vulnerability cases (2010-2016).

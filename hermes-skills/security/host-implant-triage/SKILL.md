@@ -1,5 +1,6 @@
 ---
 name: host-implant-triage
+aliases: ["这机器像被挂了远控", "查一下有没有远控后门", "计划任务里有个怪东西", "开机自启有可疑项"]
 description: "Use when a host shows RAT-like persistence."
 version: 1.0.0
 license: MIT

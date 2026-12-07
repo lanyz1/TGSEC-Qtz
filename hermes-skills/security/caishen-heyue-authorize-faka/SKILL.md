@@ -1,5 +1,6 @@
 ---
 name: caishen-heyue-authorize-faka
+aliases: ["财神杂货铺支付配置", "杂货铺后台发卡在哪", "usdt授权额度没收回", "发卡那套支付配置"]
 description: "Use when 财神杂货铺/heyue/payment-config USDT approve faka."
 version: 1.0.0
 tags: [caishen, heyue, faka, usdt, approve, dcat, luna, payment-config]
