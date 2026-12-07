@@ -83,6 +83,49 @@ jobs:
       - uses: actions/checkout@v4
       - name: docs must use placeholders, not local absolute paths
         run: |
-          hits=$(grep -rInE '(/root/\.hermes|C:\\\\Users\\\\|/home/[a-z0-9_-]+/)' \
-                  --include='*.md' . | grep -v 'C:\\\\Users\\\\<USER>' | head -20 || true)
+          # 主正则：三类本机绝对路径（/root/.hermes、C:\Users\、/home/<user>/）
+          LEAK='(/root/\.hermes|C:\\+Users\\+|/home/[a-z0-9_-]+/)'
+          # 豁免①：占位符写法 C:\Users\<USER>（旧版本这里写的是 C:\\\\Users\\\\<USER>，
+          #        与主正则的转义口径不一致，实际一条都没豁免掉，本次修好）
+          PLACEHOLDER='C:\\+Users\\+<USER>'
+          # 豁免②：归档注记行——行内容是「这张卡原来在 /root/.hermes/...」，属注记而非本机泄漏。
+          #        注意：这一步作用在 `路径:行号:内容` 的整行上，所以锚点必须先吃掉路径前缀
+          #        （^[^:]*:[0-9]+:），否则 ^ 永远匹配不上，过滤器等于没写。
+          ARCHIVE_NOTE='^[^:]*:[0-9]+:[[:space:]>#*-]*(<!--[[:space:]]*)?(archived[[:space:]]+from|原目录|moved[[:space:]]+from)'
+          # 豁免③：归档目录本身
+          ARCHIVE_DIR='^\./(.*/)?hermes-skills/(.*/)?\.archive/'
+          # 豁免④：随库分发的知识卡镜像（hermes-skills/ domains/ cards/）。这三个目录是与
+          #        服务器 KB 逐字同步的镜像，正文里的 /root/.hermes/skills/... 与 /home/www/...
+          #        是**被移植的目标侧/源侧示例路径**，不是作者本机路径；改内容会被下次 sync 覆盖。
+          #        因此按目录豁免，改动只保留在「非镜像」文件（根文档 / scripts / case / 新增目录）。
+          VENDOR_DIR='^\./(hermes-skills|domains|cards)/'
+          hits=$(grep -rInE "$LEAK" --include='*.md' . \
+                  | grep -vE "$PLACEHOLDER" \
+                  | grep -vE "$ARCHIVE_NOTE" \
+                  | grep -vE "$ARCHIVE_DIR" \
+                  | grep -vE "$VENDOR_DIR" \
+                  | head -20 || true)
           if [ -n "$hits" ]; then echo "$hits"; echo "replace with <TARGET> / <VPS> / <WORKDIR>"; exit 1; fi
+      - name: self-check - a synthetic real leak must still fail this job
+        run: |
+          # 白名单放宽后必须仍有牙齿：真往「非镜像」文件里写一条 /root/.hermes/ 泄漏，
+          # 本步骤必须抓到并让 job 变红，抓不到就说明白名单吞了真泄漏。
+          LEAK='(/root/\.hermes|C:\\+Users\\+|/home/[a-z0-9_-]+/)'
+          PLACEHOLDER='C:\\+Users\\+<USER>'
+          ARCHIVE_NOTE='^[^:]*:[0-9]+:[[:space:]>#*-]*(<!--[[:space:]]*)?(archived[[:space:]]+from|原目录|moved[[:space:]]+from)'
+          ARCHIVE_DIR='^\./(.*/)?hermes-skills/(.*/)?\.archive/'
+          VENDOR_DIR='^\./(hermes-skills|domains|cards)/'
+          mkdir -p .ci-leak-selftest
+          printf 'synthetic leak: /root/.hermes/skills/jwt-abuse/SKILL.md\n' > .ci-leak-selftest/leak.md
+          hits=$(grep -rInE "$LEAK" --include='*.md' . \
+                  | grep -vE "$PLACEHOLDER" \
+                  | grep -vE "$ARCHIVE_NOTE" \
+                  | grep -vE "$ARCHIVE_DIR" \
+                  | grep -vE "$VENDOR_DIR" \
+                  | head -20 || true)
+          rm -rf .ci-leak-selftest
+          if [ -z "$hits" ]; then
+            echo "self-check FAILED: whitelist swallowed a real leak (/root/.hermes/ in a non-mirror file)"
+            exit 1
+          fi
+          echo "self-check OK: synthetic leak still reported -> $hits"
