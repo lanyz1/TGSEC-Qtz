@@ -11,14 +11,14 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/captcha-ocr/SKILL.md`
-- `/root/.hermes/skills/security/recaptcha-bypass/SKILL.md`
+- `<DSH_HOME>/skills/security/captcha-ocr/SKILL.md`
+- `<DSH_HOME>/skills/security/recaptcha-bypass/SKILL.md`
 
 ## 汇总内容
 
 ### captcha-ocr
 
-来源：`/root/.hermes/skills/security/captcha-ocr/SKILL.md`
+来源：`<DSH_HOME>/skills/security/captcha-ocr/SKILL.md`
 
 # 图形验证码 OCR（Cursor Skill）
 
@@ -155,7 +155,7 @@ code = ocr.classification(img_bytes)  # 纯数字/字母
 
 ### recaptcha-bypass
 
-来源：`/root/.hermes/skills/security/recaptcha-bypass/SKILL.md`
+来源：`<DSH_HOME>/skills/security/recaptcha-bypass/SKILL.md`
 
 # Google reCAPTCHA v2/v3 自动化绕过（bot2 profile 版）
 

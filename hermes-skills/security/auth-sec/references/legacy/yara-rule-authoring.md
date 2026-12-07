@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/yara-rule-authoring/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/yara-rule-authoring/SKILL.md on 2026-10-21 -->
 
 ---
 name: yara-rule-authoring
@@ -13,7 +13,7 @@ owned: true
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/yara-rule-authoring`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/yara-rule-authoring/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/yara-rule-authoring`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/yara-rule-authoring/…')`，不要相对 `references/legacy/` 解析。
 
 # yara-rule-authoring（测绘引擎）
 

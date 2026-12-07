@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/rapid-checklist/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/rapid-checklist/SKILL.md on 2026-10-21 -->
 
 ---
 name: rapid-checklist
 description: 渗透速查与Payload — 快速Payload家族、绕过提醒、验证顺序、常见测试卡片，适用于已知测试方向后快速查找
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/rapid-checklist`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/rapid-checklist/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/rapid-checklist`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/rapid-checklist/…')`，不要相对 `references/legacy/` 解析。
 
 # 渗透速查与 Payload Skill
 

@@ -16,9 +16,9 @@ related_skills:
   - port-mass-scan
 ---
 
-<!-- archived from /root/.hermes/skills/security/asn-infrastructure-mapping/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/asn-infrastructure-mapping/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/asn-infrastructure-mapping`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/asn-infrastructure-mapping/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/asn-infrastructure-mapping`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/asn-infrastructure-mapping/…')`，不要相对 `references/legacy/` 解析。
 
 # ASN Infrastructure Mapping
 

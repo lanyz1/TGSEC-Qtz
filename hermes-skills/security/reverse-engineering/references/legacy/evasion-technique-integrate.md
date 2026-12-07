@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/evasion-technique-integrate/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/evasion-technique-integrate/SKILL.md on 2026-10-21 -->
 
 ---
 name: evasion-technique-integrate
@@ -8,7 +8,7 @@ metadata:
   category: "evasion"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/evasion-technique-integrate`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/evasion-technique-integrate/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/evasion-technique-integrate`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/evasion-technique-integrate/…')`，不要相对 `references/legacy/` 解析。
 
 # 免杀技术整合方法论
 

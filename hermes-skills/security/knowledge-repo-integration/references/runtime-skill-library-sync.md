@@ -3,14 +3,14 @@
 来源: 2026-09-12 FUCK-CDN(0xShe)吸收进 cdn-origin-tracing 时踩坑实录。
 
 本机每个技能存在 ~11 份副本: 活库(`~/.hermes/skills/<cat>/<skill>/`) + `security.bak.*` 快照 +
-10 个 toolkit 镜像(`/root/TGSEC-Qtzuu/.{claude,agents,codex,cursor,gemini}/skills` 与
+10 个 toolkit 镜像(`<REPO>/.{claude,agents,codex,cursor,gemini}/skills` 与
 `/root/.{claude,agents,codex,cursor,gemini}/skills`)。编辑技能时两类故障:
 
 ## 故障一: 写入落到错误副本
 
 实测: `skill_manage` 批量报成功, 内容却写进
-`/root/.hermes/skills/security.bak.20260904170813/cdn-origin-tracing/`, 活库
-`/root/.hermes/skills/security/cdn-origin-tracing/` 未动。裸名跨副本解析, 不保证命中活库;
+`<DSH_HOME>/skills/security.bak.20260904170813/cdn-origin-tracing/`, 活库
+`<DSH_HOME>/skills/security/cdn-origin-tracing/` 未动。裸名跨副本解析, 不保证命中活库;
 2+ 副本命中时裸名直接报 `Ambiguous skill name` 拒绝。
 
 预防:
@@ -42,5 +42,5 @@
 
 ## 超长内联命令
 
-复杂内联命令会被终端工具硬拦截; 载荷存 `/root/.hermes/cache/blocked-scripts/blocked-*.sh`。
+复杂内联命令会被终端工具硬拦截; 载荷存 `<DSH_HOME>/cache/blocked-scripts/blocked-*.sh`。
 先 read 审读, 再 `bash <path>` 执行。多会话重复出现 — 吸收/同步/验证类命令直接以小脚本文件形式写。

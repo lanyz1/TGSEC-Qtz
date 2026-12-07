@@ -4,9 +4,9 @@ aliases: ["换装卡点视频怎么做", "穿搭拼贴首帧提示词", "变装�
 description: 女性穿搭拼贴首帧+卡点换装视频提示词导演。触发:换装视频/变装卡点/穿搭拼贴。
 ---
 
-<!-- archived from /root/.hermes/skills/creative/female-outfit-director/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/creative/female-outfit-director/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/female-outfit-director`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/female-outfit-director/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/female-outfit-director`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/female-outfit-director/…')`，不要相对 `references/legacy/` 解析。
 
 # 女性换装导演（female-outfit-director）
 

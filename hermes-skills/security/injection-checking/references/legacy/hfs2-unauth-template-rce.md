@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/hfs2-unauth-template-rce/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/hfs2-unauth-template-rce/SKILL.md on 2026-10-21 -->
 
 ---
 name: hfs2-unauth-template-rce
 description: Use when 目标出现 HFS/HFS2/HttpFileServer 指纹或要打文件服务器/内网换机站. 未授权模板注入 RCE + 任意文件读写删(CVE-2026-97359/97360), 含本机实测 payload 与负控.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hfs2-unauth-template-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hfs2-unauth-template-rce/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hfs2-unauth-template-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hfs2-unauth-template-rce/…')`，不要相对 `references/legacy/` 解析。
 
 # HFS2 未授权模板注入 RCE（CVE-2026-97359 / CVE-2026-97360）
 

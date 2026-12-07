@@ -9,9 +9,9 @@ description: >-
  线上黑盒仍优先业务专用 Skill / Spring Gateway playbook。
 ---
 
-<!-- archived from /root/.hermes/skills/security/deepaudit-code-audit/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/deepaudit-code-audit/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/deepaudit-code-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/deepaudit-code-audit/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/deepaudit-code-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/deepaudit-code-audit/…')`，不要相对 `references/legacy/` 解析。
 
 # DeepAudit × 测绘引擎
 

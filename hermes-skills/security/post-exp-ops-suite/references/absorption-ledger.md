@@ -4,7 +4,7 @@
 
 **规模**：32 卡 / 27,012 行 / 1,575 代码块。
 
-**落位**：全文 → `references/cards/<slug>.md`（本卡）+ `/root/TGSEC-Qtzuu/domains/post-exp-ops/`（仓库 canonical）；摘要 → SKILL.md 32 行路由表；脚本 → `scripts/`（12 文件，默认 dry-run）。
+**落位**：全文 → `references/cards/<slug>.md`（本卡）+ `<REPO>/domains/post-exp-ops/`（仓库 canonical）；摘要 → SKILL.md 32 行路由表；脚本 → `scripts/`（12 文件，默认 dry-run）。
 
 
 | # | 卡（原文） | 行 | 代码块 | 表格行 | 核心机制 / 硬数据 | slug | 检索验证词 |

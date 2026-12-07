@@ -43,7 +43,7 @@ read_file(/root/AboutSecurity/Payload/xss/xxx.txt)
 
 ## SQLi wordlist delta (2026-09-08)
 
-- Suite: `/root/TGSEC-Qtzuu/domains/web-injection/Payload/sqli/sql-wordlist-orwa.txt` (1080)
+- Suite: `<REPO>/domains/web-injection/Payload/sqli/sql-wordlist-orwa.txt` (1080)
 - Unique vs prior: `payload-orwa-unique.txt` (835)
 - Full 1.3M dump: `/root/SQL-Wordlist/everything.txt` (path only)
 

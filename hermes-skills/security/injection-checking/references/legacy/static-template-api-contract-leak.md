@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/static-template-api-contract-leak/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/static-template-api-contract-leak/SKILL.md on 2026-10-21 -->
 
 ---
 name: static-template-api-contract-leak
 description: 老式PHP/iframe/easyui系统打不进去时用:无鉴权静态模板+JS泄露完整API契约与动作名。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/static-template-api-contract-leak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/static-template-api-contract-leak/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/static-template-api-contract-leak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/static-template-api-contract-leak/…')`，不要相对 `references/legacy/` 解析。
 
 # 无鉴权静态面泄露 API 契约(老式 PHP / iframe / easyui 系统)
 

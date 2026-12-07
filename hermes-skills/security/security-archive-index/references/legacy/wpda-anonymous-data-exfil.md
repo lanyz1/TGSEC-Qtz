@@ -12,9 +12,9 @@ description: >-
 version: 1.0.0
 ---
 
-<!-- archived from /root/.hermes/skills/security/wpda-anonymous-data-exfil/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/wpda-anonymous-data-exfil/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/wpda-anonymous-data-exfil`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/wpda-anonymous-data-exfil/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/wpda-anonymous-data-exfil`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/wpda-anonymous-data-exfil/…')`，不要相对 `references/legacy/` 解析。
 
 # WP Data Access (WPDA) 匿名数据泄露全链（Cursor Skill）
 

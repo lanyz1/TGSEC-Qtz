@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/sharepoint-unauth-rce/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/sharepoint-unauth-rce/SKILL.md on 2026-10-21 -->
 
 ---
 name: sharepoint-unauth-rce
@@ -10,7 +10,7 @@ description: >-
  广谱 1day 走 1day-nuclei-kit；CVE 入库走 cve-daily-intel。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/sharepoint-unauth-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sharepoint-unauth-rce/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/sharepoint-unauth-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/sharepoint-unauth-rce/…')`，不要相对 `references/legacy/` 解析。
 
 # SharePoint 未授权反序列化 RCE（Cursor Skill）
 

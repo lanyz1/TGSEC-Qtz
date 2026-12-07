@@ -86,7 +86,7 @@ cargo needs the MSVC env; write a `.cmd` wrapper with write_file, run with `cmd.
 @echo off
 call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
 cd /d D:\<proj>
-set PATH=C:\Users\<user>\.cargo\bin;D:\node22;%PATH%
+set PATH=C:\Users\<USER>\.cargo\bin;D:\node22;%PATH%
 set CARGO_TARGET_DIR=D:/<proj>-target
 npm run tauri build 2>&1
 echo FULLBUILD_EXIT:%ERRORLEVEL%
@@ -145,7 +145,7 @@ CC-Panes-specific live-particle wallpaper work (system-audio-reactive via WASAPI
 Resolve .lnk target & launch via a .ps1 file (bash eats `$var` inside `powershell -Command "..."` — history expansion strips `$p` etc.):
 ```powershell
 $shell = New-Object -ComObject WScript.Shell
-$lnk = $shell.CreateShortcut('C:\Users\<user>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\<name>.lnk')
+$lnk = $shell.CreateShortcut('C:\Users\<USER>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\<name>.lnk')
 Write-Host "Target: $($lnk.TargetPath)"
 Start-Process $lnk.TargetPath
 ```

@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/re-feedback/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/re-feedback/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-feedback
@@ -8,7 +8,7 @@ description: >
   触发词：反馈经验、经验入库、提交经验、经验复盘、心得沉淀、lessons learned。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/re-feedback`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-feedback/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/re-feedback`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-feedback/…')`，不要相对 `references/legacy/` 解析。
 
 # 经验反馈
 

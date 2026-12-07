@@ -81,7 +81,7 @@ open(lg + ".tmp", "w").writelines(kept); os.replace(lg + ".tmp", lg)
 ## 收尾自证三件套
 
 ```bash
-strings /root/.hermes/state.db | grep -cE '<patterns>'   # 0
+strings <DSH_HOME>/state.db | grep -cE '<patterns>'   # 0
 find /root /tmp -maxdepth 3 -iname '*<case>*'            # 空（记得先删清理脚本自己）
 df -h /                                                   # 前后对比
 ```

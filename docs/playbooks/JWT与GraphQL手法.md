@@ -11,13 +11,13 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/jwt-bypass-pentest/SKILL.md`
+- `<DSH_HOME>/skills/security/jwt-bypass-pentest/SKILL.md`
 
 ## 汇总内容
 
 ### jwt-bypass-pentest
 
-来源：`/root/.hermes/skills/security/jwt-bypass-pentest/SKILL.md`
+来源：`<DSH_HOME>/skills/security/jwt-bypass-pentest/SKILL.md`
 
 # JWT 鉴权绕过完整手法
 

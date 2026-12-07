@@ -950,7 +950,7 @@ nm ./target | grep -E " T " | head -5
 addr2line -e ./target -f -C 0x12b0
 # With debug info (-g at compile time):
 #   double_free
-#   /home/dev/crash_analysis_lab/src/vulnerable_suite.c:37
+#   <WORKDIR>/crash_analysis_lab/src/vulnerable_suite.c:37
 #
 # Without debug info, you only get the function name:
 #   double_free
@@ -1064,7 +1064,7 @@ nm ./vuln_asan | grep "T use_after_free"
 addr2line -e ./vuln_asan -f -C 0x14a3
 # Output:
 #   use_after_free
-#   /home/dev/crash_analysis_lab/src/vulnerable_suite.c:27
+#   <WORKDIR>/crash_analysis_lab/src/vulnerable_suite.c:27
 
 # addr2line options:
 # -f: Show function names
@@ -2766,7 +2766,7 @@ WRITE of size 21 at 0x502000000060 thread T0
     #2 0x6273088c46e8 in main src/vulnerable_delayed.c:75
     #3 0x7174a082a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
     #4 0x7174a082a28a in __libc_start_main_impl ../csu/libc-start.c:360
-    #5 0x6273088c41e4 in _start (/home/dev/crash_analysis_lab/delayed_vuln_asan+0x11e4) (BuildId: 5ba4175df72d24b28ce5932020c5be09d8b70064)
+    #5 0x6273088c41e4 in _start (<WORKDIR>/crash_analysis_lab/delayed_vuln_asan+0x11e4) (BuildId: 5ba4175df72d24b28ce5932020c5be09d8b70064)
 
 0x502000000060 is located 0 bytes after 16-byte region [0x502000000050,0x502000000060)
 allocated by thread T0 here:
@@ -2775,7 +2775,7 @@ allocated by thread T0 here:
     #2 0x6273088c46e8 in main src/vulnerable_delayed.c:75
     #3 0x7174a082a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
     #4 0x7174a082a28a in __libc_start_main_impl ../csu/libc-start.c:360
-    #5 0x6273088c41e4 in _start (/home/dev/crash_analysis_lab/delayed_vuln_asan+0x11e4) (BuildId: 5ba4175df72d24b28ce5932020c5be09d8b70064)
+    #5 0x6273088c41e4 in _start (<WORKDIR>/crash_analysis_lab/delayed_vuln_asan+0x11e4) (BuildId: 5ba4175df72d24b28ce5932020c5be09d8b70064)
 
 SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/asan/asan_interceptors.cpp:563 in strcpy
 ```

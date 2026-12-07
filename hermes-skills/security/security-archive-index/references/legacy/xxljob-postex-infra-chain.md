@@ -10,9 +10,9 @@ description: >-
   RuoYi Redis session、login_tokens、JDBC 侧向、JWT secret 伪造。
 ---
 
-<!-- archived from /root/.hermes/skills/security/xxljob-postex-infra-chain/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/xxljob-postex-infra-chain/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/xxljob-postex-infra-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xxljob-postex-infra-chain/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/xxljob-postex-infra-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xxljob-postex-infra-chain/…')`，不要相对 `references/legacy/` 解析。
 
 # XXL-JOB 后渗透 → 基础设施全链
 

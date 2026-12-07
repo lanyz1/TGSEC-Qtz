@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/iokit-kernel-surface/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/iokit-kernel-surface/SKILL.md on 2026-10-21 -->
 
 ---
 name: iokit-kernel-surface
 description: IOKit内核攻击面分析与权限提升 — iOS 13-17 IOKit驱动漏洞利用
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/iokit-kernel-surface`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/iokit-kernel-surface/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/iokit-kernel-surface`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/iokit-kernel-surface/…')`，不要相对 `references/legacy/` 解析。
 
 # IOKit内核攻击面分析与权限提升
 

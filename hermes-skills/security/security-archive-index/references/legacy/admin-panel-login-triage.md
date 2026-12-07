@@ -11,9 +11,9 @@ metadata:
     related_skills: [aspnet-viewstate-hunt, laravel-pentest, recon-discriminators, cdn-origin-tracing]
 ---
 
-<!-- archived from /root/.hermes/skills/security/admin-panel-login-triage/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/admin-panel-login-triage/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/admin-panel-login-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/admin-panel-login-triage/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/admin-panel-login-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/admin-panel-login-triage/…')`，不要相对 `references/legacy/` 解析。
 
 # Admin/Login Panel Triage
 

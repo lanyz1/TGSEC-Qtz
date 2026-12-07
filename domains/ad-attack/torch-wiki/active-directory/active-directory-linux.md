@@ -98,7 +98,7 @@ The service keys used by services that run as root are usually stored in the key
 Use [microsoft/klist](https://learn.microsoft.com/fr-fr/windows-server/administration/windows-commands/klist) to read the keytab file and parse its content. The key that you see when the [key type](https://cwiki.apache.org/confluence/display/DIRxPMGT/Kerberos+EncryptionKey) is 23  is the actual NT Hash of the user.
 
 ```powershell
-$ klist.exe -t -K -e -k FILE:C:\Users\User\downloads\krb5.keytab
+$ klist.exe -t -K -e -k FILE:C:\Users\<USER>\downloads\krb5.keytab
 [...]
 [26] Service principal: host/COMPUTER@DOMAIN
   KVNO: 25

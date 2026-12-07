@@ -1,7 +1,7 @@
 # 反调试壳: dump→IAT重建→attach-patch 全管线 + 易语言 WTWindow 坑
 
 爆金1.6(易语言抢福袋工具,自研壳 .41m/.I9o/.CKa + 反调试 + E2EE HTTP验证)第二阶段实证。
-产物目录例: C:\Users\Administrator\Downloads\baojin_analysis\(unpack\*.bin, imports.json, 爆金_unpacked_RAW.exe)
+产物目录例: C:\Users\<USER>\Downloads\baojin_analysis\(unpack\*.bin, imports.json, 爆金_unpacked_RAW.exe)
 
 ## 1. 反调试壳实证规则(决定动态路线)
 - **调试器从进程创建接管(加载式)→ 壳启动期检测 → 直接 Terminated**。x32dbg 加载文件跑到壳 EP 后必被杀。

@@ -6,9 +6,9 @@ version: 0.1.0
 tags: [gofile, download, intake, telegram, zip]
 ---
 
-<!-- archived from /root/.hermes/skills/security/large-file-intake/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/large-file-intake/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/large-file-intake`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/large-file-intake/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/large-file-intake`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/large-file-intake/…')`，不要相对 `references/legacy/` 解析。
 
 # 大文件入站：从文件托管链接取回数据
 

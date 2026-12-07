@@ -46,8 +46,8 @@ p = remote('node1.hgame.vidar.club', 31079)
 
 ### week2 diary keeper
 ```bash
-patchelf --set-interpreter /home/glibc-all-in-one/libs/2.35-0ubuntu3.13_amd64/ld-linux-x86-64.so.2 ./vuln
-patchelf --replace-needed libc.so.6 /home/glibc-all-in-one/libs/2.35-0ubuntu3.13_amd64/libc.so.6 ./vuln
+patchelf --set-interpreter <WORKDIR>/libs/2.35-0ubuntu3.13_amd64/ld-linux-x86-64.so.2 ./vuln
+patchelf --replace-needed libc.so.6 <WORKDIR>/libs/2.35-0ubuntu3.13_amd64/libc.so.6 ./vuln
 ```
 
 ```c

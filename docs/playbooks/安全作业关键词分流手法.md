@@ -11,13 +11,13 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/campaign-router/SKILL.md`
+- `<DSH_HOME>/skills/security/campaign-router/SKILL.md`
 
 ## 汇总内容
 
 ### campaign-router
 
-来源：`/root/.hermes/skills/security/campaign-router/SKILL.md`
+来源：`<DSH_HOME>/skills/security/campaign-router/SKILL.md`
 
 # Campaign Router — 智能作战路由器
 
@@ -71,7 +71,7 @@ tools/ops/auto_campaign.py
 ### 第 0 步：军械库检索（强制，先于任何工具）
 
 ```bash
-python3 /root/.hermes/arsenal/skill_find.py "<目标指纹/症状>" --top 8
+python3 <DSH_HOME>/arsenal/skill_find.py "<目标指纹/症状>" --top 8
 ```
 
 `[D]` 卡按返回的 `load:` 行加载：`skill_view(name='<目录卡>', file_path='references/legacy/<卡名>.md')`。  

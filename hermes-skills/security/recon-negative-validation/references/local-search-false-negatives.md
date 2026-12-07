@@ -37,11 +37,11 @@ find /root /tmp -xdev -type f -newermt '2026-10-26 00:00' ! -newermt '2026-10-29
 
 本地会话检索靠 FTS5 表；表被清理/重建过就整条工具报错。**报错 ≠ 没有历史**，别据此回用户「之前没聊过」。
 
-兜底：直连 `/root/.hermes/state.db` 的 `messages` 表（列 `session_id / role / content / tool_name / timestamp`）：
+兜底：直连 `<DSH_HOME>/state.db` 的 `messages` 表（列 `session_id / role / content / tool_name / timestamp`）：
 
 ```python
 import sqlite3
-c = sqlite3.connect('/root/.hermes/state.db')
+c = sqlite3.connect('<DSH_HOME>/state.db')
 for r in c.execute("select id,session_id,role,substr(content,1,120) from messages where content like '%<完整域名>%'"):
     print(r)
 ```

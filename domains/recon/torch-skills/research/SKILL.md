@@ -12,7 +12,7 @@ This skill is the research analog of the engagement framework: `raw/research/<pr
 ---
 
 ## 0. Setup (once per target)
-1. Identify target **type + version + source**. Get the code/binary: repos via WSL clone (`wsl -d kali-linux -u kali -- git clone <url> /home/kali/<name>`), releases by download.
+1. Identify target **type + version + source**. Get the code/binary: repos via WSL clone (`wsl -d kali-linux -u kali -- git clone <url> <WORKDIR>/<name>`), releases by download.
 2. Scaffold: `bash setup/new-research.sh <project_name>` -> `raw/research/<project>/{target,surface,findings,deadends,loop}.md + poc/` (also sets it active in `raw/research/active.md`, so SessionStart surfaces its status).
 3. Build/run it where possible - a runnable target unlocks dynamic testing + fuzzing.
 4. Fill `target.md`: what it is, version, language, build/run commands, trust boundaries.

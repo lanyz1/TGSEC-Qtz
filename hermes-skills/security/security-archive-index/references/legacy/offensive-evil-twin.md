@@ -3,9 +3,9 @@ name: offensive-evil-twin
 description: "Evil Twin / KARMA / Mana access point methodology — rogue AP construction with hostapd-mana / wifiphisher / airgeddon, KARMA universal probe response, Mana selective probe response, captive portal phishing, deauth-driven client coercion to attacker AP, MAC randomization defeat via PNL leak analysis, post-association MITM (DNS, ARP, transparent proxy), credential capture for portal/web/SMB, and detection-evasion tactics. Use to coerce client devices onto an attacker-controlled AP, intercept their traffic, harvest credentials, or deliver payloads via captive portal."
 ---
 
-<!-- archived from /root/.hermes/skills/security/offensive-evil-twin/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/offensive-evil-twin/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/offensive-evil-twin`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-evil-twin/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-evil-twin`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-evil-twin/…')`，不要相对 `references/legacy/` 解析。
 
 # Evil Twin / KARMA / Mana
 

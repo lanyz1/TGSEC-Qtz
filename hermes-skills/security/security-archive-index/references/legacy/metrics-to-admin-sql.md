@@ -5,9 +5,9 @@ description: >-
   测绘引擎·/metrics路由表→弱口→execute.sql接管。接码橱窗→上游发现。弱口令命中任务号→MSSQL激活超管。
 ---
 
-<!-- archived from /root/.hermes/skills/security/metrics-to-admin-sql/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/metrics-to-admin-sql/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/metrics-to-admin-sql`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/metrics-to-admin-sql/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/metrics-to-admin-sql`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/metrics-to-admin-sql/…')`，不要相对 `references/legacy/` 解析。
 
 # metrics-to-admin-sql（测绘引擎）
 

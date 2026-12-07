@@ -1,7 +1,7 @@
-<!-- archived from /root/.hermes/skills/security/active-directory-lateral-movement/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/active-directory-lateral-movement/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/active-directory-lateral-movement/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/active-directory-lateral-movement/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/active-directory-lateral-movement/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/active-directory-lateral-movement/SKILL.md on 2026-10-21 -->
 
 ---
 name: active-directory-lateral-movement
@@ -9,11 +9,11 @@ description: >-
   Active Directory 内网渗透与横向移动深度手册。覆盖域信息侦察(BloodHound/PowerView/ADModule)、Kerberos攻击矩阵(AS-REP Roasting/Kerberoasting/Golden/Silver/Diamond/Sapphire Ticket/S4U委派)、NTLM中继(ntlmrelayx/PetitPotam/cross-protocol)、凭据传递(Pass-the-Hash/Pass-the-Ticket/Overpass-the-Hash)、横向移动(WMI/PsExec/WinRM/DCOM)、ACL滥用与DCSync、ADCS证书服务攻击(ESC1-8/Shadow Credentials)、2026最新技术(noPac/KrbRelayUp/CVE-2022-26923)、检测防御与自动化SOP。用于内网渗透、域控接管、横向移动评估场景。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/active-directory-lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/active-directory-lateral-movement/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/active-directory-lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/active-directory-lateral-movement/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/active-directory-lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/active-directory-lateral-movement/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/active-directory-lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/active-directory-lateral-movement/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/active-directory-lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/active-directory-lateral-movement/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/active-directory-lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/active-directory-lateral-movement/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Active Directory 内网渗透与横向移动 — 深度手册
 

@@ -1,7 +1,7 @@
 ## CC-Panes process recovery (won't open / frozen window) — verified Aug 2026
 
 CC-Panes is Tauri 2 + WebView2. Two distinct "broken" symptoms, two different fixes.
-Install dir (release): `C:\Users\<user>\AppData\Local\cc-panes\cc-panes.exe`; data in
+Install dir (release): `C:\Users\<USER>\AppData\Local\cc-panes\cc-panes.exe`; data in
 `~/.cc-panes/` (debug: `~/.cc-panes-dev/`).
 
 ### Symptom A — clicking the desktop icon does nothing ("打不开")

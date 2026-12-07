@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/register-bypass-idor/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/register-bypass-idor/SKILL.md on 2026-10-21 -->
 
 ---
 name: register-bypass-idor
@@ -9,7 +9,7 @@ platforms: [linux]
 
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/register-bypass-idor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/register-bypass-idor/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/register-bypass-idor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/register-bypass-idor/…')`，不要相对 `references/legacy/` 解析。
 
 # 注册绕过 IDOR 数据提取
 

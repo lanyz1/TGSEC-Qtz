@@ -197,4 +197,4 @@ for ch, delay in (("F", 0.65), ("A", 1.2)):
 
 - `references/pack-anatomy.md` — 144 face 包逐表实测数据、fpgm 指令统计、glyph 结构
 - `freetype-shz-oob-write` 卡 — 根因、补丁差分、原语表、检测脚本
-- 本机语料：`/root/TGSEC-Qtzuu/domains/0day-exploits/_auto-poc/minecraft2shell/`（README、poc.py、bootstrap.py、resource-pack.zip）
+- 本机语料：`<REPO>/domains/0day-exploits/_auto-poc/minecraft2shell/`（README、poc.py、bootstrap.py、resource-pack.zip）

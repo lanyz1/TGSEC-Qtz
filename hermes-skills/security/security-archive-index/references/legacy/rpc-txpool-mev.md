@@ -9,9 +9,9 @@ description: >-
   见到区块链 RPC 端点立刻按本卡检测，禁止只测 eth_blockNumber 结案。
 ---
 
-<!-- archived from /root/.hermes/skills/security/rpc-txpool-mev/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/rpc-txpool-mev/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/rpc-txpool-mev`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/rpc-txpool-mev/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/rpc-txpool-mev`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/rpc-txpool-mev/…')`，不要相对 `references/legacy/` 解析。
 
 # 区块链 RPC txpool MEV 攻击面
 
@@ -286,8 +286,8 @@ python3 scripts/rpc_node_probe.py --selftest     # 无需外网，自证分类�
 
 ## Pitfalls
 
-1. **写成功 ≠ 能读**。`debug_writeMemProfile` 只有写没有读回；`/home/bsc/mnemonic.txt` 返回成功只说明**这个路径可被写**，不证明服务器上原先存有明文助记词。别在报告里写"怀疑存有助记词且可读"。
-2. **主机隔离要先判定**：ETH 节点写 `/home/bsc/` 返回 `no such file`、BSC 节点写 `/home/geth/` 返回 `permission denied` ⇒ 两台机或强隔离容器，别按同一台机推横向路径。
+1. **写成功 ≠ 能读**。`debug_writeMemProfile` 只有写没有读回；`<WORKDIR>/mnemonic.txt` 返回成功只说明**这个路径可被写**，不证明服务器上原先存有明文助记词。别在报告里写"怀疑存有助记词且可读"。
+2. **主机隔离要先判定**：ETH 节点写 `<WORKDIR>/` 返回 `no such file`、BSC 节点写 `<WORKDIR>/` 返回 `permission denied` ⇒ 两台机或强隔离容器，别按同一台机推横向路径。
 3. **`/tmp` 与 `/dev/shm` 几乎总可写**，而 `/usr/share/nginx/html` `/etc/nginx` `/etc/cron.d` `/root` 通常 `permission denied`——这组结果就是"任意写能否变 RCE"的判决书，必须实测不能推测。
 4. **公开 RPC 与自有 RPC 要分清**：自有域名/CNAME 到自建 IP 的节点才是高价值面；公共 RPC 上打 debug 无意义（也不是目标资产）。
 5. **`debug_writeMemProfile` 会真改磁盘**。探路径前想清楚：已确认的写点会把原文件变 pprof 垃圾（Bitpie 案覆写了 `jwtsecret`/`nodekey`/`config.toml`/`password.txt`/`genesis.json`）——**不可逆**。只读侦察优先，写点验证挑 `/tmp` 或明确可重建的文件。

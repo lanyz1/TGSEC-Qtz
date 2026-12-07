@@ -31,7 +31,7 @@ CVE 靶场自签测试密钥（`domains/0day-exploits/cloud-foundry-uaa/CVE-2026
 ## 3. 蒸馏覆盖率（2146 vs 987）
 
 ```bash
-python3 scripts/measure_repo_coverage.py /root/TGSEC-Qtzuu ~/.hermes/skills
+python3 scripts/measure_repo_coverage.py <REPO> ~/.hermes/skills
 ```
 
 实测：
@@ -62,8 +62,8 @@ python3 scripts/measure_repo_coverage.py /root/TGSEC-Qtzuu ~/.hermes/skills
 ## 5. 验证清单（转私有后）
 
 ```bash
-git -C /root/TGSEC-Qtzuu status --porcelain | wc -l        # 0
-find /root/TGSEC-Qtzuu/hermes-skills -name SKILL.md | wc -l  # 2146
+git -C <REPO> status --porcelain | wc -l        # 0
+find <REPO>/hermes-skills -name SKILL.md | wc -l  # 2146
 git clone -q --depth 1 git@github.com:lanyz1/TGSEC-Qtzuu.git /tmp/v && find /tmp/v/hermes-skills -name SKILL.md | wc -l  # 2146
 ```
 

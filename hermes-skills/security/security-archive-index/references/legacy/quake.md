@@ -6,9 +6,9 @@ metadata:
  type: skill
 ---
 
-<!-- archived from /root/.hermes/skills/security/quake/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/quake/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/quake`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/quake/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/quake`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/quake/…')`，不要相对 `references/legacy/` 解析。
 
 # quake — 360Quake 资产测绘 Skill
 

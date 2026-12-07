@@ -4,16 +4,16 @@ aliases: ["mongo登录口类型冲突判断", "bcrypt登录能绕吗", "用户�
 description: Mongoose+bcrypt 登录口的类型冲突 oracle 与灰产建站工厂横向打法。
 ---
 
-<!-- archived from /root/.hermes/skills/security/nosql-login-oracle/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/nosql-login-oracle/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/nosql-login-oracle/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/nosql-login-oracle/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/nosql-login-oracle/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/nosql-login-oracle/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/nosql-login-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nosql-login-oracle/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/nosql-login-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nosql-login-oracle/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/nosql-login-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/nosql-login-oracle/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/nosql-login-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/nosql-login-oracle/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/nosql-login-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nosql-login-oracle/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/nosql-login-oracle`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/nosql-login-oracle/…')`，不要相对 `references/legacy/` 解析。
 
 # NoSQL 登录口类型冲突 Oracle + 开发商客户站群横向
 

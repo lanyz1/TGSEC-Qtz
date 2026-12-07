@@ -26,7 +26,7 @@ ZJCTF 2019 EasyHeap — 经典堆菜单题,利用 free 不清指针 + 0x71 fake 
 
 ## 漏洞
 - 菜单 1/2/3/4/4869
-- magic 全局 (0x6020c0), > 0x1305 触发 l33t() = `system("cat /home/pwn/flag")`
+- magic 全局 (0x6020c0), > 0x1305 触发 l33t() = `system("cat <WORKDIR>/flag")`
 - create_heap / edit_heap / delete_heap
 - free 没清指针
 

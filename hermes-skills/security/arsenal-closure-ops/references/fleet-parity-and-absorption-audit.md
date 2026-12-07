@@ -21,10 +21,10 @@ sshpass -p '<pass>' ssh -p 2222 root@192.0.2.31 hostname   # → S38nfWiU856cn
 
 ```bash
 # 本地
-cd /root/.hermes/skills && find . -name SKILL.md -exec md5sum {} + | sort -k2 > /root/loc.md5
+cd <DSH_HOME>/skills && find . -name SKILL.md -exec md5sum {} + | sort -k2 > /root/loc.md5
 # 远端
 sshpass -p '<pass>' ssh -p 2222 root@<host> \
-  "cd /root/.hermes/skills && find . -name SKILL.md -exec md5sum {} + | sort -k2" > /root/rem.md5
+  "cd <DSH_HOME>/skills && find . -name SKILL.md -exec md5sum {} + | sort -k2" > /root/rem.md5
 ```
 
 ```python
@@ -68,7 +68,7 @@ print('diff',    [p for p in L if p in R and L[p] != R[p]])
 ## 5. 补吸收后的验收命令
 
 ```bash
-cd /root/.hermes/arsenal && python3 arsenal_build.py | tail -3
+cd <DSH_HOME>/arsenal && python3 arsenal_build.py | tail -3
 python3 skill_find.py "极验 自出票 captcha_id" --phase auth | head -8
 ```
 

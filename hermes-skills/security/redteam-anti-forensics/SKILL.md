@@ -155,13 +155,13 @@ debugfs -w /dev/sda1 -R "set_inode_field /tmp/payload ctime 202501150830"
 
 ```cmd
 rem 隐藏 payload 到 ADS
-type payload.exe > C:\Users\Public\readme.txt:payload.exe
+type payload.exe > C:\Users\<USER>\readme.txt:payload.exe
 
 rem 从 ADS 执行
-wmic process call create "C:\Users\Public\readme.txt:payload.exe"
+wmic process call create "C:\Users\<USER>\readme.txt:payload.exe"
 
 rem 列出 ADS
-dir /r C:\Users\Public\readme.txt
+dir /r C:\Users\<USER>\readme.txt
 ```
 
 ### 安全删除

@@ -35,7 +35,7 @@ quality: high
 - 解包工具失败，需硬分析
 
 ### 2. 启动逻辑
-- main 函数：在 C:\Users\<user>\Videos 创建副本 `svchsst.exe`
+- main 函数：在 C:\Users\<USER>\Videos 创建副本 `svchsst.exe`
 - 副本启动后：
   - 打开 txt 失败 → 复制自己到副本
   - 副本启动后检测到 txt → 删除 txt + 原文件

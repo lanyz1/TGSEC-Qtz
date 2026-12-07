@@ -15,7 +15,7 @@
 ## 抓出的三个真 bug（都是假 HOME fixture 跑出来的）
 
 1. **漏 helper**：`arsenal_build.py` 末尾 `subprocess.run(sys.executable, "build_termdf.py")`；只拷三个主脚本 → 别人首次重建 `no such table: term_df` + gate traceback。修：升级脚本按 `*.py` 全拷；gate 缺表时改为 `probs.append` 而不是抛栈。
-2. **硬编码路径**：四个脚本全是 `/root/.hermes/...`。修：`ARSENAL_SKILLS` / `ARSENAL_DIR` / `ARSENAL_DB` / `ARSENAL_ROUTE_EVAL` 环境变量，默认值不变；升级脚本 export 之，`selftest.py` 调子进程改用 `sys.executable`。
+2. **硬编码路径**：四个脚本全是 `<DSH_HOME>/...`。修：`ARSENAL_SKILLS` / `ARSENAL_DIR` / `ARSENAL_DB` / `ARSENAL_ROUTE_EVAL` 环境变量，默认值不变；升级脚本 export 之，`selftest.py` 调子进程改用 `sys.executable`。
 3. **门禁污染检索日志**：三 phase 评测的 `subprocess.run` 漏了 `env={**os.environ, "SKILL_FIND_NOLOG": "1"}`，每跑一次门禁往 `query.log` 灌几十条假检索。修后实测：gate 跑完 `query.log` 仍 9 行。
 
 ## 假 HOME 验收（可复现）

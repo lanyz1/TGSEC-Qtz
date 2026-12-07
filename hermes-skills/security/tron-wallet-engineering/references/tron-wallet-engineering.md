@@ -1,6 +1,6 @@
 # TRON 钱包工程 — 完整细节 (2026-09 实测)
 
-配套演示脚本: `C:\Users\Administrator\Documents\tron_wallet_demo.py` (全链路手写+交叉验证)、`tron_signing_demo.py` (离线签名+验签闭环)、`tron_balance_scan.py` (派生+余额扫描器)。
+配套演示脚本: `C:\Users\<USER>\Documents\tron_wallet_demo.py` (全链路手写+交叉验证)、`tron_signing_demo.py` (离线签名+验签闭环)、`tron_balance_scan.py` (派生+余额扫描器)。
 
 ## 1. 完整标准向量
 

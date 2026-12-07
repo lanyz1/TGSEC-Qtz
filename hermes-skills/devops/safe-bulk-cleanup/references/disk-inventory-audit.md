@@ -37,7 +37,7 @@ snap list --all | awk '/disabled/{print $1,$2,$3}'           # 旧版候选
 ## 二、判定技巧(把「感觉是垃圾」变成「有证据是垃圾」)
 
 **临时克隆是否可删** — 三证据同时满足才归 A 档:
-1. 正本目录存在且体积正常(`/root/TGSEC-Qtzuu` 之类)
+1. 正本目录存在且体积正常(`<REPO>` 之类)
 2. `git -C <clone> remote -v` 指向正本的 file:// 或同一 GitHub 仓
 3. `git -C <clone> status -s | wc -l` 无独有改动
 同一仓库的克隆会以多种 remote 形态堆一起(github https / file:// / git@ssh),逐个打 remote 才看得出全是一回事。

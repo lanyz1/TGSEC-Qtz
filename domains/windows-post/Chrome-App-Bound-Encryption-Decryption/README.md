@@ -210,7 +210,7 @@ _________ .__                         ___________.__                       __
   │   IBANs       1
   │
   └── 3312 cookies, 55 passwords, 1 cards, 1 IBANs (1 profile)
-      C:\Users\ah\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption\output\Brave
+      C:\Users\<USER>\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption\output\Brave
 
   ┌──── Chrome (143.0.7499.193) ───────────────────
   │
@@ -229,7 +229,7 @@ _________ .__                         ___________.__                       __
   │   Tokens      2
   │
   └── 1312 cookies, 792 passwords, 1 cards, 1 IBANs, 2 tokens (2 profiles)
-      C:\Users\ah\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption\output\Chrome
+      C:\Users\<USER>\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption\output\Chrome
 
   ┌──── Chrome Beta (144.0.7559.59) ───────────────
   │
@@ -240,7 +240,7 @@ _________ .__                         ___________.__                       __
   │   Cookies     224
   │
   └── 224 cookies (1 profile)
-      C:\Users\ah\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption\output\Chrome Beta
+      C:\Users\<USER>\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption\output\Chrome Beta
 
   ┌──── Edge (144.0.3719.67) ──────────────────────
   │
@@ -256,7 +256,7 @@ _________ .__                         ___________.__                       __
   │   Cookies     25
   │
   └── 251 cookies, 2 passwords, 1 cards (2 profiles)
-      C:\Users\ah\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption\output\Edge
+      C:\Users\<USER>\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption\output\Edge
 ```
 
 ### Verbose
@@ -309,7 +309,7 @@ _________ .__                         ___________.__                       __
   │ Fingerprint saved to fingerprint.json
   │
   └── 1312 cookies, 792 passwords, 1 cards, 1 IBANs, 2 tokens (2 profiles)
-      C:\Users\ah\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption\output\Chrome
+      C:\Users\<USER>\Documents\GitHub\Chrome-App-Bound-Encryption-Decryption\output\Chrome
 ```
 
 ## 📂 Data Extraction

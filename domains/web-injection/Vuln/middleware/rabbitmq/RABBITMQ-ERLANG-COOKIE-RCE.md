@@ -26,7 +26,7 @@ RabbitMQ基于Erlang构建，Erlang节点间通信使用共享cookie认证。若
 /root/.erlang.cookie
 
 # Windows
-C:\Users\<user>\.erlang.cookie
+C:\Users\<USER>\.erlang.cookie
 C:\Windows\.erlang.cookie
 ```
 

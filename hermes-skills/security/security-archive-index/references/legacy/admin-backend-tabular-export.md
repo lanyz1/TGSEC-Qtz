@@ -4,9 +4,9 @@ aliases: ["后台数据全量拉下来", "导出成Excel交付", "把列表数�
 description: Use when 把授权后台数据抓全并交付 Excel（全量拉本地/整理excel）。
 ---
 
-<!-- archived from /root/.hermes/skills/security/admin-backend-tabular-export/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/admin-backend-tabular-export/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/admin-backend-tabular-export`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/admin-backend-tabular-export/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/admin-backend-tabular-export`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/admin-backend-tabular-export/…')`，不要相对 `references/legacy/` 解析。
 
 # 授权后台表格数据：抓全 → 交付 Excel
 

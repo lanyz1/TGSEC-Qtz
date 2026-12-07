@@ -2,7 +2,7 @@
 
 ## 用户状态变更(重要)
 - **跳板机要更换**:用户明确"先不要继续在这几个跳板机上继续做脚本了，后期我们需要更换"——现有河源/内蒙古/绍兴将换新机;新机到位前不在旧机部署新脚本,已部署的监控 v4 crontab 继续跑(本地执行不受影响)
-- **TG bot 已配置**:@pixshujubot(token 存本机 `C:\Users\Administrator\AppData\Local\Temp\pix_bot.py`,chat_id=7548633061 @VOKE9999)
+- **TG bot 已配置**:@pixshujubot(token 存本机 `C:\Users\<USER>\AppData\Local\Temp\pix_bot.py`,chat_id=7548633061 @VOKE9999)
 - **数据池**:`D:\渗透\95306_数据池\<projId>\`(按项目独立文件夹 + 项目信息.json + 企业包件表.csv + 竞价实时.json)
 - **95306 资料已归档**:桌面 `95306_项目全量归档_20260828.zip`(802 文件),原始目录/脚本/Downloads 资料已全部删除——**以后找资料从 zip 解压,原路径不存在**
 

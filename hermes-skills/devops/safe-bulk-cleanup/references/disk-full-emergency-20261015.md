@@ -48,7 +48,7 @@ and phase logs on disk (`/root/clean_*.sh`, `/root/phase*.log`) as the run's evi
 5.3G → **6.1G free** (+~0.9G). Order and receipts:
 1. **Old-kernel purge, simulation-gated:** `apt-get -s purge -y linux-{headers,image,modules,modules-extra,tools}-6.8.0-48*` → collateral check `grep '^Remv' sim | grep -vE '6\.8\.0-48|libxnvctrl0'` = 0 lines → real purge (`PURGE_OK`; grub/initramfs auto-ran; only running 6.8.0-142 remains in `/usr/lib/modules`, `/boot`, `/usr/src`). Then `autoremove -y` + `apt-get clean`.
 2. `/opt/android-sdk/clt.zip` legacy installer −147M.
-3. Rebuildable caches: `/root/.cache/{hashcat,pocl}` −74M, venv `__pycache__`, `/root/.hermes/logs/*.log.{1,2,3}`, `cache/terminal-output` >3d, `uv cache clean`.
+3. Rebuildable caches: `/root/.cache/{hashcat,pocl}` −74M, venv `__pycache__`, `<DSH_HOME>/logs/*.log.{1,2,3}`, `cache/terminal-output` >3d, `uv cache clean`.
 4. **uv layout — know before wiping:** `~/.local/share/uv` = `credentials` 4K + `python/` 99M + `tools/` 534M; `tools/` = uv CLI installs (browser-use 220M, pwntools 172M, frida-tools 114M, sqlmap 18M) = tooling; `uv cache clean` leaves them alone. Deleting "uv 632M" wholesale as cache would be a mistake.
 5. **SQLite reality check:** main `state.db` 1.9G, freelist ≈73 pages → VACUUM reclaims nothing; all live history (bot2 392M same). Only a retention decision shrinks it — no mechanical lever.
 

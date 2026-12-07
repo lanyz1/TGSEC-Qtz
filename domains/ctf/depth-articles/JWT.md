@@ -157,7 +157,7 @@ https://skysec.top/2018/05/19/2018CUMTCTF-Final-Web/#Pastebin/
 {
     "alg" : "HS256",
     "typ" : "jwt",
-    "kid" : "/home/jwt/.ssh/pem"
+    "kid" : "<WORKDIR>/.ssh/pem"
 }
 ```
 

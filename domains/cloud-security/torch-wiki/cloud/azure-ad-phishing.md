@@ -152,8 +152,8 @@ PS C:\Tools> evilginx2 -p C:\Tools\evilginx2\phishlets
 * Copy certificate and enable the phishing
 
 ```ps1
-PS C:\Tools> Copy-Item C:\Users\Username\.evilginx\crt\ca.crt C:\Users\Username\.evilginx\crt\login.username.corp\o365.crt
-PS C:\Tools> Copy-Item C:\Users\Username\.evilginx\crt\private.key C:\Users\Username\.evilginx\crt\login.username.corp\o365.key
+PS C:\Tools> Copy-Item C:\Users\<USER>\.evilginx\crt\ca.crt C:\Users\<USER>\.evilginx\crt\login.username.corp\o365.crt
+PS C:\Tools> Copy-Item C:\Users\<USER>\.evilginx\crt\private.key C:\Users\<USER>\.evilginx\crt\login.username.corp\o365.key
 : phishlets enable o365
 
 # get the phishing URL

@@ -552,7 +552,7 @@ conn.close()
 /etc/shadow                    # Password hashes (if client runs as root)
 /proc/self/environ             # Environment variables with secrets
 /var/www/html/config.php       # Application config with DB credentials
-/home/user/.ssh/id_rsa         # SSH private keys
+<WORKDIR>/.ssh/id_rsa         # SSH private keys
 /flag.txt                      # CTF flag
 ```
 

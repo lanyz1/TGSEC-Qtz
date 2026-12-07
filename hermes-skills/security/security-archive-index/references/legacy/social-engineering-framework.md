@@ -5,9 +5,9 @@ description: >-
   测绘引擎·社会工程学攻击框架：钓鱼攻击/水坑攻击/信息收集/2026 AI社工/DeepFake/社工库/物理社工/邮件伪造/SPF/DKIM绕过
 ---
 
-<!-- archived from /root/.hermes/skills/security/social-engineering-framework/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/social-engineering-framework/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/social-engineering-framework`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/social-engineering-framework/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/social-engineering-framework`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/social-engineering-framework/…')`，不要相对 `references/legacy/` 解析。
 
 # social-engineering-framework（测绘引擎）
 

@@ -9,15 +9,15 @@
 ## 扫描路径
 
 ```text
-/root/.hermes/config.yaml
-/root/.hermes/.env
-/root/.hermes/auth.json
-/root/.hermes/config.yaml.keybak-*
-/root/.hermes/config.yaml.bak-*
-/root/.hermes/.env.allkeybak-*
-/root/.hermes/profiles/*/config.yaml
-/root/.hermes/profiles/*/config.yaml.keybak-*
-/root/.hermes/profiles/*/config.yaml.bak-*
+<DSH_HOME>/config.yaml
+<DSH_HOME>/.env
+<DSH_HOME>/auth.json
+<DSH_HOME>/config.yaml.keybak-*
+<DSH_HOME>/config.yaml.bak-*
+<DSH_HOME>/.env.allkeybak-*
+<DSH_HOME>/profiles/*/config.yaml
+<DSH_HOME>/profiles/*/config.yaml.keybak-*
+<DSH_HOME>/profiles/*/config.yaml.bak-*
 ```
 
 `state.db` 可以保存历史消息，但当前会话自己的输出也会写进去；不要直接把它当外部来源。查历史时排除当前 session，或只把它作为线索，回到原始文件核对。
@@ -41,7 +41,7 @@ print('|'.join(chunks))
 
 ## 2026-12-05 本次案例
 
-- 旧账本只有 8 个 key；全量扫描后在 `/root/.hermes/config.yaml.keybak-20261203_192236` 找到 `sk-e82...5ad1`（第 21、2294、2305 行），同一把 key 也在 `profiles/bot2`、`profiles/bot3` 的 `config.yaml.keybak-*` 中。
+- 旧账本只有 8 个 key；全量扫描后在 `<DSH_HOME>/config.yaml.keybak-20261203_192236` 找到 `sk-e82...5ad1`（第 21、2294、2305 行），同一把 key 也在 `profiles/bot2`、`profiles/bot3` 的 `config.yaml.keybak-*` 中。
 - 这把 key 是旧主配置和旧 bot profile 的共享 key；当前活跃 `config.yaml`、bot2、bot3 都已使用另一把 key，因此应标为“仅备份”，不能写成“当前在用”。
 - 余额实测为 **601.12 CNY，可用**。
 - 第一次发给用户时少抄了一个 `0`，得到 34 位串；该串请求返回 **401**。完整 35 位值返回 200。教训：完整值必须从源文件程序化提取，不能从掩码或记忆重建。

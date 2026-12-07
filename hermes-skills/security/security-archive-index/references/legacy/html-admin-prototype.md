@@ -8,9 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-<!-- archived from /root/.hermes/skills/security/html-admin-prototype/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/html-admin-prototype/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/html-admin-prototype`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/html-admin-prototype/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/html-admin-prototype`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/html-admin-prototype/…')`，不要相对 `references/legacy/` 解析。
 
 # html-admin-prototype（测绘引擎）
 
@@ -91,4 +91,4 @@ Hand-rolled, no libraries: fixed `viewBox` (760×240), `width:100%;height:auto`.
 - Step wizards (onboarding, product publish) share one `steps` component: `on/done` classes on step items + `display:none` on panels; update prev-button visibility and last-step button text (下一步→完成).
 - Verify-code buttons: disable + 60s countdown, re-enable on 0.
 - Modal: click-outside-to-close via mask listener `if(e.target===mask) close`; escape-hatch X button.
-- Files: save to `C:\Users\Administrator\Desktop\`, keep prior versions (`-v1`, `-v2`) when iterating.
+- Files: save to `C:\Users\<USER>\Desktop\`, keep prior versions (`-v1`, `-v2`) when iterating.

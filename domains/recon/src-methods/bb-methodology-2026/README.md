@@ -843,7 +843,7 @@ metafinder -d "target.com" -l 10 -go -bi -ba -o metadata.txt
 metafinder -d "dev.target.com" -l 10 -go -bi -ba -o metadata_dev.txt
 ```
 
-**Why this matters:** A PDF's metadata might reveal `C:\Users\john.doe\Projects\InternalAPI\` — that's a username and project name you can use for further recon.
+**Why this matters:** A PDF's metadata might reveal `C:\Users\<USER>\Projects\InternalAPI\` — that's a username and project name you can use for further recon.
 
 ---
 

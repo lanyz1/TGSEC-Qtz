@@ -3,9 +3,9 @@ name: cyberstrike-ai
 description: "小兵(CyberStrikeAI)部署配置使用"
 ---
 
-<!-- archived from /root/.hermes/skills/security/cyberstrike-ai/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/cyberstrike-ai/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/cyberstrike-ai`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cyberstrike-ai/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/cyberstrike-ai`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/cyberstrike-ai/…')`，不要相对 `references/legacy/` 解析。
 
 # CyberStrikeAI (小兵) 部署与使用
 

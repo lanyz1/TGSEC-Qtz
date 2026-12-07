@@ -79,10 +79,10 @@ limit_domain: "corp.example.local"
 
 ```powershell
 # 直接执行生成的 exe
-C:\Users\Public\OneDriveSync.exe
+C:\Users\<USER>\OneDriveSync.exe
 
 # 或 shellcode 注入器加载 beacon.bin（Sleep mask 后跑）
-$b=[IO.File]::ReadAllBytes("C:\Users\Public\b.bin")
+$b=[IO.File]::ReadAllBytes("C:\Users\<USER>\b.bin")
 # 用 [占位符] 注入器（Donut / sRDI / 自研）加载
 ```
 

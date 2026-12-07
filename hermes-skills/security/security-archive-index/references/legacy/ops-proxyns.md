@@ -9,9 +9,9 @@ category: redteam
 tags: [ops, proxyns, redteam, infrastructure]
 ---
 
-<!-- archived from /root/.hermes/skills/security/ops-proxyns/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/ops-proxyns/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ops-proxyns`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ops-proxyns/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ops-proxyns`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ops-proxyns/…')`，不要相对 `references/legacy/` 解析。
 
 # OPS-PROXYNS — Kernel-Level Proxy / OPSEC Protection
 

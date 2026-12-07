@@ -67,7 +67,7 @@ Tools that look for workflow files search in:
 2. `~/.claude/workflows/`
 3. `~/.cc-wasm/workflows/`
 
-On Windows, `os.homedir()` resolves correctly to `C:\Users\<username>`. Ensure workflow `.js` files are copied there:
+On Windows, `os.homedir()` resolves correctly to `C:\Users\<USER>`. Ensure workflow `.js` files are copied there:
 
 ```python
 import shutil, os

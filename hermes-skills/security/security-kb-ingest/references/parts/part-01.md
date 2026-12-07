@@ -9,7 +9,7 @@
 | hack-skills (yaklang) | /root/hack-skills | 102 SKILL.md, router: `hack-skills` |
 | SecAtlas (shuaiqideyu) | /root/SecAtlas | YAML technique cards, router: `secatlas` |
 | reverse-skill (local) | /root/reverse-skill | routing engine; Hermes router: `reverse-skill` |
-| CVE-2026-65343 iOS kernel batch | /root/TGSEC-Qtzuu/domains/mobile-security/ios-kernel-cve | ANALYSIS only; fused into mobile-security |
+| CVE-2026-65343 iOS kernel batch | <REPO>/domains/mobile-security/ios-kernel-cve | ANALYSIS only; fused into mobile-security |
 | 6000RMB skills.zip (2026-09-03) | fused into domains/*/playbook-6000+hunter-6000 | 145 new/83 dedup; FUSION-6000.md |
 | AboutSecurity (wgpsec) | /root/AboutSecurity | 68MB, 1884 files, router: `about-security` |
 | Claude-BugHunter | /root/Claude-BugHunter | 83 hunt skills, router: `claude-bughunter` |
@@ -17,9 +17,9 @@
 | web-sec (ReAbout) | /root/web-sec | EXP/VUL/PEN 3-layer, router: `web-sec` |
 | skill dir (local) | /www/wwwroot/skill | content churn expected; router: `skill-arsenal` |
 | Black-cat (0rangec3t) | /root/Black-cat | Hypothesis-driven state-machine pentest framework; 7 technique dirs (web/recon/cloud/db/reversing/ad/evasion); router: `black-cat-redteam` |
-| 0day-Rubbish (Exploit-Garbage) | /root/TGSEC-Qtzuu/domains/0day-exploits | 76 products, 90 RCE vulns, each with exploit/*.py + analysis.md + summary.md; router: `0day-exploit-library` |
-| Redis CVE-2026-81934 PoC (berabuddies) | /root/TGSEC-Qtzuu/domains/0day-exploits/redis/CVE-2026-81934 | Redis TLS UAF→RCE, CVSS 9.8, exploits for 6.2/7.4/8.6/8.8; merged into 0day-exploit-library |
-| RuoYi-Vue-Plus tenant_id SQLi (2026-09-02) | /root/TGSEC-Qtzuu/domains/0day-exploits/ruoyi-vue-plus/ | Pre-auth SQLi via POST /auth/register tenantId; Error-based extractvalue; merged into 0day-exploit-library |
+| 0day-Rubbish (Exploit-Garbage) | <REPO>/domains/0day-exploits | 76 products, 90 RCE vulns, each with exploit/*.py + analysis.md + summary.md; router: `0day-exploit-library` |
+| Redis CVE-2026-81934 PoC (berabuddies) | <REPO>/domains/0day-exploits/redis/CVE-2026-81934 | Redis TLS UAF→RCE, CVSS 9.8, exploits for 6.2/7.4/8.6/8.8; merged into 0day-exploit-library |
+| RuoYi-Vue-Plus tenant_id SQLi (2026-09-02) | <REPO>/domains/0day-exploits/ruoyi-vue-plus/ | Pre-auth SQLi via POST /auth/register tenantId; Error-based extractvalue; merged into 0day-exploit-library |
 | clown-src-6k-skill (SRC methods) | merged into 9 domains | 49 vuln test methods + 11 rules + FOFA MCP; fused into web-injection/web-attack/auth-security/file-vulns/recon/etc. src-methods/ subdirs |
 | PHP-Code-Audit-Skill | domains/file-vulns/code-audit/php/ | Fine-grained PHP route-mapper/tracer + class audits; kept aggregated php-*-audit |
 | java-audit-skills | domains/file-vulns/code-audit/java/audit-skills/ | Workspace convention + component YAML + evidence gate |

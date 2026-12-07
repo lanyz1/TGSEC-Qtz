@@ -11,15 +11,15 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/api-param-name-discovery/SKILL.md`
-- `/root/.hermes/skills/security/spa-backend-api-pentest/SKILL.md`
-- `/root/.hermes/skills/security/unauthenticated-admin-api/SKILL.md`
+- `<DSH_HOME>/skills/security/api-param-name-discovery/SKILL.md`
+- `<DSH_HOME>/skills/security/spa-backend-api-pentest/SKILL.md`
+- `<DSH_HOME>/skills/security/unauthenticated-admin-api/SKILL.md`
 
 ## 汇总内容
 
 ### api-param-name-discovery
 
-来源：`/root/.hermes/skills/security/api-param-name-discovery/SKILL.md`
+来源：`<DSH_HOME>/skills/security/api-param-name-discovery/SKILL.md`
 
 # API 参数名逆向: 报错驱动爆破 + 前端 chunk 挖参
 
@@ -115,7 +115,7 @@ Go-Gin `ShouldBindJSON`、Java `@Valid`、NestJS class-validator 都在 handler 
 
 ### spa-backend-api-pentest
 
-来源：`/root/.hermes/skills/security/spa-backend-api-pentest/SKILL.md`
+来源：`<DSH_HOME>/skills/security/spa-backend-api-pentest/SKILL.md`
 
 # SPA + Backend API 渗透方法论（同源壳判别 / 端点挖掘 / BOLA 验证）
 
@@ -255,7 +255,7 @@ grep -oE 'https?://[a-zA-Z0-9.-]+' dec.js | sort -u    # 全域名(发现迁移/
 
 ### unauthenticated-admin-api
 
-来源：`/root/.hermes/skills/security/unauthenticated-admin-api/SKILL.md`
+来源：`<DSH_HOME>/skills/security/unauthenticated-admin-api/SKILL.md`
 
 # unauthenticated-admin-api（测绘引擎）
 

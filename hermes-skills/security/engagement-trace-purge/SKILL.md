@@ -110,7 +110,7 @@ VACUUM;
 ## 验证：只认 strings
 
 ```bash
-strings /root/.hermes/state.db | grep -cE '<本案域名|手机号|品牌名>'
+strings <DSH_HOME>/state.db | grep -cE '<本案域名|手机号|品牌名>'
 ```
 
 必须是 **0**。SQL 查询归零**不代表**文件里没有：

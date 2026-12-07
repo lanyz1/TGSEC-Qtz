@@ -49,4 +49,4 @@
 
 ## 5. 延迟到达的蜂群回执
 
-若批量回执晚到或正文不完整——全文始终可从 `/root/.hermes/cache/delegation/`（`subagent-summary-*.txt` + `live/deleg_*/` 日志）捞出来消化（本轮实测有效），捞完做第 3 节三件套终检即可，别重跑子代理。
+若批量回执晚到或正文不完整——全文始终可从 `<DSH_HOME>/cache/delegation/`（`subagent-summary-*.txt` + `live/deleg_*/` 日志）捞出来消化（本轮实测有效），捞完做第 3 节三件套终检即可，别重跑子代理。

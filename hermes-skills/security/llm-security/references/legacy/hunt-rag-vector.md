@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/hunt-rag-vector/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/hunt-rag-vector/SKILL.md on 2026-10-21 -->
 
 ---
 name: hunt-rag-vector
@@ -7,7 +7,7 @@ sources: owasp_genai_2025_2026, public_research
 report_count: 0
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hunt-rag-vector`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-rag-vector/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-rag-vector`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-rag-vector/…')`，不要相对 `references/legacy/` 解析。
 
 ## LLM08 — Vector & Embedding Weaknesses (RAG Pipeline Attacks)
 

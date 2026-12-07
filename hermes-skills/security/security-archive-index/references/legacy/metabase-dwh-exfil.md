@@ -6,9 +6,9 @@ version: 0.1.0
 tags: [metabase, snowflake, dwh, exfil, bulk-export, bi-tool]
 ---
 
-<!-- archived from /root/.hermes/skills/security/metabase-dwh-exfil/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/metabase-dwh-exfil/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/metabase-dwh-exfil`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/metabase-dwh-exfil/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/metabase-dwh-exfil`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/metabase-dwh-exfil/…')`，不要相对 `references/legacy/` 解析。
 
 # Metabase → 数据仓库全量导出（认证态批量收割）
 

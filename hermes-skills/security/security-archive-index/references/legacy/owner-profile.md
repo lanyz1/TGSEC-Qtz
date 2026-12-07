@@ -4,9 +4,9 @@ aliases: ["派单习惯在哪看", "汇报口径怎么对齐", "授权边界问�
 description: 主人（牢弟）档案与交互契约——双号共享的客观认知层。派单习惯/汇报口径/授权边界/收线契约全在这。语气人设不在此（各号自管）。
 ---
 
-<!-- archived from /root/.hermes/skills/security/owner-profile/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/owner-profile/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/owner-profile`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/owner-profile/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/owner-profile`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/owner-profile/…')`，不要相对 `references/legacy/` 解析。
 
 # 主人档案（owner-profile · 双号共享 2026-10-09）
 

@@ -47,7 +47,7 @@ pack: survey-skill
 ## 关键坑（都踩过）
 
 - **出口 IP 决定地区重定向**：伦敦出口 → `us.store.bambulab.com` 302 到 `uk.store.bambulab.com`，价格变 GBP。采集到的价格=所见货币，必须记录币种并换算，不能当 USD 用
-- **Windows 原生 Python 不认 MSYS 路径**：传 `/c/Users/...` 会把文件夹建到 `C:\c\Users\...`；脚本输出目录参数必须用 `C:\Users\...` 格式
+- **Windows 原生 Python 不认 MSYS 路径**：传 `/c/Users/...` 会把文件夹建到 `C:\c\Users\...`；脚本输出目录参数必须用 `C:\Users\<USER>` 格式
 - 自研 Next.js 店 `products.json` / `products/{h}.json` 全 404，不要浪费轮次
 - **供应商给的 xlsm/xlsx 模板先查宏再打开**——恶意宏很常见（见 references/malicious-office-macro-detection.md）
 - 请求间隔 ≥0.6s + UA，避免触发反爬；批量跑用后台 terminal + notify_on_complete

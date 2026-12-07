@@ -4,9 +4,9 @@ aliases: ["这批情报怎么入库", "清单导进去核对一下", "落库后�
 description: "Use when 外部情报/清单落库或补录:增量追加+回读校验+探针自测。"
 ---
 
-<!-- archived from /root/.hermes/skills/research/authoritative-intel-intake/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/research/authoritative-intel-intake/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/research/authoritative-intel-intake`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/research/authoritative-intel-intake/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/research/authoritative-intel-intake`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/research/authoritative-intel-intake/…')`，不要相对 `references/legacy/` 解析。
 
 # 外部情报落盘：增量、权威性、证据纪律
 

@@ -18,7 +18,7 @@
 ### 实测测量命令（不许估）
 
 ```bash
-cd /root/TGSEC-Qtzuu
+cd <REPO>
 echo "domains_files=$(find domains -type f | wc -l)"          # 29,829
 echo "domain_cards=$(git ls-files | awk -F/ '$NF=="SKILL.md"' | grep -c '^domains/')"  # 1,153
 echo "umbrella=$(find .claude/skills -name SKILL.md | wc -l)"  # 15 → 合计真卡 1,168
@@ -66,7 +66,7 @@ bash scripts/verify_package_clean.sh <pkg.gpg> <PASSPHRASE.txt> 2204 '154\.219\.
 export SSHPASS=$(grep -oP "export SSHPASS='\K[^']+" /root/audit-<date>/probe60.sh | head -1)
 for H in <host1> <host2>; do
   sshpass -e ssh -o StrictHostKeyChecking=no root@$H \
-    'cd /root/TGSEC-Qtzuu && git fetch -q origin && git reset --hard -q origin/master && echo "$(hostname) HEAD=$(git rev-parse --short HEAD) dirty=$(git status --porcelain|wc -l)"'
+    'cd <REPO> && git fetch -q origin && git reset --hard -q origin/master && echo "$(hostname) HEAD=$(git rev-parse --short HEAD) dirty=$(git status --porcelain|wc -l)"'
 done
 # 期望两行同一短哈希 + dirty=0
 ```

@@ -7,9 +7,9 @@ metadata:
   category: "tool"
 ---
 
-<!-- archived from /root/.hermes/skills/security/uncover-search/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/uncover-search/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/uncover-search`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/uncover-search/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/uncover-search`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/uncover-search/…')`，不要相对 `references/legacy/` 解析。
 
 # uncover 网络空间搜索引擎聚合方法论
 

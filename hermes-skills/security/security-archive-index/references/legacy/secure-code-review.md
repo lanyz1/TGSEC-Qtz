@@ -5,16 +5,16 @@ description: 安全代码审计深度专业技能 v3.0：攻击面驱动的审�
 version: 3.0.0
 ---
 
-<!-- archived from /root/.hermes/skills/security/secure-code-review/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/secure-code-review/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/secure-code-review/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/secure-code-review/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/secure-code-review/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/secure-code-review/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/secure-code-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/secure-code-review/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/secure-code-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/secure-code-review/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/secure-code-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/secure-code-review/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/secure-code-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/secure-code-review/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/secure-code-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/secure-code-review/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/secure-code-review`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/secure-code-review/…')`，不要相对 `references/legacy/` 解析。
 
 # 安全代码审计深度技能 v3.0
 

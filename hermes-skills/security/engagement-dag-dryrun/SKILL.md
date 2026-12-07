@@ -58,7 +58,7 @@ tags: [dag, dry-run, workflow, flow, sop, engagement-state, 作战进度, 打到
 上面的 DAG 是理论骨架；**2026-11-21 已落地成可执行状态机**，解决「打到第几环、下一步干嘛、中断怎么接」：
 
 ```bash
-S=/root/.hermes/arsenal/engagement_state.py
+S=<DSH_HOME>/arsenal/engagement_state.py
 
 python3 $S init <target>                       # 开案卷，环 01 自动置完成
 python3 $S find <target> '{"ports":"22,80,443"}'   # 记一条发现（JSON 自由字段）
@@ -85,7 +85,7 @@ python3 $S close <target>                       # 收网
 12 报告/收网     have:report        →  （收网）
 ```
 
-状态文件 `/root/.hermes/arsenal/state/<target>.json`，**中断后重跑 `status` 就从第一个未完成环接上**，不需要回忆。
+状态文件 `<DSH_HOME>/arsenal/state/<target>.json`，**中断后重跑 `status` 就从第一个未完成环接上**，不需要回忆。
 
 ### 实测边界（2026-11-21 全环路演练）
 
@@ -115,9 +115,9 @@ python3 $S status <target>     # 输出 NEXT + 对应卡名，人看完再决定
 状态机管「记住到哪」，`run_engagement.py` 直接「把能自动的环真跑一遍」：
 
 ```bash
-python3 /root/.hermes/arsenal/run_engagement.py <target>            # 全流程（nmap -p-）
-python3 /root/.hermes/arsenal/run_engagement.py <target> --fast     # top200 端口，先看结果
-python3 /root/.hermes/arsenal/run_engagement.py <target> --resume   # 断点接上
+python3 <DSH_HOME>/arsenal/run_engagement.py <target>            # 全流程（nmap -p-）
+python3 <DSH_HOME>/arsenal/run_engagement.py <target> --fast     # top200 端口，先看结果
+python3 <DSH_HOME>/arsenal/run_engagement.py <target> --resume   # 断点接上
 ```
 
 **真跑的环**（每一步都落原始输出到 `state/<target>/evidence/`）：

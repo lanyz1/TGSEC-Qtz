@@ -4,9 +4,9 @@ aliases: ["接口ID是递增的能拖库吗", "用步长跳着拉数据", "翻�
 description: "Use when 未授权 API 的 ID 是递增计数器且服务端模糊回落——用步长采样绕过分页批量拖库。"
 ---
 
-<!-- archived from /root/.hermes/skills/security/id-counter-stride-harvest/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/id-counter-stride-harvest/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/id-counter-stride-harvest`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/id-counter-stride-harvest/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/id-counter-stride-harvest`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/id-counter-stride-harvest/…')`，不要相对 `references/legacy/` 解析。
 
 # ID 计数器步长采样拖库(绕过分页的批量取数)
 

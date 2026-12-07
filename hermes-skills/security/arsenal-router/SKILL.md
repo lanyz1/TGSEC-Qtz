@@ -18,7 +18,7 @@ tags: [arsenal, router, skills, retrieval, pentest]
 ## 一条命令
 
 ```bash
-python3 /root/.hermes/arsenal/skill_find.py "<目标栈/产品/症状>" --top 8
+python3 <DSH_HOME>/arsenal/skill_find.py "<目标栈/产品/症状>" --top 8
 ```
 
 开局不知道先打哪面时，一次拉全阶段候选（每阶段 Top 3）：
@@ -26,7 +26,7 @@ python3 /root/.hermes/arsenal/skill_find.py "<目标栈/产品/症状>" --top 8
 ```bash
 for p in recon auth injection file ad cloud mobile cms api gambling ai reverse cve tools report; do
   echo "===== $p ====="
-  python3 /root/.hermes/arsenal/skill_find.py "<目标栈/产品/症状>" --phase "$p" --top 3
+  python3 <DSH_HOME>/arsenal/skill_find.py "<目标栈/产品/症状>" --phase "$p" --top 3
 done
 ```
 
@@ -65,10 +65,10 @@ vuln_find "1Panel 未授权"
 - `[CARD]` 技能库里的 CVE 卡（含归档 legacy）；
 - `[IDX]` 1day/0day 索引里命中但未落 PoC 的条目。
 
-覆盖：`/root/TGSEC-Qtzuu/domains/0day-exploits`（135MB / 13,686 文件 / 960 个产品-CVE 目录 / 1,189 个 py / 814 张 by-cve 卡）、`1day-nuclei-kit` 的 CVE 索引、本机 `p2s`/`php2shell`/`cve-2026-87902-poc` 等 PoC 仓。  
+覆盖：`<REPO>/domains/0day-exploits`（135MB / 13,686 文件 / 960 个产品-CVE 目录 / 1,189 个 py / 814 张 by-cve 卡）、`1day-nuclei-kit` 的 CVE 索引、本机 `p2s`/`php2shell`/`cve-2026-87902-poc` 等 PoC 仓。  
 **先读 README/analysis 的前置条件再执行，PoC 不是通用 RCE。**
 
-整仓知识（不止 0day）走 TGSEC 自带路由：`/root/TGSEC-Qtzuu/AGENTS.md` → `ROUTING.md` → `MASTER.md` → `domains/<面>/`；`arsenal-router` 只负责把技能卡和漏洞库拉出来，不替代 TGSEC 的 24 域导航。
+整仓知识（不止 0day）走 TGSEC 自带路由：`<REPO>/AGENTS.md` → `ROUTING.md` → `MASTER.md` → `domains/<面>/`；`arsenal-router` 只负责把技能卡和漏洞库拉出来，不替代 TGSEC 的 24 域导航。
 
 ```bash
 repo_find "支付 回调"          # 整仓 6,265 条：ROUTING 信号 + 25 域 README + case/playbook 文档
@@ -88,7 +88,7 @@ tool_get nuclei           # 装/验证单个（apt / gem / GitHub release）
 tool_get --all            # 补核心六件套：nmap sqlmap ffuf whatweb wpscan nuclei
 ```
 
-装完必须 `command -v` / `--version` 验证，并记 `/root/.hermes/arsenal/tool_install.log`。当前核心六件套全在线；nuclei **v3.11.1 + 13,619 模板**。  
+装完必须 `command -v` / `--version` 验证，并记 `<DSH_HOME>/arsenal/tool_install.log`。当前核心六件套全在线；nuclei **v3.11.1 + 13,619 模板**。  
 nuclei 离线/本地靶场默认会等 interactsh 和更新检查，先加 `-ni -duc`；需要 OOB 再去掉 `-ni`。
 
 ## 闭环边界（别把检索当作战）
@@ -144,10 +144,10 @@ nuclei 离线/本地靶场默认会等 interactsh 和更新检查，先加 `-ni 
 技能库新增/合并后重建索引：
 
 ```bash
-python3 /root/.hermes/arsenal/arsenal_build.py
-python3 /root/.hermes/arsenal/selftest.py   # 30 条实战问句路由回归
-python3 /root/.hermes/arsenal/vuln_build.py # 0day/PoC/CVE 仓重建
-python3 /root/.hermes/arsenal/repo_build.py # TGSEC 整仓文档路由重建
+python3 <DSH_HOME>/arsenal/arsenal_build.py
+python3 <DSH_HOME>/arsenal/selftest.py   # 30 条实战问句路由回归
+python3 <DSH_HOME>/arsenal/vuln_build.py # 0day/PoC/CVE 仓重建
+python3 <DSH_HOME>/arsenal/repo_build.py # TGSEC 整仓文档路由重建
 ```
 
 数据库：`arsenal.db`（技能卡）+ `vuln.db`（漏洞库/PoC）+ `repo.db`（TGSEC 整仓文档）。  
@@ -173,11 +173,11 @@ python3 /root/.hermes/arsenal/repo_build.py # TGSEC 整仓文档路由重建
 
 1. **先查总索引**
    ```bash
-   grep -i '<产品名|域名|关键词>' /root/.hermes/tgsec-kb/INDEX.md | head -20
+   grep -i '<产品名|域名|关键词>' <DSH_HOME>/tgsec-kb/INDEX.md | head -20
    ```
 2. **再检索全库**
    ```bash
-   python3 /root/.hermes/arsenal/skill_find.py "<目标栈/产品/症状>" --top 8
+   python3 <DSH_HOME>/arsenal/skill_find.py "<目标栈/产品/症状>" --top 8
    ```
 3. **再加载正文**：`skill_view(name=...)`；一旦返回 `disabled` / `not found`，**立刻**换
    `arsenal_load(name='同一张卡')` 取正文，不许凭记忆重写 payload。

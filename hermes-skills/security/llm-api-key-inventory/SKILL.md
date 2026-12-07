@@ -86,7 +86,7 @@ sk-d43...7db1 | usable     | CNY 1834.52
 
 当用户说「每一个 key」或追问「key N 哪里来的」时，执行全库存扫描，而不是只看当前 `config.yaml`：
 
-- 活跃配置：`/root/.hermes/config.yaml`、`.env`、`auth.json`、`profiles/*/config.yaml`
+- 活跃配置：`<DSH_HOME>/config.yaml`、`.env`、`auth.json`、`profiles/*/config.yaml`
 - 备份：`config.yaml.keybak-*`、`config.yaml.bak-*`、`.env.allkeybak-*`、`profiles/*/config.yaml.keybak-*`
 - `state.db` 只作为历史记录线索；不要把当前会话自己的输出当来源，排除当前 session 后再查。
 

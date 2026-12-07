@@ -253,7 +253,7 @@ Capture Time:     2025-09-15 14:35:00 UTC
 
 SUSPICIOUS PROCESSES
 PID   PPID  Name              Path                                    Anomaly
-2184  1052  svchost.exe       C:\Users\Admin\AppData\Temp\svchost.exe Wrong path
+2184  1052  svchost.exe       C:\Users\<USER>\AppData\Temp\svchost.exe Wrong path
 4012  2184  powershell.exe    C:\Windows\System32\powershell.exe      Child of fake svchost
 3456  4012  cmd.exe           C:\Windows\System32\cmd.exe             Spawned by PowerShell
 
@@ -279,7 +279,7 @@ YARA MATCHES
 PID 2184: rule CobaltStrike_Beacon { matched at 0x00401200 }
 
 TIMELINE
-14:10:00  svchost.exe (PID 2184) created from C:\Users\Admin\AppData\Temp\
+14:10:00  svchost.exe (PID 2184) created from C:\Users\<USER>\AppData\Temp\
 14:10:05  Network connection to 185.220.101.42:443 established
 14:12:30  powershell.exe (PID 4012) spawned by svchost.exe
 14:15:00  Code injection into explorer.exe (PID 852) detected

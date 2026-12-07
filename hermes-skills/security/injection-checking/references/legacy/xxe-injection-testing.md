@@ -1,7 +1,7 @@
-<!-- archived from /root/.hermes/skills/security/xxe-injection-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/xxe-injection-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/xxe-injection-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/xxe-injection-testing/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/xxe-injection-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/xxe-injection-testing/SKILL.md on 2026-10-21 -->
 
 ---
 name: xxe-injection-testing
@@ -9,11 +9,11 @@ description: XXE XML外部实体注入深度测试与利用专业技能v3.0：�
 version: 3.0.0
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/xxe-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xxe-injection-testing/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/xxe-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xxe-injection-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/xxe-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xxe-injection-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/xxe-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xxe-injection-testing/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/xxe-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xxe-injection-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/xxe-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xxe-injection-testing/…')`，不要相对 `references/legacy/` 解析。
 
 # XXE XML外部实体注入深度测试技能
 
@@ -186,7 +186,7 @@ Linux: /etc/passwd /etc/shadow /etc/hosts /etc/hostname /etc/resolv.conf
        /opt/app/application.properties /app/.env /var/lib/mysql/...
 Windows: C:\Windows\win.ini C:\Windows\System32\drivers\etc\hosts
         C:\Windows\System32\config\SAM（权限受限）C:\inetpub\wwwroot\web.config
-        C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\...（凭据）
+        C:\Users\<USER>\AppData\Roaming\Microsoft\Windows\...（凭据）
         C:\Program Files\... 应用配置文件
 ```
 

@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/ssti-methodology/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/ssti-methodology/SKILL.md on 2026-10-21 -->
 
 ---
 name: ssti-methodology
@@ -8,7 +8,7 @@ metadata:
   category: "exploit"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ssti-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ssti-methodology/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ssti-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ssti-methodology/…')`，不要相对 `references/legacy/` 解析。
 
 # SSTI 服务端模板注入方法论
 

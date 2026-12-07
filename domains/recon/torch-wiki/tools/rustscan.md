@@ -25,7 +25,7 @@ dpkg -i rustscan_1.8.0_amd64.deb
 
 ```bash
 brew install rustscan
-export PATH="$PATH:/home/linuxbrew/.linuxbrew/bin/"
+export PATH="$PATH:<WORKDIR>/.linuxbrew/bin/"
 ```
 
 Check the [RustScan GitHub releases](https://github.com/RustScan/RustScan/releases) for the latest version.

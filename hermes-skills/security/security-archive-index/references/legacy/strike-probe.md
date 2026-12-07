@@ -9,9 +9,9 @@ description: >-
   有 TP3/XXL/假支付/Actuator 专卡仍先专卡。
 ---
 
-<!-- archived from /root/.hermes/skills/security/strike-probe/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/strike-probe/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/strike-probe`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/strike-probe/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/strike-probe`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/strike-probe/…')`，不要相对 `references/legacy/` 解析。
 
 # 黑盒突击层（Cursor Skill）
 

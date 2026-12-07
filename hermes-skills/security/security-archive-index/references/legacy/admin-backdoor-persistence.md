@@ -4,9 +4,9 @@ aliases: ["后台留个后门", "改完密码不留痕迹", "JWT无状态后门�
 description: "管理后台持久化后门: 改密码无痕+JWT无状态+账号伪装+恢复原状。触发: 后门, 持久化, 改密码, 留后门。"
 ---
 
-<!-- archived from /root/.hermes/skills/security/admin-backdoor-persistence/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/admin-backdoor-persistence/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/admin-backdoor-persistence`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/admin-backdoor-persistence/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/admin-backdoor-persistence`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/admin-backdoor-persistence/…')`，不要相对 `references/legacy/` 解析。
 
 # 管理后台持久化后门 (Admin Backdoor Persistence)
 

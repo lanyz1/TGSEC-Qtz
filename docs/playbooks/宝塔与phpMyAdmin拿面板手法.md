@@ -11,13 +11,13 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/bt-panel-pentest/SKILL.md`
+- `<DSH_HOME>/skills/security/bt-panel-pentest/SKILL.md`
 
 ## 汇总内容
 
 ### bt-panel-pentest
 
-来源：`/root/.hermes/skills/security/bt-panel-pentest/SKILL.md`
+来源：`<DSH_HOME>/skills/security/bt-panel-pentest/SKILL.md`
 
 # 宝塔面板 (BT Panel) 渗透
 

@@ -29,8 +29,8 @@ Reference / source: https://github.com/Icex0/wp2shell-poc
 ## Install / setup
 
 ```bash
-git clone https://github.com/Icex0/wp2shell-poc /home/kali/wp2shell-poc
-cd /home/kali/wp2shell-poc
+git clone https://github.com/Icex0/wp2shell-poc <WORKDIR>/wp2shell-poc
+cd <WORKDIR>/wp2shell-poc
 python3 wp2shell.py --help
 ```
 

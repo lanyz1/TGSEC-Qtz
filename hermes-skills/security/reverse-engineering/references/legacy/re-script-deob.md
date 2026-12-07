@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/re-script-deob/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/re-script-deob/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-script-deob
@@ -6,7 +6,7 @@ description: 脚本/宏去混淆：PowerShell、VBA、JavaScript。触发词：P
 capabilities: [deobfuscation]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/re-script-deob`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-script-deob/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/re-script-deob`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-script-deob/…')`，不要相对 `references/legacy/` 解析。
 
 # 脚本/宏去混淆（PowerShell / VBA / JavaScript）
 

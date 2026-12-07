@@ -81,10 +81,10 @@ jQuery:3.6.0            prototype-pollution-exploit
 ### 症状
 
 ```
-File "/root/.hermes/arsenal/arsenal_build.py", line 178, in <module>
+File "<DSH_HOME>/arsenal/arsenal_build.py", line 178, in <module>
     "legacy": len(legacy), "bytes": os.path.getsize(NEW),
 FileNotFoundError: [Errno 2] No such file or directory:
-    '/root/.hermes/arsenal/arsenal.db.new'
+    '<DSH_HOME>/arsenal/arsenal.db.new'
 ```
 
 `db.close()` 已经执行完（print 在 179 行），主文件却说没就没。重跑一次又好了 ——
@@ -132,7 +132,7 @@ for suffix in ("-wal", "-shm"):
 ### 验收（必须跑两次）
 
 ```bash
-cd /root/.hermes/arsenal && rm -f arsenal.db.new arsenal.db.new-wal arsenal.db.new-shm
+cd <DSH_HOME>/arsenal && rm -f arsenal.db.new arsenal.db.new-wal arsenal.db.new-shm
 python3 arsenal_build.py 2>&1 | tail -3   # 第一次：{"published": ..., "term_df": 1}
 python3 arsenal_build.py 2>&1 | tail -3   # 第二次：同样出 published
 ls -la arsenal.db*                        # 只剩 arsenal.db，无 .new-* 残党

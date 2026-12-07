@@ -86,7 +86,7 @@ PHP 马的选点伪装见 `webshell-stealth-persistence`，root 从哪来看 `ro
 | cron | `/var/log/cron` | 每个 helper 执行一行 `CMD (...)` |
 | lastlog | `/var/log/lastlog` | 每个 uid 最后一次登录（二进制） |
 | wtmp | `/var/log/wtmp` | **非交互 `ssh host 'cmd'` 不写 wtmp**，别白费力气 |
-| 业务日志 | 应用 stdout 重定向（本例 `/home/server/output/admin` 1.1 GB） | 每条 API 调用带 `ip=<IP>` 和请求体，最致命 |
+| 业务日志 | 应用 stdout 重定向（本例 `<WORKDIR>/output/admin` 1.1 GB） | 每条 API 调用带 `ip=<IP>` 和请求体，最致命 |
 | MySQL | `general_log` / `slow_query_log` / `log_bin` | 先看开关；全 OFF 就没有 SQL 级痕迹 |
 
 ### 3.1 就地重写，保住 inode

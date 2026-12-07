@@ -145,15 +145,15 @@ fn ident<'a, 'b, T: ?Sized>(_val_a: &'a &'b (), val_b: &'b mut T) -> &'a mut T {
 ```python
 gs = """
 b *$rebase(0x1A979)
-b /home/geekcmore/RustroverProjects/chat-with-me/src/main.rs:145
-set debug-file-directory /home/geekcmore/.config/cpwn/pkgs/2.39-0ubuntu8.3/amd64/libc6-dbg_2.39-0ubuntu8.3_amd64/usr/lib/debug
-set directories /home/geekcmore/.config/cpwn/pkgs/2.39-0ubuntu8.3/amd64/glibc-source_2.39-0ubuntu8.3_all/usr/src/glibc/glibc-2.39
+b <WORKDIR>/RustroverProjects/chat-with-me/src/main.rs:145
+set debug-file-directory <WORKDIR>/.config/cpwn/pkgs/2.39-0ubuntu8.3/amd64/libc6-dbg_2.39-0ubuntu8.3_amd64/usr/lib/debug
+set directories <WORKDIR>/.config/cpwn/pkgs/2.39-0ubuntu8.3/amd64/glibc-source_2.39-0ubuntu8.3_all/usr/src/glibc/glibc-2.39
 """
 ```
 
 ## libc
 - `libc-2.39-0ubuntu8.3_amd64`
-- 路径：`/home/geekcmore/.config/cpwn/pkgs/2.39-0ubuntu8.3/amd64/libc6_2.39-0ubuntu8.3_amd64/usr/lib/x86_64-linux-gnu/libc.so.6`
+- 路径：`<WORKDIR>/.config/cpwn/pkgs/2.39-0ubuntu8.3/amd64/libc6_2.39-0ubuntu8.3_amd64/usr/lib/x86_64-linux-gnu/libc.so.6`
 
 ## 评价
 强网杯 S8 Rust Pwn 高质量出题。考察：

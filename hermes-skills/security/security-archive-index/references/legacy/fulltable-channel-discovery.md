@@ -4,9 +4,9 @@ aliases: ["只有查询接口怎么拿全表", "数组参数能不能绕过", "�
 description: Use when 只有条件查询/分页接口却要拿全表. 数组参数旁路+每页条数探测+活表漂移对账.
 ---
 
-<!-- archived from /root/.hermes/skills/security/fulltable-channel-discovery/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/fulltable-channel-discovery/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/fulltable-channel-discovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/fulltable-channel-discovery/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/fulltable-channel-discovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/fulltable-channel-discovery/…')`，不要相对 `references/legacy/` 解析。
 
 # 全表取数通道:发现 + 完整性对账
 

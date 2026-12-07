@@ -48,7 +48,7 @@ GHSA-fm2m-fjf5-v3cp。CWE-367 / CWE-662。**PHP 4.1.0 起就存在**。
 
 判据（三请求法）：同一 SID 依次 carrier → replacement → consumer，consumer 里 `$_SESSION['evil']` 拿到对象即成立。
 
-PoC：`/root/TGSEC-Qtzuu/domains/0day-exploits/php-2026-11/126714-phpaftershell/`
+PoC：`<REPO>/domains/0day-exploits/php-2026-11/126714-phpaftershell/`
 - `evenomn_http_attack.py` 纯 HTTP 远程 OOM 竞态（R_p=34M, R_final=38M 不触发 ftruncate；X 落 SHORT 24M 区；`note = b"C"*off + blob + b"c"*(LONG-off-len(blob))`）
 - `evenomn_tp_chain_builder.php` ThinkPHP 5.0.24 POP 链 3 KB 实测打通
 - `evenomn_verify_unit.py` 单请求验证（不靠竞态）
@@ -163,7 +163,7 @@ GHSA-gr4f-wgx5-jpfv。启动期 warning 把 timezone cache 分配在 startup mem
 
 ## 8. nuclei 批量扫
 
-模板在 `/root/TGSEC-Qtzuu/domains/0day-exploits/php-2026-11/nuclei/`（10 个 CVE / 15 个模板）。
+模板在 `<REPO>/domains/0day-exploits/php-2026-11/nuclei/`（10 个 CVE / 15 个模板）。
 
 ```bash
 nuclei -l urls.txt -nmhe -timeout 25 \

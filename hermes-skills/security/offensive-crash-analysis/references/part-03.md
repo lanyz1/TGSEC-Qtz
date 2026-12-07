@@ -103,7 +103,7 @@ source .venv/bin/activate
 # pip install pwntools
 
 checksec --file=./vuln_no_protect
-#[*] '/home/dev/crash_analysis_lab/vuln_no_protect'
+#[*] '<WORKDIR>/crash_analysis_lab/vuln_no_protect'
 #    Arch:       amd64-64-little
 #    RELRO:      Partial RELRO
 #    Stack:      No canary found
@@ -117,7 +117,7 @@ checksec --file=./vuln_no_protect
 #    Debuginfo:  Yes
 
 checksec --file=./vuln_asan
-# [*] '/home/dev/crash_analysis_lab/vuln_asan'
+# [*] '<WORKDIR>/crash_analysis_lab/vuln_asan'
 #    Arch:       amd64-64-little
 #    RELRO:      Full RELRO
 #    Stack:      Canary found
@@ -179,7 +179,7 @@ pwndbg> run 1 $(python3 -c "print('A'*200)")
 #LEGEND: STACK | HEAP | CODE | DATA | WX | RODATA
 #──────────────────────────────────────────────────────────────────────────────────────────────────────────────────[ REGISTERS / show-flags off / show-compact-regs off ]───────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 # RAX  0xd5
-# RBX  0x7fffffffe128 —▸ 0x7fffffffe3db ◂— '/home/dev/crash_analysis_lab/vuln_no_protect'
+# RBX  0x7fffffffe128 —▸ 0x7fffffffe3db ◂— '<WORKDIR>/crash_analysis_lab/vuln_no_protect'
 # RCX  0
 # RDX  0
 # RDI  0x7fffffffdda0 —▸ 0x7fffffffddd0 ◂— 0x4141414141414141 ('AAAAAAAA')
@@ -199,7 +199,7 @@ pwndbg> run 1 $(python3 -c "print('A'*200)")
 # ► 0x401225 <stack_overflow+79>    ret                                <0x4141414141414141>
 #    ↓
 #─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[ SOURCE (CODE) ]─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-#In file: /home/dev/crash_analysis_lab/src/vulnerable_suite.c:11
+#In file: <WORKDIR>/crash_analysis_lab/src/vulnerable_suite.c:11
 #    6 void stack_overflow(char *input) {
 #    7     char buffer[64];
 #    8     printf("[*] Copying input to 64-byte buffer...\n");
@@ -270,7 +270,7 @@ pwndbg> run 1 $(python3 -c "print('A'*200)")
 # ... crash occurs ...
 
 pwndbg> checksec
-# File:     /home/dev/crash_analysis_lab/vuln_no_protect
+# File:     <WORKDIR>/crash_analysis_lab/vuln_no_protect
 # Arch:     amd64
 # RELRO:      Partial RELRO
 # Stack:      No canary found
@@ -485,10 +485,10 @@ casr-cli -u casrep/
 casr-cli --sarif output.sarif casrep/
 
 # SARIF with source root for proper file paths
-casr-cli --sarif output.sarif --source-root /home/dev/crash_analysis_lab casrep/
+casr-cli --sarif output.sarif --source-root <WORKDIR>/crash_analysis_lab casrep/
 
 # Strip path prefix from crash paths in statistics
-casr-cli --strip-path /home/dev/crash_analysis_lab/ casrep/
+casr-cli --strip-path <WORKDIR>/crash_analysis_lab/ casrep/
 ```
 
 **AFL++ Fuzzing to CASR Triage**
@@ -1145,14 +1145,14 @@ Here's an actual CASR report from analyzing a stack buffer overflow:
     "Explanation": "The target writes data past the end, or before the beginning, of the intended stack buffer."
   },
   "Stacktrace": [
-    "    #0 0x555555602d73 in strcpy (/home/dev/crash_analysis_lab/vuln_asan+0xaed73)",
-    "    #1 0x555555659c75 in stack_overflow /home/dev/crash_analysis_lab/src/vulnerable_suite.c:9:5",
-    "    #2 0x555555659c75 in main /home/dev/crash_analysis_lab/src/vulnerable_suite.c:65:39",
+    "    #0 0x555555602d73 in strcpy (<WORKDIR>/crash_analysis_lab/vuln_asan+0xaed73)",
+    "    #1 0x555555659c75 in stack_overflow <WORKDIR>/crash_analysis_lab/src/vulnerable_suite.c:9:5",
+    "    #2 0x555555659c75 in main <WORKDIR>/crash_analysis_lab/src/vulnerable_suite.c:65:39",
     "    #3 0x7ffff7c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16",
     "    #4 0x7ffff7c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3",
-    "    #5 0x555555580344 in _start (/home/dev/crash_analysis_lab/vuln_asan+0x2c344)"
+    "    #5 0x555555580344 in _start (<WORKDIR>/crash_analysis_lab/vuln_asan+0x2c344)"
   ],
-  "CrashLine": "/home/dev/crash_analysis_lab/src/vulnerable_suite.c:9:5",
+  "CrashLine": "<WORKDIR>/crash_analysis_lab/src/vulnerable_suite.c:9:5",
   "Source": [
     "    5      // 1. Stack Buffer Overflow",
     "    6      void stack_overflow(char *input) {",

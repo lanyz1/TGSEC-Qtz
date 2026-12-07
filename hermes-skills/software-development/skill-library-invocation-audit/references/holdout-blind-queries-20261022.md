@@ -3,7 +3,7 @@
 用途：验证「调过的 eval_core 是不是自我感觉良好」。这 12 条在补词前从没进过任何评测集，跑法：
 
 ```bash
-cd /root/.hermes/arsenal
+cd <DSH_HOME>/arsenal
 SKILL_FIND_NOLOG=1 python3 skill_find.py "<query>" --top 3 --fast
 ```
 

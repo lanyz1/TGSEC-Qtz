@@ -6,9 +6,9 @@ version: 1.0.0
 created_by: agent
 ---
 
-<!-- archived from /root/.hermes/skills/security/security-report-templates/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/security-report-templates/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/security-report-templates`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/security-report-templates/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/security-report-templates`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/security-report-templates/…')`，不要相对 `references/legacy/` 解析。
 
 # Security Report Templates — 安全报告生成器
 

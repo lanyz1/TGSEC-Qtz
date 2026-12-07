@@ -11,8 +11,8 @@ ModuleNotFoundError: No module named 'pydantic_core._pydantic_core'
 This happens because `sys.path` lists Hermes's site-packages FIRST:
 
 ```
-C:\Users\Administrator\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages  ← PROBLEM
-C:\Users\Administrator\Desktop\tool\.venv\Lib\site-packages                       ← Expected
+C:\Users\<USER>\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages  ← PROBLEM
+C:\Users\<USER>\Desktop\tool\.venv\Lib\site-packages                       ← Expected
 ```
 
 ### Fix: Clear PYTHONPATH

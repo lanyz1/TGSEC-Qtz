@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/dns-pollution-hijacking/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/dns-pollution-hijacking/SKILL.md on 2026-10-21 -->
 
 ---
 name: dns-pollution-hijacking
@@ -6,7 +6,7 @@ description: >-
   测绘引擎·DNS污染与DNS劫持技术手册。区分污染(中间人注入伪造IP)与劫持(篡改递归DNS/路由器/Hosts)，覆盖协议层原理、Kaminsky投毒、检测与防御。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/dns-pollution-hijacking`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/dns-pollution-hijacking/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/dns-pollution-hijacking`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/dns-pollution-hijacking/…')`，不要相对 `references/legacy/` 解析。
 
 # dns-pollution-hijacking（测绘引擎）
 

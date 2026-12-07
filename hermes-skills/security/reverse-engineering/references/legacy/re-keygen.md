@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/re-keygen/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/re-keygen/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-keygen
@@ -6,7 +6,7 @@ description: 注册机算法还原。触发词：注册机、keygen、算法还�
 capabilities: [license-analysis]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/re-keygen`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-keygen/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/re-keygen`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-keygen/…')`，不要相对 `references/legacy/` 解析。
 
 # 注册机算法还原（keygen）
 

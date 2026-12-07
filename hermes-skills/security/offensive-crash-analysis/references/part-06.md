@@ -1312,32 +1312,32 @@ done
 
 #Testing heap_crash_poc.py...
 #[*] Testing PoC...
-#[+] Starting local process '/home/dev/crash_analysis_lab/vuln_asan': pid 17008
-#[*] Process '/home/dev/crash_analysis_lab/vuln_asan' stopped with exit code 1 (pid 17008)
+#[+] Starting local process '<WORKDIR>/crash_analysis_lab/vuln_asan': pid 17008
+#[*] Process '<WORKDIR>/crash_analysis_lab/vuln_asan' stopped with exit code 1 (pid 17008)
 #[+] Crash confirmed! (ASAN exit code 1)
 
 #Testing heap_overflow_poc.py...
 #[*] Testing PoC...
-#[+] Starting local process '/home/dev/crash_analysis_lab/vuln_asan': pid 17015
-#[*] Process '/home/dev/crash_analysis_lab/vuln_asan' stopped with exit code 1 (pid 17015)
+#[+] Starting local process '<WORKDIR>/crash_analysis_lab/vuln_asan': pid 17015
+#[*] Process '<WORKDIR>/crash_analysis_lab/vuln_asan' stopped with exit code 1 (pid 17015)
 #[+] Crash confirmed! (ASAN exit code 1)
 
 #Testing stack_crash_poc.py...
 #[*] Testing PoC...
-#[+] Starting local process '/home/dev/crash_analysis_lab/vuln_no_protect': pid 17022
-#[*] Process '/home/dev/crash_analysis_lab/vuln_no_protect' stopped with exit code -11 (SIGSEGV) (pid #17022)
+#[+] Starting local process '<WORKDIR>/crash_analysis_lab/vuln_no_protect': pid 17022
+#[*] Process '<WORKDIR>/crash_analysis_lab/vuln_no_protect' stopped with exit code -11 (SIGSEGV) (pid #17022)
 #[+] Crash confirmed! (SIGSEGV)
 
 #Testing stack_overflow_poc.py...
 #[*] Testing PoC...
-#[+] Starting local process '/home/dev/crash_analysis_lab/vuln_no_protect': pid 17027
-#[*] Process '/home/dev/crash_analysis_lab/vuln_no_protect' stopped with exit code -11 (SIGSEGV) (pid #17027)
+#[+] Starting local process '<WORKDIR>/crash_analysis_lab/vuln_no_protect': pid 17027
+#[*] Process '<WORKDIR>/crash_analysis_lab/vuln_no_protect' stopped with exit code -11 (SIGSEGV) (pid #17027)
 #[+] Crash confirmed! (SIGSEGV)
 
 #Testing uaf_poc.py...
 #[*] Testing UAF (test case 3) with ASAN build...
-#[+] Starting local process '/home/dev/crash_analysis_lab/vuln_asan': pid 17032
-#[*] Process '/home/dev/crash_analysis_lab/vuln_asan' stopped with exit code 1 (pid 17032)
+#[+] Starting local process '<WORKDIR>/crash_analysis_lab/vuln_asan': pid 17032
+#[*] Process '<WORKDIR>/crash_analysis_lab/vuln_asan' stopped with exit code 1 (pid 17032)
 #[+] UAF detected! (exit code 1)
 
 ```

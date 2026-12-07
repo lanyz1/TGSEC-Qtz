@@ -5,16 +5,16 @@ description: >-
   测绘引擎·TRX.VIN 能量机器人批量薅羊毛手册。核心是伪造 initData + 无限 tg_id 批量领免费能量。
 ---
 
-<!-- archived from /root/.hermes/skills/security/trx-vin-energy-bot/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/trx-vin-energy-bot/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/trx-vin-energy-bot/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/trx-vin-energy-bot/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/trx-vin-energy-bot/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/trx-vin-energy-bot/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/trx-vin-energy-bot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/trx-vin-energy-bot/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/trx-vin-energy-bot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/trx-vin-energy-bot/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/trx-vin-energy-bot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/trx-vin-energy-bot/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/trx-vin-energy-bot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/trx-vin-energy-bot/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/trx-vin-energy-bot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/trx-vin-energy-bot/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/trx-vin-energy-bot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/trx-vin-energy-bot/…')`，不要相对 `references/legacy/` 解析。
 
 # trx-vin-energy-bot（测绘引擎）
 

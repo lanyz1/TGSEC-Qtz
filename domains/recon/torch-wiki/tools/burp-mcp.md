@@ -62,7 +62,7 @@ Claude speaks stdio, Burp speaks SSE, so a small proxy jar bridges them. Create
   "mcpServers": {
     "burp": {
       "command": "java",
-      "args": ["-jar", "/home/kali/mcp-server/libs/mcp-proxy-all.jar",
+      "args": ["-jar", "<WORKDIR>/mcp-server/libs/mcp-proxy-all.jar",
                "--sse-url", "http://127.0.0.1:9876"]
     }
   }

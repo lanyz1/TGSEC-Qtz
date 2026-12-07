@@ -11,7 +11,7 @@
 **入口** = 已授权资产 `wxgo.jiangxisls.com` 的源码 docroot:
 
 ```
-/home/wwwroot/wxgo.looktp.com/     ← 开发商域 = looktp.com
+<WORKDIR>/wxgo.looktp.com/     ← 开发商域 = looktp.com
 ```
 
 `crt.sh` 枚举 `%.looktp.com` → 5 个 vhost:
@@ -37,7 +37,7 @@
           (来自百度移动端跳出的 www.shuerjia.com/Home/Index/article/id/5734)
 后台主题  pixel-admin
 验证码    slidecheck 滑块
-web 根    /home/wwwroot/<客户>.<开发商域>/
+web 根    <WORKDIR>/<客户>.<开发商域>/
 开发者域  looktp.com
 ```
 

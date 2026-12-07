@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/re-loader/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/re-loader/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-loader
@@ -8,7 +8,7 @@ description: >
 capabilities: [malware-behavior]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/re-loader`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-loader/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/re-loader`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-loader/…')`，不要相对 `references/legacy/` 解析。
 
 # 加载器 / 投放器分析（下载链 / 内存加载 / 模块拼接）
 

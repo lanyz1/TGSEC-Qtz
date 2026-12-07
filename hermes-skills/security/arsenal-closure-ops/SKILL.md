@@ -14,7 +14,7 @@ description: Use when 吸收/复盘收尾：重建索引→检索验证→案例
 ### 1. 军械库重建三连
 
 ```bash
-cd /root/.hermes/arsenal
+cd <DSH_HOME>/arsenal
 python3 arsenal_build.py    # total 应 = 原数 + 新增卡数
 python3 vuln_build.py       # entries 递增 + zero=true
 python3 selftest.py         # 路由回归应 30/30
@@ -22,7 +22,7 @@ python3 selftest.py         # 路由回归应 30/30
 
 参考基线（2026-10-23）：arsenal 2,225 张（enabled 451 / disabled 1,774 / legacy 1,856）；vuln 8,007 条；selftest 30/30。
 
-**只加 3–5 张卡走增量**：`python3 /root/.hermes/skills/security/external-repo-absorption/scripts/arsenal_add_cards.py <SKILL.md...>`（插 `skills` 行 + FTS rebuild，秒级）；为几张卡跑全量 `arsenal_build.py` 是白等。但往 TGSEC `Vuln/` 补了文档就必须跑 `vuln_build.py`，否则 `vuln_find` 查不到。
+**只加 3–5 张卡走增量**：`python3 <DSH_HOME>/skills/security/external-repo-absorption/scripts/arsenal_add_cards.py <SKILL.md...>`（插 `skills` 行 + FTS rebuild，秒级）；为几张卡跑全量 `arsenal_build.py` 是白等。但往 TGSEC `Vuln/` 补了文档就必须跑 `vuln_build.py`，否则 `vuln_find` 查不到。
 
 `selftest.py` 的 miss 是情报不是噪声：**miss 项通常=漏洞库有 PoC、技能库无卡**（2026-11-19 `confluence rce` 29/30 → 补卡后 30/30）。收尾时不许把 miss 当「回归波动」放过。
 
@@ -32,7 +32,7 @@ python3 selftest.py         # 路由回归应 30/30
 ### 2. 实测检索命中（别凭「应该能搜到」）
 
 ```bash
-python3 /root/.hermes/arsenal/skill_find.py "<新卡关键词>" --phase recon
+python3 <DSH_HOME>/arsenal/skill_find.py "<新卡关键词>" --phase recon
 ```
 
 - ⚠️ **看完整 hits 列表，别 `head -6`** —— 实测新卡排在**第 2 位**，被 head 截断后误判成「没进索引」，白折腾一轮
@@ -63,7 +63,7 @@ TTP 进技能卡解决的是「知道怎么做」；同面开打时还需要 cas
 ### 4. 索引计数用实数
 
 ```bash
-cd /root/TGSEC-Qtzuu
+cd <REPO>
 find domains -path "*/case-lessons/*.md" ! -name "README.md" | wc -l
 ```
 
@@ -100,9 +100,9 @@ git log --oneline -1        # 停在这里
 
 ```bash
 # 本地
-cd /root/.hermes/skills && find . -name SKILL.md -exec md5sum {} + | sort -k2 > /tmp/loc.md5
+cd <DSH_HOME>/skills && find . -name SKILL.md -exec md5sum {} + | sort -k2 > /tmp/loc.md5
 # 远端（-p 按实际端口）
-ssh root@<host> "cd /root/.hermes/skills && find . -name SKILL.md -exec md5sum {} + | sort -k2" > /tmp/rem.md5
+ssh root@<host> "cd <DSH_HOME>/skills && find . -name SKILL.md -exec md5sum {} + | sort -k2" > /tmp/rem.md5
 # 三件套：缺卡 / 多卡 / 同路径不同 md5
 ```
 

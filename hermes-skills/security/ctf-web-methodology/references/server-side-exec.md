@@ -93,7 +93,7 @@ open(my $fh, $user_controlled_path);  # 2-arg open interprets mode chars
 \documentclass{article}
 \begin{document}
 {\catcode`_=12 \ttfamily
-\input{|"ls /home/user/"}
+\input{|"ls <WORKDIR>/"}
 }
 \end{document}
 ```

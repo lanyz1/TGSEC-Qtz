@@ -4,9 +4,9 @@ aliases: ["导入插件能不能打", "搬家工具伪造上游", "采集插件�
 description: Use when 目标带导入/搬家/采集/同步类插件：伪上游复刻整链拿写入原语。
 ---
 
-<!-- archived from /root/.hermes/skills/security/import-plugin-abuse/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/import-plugin-abuse/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/import-plugin-abuse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/import-plugin-abuse/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/import-plugin-abuse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/import-plugin-abuse/…')`，不要相对 `references/legacy/` 解析。
 
 # import-plugin-abuse
 

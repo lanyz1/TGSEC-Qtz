@@ -29,7 +29,7 @@ masscan 192.168.1.0/24 -p 1-10000 --rate 1000
 
 ```bash
 # 密钥复用
-ssh -i /home/user/.ssh/id_rsa user@192.168.1.100
+ssh -i <WORKDIR>/.ssh/id_rsa user@192.168.1.100
 
 # 已知密码批量横移
 for host in $(cat hosts.txt); do

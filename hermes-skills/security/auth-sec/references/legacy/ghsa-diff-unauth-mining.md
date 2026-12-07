@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/ghsa-diff-unauth-mining/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/ghsa-diff-unauth-mining/SKILL.md on 2026-10-21 -->
 
 ---
 name: ghsa-diff-unauth-mining
 description: Use when 已知产品版本要挖未修补漏洞. 上游advisory差分+实证.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ghsa-diff-unauth-mining`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ghsa-diff-unauth-mining/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ghsa-diff-unauth-mining`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ghsa-diff-unauth-mining/…')`，不要相对 `references/legacy/` 解析。
 
 # GHSA 版本差分矿脉开采
 

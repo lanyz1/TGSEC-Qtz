@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/doris-unauth/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/doris-unauth/SKILL.md on 2026-10-21 -->
 
 ---
 name: doris-unauth
@@ -10,7 +10,7 @@ description: >-
  默认 L2 翻库；OUTFILE/甩马授权内直接做。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/doris-unauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/doris-unauth/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/doris-unauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/doris-unauth/…')`，不要相对 `references/legacy/` 解析。
 
 # Apache Doris 未授权三板斧
 

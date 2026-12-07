@@ -9,7 +9,7 @@
 
 ```bash
 find /d /c/Users/Administrator /c/Program\ Files -maxdepth 4 -iname '*v2ray*' 2>/dev/null
-# 典型:C:\Users\Administrator\Desktop\新v2包\v2rayN-windows-64-SelfContained\
+# 典型:C:\Users\<USER>\Desktop\新v2包\v2rayN-windows-64-SelfContained\
 #   guiConfigs\guiNDB.db   ← 节点库(SQLite)
 #   guiConfigs\guiNConfig.json ← 本机 inbound / 当前选中节点 / RunningCoreType
 #   binConfigs\            ← 生成的 xray 配置(常为空,别指望)

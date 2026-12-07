@@ -6,9 +6,9 @@ description: >-
   标/2026最新无线攻击/5G安全/卫星通信/无人机安全/软件定义无线电
 ---
 
-<!-- archived from /root/.hermes/skills/security/wireless-security/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/wireless-security/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/wireless-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/wireless-security/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/wireless-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/wireless-security/…')`，不要相对 `references/legacy/` 解析。
 
 # wireless-security（测绘引擎）
 

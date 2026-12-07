@@ -22,9 +22,9 @@ related_skills:
   - xmlrpc-exploitation
 ---
 
-<!-- archived from /root/.hermes/skills/security/attack-patterns-reference/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/attack-patterns-reference/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/attack-patterns-reference`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/attack-patterns-reference/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/attack-patterns-reference`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/attack-patterns-reference/…')`，不要相对 `references/legacy/` 解析。
 
 # Attack Patterns Reference
 

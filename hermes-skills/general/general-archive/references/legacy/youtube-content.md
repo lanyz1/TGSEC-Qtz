@@ -12,9 +12,9 @@ metadata:
     related_skills: []
 ---
 
-<!-- archived from /root/.hermes/skills/media/youtube-content/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/media/youtube-content/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/media/youtube-content`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/media/youtube-content/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/media/youtube-content`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/media/youtube-content/…')`，不要相对 `references/legacy/` 解析。
 
 # YouTube Content Tool
 

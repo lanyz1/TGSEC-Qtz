@@ -4,9 +4,9 @@ aliases: ["Linux大目录搬到Windows", "几十G目录怎么挪", "服务器目
 description: Move a huge dir from Linux server to Windows PC.
 ---
 
-<!-- archived from /root/.hermes/skills/data-engineering/bulk-dir-linux-to-windows/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/data-engineering/bulk-dir-linux-to-windows/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/data-engineering/bulk-dir-linux-to-windows`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/data-engineering/bulk-dir-linux-to-windows/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/data-engineering/bulk-dir-linux-to-windows`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/data-engineering/bulk-dir-linux-to-windows/…')`，不要相对 `references/legacy/` 解析。
 
 # 大目录 Linux → Windows 搬迁(27 GB / 38 万文件实证)
 

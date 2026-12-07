@@ -33,8 +33,8 @@ The following imported sections retain upstream ordering, tables, and copy-pasta
 
 ## Downloaded files location
 
-- `C:\Users\<username>\AppData\Local\Microsoft\Windows\Temporary Internet Files\`
-- `C:\Users\<username>\AppData\Local\Microsoft\Windows\INetCache\IE\<subdir>`
+- `C:\Users\<USER>\AppData\Local\Microsoft\Windows\Temporary Internet Files\`
+- `C:\Users\<USER>\AppData\Local\Microsoft\Windows\INetCache\IE\<subdir>`
 - C:\Windows\ServiceProfiles\LocalService\AppData\Local\Temp\TfsStore\Tfs_DAV
 
 ## Powershell

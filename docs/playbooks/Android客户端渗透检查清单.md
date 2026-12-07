@@ -11,14 +11,14 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/apk-recon/SKILL.md`
-- `/root/.hermes/skills/security/mobile-app-pentest/references/index-part-02.md`
+- `<DSH_HOME>/skills/security/apk-recon/SKILL.md`
+- `<DSH_HOME>/skills/security/mobile-app-pentest/references/index-part-02.md`
 
 ## 汇总内容
 
 ### apk-recon
 
-来源：`/root/.hermes/skills/security/apk-recon/SKILL.md`
+来源：`<DSH_HOME>/skills/security/apk-recon/SKILL.md`
 
 # Skill: APK/IPA 逆向情报提取（博彩站专项）
 
@@ -157,20 +157,20 @@ exports/bot-recovery/<案卷>/测绘/apk/
 
 ### references
 
-来源：`/root/.hermes/skills/security/mobile-app-pentest/references/index-part-02.md`
+来源：`<DSH_HOME>/skills/security/mobile-app-pentest/references/index-part-02.md`
 
 # 子卡索引 第 2/3 片（26 张，iot-camera-recon → re-iot-proto）
 
-- **iot-camera-recon** — Attack cameras via RTSP, ONVIF, Axis config when 554 open.  ·  `references/legacy/iot-camera-recon.md`  ·  `/root/.hermes/skills/security/iot-camera-recon`
-- **iot-security-testing** — 测绘引擎·IoT/嵌入式安全测试：固件分析/硬件安全/通信协议/MQTT/BLE/ZigBee/车联网/ICS-SCADA/2026 Matter协议/5G IoT  ·  `references/legacy/iot-security-testing.md`  ·  `/root/.hermes/skills/security/iot-security-testing`
-- **mobile-app-security-testing** — 移动应用安全深度测试专业技能（v3.0）：移动端深层攻击链（App→API→后端→云）、Android/iOS深度逆向与动态调试、Frida全面对抗与加固脱壳、iOS越狱检测绕过/ObjC Runtime/LLDB调试/证书固定绕过、跨平台框架漏洞（Flutter/React Native/uni-app/小程序）、移动端存储密钥（Keystore/Keychain/硬编码）、WebView与深链/IPC攻击面、移动端AI应用攻击面（端侧LLM/Agent提示注入/隐私数据）、AI大模型辅助逆向与API调用链分析、供应链SDK投毒与云凭据、模拟器/root/越狱检测绕过，从信息收集到漏洞利用完整攻击链  ·  `references/legacy/mobile-app-security-testing.md`  ·  `/root/.hermes/skills/security/mobile-app-security-testing`
-- **mobile-backend** — 移动 App 后端 API 安全测试。当目标是移动应用的后端接口、发现 /api/v1/ 等移动端 API 路径、或需要测试 App 与服务器之间的通信安全时使用。覆盖 API 端点发现、认证机制测试、业务逻辑漏洞、移动端特有的安全问题  ·  `references/legacy/mobile-backend.md`  ·  `/root/.hermes/skills/security/mobile-backend`
-- **mobile-hardcoded-key-decrypt** — 测绘引擎·Skill: 移动端硬编码密钥多层加密壳破解。 APK/IPA 中 API 密钥被 AES/DES/RSA 加密后嵌入 SO/Binary 时， 用本卡定位加密主密钥 → 识别加密模式 → 解密全量密钥对。 包含 jadx/apktool 反编译命令、Frida hook 模板、Ghidra 分析脚本。 适用任何将 secretId/secretKey/apiKey 放在 native 层的应用。  ·  `references/legacy/mobile-hardcoded-key-decrypt.md`  ·  `/root/.hermes/skills/security/mobile-hardcoded-key-decrypt`
-- **mobile-monitor-backend-pentest** — Use when 目标是手机监控/关键词告警后台或设备上报API，需从APK提取HMAC密钥伪造设备签名。  ·  `references/legacy/mobile-monitor-backend-pentest.md`  ·  `/root/.hermes/skills/security/mobile-monitor-backend-pentest`
-- **mobile-reverse** — Android + iOS 移动应用逆向与安全测试方法论，覆盖 APK/IPA 逆向、Frida/Objection 动态插桩、SSL Pinning 绕过、Root/越狱检测绕过、移动端加密算法提取。触发关键词：APK、IPA、Android 逆向、iOS 逆向、Frida、Objection、SSL Pinning、 客户端渗透、组件导出、WebView、allowBackup、手势密码。 Android 客户端全表走 docs/playbooks/Android客户端渗透检查清单.md； 博彩情报优先 apk-recon。  ·  `references/legacy/mobile-reverse.md`  ·  `/root/.hermes/skills/security/mobile-reverse`
-- **mobile-ssl-pinning-bypass** — Mobile SSL pinning bypass playbook. Use when intercepting HTTPS traffic from mobile applications that implement certificate pinning, public key pinning, or SPKI hash pinning on Android and iOS, including React Native, Flutter, and Xamarin frameworks.  ·  `references/legacy/mobile-ssl-pinning-bypass.md`  ·  `/root/.hermes/skills/security/mobile-ssl-pinning-bypass`
-- **offensive-bluetooth-ble** — Bluetooth Low Energy (BLE) attack methodology — GATT enumeration, characteristic read/write without auth, pairing downgrade (Just Works forced), LE Secure Connections bypass, MITM via active relay, sniffing with Sniffle (TI CC1352) / Ubertooth / Frontline, encryption key extraction (LE Legacy Pairing crackable, LE Secure Connections strong), proximity authentication abuse (cars, locks), and companion-app trust analysis. Use for IoT BLE devices, smart locks, fitness trackers, medical devices, BLE beacons, or any device pairing over BLE.  ·  `references/legacy/offensive-bluetooth-ble.md`  ·  `/root/.hermes/skills/security/offensive-bluetooth-ble`
-- **offensive-bluetooth-classic** — Bluetooth Classic (BR/EDR) attack methodology — device discovery, service enumeration via SDP, LMP/L2CAP layer attacks, legacy PIN cracking (BlueBorne / KNOB), Bluetooth file-transfer abuse (BlueSnarfing legacy), unauthenticated profile abuse (HSP, HFP, OPP), and modern relevance against older industrial / automotive / accessory targets. Use when in-scope devices use Bluetooth Classic (Bluetooth ≤ 4.0 BR/EDR) — common in legacy car kits, industrial sensors, older medical devices, and audio accessories.  ·  `references/legacy/offensive-bluetooth-classic.md`  ·  `/root/.hermes/skills/security/offensive-bluetooth-classic`
+- **iot-camera-recon** — Attack cameras via RTSP, ONVIF, Axis config when 554 open.  ·  `references/legacy/iot-camera-recon.md`  ·  `<DSH_HOME>/skills/security/iot-camera-recon`
+- **iot-security-testing** — 测绘引擎·IoT/嵌入式安全测试：固件分析/硬件安全/通信协议/MQTT/BLE/ZigBee/车联网/ICS-SCADA/2026 Matter协议/5G IoT  ·  `references/legacy/iot-security-testing.md`  ·  `<DSH_HOME>/skills/security/iot-security-testing`
+- **mobile-app-security-testing** — 移动应用安全深度测试专业技能（v3.0）：移动端深层攻击链（App→API→后端→云）、Android/iOS深度逆向与动态调试、Frida全面对抗与加固脱壳、iOS越狱检测绕过/ObjC Runtime/LLDB调试/证书固定绕过、跨平台框架漏洞（Flutter/React Native/uni-app/小程序）、移动端存储密钥（Keystore/Keychain/硬编码）、WebView与深链/IPC攻击面、移动端AI应用攻击面（端侧LLM/Agent提示注入/隐私数据）、AI大模型辅助逆向与API调用链分析、供应链SDK投毒与云凭据、模拟器/root/越狱检测绕过，从信息收集到漏洞利用完整攻击链  ·  `references/legacy/mobile-app-security-testing.md`  ·  `<DSH_HOME>/skills/security/mobile-app-security-testing`
+- **mobile-backend** — 移动 App 后端 API 安全测试。当目标是移动应用的后端接口、发现 /api/v1/ 等移动端 API 路径、或需要测试 App 与服务器之间的通信安全时使用。覆盖 API 端点发现、认证机制测试、业务逻辑漏洞、移动端特有的安全问题  ·  `references/legacy/mobile-backend.md`  ·  `<DSH_HOME>/skills/security/mobile-backend`
+- **mobile-hardcoded-key-decrypt** — 测绘引擎·Skill: 移动端硬编码密钥多层加密壳破解。 APK/IPA 中 API 密钥被 AES/DES/RSA 加密后嵌入 SO/Binary 时， 用本卡定位加密主密钥 → 识别加密模式 → 解密全量密钥对。 包含 jadx/apktool 反编译命令、Frida hook 模板、Ghidra 分析脚本。 适用任何将 secretId/secretKey/apiKey 放在 native 层的应用。  ·  `references/legacy/mobile-hardcoded-key-decrypt.md`  ·  `<DSH_HOME>/skills/security/mobile-hardcoded-key-decrypt`
+- **mobile-monitor-backend-pentest** — Use when 目标是手机监控/关键词告警后台或设备上报API，需从APK提取HMAC密钥伪造设备签名。  ·  `references/legacy/mobile-monitor-backend-pentest.md`  ·  `<DSH_HOME>/skills/security/mobile-monitor-backend-pentest`
+- **mobile-reverse** — Android + iOS 移动应用逆向与安全测试方法论，覆盖 APK/IPA 逆向、Frida/Objection 动态插桩、SSL Pinning 绕过、Root/越狱检测绕过、移动端加密算法提取。触发关键词：APK、IPA、Android 逆向、iOS 逆向、Frida、Objection、SSL Pinning、 客户端渗透、组件导出、WebView、allowBackup、手势密码。 Android 客户端全表走 docs/playbooks/Android客户端渗透检查清单.md； 博彩情报优先 apk-recon。  ·  `references/legacy/mobile-reverse.md`  ·  `<DSH_HOME>/skills/security/mobile-reverse`
+- **mobile-ssl-pinning-bypass** — Mobile SSL pinning bypass playbook. Use when intercepting HTTPS traffic from mobile applications that implement certificate pinning, public key pinning, or SPKI hash pinning on Android and iOS, including React Native, Flutter, and Xamarin frameworks.  ·  `references/legacy/mobile-ssl-pinning-bypass.md`  ·  `<DSH_HOME>/skills/security/mobile-ssl-pinning-bypass`
+- **offensive-bluetooth-ble** — Bluetooth Low Energy (BLE) attack methodology — GATT enumeration, characteristic read/write without auth, pairing downgrade (Just Works forced), LE Secure Connections bypass, MITM via active relay, sniffing with Sniffle (TI CC1352) / Ubertooth / Frontline, encryption key extraction (LE Legacy Pairing crackable, LE Secure Connections strong), proximity authentication abuse (cars, locks), and companion-app trust analysis. Use for IoT BLE devices, smart locks, fitness trackers, medical devices, BLE beacons, or any device pairing over BLE.  ·  `references/legacy/offensive-bluetooth-ble.md`  ·  `<DSH_HOME>/skills/security/offensive-bluetooth-ble`
+- **offensive-bluetooth-classic** — Bluetooth Classic (BR/EDR) attack methodology — device discovery, service enumeration via SDP, LMP/L2CAP layer attacks, legacy PIN cracking (BlueBorne / KNOB), Bluetooth file-transfer abuse (BlueSnarfing legacy), unauthenticated profile abuse (HSP, HFP, OPP), and modern relevance against older industrial / automotive / accessory targets. Use when in-scope devices use Bluetooth Classic (Bluetooth ≤ 4.0 BR/EDR) — common in legacy car kits, industrial sensors, older medical devices, and audio accessories.  ·  `references/legacy/offensive-bluetooth-classic.md`  ·  `<DSH_HOME>/skills/security/offensive-bluetooth-classic`
 - **offensive-iot** — IoT and embedded device security testing methodology. Covers hardware reconnaissance (UART, JTAG, SWD, SPI flash, I2C EEPROM, eMMC chip-off), firmware acquisition (vendor portals, OTA capture, flash dump, binwalk extraction), firmware analysis (filesystem mounting, binary triage, hardcoded secrets, default credential discovery), bootloader attacks (U-Boot console, secure-boot bypass, fault injection), runtime attacks on embedded Linux/RTOS (busybox CVEs, MTD writes, /dev/mem), wireless protocol attacks (Zigbee, BLE, Z-Wave, LoRaWAN, Thread/Matter, sub-GHz), MQTT/CoAP/Modbus/BACnet/OPC-UA exploitation, mobile c
 
 …（截断，全文见来源卡）

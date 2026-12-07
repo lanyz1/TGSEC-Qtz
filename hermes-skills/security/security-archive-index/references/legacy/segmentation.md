@@ -4,9 +4,9 @@ aliases: ["工控防火墙怎么绕", "网络分段卡住横向", "vlan隔离打
 description: 🔒 工业防火墙与网络分段 (Industrial Firewall & Segmentation)
 ---
 
-<!-- archived from /root/.hermes/skills/security/segmentation/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/segmentation/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/segmentation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/segmentation/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/segmentation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/segmentation/…')`，不要相对 `references/legacy/` 解析。
 
 # 🔒 工业防火墙与网络分段 (Industrial Firewall & Segmentation)
 # 🔒 工业防火墙与网络分段 (Industrial Firewall & Segmentation)

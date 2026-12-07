@@ -31,9 +31,9 @@ tags: [authbypass-miss-pack, cve, poc, 2026, cve-2026-20182, cve-2026-28363, cve
 ### CVE-2026-20182 — Cisco Catalyst SD WAN Controller / Manager Authentication Bypass
 
 - CVSS: **10.0** ｜ 类型: `AuthBypass` ｜ 落仓桶: `cisco-sdwan`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/cisco-sdwan/CVE-2026-20182`
+- PoC 目录: `<REPO>/domains/0day-exploits/cisco-sdwan/CVE-2026-20182`
 - 机制: A proof-of-concept exploit for **CVE-2026-20182**, a critical (CVSS 10.0) authentication bypass in the vdaemon DTLS service (UDP/12346) on Cisco Catalyst SD-WAN Controller (vSmart) and Manager (vManage).
-- 触发点: `//www.rapid7.com/blog/post/ve-cve-2026-20182-critical-authentication-bypass-cisco-catalyst-sd-wan-controller-fixed/` , `/home/vmanage-admin/.ssh/authorized_keys`
+- 触发点: `//www.rapid7.com/blog/post/ve-cve-2026-20182-critical-authentication-bypass-cisco-catalyst-sd-wan-controller-fixed/` , `<WORKDIR>/.ssh/authorized_keys`
 
 ```
 ### Options
@@ -51,7 +51,7 @@ tags: [authbypass-miss-pack, cve, poc, 2026, cve-2026-20182, cve-2026-28363, cve
 ### CVE-2026-28363 — OpenClaw Security Monitor
 
 - CVSS: **9.9** ｜ 类型: `AuthBypass` ｜ 落仓桶: `ghost-cms`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/ghost-cms/CVE-2026-28363`
+- PoC 目录: `<REPO>/domains/0day-exploits/ghost-cms/CVE-2026-28363`
 - 机制: Proactive security monitoring, threat scanning, and real-time visibility for [OpenClaw](https://github.com/openclawai/openclaw) deployments. Detects threats from the **ClawHavoc** campaign (824+ malicious skills), **AMOS stealer**, **Vidar infostealer**, **GhostSocks** proxy malware, **ClawJacked** WebSocket brute-force, workspa
 - 触发点: `//platform.openai.com/api-keys` , `//research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/` , `//www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys` , `/api-key`
 
@@ -74,7 +74,7 @@ chmod +x scripts/*.sh scripts/remediate/*.sh
 ### CVE-2026-19490 — NetScaler SAML HTTP Redirect 绑定未授权会话伪造
 
 - CVSS: **4.0** ｜ 类型: `AuthBypass` ｜ 落仓桶: `citrix-netscaler`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/citrix-netscaler/CVE-2026-19490`
+- PoC 目录: `<REPO>/domains/0day-exploits/citrix-netscaler/CVE-2026-19490`
 - 机制: - **英文名:** NetScaler SAML authentication bypass / session forgery - **产品:** Citrix NetScaler ADC/Gateway - **CWE:** CWE-288 认证绕过（Alternate Path） - **CVSS:** 4.0 9.3 - **受影响:** 14.1 < 14.1-73.32 · 13.1 < 13.1-63.21 - **修复版本:** 14.1-73.32+ / 13.1-63.21+ - **攻击向量:** `GET /cgi/samlauth?SAMLResponse=...`（HTTP-Redirect 绑定） - **影响:** 未
 
 ```
@@ -86,7 +86,7 @@ bash lab/setup-cpx.sh   # CPX 容器靶机
 ### CVE-2026-0073 — Android ADBD TLS Auth Bypass
 
 - CVSS: **?** ｜ 类型: `AuthBypass` ｜ 落仓桶: `cve`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/cve/CVE-2026-0073`
+- PoC 目录: `<REPO>/domains/0day-exploits/cve/CVE-2026-0073`
 - 机制: [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org) [![CVE-2026-0073](https://img.shields.io/badge/CVE--2026--0073-CRITICAL-DC3545?style=for-the-badge)](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-0073) [![Android](https://img.shields
 
 ```
@@ -106,7 +106,7 @@ bash lab/setup-cpx.sh   # CPX 容器靶机
 ### CVE-2026-0265 — Vulnerability Assessment Tool
 
 - CVSS: **?** ｜ 类型: `AuthBypass` ｜ 落仓桶: `nextjs`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/nextjs/CVE-2026-0265`
+- PoC 目录: `<REPO>/domains/0day-exploits/nextjs/CVE-2026-0265`
 - 机制: Safely determine whether a [Palo Alto Networks PAN-OS](https://www.paloaltonetworks.com/network-security/next-generation-firewall) GlobalProtect portal is vulnerable to CVE-2026-0265 without authenticating any session or modifying any state.
 - 触发点: `/global-protect/prelogin.esp`
 
@@ -121,7 +121,7 @@ Pass one or more targets as positional arguments, via `--targets-file`, or on st
 ### CVE-2026-10520-CVE-2026-10523 — +    Ivanti Sentry 认证绕过 + RCE
 
 - CVSS: **?** ｜ 类型: `AuthBypass` ｜ 落仓桶: `ivanti-sentry`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/ivanti-sentry/CVE-2026-10520-CVE-2026-10523`
+- PoC 目录: `<REPO>/domains/0day-exploits/ivanti-sentry/CVE-2026-10520-CVE-2026-10523`
 - 机制: - **英文名:** Ivanti Sentry Authentication Bypass and RCE - **产品:** Ivanti Sentry (formerly MobileIron) - **CWE:** CWE-306 缺认证 + 命令注入 → RCE - **CVSS:** 未标注（watchtowr / Sonny） - **受影响:** 见 watchtowr 博文（Ivanti Sentry / MobileIron Sentry） - **修复版本:** 见厂商 advisory - **攻击向量:** `POST /mics/api/v2/sentry/mics-config/handleMessage` + `exec
 - 触发点: `/mics/api/v2/sentry/mics-config/handleMessage`
 
@@ -132,7 +132,7 @@ python3 watchTowr-vs-Ivanti-Sentry-RCE-CVE-2026-10520-CVE-2026-10523.py --url ht
 ### CVE-2026-2699-CVE-2026-2701 — +    Progress ShareFile 认证绕过（→ 可链 RCE）
 
 - CVSS: **?** ｜ 类型: `AuthBypass` ｜ 落仓桶: `progress-sharefile`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/progress-sharefile/CVE-2026-2699-CVE-2026-2701`
+- PoC 目录: `<REPO>/domains/0day-exploits/progress-sharefile/CVE-2026-2699-CVE-2026-2701`
 - 机制: - **英文名:** Progress ShareFile Authentication Bypass - **产品:** Progress ShareFile - **CWE:** CWE-287 认证绕过 - **CVSS:** 未标注（watchtowr / Sonny + Piotr） - **受影响:** 见 watchtowr 博文 / Progress advisory - **修复版本:** 见厂商 advisory - **攻击向量:** `GET /ConfigService/Admin.aspx` 未授权可达 - **影响:** 认证绕过 → zone takeover；可链 **CVE-2026-2701** 升级为 RCE -
 
 ```
@@ -142,7 +142,7 @@ python3 watchTowr-vs-Progress-ShareFile-CVE-2026-2699.py -H http://sharefile.lab
 ### CVE-2026-2991 — Bypass a patient
 
 - CVSS: **?** ｜ 类型: `AuthBypass` ｜ 落仓桶: `kivicare`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/kivicare/CVE-2026-2991`
+- PoC 目录: `<REPO>/domains/0day-exploits/kivicare/CVE-2026-2991`
 - 机制: <h1 align="center">KiviCare <= 4.1.2 - Authentication Bypass (CVE-2026-2991) PoC</h1>
 - 触发点: `//api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fjoshuavanderpoll%2FCVE-2026-2991&label=Views&countColor=%2337d67a` , `/admin.jpg` , `/wp-json/kivicare/v1/auth/patient/social-login`
 
@@ -153,13 +153,13 @@ python3 CVE-2026-2991.py --url <TARGET_URL> --email <TARGET_EMAIL> [--login-type
 ### CVE-2026-33186 — (未抽出标题)
 
 - CVSS: **?** ｜ 类型: `AuthBypass` ｜ 落仓桶: `cve`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/cve/CVE-2026-33186`
+- PoC 目录: `<REPO>/domains/0day-exploits/cve/CVE-2026-33186`
 - 机制: gRPC-Go RBAC Authorization Policy Bypass via Missing `:path` Slash (Auth Bypass)
 
 ### CVE-2026-67276 — mikrotik routeros
 
 - CVSS: **?** ｜ 类型: `AuthBypass` ｜ 落仓桶: `mikrotik-routeros`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/mikrotik-routeros/CVE-2026-67276`
+- PoC 目录: `<REPO>/domains/0day-exploits/mikrotik-routeros/CVE-2026-67276`
 - 机制: - Source repo: `mikrotrick-poc` (ingested 2026-09-17) - Notes: RouterOS SSH public-key MikroTrick - Files copied: 12
 
 ```
@@ -171,7 +171,7 @@ ssh-keygen -q -t rsa -b 2048 -N '' -C victim-key -f victim_rsa
 ### CVE-2026-93958 — D Link R95 BE9500 Wi Fi 7 Smart Router
 
 - CVSS: **?** ｜ 类型: `AuthBypass` ｜ 落仓桶: `d-link`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/d-link/CVE-2026-93958`
+- PoC 目录: `<REPO>/domains/0day-exploits/d-link/CVE-2026-93958`
 - 机制: - Vendor：D-Link - Product：R95 - Product Model：BE9500 - Firmware Version：1.01B06 - Vulnerability Type：Authenticated Command Injection
 - 触发点: `/etc/rg_config/admin`
 

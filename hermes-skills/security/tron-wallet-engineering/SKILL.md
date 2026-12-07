@@ -65,7 +65,7 @@ USDT TRC20 主网合约: `TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t`; 1 TRX = 1e6 SUN.
 
 ## 派生+余额扫描器
 
-完整工具: `C:\Users\Administrator\Documents\tron_balance_scan.py` — 助记词 → account×index 批量派生 → 单请求查 TRX+全部 TRC20 → 有余额附私钥 → JSON 落盘。
+完整工具: `C:\Users\<USER>\Documents\tron_balance_scan.py` — 助记词 → account×index 批量派生 → 单请求查 TRX+全部 TRC20 → 有余额附私钥 → JSON 落盘。
 用法: `python tron_balance_scan.py --mnemonic "..." --accounts 3 --indexes 20 [--json out.json] [--quiet]`
 核心查询模式 + 派生代码: 见 references。
 

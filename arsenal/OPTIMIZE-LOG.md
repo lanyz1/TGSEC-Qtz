@@ -34,7 +34,7 @@
 
 **复现**：
 ```bash
-cd /root/.hermes/arsenal && python3 arsenal_build.py && python3 selftest.py
+cd <DSH_HOME>/arsenal && python3 arsenal_build.py && python3 selftest.py
 cd /root && python3 eval_route.py recon   # 16/16
 cd /root && python3 eval_long.py recon    # 20/20
 cd /root && python3 ttp_reachable.py      # 28/28
@@ -112,7 +112,7 @@ cd /root && python3 ttp_reachable.py      # 28/28
 
 **死链修法**：不删卡、不改卡，给 121 条断链生成 200 字节重定向桩（79 md / 29 py / 8 sh / 3 json / 2 yaml），
 桩内写明"已并入 SKILL.md / references/full.md"；py/sh 桩能执行但 exit 2 并说明，json/yaml 桩保持可解析。
-`skill_view` 实测能正常返回桩内容。清单：`/root/.hermes/skills/_stub-manifest.json`，回滚=删文件。
+`skill_view` 实测能正常返回桩内容。清单：`<DSH_HOME>/skills/_stub-manifest.json`，回滚=删文件。
 
 ## 2026-10-22 · 第 6 轮：长任务口语 battery（40 条实战长跑问法）
 

@@ -12,9 +12,9 @@ metadata:
   cvss_equivalent: "9.8"
 ---
 
-<!-- archived from /root/.hermes/skills/security/tp5-cohost-lateral-pivot/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/tp5-cohost-lateral-pivot/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/tp5-cohost-lateral-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tp5-cohost-lateral-pivot/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/tp5-cohost-lateral-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tp5-cohost-lateral-pivot/…')`，不要相对 `references/legacy/` 解析。
 
 # ThinkPHP 5.x 共享主机横向穿透 (tp5-cohost-lateral-pivot)
 

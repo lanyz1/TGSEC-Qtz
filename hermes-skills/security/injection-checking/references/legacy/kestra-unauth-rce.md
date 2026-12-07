@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/kestra-unauth-rce/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/kestra-unauth-rce/SKILL.md on 2026-10-21 -->
 
 ---
 name: kestra-unauth-rce
@@ -9,7 +9,7 @@ description: >-
   用户提到 Kestra / CVE-2026-49869 / workflow orchestration RCE / /api/v1/flows 时使用。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/kestra-unauth-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/kestra-unauth-rce/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/kestra-unauth-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/kestra-unauth-rce/…')`，不要相对 `references/legacy/` 解析。
 
 # Kestra OSS 未授权 RCE — CVE-2026-49869
 

@@ -8,9 +8,9 @@ metadata:
     tags: [cursor, cursor-agent, skills, port, soul, rules]
 ---
 
-<!-- archived from /root/.hermes/skills/autonomous-ai-agents/cursor-agent-soul-port/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/autonomous-ai-agents/cursor-agent-soul-port/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/autonomous-ai-agents/cursor-agent-soul-port`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/autonomous-ai-agents/cursor-agent-soul-port/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/autonomous-ai-agents/cursor-agent-soul-port`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/autonomous-ai-agents/cursor-agent-soul-port/…')`，不要相对 `references/legacy/` 解析。
 
 # 把 Hermes 神魂装进 Cursor Agent
 
@@ -136,7 +136,7 @@ grep -rhoE "/(root|opt|usr/share)/[A-Za-z0-9_./-]+" ~/.cursor/skills/ | sort | u
 | 库 | 路径 | 体量 |
 |---|---|---|
 | Exploit-DB 镜像 | `/opt/exploitdb`(47789 文件) | 359M |
-| TGSEC 知识包(0day 卡+POC 目录+路由) | `/root/TGSEC-Qtzuu` | 516M |
+| TGSEC 知识包(0day 卡+POC 目录+路由) | `<REPO>` | 516M |
 | CVE 情报库(NVD/PoC/KEV) | `/root/cve_recon` | 245M |
 | Exploit 实验场(含大量 core dump) | `/root/exploit_lab` | **18G→排 core 只 488K** |
 | 代理池健康套件 | `/root/proxy_health` | 284K |
@@ -148,7 +148,7 @@ grep -rhoE "/(root|opt|usr/share)/[A-Za-z0-9_./-]+" ~/.cursor/skills/ | sort | u
 在 `~/.cursor/rules/` 加一份情报库地图规则(alwaysApply),写清:根路径 / 索引文件名 / **实测跑通的查法** / 脚本要用哪个 python 跑。
 例:
 ```bash
-R=/root/TGSEC-Qtzuu/domains/0day-exploits
+R=<REPO>/domains/0day-exploits
 grep -i "<产品>" $R/POC-CATALOG-INDEX.md | head     # 索引→相对路径
 grep -ril "<产品>" $R/poc-catalog/ | head          # 全库直搜(最有效)
 grep -ci "<产品>" $R/poc-catalog/from-poc-db/pocs-summary.jsonl

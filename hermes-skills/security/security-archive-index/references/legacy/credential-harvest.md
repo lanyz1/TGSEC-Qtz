@@ -14,16 +14,16 @@ metadata:
   source_ref: "域渗透一条龙手册 §1.4 / §2.1"
 ---
 
-<!-- archived from /root/.hermes/skills/security/credential-harvest/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/credential-harvest/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/credential-harvest/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/credential-harvest/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/credential-harvest/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/credential-harvest/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/credential-harvest`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/credential-harvest/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/credential-harvest`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/credential-harvest/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/credential-harvest`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/credential-harvest/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/credential-harvest`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/credential-harvest/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/credential-harvest`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/credential-harvest/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/credential-harvest`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/credential-harvest/…')`，不要相对 `references/legacy/` 解析。
 
 # 凭据收割全集（credential-harvest）
 

@@ -9,9 +9,9 @@ description: >-
  植入超管、静默提权时使用。领奖 getConfigs/sendCReward 仍走 ginvue-admin-reward。
 ---
 
-<!-- archived from /root/.hermes/skills/security/ginvue-admin-stealth-takeover/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/ginvue-admin-stealth-takeover/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ginvue-admin-stealth-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ginvue-admin-stealth-takeover/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ginvue-admin-stealth-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ginvue-admin-stealth-takeover/…')`，不要相对 `references/legacy/` 解析。
 
 # GIN-VUE-ADMIN 静默提权（植入超管 / 伪造 JWT）
 

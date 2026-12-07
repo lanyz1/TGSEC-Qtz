@@ -62,7 +62,7 @@ Use `ENV` for paths, versions, and configuration:
 
 ```dockerfile
 ENV PYTHON_VERSION=3.13
-ENV PATH=/home/vscode/.local/bin:$PATH
+ENV PATH=<WORKDIR>/.local/bin:$PATH
 ```
 
 Note: `ENV` instructions add metadata, not filesystem layers like `RUN`. Multiple separate `ENV` lines are fine and often more readable than combining them.

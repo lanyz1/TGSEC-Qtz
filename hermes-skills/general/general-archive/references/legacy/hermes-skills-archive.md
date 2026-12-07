@@ -4,9 +4,9 @@ aliases: ["技能库按主题归档", "整理技能生成索引", "技能太多�
 description: "整理技能库时使用: 按主题分类归档 Hermes 技能到项目并生成索引文档。"
 ---
 
-<!-- archived from /root/.hermes/skills/software-development/hermes-skills-archive/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/software-development/hermes-skills-archive/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/software-development/hermes-skills-archive`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/hermes-skills-archive/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/software-development/hermes-skills-archive`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/hermes-skills-archive/…')`，不要相对 `references/legacy/` 解析。
 
 # Hermes 技能库归档整理
 
@@ -52,7 +52,7 @@ description: "整理技能库时使用: 按主题分类归档 Hermes 技能到�
 ## 已归档实例
 
 - `D:\博彩通杀\技能库\` — 133 技能 / 439 文件 / 239 脚本,9 大分类
-- 源: `C:\Users\Administrator\AppData\Local\hermes\profiles\123\skills\security\`
+- 源: `C:\Users\<USER>\AppData\Local\hermes\profiles\123\skills\security\`
 
 ## 注意事项
 

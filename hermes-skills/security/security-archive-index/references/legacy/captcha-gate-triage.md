@@ -4,16 +4,16 @@ aliases: ["登录被验证码挡住", "先看有没有降级模式", "能不能�
 description: Use when 登录/注册被验证码/人机闸门挡住. 先判离线/降级模式免浏览器打穿, 再上浏览器.
 ---
 
-<!-- archived from /root/.hermes/skills/security/captcha-gate-triage/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/captcha-gate-triage/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/captcha-gate-triage/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/captcha-gate-triage/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/captcha-gate-triage/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/captcha-gate-triage/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/captcha-gate-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/captcha-gate-triage/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/captcha-gate-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/captcha-gate-triage/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/captcha-gate-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/captcha-gate-triage/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/captcha-gate-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/captcha-gate-triage/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/captcha-gate-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/captcha-gate-triage/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/captcha-gate-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/captcha-gate-triage/…')`，不要相对 `references/legacy/` 解析。
 
 # 验证码 / 人机闸门分诊:先判能不能免浏览器打穿
 

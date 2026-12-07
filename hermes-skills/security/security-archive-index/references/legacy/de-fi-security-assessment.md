@@ -4,9 +4,9 @@ aliases: ["defi合约怎么审", "预言机价格能操纵吗", "闪电贷能不
 description: 💰 DeFi协议安全评估 (DeFi Protocol Security Assessment)
 ---
 
-<!-- archived from /root/.hermes/skills/security/de-fi-security-assessment/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/de-fi-security-assessment/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/de-fi-security-assessment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/de-fi-security-assessment/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/de-fi-security-assessment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/de-fi-security-assessment/…')`，不要相对 `references/legacy/` 解析。
 
 # 💰 DeFi协议安全评估 (DeFi Protocol Security Assessment)
 # 💰 DeFi协议安全评估 (DeFi Protocol Security Assessment)

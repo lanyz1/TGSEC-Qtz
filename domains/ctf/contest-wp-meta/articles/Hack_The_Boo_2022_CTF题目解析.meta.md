@@ -32,7 +32,7 @@ quality: high
 ## 关键攻击链
 ### 1. Forensics: halloween_invitation
 ```bash
-python3 olevba.py /home/kali/hacktheboo2022/forensics/halloween_invitation/invitation.docm
+python3 olevba.py <WORKDIR>/hacktheboo2022/forensics/halloween_invitation/invitation.docm
 # 提取宏
 ```
 

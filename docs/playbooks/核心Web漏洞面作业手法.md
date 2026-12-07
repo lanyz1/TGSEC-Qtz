@@ -11,18 +11,18 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/database-security/SKILL.md`
-- `/root/.hermes/skills/security/dependency-confusion/SKILL.md`
-- `/root/.hermes/skills/security/expression-language-injection/SKILL.md`
-- `/root/.hermes/skills/security/http-parameter-pollution/SKILL.md`
-- `/root/.hermes/skills/security/network-protocol-attacks/SKILL.md`
-- `/root/.hermes/skills/security/nginx-misconfig/SKILL.md`
+- `<DSH_HOME>/skills/security/database-security/SKILL.md`
+- `<DSH_HOME>/skills/security/dependency-confusion/SKILL.md`
+- `<DSH_HOME>/skills/security/expression-language-injection/SKILL.md`
+- `<DSH_HOME>/skills/security/http-parameter-pollution/SKILL.md`
+- `<DSH_HOME>/skills/security/network-protocol-attacks/SKILL.md`
+- `<DSH_HOME>/skills/security/nginx-misconfig/SKILL.md`
 
 ## 汇总内容
 
 ### database-security
 
-来源：`/root/.hermes/skills/security/database-security/SKILL.md`
+来源：`<DSH_HOME>/skills/security/database-security/SKILL.md`
 
 # database-security（测绘引擎）
 
@@ -124,7 +124,7 @@ gcloud sql databases list --instance <instance-name>
 
 ### dependency-confusion
 
-来源：`/root/.hermes/skills/security/dependency-confusion/SKILL.md`
+来源：`<DSH_HOME>/skills/security/dependency-confusion/SKILL.md`
 
 # dependency-confusion（测绘引擎）
 
@@ -202,7 +202,7 @@ npm view some-internal-package-name version
 
 ### expression-language-injection
 
-来源：`/root/.hermes/skills/security/expression-language-injection/SKILL.md`
+来源：`<DSH_HOME>/skills/security/expression-language-injection/SKILL.md`
 
 # expression-language-injection（测绘引擎）
 
@@ -354,7 +354,7 @@ Struts2 restricts OGNL via `SecurityMemberAccess`. Classic bypass clears restric
 
 ### http-parameter-pollution
 
-来源：`/root/.hermes/skills/security/http-parameter-pollution/SKILL.md`
+来源：`<DSH_HOME>/skills/security/http-parameter-pollution/SKILL.md`
 
 # http-parameter-pollution（测绘引擎）
 
@@ -529,7 +529,7 @@ Pair with **race conditions** or **server-side rounding** for higher impact; HPP
 
 ### network-protocol-attacks
 
-来源：`/root/.hermes/skills/security/network-protocol-attacks/SKILL.md`
+来源：`<DSH_HOME>/skills/security/network-protocol-attacks/SKILL.md`
 
 # network-protocol-attacks（测绘引擎）
 
@@ -695,7 +695,7 @@ ntlmrelayx.py -6 -t ldaps://DC01 -wh fakewpad.domain.com -l loot --delegate-acce
 
 ### nginx-misconfig
 
-来源：`/root/.hermes/skills/security/nginx-misconfig/SKILL.md`
+来源：`<DSH_HOME>/skills/security/nginx-misconfig/SKILL.md`
 
 # Nginx 配置错误渗透手法
 

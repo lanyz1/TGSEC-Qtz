@@ -17,7 +17,7 @@ ls -l /proc/[0-9]*/fd  2>/dev/null | grep "cases/"
 
 ## 2. 归属四查（每个退役候选逐一过）
 1. 热区扫描（上）+ 该 case 的 /proc/*/fd 占用；
-2. **运行设施引用**：`/etc/cron.d/*`、`/root/.hermes/scripts/`、自身 cron jobs 里的路径引用；
+2. **运行设施引用**：`/etc/cron.d/*`、`<DSH_HOME>/scripts/`、自身 cron jobs 里的路径引用；
 3. `session_search <case名>` 判自有/他人（历史会话原话可实锤归属）；
 4. 终版报告 + 完结标记（「完结封卷/FINAL/交付」= 可退役；「持续中/未拖/未拿」= 未完结，留）。
 
@@ -33,7 +33,7 @@ ls -l /proc/[0-9]*/fd  2>/dev/null | grep "cases/"
 - 本轮战果：9 冷案退役（xn30r787a 1.8G / sumdapp / 38.47 / firstgo / tgetitx / mshws / 143.14 / akunosai / tousphl）≈3.2G，小件归档 152M。
 
 ## 5. Hermes 活数据纪律
-- `state.db` 只读测可回收量：`file:/root/.hermes/state.db?mode=ro` → `PRAGMA page_count/freelist_count/page_size`；freelist 极小（如 179 页≈1MB）= 全是活数据 → **不动**。
+- `state.db` 只读测可回收量：`file:<DSH_HOME>/state.db?mode=ro` → `PRAGMA page_count/freelist_count/page_size`；freelist 极小（如 179 页≈1MB）= 全是活数据 → **不动**。
 - 禁止对多 GB 库跑 `COUNT(*)`（超时）；禁止 vacuum/替换 gateway 正持有的库。
 - 其他 profile 目录（botA/botB）只读盘点，永不修改。
 

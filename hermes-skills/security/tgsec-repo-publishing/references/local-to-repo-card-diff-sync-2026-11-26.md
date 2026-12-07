@@ -9,8 +9,8 @@
 ```bash
 python3 - <<'PY'
 import os, collections
-LOC='/root/.hermes/skills'
-REPO='/root/TGSEC-Qtzuu/hermes-skills'
+LOC='<DSH_HOME>/skills'
+REPO='<REPO>/hermes-skills'
 def cards(root):
     d=collections.defaultdict(list)
     for dp,dn,fn in os.walk(root):
@@ -84,7 +84,7 @@ grep -rInE '154\.219\.[0-9]+\.[0-9]+|45\.192\.102\.[0-9]+|92\.205\.57\.[0-9]+|[0
 git add hermes-skills README.md START.md docs/updates/UPDATE-<date>.md
 git diff --cached --name-only | wc -l          # 与预期文件数对上
 git status --porcelain | grep -c '^??'         # 必须 0
-python3 /root/tgsec-guard/scan_push.py /root/TGSEC-Qtzuu
+python3 /root/tgsec-guard/scan_push.py <REPO>
 git commit -m 'feat: 同步 N 张技能卡 + M 张补强（<卡数> 卡）'
 git push origin master
 git rev-parse --short HEAD

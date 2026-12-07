@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/ai-mcp-security/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/ai-mcp-security/SKILL.md on 2026-10-21 -->
 
 ---
 name: ai-mcp-security
@@ -10,7 +10,7 @@ routing:
   vulnerability_classes: [prompt_injection, tool_abuse, info_disclosure]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ai-mcp-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-mcp-security/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ai-mcp-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ai-mcp-security/…')`，不要相对 `references/legacy/` 解析。
 
 # AI 与 MCP 安全评估 Skill
 

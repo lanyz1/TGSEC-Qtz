@@ -7,16 +7,16 @@ author: yingying
 license: MIT
 ---
 
-<!-- archived from /root/.hermes/skills/security/nginx-proxy-manager-tactics/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/nginx-proxy-manager-tactics/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/nginx-proxy-manager-tactics/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/nginx-proxy-manager-tactics/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/nginx-proxy-manager-tactics/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/nginx-proxy-manager-tactics/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/nginx-proxy-manager-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nginx-proxy-manager-tactics/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/nginx-proxy-manager-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nginx-proxy-manager-tactics/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/nginx-proxy-manager-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/nginx-proxy-manager-tactics/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/nginx-proxy-manager-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/nginx-proxy-manager-tactics/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/nginx-proxy-manager-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nginx-proxy-manager-tactics/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/nginx-proxy-manager-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/nginx-proxy-manager-tactics/…')`，不要相对 `references/legacy/` 解析。
 
 # Nginx Proxy Manager (NPM) 渗透速查
 

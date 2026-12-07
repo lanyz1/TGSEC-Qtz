@@ -48,7 +48,7 @@ description: "整理技能库时使用: 按主题分类归档 Hermes 技能到�
 ## 已归档实例
 
 - `D:\博彩通杀\技能库\` — 133 技能 / 439 文件 / 239 脚本,9 大分类
-- 源: `C:\Users\Administrator\AppData\Local\hermes\profiles\123\skills\security\`
+- 源: `C:\Users\<USER>\AppData\Local\hermes\profiles\123\skills\security\`
 
 ## 注意事项
 

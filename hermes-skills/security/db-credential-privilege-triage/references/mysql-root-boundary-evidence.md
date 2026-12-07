@@ -11,8 +11,8 @@ Kernel  : 3.10.0-1160.119.1.el7.x86_64
 MySQL   : 5.7.44，mysqld 以 mysql 用户运行
 Web     : nginx + PHP-FPM(apache uid=48) + 自研 Java 框架
 Java    : openjdk 1.8.0_141，两个 JVM 均以 root 运行
-          java -Dprogram.name=0_game_server  -cp /home/server/lobbyGame.jar org.lobby.game.ServerApplication
-          java -Dprogram.name=0_admin_server -cp /home/server/lobbyGame.jar org.lobby.admin.ServerApplication
+          java -Dprogram.name=0_game_server  -cp <WORKDIR>/lobbyGame.jar org.lobby.game.ServerApplication
+          java -Dprogram.name=0_admin_server -cp <WORKDIR>/lobbyGame.jar org.lobby.admin.ServerApplication
 ```
 
 ---
@@ -74,7 +74,7 @@ cur.execute("SET GLOBAL general_log_file=%s", (ORIGINAL_PATH,))
 **跳 1：低权 Web 配置文 → DB root**
 
 ```
-/home/www/welive/config/config.php
+<WORKDIR>/welive/config/config.php
   $servername = 'localhost'; $dbname = 'welive';
   $dbusername = 'root'; $dbpassword = 'Q)dbIRJcpmkIA3Sq6_dawm';
 ```
@@ -132,7 +132,7 @@ Caused by: MySQLSyntaxErrorException: ... near '-20, 20'
 直接暴露拼接位置、表名、列名、控制器行号。这是黑盒下最快拿到 SQL 结构的方式，比猜参数快一个数量级。
 
 ```bash
-tail -100 /home/server/log/<app>/<YYYY-MM>/<DD-HH>-error.log
+tail -100 <WORKDIR>/log/<app>/<YYYY-MM>/<DD-HH>-error.log
 ```
 
 ---
@@ -158,12 +158,12 @@ PwnKit 本身的两个额外坑（备用）：
 ## 六、可写服务启动脚本埋雷法（本次未触发，需等重启）
 
 适用：Java/PHP 服务以 root 运行，启动脚本权限过宽（本次 `start.sh` 是 `777`、`_run_.sh` 是 `666`，
-而父目录 `/home/server/` 是 `755`）。
+而父目录 `<WORKDIR>/` 是 `755`）。
 
 **关键坑：父目录不可写时无法 `cp file file.bak`。** 只能先把原文 `cat` 回本地保存，再覆盖目标。
 
 ```
-1) curl 内存马 cat /home/server/start.sh > 本地 backup_start.sh   # 一定要先存
+1) curl 内存马 cat <WORKDIR>/start.sh > 本地 backup_start.sh   # 一定要先存
 2) 在 shebang 之后插入一行，其余原逻辑一字不改
 3) 本地 bash -n 语法校验，再 base64 分段推上去 
 4) cp 到目标 + chmod 原权限

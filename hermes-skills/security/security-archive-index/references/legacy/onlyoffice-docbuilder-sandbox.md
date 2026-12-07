@@ -4,9 +4,9 @@ aliases: ["onlyoffice能执行命令吗", "docbuilder能不能读文件", "文�
 description: OnlyOffice docbuilder 代码执行/文件读。触发:onlyoffice,docbuilder。
 ---
 
-<!-- archived from /root/.hermes/skills/security/onlyoffice-docbuilder-sandbox/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/onlyoffice-docbuilder-sandbox/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/onlyoffice-docbuilder-sandbox`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/onlyoffice-docbuilder-sandbox/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/onlyoffice-docbuilder-sandbox`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/onlyoffice-docbuilder-sandbox/…')`，不要相对 `references/legacy/` 解析。
 
 # OnlyOffice DocumentServer docbuilder：服务端 JS 执行 + 容器任意文件读
 

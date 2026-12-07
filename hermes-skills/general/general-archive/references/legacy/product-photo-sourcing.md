@@ -4,9 +4,9 @@ aliases: ["找商品真实实拍图", "这图是AI生成的吧", "图库批量�
 description: Use when 要给实物找全网真实实拍图,或判断商品图是实拍还是AI图. 图库批量抓取+真伪判据+图册交付.
 ---
 
-<!-- archived from /root/.hermes/skills/productivity/product-photo-sourcing/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/productivity/product-photo-sourcing/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/productivity/product-photo-sourcing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/product-photo-sourcing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/productivity/product-photo-sourcing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/product-photo-sourcing/…')`，不要相对 `references/legacy/` 解析。
 
 # 实物实拍图获取与真伪判据
 

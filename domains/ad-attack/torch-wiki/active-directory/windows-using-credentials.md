@@ -360,7 +360,7 @@ netexec rdp 10.10.10.10 -u user -p pass
 * [rdesktop](http://www.rdesktop.org/)
 
 ```powershell
-root@payload$ rdesktop -d DOMAIN -u username -p password 10.10.10.10 -g 70 -r disk:share=/home/user/myshare
+root@payload$ rdesktop -d DOMAIN -u username -p password 10.10.10.10 -g 70 -r disk:share=<WORKDIR>/myshare
 root@payload$ rdesktop -u username -p password -g 70% -r disk:share=/tmp/myshare 10.10.10.10
 # -g : the screen will take up 70% of your actual screen size
 # -r disk:share : sharing a local folder during a remote desktop session 

@@ -3,9 +3,9 @@ name: redteam-file-detail-pack
 description: Domain routing and boundary guidance for authorized file operation vulnerability testing, including path traversal, arbitrary file…
 ---
 
-<!-- archived from /root/.hermes/skills/security/redteam-file-detail-pack/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/redteam-file-detail-pack/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/redteam-file-detail-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-file-detail-pack/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/redteam-file-detail-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/redteam-file-detail-pack/…')`，不要相对 `references/legacy/` 解析。
 
 # 文件上传/包含/读取漏洞测试
 

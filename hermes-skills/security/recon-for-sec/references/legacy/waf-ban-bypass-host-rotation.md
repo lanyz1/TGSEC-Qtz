@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/waf-ban-bypass-host-rotation/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/waf-ban-bypass-host-rotation/SKILL.md on 2026-10-21 -->
 
 ---
 name: waf-ban-bypass-host-rotation
 description: "WAF按(源IP×Host)记账时:轮换Host头换桶免冷却续打。"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/waf-ban-bypass-host-rotation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/waf-ban-bypass-host-rotation/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/waf-ban-bypass-host-rotation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/waf-ban-bypass-host-rotation/…')`，不要相对 `references/legacy/` 解析。
 
 # WAF 封禁绕过: Host 头配额桶轮换
 

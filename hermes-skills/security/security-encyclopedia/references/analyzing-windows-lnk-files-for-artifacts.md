@@ -298,7 +298,7 @@ LNK File Analysis Summary:
 
   Startup Persistence:
     updater.lnk -> C:\ProgramData\svc\updater.exe (SUSPICIOUS)
-    OneDrive.lnk -> C:\Users\...\OneDrive.exe (Legitimate)
+    OneDrive.lnk -> C:\Users\<USER>\OneDrive.exe (Legitimate)
 
   Timeline: /cases/case-2024-001/analysis/lnk_analysis.csv
 ```

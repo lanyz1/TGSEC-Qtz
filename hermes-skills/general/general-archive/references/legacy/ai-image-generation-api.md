@@ -4,9 +4,9 @@ aliases: ["多模型生图接口怎么调", "批量出图用哪个网关", "生�
 description: "Use when generating AI images via multi-model API gateway."
 ---
 
-<!-- archived from /root/.hermes/skills/creative/ai-image-generation-api/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/creative/ai-image-generation-api/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/ai-image-generation-api`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/ai-image-generation-api/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/ai-image-generation-api`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/ai-image-generation-api/…')`，不要相对 `references/legacy/` 解析。
 
 # AI 生图 API 管线(多模型网关 · 人像写真 / 证件照 / 电商素材)
 

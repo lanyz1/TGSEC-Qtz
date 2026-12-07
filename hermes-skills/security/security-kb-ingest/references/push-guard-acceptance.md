@@ -1,7 +1,7 @@
 # 推前守卫与推送验收（TGSEC 口径，2026-10-12）
 
 ## 推前守卫（必须 exit 0 才允许 push）
-- `python3 /root/tgsec-guard/scan_push.py /root/TGSEC-Qtzuu --full`
+- `python3 /root/tgsec-guard/scan_push.py <REPO> --full`
   - 路径闸：`case-reports` 路径命中＝硬失败，绝不推
   - 凭据族闸：`sk / tga / bottok / ghp / github_pat / LTAI / AKIA / AIza / ghpat / slack`
   - `--full`＝全史 blob 扫描（~25k blob），不是只扫 HEAD 树

@@ -11,13 +11,13 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/rce-encyclopedia/SKILL.md`
+- `<DSH_HOME>/skills/security/rce-encyclopedia/SKILL.md`
 
 ## 汇总内容
 
 ### rce-encyclopedia
 
-来源：`/root/.hermes/skills/security/rce-encyclopedia/SKILL.md`
+来源：`<DSH_HOME>/skills/security/rce-encyclopedia/SKILL.md`
 
 # RCE 十形矩阵（测绘引擎）
 

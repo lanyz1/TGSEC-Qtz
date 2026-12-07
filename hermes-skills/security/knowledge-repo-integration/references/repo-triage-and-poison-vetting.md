@@ -16,7 +16,7 @@ curl -fsSL -H "Accept: application/vnd.github+json" -H "User-Agent: hermes" \
 ## 2. 浅克隆探测(不污染主战场)
 
 ```bash
-D=/root/TGSEC-Qtzuu/_probe_<name>; rm -rf $D; mkdir -p $D; cd $D
+D=<REPO>/_probe_<name>; rm -rf $D; mkdir -p $D; cd $D
 git clone --depth 1 -q <url>
 du -sh <repo>; ls -la <repo>
 find <repo> -name 'SKILL.md' -not -path '*/.git/*' | wc -l

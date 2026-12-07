@@ -4,16 +4,16 @@ description: 业务逻辑漏洞深度测试与利用专业技能：系统化方�
 version: 3.0.0
 ---
 
-<!-- archived from /root/.hermes/skills/security/business-logic-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/business-logic-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/business-logic-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/business-logic-testing/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/business-logic-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/business-logic-testing/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/business-logic-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/business-logic-testing/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/business-logic-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/business-logic-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/business-logic-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/business-logic-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/business-logic-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/business-logic-testing/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/business-logic-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/business-logic-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/business-logic-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/business-logic-testing/…')`，不要相对 `references/legacy/` 解析。
 
 # 业务逻辑漏洞深度测试与利用技能
 

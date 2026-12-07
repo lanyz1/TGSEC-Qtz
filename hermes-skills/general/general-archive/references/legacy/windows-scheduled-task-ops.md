@@ -11,9 +11,9 @@ metadata:
     related_skills: [windows-console-flash-forensics, remote-daemon-ops, monitoring-pipeline-ops]
 ---
 
-<!-- archived from /root/.hermes/skills/software-development/windows-scheduled-task-ops/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/software-development/windows-scheduled-task-ops/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/software-development/windows-scheduled-task-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/windows-scheduled-task-ops/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/software-development/windows-scheduled-task-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/windows-scheduled-task-ops/…')`，不要相对 `references/legacy/` 解析。
 
 # Windows 计划任务运维与判读
 

@@ -12,9 +12,9 @@ metadata:
     related_skills: [pdf]
 ---
 
-<!-- archived from /root/.hermes/skills/research/arxiv/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/research/arxiv/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/research/arxiv`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/research/arxiv/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/research/arxiv`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/research/arxiv/…')`，不要相对 `references/legacy/` 解析。
 
 # arXiv Research
 

@@ -2129,8 +2129,8 @@ $zip = new ZipArchive();
 $res = $zip->open('c.zip');
 $zip->extractTo('phar://test.phar/test');
 // Bzip / Gzip 当环境限制了phar不能出现在前面的字符里。可以使用compress.bzip2://和compress.zlib://绕过
-$z = 'compress.bzip2://phar:///home/sx/test.phar/test.txt';
-$z = 'compress.zlib://phar:///home/sx/test.phar/test.txt';
+$z = 'compress.bzip2://phar://<WORKDIR>/test.phar/test.txt';
+$z = 'compress.zlib://phar://<WORKDIR>/test.phar/test.txt';
 
 //配合其他协议：(SUCTF)
 //https://www.xctf.org.cn/library/details/17e9b70557d94b168c3e5d1e7d4ce78f475de26d/
@@ -3947,7 +3947,7 @@ $phar->stopBuffering();
 ```php
 compress.bzip://phar:///test.phar/test.txt
 compress.bzip2://phar:///test.phar/test.txt
-compress.zlib://phar:///home/sx/test.phar/test.txt
+compress.zlib://phar://<WORKDIR>/test.phar/test.txt
 php://filter/resource=phar:///test.phar/test.txt
 php://filter/read=convert.base64-encode/resource=phar://phar.phar
 ```

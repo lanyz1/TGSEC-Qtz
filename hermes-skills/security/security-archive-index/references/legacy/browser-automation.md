@@ -8,9 +8,9 @@ description: |
  触发关键词：浏览器自动化、桌面自动化、打开网页、填表、爬取、截图、自动化登录、Playwright、agent-browser、headless、OpenReverse、UIA、CUA、桌面操作、Windows 自动化。
 ---
 
-<!-- archived from /root/.hermes/skills/security/browser-automation/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/browser-automation/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/browser-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/browser-automation/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/browser-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/browser-automation/…')`，不要相对 `references/legacy/` 解析。
 
 # 自动化操作 (Desktop & Browser Automation)
 

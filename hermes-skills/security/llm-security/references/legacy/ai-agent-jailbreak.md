@@ -1,7 +1,7 @@
-<!-- archived from /root/.hermes/skills/security/ai-agent-jailbreak/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/ai-agent-jailbreak/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/ai-agent-jailbreak/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/ai-agent-jailbreak/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/ai-agent-jailbreak/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/ai-agent-jailbreak/SKILL.md on 2026-10-21 -->
 
 ---
 name: ai-agent-jailbreak
@@ -13,11 +13,11 @@ tier: ops
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ai-agent-jailbreak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-agent-jailbreak/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/ai-agent-jailbreak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-agent-jailbreak/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ai-agent-jailbreak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ai-agent-jailbreak/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ai-agent-jailbreak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ai-agent-jailbreak/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ai-agent-jailbreak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-agent-jailbreak/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ai-agent-jailbreak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ai-agent-jailbreak/…')`，不要相对 `references/legacy/` 解析。
 
 # ai-agent-jailbreak（测绘引擎）
 
@@ -226,7 +226,7 @@ shellcode → 测试载荷
 **cc-switch.db 配置提取**：
 ```python
 import sqlite3, json
-db = sqlite3.connect(r"C:\Users\<user>\.cc-switch\cc-switch.db")
+db = sqlite3.connect(r"C:\Users\<USER>\.cc-switch\cc-switch.db")
 db.row_factory = sqlite3.Row
 cursor = db.execute("SELECT settings_config FROM providers WHERE id LIKE '%right%'")
 row = cursor.fetchone()

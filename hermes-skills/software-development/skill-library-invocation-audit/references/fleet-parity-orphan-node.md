@@ -6,9 +6,9 @@
 ## 1. 判定：四要件，缺一即「没同步」
 
 ```bash
-find /root/.hermes/skills -name SKILL.md | wc -l          # 卡数
-ls -l /root/.hermes/arsenal/{route.py,routing.json,test_route.py}   # 路由三件套
-ls /root/.hermes/plugins/                                  # 插件目录
+find <DSH_HOME>/skills -name SKILL.md | wc -l          # 卡数
+ls -l <DSH_HOME>/arsenal/{route.py,routing.json,test_route.py}   # 路由三件套
+ls <DSH_HOME>/plugins/                                  # 插件目录
 python3 -c "import yaml,os;c=yaml.safe_load(open(os.path.expanduser('~/.hermes/config.yaml')));print(c.get('plugins',{}).get('enabled'), len((c.get('skills') or {}).get('disabled') or []))"
 ```
 
@@ -110,7 +110,7 @@ systemctl --user show -p ActiveEnterTimestamp --value hermes-gateway.service   #
 
 ```python
 import importlib.util
-p = '/root/.hermes/plugins/auto-skill-recall/__init__.py'
+p = '<DSH_HOME>/plugins/auto-skill-recall/__init__.py'
 spec = importlib.util.spec_from_file_location('asr', p)
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 out = m.on_pre_llm_call(user_message="目标是 FastAdmin 会员 H5 端, 登录接口有验证码")

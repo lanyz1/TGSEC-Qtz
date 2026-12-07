@@ -7,9 +7,9 @@ platforms: [linux]
 
 ---
 
-<!-- archived from /root/.hermes/skills/security/saas-signup-multitenant-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/saas-signup-multitenant-testing/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/saas-signup-multitenant-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/saas-signup-multitenant-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/saas-signup-multitenant-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/saas-signup-multitenant-testing/…')`，不要相对 `references/legacy/` 解析。
 
 # SaaS 邮箱验证注册 + 多租户 ACL 测试 (打站通用章)
 

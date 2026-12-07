@@ -1,6 +1,6 @@
 # auth-brute — 全文续篇
 
-> 主卡保留前 20 节；本文件从第 21 节起。原文件：`/root/.hermes/skills/security/auth-brute/SKILL.md`
+> 主卡保留前 20 节；本文件从第 21 节起。原文件：`<DSH_HOME>/skills/security/auth-brute/SKILL.md`
 
 ## 详细实战案例
 

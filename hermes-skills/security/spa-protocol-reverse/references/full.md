@@ -1,6 +1,6 @@
 # spa-protocol-reverse — 全文续篇
 
-> 主卡保留前 8 节；本文件从第 9 节起。原文件：`/root/.hermes/skills/security/spa-protocol-reverse/SKILL.md`
+> 主卡保留前 8 节；本文件从第 9 节起。原文件：`<DSH_HOME>/skills/security/spa-protocol-reverse/SKILL.md`
 
 ## 核心流程
 

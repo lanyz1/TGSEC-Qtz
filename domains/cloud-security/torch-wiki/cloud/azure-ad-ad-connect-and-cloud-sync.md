@@ -57,7 +57,7 @@ Check if Azure AD Connect is installed : `Get-ADSyncConnector`
 Get token for `SYNC_*` account and reset on-prem admin password
 
 ```powershell
-PS > Import-Module C:\Users\Administrator\Documents\AADInternals\AADInternals.psd1
+PS > Import-Module C:\Users\<USER>\Documents\AADInternals\AADInternals.psd1
 PS > Get-AADIntSyncCredentials
 
 PS > $passwd = ConvertToSecureString 'password' -AsPlainText -Force

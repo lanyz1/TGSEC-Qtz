@@ -142,3 +142,8 @@ hermes-skills/.curator_ledger.jsonl
 
 # 点目录盲区修复的备份（cleanup 2026-12-06）：arsenal/*.py.bak-ararchive-* 只留本地，不进库
 *.bak-ararchive-*
+
+# ==== 2026-12-06 CI size guard：>5MB 资产移出仓库（原件在 仓库优化/external/repo-bigfiles/） ====
+domains/windows-post/Chrome-App-Bound-Encryption-Decryption/libs/sqlite/sqlite3.c
+*.tar.zst.part_*
+# vuln-wiki 下的大 PDF 已由文件头 "**/vuln-wiki/**/*.pdf" 规则覆盖

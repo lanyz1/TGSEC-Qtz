@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/admin-export-template-sqli/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/admin-export-template-sqli/SKILL.md on 2026-10-21 -->
 
 ---
 name: admin-export-template-sqli
@@ -13,7 +13,7 @@ metadata:
     category: security
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/admin-export-template-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/admin-export-template-sqli/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/admin-export-template-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/admin-export-template-sqli/…')`，不要相对 `references/legacy/` 解析。
 
 # 后台「导出/导入模板」注入:读 + 任意写
 

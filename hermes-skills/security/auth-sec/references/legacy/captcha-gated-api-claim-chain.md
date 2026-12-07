@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/captcha-gated-api-claim-chain/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/captcha-gated-api-claim-chain/SKILL.md on 2026-10-21 -->
 
 ---
 name: captcha-gated-api-claim-chain
@@ -8,7 +8,7 @@ license: MIT
 platforms: [linux, macos, windows]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/captcha-gated-api-claim-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/captcha-gated-api-claim-chain/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/captcha-gated-api-claim-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/captcha-gated-api-claim-chain/…')`，不要相对 `references/legacy/` 解析。
 
 # 验证码闸门型领奖/解锁链(加密 API 资金面)
 

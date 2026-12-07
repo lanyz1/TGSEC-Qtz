@@ -12,9 +12,9 @@ owned: true
 pack: survey-skill
 ---
 
-<!-- archived from /root/.hermes/skills/security/atheris/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/atheris/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/atheris`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/atheris/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/atheris`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/atheris/…')`，不要相对 `references/legacy/` 解析。
 
 # atheris（测绘引擎）
 

@@ -4,7 +4,7 @@
 
 来源: https://github.com/abraxas （abraxaslabs.tech · @abraxas_null）
 格式: 每仓 = 1 漏洞完整包 — README（CWE/CVSS 向量/commit pin/受影响版本/How-I-found/Wrong turns）+ lab/ 一键复现 + PoC .py + header.png。绝大多数 "no CVE yet"（作者自报）。抓法: raw.githubusercontent 免配额 + `users/abraxas/repos?per_page=100&sort=updated&page=1..2`（共 158 条）。
-本地库: /root/TGSEC-Qtzuu/domains/0day-exploits/ 。对账方法与坑见 SKILL.md「HIT check / 对账 pitfalls」。
+本地库: <REPO>/domains/0day-exploits/ 。对账方法与坑见 SKILL.md「HIT check / 对账 pitfalls」。
 
 ## SKIP — 已覆盖（对账确认）
 - CVE-2026-5430 WSO2 → `jwt/CVE-2026-5430`

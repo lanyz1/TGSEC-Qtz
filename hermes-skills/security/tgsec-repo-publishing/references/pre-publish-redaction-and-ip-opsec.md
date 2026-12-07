@@ -18,7 +18,7 @@
 
 ```bash
 # 1. 扫
-cd /root/TGSEC-Qtzuu
+cd <REPO>
 git grep -c '154\.219\.'            # 命中几个文件
 git grep -n 'ser<主机名>'            # 主机名同样致命
 

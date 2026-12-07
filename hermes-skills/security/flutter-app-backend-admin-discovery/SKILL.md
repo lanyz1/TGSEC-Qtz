@@ -13,7 +13,7 @@ For Chinese Flutter (Dart AOT) member apps where the handed URL is only a landin
 ## 0. Query the arsenal before touching the target
 
 ```bash
-python3 /root/.hermes/arsenal/skill_find.py "<stack / product / symptom>" --top 8
+python3 <DSH_HOME>/arsenal/skill_find.py "<stack / product / symptom>" --top 8
 ```
 
 One pass per target, and again at each phase change (mobile / API / cloud). The class playbooks and PoC index live there; skipping it means re-deriving known steps by hand.

@@ -95,7 +95,7 @@ evidence_dir: ./evidence/<date>-<target>
 ## 三、命令
 
 ```bash
-LIB="$(cygpath -u 'C:\Users\Administrator\Desktop\矿\优化\library')"
+LIB="$(cygpath -u 'C:\Users\<USER>\Desktop\矿\优化\library')"
 KB="$HOME/.dsh/tgsec-kb"
 
 # 库内找卡：卡名清单 + 触发语全文检索 + 旧库兜底（中英同搜，症状词也要搜）
@@ -124,7 +124,7 @@ printf '%s\t%s\t%s\t%s\n' "$(date -u +%FT%TZ)" '<INTENT>' '<FIRST_CARD>' '<NEXT_
 ```
 
 ```powershell
-$LIB = 'C:\Users\Administrator\Desktop\矿\优化\library'
+$LIB = 'C:\Users\<USER>\Desktop\矿\优化\library'
 Get-ChildItem $LIB -Recurse -Filter SKILL.md | ForEach-Object { $_.Directory.FullName.Replace("$LIB\", '') } | Sort-Object
 Select-String -Path "$LIB\*\*\SKILL.md" -Pattern '<KEYWORD>' | Select-Object -First 20 Path, LineNumber, Line
 ```

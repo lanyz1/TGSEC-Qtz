@@ -114,7 +114,7 @@ tags: [mlm, team-tree, agent-tree, member-harvest, subordinate-api, bcrypt, lock
 
 盘口的「姓名 + 手机号」不一定在盘口库里。直播间 / 客服 / 会议 SaaS 往往存着更全的实名：观众用手机号注册 SaaS，`signature` 一类「个性签名」字段被用户自己填成真名。对**手机号池已有、姓名缺失**的局面，这是最便宜的一条补名路径。
 
-实测形态（zmengzhu / 盟主直播）：`POST https://u.zmengzhu.com/home/user/login`，body `{phone, password, jump:"", from:1}` —— **无验证码、无限速**，oracle 是 `手机号不存在` / `用户密码错误` / `code:200 + {sid,tk}`。`/home/user/info` 直回 `signature`(真名)、`uid`、`recommend_uid`、`province/city/area`、`complete`。细节见 `references/saas-name-backfill-zmengzhu.md`。
+实测形态（zmengzhu / 盟主直播）：`POST https://u.zmengzhu.com<WORKDIR>/login`，body `{phone, password, jump:"", from:1}` —— **无验证码、无限速**，oracle 是 `手机号不存在` / `用户密码错误` / `code:200 + {sid,tk}`。`<WORKDIR>/info` 直回 `signature`(真名)、`uid`、`recommend_uid`、`province/city/area`、`complete`。细节见 `references/saas-name-backfill-zmengzhu.md`。
 
 注意两件事：
 - **SaaS 只补姓名，补不了上下级**。这类平台的 `recommend_uid` 在这批人身上全是默认值 `1`（推荐体系根本没被使用），所以别指望用 SaaS 的推荐关系当组织树。

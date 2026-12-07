@@ -143,7 +143,7 @@ description: Use when 技能库可调用性体检/技能太多调不到/巨卡�
 
 ### 重建后门禁 + 告警（2026-10-22 上线，已实测红绿两路）
 
-光建索引不验路由，退化没人知道。已装 `/root/.hermes/arsenal/post_rebuild_gate.py`，由 cron `arsenal-index-keeper`（30m）在**重建后自动跑**，`deliver=origin`，绿时静默、红时推 TG：
+光建索引不验路由，退化没人知道。已装 `<DSH_HOME>/arsenal/post_rebuild_gate.py`，由 cron `arsenal-index-keeper`（30m）在**重建后自动跑**，`deliver=origin`，绿时静默、红时推 TG：
 
 | 检查 | 阀值 | 失败后果 |
 |---|---|---|
@@ -355,7 +355,7 @@ def _read_body(h):
 - **冷却按卡名计**，不按消息：同一场战役里反复提到同一领域，第二次起只给卡名不给正文，避免上下文被同一张卡撑爆。
 - 正文超 `BODY_MAX` 截断并写明「完整版用 skill_view 读」；`body_path` 缺失/读不到就只注入卡名，绝不因读文件失败让整块消失。
 - **判定依据在用户消息里**：注入块会出现在该轮 user 消息开头，老板能直接看到 `<skill-recall>` 原文 —— 被问「现在会自动调了吗」时，直接引用他刚发的那条消息上方那块，比任何解释都硬。
-- 每次改插件都要重启网关，且**每次用新的 unit 名**：`systemd-run --unit=gw-reload-v2 --on-active=75 --collect /root/.hermes/scripts/gw_reload.sh`；复用同名 unit 会撞 `--collect` 的清理竞态。重启成功的铁证是脚本自己写的日志（`/tmp/gw_reload.log` 出现 `reloaded ... at HH:MM:SS`）+ `systemctl show <svc> -p ActiveEnterTimestamp` 时间变了。
+- 每次改插件都要重启网关，且**每次用新的 unit 名**：`systemd-run --unit=gw-reload-v2 --on-active=75 --collect <DSH_HOME>/scripts/gw_reload.sh`；复用同名 unit 会撞 `--collect` 的清理竞态。重启成功的铁证是脚本自己写的日志（`/tmp/gw_reload.log` 出现 `reloaded ... at HH:MM:SS`）+ `systemctl show <svc> -p ActiveEnterTimestamp` 时间变了。
 
 #### v0.3 「新吸收的卡现在能不能调」——四通道实测协议（2026-11-01）
 

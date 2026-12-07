@@ -225,7 +225,7 @@ PROCESS TREE
 WINWORD.EXE (PID: 2184)
   └── cmd.exe (PID: 3456) "/c powershell -enc JABXAG..."
       └── powershell.exe (PID: 4012)
-          └── rundll32.exe (PID: 4568) "C:\Users\...\payload.dll,Control_RunDLL"
+          └── rundll32.exe (PID: 4568) "C:\Users\<USER>\payload.dll,Control_RunDLL"
 
 NETWORK INDICATORS
 DNS:    update.emotet-c2[.]com -> 185.220.101.42

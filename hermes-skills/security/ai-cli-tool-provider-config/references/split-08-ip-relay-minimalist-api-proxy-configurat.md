@@ -16,7 +16,7 @@ Some Chinese API proxies have NO dashboard, NO balance endpoint, NO auth endpoin
 ```python
 import sqlite3, json, time
 
-db_path = r'C:\Users\Administrator\.cc-switch\cc-switch.db'
+db_path = r'C:\Users\<USER>\.cc-switch\cc-switch.db'
 conn = sqlite3.connect(db_path)
 cursor = conn.cursor()
 

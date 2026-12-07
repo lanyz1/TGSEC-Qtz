@@ -22,7 +22,7 @@
 
 最终结构:
 ```
-/root/TGSEC-Qtzuu/
+<REPO>/
 ├── MASTER.md          # 21主题导航 + 5步路由
 ├── README.md          # 详细简介
 ├── AGENTS.md          # AI 引导(自动配置/缺工具自动装)

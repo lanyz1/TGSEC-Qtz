@@ -8,9 +8,9 @@ description: >-
  开新案或暂停后整理案卷时也应主动套用。
 ---
 
-<!-- archived from /root/.hermes/skills/security/case-triage/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/case-triage/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/case-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/case-triage/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/case-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/case-triage/…')`，不要相对 `references/legacy/` 解析。
 
 # 案卷 Triage（A/B/C）
 

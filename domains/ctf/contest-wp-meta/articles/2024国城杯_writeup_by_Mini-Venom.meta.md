@@ -96,7 +96,7 @@ print(ddd)
 # AES-ECB key=oursecret is D0g3xGC
 # 解密得到密文
 # 环境变量提示 flag2 位置
-# C:\Users\D0g3xGC\flag4.zip 解 enc_png → Python 脚本还原
+# C:\Users\<USER>\flag4.zip 解 enc_png → Python 脚本还原
 ```
 
 **Shiro 反序列化** + AES-ECB key 复用。

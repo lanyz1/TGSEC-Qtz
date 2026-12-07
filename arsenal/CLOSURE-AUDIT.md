@@ -38,7 +38,7 @@
 - 28 个直达 symlink：`jwt_attack.py`、`cms_fingerprint.py`、`xss_detector.py`、`idor_scanner.py`、`port_scanner.py`、`subdomain_enum.py` 等
 - `.claude/skills/pentest-redteam/scripts/tools/` — 29 个纯标准库脚本
 - `/usr/local/bin/{nmap,sqlmap,ffuf,whatweb,wpscan,nuclei,subfinder,naabu,katana,dalfox,nikto,gobuster,masscan}`
-- `/root/.hermes/arsenal/tool_get.py` — 缺工具现场装
+- `<DSH_HOME>/arsenal/tool_get.py` — 缺工具现场装
 
 ## 死引用统计（2026-10-21 回滚后）
 
@@ -73,13 +73,13 @@
 
 ```bash
 python3 tools/ops/absorption_audit.py --top 20
-python3 tools/ops/absorption_audit.py --write /root/.hermes/arsenal/ABSORPTION-AUDIT.md
+python3 tools/ops/absorption_audit.py --write <DSH_HOME>/arsenal/ABSORPTION-AUDIT.md
 ```
 
 ## 可调用性与大卡拆分（2026-10-21 收口）
 
 - `callability_gate.py`：**154 个脚本 / 152 ready / 2 library / 0 manual / 0 broken**。`_adapter.py` 对 `_adapter.run("x.py")` 的目标先查外部 `.claude/.../tools`，不存在则回退 `tools/ops/x.py`；gate 识别该目标，不再把薄封装误判为 manual。`_adapter.py`、`_case_gate.py` 是无 `__main__` 的共享库，标 `library`，不计入 CLI。
-- `split_oversized_cards.py`：对 **92 张 >30KB** 的 `SKILL.md` 做内容保持拆分。原文件先备份到 `/root/.hermes/skill-backups/20261021-oversized/`；每个 H2 节原文移入 `references/split-NN-*.md`，主卡保留 frontmatter、引言和 `## Section index`。结果：主卡字节 **5,140,169 → 219,325**；**92/92** 节哈希与原文一致，无缺失链接；当前 **0 张 >30KB**，最大 **29,815 bytes**（`aig-agent-redteam`）。仍留 **279 张 >15KB**，不继续拆，避免每张卡都多一层 `skill_view` 间接。
+- `split_oversized_cards.py`：对 **92 张 >30KB** 的 `SKILL.md` 做内容保持拆分。原文件先备份到 `<DSH_HOME>/skill-backups/20261021-oversized/`；每个 H2 节原文移入 `references/split-NN-*.md`，主卡保留 frontmatter、引言和 `## Section index`。结果：主卡字节 **5,140,169 → 219,325**；**92/92** 节哈希与原文一致，无缺失链接；当前 **0 张 >30KB**，最大 **29,815 bytes**（`aig-agent-redteam`）。仍留 **279 张 >15KB**，不继续拆，避免每张卡都多一层 `skill_view` 间接。
 - `arsenal_build.py` 现在把卡目录下 `references/*.md` 的正文并入 `headings` 和 `excerpt`；`skill_find.py` 的 deep scan 用 `card_text()` 读取 `body_path` + 直接 references，拆分后仍可检索被移出的内容。重建结果：**2,173 卡 / enabled 374 / disabled 1,799 / legacy 1,856**；`selftest.py` **30/30**。
 - 注意：禁用卡的 `body_path` 仍指向 `references/legacy/<name>.md`；启用卡走主卡 + `references/split-*`。
 

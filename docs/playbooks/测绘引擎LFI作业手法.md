@@ -11,13 +11,13 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/lfi-rfi-exploit/SKILL.md`
+- `<DSH_HOME>/skills/security/lfi-rfi-exploit/SKILL.md`
 
 ## 汇总内容
 
 ### lfi-rfi-exploit
 
-来源：`/root/.hermes/skills/security/lfi-rfi-exploit/SKILL.md`
+来源：`<DSH_HOME>/skills/security/lfi-rfi-exploit/SKILL.md`
 
 # Skill: LFI/RFI 路径穿越极致版
 
@@ -93,7 +93,7 @@ done
 /proc/net/tcp         # 内网端口（十六进制，见 §6.4）
 /proc/self/cmdline    # 进程命令行
 /proc/1/cgroup        # 判断是否在容器内
-/home/www/.ssh/id_rsa # SSH 私钥
+<WORKDIR>/.ssh/id_rsa # SSH 私钥
 /root/.ssh/id_rsa
 /var/www/html/.env
 /var/www/.env

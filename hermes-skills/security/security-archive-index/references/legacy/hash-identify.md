@@ -6,9 +6,9 @@ description: >-
   触发：这是什么哈希、hash identifier、口令哈希识别。不是 GPU 爆破。
 ---
 
-<!-- archived from /root/.hermes/skills/security/hash-identify/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/hash-identify/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hash-identify`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hash-identify/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hash-identify`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hash-identify/…')`，不要相对 `references/legacy/` 解析。
 
 # 哈希识别（测绘引擎）
 

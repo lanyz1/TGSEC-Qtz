@@ -31,7 +31,7 @@ has NO terminal-alias mechanism (`LaunchProfile.alias` is display-only).
 
 ```python
 import sqlite3, json, datetime
-db = sqlite3.connect(r'C:\Users\Administrator\.cc-switch\cc-switch.db')
+db = sqlite3.connect(r'C:\Users\<USER>\.cc-switch\cc-switch.db')
 rows = db.execute("SELECT name, settings_config FROM providers WHERE app_type='claude'").fetchall()
 # find each relay's env.ANTHROPIC_AUTH_TOKEN + ANTHROPIC_BASE_URL from settings_config JSON
 providers = [{"id":"relay-1","name":"Claude中转1","providerType":"proxy",

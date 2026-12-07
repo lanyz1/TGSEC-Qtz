@@ -4,9 +4,9 @@ aliases: ["把报告生成一下", "漏洞报告按等级写", "出个渗透报�
 description: 生成指定目标/项目的漏洞挖掘报告，按漏洞等级标准评级，保存到 reports/ 目录。用法：直接输入 /report，无需参数，自动从当前会话上下文生成。
 ---
 
-<!-- archived from /root/.hermes/skills/security/vuln-report/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/vuln-report/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/vuln-report`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/vuln-report/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/vuln-report`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/vuln-report/…')`，不要相对 `references/legacy/` 解析。
 
 # /report — 生成漏洞报告
 

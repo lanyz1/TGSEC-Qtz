@@ -12,7 +12,7 @@
 
 ```python
 import pathlib
-p = pathlib.Path('/root/TGSEC-Qtzuu/README.md')
+p = pathlib.Path('<REPO>/README.md')
 lines = p.read_text(encoding='utf-8').split('\n')
 
 # 1) 定位
@@ -80,7 +80,7 @@ p.write_text('\n'.join(lines), encoding='utf-8')
 ## 自检
 
 ```bash
-cd /root/TGSEC-Qtzuu
+cd <REPO>
 grep -n '2026-10-1[0-8]\|2026-0[1-9]' README.md   # 只应命中「历史批次」提示行
 wc -l README.md                                    # 应显著下降（本次 582→348）
 grep -n '^## ' README.md                           # 节序完整，§〇..§十四 不重不漏

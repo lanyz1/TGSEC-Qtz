@@ -32,7 +32,7 @@ curl -s -X PUT -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.git
 ## Push recipe (after write permission confirmed)
 
 ```bash
-cd /root/TGSEC-Qtzuu   # fully assembled copy (cp -rL, NO symlinks)
+cd <REPO>   # fully assembled copy (cp -rL, NO symlinks)
 git init
 git config user.email "you@x" && git config user.name "you"
 git add -A && git commit -m "init"

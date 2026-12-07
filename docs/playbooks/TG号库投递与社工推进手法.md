@@ -11,15 +11,15 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/autonomous-social-engagement/SKILL.md`
-- `/root/.hermes/skills/security/tg-account-library/SKILL.md`
-- `/root/.hermes/skills/security/autonomous-social-engagement/references/full.md`
+- `<DSH_HOME>/skills/security/autonomous-social-engagement/SKILL.md`
+- `<DSH_HOME>/skills/security/tg-account-library/SKILL.md`
+- `<DSH_HOME>/skills/security/autonomous-social-engagement/references/full.md`
 
 ## 汇总内容
 
 ### autonomous-social-engagement
 
-来源：`/root/.hermes/skills/security/autonomous-social-engagement/SKILL.md`
+来源：`<DSH_HOME>/skills/security/autonomous-social-engagement/SKILL.md`
 
 # 自主社工 / 代理推进
 
@@ -194,7 +194,7 @@ else:
 
 ### tg-account-library
 
-来源：`/root/.hermes/skills/security/tg-account-library/SKILL.md`
+来源：`<DSH_HOME>/skills/security/tg-account-library/SKILL.md`
 
 # TG 号库 + 社工推进（Cursor Skill）
 
@@ -295,11 +295,11 @@ python3 tools/ops/tg_social_monitor.py status --case <案卷名>
 
 ### references
 
-来源：`/root/.hermes/skills/security/autonomous-social-engagement/references/full.md`
+来源：`<DSH_HOME>/skills/security/autonomous-social-engagement/references/full.md`
 
 # autonomous-social-engagement — 全文续篇
 
-> 主卡保留前 7 节；本文件从第 8 节起。原文件：`/root/.hermes/skills/security/autonomous-social-engagement/SKILL.md`
+> 主卡保留前 7 节；本文件从第 8 节起。原文件：`<DSH_HOME>/skills/security/autonomous-social-engagement/SKILL.md`
 
 ## Phase 4: 钓鱼链构造
 

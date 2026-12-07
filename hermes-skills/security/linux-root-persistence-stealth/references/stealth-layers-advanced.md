@@ -321,7 +321,7 @@ ausearch -k selftest | grep -c 'type=SYSCALL'     # → 20
 ausearch -k selftest | grep 'type=EXECVE' | head -3
 # type=EXECVE ... argc=2 a0="head" a1="-5"
 # type=EXECVE ... argc=2 a0="auditctl" a1="-l"
-# type=EXECVE ... argc=2 a0="mktemp" a1="/root/.hermes/cache/terminal/..."
+# type=EXECVE ... argc=2 a0="mktemp" a1="<DSH_HOME>/cache/terminal/..."
 ```
 
 三条无害命令 → 20 条 SYSCALL + 完整 argv。**结论**：

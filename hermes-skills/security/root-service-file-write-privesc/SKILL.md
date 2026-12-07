@@ -21,7 +21,7 @@ find /etc -writable -type f 2>/dev/null
 ```
 
 命中特征（国内游戏/博彩/客服类机器几乎必中）：
-- `root ... java -cp /home/server/xxx.jar`（后台/游戏服）
+- `root ... java -cp <WORKDIR>/xxx.jar`（后台/游戏服）
 - `root ... php start.php`（Workerman 客服 IM）
 - 世界可写的 `lobbyGame.jar` / `start.sh` / `local.properties` / 业务静态目录
 

@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/resource-panel-unauth/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/resource-panel-unauth/SKILL.md on 2026-10-21 -->
 
 ---
 name: resource-panel-unauth
@@ -6,7 +6,7 @@ description: "Use when 未授权资源/VPS管理面板：list泄露下游root密
 version: 1.0.0
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/resource-panel-unauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/resource-panel-unauth/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/resource-panel-unauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/resource-panel-unauth/…')`，不要相对 `references/legacy/` 解析。
 
 # 未授权资源管理面板（VPS/云资源中转站）
 

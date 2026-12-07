@@ -16,9 +16,9 @@ related_skills:
   - proxy-geoip-automation
 ---
 
-<!-- archived from /root/.hermes/skills/security/stealth-browser-launch/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/stealth-browser-launch/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/stealth-browser-launch`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/stealth-browser-launch/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/stealth-browser-launch`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/stealth-browser-launch/…')`，不要相对 `references/legacy/` 解析。
 
 # Stealth Browser Launch
 
@@ -191,7 +191,7 @@ cp /path/to/windows/fonts/SegoeUI*.ttf ~/.local/share/fonts/windows/
 fc-cache -f
 
 # Then launch with:
-browser = launch(args=["--fingerprint-fonts-dir=/home/user/.local/share/fonts/windows"])
+browser = launch(args=["--fingerprint-fonts-dir=<WORKDIR>/.local/share/fonts/windows"])
 ```
 
 ## Fingerprint Flag Reference

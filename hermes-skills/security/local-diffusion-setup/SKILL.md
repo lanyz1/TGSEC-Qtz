@@ -32,7 +32,7 @@ pack: survey-skill
 
 ## Verified environment (2026-08)
 - GPU: NVIDIA RTX 5080 16GB VRAM (`nvidia-smi`), CUDA driver 13.x; AMD iGPU also present
-- uv at `C:\Users\Administrator\AppData\Local\hermes\bin\uv`; Python 3.11 (`python`); D drive ~614G free
+- uv at `C:\Users\<USER>\AppData\Local\hermes\bin\uv`; Python 3.11 (`python`); D drive ~614G free
 - comfy-cli installs to `~/.local/bin` which is NOT on PATH → `export PATH="$HOME/.local/bin:$PATH"` in every shell call after `uv tool install comfy-cli`
 - Network: HuggingFace direct BLOCKED; hf-mirror.com reachable (~4s); proxy at 127.0.0.1:10808 (http + socks5)
 

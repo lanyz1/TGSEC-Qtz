@@ -14,7 +14,7 @@ curl -sL -o node22.zip "https://nodejs.org/dist/latest-v22.x/node-vXX-win-x64.zi
 # Rust — rsproxy.cn/rustup/rustup-init.exe 404s (NoSuchKey). Use official:
 curl -sL -o rustup-init.exe "https://static.rust-lang.org/rustup/dist/x86_64-pc-windows-msvc/rustup-init.exe"
 ./rustup-init.exe -y --default-toolchain stable --profile minimal --no-modify-path
-# cargo bin lands at C:\Users\<user>\.cargo\bin (cargo.exe -> rustup.exe symlink)
+# cargo bin lands at C:\Users\<USER>\.cargo\bin (cargo.exe -> rustup.exe symlink)
 
 # Cargo mirror (China): write ~/.cargo/config.toml
 # [source.crates-io] replace-with = 'rsproxy-sparse'
@@ -45,7 +45,7 @@ bash cannot source .bat. Write a .cmd wrapper and invoke via `cmd.exe /c` (NOT `
 @echo off
 call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
 cd /d D:\project
-set PATH=C:\Users\Administrator\.cargo\bin;D:\node22;%PATH%
+set PATH=C:\Users\<USER>\.cargo\bin;D:\node22;%PATH%
 set CARGO_TARGET_DIR=D:/target
 cargo build -p core-crate 2>&1
 echo DONE_EXITCODE:%ERRORLEVEL%
@@ -56,7 +56,7 @@ From bash: `cmd.exe /c "D:\\vcbuild.cmd"`.
 
 - **`failed to create directory D:\project\..` Access denied (os error 5)**: project's `.cargo/config.toml` sets `target-dir = "../outside"` (to keep the repo clean). Relative resolution can fail. Fix: `export CARGO_TARGET_DIR="D:/abs/path"` overrides it.
 - **bash swallows `$var` inside `powershell -NoProfile -Command "..."`** — every `$p` becomes empty → "The term '=' is not recognized". Fix: write the logic to a `.ps1` with write_file, run `powershell -NoProfile -ExecutionPolicy Bypass -File script.ps1`. Same for any inline PowerShell with variables (COM, env edits, shortcuts).
-- **Persisting PATH**: read `[Environment]::GetEnvironmentVariable('Path','User')`, append `C:\Users\<user>\.cargo\bin` + `D:\node22`, write back. Verify with a second read split on ';'.
+- **Persisting PATH**: read `[Environment]::GetEnvironmentVariable('Path','User')`, append `C:\Users\<USER>\.cargo\bin` + `D:\node22`, write back. Verify with a second read split on ';'.
 - **Tauri build ending with `A public key has been found, but no private key` is HARMLESS** — it's only the auto-updater signing step; MSI/NSIS installers still build fine. Set `TAURI_SIGNING_PRIVATE_KEY` only if you need signed updates.
 - **Verify the built exe actually launches before installing**: run it, `sleep 8`, `Get-Process cc-panes | Select MainWindowTitle` must show the window title. NSIS silent install: `setup.exe /S`; locate install via start-menu .lnk (WScript.Shell COM → TargetPath).
 - First `npm install` after adding a `node_modules`-size dep tree can be 500+ packages — set `--no-audit --no-fund` and the npmmirror registry to keep it fast.

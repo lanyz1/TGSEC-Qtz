@@ -7,9 +7,9 @@ description: >-
   别名 stub 走专卡；长文在 docs/learning/shizhan-pack/。
 ---
 
-<!-- archived from /root/.hermes/skills/security/shizhan-pack-router/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/shizhan-pack-router/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/shizhan-pack-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/shizhan-pack-router/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/shizhan-pack-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/shizhan-pack-router/…')`，不要相对 `references/legacy/` 解析。
 
 # 实战技能包路由
 

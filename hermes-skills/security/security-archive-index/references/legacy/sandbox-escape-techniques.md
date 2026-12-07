@@ -5,9 +5,9 @@ description: >-
   Sandbox escape playbook. Use when breaking out of Python sandbox, Lua sandbox, seccomp filter, chroot jail, container/Docker, browser sandbox, or namespace isolation to achieve unrestricted code execution or file access.
 ---
 
-<!-- archived from /root/.hermes/skills/security/sandbox-escape-techniques/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/sandbox-escape-techniques/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/sandbox-escape-techniques`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sandbox-escape-techniques/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/sandbox-escape-techniques`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/sandbox-escape-techniques/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Sandbox Escape — Expert Attack Playbook
 

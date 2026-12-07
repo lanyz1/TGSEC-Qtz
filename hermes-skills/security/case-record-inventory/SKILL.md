@@ -28,14 +28,14 @@ version: 1.0.0
 
 1. **技能库案例档案**（最完整，通常含端点、战绩、终态）
    ```bash
-   find /root/.hermes/skills -path '*/references/*' \( -iname '*<目标>*' -o -iname '*<域名>*' \)
-   grep -rIl --exclude-dir={node_modules,.git,venv,site-packages} -e '<域名>' -e '<源站IP>' /root/.hermes/skills
+   find <DSH_HOME>/skills -path '*/references/*' \( -iname '*<目标>*' -o -iname '*<域名>*' \)
+   grep -rIl --exclude-dir={node_modules,.git,venv,site-packages} -e '<域名>' -e '<源站IP>' <DSH_HOME>/skills
    ```
-2. **技能快照**：`/root/.hermes/.curator_backups/blobs/*`（档案被改坏时的回滚源，按内容 grep 才找得到）
-3. **会话 dump**：`/root/.hermes/sessions/request_dump_*.json`（整轮请求上下文，含工具原文，比日志全）
+2. **技能快照**：`<DSH_HOME>/.curator_backups/blobs/*`（档案被改坏时的回滚源，按内容 grep 才找得到）
+3. **会话 dump**：`<DSH_HOME>/sessions/request_dump_*.json`（整轮请求上下文，含工具原文，比日志全）
 4. **日志与库**：`~/.hermes/logs/gateway.log|agent.log` + `state.db` 的 `messages` 表（`session_search` 报 `messages_fts` 缺失时的兜底直查）
-5. **别的 profile**：`/root/.hermes/profiles/<名>/skills/**/references/*.md` 与 `.../state.db` —— 共享机上某件案卷可能整个落在另一个 profile 里。只读打开，别写别人的目录。
-6. **DB 取证副本**：`/root/.hermes/db_forensics/*` —— state.db 的旧拷贝，schema 通常完好（主库表结构被滚掉时靠它）
+5. **别的 profile**：`<DSH_HOME>/profiles/<名>/skills/**/references/*.md` 与 `.../state.db` —— 共享机上某件案卷可能整个落在另一个 profile 里。只读打开，别写别人的目录。
+6. **DB 取证副本**：`<DSH_HOME>/db_forensics/*` —— state.db 的旧拷贝，schema 通常完好（主库表结构被滚掉时靠它）
 
 产物侧反查（判「赃物还在不在」）：
 
@@ -53,7 +53,7 @@ find /root /tmp -xdev -type f -newermt '<起>' ! -newermt '<止>' -size +200k -p
 
 ```bash
 for kw in '"vendor_code"' '"shop_id"' '"total":2014'; do
-  echo -n "$kw : "; grep -ac "$kw" /root/.hermes/profiles/<p>/state.db
+  echo -n "$kw : "; grep -ac "$kw" <DSH_HOME>/profiles/<p>/state.db
 done
 ```
 

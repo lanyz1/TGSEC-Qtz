@@ -4,9 +4,9 @@ aliases: ["怎么按岗位分子代理干活", "工具风险等级怎么定", "�
 description: "Use when 按岗位委派子代理或给工具定风险等级。"
 ---
 
-<!-- archived from /root/.hermes/skills/security/orchestration-layer/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/orchestration-layer/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/orchestration-layer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/orchestration-layer/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/orchestration-layer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/orchestration-layer/…')`，不要相对 `references/legacy/` 解析。
 
 # 编排层（角色 / 子代理 / 工具 三层，文件即注册）
 

@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/offensive-windows-boundaries/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/offensive-windows-boundaries/SKILL.md on 2026-10-21 -->
 
 ---
 name: offensive-windows-boundaries
 description: "Windows security boundary taxonomy and attack surface enumeration: kernel/user boundary, sandbox boundaries (LPAC, AppContainer), COM/RPC boundaries, hypervisor boundary, trust level transitions. Use when planning privilege escalation paths, sandbox escapes, or understanding Windows security architecture."
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/offensive-windows-boundaries`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-windows-boundaries/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-windows-boundaries`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-windows-boundaries/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Week 7: Defeating Windows Security Boundaries
 

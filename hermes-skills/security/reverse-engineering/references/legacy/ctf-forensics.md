@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/ctf-forensics/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/ctf-forensics/SKILL.md on 2026-10-21 -->
 
 ---
 name: ctf-forensics
@@ -8,7 +8,7 @@ metadata:
   category: "ctf"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ctf-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ctf-forensics/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ctf-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ctf-forensics/…')`，不要相对 `references/legacy/` 解析。
 
 # CTF 数字取证
 

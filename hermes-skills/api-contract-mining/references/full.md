@@ -1,6 +1,6 @@
 # api-contract-mining — 全文续篇
 
-> 主卡保留前 2 节；本文件从第 3 节起。原文件：`/root/.hermes/skills/api-contract-mining/SKILL.md`
+> 主卡保留前 2 节；本文件从第 3 节起。原文件：`<DSH_HOME>/skills/api-contract-mining/SKILL.md`
 
 ## 步骤
 

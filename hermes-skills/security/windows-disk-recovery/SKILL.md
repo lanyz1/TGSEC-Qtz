@@ -67,7 +67,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "<skill_dir>/scripts/sca
 
 It scans C:\ top level + user profile + AppData Local/Roaming + Documents + Downloads + Program Files (+x86) + ProgramData, listing dirs > 200MB (~6 min). Read results with `read_file ~/Desktop/c_drive_scan.txt`.
 
-Pitfall when reading the report: `C:\Users\<user>\Application Data` (junction → AppData\Roaming) and `C:\Users\<user>\My Documents` (junction → Documents) appear as separate top-level entries with the SAME data — dedupe them, don't double-count.
+Pitfall when reading the report: `C:\Users\<USER>\Application Data` (junction → AppData\Roaming) and `C:\Users\<USER>\My Documents` (junction → Documents) appear as separate top-level entries with the SAME data — dedupe them, don't double-count.
 
 ### Step 3 — Download folder analysis
 
@@ -117,13 +117,13 @@ For apps that hardcode their data path, move the folder to D: (robocopy for big 
 
 ```bash
 # Move folder to D: (exit 0-7 = success; 1 = files copied)
-robocopy 'C:\Users\Administrator\AppData\Local\hermes' 'D:\hermes-data' /E /MOVE /MT:16 /R:1 /W:1 /NFL /NDL /NP
+robocopy 'C:\Users\<USER>\AppData\Local\hermes' 'D:\hermes-data' /E /MOVE /MT:16 /R:1 /W:1 /NFL /NDL /NP
 
 # Create junction — works from git-bash, no path mangling
-powershell.exe -NoProfile -Command "New-Item -ItemType Junction -Path 'C:\Users\Administrator\AppData\Local\hermes' -Target 'D:\hermes-data'"
+powershell.exe -NoProfile -Command "New-Item -ItemType Junction -Path 'C:\Users\<USER>\AppData\Local\hermes' -Target 'D:\hermes-data'"
 
 # Verify
-powershell.exe -NoProfile -Command "(Get-Item 'C:\Users\Administrator\AppData\Local\hermes').LinkType; (Get-Item 'C:\Users\Administrator\AppData\Local\hermes').Target"
+powershell.exe -NoProfile -Command "(Get-Item 'C:\Users\<USER>\AppData\Local\hermes').LinkType; (Get-Item 'C:\Users\<USER>\AppData\Local\hermes').Target"
 # → prints: Junction / D:\hermes-data
 ```
 
@@ -148,7 +148,7 @@ Everything lives in `%LOCALAPPDATA%\Docker\wsl\` — `disk\docker_data.vhdx` (im
 1. **Inspect**: start Docker Desktop, `docker system df` → reclaimable per type (Images/Containers/Volumes/Build Cache). `docker images` EXTRA column `U` = image not used by any container. Build cache (`docker builder prune -f`) is always safe; `docker image prune -a` deletes ALL unused images — check for the user's sandbox images first (kali-linux, strix-sandbox, vxcontrol stacks) and get permission before nuking.
 2. **Compact vhdx (lossless — only reclaims slack, NOT real data)**: `wsl --shutdown`, then diskpart:
    ```
-   select vdisk file="C:\Users\Administrator\AppData\Local\Docker\wsl\disk\docker_data.vhdx"
+   select vdisk file="C:\Users\<USER>\AppData\Local\Docker\wsl\disk\docker_data.vhdx"
    attach vdisk readonly
    compact vdisk
    detach vdisk
@@ -186,7 +186,7 @@ Reboot required — Windows then deletes C:\pagefile.sys and creates D:\pagefile
 - **WeChat must be closed** when moving files. Set new path first, then delete old data.
 - **NVIDIA/AMD shader cache** in `AppData\\Local\\NVIDIA` or `AMD` — safe to delete, regenerates on next game launch.
 - **`C:\\Windows\\WinSxS`** — do NOT touch manually. Use `DISM /Online /Cleanup-Image /StartComponentCleanup`.
-- **Verify junctions** with `dir /al C:\Users\Administrator\AppData\Local\` — look for `<JUNCTION>` tag (or PowerShell `(Get-Item <path>).LinkType` → `Junction`).
+- **Verify junctions** with `dir /al C:\Users\<USER>\AppData\Local\` — look for `<JUNCTION>` tag (or PowerShell `(Get-Item <path>).LinkType` → `Junction`).
 - **Junction points survive reboots** but do NOT survive drive letter changes.
 - **robocopy exit codes**: 0-7 = success (1 = files copied; 3 = files copied + extras in dest). Treat 8+ as failure. /MOVE deletes source; rerunning resumes cleanly, so a chained script is safe.
 - **Cross-drive `mv` in git-bash is a copy+delete** — for 20-50GB dirs use `robocopy /MOVE /MT:16` in background with notify_on_complete instead of `mv` (which gives no progress and blocks the turn).

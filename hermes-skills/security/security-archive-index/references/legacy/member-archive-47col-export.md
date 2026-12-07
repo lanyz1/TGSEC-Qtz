@@ -5,9 +5,9 @@ description: Use when 白标会员库导出后台 47 列玩家档案。
 triggers: 47列, 会员档案, 玩家列表导出, 会员表模板, MobileList, 脱库整理, 按表格格式整理
 ---
 
-<!-- archived from /root/.hermes/skills/security/member-archive-47col-export/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/member-archive-47col-export/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/member-archive-47col-export`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/member-archive-47col-export/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/member-archive-47col-export`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/member-archive-47col-export/…')`，不要相对 `references/legacy/` 解析。
 
 # 白标后台会员档案 47 列导出（UG/777club 系 console 口径）
 

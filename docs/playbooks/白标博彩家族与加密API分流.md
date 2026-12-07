@@ -11,14 +11,14 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/gambling-family-router/SKILL.md`
-- `/root/.hermes/skills/security/whitelabel-gambling-pentest/SKILL.md`
+- `<DSH_HOME>/skills/security/gambling-family-router/SKILL.md`
+- `<DSH_HOME>/skills/security/whitelabel-gambling-pentest/SKILL.md`
 
 ## 汇总内容
 
 ### gambling-family-router
 
-来源：`/root/.hermes/skills/security/gambling-family-router/SKILL.md`
+来源：`<DSH_HOME>/skills/security/gambling-family-router/SKILL.md`
 
 # 白标盘口家族路由（Cursor Skill · score≥5 实战级）
 
@@ -181,7 +181,7 @@ curl -sk "https://TARGET/" \
 
 ### whitelabel-gambling-pentest
 
-来源：`/root/.hermes/skills/security/whitelabel-gambling-pentest/SKILL.md`
+来源：`<DSH_HOME>/skills/security/whitelabel-gambling-pentest/SKILL.md`
 
 # 白标博彩平台渗透（多家族通用）
 

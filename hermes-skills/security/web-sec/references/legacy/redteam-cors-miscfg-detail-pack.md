@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/redteam-cors-miscfg-detail-pack/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/redteam-cors-miscfg-detail-pack/SKILL.md on 2026-10-21 -->
 
 ---
 name: redteam-cors-miscfg-detail-pack
 description: Domain routing and boundary guidance for authorized CORS misconfiguration testing, including reflected origins, null origins, subdomain…
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/redteam-cors-miscfg-detail-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-cors-miscfg-detail-pack/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/redteam-cors-miscfg-detail-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/redteam-cors-miscfg-detail-pack/…')`，不要相对 `references/legacy/` 解析。
 
 # CORS 配置错误测试
 

@@ -13,9 +13,9 @@ metadata:
 
 ---
 
-<!-- archived from /root/.hermes/skills/mlops/evaluating-llms-harness/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/mlops/evaluating-llms-harness/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/mlops/evaluating-llms-harness`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/mlops/evaluating-llms-harness/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/mlops/evaluating-llms-harness`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/mlops/evaluating-llms-harness/…')`，不要相对 `references/legacy/` 解析。
 
 # lm-evaluation-harness - LLM Benchmarking
 

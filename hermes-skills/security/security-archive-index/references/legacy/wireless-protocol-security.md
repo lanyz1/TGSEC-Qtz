@@ -4,9 +4,9 @@ aliases: ["蓝牙锁能不能开", "zigbee网关怎么打", "ble设备怎么读�
 description: 📶 BLE/Zigbee/Z-Wave无线安全测试 (Wireless Protocol Security Testing)
 ---
 
-<!-- archived from /root/.hermes/skills/security/wireless-protocol-security/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/wireless-protocol-security/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/wireless-protocol-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/wireless-protocol-security/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/wireless-protocol-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/wireless-protocol-security/…')`，不要相对 `references/legacy/` 解析。
 
 # 📶 BLE/Zigbee/Z-Wave无线安全测试 (Wireless Protocol Security Testing)
 # 📶 BLE/Zigbee/Z-Wave无线安全测试 (Wireless Protocol Security Testing)

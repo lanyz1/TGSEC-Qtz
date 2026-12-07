@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/windows-persistence/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/windows-persistence/SKILL.md on 2026-10-21 -->
 
 ---
 name: windows-persistence
@@ -12,7 +12,7 @@ metadata:
   source_ref: "域渗透一条龙手册 §10/§12/§13"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/windows-persistence`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-persistence/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/windows-persistence`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/windows-persistence/…')`，不要相对 `references/legacy/` 解析。
 
 # Windows 权限维持全集（windows-persistence）
 

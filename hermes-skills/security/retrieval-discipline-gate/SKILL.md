@@ -15,7 +15,7 @@ tags: [discipline, retrieval, attribution, pentest]
 每次命中下列时刻，**先跑检索再动手**：
 
 ```bash
-python3 /root/.hermes/arsenal/skill_find.py "<目标栈/症状>" --phase <阶段> --top 8
+python3 <DSH_HOME>/arsenal/skill_find.py "<目标栈/症状>" --phase <阶段> --top 8
 ```
 
 | 时刻 | 阶段 |

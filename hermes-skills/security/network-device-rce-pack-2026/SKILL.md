@@ -27,13 +27,13 @@ tags: [network-device-rce-pack, cve, poc, 2026, cve-2026-3055, cve-2026-29781, c
 ### CVE-2026-3055 — 🔍  Scanner   NetScaler Memory Overread Detection Tool
 
 - CVSS: **9.3** ｜ 类型: `RCE` ｜ 落仓桶: `netscaler`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/netscaler/CVE-2026-3055`
+- PoC 目录: `<REPO>/domains/0day-exploits/netscaler/CVE-2026-3055`
 - 机制: [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/) [![CVSS](https://img.shields.io/badge/CVSS-9.3%20CRITICAL-red)](https://nvd.nist.gov/vuln/detail/CVE-2026-3055)
 
 ### CVE-2026-29781 — github enterprise
 
 - CVSS: **?** ｜ 类型: `RCE` ｜ 落仓桶: `github-enterprise`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/github-enterprise/CVE-2026-29781`
+- PoC 目录: `<REPO>/domains/0day-exploits/github-enterprise/CVE-2026-29781`
 - 机制: <p align="center"> <img src="https://github.com/user-attachments/assets/3571e711-9f66-42b4-9f2d-5793db3b31ac" alt="Sliver C2 Kill-Switch" width="200"> </p>
 
 ```
@@ -45,7 +45,7 @@ You can verify this by checking the server status:
 ### CVE-2026-3227 — TP Link Router OS Command Injection
 
 - CVSS: **?** ｜ 类型: `RCE` ｜ 落仓桶: `tp-link`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/tp-link/CVE-2026-3227`
+- PoC 目录: `<REPO>/domains/0day-exploits/tp-link/CVE-2026-3227`
 - 机制: ![CVE](https://img.shields.io/badge/CVE-2026--3227-red) ![Status](https://img.shields.io/badge/Status-Patched-success) ![Hardware](https://img.shields.io/badge/Target-TP--Link_Routers-blue) ![Language](https://img.shields.io/badge/Language-Python_|_C-yellow)
 
 ```
@@ -60,7 +60,7 @@ The execution flow:
 ### CVE-2026-32941 — linux kernel
 
 - CVSS: **?** ｜ 类型: `RCE` ｜ 落仓桶: `linux-kernel`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/linux-kernel/CVE-2026-32941`
+- PoC 目录: `<REPO>/domains/0day-exploits/linux-kernel/CVE-2026-32941`
 - 机制: <p align="center"> <img src="https://github.com/user-attachments/assets/3571e711-9f66-42b4-9f2d-5793db3b31ac" alt="Sliver C2 Kill-Switch" width="200"> </p>
 
 ```
@@ -78,7 +78,7 @@ References: [Feedly](https://feedly.
 ### CVE-2026-39808 — (未抽出标题)
 
 - CVSS: **?** ｜ 类型: `RCE` ｜ 落仓桶: `fortinet`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/fortinet/CVE-2026-39808`
+- PoC 目录: `<REPO>/domains/0day-exploits/fortinet/CVE-2026-39808`
 - 机制: On November 2025, a critical vulnerability was discovered on Fortinet's FortiSandbox which allowed an unauthenticated attacker to execute commands in the underlying OS as root. The vulnerability was patched and finally made public on April 2026.
 
 ```
@@ -88,7 +88,7 @@ curl -s -k --get "http://$HOST/fortisandbox/job-detail/tracer-behavior" --data-u
 ### CVE-2026-8451 — Citrix NetScaler 内存过读（信息泄露）
 
 - CVSS: **?** ｜ 类型: `RCE` ｜ 落仓桶: `citrix-netscaler`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/citrix-netscaler/CVE-2026-8451`
+- PoC 目录: `<REPO>/domains/0day-exploits/citrix-netscaler/CVE-2026-8451`
 - 机制: - **英文名:** Citrix NetScaler memory overread - **产品:** Citrix NetScaler - **CWE:** CWE-125 越界读 - **CVSS:** 未标注（watchtowr / Aliz） - **受影响:** 见 Citrix CTX696604 - **修复版本:** 见 CTX696604 - **攻击向量:** 未授权请求 → 内核/进程内存过读 - **影响:** 信息泄露（可用于绕过 ASLR / 泄露指针，为 8452 RCE 铺路） - **前置条件:** 无（未授权）
 
 ```
@@ -98,7 +98,7 @@ python3 watchTowr-vs-Netscaler-CVE-2026-8451.py https://192.168.80.125
 ### CVE-2026-8452 — Citrix NetScaler 未授权堆溢出 → RCE（PreAuth RCE）
 
 - CVSS: **?** ｜ 类型: `RCE` ｜ 落仓桶: `citrix-netscaler`
-- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/citrix-netscaler/CVE-2026-8452`
+- PoC 目录: `<REPO>/domains/0day-exploits/citrix-netscaler/CVE-2026-8452`
 - 机制: - **英文名:** Citrix NetScaler PreAuth heap overflow to RCE - **产品:** Citrix NetScaler ADC/Gateway - **CWE:** CWE-787 堆越界写 → RCE - **CVSS:** 未标注（watchtowr / Sina Kheirkhah） - **受影响:** NetScaler ADC/Gateway 14.1 < 14.1-72.61 · 13.1 < 13.1-63.18 - **修复版本:** 14.1-72.61+ / 13.1-63.18+ - **攻击向量:** 未授权请求触发 SAML 处理路径堆溢出 - **影响:** RCE（未授权，
 
 ```

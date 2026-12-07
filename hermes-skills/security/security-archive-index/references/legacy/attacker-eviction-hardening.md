@@ -4,9 +4,9 @@ aliases: ["把对面踢出去", "清完后门再加固", "查一下有没有被�
 description: "Use when 踢攻击者后门+加固被攻陷目标防再入。检测入侵痕迹/堵入口/清后门/SSH加固。"
 ---
 
-<!-- archived from /root/.hermes/skills/security/attacker-eviction-hardening/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/attacker-eviction-hardening/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/attacker-eviction-hardening`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/attacker-eviction-hardening/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/attacker-eviction-hardening`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/attacker-eviction-hardening/…')`，不要相对 `references/legacy/` 解析。
 
 # 踢攻击者 + 加固目标防再入（Attacker Eviction & Hardening）
 

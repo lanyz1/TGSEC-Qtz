@@ -14,20 +14,20 @@ description: Use when 技能库不自动调用、注入错卡或插件漂移。
 
 ```bash
 # 1) 这台有没有 Hermes
-ls -d /root/.hermes /home/*/.hermes 2>/dev/null
+ls -d <DSH_HOME> /home/*/.hermes 2>/dev/null
 ps -eo pid,lstart,args | grep -E 'hermes_cli.main|gateway run' | grep -v grep
 
 # 2) 插件在不在、多大
-ls -l /root/.hermes/plugins/*/__init__.py
-md5sum /root/.hermes/plugins/auto-skill-recall/__init__.py \
-       /root/.hermes/plugins/arsenal-enforce/__init__.py
+ls -l <DSH_HOME>/plugins/*/__init__.py
+md5sum <DSH_HOME>/plugins/auto-skill-recall/__init__.py \
+       <DSH_HOME>/plugins/arsenal-enforce/__init__.py
 
 # 3) hook 真返回什么（不是 doctor）
-/usr/bin/python3 /root/.hermes/skills/<cat>/hermes-recall-plugin-ops/scripts/hook_matrix.py
+/usr/bin/python3 <DSH_HOME>/skills/<cat>/hermes-recall-plugin-ops/scripts/hook_matrix.py
 
 # 4) 进程是不是旧代码
 ps -o pid,lstart,args -p <gateway_pid>
-stat -c '%y %s %n' /root/.hermes/plugins/auto-skill-recall/__init__.py
+stat -c '%y %s %n' <DSH_HOME>/plugins/auto-skill-recall/__init__.py
 ```
 
 **`hermes plugins doctor <name>` 的 `1 hook(s)` 只证明注册成功，不证明注入内容。** 必须 importlib 直调 `on_pre_llm_call` 取 `out['context']`。
@@ -80,26 +80,26 @@ stat -c '%y %s %n' /root/.hermes/plugins/auto-skill-recall/__init__.py
 
 ```bash
 TS=$(date +%Y%m%d-%H%M%S)
-cd /root/.hermes/plugins
+cd <DSH_HOME>/plugins
 for p in auto-skill-recall arsenal-enforce; do
   [ -d "$p" ] && cp -a "$p" "$p.bak-$TS"
 done
-tar czf /tmp/auto_plugins_patch.tgz -C /root/.hermes/plugins auto-skill-recall arsenal-enforce
+tar czf /tmp/auto_plugins_patch.tgz -C <DSH_HOME>/plugins auto-skill-recall arsenal-enforce
 
 # 解包后必须 import
 /usr/bin/python3 - <<'PY'
 import importlib.util
 for name in ('auto-skill-recall','arsenal-enforce'):
-    p='/root/.hermes/plugins/%s/__init__.py' % name
+    p='<DSH_HOME>/plugins/%s/__init__.py' % name
     s=importlib.util.spec_from_file_location('m_'+name.replace('-','_'),p)
     m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
     print(name,'OK',len(open(p,'rb').read()))
 PY
 ```
 
-落地验收看两个数：`auto-skill-recall OK 16133` / `arsenal-enforce OK 17480`。备份目录留在各机 `/root/.hermes/plugins/*.bak-<TS>`。
+落地验收看两个数：`auto-skill-recall OK 16133` / `arsenal-enforce OK 17480`。备份目录留在各机 `<DSH_HOME>/plugins/*.bak-<TS>`。
 
-把 tar 推到远端时，先 `scp` 到 `/tmp`，再远端 `tar xzf ... -C /root/.hermes/plugins`；不要用 `ssh 'cat > file'` 抢 stdin 覆盖已传好的包。
+把 tar 推到远端时，先 `scp` 到 `/tmp`，再远端 `tar xzf ... -C <DSH_HOME>/plugins`；不要用 `ssh 'cat > file'` 抢 stdin 覆盖已传好的包。
 
 ## 五、生效：无热重载，先看 active_agents
 
@@ -123,7 +123,7 @@ Hermes 插件只在进程启动时扫描加载，没有 `importlib.reload` / mti
 | `.149` | `[BOT-ID]` | worker，经 `.31` 两跳 |
 | `.23` | — | 无 Hermes，只有矿工 |
 
-`config.yaml` 里通常没有 token，token 在 `/root/.hermes/.env`；比对时只打印 `bot_id` + `sha256[:16]`，不打印原值。
+`config.yaml` 里通常没有 token，token 在 `<DSH_HOME>/.env`；比对时只打印 `bot_id` + `sha256[:16]`，不打印原值。
 
 `.149` 两跳：`sshpass -e ssh -J root@.31 root@.149` 实测 rc=5（同一口令喂 jump 和 target 不稳）。可用形态是先 ssh 到 `.31`，再由 `.31` 内层 `sshpass -p "$FLEET_PASS" ssh root@.149`，脚本 base64 化后 `base64 -d | bash`。
 

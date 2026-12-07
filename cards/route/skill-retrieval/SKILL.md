@@ -47,7 +47,7 @@ version: 1.0.0
 ## 三、命令（四层检索 + 载入 + 前置条件核对）
 
 ```bash
-# 0) 统一入口；Git Bash 与 Linux 都跑这套（Windows 侧路径等价于 C:\Users\<你>\.dsh\tgsec-kb）
+# 0) 统一入口；Git Bash 与 Linux 都跑这套（Windows 侧路径等价于 C:\Users\<USER>\.dsh\tgsec-kb）
 KB=~/.dsh/tgsec-kb
 KW='<目标栈/产品/症状，例：若依 druid 未授权>'
 test -f "$KB/INDEX.md" && echo IDX_OK || echo IDX_MISS

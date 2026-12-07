@@ -6,9 +6,9 @@ version: 0.1.0
 tags: [slack, clickup, resend, openai, tokens, pivot, docs-mining]
 ---
 
-<!-- archived from /root/.hermes/skills/security/saas-token-pivot/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/saas-token-pivot/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/saas-token-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/saas-token-pivot/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/saas-token-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/saas-token-pivot/…')`，不要相对 `references/legacy/` 解析。
 
 # SaaS 令牌落地后：验证 → 挖掘 → 横向
 

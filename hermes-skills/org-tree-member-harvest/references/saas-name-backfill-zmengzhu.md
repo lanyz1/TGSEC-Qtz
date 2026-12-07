@@ -5,7 +5,7 @@
 ## 1. 入口与 oracle
 
 ```
-POST https://u.zmengzhu.com/home/user/login
+POST https://u.zmengzhu.com<WORKDIR>/login
 Content-Type: application/x-www-form-urlencoded
 body: phone=1xxxxxxxxxx&password=xxx&jump=&from=1
 ```
@@ -19,12 +19,12 @@ body: phone=1xxxxxxxxxx&password=xxx&jump=&from=1
 | `{"code":401,"msg":"用户密码错误"}` | 有账号、密码不对 |
 | `{"code":200,"msg":"ok","data":{"sid":"...","tk":"..."}}` | 登录成功 |
 
-- 登录成功同时下发 Cookie：`MZSID=<sid>`、`login_auth=1`。后续 `/home/user/*` 用 Cookie 或 body 里塞 token 都行。
+- 登录成功同时下发 Cookie：`MZSID=<sid>`、`login_auth=1`。后续 `<WORKDIR>/*` 用 Cookie 或 body 里塞 token 都行。
 
 ## 2. 档案字段
 
 ```
-GET https://u.zmengzhu.com/home/user/info
+GET https://u.zmengzhu.com<WORKDIR>/info
 ```
 
 ```json

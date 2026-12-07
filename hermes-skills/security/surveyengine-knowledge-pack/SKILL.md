@@ -91,6 +91,6 @@ author: curator
 - **git / mtime 都不能当变更源**:引擎 git 自 2026-09-06 起有 2383 个未提交改动,近千张卡的 mtime 被批量一致化成 09-17。只有内容 sha1 可信;脚本用 size+mtime 只做预筛(常规轮 0.5 秒)
 - **方向是双向的**:引擎侧有「Hermes 技能库哨兵」(`docs/learning/skill-store/hermes/`),已收编本地 384 张卡(`owned.json` 里 source=`hermes/*`),`sentinel_report.md` 还在追踪每次 `skill_manage` 动作(带会话 ID)。⇒ `.cursor/skills/` 里冒出的「新卡」可能是**自己的技能被收编后回流**,别当新知识吸收(队列已按同名剔除,改名的回流需人工看一眼)
 - **同名卡不等于重复**:本地很多是「薄正文 + references」目录卡(`web-pentest` 正文仅 333B),引擎版可能是厚正文带 agents 编排(12850B + 38 附件)。字节差/附件差就是信号,判定看语义不看名字
-- **计划任务的依赖与排查**:任务用 hermes venv 的 `pythonw.exe` 跑(路径 `C:\Users\Administrator\AppData\Local\hermes\hermes-agent\venv\Scripts\pythonw.exe`),且**只在用户登录时运行**。若 hermes 重装导致路径变化或任务停摆,重建:
+- **计划任务的依赖与排查**:任务用 hermes venv 的 `pythonw.exe` 跑(路径 `C:\Users\<USER>\AppData\Local\hermes\hermes-agent\venv\Scripts\pythonw.exe`),且**只在用户登录时运行**。若 hermes 重装导致路径变化或任务停摆,重建:
   `MSYS_NO_PATHCONV=1 schtasks /create /tn "SurveyEngineSync" /tr '"<pythonw路径>" "D:\博彩通杀\技能库\测绘引擎知识包\_SYNC\sync_engine.py"' /sc minute /mo 30 /f`
   死活看 `_SYNC\logs\sync-YYYYMM.log`(pythonw 无控制台,一切靠脚本自身日志)。

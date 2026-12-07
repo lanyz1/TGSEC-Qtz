@@ -8,7 +8,7 @@
 | `.31` | 0.21.0，PID `69996`，systemd system 级 | `[BOT-ID]` | worker，active_agents=1 |
 | `.60` | 0.21.2，PID `1058734` | `[BOT-ID]` | worker，active_agents=1，清理回合中 |
 | `.149`（`.149`） | 0.21.2，PID `3991339`，内联 `python -I -c ... gateway run` | `[BOT-ID]` | worker，active_agents=0，经 `.31` 两跳 |
-| `.23`（`.23`） | 无 `/root/.hermes`、无 gateway | — | 只有 `haidelbert` + PRL 矿工，没有技能库 |
+| `.23`（`.23`） | 无 `<DSH_HOME>`、无 gateway | — | 只有 `haidelbert` + PRL 矿工，没有技能库 |
 
 四台四个独立 bot；在哪个 bot 的聊天里说话，只有那台的插件在跑。不要把 `.60` 的清理回话当成 `.166` 的。
 
@@ -53,24 +53,24 @@ arsenal-enforce    17480 bytes
 
 ```bash
 # 备份
-cp -a /root/.hermes/plugins/auto-skill-recall /root/.hermes/plugins/auto-skill-recall.bak-$(date +%Y%m%d-%H%M%S)
-cp -a /root/.hermes/plugins/arsenal-enforce  /root/.hermes/plugins/arsenal-enforce.bak-$(date +%Y%m%d-%H%M%S)
+cp -a <DSH_HOME>/plugins/auto-skill-recall <DSH_HOME>/plugins/auto-skill-recall.bak-$(date +%Y%m%d-%H%M%S)
+cp -a <DSH_HOME>/plugins/arsenal-enforce  <DSH_HOME>/plugins/arsenal-enforce.bak-$(date +%Y%m%d-%H%M%S)
 
 # 只打包两个插件目录，不带 __pycache__/备份
-tar czf /tmp/auto_plugins_patch.tgz -C /root/.hermes/plugins auto-skill-recall arsenal-enforce
+tar czf /tmp/auto_plugins_patch.tgz -C <DSH_HOME>/plugins auto-skill-recall arsenal-enforce
 
 # 解包后必须 import 自检
 /usr/bin/python3 - <<'PY'
 import importlib.util
 for name in ('auto-skill-recall','arsenal-enforce'):
-    p='/root/.hermes/plugins/%s/__init__.py' % name
+    p='<DSH_HOME>/plugins/%s/__init__.py' % name
     s=importlib.util.spec_from_file_location('m_'+name.replace('-','_'),p)
     m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
     print(name,'OK',len(open(p,'rb').read()))
 PY
 ```
 
-三台落地结果：`auto-skill-recall OK 16133` / `arsenal-enforce OK 17480`，备份目录均在 `/root/.hermes/plugins/*.bak-20261126-*`。
+三台落地结果：`auto-skill-recall OK 16133` / `arsenal-enforce OK 17480`，备份目录均在 `<DSH_HOME>/plugins/*.bak-20261126-*`。
 
 ## 重启状态
 
@@ -96,4 +96,4 @@ sshpass -p "$FLEET_PASS" ssh root@.31 \
 
 - 审计脚本：`scripts/hook_matrix.py`
 - 现场采集：`/root/ir/out/{31auto.txt,149auto.txt,31hook2.txt,149hook2.txt,60hook2.txt,31ident.txt,149ident.txt}`
-- 插件源：`/root/.hermes/plugins/{auto-skill-recall,arsenal-enforce}/__init__.py`
+- 插件源：`<DSH_HOME>/plugins/{auto-skill-recall,arsenal-enforce}/__init__.py`

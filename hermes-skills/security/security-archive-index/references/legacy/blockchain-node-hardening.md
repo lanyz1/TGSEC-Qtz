@@ -4,9 +4,9 @@ aliases: ["节点服务器怎么加固", "链上节点rpc裸奔了", "钱包节�
 description: 🛡️ 区块链节点安全加固 (Blockchain Node Hardening)
 ---
 
-<!-- archived from /root/.hermes/skills/security/blockchain-node-hardening/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/blockchain-node-hardening/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/blockchain-node-hardening`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/blockchain-node-hardening/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/blockchain-node-hardening`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/blockchain-node-hardening/…')`，不要相对 `references/legacy/` 解析。
 
 # 🛡️ 区块链节点安全加固 (Blockchain Node Hardening)
 # 🛡️ 区块链节点安全加固 (Blockchain Node Hardening)

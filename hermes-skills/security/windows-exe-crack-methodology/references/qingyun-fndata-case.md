@@ -7,7 +7,7 @@ Windows EXE `轻云3.8-TXMyW.exe` (PyInstaller onefile + Nuitka, ~122MB), fndata
 - 验证服务器: `101.35.246.71:18888` (Go HTTP, 腾讯云), 备用域名 `pubg.795999.xyz:18888`
 - 协议: RSA-1024 加密 AES-192 key (`a` 字段) + AES-CBC 加密 JSON (`b` 字段), MD5 签名
 - 版本: AppId 10013 (测试) / 10015 (代理版, 实际使用) / 10016 (普通版)
-- 前端: NiceGUI + socket.io, WebView2 渲染, token 文件 `C:\Users\Administrator\.jla_app\.webview2_token`
+- 前端: NiceGUI + socket.io, WebView2 渲染, token 文件 `C:\Users\<USER>\.jla_app\.webview2_token`
 - 登录态: `C:\JLA\login_prefs.json` = `{remember_me, username, password}` 明文自动填表
 
 ## 关键发现链

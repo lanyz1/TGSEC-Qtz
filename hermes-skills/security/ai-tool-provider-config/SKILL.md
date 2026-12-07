@@ -52,7 +52,7 @@ UPDATE providers SET is_current = 1 WHERE id = '<provider_id>';
 ### 新增 Provider（Python）
 ```python
 import sqlite3, json, time
-conn = sqlite3.connect(r'C:\Users\Administrator\.cc-switch\cc-switch.db')
+conn = sqlite3.connect(r'C:\Users\<USER>\.cc-switch\cc-switch.db')
 cursor = conn.cursor()
 provider_id = f"provider-{int(time.time()*1000)}"
 settings = {"auth": {"OPENAI_API_KEY": "sk-..."}, "config": "model = \"gpt-5.5\"\n[model_providers.custom]\nname = \"Provider\"\nbase_url = \"https://api.example.com/v1\"\nwire_api = \"responses\"\nrequires_openai_auth = true\n"}

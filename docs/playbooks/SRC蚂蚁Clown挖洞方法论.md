@@ -11,13 +11,13 @@ note: 由现役技能卡自动汇总；保留原卡语义，未改写攻防步�
 
 ## 来源卡
 
-- `/root/.hermes/skills/security/sensitive-dir-dump/references/clown-src-info-leak-test.md`
+- `<DSH_HOME>/skills/security/sensitive-dir-dump/references/clown-src-info-leak-test.md`
 
 ## 汇总内容
 
 ### references
 
-来源：`/root/.hermes/skills/security/sensitive-dir-dump/references/clown-src-info-leak-test.md`
+来源：`<DSH_HOME>/skills/security/sensitive-dir-dump/references/clown-src-info-leak-test.md`
 
 > 写不写只认 `docs/playbooks/SRC蚂蚁Clown挖洞方法论.md` §九。本篇测：版本/框架/health/无账密壳/指纹 → 继续挖完整账密、密钥、跨主体业务数据。抄到账密/云密钥/token：须假值对照，认钥枪带出身份或列表，再打不影响线上的只读例才交；手机号加解密钥不写。
 > 结构：本篇较短，可整篇开。中间件端口见了再打（§五），不是每站先扫端口。

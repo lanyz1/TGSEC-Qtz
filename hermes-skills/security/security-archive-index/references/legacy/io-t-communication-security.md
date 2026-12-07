@@ -4,9 +4,9 @@ aliases: ["物联网协议怎么抓包", "mqtt没密码能连吗", "摄像头通
 description: 🌐 物联网通信协议安全 (IoT Communication Security)
 ---
 
-<!-- archived from /root/.hermes/skills/security/io-t-communication-security/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/io-t-communication-security/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/io-t-communication-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/io-t-communication-security/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/io-t-communication-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/io-t-communication-security/…')`，不要相对 `references/legacy/` 解析。
 
 # 🌐 物联网通信协议安全 (IoT Communication Security)
 # 🌐 物联网通信协议安全 (IoT Communication Security)

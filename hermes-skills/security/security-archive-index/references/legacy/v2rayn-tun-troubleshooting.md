@@ -8,9 +8,9 @@ tier: ops
 pack: survey-skill
 ---
 
-<!-- archived from /root/.hermes/skills/security/v2rayn-tun-troubleshooting/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/v2rayn-tun-troubleshooting/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/v2rayn-tun-troubleshooting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/v2rayn-tun-troubleshooting/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/v2rayn-tun-troubleshooting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/v2rayn-tun-troubleshooting/…')`，不要相对 `references/legacy/` 解析。
 
 # v2rayn-tun-troubleshooting（测绘引擎）
 
@@ -73,7 +73,7 @@ powershell -c "Get-CimInstance Win32_Process -Filter \"Name='sing-box.exe'\" | S
 netstat -ano | grep ESTABLISHED | grep 127.0.0.1:10808
 
 # 上传速度对比(直连 vs 代理)—— 注意 git-bash 里 dd 生成文件不可靠,用 powershell fsutil
-powershell -c "fsutil file createnew C:\Users\Administrator\Desktop\uptest.bin 10485760"
+powershell -c "fsutil file createnew C:\Users\<USER>\Desktop\uptest.bin 10485760"
 curl -s --noproxy "*" -o /dev/null -w "%{speed_upload}" --upload-file uptest.bin https://speed.cloudflare.com/__down
 curl -s --proxy http://127.0.0.1:10808 -o /dev/null -w "%{speed_upload}" --upload-file uptest.bin https://speed.cloudflare.com/__down
 

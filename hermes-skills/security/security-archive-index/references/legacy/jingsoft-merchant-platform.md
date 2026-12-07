@@ -5,9 +5,9 @@ description: >-
   测绘引擎·鲸商城PRO（jingsoft）发卡平台渗透手册。应对云月/秋月系自动发卡平台，商家后台/支付/邀请码注册/未授权接口。
 ---
 
-<!-- archived from /root/.hermes/skills/security/jingsoft-merchant-platform/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/jingsoft-merchant-platform/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/jingsoft-merchant-platform`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/jingsoft-merchant-platform/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/jingsoft-merchant-platform`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/jingsoft-merchant-platform/…')`，不要相对 `references/legacy/` 解析。
 
 # jingsoft-merchant-platform（测绘引擎）
 

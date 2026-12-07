@@ -252,9 +252,9 @@ secretsdump.py 'DOMAIN/<TargetSAM>$@<DC_IP>' -hashes :<NTLM_hash>
 
 | 位置 | 凭据类型 | 路径/方法 |
 |------|---------|----------|
-| Azure CLI | Access Token（明文） | `C:\Users\<user>\.Azure\accessTokens.json` |
-| Azure PowerShell | Token Cache | `C:\Users\<user>\.Azure\TokenCache.dat` |
-| Azure PowerShell | SP Secret（明文） | `C:\Users\<user>\.Azure\AzureRmContext.json` |
+| Azure CLI | Access Token（明文） | `C:\Users\<USER>\.Azure\accessTokens.json` |
+| Azure PowerShell | Token Cache | `C:\Users\<USER>\.Azure\TokenCache.dat` |
+| Azure PowerShell | SP Secret（明文） | `C:\Users\<USER>\.Azure\AzureRmContext.json` |
 | 进程内存 | JWT Token（明文） | 转储 Excel/Teams 进程内存，grep `eyJ0` |
 | 浏览器 | Session Cookie | DPAPI 解密浏览器 Cookie 存储 |
 

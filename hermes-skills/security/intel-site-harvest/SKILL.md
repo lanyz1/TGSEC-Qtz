@@ -63,7 +63,7 @@ curl -sL https://raw.githubusercontent.com/<owner>/<repo>/<branch>/README.md    
 
 ```bash
 for c in CVE-2026-110264 CVE-2026-34486; do
-  echo "$c -> $(grep -rl "$c" /root/.hermes/skills --include=SKILL.md | wc -l)"
+  echo "$c -> $(grep -rl "$c" <DSH_HOME>/skills --include=SKILL.md | wc -l)"
 done
 ```
 

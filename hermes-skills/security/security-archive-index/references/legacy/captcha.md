@@ -7,9 +7,9 @@ argument-hint: "[目标目录或样本] [平台: gt3/gt4/tencent/yidun/shumei/yu
 compatibility: "GT3/GT4 通常需要 Python requests + 本地 JS helper/pycryptodome；腾讯/易盾/数美/云片/360天御常需要 Node.js 或 execjs；图片阶段常用 ddddocr/PIL/OpenCV。"
 ---
 
-<!-- archived from /root/.hermes/skills/security/captcha/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/captcha/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/captcha`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/captcha/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/captcha`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/captcha/…')`，不要相对 `references/legacy/` 解析。
 
 # captcha
 

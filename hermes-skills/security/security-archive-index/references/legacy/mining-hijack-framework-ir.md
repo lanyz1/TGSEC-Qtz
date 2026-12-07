@@ -4,9 +4,9 @@ aliases: ["服务器CPU跑满了是不是挖矿", "nvpmgr进程是啥挖矿的",
 description: "Linux 挖矿劫持框架(icc/nvpmgr 类)解剖·检测·清除与技法复用。触发:挖矿排查/清矿。"
 ---
 
-<!-- archived from /root/.hermes/skills/security/mining-hijack-framework-ir/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/mining-hijack-framework-ir/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/mining-hijack-framework-ir`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/mining-hijack-framework-ir/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/mining-hijack-framework-ir`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/mining-hijack-framework-ir/…')`，不要相对 `references/legacy/` 解析。
 
 # 挖矿劫持框架（icc / nvpmgr 类）— 解剖 / 检测 / 清除 / 技法复用
 

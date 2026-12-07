@@ -76,7 +76,7 @@ bash /root/reverse-skill/skills/scripts/refresh-tool-index.sh
 
 ## iOS 内核 CVE 批次（已融合）
 
-`/root/TGSEC-Qtzuu/domains/mobile-security/ios-kernel-cve/`  
+`<REPO>/domains/mobile-security/ios-kernel-cve/`  
 - `ANALYSIS.md` — CVE-2026-65343 官方 UAF/DoS vs 公开 OOB/KASLR 对照  
 - **不是**完整越狱/盗 U 链；info leak ≠ RCE ≠ SE 密钥提取
 
@@ -120,7 +120,7 @@ bash /root/reverse-skill/skills/scripts/refresh-tool-index.sh
 
 ## rev-skills 原子技能包（2026-09-17）
 
-`/root/TGSEC-Qtzuu/domains/reverse-engineering/rev-skills-pack/`
+`<REPO>/domains/reverse-engineering/rev-skills-pack/`
 
 | 需求 | 打开 |
 |------|------|

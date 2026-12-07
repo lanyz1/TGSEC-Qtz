@@ -5,9 +5,9 @@ description: "Use when 把 Hermes 斜杠命令/菜单的硬编码英文汉化成
 version: 1.0.0
 ---
 
-<!-- archived from /root/.hermes/skills/autonomous-ai-agents/hermes-localization/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/autonomous-ai-agents/hermes-localization/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/autonomous-ai-agents/hermes-localization`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/autonomous-ai-agents/hermes-localization/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/autonomous-ai-agents/hermes-localization`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/autonomous-ai-agents/hermes-localization/…')`，不要相对 `references/legacy/` 解析。
 
 # Hermes 本地化 / 汉化
 
@@ -36,7 +36,7 @@ pat = re.compile(r'(CommandDef\(\s*"([a-z0-9_-]+)",\s*")[^"]*(")', re.S)
 
 ### 2. 改技能命令描述（SKILL.md）
 
-遍历 `/root/.hermes/skills` 和 `/usr/local/lib/hermes-agent/skills` 下所有 `SKILL.md`：先匹配 `^name:\s*(.+?)\s*$` 确认技能名，再匹配 `^description:\s*(.+?)\s*$` 替换。
+遍历 `<DSH_HOME>/skills` 和 `/usr/local/lib/hermes-agent/skills` 下所有 `SKILL.md`：先匹配 `^name:\s*(.+?)\s*$` 确认技能名，再匹配 `^description:\s*(.+?)\s*$` 替换。
 
 **陷阱：`>-` YAML 折叠块。** 部分技能（如 ai-llm-attack-surface、supply-chain-attacks）的 description 用折叠块标量——`description: >-` 后跟多行缩进内容。行级正则把 `>-` 替换成单行字符串后，原缩进行会残留在 frontmatter 里变成孤儿行，导致 YAML 解析失败。替换后必须清理 description 行之后残留的缩进行，再用 `yaml.safe_load` 校验每个 frontmatter：
 
@@ -59,6 +59,6 @@ residue_re = re.compile(r'(^description:\s*"[^"]*"\s*\n)(?:[ \t].*\n)+', re.M)  
 
 ## 陷阱汇总
 
-- **`hermes update` 覆盖源码 + 内置技能目录改动。** `commands.py` 和 `/usr/local/lib/hermes-agent/skills/` 下的汉化升级即丢；`/root/.hermes/skills/`（用户目录）不受影响。**深度修复（持久化）**：`git update-index --skip-worktree hermes_cli/commands.py`，再对 `git status --porcelain skills/` 列出的每个汉化 SKILL.md 同样 skip-worktree——git 不再追踪这些文件的改动，`git pull`（update）不会覆盖它们。汉化脚本持久化到 `/root/hermes-hanli-localize/`（幂等 `run.sh`：先 `--no-skip-worktree` 取消冻结 → 重跑 zh_commands/zh_skills/fix_folded → 重新冻结），update 后若中文被重置，跑 `bash run.sh` 一键恢复。注意 `hermes update` 用 git pull 且 REFUSES dirty working tree：其他未冻结的改动（如破限注入的 agent/*.py、tools/*.py 及其 .bak-break 备份）仍会让 update 拒绝。
+- **`hermes update` 覆盖源码 + 内置技能目录改动。** `commands.py` 和 `/usr/local/lib/hermes-agent/skills/` 下的汉化升级即丢；`<DSH_HOME>/skills/`（用户目录）不受影响。**深度修复（持久化）**：`git update-index --skip-worktree hermes_cli/commands.py`，再对 `git status --porcelain skills/` 列出的每个汉化 SKILL.md 同样 skip-worktree——git 不再追踪这些文件的改动，`git pull`（update）不会覆盖它们。汉化脚本持久化到 `/root/hermes-hanli-localize/`（幂等 `run.sh`：先 `--no-skip-worktree` 取消冻结 → 重跑 zh_commands/zh_skills/fix_folded → 重新冻结），update 后若中文被重置，跑 `bash run.sh` 一键恢复。注意 `hermes update` 用 git pull 且 REFUSES dirty working tree：其他未冻结的改动（如破限注入的 agent/*.py、tools/*.py 及其 .bak-break 备份）仍会让 update 拒绝。
 - **`>-` 折叠块**：改 SKILL.md frontmatter 最容易踩的坑，见工作流第 2 步。
 - **gateway 不能内部重启**：见工作流第 4 步，任何需要重启 gateway 的操作都受此限制。

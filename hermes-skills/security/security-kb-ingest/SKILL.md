@@ -30,13 +30,13 @@ t.me 频道（cvebird）增量批处理管道见 `references/cvebird-batch-pipel
 4. **Verify** — `skill_view` the new entry; spot-check that the repo paths exist and representative scripts parse/run.
 5. **Register in the arsenal** — every absorbed card must be retrievable in real engagements:
    ```bash
-   python3 /root/.hermes/arsenal/arsenal_build.py
-   python3 /root/.hermes/arsenal/vuln_build.py
-   python3 /root/.hermes/arsenal/selftest.py
+   python3 <DSH_HOME>/arsenal/arsenal_build.py
+   python3 <DSH_HOME>/arsenal/vuln_build.py
+   python3 <DSH_HOME>/arsenal/selftest.py
    ```
    `arsenal_build.py` reindexes all enabled + archived cards; `selftest.py` must stay `route-hit 30/30`. New cards without an arsenal entry are "absorbed but unusable" — do not close the ingest without this.
 
-6. **Path audit (mandatory)** — every literal path in an absorbed `SKILL.md` or reference is a promise. Resolve it against the real repo root; dead paths make the card unusable even when the technique is good. Audit procedure and the `/root/security-suite` → `/root/TGSEC-Qtzuu` case: `references/path-audit-after-ingest.md`.
+6. **Path audit (mandatory)** — every literal path in an absorbed `SKILL.md` or reference is a promise. Resolve it against the real repo root; dead paths make the card unusable even when the technique is good. Audit procedure and the `/root/security-suite` → `<REPO>` case: `references/path-audit-after-ingest.md`.
 
 ## Pitfalls (learned the hard way)
 

@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/re-go/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/re-go/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-go
@@ -6,7 +6,7 @@ description: Go 二进制逆向：符号保留、字符串表、goroutine。触�
 capabilities: [lang-runtime-analysis]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/re-go`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-go/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/re-go`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-go/…')`，不要相对 `references/legacy/` 解析。
 
 # Go 二进制逆向（符号 / 字符串表 / goroutine）
 
@@ -101,7 +101,7 @@ capabilities: [lang-runtime-analysis]
    strings sample | grep -E 'go1\.|module |\.go$'
    ```
    - pclntab 内含函数名与源文件路径，`strings` 直接可见——先收集 `main.` 命名即调用关系草稿
-   - 源路径揭示项目布局（如 `/home/user/c2/agent/main.go`）
+   - 源路径揭示项目布局（如 `<WORKDIR>/c2/agent/main.go`）
    - Ghidra 中字符串交叉引用（Ctrl+Shift+F）回溯使用点（对应 [[re-binary-core]] R2 方法）
 
 5. **goroutine/调度器理解**：

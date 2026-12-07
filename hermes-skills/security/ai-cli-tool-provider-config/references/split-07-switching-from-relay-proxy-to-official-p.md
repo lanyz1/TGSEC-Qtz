@@ -7,7 +7,7 @@ When a user wants to stop using a third-party relay (e.g. Right Code, fkcodex) a
 Check the CC-Switch `settings.json`:
 ```python
 import json
-s = json.load(open(r"C:\Users\<user>\.cc-switch\settings.json"))
+s = json.load(open(r"C:\Users\<USER>\.cc-switch\settings.json"))
 print(s.get("currentProviderClaude"))  # e.g. "rightcode-1783706964495"
 ```
 

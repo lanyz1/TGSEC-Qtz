@@ -8,9 +8,9 @@ description: >-
   扫授权站复现走 hitcon_chain_probe（Ollama / 4577 / xmlrpc / 客户端状态 / 敏感目录 / 重置 token）。
 ---
 
-<!-- archived from /root/.hermes/skills/security/hitcon-zeroday-intel/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/hitcon-zeroday-intel/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/hitcon-zeroday-intel`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hitcon-zeroday-intel/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/hitcon-zeroday-intel`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hitcon-zeroday-intel/…')`，不要相对 `references/legacy/` 解析。
 
 # HITCON ZeroDay 情报 → 本库技能
 

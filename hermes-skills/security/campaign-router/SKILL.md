@@ -59,7 +59,7 @@ tools/ops/auto_campaign.py
 ### 第 0 步：军械库检索（强制，先于任何工具）
 
 ```bash
-python3 /root/.hermes/arsenal/skill_find.py "<目标指纹/症状>" --top 8
+python3 <DSH_HOME>/arsenal/skill_find.py "<目标指纹/症状>" --top 8
 ```
 
 `[D]` 卡按返回的 `load:` 行加载：`skill_view(name='<目录卡>', file_path='references/legacy/<卡名>.md')`。  

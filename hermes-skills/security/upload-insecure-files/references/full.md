@@ -1,6 +1,6 @@
 # upload-insecure-files — 全文续篇
 
-> 主卡保留前 12 节；本文件从第 13 节起。原文件：`/root/.hermes/skills/security/upload-insecure-files/SKILL.md`
+> 主卡保留前 12 节；本文件从第 13 节起。原文件：`<DSH_HOME>/skills/security/upload-insecure-files/SKILL.md`
 
 ## 12. POLYGLOT FILE TECHNIQUES
 

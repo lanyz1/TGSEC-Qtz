@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/site-recon-bypass/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/site-recon-bypass/SKILL.md on 2026-10-21 -->
 
 ---
 name: site-recon-bypass
 description: "测绘边界绕过总纲:源站主IP/CF/WAF/白名单/JWT。触发:测绘,找源站,真实IP,CF绕过,jwt"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/site-recon-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/site-recon-bypass/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/site-recon-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/site-recon-bypass/…')`，不要相对 `references/legacy/` 解析。
 
 # Site Recon & Edge Bypass — 网站测绘与边界绕过总纲
 

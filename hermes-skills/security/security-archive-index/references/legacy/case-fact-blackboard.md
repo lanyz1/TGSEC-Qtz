@@ -4,9 +4,9 @@ aliases: ["之前确认过的事实记哪", "会话压缩后事实丢了", "把�
 description: "Use when 跨会话保事实/抗压缩: 案卷事实黑板 fact_key+置信度。"
 ---
 
-<!-- archived from /root/.hermes/skills/security/case-fact-blackboard/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/case-fact-blackboard/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/case-fact-blackboard`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/case-fact-blackboard/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/case-fact-blackboard`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/case-fact-blackboard/…')`，不要相对 `references/legacy/` 解析。
 
 # 案卷事实黑板（抗压缩的跨会话事实图）
 

@@ -75,7 +75,7 @@ swp_leak_full.zip 4MB；QQMMJJKK_ALLDATA_20261008.zip 36.5MB / 327 文件
 
 ```python
 import sqlite3, datetime
-c = sqlite3.connect('file:/root/.hermes/profiles/bot2/state.db?mode=ro', uri=True)
+c = sqlite3.connect('file:<DSH_HOME>/profiles/bot2/state.db?mode=ro', uri=True)
 cur = c.cursor()
 rows = cur.execute("select id, session_id, role, timestamp, content from messages "
                    "where content like ? order by id limit 8", ('%关键词%',)).fetchall()

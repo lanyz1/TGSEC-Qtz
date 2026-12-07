@@ -12,9 +12,9 @@ metadata:
     related_skills: [design-md, popular-web-designs, excalidraw, architecture-diagram]
 ---
 
-<!-- archived from /root/.hermes/skills/creative/claude-design/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/creative/claude-design/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/claude-design`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/claude-design/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/claude-design`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/claude-design/…')`，不要相对 `references/legacy/` 解析。
 
 # Claude Design for CLI/API Agents
 

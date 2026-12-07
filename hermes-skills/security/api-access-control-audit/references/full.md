@@ -1,6 +1,6 @@
 # api-access-control-audit — 全文续篇
 
-> 主卡保留前 1 节；本文件从第 2 节起。原文件：`/root/.hermes/skills/security/api-access-control-audit/SKILL.md`
+> 主卡保留前 1 节；本文件从第 2 节起。原文件：`<DSH_HOME>/skills/security/api-access-control-audit/SKILL.md`
 
 ## Procedure
 

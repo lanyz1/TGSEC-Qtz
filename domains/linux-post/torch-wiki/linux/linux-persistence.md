@@ -229,7 +229,7 @@ Each startup program is defined using a .desktop file placed in this directory.
 [Desktop Entry]
 Type=Application
 Name=Custom Script
-Exec=/home/user/scripts/startup.sh
+Exec=<WORKDIR>/scripts/startup.sh
 Hidden=false
 NoDisplay=false
 X-GNOME-Autostart-enabled=true

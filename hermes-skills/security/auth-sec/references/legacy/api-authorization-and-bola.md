@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/api-authorization-and-bola/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/api-authorization-and-bola/SKILL.md on 2026-10-21 -->
 
 ---
 name: api-authorization-and-bola
@@ -6,7 +6,7 @@ description: >-
   API authorization and BOLA testing playbook. Use when APIs expose object identifiers, nested resources, hidden writable fields, or weak function-level authorization.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/api-authorization-and-bola`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/api-authorization-and-bola/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/api-authorization-and-bola`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/api-authorization-and-bola/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: API Authorization and BOLA — Object Access, Function Access, and Mass Assignment
 

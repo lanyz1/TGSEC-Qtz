@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/ssti-server-side-template-injection/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/ssti-server-side-template-injection/SKILL.md on 2026-10-21 -->
 
 ---
 name: ssti-server-side-template-injection
@@ -6,7 +6,7 @@ description: >-
   SSTI playbook. Use when template expressions, server-side rendering, preview features, or templating engines may evaluate attacker-controlled content.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/ssti-server-side-template-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ssti-server-side-template-injection/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/ssti-server-side-template-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ssti-server-side-template-injection/…')`，不要相对 `references/legacy/` 解析。
 
 
 # SKILL: Server-Side Template Injection (SSTI) — Expert Attack Playbook

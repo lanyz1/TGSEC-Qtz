@@ -4,9 +4,9 @@ aliases: ["把这次挖洞经验存下来", "挖完想沉淀一下", "输入sub�
 description: 漏洞挖掘项目完成后，手动触发提炼蒸馏流程——汇总本次会话所有挖洞成果，提取实战经验，蒸馏进长时图谱（永久跨目标可召回）。用法：直接输入 /sub，无需参数。
 ---
 
-<!-- archived from /root/.hermes/skills/security/vuln-sub/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/vuln-sub/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/vuln-sub`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/vuln-sub/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/vuln-sub`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/vuln-sub/…')`，不要相对 `references/legacy/` 解析。
 
 # /sub — 挖洞项目完结蒸馏
 

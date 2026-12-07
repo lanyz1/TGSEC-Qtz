@@ -1,7 +1,7 @@
-<!-- archived from /root/.hermes/skills/security/deserialization-insecure/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/deserialization-insecure/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/deserialization-insecure/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/deserialization-insecure/SKILL.md on 2026-10-21 -->
 
-<!-- archived from /root/.hermes/skills/security/deserialization-insecure/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/deserialization-insecure/SKILL.md on 2026-10-21 -->
 
 ---
 name: deserialization-insecure
@@ -9,11 +9,11 @@ description: >-
   Insecure deserialization playbook. Use when Java, PHP, or Python applications deserialize untrusted data via ObjectInputStream, unserialize, pickle, or similar mechanisms that may lead to RCE, file access, or privilege escalation.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/deserialization-insecure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/deserialization-insecure/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `/root/.hermes/skills/security/deserialization-insecure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/deserialization-insecure/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/deserialization-insecure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/deserialization-insecure/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/deserialization-insecure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/deserialization-insecure/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `/root/.hermes/skills/security/deserialization-insecure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/deserialization-insecure/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/deserialization-insecure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/deserialization-insecure/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Insecure Deserialization — Expert Attack Playbook
 

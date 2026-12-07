@@ -24,8 +24,8 @@ bash scripts/arsenal_inventory.sh --json /tmp/a.json   # 落 JSON，便于二次
 
 ## 四个池子（缺一个就是漏报）
 
-- `/root/.hermes/skills/security` — 技能数 / 文件数 / 自建脚本数 / **唯一 CVE 号**
-- `/root/TGSEC-Qtzuu/domains/0day-exploits` — 产品目录 / `analysis.md` 条目 / exploit 脚本 / exploitarium / poc-catalog 各子集
+- `<DSH_HOME>/skills/security` — 技能数 / 文件数 / 自建脚本数 / **唯一 CVE 号**
+- `<REPO>/domains/0day-exploits` — 产品目录 / `analysis.md` 条目 / exploit 脚本 / exploitarium / poc-catalog 各子集
 - `/root/cve_recon` — NVD 全量归档（含 CVSS 分档）、CISA KEV、Exploit-DB、trickest、统一 PoC 索引、poc_available、product_index、已验真
 - `/root/nuclei-templates` — 模板数；再加本机靶场容器与技能内自建脚本
 

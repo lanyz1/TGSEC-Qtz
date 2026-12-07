@@ -3,9 +3,9 @@ name: flask-security-testing
 description: Use when 目标为 Python Flask/Werkzeug 应用。侦察、认证扫描与常见陷阱。
 ---
 
-<!-- archived from /root/.hermes/skills/security/flask-security-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/flask-security-testing/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/flask-security-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/flask-security-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/flask-security-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/flask-security-testing/…')`，不要相对 `references/legacy/` 解析。
 
 # Flask / Werkzeug 应用安全评估
 

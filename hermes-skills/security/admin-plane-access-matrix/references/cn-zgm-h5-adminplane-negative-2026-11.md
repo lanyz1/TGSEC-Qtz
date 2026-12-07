@@ -20,7 +20,7 @@
 | 路径编码变体 | 20 种（`/ADMIN` `/Admin` `%2F` `%61dmin` `/admin/.` `/admin/..` `//admin` `%00` `%20` `%09` `.;/` `..;/`） | 404/403/400 |
 | HTTP 方法 | PUT/DELETE/OPTIONS/PATCH × 3 路径 | 404 |
 | API 控制器 | 25 词 × login/index | 全 JSON 404 `{"code":404,"msg":"An error occurred"}` |
-| 模块 | 15 个（admin/manage/index/home/system/backend/houtai/agent/app/user…） | 全 404:5156，只有 `api` 401:71 |
+| 模块 | 15 个（admin/manage/index<WORKDIR>/backend/houtai/agent/app/user…） | 全 404:5156，只有 `api` 401:71 |
 | Host 头 | 10 域名 + 15 变体 @CDN / @139.9.188.33 | 000/404；只有 `www.tyyxj431.com` 200（停放页） |
 | 子域 | 1529 词 DNS 字典 | 只有 `www`、`cdn` |
 | 证书 | crt.sh `*.tyyxj431.com` 单条通配符 | 无管理端子域可找 |

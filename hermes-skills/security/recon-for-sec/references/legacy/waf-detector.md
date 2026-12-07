@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/waf-detector/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/waf-detector/SKILL.md on 2026-10-21 -->
 
 ---
 name: waf-detector
@@ -7,7 +7,7 @@ description: >-
   、绕过WAF、检测防火墙类型、SQLi/XSS payload 测试.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/waf-detector`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/waf-detector/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/waf-detector`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/waf-detector/…')`，不要相对 `references/legacy/` 解析。
 
 # waf-detector（测绘引擎）
 

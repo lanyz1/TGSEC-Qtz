@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/offensive-windows-mitigations/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/offensive-windows-mitigations/SKILL.md on 2026-10-21 -->
 
 ---
 name: offensive-windows-mitigations
 description: "Deep-dive on Windows exploit mitigations: ASLR, DEP/NX, CFG, CET/Shadow Stack, SEHOP, Heap Guard, ACG, Arbitrary Code Guard. Covers both the protection mechanism and known bypass techniques. Use when researching Windows exploit mitigations, planning bypass strategies, or understanding protection depth."
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/offensive-windows-mitigations`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-windows-mitigations/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-windows-mitigations`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-windows-mitigations/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Week 6: Understanding Windows Mitigations
 

@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/re-windbg/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/re-windbg/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-windbg
@@ -7,7 +7,7 @@ description: >
 capabilities: [debugging]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/re-windbg`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-windbg/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/re-windbg`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-windbg/…')`，不要相对 `references/legacy/` 解析。
 
 # WinDbg 动态调试（Windows 用户态 + 内核）
 

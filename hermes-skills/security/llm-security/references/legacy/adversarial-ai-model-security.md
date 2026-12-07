@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/adversarial-ai-model-security/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/adversarial-ai-model-security/SKILL.md on 2026-10-21 -->
 
 ---
 name: adversarial-ai-model-security
 description: "Use when 打对抗ML/模型层:对抗样本、投毒、模型窃取、AI供应链。"
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/adversarial-ai-model-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/adversarial-ai-model-security/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/adversarial-ai-model-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/adversarial-ai-model-security/…')`，不要相对 `references/legacy/` 解析。
 
 # 模型层安全(对抗样本 / 投毒 / 窃取 / 推断 / 护栏)
 

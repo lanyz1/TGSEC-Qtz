@@ -86,7 +86,7 @@ A PowerShell profile is a script file that loads whenever you start a new PowerS
 Known Folder Move moves the user's Documents (and/or Desktop, Pictures) folder to OneDrive for Business, typically syncing:
 
 ```ps1
-C:\Users\<username>\Documents → C:\Users\<username>\OneDrive - <TenantName>\Documents
+C:\Users\<USER>\Documents → C:\Users\<USER>\OneDrive - <TenantName>\Documents
 ```
 
 This means the PowerShell profile file (`Documents\PowerShell\Microsoft.PowerShell_profile.ps1`) will now be synced to OneDrive.

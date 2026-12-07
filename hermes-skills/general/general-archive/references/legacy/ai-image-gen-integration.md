@@ -4,9 +4,9 @@ aliases: ["做AI写真站怎么接", "结婚照生成用哪家接口", "APIMart�
 description: AI生图/写真站建设:APIMart网关接入与人像一致性实测选型。触发:AI写真, 结婚照, APIMart, 生图。
 ---
 
-<!-- archived from /root/.hermes/skills/creative/ai-image-gen-integration/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/creative/ai-image-gen-integration/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/creative/ai-image-gen-integration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/creative/ai-image-gen-integration/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/creative/ai-image-gen-integration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/creative/ai-image-gen-integration/…')`，不要相对 `references/legacy/` 解析。
 
 # AI 生图/写真 API 集成工作流
 

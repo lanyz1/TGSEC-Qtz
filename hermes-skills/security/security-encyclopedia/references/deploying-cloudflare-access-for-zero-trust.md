@@ -45,7 +45,7 @@ cloudflared tunnel create internal-apps
 # Configure tunnel routes to internal applications
 cat > ~/.cloudflared/config.yml << 'EOF'
 tunnel: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-credentials-file: /home/admin/.cloudflared/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.json
+credentials-file: <WORKDIR>/.cloudflared/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.json
 
 ingress:
   - hostname: wiki.company.com

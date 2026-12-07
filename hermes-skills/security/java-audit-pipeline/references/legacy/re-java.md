@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/re-java/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/re-java/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-java
@@ -6,7 +6,7 @@ description: Java 字节码逆向：CFR/JD-GUI、jar 解包、Java 加固。触�
 capabilities: [bytecode-parser]
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/re-java`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-java/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/re-java`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-java/…')`，不要相对 `references/legacy/` 解析。
 
 # Java 字节码逆向（CFR / JD-GUI / javap）
 

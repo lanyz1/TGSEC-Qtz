@@ -8,9 +8,9 @@ description: >-
   禁止 HTTP/2 Rapid Reset。文档面仍走 api-recon-and-docs。
 ---
 
-<!-- archived from /root/.hermes/skills/security/grpc-reflection-hunt/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/grpc-reflection-hunt/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/grpc-reflection-hunt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/grpc-reflection-hunt/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/grpc-reflection-hunt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/grpc-reflection-hunt/…')`，不要相对 `references/legacy/` 解析。
 
 # gRPC 猎面（Cursor Skill）
 

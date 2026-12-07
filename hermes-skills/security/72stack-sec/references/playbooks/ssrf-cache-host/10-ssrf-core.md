@@ -482,14 +482,14 @@ _读取云环境凭据_
 ```
 file:///var/run/secrets/kubernetes.io/serviceaccount/token
 file:///var/run/secrets/kubernetes.io/serviceaccount/ca.crt
-file:///home/user/.aws/credentials
+file://<WORKDIR>/.aws/credentials
 ```
 
 **5. 5. SSH密钥**
 _读取SSH私钥_
 ```
-file:///home/user/.ssh/id_rsa
-file:///home/user/.ssh/authorized_keys
+file://<WORKDIR>/.ssh/id_rsa
+file://<WORKDIR>/.ssh/authorized_keys
 file:///root/.ssh/id_rsa
 ```
 

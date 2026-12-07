@@ -1,4 +1,4 @@
-<!-- archived from /root/.hermes/skills/security/graphql-and-hidden-parameters/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/graphql-and-hidden-parameters/SKILL.md on 2026-10-21 -->
 
 ---
 name: graphql-and-hidden-parameters
@@ -6,7 +6,7 @@ description: >-
   GraphQL and hidden parameter testing playbook. Use when exploring introspection, batching, undocumented fields, hidden parameters, schema abuse, and GraphQL authorization gaps.
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/graphql-and-hidden-parameters`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/graphql-and-hidden-parameters/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/graphql-and-hidden-parameters`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/graphql-and-hidden-parameters/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: GraphQL and Hidden Parameters — Introspection, Batching, and Undocumented Fields
 

@@ -107,7 +107,7 @@ C 档：只有标题 + PoC 目录               → 要进目录读 README
 ## 5. 检索闭环（不做等于没落）
 
 ```bash
-cd /root/.hermes/arsenal && timeout 500 python3 arsenal_build.py   # 看 total / published bytes
+cd <DSH_HOME>/arsenal && timeout 500 python3 arsenal_build.py   # 看 total / published bytes
 python3 skill_find.py "独角数卡 回调改sign 白嫖卡密" --fast --top 1   # 每条新卡口语验证，必须 TOP1
 ```
 

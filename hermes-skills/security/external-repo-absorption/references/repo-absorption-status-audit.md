@@ -8,17 +8,17 @@
 # 0) 先查本地三库，不凭记忆
 /usr/bin/python3 -c "
 import sqlite3
-c=sqlite3.connect('/root/.hermes/arsenal/repo.db')
+c=sqlite3.connect('<DSH_HOME>/arsenal/repo.db')
 print([r for r in c.execute(\"select name from sqlite_master where type='table'\")]) "
 find /root -maxdepth 8 -iname '*<repo>*' 2>/dev/null | head
-grep -ril '<owner>\|<repo>' /root/.hermes/skills --include=SKILL.md
+grep -ril '<owner>\|<repo>' <DSH_HOME>/skills --include=SKILL.md
 
 # 1) clone 进沙箱，别写进 TGSEC 仓
 mkdir -p /root/absorb2 && git clone --depth=1 <url> /root/absorb2/<name>
 
 # 2) 看它多新、比本地卡新多少
 git -C /root/absorb2/<name> log -1 --format='%ci %s'
-stat -c '%y' /root/.hermes/skills/security/<card>/SKILL.md
+stat -c '%y' <DSH_HOME>/skills/security/<card>/SKILL.md
 ```
 
 ## 二、逐单元计数（核心）
@@ -27,7 +27,7 @@ stat -c '%y' /root/.hermes/skills/security/<card>/SKILL.md
 # 83 个 skill 逐个查，只认 top1 == 单元名
 import os, re, json, subprocess
 SRC = '/root/absorb2/Claude-BugHunter/skills'
-SF  = '/root/.hermes/arsenal/skill_find.py'
+SF  = '<DSH_HOME>/arsenal/skill_find.py'
 rows = []
 for name in sorted(os.listdir(SRC)):
     p = os.path.join(SRC, name, 'SKILL.md')
@@ -82,14 +82,14 @@ for c in rce-encyclopedia xss-exploit sqli-manual api-authz-idor-testing \
          ssrf-server-side-request-forgery web-cache-poisoning \
          csrf-cross-site-request-forgery subdomain-enumeration aspnet-viewstate-hunt; do
   printf '%-40s ' "$c"
-  [ -f "/root/.hermes/skills/security/$c/SKILL.md" ] && echo EXISTS || echo -
+  [ -f "<DSH_HOME>/skills/security/$c/SKILL.md" ] && echo EXISTS || echo -
 done
 ```
 
 ## 四、内容验真：description 对比
 
 ```bash
-head -12 /root/.hermes/skills/security/hunt-xxe/SKILL.md
+head -12 <DSH_HOME>/skills/security/hunt-xxe/SKILL.md
 head -12 /root/absorb2/Claude-BugHunter/skills/hunt-xxe/SKILL.md
 ```
 
@@ -148,7 +148,7 @@ def grab(name):
 ## 八、索引重建与检索验证
 
 ```bash
-cd /root/.hermes/arsenal && timeout 500 python3 arsenal_build.py
+cd <DSH_HOME>/arsenal && timeout 500 python3 arsenal_build.py
 # {"total": 2835, "enabled": 635, "disabled": 2200, "legacy": 1856, "bytes": 420102144}
 # {"published": ..., "bytes": 441872384, "term_df": 1}
 ```

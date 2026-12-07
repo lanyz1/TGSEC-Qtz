@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/probe-script-authoring/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/probe-script-authoring/SKILL.md on 2026-10-21 -->
 
 ---
 name: probe-script-authoring
 description: Use when 写 tools/ops 探针脚本、加 1day 模板路由或自检授权闸门。
 ---
 
-> 归档卡：原目录 `/root/.hermes/skills/security/probe-script-authoring`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/probe-script-authoring/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/probe-script-authoring`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/probe-script-authoring/…')`，不要相对 `references/legacy/` 解析。
 
 # 探针脚本与新模板：实现层约定 + 自检协议
 

@@ -8,9 +8,9 @@ description: >-
   rootkit、持久化、后门、防删、独占控制时使用。
 ---
 
-<!-- archived from /root/.hermes/skills/security/immortal-pact/SKILL.md on 2026-10-21 -->
+<!-- archived from <DSH_HOME>/skills/security/immortal-pact/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `/root/.hermes/skills/security/immortal-pact`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/immortal-pact/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `<DSH_HOME>/skills/security/immortal-pact`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/immortal-pact/…')`，不要相对 `references/legacy/` 解析。
 
 # 不朽契约 · IMMORTAL-PACT（缚魂锁）
 

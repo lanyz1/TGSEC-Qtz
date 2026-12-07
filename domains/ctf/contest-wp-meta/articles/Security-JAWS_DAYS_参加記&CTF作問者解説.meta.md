@@ -85,9 +85,9 @@ $ aws dynamodb scan --table-name private-ctfdb --profile ec2_role
 
 ## 4. RDS MySQL
 ```bash
-sudo echo "database-1.ciy3eyquzz8p.ap-northeast-1.rds.amazonaws.com" >> /home/ubuntu/.secret/db_host
-sudo echo "exporter" >> /home/ubuntu/.secret/db_user
-sudo echo "TF6zZaECv7f5" >> /home/ubuntu/.secret/db_pass
+sudo echo "database-1.ciy3eyquzz8p.ap-northeast-1.rds.amazonaws.com" >> <WORKDIR>/.secret/db_host
+sudo echo "exporter" >> <WORKDIR>/.secret/db_user
+sudo echo "TF6zZaECv7f5" >> <WORKDIR>/.secret/db_pass
 ```
 ```sql
 mysql> use Users;

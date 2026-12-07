@@ -48,7 +48,7 @@ mv ~/.hermes/skills /root/skills.thin-20261022     # 记录原卡数：160
 # 2 解包
 tar xzf /tmp/lib1912.tar -C ~/.hermes
 find ~/.hermes/skills -name SKILL.md | wc -l        # 期望 = 包内卡数 2171
-python3 -c 'import json;print(len(json.load(open("/root/.hermes/skills/.disabled.json"))))'   # 期望 1805
+python3 -c 'import json;print(len(json.load(open("<DSH_HOME>/skills/.disabled.json"))))'   # 期望 1805
 
 # 3 仓库对齐（不用 pull）
 cd ~/TGSEC-Qtzuu && git fetch -q origin master && git reset -q --hard origin/master
