@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/offensive-rce/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-rce/SKILL.md on 2026-10-21 -->
 
 ---
 name: offensive-rce
 description: "Remote Code Execution testing checklist: OS command injection, SSTI-to-RCE, deserialization RCE, file upload RCE, XXE with SSRF to RCE, RCE via dependency confusion, and CVE-based RCE patterns. Use for web app pentests and bug bounty RCE discovery."
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-rce/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-rce/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Remote Code Execution
 

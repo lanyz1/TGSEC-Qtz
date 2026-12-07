@@ -11,7 +11,7 @@ du -sh /tmp/<name>/* | sort -h | tail
 find /tmp/<name> -name '*.md' -not -path '*/.git*' | xargs wc -l | sort -rn | head -30
 
 # 2) 双 grep 查库内覆盖（编号 + 全部别名 + 产品）
-grep -ril "CVE-XXXX-XXXXXX\|<别名1>\|<别名2>" --include=SKILL.md <DSH_HOME>/skills | head
+grep -ril "CVE-XXXX-XXXXXX\|<别名1>\|<别名2>" --include=SKILL.md /root/.hermes/skills | head
 
 # 3) 读结构 + 抽 2–3 段正文验密度
 grep -n '^#\{1,3\} ' <主文件> | head -40

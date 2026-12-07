@@ -1,7 +1,7 @@
-<!-- archived from <DSH_HOME>/skills/security/hunt-saml/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/hunt-saml/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hunt-saml/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hunt-saml/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/hunt-saml/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hunt-saml/SKILL.md on 2026-10-21 -->
 
 ---
 name: hunt-saml
@@ -13,11 +13,11 @@ category: redteam
 tags: [saml, hunt, redteam, sso]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-saml`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-saml/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-saml`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-saml/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/hunt-saml`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-saml/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/hunt-saml`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-saml/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-saml`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-saml/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/hunt-saml`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-saml/…')`，不要相对 `references/legacy/` 解析。
 
 ## 20. SAML / SSO ATTACKS
 > SSO bugs frequently pay High–Critical. XML parsers are notoriously inconsistent.

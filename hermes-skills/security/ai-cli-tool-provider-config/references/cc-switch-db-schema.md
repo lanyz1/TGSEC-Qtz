@@ -16,7 +16,7 @@ INSERT template that works (omit nullable columns):
 
 ```python
 import sqlite3, json, time
-conn = sqlite3.connect(r'C:\Users\<USER>\.cc-switch\cc-switch.db')
+conn = sqlite3.connect(r'C:\Users\Administrator\.cc-switch\cc-switch.db')
 cur = conn.cursor()
 cur.execute("""
     INSERT OR REPLACE INTO providers

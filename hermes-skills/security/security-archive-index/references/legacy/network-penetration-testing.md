@@ -4,16 +4,16 @@ description: 网络渗透测试/红队攻击链深度专业技能（资深攻防
 version: 3.0.0
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/network-penetration-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/network-penetration-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/network-penetration-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/network-penetration-testing/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/network-penetration-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/network-penetration-testing/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/network-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/network-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/network-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/network-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/network-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/network-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/network-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/network-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/network-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/network-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/network-penetration-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/network-penetration-testing/…')`，不要相对 `references/legacy/` 解析。
 
 # 网络渗透测试深度技能（红队攻击链版）
 

@@ -1,6 +1,6 @@
 # long-run-engagement-discipline — 全文续篇
 
-> 主卡保留前 11 节；本文件从第 12 节起。原文件：`<DSH_HOME>/skills/security/long-run-engagement-discipline/SKILL.md`
+> 主卡保留前 11 节；本文件从第 12 节起。原文件：`/root/.hermes/skills/security/long-run-engagement-discipline/SKILL.md`
 
 ## 8. 禁止宣布「打不穿」——交「已闭合矩阵 + 未开发清单」
 

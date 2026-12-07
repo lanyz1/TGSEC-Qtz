@@ -1,7 +1,7 @@
 ---
 name: stored-xss-operator-honeypot
 aliases: ["钓管理员拿他cookie", "等他点进来收会话", "放个XSS等他上钩", "专门钓后台登录态"]
-description: Use when planting stored XSS to catch operator sessions.
+description: Use when planting stored XSS to catch operator sessions. 口语：专门钓管理员上钩拿他会话
 ---
 
 # Stored-XSS Operator Honeypot

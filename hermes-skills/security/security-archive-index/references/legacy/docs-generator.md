@@ -7,9 +7,9 @@ description: |
  Trigger keywords: 写报告, 写文档, 出报告, writeup, 技术文档, report, documentation.
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/docs-generator/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/docs-generator/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/docs-generator`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/docs-generator/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/docs-generator`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/docs-generator/…')`，不要相对 `references/legacy/` 解析。
 
 # Technical Documentation
 

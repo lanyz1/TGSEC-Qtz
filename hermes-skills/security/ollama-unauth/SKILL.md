@@ -1,10 +1,8 @@
 ---
 name: ollama-unauth
 aliases: ["ollama没鉴权直接进", "api/tags能不能列模型", "11434未授权怎么确认", "本地大模型没密码能连"]
-description: >-
-  授权目标上 Ollama HTTP API 未授权：/api/version、/api/tags 列模型。
-  HITCON ZD-2026-00572 同类。用户提到 Ollama、11434、/api/tags、本地大模型未授权、
-  CVE-2024-37032、CVE-2026-7020 时使用。默认只 GET。广谱 1day 走 1day-nuclei-kit。
+description: 授权目标上 Ollama HTTP API 未授权：/api/version、/api/tags 列模型。 HITCON ZD-2026-00572 同类。用户提到 Ollama、11434、/api/tags、本地大模型未授权、 CVE-2024-37032、CVE-2026-7020 时使用。默认只 GET。广谱 1day 走 1day-nuclei-kit。 口语：授权目标上 Ollama HTTP API 未授权apiversion
+tags: [权目, 标上]
 ---
 
 # Ollama 未授权 API

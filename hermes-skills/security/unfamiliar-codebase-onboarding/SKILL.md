@@ -1,4 +1,5 @@
 ---
+layer: material
 name: unfamiliar-codebase-onboarding
 aliases: ["接手陌生代码怎么读", "给我一份代码使用说明", "新项目从哪看起", "陌生代码库快速上手"]
 description: Read an unfamiliar codebase and deliver a usage guide.

@@ -19,7 +19,7 @@ Hermes 的会话全量落在 `~/.hermes/state.db` 的 `messages` 表（字段 `i
 
 ```python
 import sqlite3
-c = sqlite3.connect('<DSH_HOME>/state.db')
+c = sqlite3.connect('/root/.hermes/state.db')
 rows = c.execute("select id,session_id,role,timestamp,substr(content,1,300) "
                  "from messages where role='user' and content like ? "
                  "order by id asc limit 5", ('%zgmf%',)).fetchall()

@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/2fa-bypass/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/2fa-bypass/SKILL.md on 2026-10-21 -->
 
 ---
 name: 2fa-bypass
@@ -13,7 +13,7 @@ description: >-
 version: 1.0.0
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/2fa-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/2fa-bypass/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/2fa-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/2fa-bypass/…')`，不要相对 `references/legacy/` 解析。
 
 
 # 2FA/MFA 绕过完整手法

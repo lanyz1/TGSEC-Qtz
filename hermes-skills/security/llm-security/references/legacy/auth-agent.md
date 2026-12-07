@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/auth-agent/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/auth-agent/SKILL.md on 2026-10-21 -->
 
 ---
 name: auth-agent
@@ -8,7 +8,7 @@ description: >-
   受控密码测试为条件执行：根据用户授权、测试账号情况、验证码类型和登录保护强度自主决策。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/auth-agent`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/auth-agent/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/auth-agent`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/auth-agent/…')`，不要相对 `references/legacy/` 解析。
 
 # Auth Agent — 认证与会话类漏洞检测
 

@@ -1,7 +1,7 @@
-<!-- archived from <DSH_HOME>/skills/security/supply-chain-attack-recon/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/supply-chain-attack-recon/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/supply-chain-attack-recon/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/supply-chain-attack-recon/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/supply-chain-attack-recon/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/supply-chain-attack-recon/SKILL.md on 2026-10-21 -->
 
 ---
 name: supply-chain-attack-recon
@@ -10,11 +10,11 @@ sources: alex-birsan-dependency-confusion, supply-chain-research, github-actions
 report_count: 12
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/supply-chain-attack-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/supply-chain-attack-recon/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/supply-chain-attack-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/supply-chain-attack-recon/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/supply-chain-attack-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/supply-chain-attack-recon/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/supply-chain-attack-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/supply-chain-attack-recon/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/supply-chain-attack-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/supply-chain-attack-recon/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/supply-chain-attack-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/supply-chain-attack-recon/…')`，不要相对 `references/legacy/` 解析。
 
 ## When to use
 

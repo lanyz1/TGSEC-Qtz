@@ -6,9 +6,9 @@ metadata:
   category: "exploit"
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/information-disclosure-methodology/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/information-disclosure-methodology/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/information-disclosure-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/information-disclosure-methodology/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/information-disclosure-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/information-disclosure-methodology/…')`，不要相对 `references/legacy/` 解析。
 
 # 信息泄露方法论
 

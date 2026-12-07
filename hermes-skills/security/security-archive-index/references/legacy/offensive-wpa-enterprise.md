@@ -3,9 +3,9 @@ name: offensive-wpa-enterprise
 description: "WPA/WPA2/WPA3-Enterprise (802.1X / EAP) attack methodology — EAP method identification (PEAP-MSCHAPv2, EAP-TTLS, EAP-TLS, EAP-GTC, EAP-PWD, EAP-FAST), evil-twin RADIUS attacks with eaphammer for credential capture, MSCHAPv2 challenge-response cracking, EAP-TLS client certificate theft paths (DPAPI, NDES, AD CS auto-enrollment), supplicant validation bypass (missing server cert validation, missing CN pinning, BYOD misconfigurations), and post-capture pivots into AD via cracked domain credentials. Use for corporate Wi-Fi engagements where the network is 802.1X authenticated."
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/offensive-wpa-enterprise/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-wpa-enterprise/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-wpa-enterprise`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-wpa-enterprise/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-wpa-enterprise`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-wpa-enterprise/…')`，不要相对 `references/legacy/` 解析。
 
 # WPA-Enterprise (802.1X / EAP) Attacks
 

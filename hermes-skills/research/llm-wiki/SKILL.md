@@ -1,4 +1,5 @@
 ---
+layer: material
 name: llm-wiki
 aliases: ["模型知识库怎么建", "markdown笔记互相链", "本地wiki查资料", "攒一份能搜的笔记"]
 description: "Karpathy's LLM Wiki: build/query interlinked markdown KB."

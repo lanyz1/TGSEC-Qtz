@@ -13,7 +13,7 @@
 ## 先评估：名字引用 ≠ 已吸收
 
 ```bash
-rg -n '<repo-name>|security-audit-skill' <REPO> -g '*.md' | head
+rg -n '<repo-name>|security-audit-skill' /root/TGSEC-Qtzuu -g '*.md' | head
 # 只有「开源参考」一行 = 未吸收
 # 有独立目录 + schema/validators + README 路径 = 已吸收
 ```

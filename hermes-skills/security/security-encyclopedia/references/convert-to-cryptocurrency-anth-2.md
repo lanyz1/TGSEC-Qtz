@@ -71,8 +71,8 @@ Settings:
 2. Configure protected folders: Add custom paths
    - \\fileserver\shares\finance
    - \\fileserver\shares\hr
-   - C:\Users\<USER>\Documents
-   - C:\Users\<USER>\Desktop
+   - C:\Users\*\Documents
+   - C:\Users\*\Desktop
 
 3. Configure allowed applications: Whitelist trusted apps
    - C:\Program Files\Microsoft Office\*

@@ -38,14 +38,14 @@ subprocess.run(cmd, input=payload, capture_output=True)   # stdin，不进 argv
 
 ## 隔离
 
-远端独有 → `<DSH_HOME>/skills_quarantine_20261121/<原相对路径>`：`.31` 30 个、`.60` 5 个、`.149` 30 个；
+远端独有 → `/root/.hermes/skills_quarantine_20261121/<原相对路径>`：`.31` 30 个、`.60` 5 个、`.149` 30 个；
 `.31` 另有 5 个嵌套 dot-state（`security/.usage.json`、`security/.hub/lock.json`、`security/.curator_ledger.jsonl`、
 `security/.bundled_manifest`、`security/.usage.json.lock`）单独挪走。
 
 ## 重建
 
 ```
-{{"db": "<DSH_HOME>/arsenal/arsenal.db", "total": 2883, "enabled": 683, "disabled": 2200, "legacy": 1856}}
+{{"db": "/root/.hermes/arsenal/arsenal.db", "total": 2883, "enabled": 683, "disabled": 2200, "legacy": 1856}}
 ```
 
 三台输出逐字相同（`.149` 的 db 字节数略小，sqlite 页布局差异，行数一致即可）。

@@ -10,7 +10,7 @@ description: Use when pentesting huitun/灰豚/央选 or supsaas/sviptrader.
 目标出现：`huitun.com`、灰豚、央选、`supsaas.com`、`sviptrader.com`、`chaoyongtuan.com`、`yangxuan.net`、`desktop.sviptrader.com`、`yx-*` OSS 桶、`dyapi/seller-api/partner-api/talent-api/daren-api/anchor-api`。
 
 ## 交付路径
-- 报告集：`C:\Users\<USER>\Desktop\01_渗透报告\huitun灰豚\`（总报告 + H1~H6 + 整合分析 + README）
+- 报告集：`C:\Users\Administrator\Desktop\01_渗透报告\huitun灰豚\`（总报告 + H1~H6 + 整合分析 + README）
 - 源数据/源码：`D:\渗透\huitun_recon\`（`opsrc\` yx-api 生产 PHP 源码、`db\` DBS 备份 Parquet、`db_out\` 离线脱库产物）
 - 桶盘点落盘：`huitun灰豚\zz_buckets.txt`、`zz_buckets_full.txt`
 

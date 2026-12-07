@@ -172,7 +172,7 @@ pic.php?url=cGljLnBocA==  # pic.php的Base64
 # 历史记录 (信息金矿)
 /root/.bash_history
 /home/[user]/.bash_history
-<WORKDIR>/.bash_history   # Web用户
+/home/www/.bash_history   # Web用户
 
 # 进程信息
 /proc/self/environ

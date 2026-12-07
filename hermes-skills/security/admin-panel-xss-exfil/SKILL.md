@@ -2,6 +2,7 @@
 name: admin-panel-xss-exfil
 aliases: ["存起来的xss打到后台", "上传的xss等管理员点", "后台管理员会看我传的东西吗", "存储型xss偷管理员cookie", "传个xss等后台来审"]
 description: Use when a stored XSS/upload can reach an admin panel.
+tags: [reach, stored]
 ---
 
 # Admin-panel XSS exfiltration

@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/go-rust-reverse/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/go-rust-reverse/SKILL.md on 2026-10-21 -->
 
 ---
 name: go-rust-reverse
@@ -7,7 +7,7 @@ description: >-
   rust_begin_unwind、stripped Go 面板。普通 C/ELF 走 ghidra/ida/binary-pwn。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/go-rust-reverse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/go-rust-reverse/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/go-rust-reverse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/go-rust-reverse/…')`，不要相对 `references/legacy/` 解析。
 
 # go-rust-reverse（测绘引擎）
 

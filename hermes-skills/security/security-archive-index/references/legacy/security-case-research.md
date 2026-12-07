@@ -4,9 +4,9 @@ aliases: ["全网找writeup", "搜渗透案例文章", "Google新闻抓安全案
 description: "挖掘全网渗透案例时使用: writeup数据库 + Google News RSS + 反爬绕过方法论。"
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/security-case-research/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/security-case-research/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/security-case-research`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/security-case-research/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/security-case-research`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/security-case-research/…')`，不要相对 `references/legacy/` 解析。
 
 # 公开安全案例研究(Writeup 挖掘 + 事件验证)
 
@@ -96,7 +96,7 @@ web.endpoints.http.body:"bot_token"            # Web Properties 资产
 用户已登录过的 Censys profile(如 chrome_censys)的 Cookies 库里存有
 auth_v1 / search.censys.io.session.id / cf_clearance / csrf_v2, 长期有效(expires 到 2090)。
 启动 CDP Chrome 复用:
-  chrome.exe --remote-debugging-port=9227 --user-data-dir="C:\Users\<USER>\chrome_censys"
+  chrome.exe --remote-debugging-port=9227 --user-data-dir="C:\Users\Administrator\chrome_censys"
 然后 Network.getAllCookies 或直接导航搜索页即可;浏览器在跑时 DB 被锁,
 不要直接 sqlite 复制(WinError 32), 走 CDP 拿 cookies 最稳。
 ```

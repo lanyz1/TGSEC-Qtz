@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/binary-diff/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/binary-diff/SKILL.md on 2026-10-21 -->
 
 ---
 name: binary-diff
@@ -9,7 +9,7 @@ description: |
  触发关键词：符号迁移、bindiff、跨版本、PDB 缺失、函数偏移迁移、symbol migration、binary diff、版本对比。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/binary-diff`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/binary-diff/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/binary-diff`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/binary-diff/…')`，不要相对 `references/legacy/` 解析。
 
 # 跨版本符号迁移 (Binary Diff)
 

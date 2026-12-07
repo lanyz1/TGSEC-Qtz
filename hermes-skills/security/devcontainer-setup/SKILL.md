@@ -283,8 +283,8 @@ Pattern for new mounts in `devcontainer.json`:
 ```
 
 Common additions:
-- `source={{PROJECT_SLUG}}-cargo-${devcontainerId},target=<WORKDIR>/.cargo,type=volume` (Rust)
-- `source={{PROJECT_SLUG}}-go-${devcontainerId},target=<WORKDIR>/go,type=volume` (Go)
+- `source={{PROJECT_SLUG}}-cargo-${devcontainerId},target=/home/vscode/.cargo,type=volume` (Rust)
+- `source={{PROJECT_SLUG}}-go-${devcontainerId},target=/home/vscode/go,type=volume` (Go)
 
 ---
 

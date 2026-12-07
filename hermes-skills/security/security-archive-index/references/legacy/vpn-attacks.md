@@ -4,9 +4,9 @@ aliases: ["野蛮模式能抓到哈希吗", "vpn弱加密套件怎么试", "open
 description: "VPN assessment — IKE aggressive mode, weak ciphers, certificate validation bypass, split tunneling abuse. Trigger: vpn, ipsec, ike, openvpn, wireguard."
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/vpn-attacks/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/vpn-attacks/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/vpn-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/vpn-attacks/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/vpn-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/vpn-attacks/…')`，不要相对 `references/legacy/` 解析。
 
 # VPN 边界设备攻击面(SSL VPN 门户 / IKE / 证书解析器)
 

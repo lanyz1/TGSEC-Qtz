@@ -1,6 +1,5 @@
 ---
 name: mathjs-sandbox-escape-rce
-aliases: ["计算接口能执行命令吗", "表达式求值弹shell", "公式接口传命令能跑吗", "算数接口能不能getshell"]
 description: "Use when math.js evaluate endpoint. Sandbox RCE."
 ---
 # CVE-2026-40897 Math.js Sandbox Escape → RCE

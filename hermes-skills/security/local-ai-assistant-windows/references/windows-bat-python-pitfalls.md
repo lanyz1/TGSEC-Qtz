@@ -34,7 +34,7 @@ for s in (sys.stdin, sys.stdout):
 **症状**: 终端里 `python -c "import requests"` 正常, 但用户双击 bat 报 `No module named 'requests'`。
 
 **根因**: 本机 PATH 里 `python` 可能指向 Hermes 自己的 venv
-(`C:\Users\<USER>\AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe`),
+(`C:\Users\Administrator\AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe`),
 而 pip install 装的包进了**另一个** venv (如 `D:\xibei\venv`)。两个环境互相看不见。
 
 **诊断**:

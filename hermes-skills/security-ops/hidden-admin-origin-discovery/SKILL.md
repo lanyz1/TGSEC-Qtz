@@ -1,7 +1,7 @@
 ---
 name: hidden-admin-origin-discovery
 aliases: ["只有IP找不到后台", "真实管理面板怎么挖", "后台藏在哪个端口", "裸IP后面的管理页"]
-description: "Use when a bare-IP target hides its admin panel."
+description: Use when a bare-IP target hides its admin panel. 口语：怎么把真实的管理面板挖出来
 version: 1.0.0
 tags: [recon, admin-panel, cloudflare, vhost, shodan, review-queue, cn-platform]
 ---

@@ -6,9 +6,9 @@ version: 0.1.0
 tags: [ratelimit, xff, login, auth-middleware, secret-gate, python-panel]
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/app-layer-login-ratelimit/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/app-layer-login-ratelimit/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/app-layer-login-ratelimit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/app-layer-login-ratelimit/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/app-layer-login-ratelimit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/app-layer-login-ratelimit/…')`，不要相对 `references/legacy/` 解析。
 
 # App-layer 登录限速键 · 全局写中间件路由预言机
 

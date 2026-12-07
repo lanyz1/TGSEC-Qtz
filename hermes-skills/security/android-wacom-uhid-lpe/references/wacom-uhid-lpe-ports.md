@@ -8,8 +8,8 @@
 | `Yunnijian/CVE-2026-99491` | 6.18.21-android17 | OnePlus 16 `PYB110`，`g7fcbffcad3e1` | EXP：KernelSU LKM 从 shell 域加载，zygote 重启后 Wi-Fi/截图正常 |
 
 本地路径：
-- `<REPO>/domains/0day-exploits/gh-2026-batch/woshigenm__CVE-2026-99491`
-- `<REPO>/domains/0day-exploits/gh-2026-batch/Yunnijian__CVE-2026-99491`
+- `/root/TGSEC-Qtzuu/domains/0day-exploits/gh-2026-batch/woshigenm__CVE-2026-99491`
+- `/root/TGSEC-Qtzuu/domains/0day-exploits/gh-2026-batch/Yunnijian__CVE-2026-99491`
 
 ## 上游修复
 

@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/offensive-anti-forensics/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-anti-forensics/SKILL.md on 2026-10-21 -->
 
 ---
 name: offensive-anti-forensics
 description: "Anti-forensics and evidence destruction techniques for red team operators conducting authorized engagements. Covers log clearing on Windows (wevtutil, Clear-EventLog, ETW provider patching) and Linux (journal truncation, utmp/wtmp binary editing, syslog manipulation), timestamp manipulation via Timestomp and SetMACE to defeat timeline analysis, filesystem-level anti-forensics including NTFS Alternate Data Streams for payload hiding and secure deletion with sdelete/shred, memory artifact removal to counter live forensics, disk artifact manipulation targeting MFT entries and USN journal records, network forensics evasion through encrypted C2 channels and DNS-over-HTTPS tunneling, and anti-VM/sandbox detection to avoid dynamic analysis environments. Tools: Timestomp, wevtutil, sdelete, shred, MimiPenguin, Invoke-Phant0m. Aligns to MITRE ATT&CK T1070 (Indicator Removal), T1027 (Obfuscated Files or Information), T1497 (Virtualization/Sandbox Evasion). Each technique includes the forensic artifact it targets, the destruction or manipulation method, and the defender perspective so operators understand detection gaps they must account for."
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-anti-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-anti-forensics/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-anti-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-anti-forensics/…')`，不要相对 `references/legacy/` 解析。
 
 # Offensive Anti-Forensics
 
@@ -246,18 +246,18 @@ NTFS ADS allows you to attach data to a file without changing its visible size o
 
 ```cmd
 rem Hide payload in an ADS attached to a benign file
-type payload.exe > C:\Users\<USER>\Documents\readme.txt:payload.exe
+type payload.exe > C:\Users\Public\Documents\readme.txt:payload.exe
 
 rem Execute from ADS (varies by Windows version and payload type)
-wmic process call create "C:\Users\<USER>\Documents\readme.txt:payload.exe"
+wmic process call create "C:\Users\Public\Documents\readme.txt:payload.exe"
 
 rem List ADS on a file
-dir /r C:\Users\<USER>\Documents\readme.txt
+dir /r C:\Users\Public\Documents\readme.txt
 
 rem PowerShell ADS operations
-Set-Content -Path "C:\Users\<USER>\readme.txt" -Stream "hidden" -Value "config data"
-Get-Content -Path "C:\Users\<USER>\readme.txt" -Stream "hidden"
-Get-Item -Path "C:\Users\<USER>\readme.txt" -Stream *
+Set-Content -Path "C:\Users\Public\readme.txt" -Stream "hidden" -Value "config data"
+Get-Content -Path "C:\Users\Public\readme.txt" -Stream "hidden"
+Get-Item -Path "C:\Users\Public\readme.txt" -Stream *
 ```
 
 ### Secure Deletion

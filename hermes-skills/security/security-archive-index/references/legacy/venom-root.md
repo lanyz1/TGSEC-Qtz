@@ -7,9 +7,9 @@ description: >-
   从「能碰文件」到「永久root」的一条龙杀伤链。用户提到投毒、夺root、提权、CVE利用、免杀、持久化、pickle投毒、模型投毒、依赖投毒时使用。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/venom-root/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/venom-root/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/venom-root`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/venom-root/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/venom-root`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/venom-root/…')`，不要相对 `references/legacy/` 解析。
 
 # 毒牙 · VENOM-ROOT v2.6（投毒夺root全链术）
 

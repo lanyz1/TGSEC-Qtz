@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/hunt-mfa-bypass/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hunt-mfa-bypass/SKILL.md on 2026-10-21 -->
 
 ---
 name: hunt-mfa-bypass
@@ -10,7 +10,7 @@ category: redteam
 tags: [mfa, bypass, hunt, redteam]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-mfa-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-mfa-bypass/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/hunt-mfa-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-mfa-bypass/…')`，不要相对 `references/legacy/` 解析。
 
 ## 19. MFA / 2FA BYPASS
 > Growing bug class — 7 distinct patterns. Pays High/Critical when it enables ATO without prior session.

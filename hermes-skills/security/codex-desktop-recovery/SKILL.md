@@ -31,7 +31,7 @@ UI 索引库 `sqlite/codex-dev.db` 的 `local_thread_catalog` 表被重建/损�
 - App 更新/重装后侧边栏列表只剩几条旧记录
 - 需要确认 Codex 桌面版会话数据是否可恢复
 
-## 数据布局（CODEX_HOME = C:\Users\<USER>\.codex）
+## 数据布局（CODEX_HOME = C:\Users\Administrator\.codex）
 
 | 文件 | 角色 | 判断依据 |
 |---|---|---|

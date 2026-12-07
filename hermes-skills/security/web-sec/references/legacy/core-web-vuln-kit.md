@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/core-web-vuln-kit/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/core-web-vuln-kit/SKILL.md on 2026-10-21 -->
 
 ---
 name: core-web-vuln-kit
@@ -9,7 +9,7 @@ description: >-
  假支付/Actuator/FastAdmin/Jeecg 仍走专卡。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/core-web-vuln-kit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/core-web-vuln-kit/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/core-web-vuln-kit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/core-web-vuln-kit/…')`，不要相对 `references/legacy/` 解析。
 
 # 核心 Web 漏洞面（Cursor Skill）
 

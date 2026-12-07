@@ -1,4 +1,5 @@
 ---
+layer: material
 name: notion
 aliases: ["批量建文档页面", "把笔记导成markdown", "知识库接口怎么调", "命令行里写笔记", "团队wiki怎么拉下来"]
 description: "Notion API + ntn CLI: pages, databases, markdown, Workers."

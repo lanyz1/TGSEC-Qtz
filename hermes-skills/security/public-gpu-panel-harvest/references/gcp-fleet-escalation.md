@@ -62,8 +62,8 @@ imp     → iamcredentials generateAccessToken 冒充同项目 SA（editor 隐�
 167.172.175.48:8188   comfyui  RTX 3090 24GB   NOAUTH
 137.117.56.150:8188   comfyui  Tesla T4 15.6GB  NOAUTH
 18.153.83.251:8188    comfyui  NVIDIA L4 22GB   NOAUTH
-<TARGET_IP>:8888      jupyter  last_activity 2026-11-20T02:37Z  NOAUTH
-<TARGET_IP>:48888  jupyter  NOAUTH
+52.51.65.79:8888      jupyter  last_activity 2026-11-20T02:37Z  NOAUTH
+139.30.204.212:48888  jupyter  NOAUTH
 34.194.217.160:80     DEAD（80 口已下线）
 ```
 

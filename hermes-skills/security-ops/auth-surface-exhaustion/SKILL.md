@@ -1,6 +1,5 @@
 ---
 name: auth-surface-exhaustion
-aliases: ["后台登录死活进不去", "admin密码试遍了", "登录绕过全试完没戏"]
 description: Use when an admin login resists every bypass.
 ---
 

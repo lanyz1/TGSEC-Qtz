@@ -11,9 +11,9 @@ metadata:
     related_skills: [signed-api-gate-oracle-hunt, 2fa-otp-bypass, captcha-registration-bypass]
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/time-sensitive-credential-diagnostics/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/time-sensitive-credential-diagnostics/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/time-sensitive-credential-diagnostics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/time-sensitive-credential-diagnostics/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/time-sensitive-credential-diagnostics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/time-sensitive-credential-diagnostics/…')`，不要相对 `references/legacy/` 解析。
 
 # 时间敏感凭据被拒的诊断序(TOTP / OTP / 时间戳签名 / nonce / TTL)
 

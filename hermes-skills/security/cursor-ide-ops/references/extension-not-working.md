@@ -9,7 +9,7 @@ Cursor/VS Code 系把扩展启用状态存在 SQLite,不是明文配置:
 
 ```python
 import sqlite3, json
-p = r'C:\Users\<USER>\AppData\Roaming\Cursor\User\globalStorage\state.vscdb'
+p = r'C:\Users\<用户>\AppData\Roaming\Cursor\User\globalStorage\state.vscdb'
 con = sqlite3.connect(p)
 r = con.execute("SELECT value FROM ItemTable WHERE key='extensionsIdentifiers/disabled'").fetchone()
 print([x['id'] for x in json.loads(r[0])] if r else '无禁用项')

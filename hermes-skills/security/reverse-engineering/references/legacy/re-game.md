@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/re-game/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/re-game/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-game
@@ -7,7 +7,7 @@ description: >
 capabilities: [game-analysis]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/re-game`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-game/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/re-game`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-game/…')`，不要相对 `references/legacy/` 解析。
 
 # 游戏逆向（Unity / Unreal / Lua 脚本引擎 / 图形 Shader）
 

@@ -3,9 +3,9 @@ name: redteam-payload-detail-pack
 description: Domain routing and boundary guidance for authorized payload construction and weaponization analysis, including shellcode, file format payloads, phishing…
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/redteam-payload-detail-pack/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/redteam-payload-detail-pack/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/redteam-payload-detail-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/redteam-payload-detail-pack/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/redteam-payload-detail-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-payload-detail-pack/…')`，不要相对 `references/legacy/` 解析。
 
 # Payload 构造与武器化
 

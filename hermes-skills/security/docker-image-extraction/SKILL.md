@@ -1,7 +1,7 @@
 ---
 name: docker-image-extraction
 aliases: ["没docker客户端怎么拉镜像", "registry上直接扒镜像", "镜像仓库拉不下来", "从镜像里抠出服务端程序", "拉镜像registry"]
-description: 拉镜像/registry API/OCI manifest/镜像解包, 无 docker 客户端提取服务端二进制逆向。
+description: 拉镜像/registry API/OCI manifest/镜像解包, 无 docker 客户端提取服务端二进制逆向。触发词：没有容器运行时、从镜像仓库扒服务端程序、registry/OCI manifest 解包。
 ---
 
 # Docker Image Extraction(镜像拉取与分析)

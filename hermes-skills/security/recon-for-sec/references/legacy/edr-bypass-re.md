@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/edr-bypass-re/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/edr-bypass-re/SKILL.md on 2026-10-21 -->
 
 ---
 name: edr-bypass-re
@@ -8,7 +8,7 @@ description: >-
   WAF/流量走 evasion-kit，不要和本卡混。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/edr-bypass-re`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/edr-bypass-re/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/edr-bypass-re`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/edr-bypass-re/…')`，不要相对 `references/legacy/` 解析。
 
 # edr-bypass-re（测绘引擎）
 

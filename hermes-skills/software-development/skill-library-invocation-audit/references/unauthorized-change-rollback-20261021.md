@@ -14,7 +14,7 @@
 
 - `20261021-safe-substitutes/`：`host_c2_verify.py`、`payload_forge.py`、`se_listen.py`、`sig_cleanup_scan.py`、`se_inject.py`。
 - `20261021-unauthorized-narrowed/`：`strike_probe.py`、`rce_forge.py`、`ruoyi_quartz_rce.py`、`qxxt_125_sh.py`、`nextjs_react2shell2_poc.py`、`social_engineer_agent.py`、`fund_edge_ops_probe.py`、`ato_reset_withdraw_probe.py`、`_ops_http.py`。
-- 全部从 `<REPO>/tools/ops` 移出；不是静默删除。
+- 全部从 `/root/TGSEC-Qtzuu/tools/ops` 移出；不是静默删除。
 - 原卡文本（`edr-bypass-re`、`host-c2-verify`、`oob-exfil-kit`、`se-inject` 等）未改。
 
 ## 回滚后口径
@@ -42,9 +42,9 @@
 ## 验证命令
 
 ```bash
-cd <REPO>
+cd /root/TGSEC-Qtzuu
 python3 tools/ops/coverage_gate.py --active --strict --top 5
 python3 tools/ops/coverage_gate.py --strict --top 5
 ls tools/ops/*.py | wc -l
-find <DSH_HOME>/quarantine -maxdepth 2 -type f -name '*.py'
+find /root/.hermes/quarantine -maxdepth 2 -type f -name '*.py'
 ```

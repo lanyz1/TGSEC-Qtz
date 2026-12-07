@@ -1,9 +1,9 @@
 # TikFlow — TikTok 海外投流 SaaS 平台 (tk投流项目)
 
 ## 位置与副本
-- **ACTIVE**: `C:\Users\<USER>\Desktop\touliu` (git W1–W15, 最近改动 2026-07-31)
+- **ACTIVE**: `C:\Users\Administrator\Desktop\touliu` (git W1–W15, 最近改动 2026-07-31)
 - **STALE 副本**: `D:\Codex\touliu` (2026-06-29 旧快照, 勿改勿部署)
-- 需求/运营资料: `C:\Users\<USER>\Desktop\出海\` — `touliu.txt`=需求(5条), `tk账号.txt`=养号清单, `tk一些网站.txt`=资源(白号/ID/VPN路由), 海报/素材/外链素材
+- 需求/运营资料: `C:\Users\Administrator\Desktop\出海\` — `touliu.txt`=需求(5条), `tk账号.txt`=养号清单, `tk一些网站.txt`=资源(白号/ID/VPN路由), 海报/素材/外链素材
 - ⚠️ `D:\Codex\tiktok` 实为 Qavlixor 商城代码, 与 TikFlow 无关 (文件夹名误导)
 
 ## 技术栈

@@ -96,7 +96,7 @@ python3 <本卡>/scripts/refresh_card_index.py --dry-run <卡名>
 诊断（两行，别猜）：
 
 ```bash
-python3 <DSH_HOME>/arsenal/skill_find.py "<中文查询>" --top 20 | grep -n "<正主卡名>"
+python3 /root/.hermes/arsenal/skill_find.py "<中文查询>" --top 20 | grep -n "<正主卡名>"
 # 不在前 3 = 被稀释；不在前 20 = 召回层没进（词只写在正文）
 ```
 
@@ -142,9 +142,9 @@ top1 必须是该产品的卡；命中一张「通用方法论」卡就是踩了
 ## 三、反查验证（交付前最后一步）
 
 ```bash
-python3 <DSH_HOME>/arsenal/skill_find.py "mtu 黑洞" --top 3        # 实测 1111
-python3 <DSH_HOME>/arsenal/skill_find.py "quic http3 握手" --top 3  # 实测 1153
-python3 <DSH_HOME>/arsenal/skill_find.py "udp 静默" --top 3         # 实测 742
+python3 /root/.hermes/arsenal/skill_find.py "mtu 黑洞" --top 3        # 实测 1111
+python3 /root/.hermes/arsenal/skill_find.py "quic http3 握手" --top 3  # 实测 1153
+python3 /root/.hermes/arsenal/skill_find.py "udp 静默" --top 3         # 实测 742
 ```
 
 判据：**top1 必须是刚改的那张卡**。不是 → 关键词没进可检索面，回去改 description/tags/标题，别改正文。

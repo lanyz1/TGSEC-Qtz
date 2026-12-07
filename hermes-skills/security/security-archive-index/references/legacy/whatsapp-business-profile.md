@@ -9,9 +9,9 @@ tier: general
 pack: survey-skill
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/whatsapp-business-profile/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/whatsapp-business-profile/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/whatsapp-business-profile`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/whatsapp-business-profile/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/whatsapp-business-profile`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/whatsapp-business-profile/…')`，不要相对 `references/legacy/` 解析。
 
 # whatsapp-business-profile（测绘引擎）
 

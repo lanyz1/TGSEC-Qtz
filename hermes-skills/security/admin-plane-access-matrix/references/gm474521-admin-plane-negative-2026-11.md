@@ -195,7 +195,7 @@ assets/data/dcloud_control.xml              ← <app appid="H56D09F03" appver="1
 
 | 主机 | 角色 | 状态 |
 |---|---|---|
-| `u.t.dar100.cn` | 商家登录/注册（"登录-盟主"） | 200，`<WORKDIR>/register` 开放，短信码需图形码（ddddocr 可过） |
+| `u.t.dar100.cn` | 商家登录/注册（"登录-盟主"） | 200，`/home/user/register` 开放，短信码需图形码（ddddocr 可过） |
 | `b.t.dar100.cn` | 商家端 SPA | 200，bundle 5.2 MB（dev 构建，带 `src/requestConfig/api.js` 路径） |
 | `admin.t.dar100.cn` | **运营管理平台** | **登录页活**：`/admin/login/index` 6283B，Metronic 模板，`username/password/captcha/remember` |
 

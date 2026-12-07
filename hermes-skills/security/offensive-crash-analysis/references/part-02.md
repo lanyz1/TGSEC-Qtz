@@ -458,13 +458,13 @@ WRITE of size 18 at 0x50200000001a thread T0
     #1 0x5ac25166523d in main src/heap.c:6
     #2 0x77322662a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
     #3 0x77322662a28a in __libc_start_main_impl ../csu/libc-start.c:360
-    #4 0x5ac251665144 in _start (<WORKDIR>/crash_analysis_lab/heap+0x1144) (BuildId: 060cf895aa12e860df15a930f5880bac28c424b2)
+    #4 0x5ac251665144 in _start (/home/dev/crash_analysis_lab/heap+0x1144) (BuildId: 060cf895aa12e860df15a930f5880bac28c424b2)
 0x50200000001a is located 0 bytes after 10-byte region [0x502000000010,0x50200000001a)
 allocated by thread T0 here:
     #1 0x5ac25166521e in main src/heap.c:5
     #2 0x77322662a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
     #3 0x77322662a28a in __libc_start_main_impl ../csu/libc-start.c:360
-    #4 0x5ac251665144 in _start (<WORKDIR>/crash_analysis_lab/heap+0x1144) (BuildId: 060cf895aa12e860df15a930f5880bac28c424b2)
+    #4 0x5ac251665144 in _start (/home/dev/crash_analysis_lab/heap+0x1144) (BuildId: 060cf895aa12e860df15a930f5880bac28c424b2)
 SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
 Shadow bytes around the buggy address:
   0x501ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
@@ -529,7 +529,7 @@ WRITE of size 29 at 0x732093f00030 thread T0
     #2 0x5a7f7e0e5314 in main src/stack.c:9
     #3 0x73209602a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
     #4 0x73209602a28a in __libc_start_main_impl ../csu/libc-start.c:360
-    #5 0x5a7f7e0e5144 in _start (<WORKDIR>/crash_analysis_lab/stack+0x1144) (BuildId: 03503cc1bce726df73220dfdcbbb15bc88eceb61)
+    #5 0x5a7f7e0e5144 in _start (/home/dev/crash_analysis_lab/stack+0x1144) (BuildId: 03503cc1bce726df73220dfdcbbb15bc88eceb61)
 
 Address 0x732093f00030 is located in stack of thread T0 at offset 48 in frame
     #0 0x5a7f7e0e5218 in vulnerable_function src/stack.c:3
@@ -589,7 +589,7 @@ WRITE of size 4 at 0x502000000010 thread T0
     #0 0x59df62e93266 in main src/uaf.c:8
     #1 0x7c6892c2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
     #2 0x7c6892c2a28a in __libc_start_main_impl ../csu/libc-start.c:360
-    #3 0x59df62e93104 in _start (<WORKDIR>/crash_analysis_lab/uaf+0x1104) (BuildId: c4ef3acea8680ee4593d16ce8307652cb859190c)
+    #3 0x59df62e93104 in _start (/home/dev/crash_analysis_lab/uaf+0x1104) (BuildId: c4ef3acea8680ee4593d16ce8307652cb859190c)
 
 0x502000000010 is located 0 bytes inside of 4-byte region [0x502000000010,0x502000000014)
 freed by thread T0 here:
@@ -597,14 +597,14 @@ freed by thread T0 here:
     #1 0x59df62e9322f in main src/uaf.c:7
     #2 0x7c6892c2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
     #3 0x7c6892c2a28a in __libc_start_main_impl ../csu/libc-start.c:360
-    #4 0x59df62e93104 in _start (<WORKDIR>/crash_analysis_lab/uaf+0x1104) (BuildId: c4ef3acea8680ee4593d16ce8307652cb859190c)
+    #4 0x59df62e93104 in _start (/home/dev/crash_analysis_lab/uaf+0x1104) (BuildId: c4ef3acea8680ee4593d16ce8307652cb859190c)
 
 previously allocated by thread T0 here:
     #0 0x7c68930fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
     #1 0x59df62e931de in main src/uaf.c:5
     #2 0x7c6892c2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
     #3 0x7c6892c2a28a in __libc_start_main_impl ../csu/libc-start.c:360
-    #4 0x59df62e93104 in _start (<WORKDIR>/crash_analysis_lab/uaf+0x1104) (BuildId: c4ef3acea8680ee4593d16ce8307652cb859190c)
+    #4 0x59df62e93104 in _start (/home/dev/crash_analysis_lab/uaf+0x1104) (BuildId: c4ef3acea8680ee4593d16ce8307652cb859190c)
 
 SUMMARY: AddressSanitizer: heap-use-after-free src/uaf.c:8 in main
 Shadow bytes around the buggy address:
@@ -656,7 +656,7 @@ gcc -g -O0 -fsanitize=address -fno-omit-frame-pointer -D_FORTIFY_SOURCE=0 src/df
     #1 0x651975eaa1da in main src/df.c:7
     #2 0x71e78a22a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
     #3 0x71e78a22a28a in __libc_start_main_impl ../csu/libc-start.c:360
-    #4 0x651975eaa0e4 in _start (<WORKDIR>/crash_analysis_lab/df+0x10e4) (BuildId: 9e41cb0cfeda12d633976b0ec4789b8bbcf76d11)
+    #4 0x651975eaa0e4 in _start (/home/dev/crash_analysis_lab/df+0x10e4) (BuildId: 9e41cb0cfeda12d633976b0ec4789b8bbcf76d11)
 
 0x502000000010 is located 0 bytes inside of 10-byte region [0x502000000010,0x50200000001a)
 freed by thread T0 here:
@@ -664,14 +664,14 @@ freed by thread T0 here:
     #1 0x651975eaa1ce in main src/df.c:6
     #2 0x71e78a22a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
     #3 0x71e78a22a28a in __libc_start_main_impl ../csu/libc-start.c:360
-    #4 0x651975eaa0e4 in _start (<WORKDIR>/crash_analysis_lab/df+0x10e4) (BuildId: 9e41cb0cfeda12d633976b0ec4789b8bbcf76d11)
+    #4 0x651975eaa0e4 in _start (/home/dev/crash_analysis_lab/df+0x10e4) (BuildId: 9e41cb0cfeda12d633976b0ec4789b8bbcf76d11)
 
 previously allocated by thread T0 here:
     #0 0x71e78a6fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
     #1 0x651975eaa1be in main src/df.c:5
     #2 0x71e78a22a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
     #3 0x71e78a22a28a in __libc_start_main_impl ../csu/libc-start.c:360
-    #4 0x651975eaa0e4 in _start (<WORKDIR>/crash_analysis_lab/df+0x10e4) (BuildId: 9e41cb0cfeda12d633976b0ec4789b8bbcf76d11)
+    #4 0x651975eaa0e4 in _start (/home/dev/crash_analysis_lab/df+0x10e4) (BuildId: 9e41cb0cfeda12d633976b0ec4789b8bbcf76d11)
 
 SUMMARY: AddressSanitizer: double-free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52 in free
 ==1388==ABORTING
@@ -719,7 +719,7 @@ Direct leak of 100 byte(s) in 1 object(s) allocated from:
     #1 0x5b8260bb219e in main src/ml.c:5
     #2 0x7536e1a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
     #3 0x7536e1a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
-    #4 0x5b8260bb20c4 in _start (<WORKDIR>/crash_analysis_lab/ml+0x10c4) (BuildId: a852beeb6801e117a58cb487aa280c8fb55a3964)
+    #4 0x5b8260bb20c4 in _start (/home/dev/crash_analysis_lab/ml+0x10c4) (BuildId: a852beeb6801e117a58cb487aa280c8fb55a3964)
 
 SUMMARY: AddressSanitizer: 100 byte(s) leaked in 1 allocation(s).
 Aborted
@@ -986,12 +986,12 @@ clang++-19 -fsanitize=memory -stdlib=libc++ -o msan src/msan.c
 
 ```text
 ==2329==WARNING: MemorySanitizer: use-of-uninitialized-value
-    #0 0x555555621d01 in main (<WORKDIR>/crash_analysis_lab/msan+0xcdd01) (BuildId: a1bfcfbc905803f4547f0977c2e647e8f076e8a8)
+    #0 0x555555621d01 in main (/home/dev/crash_analysis_lab/msan+0xcdd01) (BuildId: a1bfcfbc905803f4547f0977c2e647e8f076e8a8)
     #1 0x7ffff7a2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
     #2 0x7ffff7a2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
-    #3 0x5555555862f4 in _start (<WORKDIR>/crash_analysis_lab/msan+0x322f4) (BuildId: a1bfcfbc905803f4547f0977c2e647e8f076e8a8)
+    #3 0x5555555862f4 in _start (/home/dev/crash_analysis_lab/msan+0x322f4) (BuildId: a1bfcfbc905803f4547f0977c2e647e8f076e8a8)
 
-SUMMARY: MemorySanitizer: use-of-uninitialized-value (<WORKDIR>/crash_analysis_lab/msan+0xcdd01) (BuildId: a1bfcfbc905803f4547f0977c2e647e8f076e8a8) in main
+SUMMARY: MemorySanitizer: use-of-uninitialized-value (/home/dev/crash_analysis_lab/msan+0xcdd01) (BuildId: a1bfcfbc905803f4547f0977c2e647e8f076e8a8) in main
 Exiting
 ```
 
@@ -1329,12 +1329,12 @@ src/ubsan.c:11:15: runtime error: division by zero
 SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/ubsan.c:11:15
 UndefinedBehaviorSanitizer:DEADLYSIGNAL
 ==1189==ERROR: UndefinedBehaviorSanitizer: FPE on unknown address 0x5555b6f99873 (pc 0x5555b6f99873 bp 0x7ffe6cee6130 sp 0x7ffe6cee6110 T1189)
-    #0 0x5555b6f99873 in main <WORKDIR>/crash_analysis_lab/src/ubsan.c:11:15
+    #0 0x5555b6f99873 in main /home/dev/crash_analysis_lab/src/ubsan.c:11:15
     #1 0x73ccf2e2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
     #2 0x73ccf2e2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
-    #3 0x5555b6f6f3e4 in _start (<WORKDIR>/crash_analysis_lab/ubsan+0x53e4)
+    #3 0x5555b6f6f3e4 in _start (/home/dev/crash_analysis_lab/ubsan+0x53e4)
 UndefinedBehaviorSanitizer can not provide additional info.
-SUMMARY: UndefinedBehaviorSanitizer: FPE <WORKDIR>/crash_analysis_lab/src/ubsan.c:11:15 in main
+SUMMARY: UndefinedBehaviorSanitizer: FPE /home/dev/crash_analysis_lab/src/ubsan.c:11:15 in main
 ==1189==ABORTING
 ```
 

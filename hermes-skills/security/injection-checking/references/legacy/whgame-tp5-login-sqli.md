@@ -1,7 +1,7 @@
-<!-- archived from <DSH_HOME>/skills/security/whgame-tp5-login-sqli/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/whgame-tp5-login-sqli/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/whgame-tp5-login-sqli/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/whgame-tp5-login-sqli/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/whgame-tp5-login-sqli/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/whgame-tp5-login-sqli/SKILL.md on 2026-10-21 -->
 
 ---
 name: whgame-tp5-login-sqli
@@ -14,11 +14,11 @@ description: >-
  假支付走 payment-callback-forgery。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/whgame-tp5-login-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/whgame-tp5-login-sqli/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/whgame-tp5-login-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/whgame-tp5-login-sqli/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/whgame-tp5-login-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/whgame-tp5-login-sqli/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/whgame-tp5-login-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/whgame-tp5-login-sqli/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/whgame-tp5-login-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/whgame-tp5-login-sqli/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/whgame-tp5-login-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/whgame-tp5-login-sqli/…')`，不要相对 `references/legacy/` 解析。
 
 # 网狐 ThinkPHP 登录盲注（Cursor Skill）
 

@@ -1,7 +1,7 @@
 # Hermes 视觉辅助模型(auxiliary.vision)接中转
 
 > 场景:用户想让 Hermes 的 vision 工具(看图)走自己的 Claude/GPT 中转,而不是注册 OpenRouter/Google。
-> 2026-08-04 实测:用户桌面 Hermes 配置文件在 `C:\Users\<USER>\AppData\Local\hermes\profiles\sdsd\`。
+> 2026-08-04 实测:用户桌面 Hermes 配置文件在 `C:\Users\Administrator\AppData\Local\hermes\profiles\sdsd\`。
 
 ## 症状:vision 工具"不存在"/看不了图
 - `vision` toolset 显示 `✓ enabled`,但会话里 vision_analyze 工具不出现、`tool_search` 搜不到。

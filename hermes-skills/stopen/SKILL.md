@@ -1,6 +1,5 @@
 ---
 name: stopen
-aliases: ["自动打点那个agent", "让它自己跑一遍", "自动化渗透跑起来", "无人值守打点"]
 description: "Use for automated OODA-loop pentest agent."
 version: 1.0.0
 ---

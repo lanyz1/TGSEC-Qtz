@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/python-basehttp-panel/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/python-basehttp-panel/SKILL.md on 2026-10-21 -->
 
 ---
 name: python-basehttp-panel
@@ -6,7 +6,7 @@ description: "Use for Python BaseHTTP/http.server custom login panels."
 version: 0.1.0
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/python-basehttp-panel`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/python-basehttp-panel/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/python-basehttp-panel`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/python-basehttp-panel/…')`，不要相对 `references/legacy/` 解析。
 
 # Python BaseHTTPRequestHandler 自写登录面
 

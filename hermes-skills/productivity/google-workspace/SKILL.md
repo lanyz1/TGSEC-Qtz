@@ -1,4 +1,5 @@
 ---
+layer: material
 name: google-workspace
 aliases: ["用命令行读gmail", "谷歌邮箱批量拉邮件", "workspace日历怎么调", "gws工具怎么用"]
 description: "Gmail, Calendar, Drive, Docs, Sheets via gws CLI or Python."

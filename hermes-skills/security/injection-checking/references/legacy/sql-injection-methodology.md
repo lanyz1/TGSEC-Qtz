@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/sql-injection-methodology/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/sql-injection-methodology/SKILL.md on 2026-10-21 -->
 
 ---
 name: sql-injection-methodology
@@ -9,7 +9,7 @@ metadata:
   mitre_attack: "T1190,T1059"
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/sql-injection-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/sql-injection-methodology/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/sql-injection-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sql-injection-methodology/…')`，不要相对 `references/legacy/` 解析。
 
 # SQL 注入完整方法论
 

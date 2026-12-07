@@ -4,7 +4,7 @@
 
 拆法（保留语义、零删改）：
 
-1. 先备份：`tar czf /root/skill_backup_<date>.tar.gz -C <DSH_HOME> skills`。
+1. 先备份：`tar czf /root/skill_backup_<date>.tar.gz -C /root/.hermes skills`。
 2. 解析 frontmatter，按 `^## ` H2 块切分；保留 frontmatter + 开头 Metadata/Overview/Instructions，其余按 **≤12K 字符**（不是 12KB 字节；中文约 36KB 字节）分组写入 `references/part-XX.md`（文件名用标题 slug）。重卡宁可多几片，别让单片再读爆。
 3. SKILL.md 末尾加 `## 分册索引（按需加载，不要一次全读）`，逐条 `[标题](references/xxx.md) — N KB`。
 4. 目标 SKILL.md **≤12K 字符（约 20–36KB 字节，视中英比例）**；本次 5 张降到 21/4/14/10/3 KB 字节，refs 9/9/9/7/8 份。

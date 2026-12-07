@@ -1,4 +1,5 @@
 ---
+layer: material
 name: touchdesigner-mcp
 aliases: ["MCP接上TouchDesigner", "节点工程能不能远程改", "可视化工程怎么远程控"]
 description: Control TouchDesigner via twozero MCP.

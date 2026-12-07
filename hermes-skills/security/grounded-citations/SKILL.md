@@ -1,4 +1,5 @@
 ---
+layer: material
 name: grounded-citations
 aliases: ["回答要有出处能查", "结论得给引用来源", "别瞎编要能溯源"]
 description: "Ground answers and documents in cited, verifiable sources."

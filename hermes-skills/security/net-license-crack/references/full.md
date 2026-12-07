@@ -1,6 +1,6 @@
 # net-license-crack — 全文续篇
 
-> 主卡保留前 15 节；本文件从第 16 节起。原文件：`<DSH_HOME>/skills/security/net-license-crack/SKILL.md`
+> 主卡保留前 15 节；本文件从第 16 节起。原文件：`/root/.hermes/skills/security/net-license-crack/SKILL.md`
 
 ## 第一检查:代理/TUN 透明接管(最大坑,必须先排)
 
@@ -28,7 +28,7 @@ powershell "Get-CimInstance Win32_Process | Where-Object {$_.Name -match 'xray|s
 ```
 # ⭐ 第一选择(用户指定):白名单 DIRECT 优先 —— 不动 TUN,不影响电脑其他流量
 # 改 v2rayN 配置的 SystemProxyExceptions,把目标 IP/网段加进例外(分号分隔):
-#   C:\Users\<USER>\Desktop\新v2包\v2rayN-windows-64-SelfContained\guiConfigs\guiNConfig.json
+#   C:\Users\Administrator\Desktop\新v2包\v2rayN-windows-64-SelfContained\guiConfigs\guiNConfig.json
 #   "SystemProxyExceptions": "localhost;127.*;10.*;...;186.240.59.*;38.57.129.146"
 # 改完 v2rayN 会重新加载保留条目(实测保留)。但注意:此字段只影响系统代理,不影响 TUN gvisor 路由
 #   (TUN 开时关闭端口仍假 OK)。真正需要"端口真假"时,用下面的代理 10808 实测法。

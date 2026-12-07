@@ -1,7 +1,7 @@
 ---
 name: php-csrf-audit
 aliases: ["改状态的接口有没有防护", "token能不能绕过", "删订单接口能跨站打吗", "改密码接口校验来源吗", "跨站伪造请求能不能成"]
-description: PHP Web 源码 CSRF 审计工具。识别状态变更接口是否受 CSRF 保护，追踪 token 生成、校验与绕过条件，输出可利用性分级、PoC 与修复建议（禁止省略）。
+description: PHP Web 源码 CSRF 审计工具。识别状态变更接口是否受 CSRF 保护，追踪 token 生成、校验与绕过条件，输出可利用性分级、PoC 与修复建议（禁止省略）。 口语：帮我看看这套源码改状态的接口有没有跨站请求伪造防护
 ---
 
 # PHP CSRF 审计（php-csrf-audit）

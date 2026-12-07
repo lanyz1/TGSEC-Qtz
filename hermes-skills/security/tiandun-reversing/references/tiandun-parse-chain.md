@@ -51,7 +51,7 @@ SetWindowTextA 调用链: 0x56d78e <- 0x4dd102 <- 0x4d991d <- 0x4dc090 <- 0x4e1d
 ## 复现命令
 ```bash
 # 1. 重启程序到登录窗口,拿 PID
-powershell "Get-Process | Where-Object {$_.ProcessName -like '*4.15*'} | Stop-Process -Force; Start-Process 'C:\Users\<USER>\Desktop\后会无期4.15.exe' -WorkingDirectory 'C:\Users\<USER>\Desktop'"
+powershell "Get-Process | Where-Object {$_.ProcessName -like '*4.15*'} | Stop-Process -Force; Start-Process 'C:\Users\Administrator\Desktop\后会无期4.15.exe' -WorkingDirectory 'C:\Users\Administrator\Desktop'"
 # 2. 启动 fakeserver8(重放模式,测防重放)或 fakeserver7(转发真实)
 # 3. hook_arg1.py: hook 0x4dc290 dump arg1(含 connect 重定向)
 # 4. drive2.py 点登陆 → 看 arg1 dump + ret

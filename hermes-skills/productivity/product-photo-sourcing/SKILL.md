@@ -1,4 +1,5 @@
 ---
+layer: material
 name: product-photo-sourcing
 aliases: ["找商品真实实拍图", "这图是AI生成的吧", "图库批量抓图怎么搞", "商品图真假怎么判"]
 description: Use when 要给实物找全网真实实拍图,或判断商品图是实拍还是AI图. 图库批量抓取+真伪判据+图册交付.

@@ -11,9 +11,9 @@ metadata:
     related_skills: [network-pentest, middleware-unauth-family, password-cracking, heapdump-credential-hunter]
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/raw-wire-protocol-probing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/raw-wire-protocol-probing/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/raw-wire-protocol-probing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/raw-wire-protocol-probing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/raw-wire-protocol-probing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/raw-wire-protocol-probing/…')`，不要相对 `references/legacy/` 解析。
 
 # 裸 wire 协议探测与认证测试 (Raw Wire-Protocol Probing)
 

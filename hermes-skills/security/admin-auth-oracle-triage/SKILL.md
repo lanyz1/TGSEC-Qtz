@@ -1,7 +1,7 @@
 ---
 name: admin-auth-oracle-triage
 aliases: ["后台登录页能打开但进不去", "后台账号密码一直不对", "登录口能访问就是登不进"]
-description: Use when admin login is reachable but auth blocks you.
+description: Use when admin login is reachable but auth blocks you. 口语：后台登录页能打开但死活进不去
 version: 1.0.0
 tags: [admin-login, 2fa-oracle, lockout, egress-triage, go-gin]
 ---

@@ -1,6 +1,6 @@
 # business-logic-vulnerabilities — 全文续篇
 
-> 主卡保留前 3 节；本文件从第 4 节起。原文件：`<DSH_HOME>/skills/security/business-logic-vulnerabilities/SKILL.md`
+> 主卡保留前 3 节；本文件从第 4 节起。原文件：`/root/.hermes/skills/security/business-logic-vulnerabilities/SKILL.md`
 
 ## 4. COUPON AND REFERRAL ABUSE
 

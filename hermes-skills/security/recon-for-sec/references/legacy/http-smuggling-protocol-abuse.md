@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/http-smuggling-protocol-abuse/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/http-smuggling-protocol-abuse/SKILL.md on 2026-10-21 -->
 
 ---
 name: http-smuggling-protocol-abuse
@@ -12,7 +12,7 @@ metadata:
     related_skills: [web-ssrf, cdn-origin-tracing-v51, spring-security-csrf-bypass, surveyengine-knowledge-pack]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/http-smuggling-protocol-abuse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/http-smuggling-protocol-abuse/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/http-smuggling-protocol-abuse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/http-smuggling-protocol-abuse/…')`，不要相对 `references/legacy/` 解析。
 
 # HTTP 请求走私与协议滥用家族
 

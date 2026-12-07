@@ -4,9 +4,9 @@ aliases: ["Vault里密钥能掏出来吗", "零信任怎么绕过去", "SSO断�
 description: "Use when 打IAM/PAM/零信任:Vault、SSO断言、MFA弱面、微隔离。"
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/enterprise-iam-pam-zerotrust/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/enterprise-iam-pam-zerotrust/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/enterprise-iam-pam-zerotrust`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/enterprise-iam-pam-zerotrust/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/enterprise-iam-pam-zerotrust`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/enterprise-iam-pam-zerotrust/…')`，不要相对 `references/legacy/` 解析。
 
 # 企业 IAM / PAM / 零信任：审计与绕过
 

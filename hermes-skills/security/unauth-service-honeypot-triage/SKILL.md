@@ -1,7 +1,7 @@
 ---
 name: unauth-service-honeypot-triage
 aliases: ["这个是不是蜜罐在钓我", "扫到的无认证服务是假的吧", "怎么判断蜜罐", "打进去半天没反应是蜜罐吧"]
-description: Use when a "no-auth" scan hit may be a honeypot.
+description: Use when a "no-auth" scan hit may be a honeypot. 口语：怎么判断是不是蜜罐在钓我
 ---
 
 # 未授权服务真伪验证（先验货再谈利用）

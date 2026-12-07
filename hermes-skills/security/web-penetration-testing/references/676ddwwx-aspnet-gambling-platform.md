@@ -225,7 +225,7 @@ curl -s -H "Referer: https://qu18116.cn/Main/Stage?t=<token>&type=ao5&pwd=" \
 - ws: ws://127.0.0.1:51741/devtools/browser/xxx
 - http: 127.0.0.1:51741
 - Chrome: 148.0.7778.265
-- Chromedriver: C:\Users\<USER>\AppData\Roaming\BitBrowser\chromedriver\148\chromedriver.exe
+- Chromedriver: C:\Users\Administrator\AppData\Roaming\BitBrowser\chromedriver\148\chromedriver.exe
 
 **本地SQLite数据库路径:**
 `~/AppData/Roaming/BitBrowser/db.sqlite`

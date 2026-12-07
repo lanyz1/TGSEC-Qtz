@@ -5,16 +5,16 @@ description: 信息收集深度渗透测试专业技能（v3.0 高级版）：�
 version: 3.0.0
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/information-gathering/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/information-gathering/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/information-gathering/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/information-gathering/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/information-gathering/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/information-gathering/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/information-gathering`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/information-gathering/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/information-gathering`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/information-gathering/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/information-gathering`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/information-gathering/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/information-gathering`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/information-gathering/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/information-gathering`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/information-gathering/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/information-gathering`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/information-gathering/…')`，不要相对 `references/legacy/` 解析。
 
 # 信息收集深度测试技能（高级版）
 
@@ -627,7 +627,7 @@ openssl x509 -in cacert.der -out cacert.pem
 # 将证书放入模拟器 /system/etc/security/cacerts/ 并 chmod 644
 
 # 获取小程序包（本地缓存）
-# Windows: C:\Users\<USER>\AppData\Roaming\Tencent\xwechat\radium\Applet\packages
+# Windows: C:\Users\<user>\AppData\Roaming\Tencent\xwechat\radium\Applet\packages
 # Mac: ~/Library/Containers/com.tencent.xinWeChat/Data/.wxapplet/packages/
 
 # 反编译（主包+分包）

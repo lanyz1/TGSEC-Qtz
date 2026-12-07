@@ -26,12 +26,12 @@ version: 1.0.0
 第一刀不是探测，是本地军械库：
 
 ```bash
-python3 <DSH_HOME>/arsenal/skill_find.py "<栈/产品/症状>" --top 8
-python3 <DSH_HOME>/arsenal/vuln_find.py "<产品 版本>" --top 8
+python3 /root/.hermes/arsenal/skill_find.py "<栈/产品/症状>" --top 8
+python3 /root/.hermes/arsenal/vuln_find.py "<产品 版本>" --top 8
 ```
 
 - `skill_find` 的 `[E]` 直接 `skill_view(name)`；`[D]` 用 `skill_view(name, file_path='references/legacy/<卡>.md')`。
-- `vuln_find` 报 `vuln.db missing` → 先 `python3 <DSH_HOME>/arsenal/vuln_build.py` 重建，别跳过漏洞库。
+- `vuln_find` 报 `vuln.db missing` → 先 `python3 /root/.hermes/arsenal/vuln_build.py` 重建，别跳过漏洞库。
 - 换面（登录→上传→旁站→源站/凭据）时再跑一次；只在开局跑一次不够。
 - 命中同族卡先按卡里的入口/字段打一遍验证同源（如 Pear 的 `/index.php/admin/login`、`/install`、`/static/admin/data/*.json`）；全 404 就在交付里写「非同族，卡不适用」，不要拿卡里的默认口令硬喷。
 - 裸打一轮再回头查库 = 白烧一轮请求，用户会直接质问。

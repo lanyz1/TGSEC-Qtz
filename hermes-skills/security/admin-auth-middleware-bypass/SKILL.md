@@ -3,7 +3,7 @@ name: admin-auth-middleware-bypass
 aliases: ["后台登录加固了改打中间件", "绕过后台登录中间件", "登录校验走中间件能跳过吗"]
 description: "Use when admin login is hardened: attack the middleware."
 version: 1.0.0
-tags: [admin-backend, auth-middleware, bearer-prefix, spring-boot, knife4j, unauthenticated, data-dump]
+tags: [admin-backend, auth-middleware, bearer-prefix, spring-boot, knife4j, unauthenticated, data-dump, hardened]
 ---
 
 # 管理后台鉴权中间件绕过（admin-auth-middleware-bypass）

@@ -8,9 +8,9 @@ description: >-
   Actuator/Gateway/Doris/Nacos/假支付 等有专卡的信号不要停在本卡。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/keyword-router/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/keyword-router/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/keyword-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/keyword-router/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/keyword-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/keyword-router/…')`，不要相对 `references/legacy/` 解析。
 
 # 关键词分流（Cursor Skill）
 

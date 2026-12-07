@@ -18,7 +18,7 @@ cd /d D:\project
 python app\run.py
 pause
 """
-path = r"C:\Users\<USER>\Desktop\my.bat"
+path = r"C:\Users\Administrator\Desktop\my.bat"
 data = content.replace("\n", "\r\n").encode("gbk")  # CRLF + GBK(ANSI)
 with open(path, "wb") as f:
     f.write(data)

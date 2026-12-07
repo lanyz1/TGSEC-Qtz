@@ -2,6 +2,7 @@
 name: realtime-protocol-reversing
 aliases: ["游戏的WS协议怎么逆", "私有RPC协议抓包看不懂", "后端协议解不开怎么办"]
 description: "Use when cracking a proprietary WS/RPC game backend."
+tags: [proprietary, cracking]
 ---
 
 # 私有 WebSocket / 实时 RPC 协议逆向

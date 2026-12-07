@@ -4,9 +4,9 @@ aliases: ["不知道用哪个技能", "这活该打哪张卡", "帮我分流一�
 description: "授权渗透意图分流路由器：按用户关键词快速定位本库最匹配的 Skill/Playbook，覆盖 API/注入/认证/业务/云/移动/逆向/Telegram/Web3 全链。触发：不知道用哪个技能、打哪个卡、工具链分流、intent dispatch。"
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/nine-stage-auto-router/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/nine-stage-auto-router/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/nine-stage-auto-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/nine-stage-auto-router/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/nine-stage-auto-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nine-stage-auto-router/…')`，不要相对 `references/legacy/` 解析。
 
 # 授权渗透意图分流路由器
 

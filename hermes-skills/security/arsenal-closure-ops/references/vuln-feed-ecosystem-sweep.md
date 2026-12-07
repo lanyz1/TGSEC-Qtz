@@ -2,7 +2,7 @@
 
 ## 脚本
 
-`<DSH_HOME>/skills/security/ghsa-skill-builder/scripts/fetch_ghsa_rest.py`（公开 REST，无需 token）
+`/root/.hermes/skills/security/ghsa-skill-builder/scripts/fetch_ghsa_rest.py`（公开 REST，无需 token）
 
 ```bash
 python3 fetch_ghsa_rest.py <ECO> --since 30d --min-cvss 9.0 --output /tmp/<eco>.json
@@ -65,7 +65,7 @@ curl -s https://api.osv.dev/v1/query \
 
 ## 对账口径
 
-`vuln_find "CVE-xxx"` 查漏洞库 + `grep -rl <CVE|包名> <DSH_HOME>/skills` 查技能卡正文。
+`vuln_find "CVE-xxx"` 查漏洞库 + `grep -rl <CVE|包名> /root/.hermes/skills` 查技能卡正文。
 
 - `vuln=Y, cards=0` = **真空档**（有 CVE 记录没打法），比 `vuln=N` 更值得补
 - `vuln=N, cards=0` = 全新洞，直接落 refs

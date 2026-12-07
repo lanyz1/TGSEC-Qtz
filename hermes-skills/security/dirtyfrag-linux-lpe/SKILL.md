@@ -2,6 +2,7 @@
 name: dirtyfrag-linux-lpe
 aliases: ["linux本地提权到root", "pagecache覆写提权", "splice那个提权手法"]
 description: "Use when 打 Linux 本地提权：splice 钉 page cache + 原地 AEAD 覆写。"
+tags: [cache]
 ---
 
 # Dirty Frag — Linux 通用本地提权（CVE-2026-43284 + CVE-2026-43500）

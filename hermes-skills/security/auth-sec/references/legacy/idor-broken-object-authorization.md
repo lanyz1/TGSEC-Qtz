@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/idor-broken-object-authorization/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/idor-broken-object-authorization/SKILL.md on 2026-10-21 -->
 
 ---
 name: idor-broken-object-authorization
@@ -6,7 +6,7 @@ description: >-
   IDOR and broken object authorization testing playbook. Use when requests expose object identifiers, tenant boundaries, writable fields, or missing object-level authorization checks.
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/idor-broken-object-authorization`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/idor-broken-object-authorization/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/idor-broken-object-authorization`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/idor-broken-object-authorization/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: IDOR / Broken Object Level Authorization — Expert Attack Playbook
 

@@ -1,7 +1,7 @@
 ---
 name: upload-record-idor
 aliases: ["绑头像接口传的是文件编号", "上传记录id能改成别人的", "换个文件编号就绑上了"]
-description: Use when a bind endpoint takes an upload record id.
+description: Use when a bind endpoint takes an upload record id. 口语：绑头像的接口传的是文件编号
 ---
 
 # Upload-record IDOR → arbitrary file read

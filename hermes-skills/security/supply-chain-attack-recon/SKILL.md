@@ -4,6 +4,7 @@ aliases: ["先摸一遍流水线配置", "看看他们用了哪些开源组件",
 description: GitHub Actions 注入面；SBOM 挖掘；只做侦察与识别；不做投毒发布；触发词；supply chain recon；dependency confusion；包名抢注；SBOM； 口语；External recon for software supplychain
 sources: alex-birsan-dependency-confusion, supply-chain-research, github-actions-security, cisa-advisories, mandiant-tag, github-security-blog, snyk-research
 report_count: 12
+tags: [github-actions-injection, sbom-mining, dependency-confusion-check, typosquat-candidates, npm-pypi-org-presence]
 ---
 
 > 完整原文（含完整 CVE 表 / 变体矩阵 / 命令全集）：`skill_view(name='supply-chain-attack-recon', file_path='references/full.md')`

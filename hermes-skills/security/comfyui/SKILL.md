@@ -1,4 +1,5 @@
 ---
+layer: material
 name: comfyui
 aliases: ["要出图怎么用这个", "跑个扩散工作流出视频", "工作流怎么配", "生成图片音频那个"]
 description: Generate images, video, and audio via diffusion workflows.

@@ -1,7 +1,7 @@
-<!-- archived from <DSH_HOME>/skills/security/path-traversal-lfi/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/path-traversal-lfi/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/path-traversal-lfi/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/path-traversal-lfi/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/path-traversal-lfi/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/path-traversal-lfi/SKILL.md on 2026-10-21 -->
 
 ---
 name: path-traversal-lfi
@@ -9,11 +9,11 @@ description: >-
   Path traversal and LFI playbook. Use when file paths, download endpoints, include operations, archive extraction, or wrapper behavior may expose filesystem control.
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/path-traversal-lfi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/path-traversal-lfi/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/path-traversal-lfi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/path-traversal-lfi/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/path-traversal-lfi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/path-traversal-lfi/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/path-traversal-lfi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/path-traversal-lfi/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/path-traversal-lfi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/path-traversal-lfi/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/path-traversal-lfi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/path-traversal-lfi/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Path Traversal / Local File Inclusion (LFI) — Expert Attack Playbook
 
@@ -145,7 +145,7 @@ C:\Windows\System32\config\SAM          ← NTLM hashes (often locked)
 C:\inetpub\wwwroot\web.config           ← ASP.NET DB connection strings
 C:\inetpub\wwwroot\global.asa
 C:\xampp\htdocs\wp-config.php
-C:\Users\<USER>\.ssh\id_rsa
+C:\Users\Administrator\.ssh\id_rsa
 C:\ProgramData\MySQL\MySQL Server 8\my.ini  ← MySQL config
 ```
 

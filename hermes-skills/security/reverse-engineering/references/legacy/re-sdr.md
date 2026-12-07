@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/re-sdr/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/re-sdr/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-sdr
@@ -9,7 +9,7 @@ description: >
 capabilities: [rf-analysis, sdr-analysis]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/re-sdr`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-sdr/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/re-sdr`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-sdr/…')`，不要相对 `references/legacy/` 解析。
 
 # 射频信号逆向（SDR）
 

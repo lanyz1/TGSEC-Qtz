@@ -2,6 +2,7 @@
 name: php-tpl-audit
 aliases: ["模板名能不能传参", "模板渲染能塞表达式吗", "模板引擎注入点在哪"]
 description: PHP Web 源码模板注入/SSTI 审计工具。识别模板引擎渲染点与模板名/表达式可控性，追踪到 eval/执行链，输出可利用性分级、PoC 与修复建议（禁止省略）。
+tags: [板注]
 ---
 
 # PHP 模板注入/SSTI 审计（php-tpl-audit）

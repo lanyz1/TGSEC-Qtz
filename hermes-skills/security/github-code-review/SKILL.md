@@ -1,4 +1,5 @@
 ---
+layer: material
 name: github-code-review
 aliases: ["帮我看看这个pr的diff", "在pr里留行内评论", "代码评审怎么提意见", "pr改动怎么逐行提"]
 description: "Review PRs: diffs, inline comments via gh or REST."

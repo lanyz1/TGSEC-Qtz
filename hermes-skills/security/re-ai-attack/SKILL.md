@@ -2,11 +2,8 @@
 name: re-ai-attack
 aliases: ["能不能把模型偷出来", "黑盒调接口复制一份模型", "模型指纹怎么验证", "成员推断能不能测"]
 type: atomic
-description: >
-  AI 模型安全评估与取证（行为层）：extraction assessment（API 黑盒提取评估）、
-  fingerprint verification（行为指纹与归属验证）、privacy leakage evaluation（成员推断/隐私泄露评估）、
-  robustness evaluation（对抗鲁棒性评估）。
-  触发词：API模型窃取、黑盒模型复制、模型指纹、成员推断、对抗样本、行为水印、模型安全评估、隐私泄露评估。
+description: AI 模型安全评估与取证（行为层）：extraction assessment（API 黑盒提取评估）、 fingerprint verification（行为指纹与归属验证）、privacy leakage evaluation（成员推断/隐私泄露评估）、 robustness evaluation（对抗鲁棒性评估）。 触发词：API模型窃取、黑盒模型复制、模型指纹、成员推断、对抗样本、行为水印、模型安全评估、隐私泄露评估。 口语：re ai attack；AI 模型安全评估与取证行为层extraction assessmentAPI
+tags: [型安, 全评]
 guard: {"require_authorization": true, "forbidden": ["unauthorized_api_testing", "bypass_access_control", "model_theft_against_third_party"]}
 capabilities: [ai-model-analysis]
 ---

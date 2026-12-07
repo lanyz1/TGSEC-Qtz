@@ -214,7 +214,7 @@ oracle 三态计数：EARLY 7 · TARGET 1 · LATE 4（SID 12 个，consumer 命�
   - `poc/verify_unit.py` 单请求验证（不靠竞态）
   - 作者自评：写中击杀已观测，**注入切点尚未稳定收敛**
 - `leonewt0n/php2shell-poc` — `exploit/memdisclosure.py` 内存泄露原语（从响应体读回 worker 内存，Heartbleed 等价）；`docs/TECHNICAL.md` 三阶段链：heap leak → forged HashTable → `pDestructor` 调 `zend_hash_destroy`
-- 本地落点：`<REPO>/domains/0day-exploits/php-2026-11/126714-phpaftershell/`（13 文件）
+- 本地落点：`/root/TGSEC-Qtzuu/domains/0day-exploits/php-2026-11/126714-phpaftershell/`（13 文件）
 - nuclei 版本/暴露面检测：`php-2026-11/nuclei/126714/nuclei-template.yaml`
 
 - depthfirst 技术分析：`https://depthfirst.com/research/phpaftershell``https://depthfirst.com/research/phpaftershell`（Variant A/B 校准图、版本表、kernel probe 数据）

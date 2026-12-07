@@ -1,6 +1,6 @@
 # cloudflare-bypass — 全文续篇
 
-> 主卡保留前 14 节；本文件从第 15 节起。原文件：`<DSH_HOME>/skills/security/cloudflare-bypass/SKILL.md`
+> 主卡保留前 14 节；本文件从第 15 节起。原文件：`/root/.hermes/skills/security/cloudflare-bypass/SKILL.md`
 
 ## 1. 分层识别(30 秒,决定打哪条路径)
 

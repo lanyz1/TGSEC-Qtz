@@ -1,4 +1,5 @@
 ---
+layer: material
 name: simplify-code
 aliases: ["把刚改的代码清一遍", "开几个agent收拾代码", "最近提交的冗余删一下"]
 description: "Parallel 4-agent cleanup of recent code changes."

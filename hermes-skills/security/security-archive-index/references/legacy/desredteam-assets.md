@@ -5,9 +5,9 @@ description: Use when 复用 DesRedTeam 资产, 查 desredteam_assets 目录或�
 tags: [desredteam, 资产复用, 红队平台, 工具注册表]
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/desredteam-assets/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/desredteam-assets/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/desredteam-assets`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/desredteam-assets/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/desredteam-assets`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/desredteam-assets/…')`，不要相对 `references/legacy/` 解析。
 
 # DesRedTeam 资产对接(已落地)
 

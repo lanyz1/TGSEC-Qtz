@@ -3,9 +3,9 @@ name: redteam-postex-detail-pack
 description: Domain routing and boundary guidance for authorized post-exploitation testing after initial access, including privilege escalation, persistence, lateral movement, data…
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/redteam-postex-detail-pack/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/redteam-postex-detail-pack/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/redteam-postex-detail-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/redteam-postex-detail-pack/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/redteam-postex-detail-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-postex-detail-pack/…')`，不要相对 `references/legacy/` 解析。
 
 # 后渗透利用
 

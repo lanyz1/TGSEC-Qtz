@@ -1,6 +1,6 @@
 # computer-use — 全文续篇
 
-> 主卡保留前 11 节；本文件从第 12 节起。原文件：`<DSH_HOME>/skills/autonomous-ai-agents/computer-use/SKILL.md`
+> 主卡保留前 11 节；本文件从第 12 节起。原文件：`/root/.hermes/skills/autonomous-ai-agents/computer-use/SKILL.md`
 
 ## Failure modes — what to do when things go sideways
 

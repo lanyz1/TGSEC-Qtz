@@ -5,6 +5,7 @@ description: "Use when a login/admin is walled: harvest adjacent systems."
 version: 1.0.0
 license: MIT
 platforms: [linux]
+tags: [walled, harvest]
 ---
 
 # 相邻系统取凭据 —— 主入口封死时换凭据产地

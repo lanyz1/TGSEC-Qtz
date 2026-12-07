@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/windows-software-audit/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/windows-software-audit/SKILL.md on 2026-10-21 -->
 
 ---
 name: windows-software-audit
@@ -11,7 +11,7 @@ tier: ops
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/windows-software-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/windows-software-audit/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/windows-software-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-software-audit/…')`，不要相对 `references/legacy/` 解析。
 
 # windows-software-audit（测绘引擎）
 
@@ -119,7 +119,7 @@ When the user has a suspicious `.lnk` / `.exe` on the Desktop (common: repackage
 powershell -NoProfile -Command "
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 \$sh = New-Object -ComObject WScript.Shell
-\$lnk = \$sh.CreateShortcut('C:\Users\<USER>\Desktop\<name>.lnk')
+\$lnk = \$sh.CreateShortcut('C:\Users\<user>\Desktop\<name>.lnk')
 Write-Output ('TargetPath: ' + \$lnk.TargetPath)
 Write-Output ('WorkingDirectory: ' + \$lnk.WorkingDirectory)
 Write-Output ('IconLocation: ' + \$lnk.IconLocation)

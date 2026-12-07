@@ -4,9 +4,9 @@ aliases: ["把开源项目换个皮", "删掉原作者的仓库地址", "logo和
 description: "Use when 把开源项目去品牌化/换品牌：删原作者标记与git地址、换logo与品牌名。"
 ---
 
-<!-- archived from <DSH_HOME>/skills/software-development/project-rebranding/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/software-development/project-rebranding/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/software-development/project-rebranding`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/project-rebranding/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/software-development/project-rebranding`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/project-rebranding/…')`，不要相对 `references/legacy/` 解析。
 
 # 项目去品牌化 / 换品牌
 

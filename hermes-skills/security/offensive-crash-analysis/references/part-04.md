@@ -370,7 +370,7 @@ frida -f ./vuln_no_protect -l trace_vuln_suite.js -- 1 $(python3 -c "print('A'*2
 # [+] Hooked libc malloc at 0x7a0dddead650
 # [*] stack_overflow called
 #     Backtrace:
-#     0x40151e vuln_no_protect!main <WORKDIR>/crash_analysis_lab/src/vulnerable_suite.c:65:64
+#     0x40151e vuln_no_protect!main /home/dev/crash_analysis_lab/src/vulnerable_suite.c:65:64
 #     0x7a0ddde2a1ca libc.so.6!0x2a1ca
 #     0x7a0ddde2a28b libc.so.6!__libc_start_main+0x8b
 #     0x401115 vuln_no_protect!_start+0x25
@@ -385,7 +385,7 @@ frida -f ./vuln_no_protect -l trace_vuln_suite.js -- 3
 # Expected output shows the UAF pattern:
 # [*] use_after_free called
 #     Backtrace:
-#     0x40154c vuln_no_protect!main <WORKDIR>/crash_analysis_lab/src/vulnerable_suite.c:67:35
+#     0x40154c vuln_no_protect!main /home/dev/crash_analysis_lab/src/vulnerable_suite.c:67:35
 # [LIBC] malloc(0x40)
 # [LIBC] free(0x355933c0)           <- Memory freed here
 # [LIBC] memcpy(...)                <- Accesses after free
@@ -647,8 +647,8 @@ python3 frida_reachability.py 1 $(python3 -c "print('A'*200)")
 #     dest: 0x7fffefb50950
 #     src:  0x7fffefb52398
 #     [!] TAINTED DATA REACHING SINK!
-#     0x401208 vuln_no_protect!stack_overflow <WORKDIR>/crash_analysis_lab/src/vulnerable_suite.c:10:5
-#     0x40151e vuln_no_protect!main <WORKDIR>/crash_analysis_lab/src/vulnerable_suite.c:65:64
+#     0x401208 vuln_no_protect!stack_overflow /home/dev/crash_analysis_lab/src/vulnerable_suite.c:10:5
+#     0x40151e vuln_no_protect!main /home/dev/crash_analysis_lab/src/vulnerable_suite.c:65:64
 #     0x70b804a2a1ca libc.so.6!0x2a1ca
 #     0x70b804a2a28b libc.so.6!__libc_start_main+0x8b
 #     0x401115 vuln_no_protect!_start+0x25
@@ -725,7 +725,7 @@ cd ~/crash_analysis_lab
 # Record stack overflow crash (test case 1)
 rr record ./vuln_no_protect 1 $(python3 -c "print('A'*200)")
 # Output:
-# rr: Saving execution to trace directory `<WORKDIR>/.local/share/rr/vuln_no_protect-0'.
+# rr: Saving execution to trace directory `/home/user/.local/share/rr/vuln_no_protect-0'.
 
 # Recording saved in ~/.local/share/rr/
 

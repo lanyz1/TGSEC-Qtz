@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/api-recon-and-docs/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/api-recon-and-docs/SKILL.md on 2026-10-21 -->
 
 ---
 name: api-recon-and-docs
@@ -6,7 +6,7 @@ description: >-
   API reconnaissance and documentation review playbook. Use when discovering endpoints, schemas, versions, OpenAPI specs, hidden docs, and surface area for API testing.
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/api-recon-and-docs`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/api-recon-and-docs/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/api-recon-and-docs`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/api-recon-and-docs/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: API Recon and Docs — Endpoints, Schemas, and Version Surface
 

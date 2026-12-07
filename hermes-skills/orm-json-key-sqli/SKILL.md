@@ -1,6 +1,5 @@
 ---
 name: orm-json-key-sqli
-aliases: ["json字段拼接能注吗", "排序参数能不能注", "查询条件塞对象能注", "报错里带sql语句"]
 description: "Use when Sequelize/MikroORM/HoneySQL. ORM SQLi."
 ---
 # ORM JSON Key/Cast SQL Injection Family

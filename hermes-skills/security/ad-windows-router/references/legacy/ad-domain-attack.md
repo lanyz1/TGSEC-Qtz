@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/ad-domain-attack/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ad-domain-attack/SKILL.md on 2026-10-21 -->
 
 ---
 name: ad-domain-attack
@@ -9,7 +9,7 @@ metadata:
   mitre_attack: "T1558.003,T1558.004,T1003.006,T1550.002,T1550.003,T1098,T1484"
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ad-domain-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ad-domain-attack/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ad-domain-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ad-domain-attack/…')`，不要相对 `references/legacy/` 解析。
 
 # AD 域攻击方法论
 

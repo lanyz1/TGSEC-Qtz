@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/chinese-webapp-getshell-chain/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/chinese-webapp-getshell-chain/SKILL.md on 2026-10-21 -->
 
 ---
 name: chinese-webapp-getshell-chain
@@ -7,7 +7,7 @@ version: 1.0.0
 tags: [pentest, thinkphp, weengine, baota, upload, rce, getshell, webshell, admin-panel]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/chinese-webapp-getshell-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/chinese-webapp-getshell-chain/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/chinese-webapp-getshell-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/chinese-webapp-getshell-chain/…')`，不要相对 `references/legacy/` 解析。
 
 # 中文 PHP 二开后台 getshell 链
 

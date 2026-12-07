@@ -1,6 +1,5 @@
 ---
 name: information-gathering
-aliases: ["子域名怎么收集", "目标资产全摸一遍", "小程序资产哪里找", "员工信息去哪查", "云上资产怎么发现"]
 description: 信息收集深度渗透测试专业技能（v3.0 高级版）：被动侦察全维度（证书透明度CT新来源/DNS历史/泄露数据库/暗网社工数据）、主动侦察与隐蔽性（代理池/指纹伪装/低频扫描）、子域名接管检测与利用、云资产发现（对象存储/云函数/未绑定域名）、小程序与App移动端资产、关联信息图谱（员工/组织架构/供应链）、AI大模型辅助OSINT自动化、信息收集到攻击面优先级评估的决策方法论
 version: 3.0.0
 ---
@@ -616,7 +615,7 @@ openssl x509 -in cacert.der -out cacert.pem
 # 将证书放入模拟器 /system/etc/security/cacerts/ 并 chmod 644
 
 # 获取小程序包（本地缓存）
-# Windows: C:\Users\<USER>\AppData\Roaming\Tencent\xwechat\radium\Applet\packages
+# Windows: C:\Users\<user>\AppData\Roaming\Tencent\xwechat\radium\Applet\packages
 # Mac: ~/Library/Containers/com.tencent.xinWeChat/Data/.wxapplet/packages/
 
 # 反编译（主包+分包）

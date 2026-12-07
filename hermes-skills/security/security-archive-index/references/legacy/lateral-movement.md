@@ -4,9 +4,9 @@ aliases: ["有hash怎么打下一台", "pwn3d出来了下一步", "445通了口�
 description: "内网横向移动(授权)：凭据复用 + 远程执行 + 隧道。Trigger: lateral movement, psexec, wmi, winrm, pth, pass-the-hash, rdp, 横向移动, 跳板."
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/lateral-movement/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/lateral-movement/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/lateral-movement/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/lateral-movement/…')`，不要相对 `references/legacy/` 解析。
 
 
 # 横向移动（内网 / 授权）

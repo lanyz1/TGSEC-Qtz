@@ -1,8 +1,7 @@
 ---
 name: opensource-backdoor-audit
 aliases: ["下的开源项目有没有埋后门", "用之前怎么确认代码干净", "这仓库是不是被人动过手脚", "开源组件里有没有留后门"]
-description: >-
-  测绘引擎·Audit downloaded OSS repos for backdoors before use.
+description: 测绘引擎·Audit downloaded OSS repos for backdoors before use. 口语：用之前怎么确认没被人偷偷埋后门
 owned: true
 tier: ops
 pack: survey-skill

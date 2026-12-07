@@ -1,7 +1,7 @@
 ---
 name: ip-allowlist-gate-scope-triage
 aliases: ["只让特定IP进", "登录被IP白名单拦了", "白名单限制怎么绕", "内网IP才能访问后台"]
-description: "Use when a login is blocked by an IP allowlist."
+description: Use when a login is blocked by an IP allowlist. 口语：只允许特定来源访问
 version: 1.0.0
 tags: [pentest, authz, ip-allowlist, lateral, cloud]
 ---

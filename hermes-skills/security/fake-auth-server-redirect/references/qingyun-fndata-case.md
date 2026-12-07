@@ -15,7 +15,7 @@
 
 ## 已打通的环节
 
-1. **WebView2 壳**:初始 URL `http://127.0.0.1:{port}/?webview2_token={token}`,token 文件 `C:\Users\<USER>\.jla_app\.webview2_token`(每次重启重新生成)。带 token 访问得登录页。
+1. **WebView2 壳**:初始 URL `http://127.0.0.1:{port}/?webview2_token={token}`,token 文件 `C:\Users\<user>\.jla_app\.webview2_token`(每次重启重新生成)。带 token 访问得登录页。
 2. **自动填表**:`C:\JLA\login_prefs.json` 写 `{"remember_me":true,"username":"...","password":"..."}` → 程序自动填表。点登录后 UI 卡登录页是程序自身 handle_login 短路 bug,直连 `/dashboard?webview2_token=xxx` 可进主界面。
 3. **公钥运行时替换(关键)**:main.dll 中 3 个 RSA-1024 公钥(219 字节 PEM)等长替换为自有公钥 → 程序请求只有我们私钥能解。PyInstaller onefile 每次重启重新解压,**磁盘 patch 解压目录会失效,必须 Frida 运行时替换**(轮询 main.dll 加载后 Memory.scanSync 找 `-----BEGIN PUBLIC KEY-----` 模式,writeUtf8String 覆盖)。
 4. **本地模拟服务器**:私钥解 RSA → AES 解请求体 → 伪造 `{"Status":1,"Msg":"登录成功","VipTime":4070908800(2099),"UserClassMark":1,"VipNumber":9999}` → AES 加密 + MD5 返回。客户端可正常解密该响应。

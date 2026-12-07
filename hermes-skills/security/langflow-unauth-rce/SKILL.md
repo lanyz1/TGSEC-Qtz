@@ -8,6 +8,7 @@ description: >-
  CVE-2025-3248、CVE-2026-9198、%0a WAF 换行绕过时使用。
  403 先做路径编码差分；授权内全链（exec / IMDS 直接做）。
  广谱 1day 仍走 1day-nuclei-kit。
+tags: [llm]
 ---
 
 # Langflow 未授权 RCE（Cursor Skill）

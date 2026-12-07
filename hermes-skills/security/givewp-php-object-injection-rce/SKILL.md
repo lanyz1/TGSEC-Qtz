@@ -1,6 +1,5 @@
 ---
 name: givewp-php-object-injection-rce
-aliases: ["捐赠插件能反序列化", "wp插件反序列化拿shell", "这插件版本能不能打"]
 description: "Use when WP GiveWP plugin. Deserialization RCE."
 ---
 # CVE-2024-5932 / CVE-2024-8353 GiveWP PHP Object Injection → RCE

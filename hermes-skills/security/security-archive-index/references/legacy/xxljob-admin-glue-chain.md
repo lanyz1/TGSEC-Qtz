@@ -8,9 +8,9 @@ description: >-
   默认跑 xxljob_admin_probe（登录+列执行器）。GLUE 下发授权内直接做。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/xxljob-admin-glue-chain/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/xxljob-admin-glue-chain/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/xxljob-admin-glue-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xxljob-admin-glue-chain/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/xxljob-admin-glue-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xxljob-admin-glue-chain/…')`，不要相对 `references/legacy/` 解析。
 
 # XXL-JOB 管理台 → GLUE 组合链
 

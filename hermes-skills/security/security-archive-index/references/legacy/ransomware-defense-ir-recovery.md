@@ -4,9 +4,9 @@ aliases: ["中了勒索病毒怎么恢复", "这勒索样本是哪个家族", "�
 description: "Use when 处置勒索/勒索演练:家族指纹、YARA、备份不可变、恢复。"
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/ransomware-defense-ir-recovery/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ransomware-defense-ir-recovery/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ransomware-defense-ir-recovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ransomware-defense-ir-recovery/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ransomware-defense-ir-recovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ransomware-defense-ir-recovery/…')`，不要相对 `references/legacy/` 解析。
 
 # 勒索软件防御 / 应急响应 / 恢复
 

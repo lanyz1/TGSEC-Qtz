@@ -1,4 +1,5 @@
 ---
+layer: material
 name: github-issues
 aliases: ["批量打标签分派issue", "新建issue怎么弄", "issue太多怎么分类", "把issue派给人"]
 description: "Create, triage, label, assign GitHub issues via gh or REST."

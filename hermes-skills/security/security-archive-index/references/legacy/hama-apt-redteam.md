@@ -4,9 +4,9 @@ aliases: ["马被waf拦了怎么办", "waf内网怎么免杀", "src挖洞顺手�
 description: "APT 红队与 SRC 漏洞挖掘（WAF 内网免杀）"
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/hama-apt-redteam/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hama-apt-redteam/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/hama-apt-redteam`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hama-apt-redteam/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/hama-apt-redteam`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hama-apt-redteam/…')`，不要相对 `references/legacy/` 解析。
 
 # hama · 国家级APT攻防 & SRC漏洞挖掘总纲
 

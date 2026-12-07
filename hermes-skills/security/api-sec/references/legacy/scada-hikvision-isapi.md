@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/scada-hikvision-isapi/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/scada-hikvision-isapi/SKILL.md on 2026-10-21 -->
 
 ---
 name: scada-hikvision-isapi
@@ -17,7 +17,7 @@ related_skills:
   - js-secrets-extraction
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/scada-hikvision-isapi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/scada-hikvision-isapi/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/scada-hikvision-isapi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/scada-hikvision-isapi/…')`，不要相对 `references/legacy/` 解析。
 
 # SCADA Hikvision ISAPI Enumeration
 

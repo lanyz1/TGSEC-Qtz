@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/captcha-bypass-methodology/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/captcha-bypass-methodology/SKILL.md on 2026-10-21 -->
 
 ---
 name: captcha-bypass-methodology
@@ -8,7 +8,7 @@ metadata:
   category: "exploit"
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/captcha-bypass-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/captcha-bypass-methodology/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/captcha-bypass-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/captcha-bypass-methodology/…')`，不要相对 `references/legacy/` 解析。
 
 # 图片/点击验证码绕过与识别
 

@@ -1,6 +1,6 @@
 # triage-validation — 全文续篇
 
-> 主卡保留前 6 节；本文件从第 7 节起。原文件：`<DSH_HOME>/skills/security/triage-validation/SKILL.md`
+> 主卡保留前 6 节；本文件从第 7 节起。原文件：`/root/.hermes/skills/security/triage-validation/SKILL.md`
 
 ## KILL FAST RULES
 

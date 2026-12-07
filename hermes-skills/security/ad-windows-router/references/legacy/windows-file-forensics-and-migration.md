@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/windows-file-forensics-and-migration/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/windows-file-forensics-and-migration/SKILL.md on 2026-10-21 -->
 
 ---
 name: windows-file-forensics-and-migration
 description: "文件被删/消失/回收站还原/批量移动报WinError5时用:回收站$I取证+安全迁移。"
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/windows-file-forensics-and-migration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/windows-file-forensics-and-migration/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/windows-file-forensics-and-migration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-file-forensics-and-migration/…')`，不要相对 `references/legacy/` 解析。
 
 # Windows 文件删除取证与安全批量迁移
 

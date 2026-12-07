@@ -1,4 +1,5 @@
 ---
+layer: material
 name: p5js
 aliases: ["p5画个生成艺术", "写个shader玩玩", "p5做交互3D"]
 description: "p5.js sketches: gen art, shaders, interactive, 3D."

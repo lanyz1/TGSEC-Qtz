@@ -1,7 +1,7 @@
-<!-- archived from <DSH_HOME>/skills/security/csv-formula-injection/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/csv-formula-injection/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/csv-formula-injection/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/csv-formula-injection/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/csv-formula-injection/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/csv-formula-injection/SKILL.md on 2026-10-21 -->
 
 ---
 name: csv-formula-injection
@@ -11,11 +11,11 @@ description: >-
   that downstream users open in Excel, LibreOffice, or Google Sheets.
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/csv-formula-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/csv-formula-injection/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/csv-formula-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/csv-formula-injection/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/csv-formula-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/csv-formula-injection/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/csv-formula-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/csv-formula-injection/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/csv-formula-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/csv-formula-injection/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/csv-formula-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/csv-formula-injection/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: CSV / Formula Injection — Expert Attack Playbook
 

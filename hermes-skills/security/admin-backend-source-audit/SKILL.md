@@ -1,8 +1,7 @@
 ---
 name: admin-backend-source-audit
 aliases: ["资金流转这几块怎么查", "后台源码重点审哪几处", "状态机改单漏洞怎么找"]
-description: >-
-  测绘引擎·Use when auditing admin/backend source code for 权限/资金/状态机漏洞.
+description: 测绘引擎·Use when auditing admin/backend source code for 权限/资金/状态机漏洞. 口语：资金和状态流转这几块重点怎么查
 owned: true
 tier: ops
 pack: survey-skill

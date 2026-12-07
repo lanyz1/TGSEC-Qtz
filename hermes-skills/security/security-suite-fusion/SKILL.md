@@ -7,7 +7,7 @@ version: 1.0.0
 
 # TGSEC Suite Fusion & Claude Open-Fire
 
-Absorb external security repos into `<REPO>` and wire Claude Code
+Absorb external security repos into `/root/TGSEC-Qtzuu` and wire Claude Code
 for authorized live pentest (Black-cat pattern).
 
 ## User corrections (bind)
@@ -35,7 +35,7 @@ See `references/claude-code-blackcat-wiring.md`.
 
 ```bash
 npm i -g @anthropic-ai/claude-code
-cd <REPO> && bash scripts/ensure-claude-pentest.sh
+cd /root/TGSEC-Qtzuu && bash scripts/ensure-claude-pentest.sh
 claude   # /skill pentest-redteam
 ```
 

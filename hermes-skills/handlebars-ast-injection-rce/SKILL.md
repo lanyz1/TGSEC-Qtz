@@ -1,6 +1,5 @@
 ---
 name: handlebars-ast-injection-rce
-aliases: ["handlebars模板能打吗", "模板注入能不能rce", "模板渲染报错是不是注入了", "node模板引擎注入点"]
 description: "Use when Handlebars.js templates. AST inject RCE."
 ---
 # CVE-2026-33937 Handlebars.js AST Injection → RCE

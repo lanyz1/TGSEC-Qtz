@@ -1,4 +1,5 @@
 ---
+layer: material
 name: github-pr-workflow
 aliases: ["开分支到合并整个流程", "pr卡在ci怎么办", "提了pr怎么合进去", "拉分支提交到合并"]
 description: "GitHub PR lifecycle: branch, commit, open, CI, merge."

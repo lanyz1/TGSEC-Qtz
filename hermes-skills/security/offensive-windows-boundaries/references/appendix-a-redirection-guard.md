@@ -371,7 +371,7 @@ Attack flow (the pattern Redirection Guard kills):
 
 Task Scheduler writes to: C:\Windows\System32\Tasks\
 Attack vector:
-1. Create junction: C:\Users\<USER>\EvilTasks -> C:\Windows\System32\Tasks
+1. Create junction: C:\Users\Public\EvilTasks -> C:\Windows\System32\Tasks
 2. Trigger Task Scheduler to write through our junction
 3. If successful, we can plant malicious scheduled tasks
 4. Tasks run as SYSTEM -> full privilege escalation

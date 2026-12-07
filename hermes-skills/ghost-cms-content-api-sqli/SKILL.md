@@ -1,6 +1,5 @@
 ---
 name: ghost-cms-content-api-sqli
-aliases: ["Ghost博客ContentAPI注入", "Ghost那个接口能注进去", "博客系统搜文章带注入", "内容接口能不能注"]
 description: "Use when Ghost CMS found. Content API SQLi."
 ---
 # CVE-2026-26980 Ghost CMS Content API SQL Injection

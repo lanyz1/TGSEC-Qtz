@@ -1,14 +1,7 @@
 ---
 name: 1day-nuclei-kit
 aliases: ["今天新CVE怎么入库", "按CVE号找poc", "nuclei模板去哪下", "最近KEV都有哪些", "1day批量打用啥"]
-description: >-
- 授权目标上的 1day/已知洞作业：nuclei 模板扫描 + poc-db/exploitarium 索引检索 +
- cvebase.io（KEV/EPSS/利用情报）。用户提到 1day、nuclei、CVE、cvebase、
- exploitarium、已知漏洞 POC、近期 KEV 时使用。
- 挖新洞走 autocve；「今天新 CVE」入库走 cve-daily-intel；
- UpSnap/MRBS/GeoServer/FreePBX/GitLab GraphQL/Gitea diffpatch CVE-2026-60004/ownCloud WebDAV CVE-2023-49105/MLflow webhook/Zimbra/ICEcoder/JetEngine/Ollama/Langflow/Flowise/PHP-CGI 4577/xmlrpc/Oracle WebLogic Proxy CVE-2026-21962 命中切对应专用 Skill。HITCON ZeroDay 走 hitcon-zeroday-intel。
- 芋道 /admin-api mock-enable 命中切 yudao-daifu-mock-file-rce。
- 业务专用链（支付/Actuator/GVA）仍优先对应 Skill。（含 23 张归档子卡索引）
+description: 触发词；1day；nuclei；CVE 编号；cvebase；exploitarium；近期 KEV；挖新洞走 autocve；「今天新 CVE」入库走 cve-daily-intel；HITCON ZeroDay 走 hitcon-zeroday-intel；（含 23 张归档子卡索引）
 ---
 
 # 1day / Nuclei 作业（Cursor Skill）

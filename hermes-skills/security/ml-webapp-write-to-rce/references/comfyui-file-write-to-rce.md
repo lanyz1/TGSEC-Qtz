@@ -56,7 +56,7 @@ Body: 原始字节(不是 JSON,不是 multipart)
 ### C. 被挡的
 
 ```
-output_folder must resolve within the ComfyUI output directory: <WORKDIR>/zzdir      # SaveStringKJ
+output_folder must resolve within the ComfyUI output directory: /home/tmp/zzdir      # SaveStringKJ
 /view?filename=../../../../etc/passwd                       -> 400
 /api/userdata/..%2F..%2Fetc%2Fpasswd                        -> 400
 /manager/*, /customnode/*                                   -> 404 (未装 Manager)

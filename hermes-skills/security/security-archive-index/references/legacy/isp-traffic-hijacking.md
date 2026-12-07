@@ -8,9 +8,9 @@ description: >-
   告""访问被重定向""HTTPS证书异常""流量异常路由"等运营商级别劫持场景。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/isp-traffic-hijacking/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/isp-traffic-hijacking/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/isp-traffic-hijacking`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/isp-traffic-hijacking/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/isp-traffic-hijacking`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/isp-traffic-hijacking/…')`，不要相对 `references/legacy/` 解析。
 
 # isp-traffic-hijacking（测绘引擎）
 

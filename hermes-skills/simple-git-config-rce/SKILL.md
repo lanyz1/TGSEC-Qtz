@@ -1,6 +1,5 @@
 ---
 name: simple-git-config-rce
-aliases: ["npm那个git库能命令执行", "克隆仓库时命令被执行", "拉代码的地方能不能打"]
 description: "Use when simple-git npm lib. --config ext:: RCE."
 ---
 # CVE-2026-6951 simple-git --config Option Filter Bypass → RCE

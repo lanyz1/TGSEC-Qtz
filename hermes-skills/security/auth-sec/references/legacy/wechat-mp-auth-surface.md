@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/wechat-mp-auth-surface/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/wechat-mp-auth-surface/SKILL.md on 2026-10-21 -->
 
 ---
 name: wechat-mp-auth-surface
@@ -12,7 +12,7 @@ metadata:
     related_skills: [oauth-attack, api-param-name-discovery, wxmini-static-audit, account-takeover-chain]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/wechat-mp-auth-surface`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/wechat-mp-auth-surface/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/wechat-mp-auth-surface`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/wechat-mp-auth-surface/…')`，不要相对 `references/legacy/` 解析。
 
 # 微信公众号/小程序 认证面渗透(扫码登录 + 事件回调)
 

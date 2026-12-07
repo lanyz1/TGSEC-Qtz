@@ -105,7 +105,7 @@ UDF 和文件写全死**不代表这趟白来**。同一份 DB 凭据通常还�
 ```
 低权 Web shell / 普通账号
   └─ 读应用配置文件  ← 最高性价比的一步
-       <WORKDIR>/**/config.php、config/*.php、.env、local.properties
+       /home/www/**/config.php、config/*.php、.env、local.properties
        常见 $dbusername='root'; $dbpassword='...' 明文
   └─ DB root
        ├─ SELECT username,password,role,ban,last_login_ip FROM tbl_admin_account;

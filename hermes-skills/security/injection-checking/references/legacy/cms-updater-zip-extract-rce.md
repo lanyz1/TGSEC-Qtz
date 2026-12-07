@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/cms-updater-zip-extract-rce/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/cms-updater-zip-extract-rce/SKILL.md on 2026-10-21 -->
 
 ---
 name: cms-updater-zip-extract-rce
@@ -11,7 +11,7 @@ metadata:
     related_skills: [php-fpm-fastcgi-rce, nginx-misconfig, admin-backdoor-persistence, file-upload-webshell, laravel-app-pentest]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/cms-updater-zip-extract-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/cms-updater-zip-extract-rce/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/cms-updater-zip-extract-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cms-updater-zip-extract-rce/…')`，不要相对 `references/legacy/` 解析。
 
 # CMS 自更新/升级包解压 → 任意文件写 → RCE（类级打法）
 

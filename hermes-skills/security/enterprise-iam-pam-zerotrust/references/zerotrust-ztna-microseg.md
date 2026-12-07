@@ -23,7 +23,7 @@ chmod +x cloudflared-linux-amd64 && sudo mv cloudflared-linux-amd64 /usr/local/b
 cloudflared tunnel login && cloudflared tunnel create company-app-tunnel && cloudflared tunnel route dns company-app-tunnel app.company.com
 cat > ~/.cloudflared/config.yml << 'EOF'
 tunnel: company-app-tunnel
-credentials-file: <WORKDIR>/.cloudflared/company-app-tunnel.json
+credentials-file: /home/user/.cloudflared/company-app-tunnel.json
 ingress:
   - hostname: app.company.com
     service: http://localhost:8080

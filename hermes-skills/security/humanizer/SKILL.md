@@ -1,4 +1,5 @@
 ---
+layer: material
 name: humanizer
 aliases: ["文案太像AI写的", "把文字改得像人说的", "这段话读着太假"]
 description: "Humanize text: strip AI-isms and add real voice."

@@ -9,12 +9,12 @@
 
 ```bash
 # 1. 族成员与体量
-ls -la <DSH_HOME>/skills/security/<族>*/SKILL.md
-wc -c <DSH_HOME>/skills/security/<族>*/*.md
+ls -la /root/.hermes/skills/security/<族>*/SKILL.md
+wc -c /root/.hermes/skills/security/<族>*/*.md
 
 # 2. 覆盖矩阵：每个「应该覆盖的词」在全库命中多少文件/行
-grep -rliE 'quic|http/3|http3' <DSH_HOME>/skills --include=SKILL.md | wc -l
-grep -rniE 'quic|http/3|http3' <DSH_HOME>/skills --include=*.md | wc -l
+grep -rliE 'quic|http/3|http3' /root/.hermes/skills --include=SKILL.md | wc -l
+grep -rniE 'quic|http/3|http3' /root/.hermes/skills --include=*.md | wc -l
 ```
 
 判读：文件数 0 = 完全空白（缺口）；只有 1-2 个文件 = 有提及但无打法（半缺口）；

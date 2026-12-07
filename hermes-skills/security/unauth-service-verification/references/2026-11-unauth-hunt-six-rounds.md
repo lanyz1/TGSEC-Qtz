@@ -37,8 +37,8 @@ curl -X POST https://quake.360.net/api/v3/search/quake_service \
 - **kernel WS 和 terminals WS 全部 404**（真货是 101）
 - 82/84 行为完全一致 = 分布式诱饵，收集扫端口的人 IP
 
-真 Jupyter 只有 3 台（<TARGET_IP> / <TARGET_IP> / 34.194.217.160）。
-<TARGET_IP> 的 /root/.bash_history 显示被 `minio.daviduwu.ovh/public/xmr-go.sh` 挖矿；内网 10.1.0.0/24 有 PBX/Angular/Shiny/IIS（企业内网，全默认页无提权面）。
+真 Jupyter 只有 3 台（52.51.65.79 / 139.30.204.212 / 34.194.217.160）。
+52.51.65.79 的 /root/.bash_history 显示被 `minio.daviduwu.ovh/public/xmr-go.sh` 挖矿；内网 10.1.0.0/24 有 PBX/Angular/Shiny/IIS（企业内网，全默认页无提权面）。
 
 ## 轮 5：MLflow
 

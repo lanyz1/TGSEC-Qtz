@@ -46,8 +46,8 @@
 
 | URL | hostname | 身份 | 资源 |
 |---|---|---|---|
-| https://<TARGET_IP>:8888 | <HOST> | root | 2c/2G，无 GPU，nginx 1.28 前置 |
-| http://<TARGET_IP>:48888 | <ROBOT_SN> | root | 4c/1G，无 GPU |
+| https://52.51.65.79:8888 | ENUB1664-4 | root | 2c/2G，无 GPU，nginx 1.28 前置 |
+| http://139.30.204.212:48888 | FLXA2020241128005 | root | 4c/1G，无 GPU |
 | http://34.194.217.160:80 | 0ab9c4783e99（Docker） | root | 2c，无 GPU |
 
 ### GCP

@@ -1,7 +1,7 @@
 ---
 name: ctf-solve
 aliases: ["不知道题目什么类型", "怎么判断该往哪个方向做", "就一个附件先看啥"]
-description: "CTF 综合解题编排器。当面对未知类型的 CTF 挑战、需要自动分析挑战类型并选择正确解题路径时使用。自动调度对应的专项 skill（pwn/crypto/web/reverse/forensics/osint/malware/misc），适合给定挑战文件或服务端点但不确定属于哪个类别的场景"
+description: CTF 综合解题编排器。当面对未知类型的 CTF 挑战、需要自动分析挑战类型并选择正确解题路径时使用。自动调度对应的专项 skill（pwn/crypto/web/reverse/forensics/osint/malware/misc），适合给定挑战文件或服务端点但不确定属于哪个类别的场景 口语：怎么判断该往哪个方向做
 metadata:
   tags: "ctf,solve,编排,orchestrator,challenge,解题"
   category: "ctf"

@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/redteam-injection-detail-pack/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/redteam-injection-detail-pack/SKILL.md on 2026-10-21 -->
 
 ---
 name: redteam-injection-detail-pack
 description: Domain routing and boundary guidance for authorized general injection testing outside SQL injection, including NoSQL, LDAP…
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/redteam-injection-detail-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/redteam-injection-detail-pack/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/redteam-injection-detail-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-injection-detail-pack/…')`，不要相对 `references/legacy/` 解析。
 
 # 通用注入测试
 

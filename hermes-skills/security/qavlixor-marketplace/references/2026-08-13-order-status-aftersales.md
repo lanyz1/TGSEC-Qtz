@@ -50,7 +50,7 @@
 - 可靠方案:`python -m http.server 8766 --bind 127.0.0.1 --directory <素材根>`(后台),HTML 放根目录、img 用相对路径,`start chrome "http://127.0.0.1:8766/<页面>"`;验证用 python urllib(避免 bash 管道中文 URL 转义坑)。
 
 ## 10. 厂家报价单(桌面素材,非商城代码)
-- 输入:`C:\Users\<USER>\Desktop\素材商品批量上架.xlsx`(47 品,15 列含运费字段,全部免运费)。
+- 输入:`C:\Users\Administrator\Desktop\素材商品批量上架.xlsx`(47 品,15 列含运费字段,全部免运费)。
 - 规则:拿货价=售价/2 **取整**(int 截断);运费与价格分开:整机/套装 60 USDT、耗材/配件 8 USDT;合计=拿货+运费。
 - 品类统计:整机 12 款=12 型号(A/P/H/X 系列,3 套装);耗材 35 款=9 大类(PLA 17/PETG 5/TPU 3/ABS 2/PC 2/PA 2/Support 2/ASA 1/PVA 1)。
 - 生成脚本:临时 make_factory_quote.py 输出桌面 `厂家报价单_拓竹47品.xlsx`(序号/标题/品牌/分类/SKU数/售价/拿货/运费/合计+汇总+规则说明)。

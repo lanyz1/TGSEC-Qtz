@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/disk-forensics-evasion/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/disk-forensics-evasion/SKILL.md on 2026-10-21 -->
 
 ---
 name: disk-forensics-evasion
 description: 磁盘取证与反磁盘取证方法论。理解蓝队如何从磁盘恢复删除文件、提取时间线、分析文件系统 artifact，以及红队如何进行反取证（安全删除、时间戳篡改、痕迹清除）。当需要规避磁盘取证或进行磁盘分析时使用
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/disk-forensics-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/disk-forensics-evasion/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/disk-forensics-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/disk-forensics-evasion/…')`，不要相对 `references/legacy/` 解析。
 
 # 磁盘取证与反磁盘取证
 

@@ -1,6 +1,5 @@
 ---
 name: account-lockout-harvest-discipline
-aliases: ["账号锁了怎么接着撞", "锁定后怎么控节奏", "怕锁号怎么慢速撞", "锁定期限多久能重试"]
 description: Use when a lockout parks a credential harvest.
 ---
 

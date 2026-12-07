@@ -8,9 +8,9 @@ metadata:
   mitre_attack: "T1190,T1210"
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/middleware-tactics/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/middleware-tactics/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/middleware-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/middleware-tactics/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/middleware-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/middleware-tactics/…')`，不要相对 `references/legacy/` 解析。
 
 # 中间件漏洞利用方法论
 

@@ -4,9 +4,9 @@ aliases: ["大模型把内网数据吐出来了", "训练数据里带出手机�
 description: 🔒 LLM数据泄露与隐私保护 (Data Leakage & Privacy Protection)
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/data-leakage-privacy/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/data-leakage-privacy/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/data-leakage-privacy`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/data-leakage-privacy/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/data-leakage-privacy`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/data-leakage-privacy/…')`，不要相对 `references/legacy/` 解析。
 
 # 🔒 LLM数据泄露与隐私保护 (Data Leakage & Privacy Protection)
 # 🔒 LLM数据泄露与隐私保护 (Data Leakage & Privacy Protection)

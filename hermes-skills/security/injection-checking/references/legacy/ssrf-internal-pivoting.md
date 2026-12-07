@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/ssrf-internal-pivoting/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ssrf-internal-pivoting/SKILL.md on 2026-10-21 -->
 
 ---
 name: ssrf-internal-pivoting
@@ -9,7 +9,7 @@ platforms: [linux]
 
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ssrf-internal-pivoting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ssrf-internal-pivoting/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ssrf-internal-pivoting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ssrf-internal-pivoting/…')`，不要相对 `references/legacy/` 解析。
 
 > 旧名 `ssrf-internal-pivot`、`echo-ssrf-internal-scanning` 已重定向到本卡，勿再展开旧正文。
 

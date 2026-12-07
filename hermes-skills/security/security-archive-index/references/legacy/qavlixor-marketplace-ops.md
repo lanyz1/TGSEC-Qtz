@@ -8,16 +8,16 @@ tier: general
 pack: survey-skill
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/qavlixor-marketplace-ops/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/qavlixor-marketplace-ops/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/qavlixor-marketplace-ops/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/qavlixor-marketplace-ops/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/qavlixor-marketplace-ops/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/qavlixor-marketplace-ops/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/qavlixor-marketplace-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/qavlixor-marketplace-ops/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/qavlixor-marketplace-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/qavlixor-marketplace-ops/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-marketplace-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-marketplace-ops/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-marketplace-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-marketplace-ops/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/qavlixor-marketplace-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/qavlixor-marketplace-ops/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/qavlixor-marketplace-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/qavlixor-marketplace-ops/…')`，不要相对 `references/legacy/` 解析。
 
 # qavlixor-marketplace-ops（测绘引擎）
 
@@ -77,7 +77,7 @@ pack: survey-skill
 5. 会话产物(量测报告/设计基线/临时脚本)存 `D:\跨境商城\会话产物\`(规则见 `会话产物\存放规则.md`)。
 
 ## 环境坑
-- Bash 每次调用 cwd 重置到 `C:\Users\<USER>`,必须链式 `cd "/d/跨境商城/qavlixor-marketplace" && ...`(**中文路径必须加引号**;MSYS 下 `/d/跨境商城/...` 可解析)。
+- Bash 每次调用 cwd 重置到 `C:\Users\Administrator`,必须链式 `cd "/d/跨境商城/qavlixor-marketplace" && ...`(**中文路径必须加引号**;MSYS 下 `/d/跨境商城/...` 可解析)。
 - **search_files(rg)对中文路径失效(2026-08-05 实测)**:`search_files` 在 `/d/跨境商城/...` 上报 `rg: ... IO error for operation on ... The system cannot find the path specified`,且 `target='files'` 直接返回空——**本仓库内搜文件/搜内容一律用 terminal + `grep`/`find`(中文路径加引号),别用 search_files**;路径定位用 terminal `ls` 确认。
 - **patch 工具可能把整文件行尾符 LF→CRLF(2026-08-05 实测)**:patch 编辑个别 .tsx 时会把**整个文件**重写成 CRLF(同批次其他文件却保持 LF),git diff 显示全文件每行带 `\r` 变化(实际只改 1 行却 diff 71 行)。**检测**:`git diff --stat` 改动行数异常大 + `grep -c $'\r' <file>` > 0 的判定已废弃(2026-08-06 实测修正旧记录:本仓库 HEAD 的 components/admin/*.tsx、lib/translations.ts 等大量文件本来就是 CRLF,正确标准 = `git show HEAD:<file>` 与工作区的回车计数一致,别按绝对 0 判断;patch 工具本次把 AdminMerchantManager 从 CRLF 改成 LF,方向可与旧记录相反,别只防 LF→CRLF 一种;`git diff` 报 "LF will be replaced by CRLF" 在本仓库常态出现,别当故障信号);`file <file>` 显示 `with CRLF line terminators`。**修复**:`python -c "p='<file>';d=open(p,'rb').read();open(p,'wb').write(d.replace(b'\r\n',b'\n'))"`(按字节替换,**保留 BOM**——本仓库部分文件带 UTF-8 BOM,别用文本模式读写)。**规矩:每次 patch 完跑 `git diff --stat`,改动行数必须与预期一致(小改动应只有几行);不一致先查行尾符,修完再继续,别带着整文件 diff 提交**。
 - **dev 运行中禁 `pnpm build`**(会冲突),类型验证用 `npx tsc --noEmit`,须 EXIT 0。
@@ -225,7 +225,7 @@ pack: survey-skill
 - 详细当前状态以 HANDOFF 文档为准(它比本 skill 更新快)。
 
 ## 本地上品工具(卖家本地自动上架,2026-08-12 状态)
-桌面全家桶(均 `C:\Users\<USER>\Desktop\`,会话产物/ 有部分副本):
+桌面全家桶(均 `C:\Users\Administrator\Desktop\`,会话产物/ 有部分副本):
 - `启动上品工具.bat` — 双击启动 Web 版(**127.0.0.1:8765**;重启=先杀 8765 端口旧进程再起)。
 - `qavlixor_shelf_ui.py` + `shelf_ui.html` — **Web 版**(暗色科技风):Excel 拖拽/选择、卖家邮箱密码登录、批量提交(草稿/已上架)、实时进度条+统计、**暂停/继续、常驻日志面板+状态灯**(运行绿闪/暂停黄/完成蓝/失败红,2026-08-12 新增)。
 - `qavlixor_auto_shelf.py` — **命令行版**(2026-08-12 新增):`--excel --email --password [--status 草稿|已上架] [--limit N] [--base URL] [--no-images]`,默认 base=https://qavlixor.com。
@@ -262,7 +262,7 @@ pack: survey-skill
 - **⚠️ SKU 上限 20(平台硬限制,用户拍板)**:PETG Basic 26 SKU / PLA Basic 43 SKU / PLA Matte 31 SKU(多色耗材)**全部超限被拒**(\"每个商品最多 20 个 SKU\")→ 生成子 Excel 时 SKU 明细**截断前 20 个规格**。多色耗材超 20 色的取舍:默认取前 20 色,要全色需拆多个商品。
 - **模板 vs 生产逐项对比方法论(2026-08-12)**:标题归一化(去标点/小写)匹配 → 对比 分类末级/价格/SKU数。**坑:① 价格对比用 min(变体最低价)会误报多 SKU 商品**(A1 模板 490.2 vs 生产 min 341.86 实际一致,生产有完整变体)——比完整变体数组排序后逐元素;② 类目对比用\"模板末级(整机/耗材) vs 生产三级名\"映射表(整机→主机/套装,耗材→耗材/配件);③ 对比发现 **A1 Combo+LED/P1S Combo 被之前细分正则误归\"3D打印配件\"**(标题含 \"LED Kit\")→ 改回 3D打印机主机(CatalogVersion 502)。**教训:类目细分正则的配件词表过宽会误伤套装商品,套装配件判定要人工复核**。
 - **店铺归属澄清(重要,2026-08-12)**:**素材 47 品主店 = Livvy Home(账号 <EMAIL-REDACTED>,店铺名带空格!查库用 `name: { contains: \"Livvy\" }`,直接 `== \"LivvyHome\"` 会 null)**;Nova Print Studio = <EMAIL-REDACTED>,是 fill-bambu 的 **Amazon 采集店(31 品,SKU=ASIN,价格体系独立,不适用素材+60/+8 规则)**。铺货账号密码用户提供(不入记录),走 `qavlixor_auto_shelf.py --excel --email --password --status 草稿` 正规 API 铺(带图片上传,后台跑 + notify_on_complete)。**Livvy Home 3D 商品 47 = 模板 47 行完全对齐**。
-- **⚠️ 上品工具打包给商家(2026-08-12 首次,产物 `D:\跨境商城\会话产物\Qavlixor自动上品工具.zip` ~408MB)**。**打包核心坑:Excel 图片路径是本地绝对路径(`C:\Users\<USER>\Desktop\素材(1)\...`),商家电脑上必失效**。打包四步:① **Excel 图片路径改相对**(正则 `C:\\Users\\<USER>\\Desktop\\素材\(1\)\\(.+?)(?:;|$)` → `素材/` + 路径,390 处,新文件名 `商品批量上架模板.xlsx`);② **工具支持相对路径解析**——`resolve_images(session, base, raw, no_images, excel_dir=None)` 加 `excel_dir` 参数,相对路径 `os.path.join(excel_dir, p)`;main()/run_job() 里 `excel_dir = os.path.dirname(os.path.abspath(excel_path))`(**CLI 版和 Web 版都要改**);③ **精简素材**:只复制 Excel 引用的素材文件(正则提 `素材/` 前缀 → `os.path.join(SRC_MAT, rel)`),390 文件/47 目录,未引用的不带;④ **写 `使用说明.txt`**(商家流程:安装依赖.bat 一次 → 启动上品工具.bat → 拖 Excel → 填账号密码 → 开始)+ `安装依赖.bat`(pip install openpyxl requests,ANSI+CRLF)。**验证(必做)**:打包目录复制到全新路径(`Temp/_merchant_test`)→ CLI 跑 1 行 → 图片上传成功 + 商品创建成功(相对路径解析正常)→ 测试商品清理。打包清单 = 启动上品工具.bat + qavlixor_auto_shelf.py + qavlixor_shelf_ui.py + shelf_ui.html + 商品批量上架模板.xlsx + 素材/ + 使用说明.txt + 安装依赖.bat。**打包版 Excel 图片路径已相对化,日常给用户本人用的桌面原版 Excel 保持绝对路径不动**(两版用途不同,别混淆)。
+- **⚠️ 上品工具打包给商家(2026-08-12 首次,产物 `D:\跨境商城\会话产物\Qavlixor自动上品工具.zip` ~408MB)**。**打包核心坑:Excel 图片路径是本地绝对路径(`C:\Users\Administrator\Desktop\素材(1)\...`),商家电脑上必失效**。打包四步:① **Excel 图片路径改相对**(正则 `C:\\Users\\Administrator\\Desktop\\素材\(1\)\\(.+?)(?:;|$)` → `素材/` + 路径,390 处,新文件名 `商品批量上架模板.xlsx`);② **工具支持相对路径解析**——`resolve_images(session, base, raw, no_images, excel_dir=None)` 加 `excel_dir` 参数,相对路径 `os.path.join(excel_dir, p)`;main()/run_job() 里 `excel_dir = os.path.dirname(os.path.abspath(excel_path))`(**CLI 版和 Web 版都要改**);③ **精简素材**:只复制 Excel 引用的素材文件(正则提 `素材/` 前缀 → `os.path.join(SRC_MAT, rel)`),390 文件/47 目录,未引用的不带;④ **写 `使用说明.txt`**(商家流程:安装依赖.bat 一次 → 启动上品工具.bat → 拖 Excel → 填账号密码 → 开始)+ `安装依赖.bat`(pip install openpyxl requests,ANSI+CRLF)。**验证(必做)**:打包目录复制到全新路径(`Temp/_merchant_test`)→ CLI 跑 1 行 → 图片上传成功 + 商品创建成功(相对路径解析正常)→ 测试商品清理。打包清单 = 启动上品工具.bat + qavlixor_auto_shelf.py + qavlixor_shelf_ui.py + shelf_ui.html + 商品批量上架模板.xlsx + 素材/ + 使用说明.txt + 安装依赖.bat。**打包版 Excel 图片路径已相对化,日常给用户本人用的桌面原版 Excel 保持绝对路径不动**(两版用途不同,别混淆)。
 
 ## 2026-08-12 深夜补实录(翻译回退根因/公司名称语义/上品工具重试与切换店铺)
 - **⚠️ LanguageSync dynamic 覆盖坑 = "翻译改完又变回去"的根因(commit 51b8285 → 4cdfc4f 全过程)**。改任何 data-i18n 文案必须**三处同步**:① translations.ts 键值;② **组件 JSX 的 fallback 文本**(如 `<label data-i18n="seller.account.entityTypeLabel">主体类型</label>` 里的"主体类型"——**只改键值不改 fallback 会出大事**);③ 生产 UiTranslation 表里可能存在的 dynamic 覆盖记录。**机制**:LanguageSync 把 JSX fallback 文本当"未翻译原文"上报 → 机翻生成 `UiTranslation(source=旧文案, scope=dynamic)` → **dynamic 覆盖优先级高于代码键值** → 页面又显示旧文案(用户报"主体类型又变回去了,是你改的吗"——不是我改的,是自动机制干的)。**修复** = JSX fallback 同步改成新文案 + `prisma.uiTranslation.deleteMany({where:{source:"旧文案"}})`。**验证**:生产 `.next-build` grep 旧文案必须 **0 命中**(页面 chunk),新文案在页面 chunk 出现(展示+编辑两处 fallback)。**预防**:改文案前先 `grep -rn "旧文案" components/ app/` 找 JSX fallback,有就一起改;部署后查 UiTranslation 有没有自动生成的 source=旧文案 记录。UiTranslation 模型字段:`source`(唯一,存键名或原文)、`scope`(console/dynamic)、`i18nJson`(各语言值 JSON)——查覆盖用 `findMany({where:{source:{contains:...}}})`,不是 key 字段。

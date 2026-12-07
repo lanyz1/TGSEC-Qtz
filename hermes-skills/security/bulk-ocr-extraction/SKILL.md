@@ -3,7 +3,7 @@ name: bulk-ocr-extraction
 aliases: ["一堆截图要批量识别", "几千张图怎么读文字", "批量图片转文字怎么搞", "截图里的字怎么批量抠"]
 description: "Use when bulk-OCR of many images/screenshots is needed."
 version: 0.1.0
-tags: [ocr, rapidocr, screenshots, attachments, pii, pipeline]
+tags: [ocr, rapidocr, screenshots, attachments, pii, pipeline, many]
 ---
 
 # 批量 OCR 提取（截图/附件 → 文本 → 结构化数据）

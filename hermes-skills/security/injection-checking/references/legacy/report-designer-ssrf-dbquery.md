@@ -1,7 +1,7 @@
-<!-- archived from <DSH_HOME>/skills/security/report-designer-ssrf-dbquery/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/report-designer-ssrf-dbquery/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/report-designer-ssrf-dbquery/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/report-designer-ssrf-dbquery/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/report-designer-ssrf-dbquery/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/report-designer-ssrf-dbquery/SKILL.md on 2026-10-21 -->
 
 ---
 name: report-designer-ssrf-dbquery
@@ -16,11 +16,11 @@ description: >-
   禁止连接系统数据库、Keyword not supported port。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/report-designer-ssrf-dbquery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/report-designer-ssrf-dbquery/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/report-designer-ssrf-dbquery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/report-designer-ssrf-dbquery/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/report-designer-ssrf-dbquery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/report-designer-ssrf-dbquery/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/report-designer-ssrf-dbquery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/report-designer-ssrf-dbquery/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/report-designer-ssrf-dbquery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/report-designer-ssrf-dbquery/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/report-designer-ssrf-dbquery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/report-designer-ssrf-dbquery/…')`，不要相对 `references/legacy/` 解析。
 
 # 报表/模板设计器 SSRF + DB Query 利用
 

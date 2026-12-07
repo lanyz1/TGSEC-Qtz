@@ -5,9 +5,9 @@ description: >-
   Codex Rust backend binary patching — modify codex.exe retry/safety/state behavior by patching compiled binary. Not a plugin — replaces backend. Trigger: codex patch, codex binary, rust backend, recompile codex, codex retry, codex safety bypass.
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/codex-backend-patch/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/codex-backend-patch/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/codex-backend-patch`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/codex-backend-patch/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/codex-backend-patch`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/codex-backend-patch/…')`，不要相对 `references/legacy/` 解析。
 
 # Codex Backend Binary Patch
 

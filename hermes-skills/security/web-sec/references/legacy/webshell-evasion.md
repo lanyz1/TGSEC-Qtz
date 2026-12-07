@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/webshell-evasion/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/webshell-evasion/SKILL.md on 2026-10-21 -->
 
 ---
 name: webshell-evasion
 description: WebShell 免杀生成与权限管理：静态免杀/动态免杀/内存马/多语言WebShell/2026最新检测绕过/WAF穿透/一过性WebShell/冰蝎哥斯拉蚁剑免杀配置
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/webshell-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/webshell-evasion/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/webshell-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/webshell-evasion/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: WebShell Evasion — 免杀生成、混淆、管理与穿透
 

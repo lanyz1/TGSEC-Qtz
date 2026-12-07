@@ -3,9 +3,9 @@ name: offensive-fast-checking
 description: "Speed-optimized offensive checklist for rapid assessment: quick-win vulnerability patterns, fast recon shortcuts, automated scanner configurations, and triage shortcuts. Use for time-boxed assessments, CTF-speed engagements, or initial rapid surface mapping."
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/offensive-fast-checking/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-fast-checking/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-fast-checking`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-fast-checking/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-fast-checking`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-fast-checking/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Fast Testing Checklist
 

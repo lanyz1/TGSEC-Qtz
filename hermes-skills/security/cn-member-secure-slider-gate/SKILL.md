@@ -2,6 +2,7 @@
 name: cn-member-secure-slider-gate
 aliases: ["滑块验证怎么过", "XL握手过不去", "接口要滑块怎么绕", "验证码拖不过去"]
 description: Use when CN member APIs use X-XL handshake + slider.
+tags: [apis]
 ---
 
 # 中国会员盘：安全信封 + 自研滑块注册关

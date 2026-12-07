@@ -1,4 +1,5 @@
 ---
+layer: material
 name: aigc-image-service
 aliases: ["AI写真站怎么搭", "结婚照生成那种站", "生图接口异步回调怎么接", "套壳生图站要接网关"]
 description: "AI写真/结婚照/发型/素材等AI生图服务集成站搭建: APIMart网关异步接入+模型实测选型。"

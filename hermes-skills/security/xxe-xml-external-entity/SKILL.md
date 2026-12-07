@@ -125,7 +125,7 @@ Use intentional error to leak data in error message:
 C:\Windows\System32\drivers\etc\hosts
 C:\inetpub\wwwroot\web.config    ← ASP.NET connection strings
 C:\xampp\htdocs\wp-config.php    ← WordPress DB credentials
-C:\Users\<USER>\.ssh\id_rsa
+C:\Users\Administrator\.ssh\id_rsa
 ```
 
 ---

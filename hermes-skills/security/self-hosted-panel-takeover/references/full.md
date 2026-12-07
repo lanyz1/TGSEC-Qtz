@@ -1,6 +1,6 @@
 # self-hosted-panel-takeover — 全文续篇
 
-> 主卡保留前 11 节；本文件从第 12 节起。原文件：`<DSH_HOME>/skills/security/self-hosted-panel-takeover/SKILL.md`
+> 主卡保留前 11 节；本文件从第 12 节起。原文件：`/root/.hermes/skills/security/self-hosted-panel-takeover/SKILL.md`
 
 ## 陷阱
 - **地域墙（geo-block）是另一种壳，且它只盖自己的 web 端口**：`444` + `您的IP归属地不受信任`、

@@ -38,7 +38,7 @@
 ## 部署/运维陷阱(本次实踩)
 
 - **4 台采集机**:上海 198.51.100.178(SHARD0)/ 杭州 203.0.113.73(SHARD1)/ 广州 203.0.113.124(SHARD2)/ 成都 192.0.2.60(SHARD3)。**打补丁必须 4 台全同步**——只打一台会漏。
-- 三层部署模式:本地 paramiko → 主服(Ed25519Key `C:\Users\<USER>\.ssh\v6_master_key`,`username="root"` 用 pkey **不是 password**)→ scp 补丁脚本到采集机 → 执行 + `systemctl restart v6collector` + `systemctl is-active` 验证。
+- 三层部署模式:本地 paramiko → 主服(Ed25519Key `C:\Users\Administrator\.ssh\v6_master_key`,`username="root"` 用 pkey **不是 password**)→ scp 补丁脚本到采集机 → 执行 + `systemctl restart v6collector` + `systemctl is-active` 验证。
 - **merger 单实例 flock 锁**:cron 持有锁时手动 `python3 merger.py` **静默 sys.exit(0) 零输出**——不是没跑,是被锁。验证用 gaps.json 的 `time` 字段是否刷新,或 sleep 90s 等 cron 下一轮。
 - **Python 作用域陷阱**:collector.py 里 `now_ts = datetime.now()` 在第 3 节才定义,第 2 节(目标发现后)插入补丁引用 now_ts 会 NameError——补丁内用局部 `_dt = datetime.now()`。
 - **paramiko 嵌套三引号**:外层 `r'''...'''` 内再嵌 `'''` 会提前终止字符串(lint 报 SyntaxError);外层改 `r"""` 内层 `'''` 即可。

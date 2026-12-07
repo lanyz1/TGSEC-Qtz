@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/browser-reverse-mcp/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/browser-reverse-mcp/SKILL.md on 2026-10-21 -->
 
 ---
 name: browser-reverse-mcp
@@ -7,7 +7,7 @@ version: 1.0.0
 created_by: agent
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/browser-reverse-mcp`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/browser-reverse-mcp/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/browser-reverse-mcp`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/browser-reverse-mcp/…')`，不要相对 `references/legacy/` 解析。
 
 # browser-reverse-mcp — frx-director (firefox-reverse) 浏览器逆向驱动
 

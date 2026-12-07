@@ -1,6 +1,6 @@
 # api-crypto-analysis — 全文续篇
 
-> 主卡保留前 4 节；本文件从第 5 节起。原文件：`<DSH_HOME>/skills/security/api-crypto-analysis/SKILL.md`
+> 主卡保留前 4 节；本文件从第 5 节起。原文件：`/root/.hermes/skills/security/api-crypto-analysis/SKILL.md`
 
 ## Required Tools
 

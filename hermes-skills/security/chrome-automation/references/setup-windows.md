@@ -96,7 +96,7 @@ npx playwright install chromium
 **Expected output:**
 ```
 Downloading Chromium XXX.X - XX.X Mb [====================] 100%
-Chromium XXX.X downloaded to C:\Users\<USER>\AppData\Local\ms-playwright\chromium-XXXX
+Chromium XXX.X downloaded to C:\Users\...\AppData\Local\ms-playwright\chromium-XXXX
 ```
 
 ### Step 4: Build TypeScript Code
@@ -160,7 +160,7 @@ function ab {
 3. Click "Environment Variables"
 4. Under "User variables", click "New"
 5. Variable name: `AGENT_BROWSER_HOME`
-6. Variable value: `C:\Users\<USER>\Documents\agent-browser`
+6. Variable value: `C:\Users\YourUsername\Documents\agent-browser`
 7. Click OK
 
 ### Configure Chrome for Remote Debugging

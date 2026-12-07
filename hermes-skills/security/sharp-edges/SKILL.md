@@ -1,12 +1,7 @@
 ---
 name: sharp-edges
 aliases: ["这个接口设计有坑", "默认配置不安全", "API容易用错的地方", "加密库接口太反人类"]
-description: >-
- 测绘引擎·Identifies error-prone APIs, dangerous configurations, and footgun designs that
- enable security mistakes. Use when reviewing API designs, configuration schemas,
- cryptographic library ergonomics, or evaluating whether code follows 'secure by default'
- and 'pit of success' principles. Triggers: footgun, misuse-resistant, secure defaults,
- API usability, dangerous configuration.
+description: "测绘引擎·Identifies error-prone APIs, dangerous configurations, and footgun designs that enable security mistakes. Use when reviewing API designs, configuration schemas, cryptographic library ergonomics, or evaluating whether code follows 'secure by default' and 'pit of success' principles. Triggers: footgun, misuse-resistant, secure defaults, API usability, dangerous configuration. 触发词：评审接口设计、提前揪出容易被误用的参数、默认不安全的配置。"
 owned: true
 pack: survey-skill
 ---

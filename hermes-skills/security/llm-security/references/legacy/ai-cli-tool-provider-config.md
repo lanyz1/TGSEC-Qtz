@@ -1,7 +1,7 @@
-<!-- archived from <DSH_HOME>/skills/security/ai-cli-tool-provider-config/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/ai-cli-tool-provider-config/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ai-cli-tool-provider-config/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ai-cli-tool-provider-config/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/ai-cli-tool-provider-config/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ai-cli-tool-provider-config/SKILL.md on 2026-10-21 -->
 
 ---
 name: ai-cli-tool-provider-config
@@ -17,11 +17,11 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ai-cli-tool-provider-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ai-cli-tool-provider-config/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ai-cli-tool-provider-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ai-cli-tool-provider-config/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ai-cli-tool-provider-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-cli-tool-provider-config/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ai-cli-tool-provider-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-cli-tool-provider-config/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ai-cli-tool-provider-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ai-cli-tool-provider-config/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ai-cli-tool-provider-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-cli-tool-provider-config/…')`，不要相对 `references/legacy/` 解析。
 
 # ai-cli-tool-provider-config（测绘引擎）
 
@@ -199,7 +199,7 @@ Then look up the provider's `settings_config` JSON to get the env vars:
 
 ```python
 import json, sqlite3
-db = sqlite3.connect(r"C:\Users\<USER>\.cc-switch\cc-switch.db")
+db = sqlite3.connect(r"C:\Users\<user>\.cc-switch\cc-switch.db")
 cur = db.execute("SELECT settings_config FROM providers WHERE id=?", (provider_id,))
 settings = json.loads(cur.fetchone()[0])
 # env = settings.get("env", {})  →  ANTHROPIC_BASE_URL, etc.
@@ -338,7 +338,7 @@ When a user wants to stop using a third-party relay (e.g. Right Code, fkcodex) a
 Check the CC-Switch `settings.json`:
 ```python
 import json
-s = json.load(open(r"C:\Users\<USER>\.cc-switch\settings.json"))
+s = json.load(open(r"C:\Users\<user>\.cc-switch\settings.json"))
 print(s.get("currentProviderClaude"))  # e.g. "rightcode-1783706964495"
 ```
 
@@ -428,7 +428,7 @@ Check official OAuth token is intact:
 ```bash
 python3 -c "
 import json
-cred = json.load(open(r\"C:\\Users\\<USER>\\.claude\\.credentials.json\"))
+cred = json.load(open(r\"C:\\Users\\<user>\\.claude\\.credentials.json\"))
 print('OAuth:', 'claudeAiOauth' in cred)
 print('Subscription:', cred.get('claudeAiOauth', {}).get('subscriptionType', 'N/A'))
 "
@@ -472,7 +472,7 @@ Some Chinese API proxies have NO dashboard, NO balance endpoint, NO auth endpoin
 ```python
 import sqlite3, json, time
 
-db_path = r'C:\Users\<USER>\.cc-switch\cc-switch.db'
+db_path = r'C:\Users\Administrator\.cc-switch\cc-switch.db'
 conn = sqlite3.connect(db_path)
 cursor = conn.cursor()
 
@@ -593,7 +593,7 @@ Fast diagnosis path for a Hermes profile whose API calls fail (verified Aug 2026
 1. **Read the credential pool state** — `<profile>/auth.json` holds the last auth result per provider:
    ```python
    import json
-   d = json.load(open(r'C:\Users\<USER>\AppData\Local\hermes\profiles\<profile>\auth.json', encoding='utf-8'))
+   d = json.load(open(r'C:\Users\<user>\AppData\Local\hermes\profiles\<profile>\auth.json', encoding='utf-8'))
    for c in d['credential_pool'].get('deepseek', []):
        print(c.get('last_status'), c.get('last_error_code'), c.get('last_error_message'))
    ```
@@ -609,7 +609,7 @@ Fast diagnosis path for a Hermes profile whose API calls fail (verified Aug 2026
    - Replace the key in `<profile>/.env` (line `DEEPSEEK_API_KEY=...`). Use Python `io.open(..., newline='')` and write the line with `\r\n` to preserve the file's CRLF — a plain write_file can mangle line endings.
    - Clear the exhausted flag, or the pool keeps skipping the key even after it's fixed:
      ```bash
-     HERMES_HOME='C:\Users\<USER>\AppData\Local\hermes\profiles\<profile>' hermes auth reset deepseek
+     HERMES_HOME='C:\Users\<user>\AppData\Local\hermes\profiles\<profile>' hermes auth reset deepseek
      ```
    - Verify: auth.json `last_status` back to `None` and curl returns 200.
    - **Restart the profile's session/window** — running sessions cache the old key + exhausted state.
@@ -619,7 +619,7 @@ Fast diagnosis path for a Hermes profile whose API calls fail (verified Aug 2026
 - **`HERMES_PROFILE=<name> hermes ...` does NOT scope CLI commands to that profile** — it silently runs against the sticky default profile (set via `hermes profile use`). Symptom: `hermes auth reset` says "Reset status on 1 credentials" but the WRONG profile's auth.json changed. Scope with `HERMES_HOME='C:\...\profiles\<name>'` instead; confirm which profile was touched by checking auth.json `updated_at`.
 - **Repeated 401s freeze the key**: the credential pool marks a key `exhausted` after auth failures and stops trying it. Fixing `.env` alone is NOT enough — run `hermes auth reset <provider>` (scoped to the right profile).
 - **DeepSeek 401 message** "Authentication Fails, Your api key: ****x is invalid" = key invalid (balance errors are 402, not 401). A well-formed 35-char `sk-...` key can still be dead platform-side.
-- **Profile dirs on this Windows setup**: `C:\Users\<USER>\AppData\Local\hermes\profiles\<name>\` (NOT `~/.hermes/profiles`); the active session's HERMES_HOME points at its own profile dir.
+- **Profile dirs on this Windows setup**: `C:\Users\<user>\AppData\Local\hermes\profiles\<name>\` (NOT `~/.hermes/profiles`); the active session's HERMES_HOME points at its own profile dir.
 - **Hermes redacts keys in tool output** (`grep` shows `sk-f3e...c34c` even though the file holds the full key) — to read/replace a key programmatically use Python, not grep/read_file.
 
 ## CC-Panes Launch Profiles — dual relay (two 中转, pick per session)
@@ -655,7 +655,7 @@ has NO terminal-alias mechanism (`LaunchProfile.alias` is display-only).
 
 ```python
 import sqlite3, json, datetime
-db = sqlite3.connect(r'C:\Users\<USER>\.cc-switch\cc-switch.db')
+db = sqlite3.connect(r'C:\Users\Administrator\.cc-switch\cc-switch.db')
 rows = db.execute("SELECT name, settings_config FROM providers WHERE app_type='claude'").fetchall()
 # find each relay's env.ANTHROPIC_AUTH_TOKEN + ANTHROPIC_BASE_URL from settings_config JSON
 providers = [{"id":"relay-1","name":"Claude中转1","providerType":"proxy",
@@ -722,7 +722,7 @@ transcript: `references/cc-panes-deepseek-relay-case.md`.
 ## CC-Panes process recovery (won't open / frozen window) — verified Aug 2026
 
 CC-Panes is Tauri 2 + WebView2. Two distinct "broken" symptoms, two different fixes.
-Install dir (release): `C:\Users\<USER>\AppData\Local\cc-panes\cc-panes.exe`; data in
+Install dir (release): `C:\Users\<user>\AppData\Local\cc-panes\cc-panes.exe`; data in
 `~/.cc-panes/` (debug: `~/.cc-panes-dev/`).
 
 ### Symptom A — clicking the desktop icon does nothing ("打不开")

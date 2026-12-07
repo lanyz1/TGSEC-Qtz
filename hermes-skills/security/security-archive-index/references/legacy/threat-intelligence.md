@@ -4,9 +4,9 @@ aliases: ["这些IP是不是打过我们", "IOC喂进去能关联吗", "谁在�
 description: Use for authorized OSINT and cyber threat intelligence that enriches IOCs, campaigns, impersonation…
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/threat-intelligence/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/threat-intelligence/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/threat-intelligence`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/threat-intelligence/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/threat-intelligence`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/threat-intelligence/…')`，不要相对 `references/legacy/` 解析。
 
 # Threat Intelligence & Public-Source OSINT
 

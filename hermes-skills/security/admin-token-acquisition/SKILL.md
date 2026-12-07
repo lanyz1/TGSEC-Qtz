@@ -1,7 +1,7 @@
 ---
 name: admin-token-acquisition
 aliases: ["只有管理员token能拉全量", "搞到管理员那枚接口凭证", "管理员token怎么偷", "拿后台api的令牌", "没token拉不了数据"]
-description: Use when an admin API token is the only path to full data.
+description: Use when an admin API token is the only path to full data. 口语：只有搞到管理员那枚接口凭证才能拉全量数据
 ---
 
 # Admin token acquisition

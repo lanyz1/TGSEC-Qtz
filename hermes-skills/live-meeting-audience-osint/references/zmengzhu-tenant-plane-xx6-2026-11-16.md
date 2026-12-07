@@ -15,7 +15,7 @@
 ## 1. 拿会话：用户面登录
 
 ```
-POST https://u.zmengzhu.com<WORKDIR>/login
+POST https://u.zmengzhu.com/home/user/login
      phone=<目标站会员手机号>&password=123456&jump=&from=1
 ```
 
@@ -35,7 +35,7 @@ POST https://u.zmengzhu.com<WORKDIR>/login
 
 参数名坑：`ticketId` → `4005 参数错误`；`ticket_id` 才对（与商家端 `exportViewUserList` 同款）。
 
-## 3. `<WORKDIR>/info` 再次证伪（不是 IDOR）
+## 3. `/home/user/info` 再次证伪（不是 IDOR）
 
 91 个不同的 uid 逐个请求，91 条全部 `code:200` 且字段肥（`phone`/`idcard`/`idcard_photos`/`register_ip`）：
 

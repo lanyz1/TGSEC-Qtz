@@ -102,7 +102,7 @@ hermes-skills/security/whitelabel-gambling-pentest/references/legacy/crypto-mev-
 ## 七、四机仓库侧收口
 
 ```bash
-cd <REPO> && git fetch origin -q && git merge --ff-only origin/master -q \
+cd /root/TGSEC-Qtzuu && git fetch origin -q && git merge --ff-only origin/master -q \
   || git reset --hard origin/master -q
 echo "HEAD=$(git rev-parse --short HEAD) DIRTY=$(git status --porcelain | wc -l) FILES=$(git ls-files | wc -l)"
 ```

@@ -4,9 +4,9 @@ aliases: ["报错只回一个值怎么拖库", "通道太窄怎么批量出数�
 description: "Use when 通道极窄(报错回显单值)却要拖整库。"
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/narrow-channel-bulk-exfil/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/narrow-channel-bulk-exfil/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/narrow-channel-bulk-exfil`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/narrow-channel-bulk-exfil/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/narrow-channel-bulk-exfil`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/narrow-channel-bulk-exfil/…')`，不要相对 `references/legacy/` 解析。
 
 # 窄通道批量外带(staged bulk exfil)
 

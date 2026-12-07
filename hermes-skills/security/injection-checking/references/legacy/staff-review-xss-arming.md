@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/staff-review-xss-arming/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/staff-review-xss-arming/SKILL.md on 2026-10-21 -->
 
 ---
 name: staff-review-xss-arming
@@ -8,7 +8,7 @@ license: MIT
 platforms: [linux]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/staff-review-xss-arming`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/staff-review-xss-arming/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/staff-review-xss-arming`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/staff-review-xss-arming/…')`，不要相对 `references/legacy/` 解析。
 
 # Staff-Review Flow XSS 军火 (申请/审核流存储 XSS 打击)
 

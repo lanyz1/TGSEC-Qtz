@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/waf-bypass-techniques/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/waf-bypass-techniques/SKILL.md on 2026-10-21 -->
 
 ---
 name: waf-bypass-techniques
@@ -8,7 +8,7 @@ description: >-
   bypasses using encoding, protocol-level tricks, or WAF-specific weaknesses.
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/waf-bypass-techniques`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/waf-bypass-techniques/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/waf-bypass-techniques`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/waf-bypass-techniques/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: WAF Bypass Techniques — Evasion Playbook
 

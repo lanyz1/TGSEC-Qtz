@@ -3,9 +3,9 @@ name: redteam-network-detail-pack
 description: Domain routing and boundary guidance for authorized network-layer security testing, including exposed services, protocol downgrade, man-in-the-middle…
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/redteam-network-detail-pack/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/redteam-network-detail-pack/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/redteam-network-detail-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/redteam-network-detail-pack/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/redteam-network-detail-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-network-detail-pack/…')`，不要相对 `references/legacy/` 解析。
 
 # 网络层渗透测试
 

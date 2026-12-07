@@ -5,6 +5,7 @@ description: >-
   授权目标上客户端状态窜改：verified/paid/vip/canRide 只在前端改、后端缺前置检查。
   HITCON ZD-2026-00974 免费骑乘、购物逻辑漏洞同类。用户提到客户端窜改、验证状态可改、
   免费骑乘、逻辑漏洞、isPaid、isVerified 时使用。默认不耗余额下单。
+tags: [上客, 端状]
 ---
 
 # 客户端状态窜改 → 后端缺检

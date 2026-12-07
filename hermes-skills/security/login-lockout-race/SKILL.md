@@ -1,7 +1,7 @@
 ---
 name: login-lockout-race
 aliases: ["一天只能试一次怎么绕", "锁之前并发打进去", "同时发几个请求绕过次数", "一次机会怎么抢出来"]
-description: "Use when login lockout allows one try per 24h: race it."
+description: "Use when login lockout allows one try per 24h: race it. 口语：登录失败几次就锁一天只能试一次"
 version: 1.0.0
 tags: [auth, lockout, fastadmin, thinkphp, ga, totp, captcha, race]
 ---

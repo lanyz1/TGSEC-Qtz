@@ -396,7 +396,7 @@ Phantom DLL Hollowing:
 │
 └─ 4. 使用合法的 Windows 进程名和路径
     C:\Windows\System32\svchost.exe -k netsvcs
-    而非 C:\Users\<USER>\svchost.exe
+    而非 C:\Users\Public\svchost.exe
 ```
 
 ---

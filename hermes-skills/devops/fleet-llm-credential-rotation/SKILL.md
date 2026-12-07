@@ -24,7 +24,7 @@ description: "Use when rotating LLM API keys across fleet bots or ARTEX/Qtzuu LL
 # 每台机器都可能不同
 python3 - <<'PY'
 import yaml, re, json
-c = yaml.safe_load(open('<DSH_HOME>/config.yaml'))
+c = yaml.safe_load(open('/root/.hermes/config.yaml'))
 print(c.get('model'))
 print(c.get('fallback_providers'))
 print(c.get('providers'))
@@ -129,7 +129,7 @@ systemctl show -p ActiveEnterTimestamp --value hermes-gateway
 
 ```python
 import json, re, urllib.request
-for line in open('<DSH_HOME>/.env'):
+for line in open('/root/.hermes/.env'):
     if line.strip().startswith('DEEPSEEK_API_KEY='):
         key = line.split('=', 1)[1].strip().strip('\"').strip("'")
 req = urllib.request.Request('https://api.deepseek.com/user/balance', headers={'Authorization': 'Bearer ' + key})

@@ -2,6 +2,7 @@
 name: korea-dart-filings
 aliases: ["韩国公司财报去哪查", "电子公告里怎么扒股东", "想看韩国上市公司股权", "查这家韩企的实控人"]
 description: Use when researching Korean companies via DART filings.
+tags: [researching]
 ---
 
 # 韩国 DART 公示挖掘（dart.fss.or.kr）

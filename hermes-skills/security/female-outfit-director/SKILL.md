@@ -1,4 +1,5 @@
 ---
+layer: material
 name: female-outfit-director
 aliases: ["换装卡点视频怎么做", "穿搭拼贴首帧提示词", "变装视频分镜怎么写", "卡点换装提示词"]
 description: 女性穿搭拼贴首帧+卡点换装视频提示词导演。触发:换装视频/变装卡点/穿搭拼贴。

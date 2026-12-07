@@ -4,9 +4,9 @@ aliases: ["存储型XSS到底执行没执行", "过了WAF要证明真能弹", "�
 description: Use when 载荷过 WAF/落库后要证明真会执行(存储型 XSS/HTML 注入). 三证+浏览器自证+外带回路。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/payload-execution-verification/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/payload-execution-verification/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/payload-execution-verification`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/payload-execution-verification/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/payload-execution-verification`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/payload-execution-verification/…')`，不要相对 `references/legacy/` 解析。
 
 # payload-execution-verification（载荷执行三证与武器化）
 

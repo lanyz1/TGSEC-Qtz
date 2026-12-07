@@ -55,7 +55,7 @@ pat = re.compile(r"(?m)^#{2,4}.*(漏洞|未授权|越权|注入|上传|绕过|�
 ## 4. 重建 + 口语验收
 
 ```bash
-cd <DSH_HOME>/arsenal && timeout 500 python3 arsenal_build.py
+cd /root/.hermes/arsenal && timeout 500 python3 arsenal_build.py
 for q in "独角数卡 回调改sign 白嫖卡密" "报表 testConnection 反连 mysql" "芋道 验证码 client_secret"; do
   python3 skill_find.py "$q" --fast --top 1 | sed -n '3p'
 done

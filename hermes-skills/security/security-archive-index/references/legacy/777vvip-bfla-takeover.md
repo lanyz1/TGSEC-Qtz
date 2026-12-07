@@ -5,9 +5,9 @@ description: >-
   测绘引擎·博弈平台代理越权 + sessionToken 劫持手册。Node.js + Express + MongoDB 目标。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/777vvip-bfla-takeover/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/777vvip-bfla-takeover/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/777vvip-bfla-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/777vvip-bfla-takeover/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/777vvip-bfla-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/777vvip-bfla-takeover/…')`，不要相对 `references/legacy/` 解析。
 
 # 777vvip-bfla-takeover（测绘引擎）
 

@@ -109,7 +109,7 @@ curl -X POST http://<ip>:10002/channel/getChannelList -H "token: <t>" --data "pa
 根因在**服务端错误日志**里能直接看到完整 SQL：
 
 ```
-<WORKDIR>/log/admin/<yyyy-MM>/<dd-HH>-error.log
+/home/server/log/admin/<yyyy-MM>/<dd-HH>-error.log
 SELECT ... FROM tbl_channel c ... LIMIT -20, 20
 MySQLSyntaxErrorException: ... near '-20, 20'
   at org.lobby.admin.controller.channel.ChannelListController.getChannelList(ChannelListController.java:68)
@@ -123,4 +123,4 @@ MySQLSyntaxErrorException: ... near '-20, 20'
 - fastjson **1.2.78**，`autoType is not support`（默认关闭），CVE-2022-25845 的重复 `@type` 绕过无效
 - 日志 `log.level=debug`，目录 `log/{admin,game}/{yyyy-MM}/{dd-HH}-{info,warn,error}.log`（777）
 - 无 systemd unit 守护 -> 进程崩了不会自动重启
-- `<WORKDIR>/` 里 `start.sh` 777、`_run_.sh` 666、`lobbyGame.jar` 666、`local.properties` 666（含 `data.mysql.ip`）
+- `/home/server/` 里 `start.sh` 777、`_run_.sh` 666、`lobbyGame.jar` 666、`local.properties` 666（含 `data.mysql.ip`）

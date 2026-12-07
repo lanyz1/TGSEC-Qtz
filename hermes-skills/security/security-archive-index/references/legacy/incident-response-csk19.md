@@ -4,9 +4,9 @@ aliases: ["工控被打应急预案", "PLC被搞了怎么处理", "厂区网络�
 description: 🚨 工控安全应急预案 (ICS Incident Response)
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/incident-response-csk19/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/incident-response-csk19/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/incident-response-csk19`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/incident-response-csk19/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/incident-response-csk19`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/incident-response-csk19/…')`，不要相对 `references/legacy/` 解析。
 
 # 🚨 工控安全应急预案 (ICS Incident Response)
 # 🚨 工控安全应急预案 (ICS Incident Response)

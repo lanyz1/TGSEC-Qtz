@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/sandbox-evasion-implement/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/sandbox-evasion-implement/SKILL.md on 2026-10-21 -->
 
 ---
 name: sandbox-evasion-implement
@@ -9,7 +9,7 @@ metadata:
   mitre_attack: "T1497,T1497.001,T1497.002,T1497.003,T1622,T1480"
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/sandbox-evasion-implement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/sandbox-evasion-implement/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/sandbox-evasion-implement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sandbox-evasion-implement/…')`，不要相对 `references/legacy/` 解析。
 
 # 沙箱逃逸与反分析技术
 

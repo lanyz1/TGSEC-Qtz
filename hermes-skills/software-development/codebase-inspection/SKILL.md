@@ -1,4 +1,5 @@
 ---
+layer: material
 name: codebase-inspection
 aliases: ["想统计代码行数", "看看仓库有多少行", "各语言代码占比怎么数", "源码规模评估一下"]
 description: "Inspect codebases w/ pygount: LOC, languages, ratios."

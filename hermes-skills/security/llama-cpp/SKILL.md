@@ -1,4 +1,5 @@
 ---
+layer: material
 name: llama-cpp
 aliases: ["本地CPU跑大模型", "GGUF模型去哪下", "自己机器离线跑模型", "量化模型怎么加载"]
 description: llama.cpp local GGUF inference + HF Hub model discovery.

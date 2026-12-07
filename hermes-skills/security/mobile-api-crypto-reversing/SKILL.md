@@ -3,7 +3,7 @@ name: mobile-api-crypto-reversing
 aliases: ["app请求全是AES加密", "接口报文加密怎么解", "抓包看到密文看不懂"]
 description: "Use when app API payloads are AES-encrypted."
 version: 1.0.0
-tags: [pentest, mobile, reverse, aes, gcm, flutter, api]
+tags: [pentest, mobile, reverse, aes, gcm, flutter, api, payloads]
 ---
 
 # Mobile API Crypto Reversing

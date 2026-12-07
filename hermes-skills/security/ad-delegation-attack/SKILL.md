@@ -5,6 +5,7 @@ description: "Kerberos 委派攻击（非约束/约束/RBCD）。当 BloodHound 
 metadata:
   tags: "kerberos,delegation,unconstrained,constrained,rbcd,s4u,s4u2self,s4u2proxy,impacket,rubeus,trustedtodelegatetoauth,msds-allowedtoactonbehalfofotheridentity"
   category: "lateral"
+tags: [kerberos]
 ---
 
 # Kerberos 委派攻击

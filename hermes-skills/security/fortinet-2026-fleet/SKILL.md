@@ -3,7 +3,7 @@ name: fortinet-2026-fleet
 aliases: ["目标一堆飞塔设备", "飞塔邮件网关怎么打", "终端装了飞塔客户端", "飞塔全家桶怎么下手"]
 description: "Use when 目标跑 Fortinet（FortiMail/Manager/FortiClient）。"
 version: 1.0.0
-tags: [fortinet, fortimail, fortimanager, fortianalyzer, forticlient, fortisandbox, fortigate, fg-ir-26-199, fg-ir-26-200, fg-ir-26-219, jsonrpc, jrpc, json-injection, cwe-116, cwe-78, cwe-22, path-traversal, command-injection, ha-join, arbitrary-file-write, cve-2026-39808, 39808, rce, unauth, management-interface]
+tags: [fortinet, fortimail, fortimanager, fortianalyzer, forticlient, fortisandbox, fortigate, fg-ir-26-199, fg-ir-26-200, fg-ir-26-219, jsonrpc, jrpc, json-injection, cwe-116, cwe-78, cwe-22, path-traversal, command-injection, ha-join, arbitrary-file-write, cve-2026-39808, 39808, rce, unauth, management-interface, 标跑]
 ---
 
 # Fortinet 2026 全家桶

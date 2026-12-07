@@ -6,6 +6,7 @@ description: >-
  CF-Connecting-IP → 调用手动发红包/加款 module 做资金写入。
  用户提到硬编码令牌、ARSYSTEMTOKEN、manualAngPao、CF-Connecting-IP 加款、
  源站直连发红包时使用。与 autopay CF 头链同族；假支付 notify 仍走 payment-callback-forgery。
+tags: [上硬, 码系, 连源]
 ---
 
 # 硬编码令牌 + CF-IP 资金写入

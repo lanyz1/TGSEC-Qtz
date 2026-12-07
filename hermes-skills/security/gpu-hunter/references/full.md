@@ -1,6 +1,6 @@
 # gpu-hunter — 全文续篇
 
-> 主卡保留前 4 节；本文件从第 5 节起。原文件：`<DSH_HOME>/skills/security/gpu-hunter/SKILL.md`
+> 主卡保留前 4 节；本文件从第 5 节起。原文件：`/root/.hermes/skills/security/gpu-hunter/SKILL.md`
 
 ## 4. 攻击路径矩阵（多路突破）
 

@@ -3,9 +3,9 @@ name: offensive-fuzzing
 description: "Practical offensive fuzzing methodology covering target identification, fuzzer selection (AFL++, libFuzzer, Honggfuzz, Boofuzz, syzkaller), harness writing, corpus curation, mutation strategies, coverage measurement, and crash triage. Use when setting up or running fuzz campaigns against any target: file parsers, network protocols, kernel drivers, EDR engines, embedded firmware, or language runtimes."
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/offensive-fuzzing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-fuzzing/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-fuzzing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-fuzzing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-fuzzing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-fuzzing/…')`，不要相对 `references/legacy/` 解析。
 
 # Offensive Fuzzing
 

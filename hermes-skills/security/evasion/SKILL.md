@@ -1,8 +1,7 @@
 ---
 name: evasion
 aliases: ["杀软老拦我的马", "载荷一落地就被查杀", "过不了火绒怎么办", "defender直接把我文件删了"]
-description: >-
- 测绘引擎·Skill: 对抗规避（Evasion）
+description: "测绘引擎·Skill: 对抗规避（Evasion） 口语：杀软老拦我的载荷"
 ---
 
 # Skill: 对抗规避（Evasion）

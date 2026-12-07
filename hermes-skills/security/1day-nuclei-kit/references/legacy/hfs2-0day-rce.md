@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/hfs2-0day-rce/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hfs2-0day-rce/SKILL.md on 2026-10-21 -->
 
 ---
 name: hfs2-0day-rce
 description: Use when 打 Rejetto HFS 2.x 未授权 RCE (CVE-2026-97359)。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/hfs2-0day-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hfs2-0day-rce/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/hfs2-0day-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hfs2-0day-rce/…')`，不要相对 `references/legacy/` 解析。
 
 # Rejetto HFS 2.x 未授权 RCE (CVE-2026-97359)
 

@@ -27,7 +27,7 @@ legacy 归档   : 0
 |---|---|---|
 | `DEST="$HERMES_DIR/skills/security"` | 卡落 `skills/security/security/`，legacy glob 两层匹配不到 → 1856 份归档正文 miss | `DEST="$HERMES_DIR/skills"`，分类目录平级拷 |
 | `install-linux.sh` 只拷 `SKILL.md` | 无 db / 无插件 / 无 disabled → `skill_find` `route.py` 不可用，2480 张全进提示词 | 新增 `scripts/setup-hermes-arsenal.sh`，`bootstrap.sh` 调它 |
-| `arsenal_build.py`/`skill_find.py` 写死 `<DSH_HOME>` | 非 root HOME 索引写别处 | `ARSENAL_SKILLS`/`ARSENAL_DB`/`ARSENAL_LOG`；`repo_find.py`/`repo_build.py` 用 `TGSEC_REPO` |
+| `arsenal_build.py`/`skill_find.py` 写死 `/root/.hermes` | 非 root HOME 索引写别处 | `ARSENAL_SKILLS`/`ARSENAL_DB`/`ARSENAL_LOG`；`repo_find.py`/`repo_build.py` 用 `TGSEC_REPO` |
 | 仓库只带 3 个 arsenal 工具 | 新机没有的工具就是没有 | 一次补 13 个（`triggers.json` 73 键、`phase_cards.py`、`post_rebuild_gate.py`、`rebuild_if_stale.py`…） |
 
 ## HERMES_HOME 污染事件（差点写坏本机库）
@@ -35,11 +35,11 @@ legacy 归档   : 0
 时间线：
 
 1. 第一次后台 `bootstrap.sh --force`（旧脚本，10 目录全拷）跑了 4m37s，中途放弃。
-2. 改完 `TGSEC_TARGETS` v1 重跑 → 89s，但输出 `{"db": "<DSH_HOME>/arsenal/arsenal.db", ..., "bytes": 4096}` + `skill_find 0 hits` + `CREATE TABLE term_df` traceback。**本机 412MB 库被写成 4KB**。
-3. `env | grep HERMES` → `HERMES_HOME=<DSH_HOME>`，是 Hermes 网关 export 给 terminal 子进程的。
-4. 隔离验证：`HOME=/tmp/fresh3 bash -c 'echo "${HERMES_HOME:-$HOME/.hermes}"'` → 输出 `<DSH_HOME>`（应为 `/tmp/fresh3/.hermes`）。
-5. 恢复本机：`ARSENAL_SKILLS=<DSH_HOME>/skills ARSENAL_DB=<DSH_HOME>/arsenal/arsenal.db python3 arsenal_build.py` → 8.2s → `{"total": 2766, "enabled": 566, "disabled": 2200, "legacy": 1856, "bytes": 412053504}`，`term_df` 填充后 433,881,088 B。
-6. 加保护后重跑 → 日志出现 `[!] HERMES_HOME=<DSH_HOME> 与 HOME=/tmp/fresh3 不一致（网关环境残留），改按 HOME 装`，db 正确落到 `/tmp/fresh3/.hermes/arsenal/arsenal.db`。
+2. 改完 `TGSEC_TARGETS` v1 重跑 → 89s，但输出 `{"db": "/root/.hermes/arsenal/arsenal.db", ..., "bytes": 4096}` + `skill_find 0 hits` + `CREATE TABLE term_df` traceback。**本机 412MB 库被写成 4KB**。
+3. `env | grep HERMES` → `HERMES_HOME=/root/.hermes`，是 Hermes 网关 export 给 terminal 子进程的。
+4. 隔离验证：`HOME=/tmp/fresh3 bash -c 'echo "${HERMES_HOME:-$HOME/.hermes}"'` → 输出 `/root/.hermes`（应为 `/tmp/fresh3/.hermes`）。
+5. 恢复本机：`ARSENAL_SKILLS=/root/.hermes/skills ARSENAL_DB=/root/.hermes/arsenal/arsenal.db python3 arsenal_build.py` → 8.2s → `{"total": 2766, "enabled": 566, "disabled": 2200, "legacy": 1856, "bytes": 412053504}`，`term_df` 填充后 433,881,088 B。
+6. 加保护后重跑 → 日志出现 `[!] HERMES_HOME=/root/.hermes 与 HOME=/tmp/fresh3 不一致（网关环境残留），改按 HOME 装`，db 正确落到 `/tmp/fresh3/.hermes/arsenal/arsenal.db`。
 
 保护代码：
 

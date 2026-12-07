@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/ggex-market-maker-api/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ggex-market-maker-api/SKILL.md on 2026-10-21 -->
 
 ---
 name: ggex-market-maker-api
@@ -6,7 +6,7 @@ description: >-
   测绘引擎·GGEX做市系统Vite+LFI+无认证FastAPI后端复刻打法。遇到类似目标按此手册执行。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ggex-market-maker-api`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ggex-market-maker-api/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ggex-market-maker-api`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ggex-market-maker-api/…')`，不要相对 `references/legacy/` 解析。
 
 # ggex-market-maker-api（测绘引擎）
 

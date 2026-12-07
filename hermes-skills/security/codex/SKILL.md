@@ -1,4 +1,5 @@
 ---
+layer: material
 name: codex
 aliases: ["让codex帮我写个功能", "codex提个pr", "命令行调它改代码", "把活丢给codex干"]
 description: "Delegate coding to OpenAI Codex CLI (features, PRs)."

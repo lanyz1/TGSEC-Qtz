@@ -1,4 +1,5 @@
 ---
+layer: material
 name: songsee
 aliases: ["音频频谱怎么画", "mel特征提取用啥", "命令行看声谱图"]
 description: "Audio spectrograms/features (mel, chroma, MFCC) via CLI."

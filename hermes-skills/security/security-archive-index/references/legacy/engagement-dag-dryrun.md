@@ -4,9 +4,9 @@ aliases: ["重复的活怎么固化成流程", "作业能不能先空跑一遍",
 description: "Use when 把重复作业固化成可校验 DAG + dry-run。"
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/engagement-dag-dryrun/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/engagement-dag-dryrun/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/engagement-dag-dryrun`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/engagement-dag-dryrun/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/engagement-dag-dryrun`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/engagement-dag-dryrun/…')`，不要相对 `references/legacy/` 解析。
 
 # 作业流 DAG 与 dry-run（把流程从文字变成可校验的图）
 

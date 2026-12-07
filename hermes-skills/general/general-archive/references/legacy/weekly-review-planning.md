@@ -12,9 +12,9 @@ metadata:
     related_skills: [obsidian, notion, airtable, google-workspace, email-inbox-triage]
 ---
 
-<!-- archived from <DSH_HOME>/skills/productivity/weekly-review-planning/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/productivity/weekly-review-planning/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/productivity/weekly-review-planning`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/weekly-review-planning/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/productivity/weekly-review-planning`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/weekly-review-planning/…')`，不要相对 `references/legacy/` 解析。
 
 # Weekly Review and Planning
 

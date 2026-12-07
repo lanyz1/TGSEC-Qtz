@@ -1,7 +1,7 @@
 ---
 name: white-label-gambling-api-access
 aliases: ["下注接口怎么挖出来", "站被墙了接口还能打吗", "地区限制怎么绕过去", "藏起来的接口在哪"]
-description: "Use when a CN gambling site geo-blocks or hides its API."
+description: Use when a CN gambling site geo-blocks or hides its API. 口语：它那些下注接口还能怎么挖出来
 version: 1.0.0
 tags: [pentest, gambling, geo-block, api, crypto, white-label]
 ---

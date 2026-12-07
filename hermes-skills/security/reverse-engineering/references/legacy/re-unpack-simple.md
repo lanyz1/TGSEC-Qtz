@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/re-unpack-simple/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/re-unpack-simple/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-unpack-simple
@@ -6,7 +6,7 @@ description: 压缩壳脱壳：UPX/ASPack/FSG。触发词：脱壳、unpack、UP
 capabilities: [unpack]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/re-unpack-simple`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-unpack-simple/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/re-unpack-simple`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-unpack-simple/…')`，不要相对 `references/legacy/` 解析。
 
 # 脱壳：压缩壳（UPX/ASPack/FSG）
 

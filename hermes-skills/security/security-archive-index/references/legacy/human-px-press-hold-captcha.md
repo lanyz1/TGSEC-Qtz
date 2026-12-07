@@ -4,9 +4,9 @@ aliases: ["按住验证怎么过", "PX那个按住不放的", "长按验证码�
 description: Use when 打 HUMAN/PerimeterX「按住」press-hold 验证.
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/human-px-press-hold-captcha/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/human-px-press-hold-captcha/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/human-px-press-hold-captcha`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/human-px-press-hold-captcha/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/human-px-press-hold-captcha`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/human-px-press-hold-captcha/…')`，不要相对 `references/legacy/` 解析。
 
 # HUMAN Security / PerimeterX「Press & Hold」人机验证对抗
 

@@ -1,7 +1,7 @@
 ---
 name: gateway-partition-authz-sweep
 aliases: ["网关后面服务怎么一个个试", "换服务名试试能不能越权", "微服务越权怎么批量铺开", "gw后面svc怎么扫"]
-description: "Use for /{gw}/{svc}/ microservice gateway authz sweeps."
+description: Use for /{gw}/{svc}/ microservice gateway authz sweeps. 口语：怎么系统化铺开
 version: 1.0.0
 license: MIT
 platforms: [linux, macos, windows]

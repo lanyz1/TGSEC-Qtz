@@ -41,9 +41,9 @@ for name, key in assigned.items():
 TGSEC 工具：
 
 ```bash
-cd <REPO>
+cd /root/TGSEC-Qtzuu
 python3 tools/ops/absorption_audit.py --top 20
-python3 tools/ops/absorption_audit.py --write <DSH_HOME>/arsenal/ABSORPTION-AUDIT.md
+python3 tools/ops/absorption_audit.py --write /root/.hermes/arsenal/ABSORPTION-AUDIT.md
 ```
 
 输出：卡总数、pack/source 分布、缺失 `docs/learning/*` 路径、缺失 `tools/ops` 名及其引用卡。
@@ -73,7 +73,7 @@ python3 tools/ops/absorption_audit.py --write <DSH_HOME>/arsenal/ABSORPTION-AUDI
 glob.glob(os.path.join(ROOT, "*", "*", "SKILL.md"))
 ```
 
-根级技能（如 `<DSH_HOME>/skills/api-contract-mining/SKILL.md`）不在两级 glob 内，实测 total 2,172 / enabled 373，比文件系统少 1 张。修法：
+根级技能（如 `/root/.hermes/skills/api-contract-mining/SKILL.md`）不在两级 glob 内，实测 total 2,172 / enabled 373，比文件系统少 1 张。修法：
 
 ```python
 for p in glob.glob(os.path.join(ROOT, "**", "SKILL.md"), recursive=True):

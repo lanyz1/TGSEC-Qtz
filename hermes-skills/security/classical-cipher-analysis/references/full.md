@@ -1,6 +1,6 @@
 # classical-cipher-analysis — 全文续篇
 
-> 主卡保留前 6 节；本文件从第 7 节起。原文件：`<DSH_HOME>/skills/security/classical-cipher-analysis/SKILL.md`
+> 主卡保留前 6 节；本文件从第 7 节起。原文件：`/root/.hermes/skills/security/classical-cipher-analysis/SKILL.md`
 
 ## 6. HILL CIPHER
 

@@ -8,9 +8,9 @@ description: >-
  盘口重置优先看扩展包 gambling-password-reset-ato；GVA 走 ginvue-admin-stealth-takeover。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/account-takeover-chain/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/account-takeover-chain/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/account-takeover-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/account-takeover-chain/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/account-takeover-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/account-takeover-chain/…')`，不要相对 `references/legacy/` 解析。
 
 # 账号接管链
 

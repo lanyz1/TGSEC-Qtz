@@ -175,7 +175,7 @@ Linux: /etc/passwd /etc/shadow /etc/hosts /etc/hostname /etc/resolv.conf
        /opt/app/application.properties /app/.env /var/lib/mysql/...
 Windows: C:\Windows\win.ini C:\Windows\System32\drivers\etc\hosts
         C:\Windows\System32\config\SAM（权限受限）C:\inetpub\wwwroot\web.config
-        C:\Users\<USER>\AppData\Roaming\Microsoft\Windows\...（凭据）
+        C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\...（凭据）
         C:\Program Files\... 应用配置文件
 ```
 

@@ -18,7 +18,7 @@ description: Use when new node SSH is unreachable or denied.
 
 1. TCP 到 SSH 端口是 `OPEN`，不是 `FILTERED`。
 2. `ssh -vv` 显示已经进入认证阶段，且用户名/密钥已知。
-3. 目标机上有 `<DSH_HOME>` 或可以安装 Hermes。
+3. 目标机上有 `/root/.hermes` 或可以安装 Hermes。
 
 任何一条不成立，交付的是**接入阻塞报告**，不是「已同步」。
 
@@ -119,11 +119,11 @@ cat /root/.ssh/id_ed25519_<tag>.pub
 
 ```bash
 systemctl --user list-units --type=service 'hermes-gateway-*' --no-pager
-ls -la <DSH_HOME>/profiles/ 2>/dev/null
-find <DSH_HOME>/profiles -maxdepth 2 -name config.yaml 2>/dev/null
+ls -la /root/.hermes/profiles/ 2>/dev/null
+find /root/.hermes/profiles -maxdepth 2 -name config.yaml 2>/dev/null
 ```
 
-- `<DSH_HOME>` 的默认 `hermes-gateway.service` 只是**一个 bot**；`profiles/*` 下每个目录是**独立 bot、独立技能库、独立网关**。
+- `/root/.hermes` 的默认 `hermes-gateway.service` 只是**一个 bot**；`profiles/*` 下每个目录是**独立 bot、独立技能库、独立网关**。
 - 老板说「这台也要一致」时，先报清默认网关与 profile 数量；未明确点名时只同步默认网关，**不要顺手替换其他 profile**（它们可能是别的业务，且各自有独有卡）。
 - 已替换的 profile 必须逐个备份 `skills`、逐个重启对应 `hermes-gateway-<profile>`；默认网关 digest 相同不等于整机一致。
 
@@ -139,13 +139,13 @@ find <DSH_HOME>/profiles -maxdepth 2 -name config.yaml 2>/dev/null
 ```bash
 # 双侧必须完全相同
 bash /root/ir/tree_digest.sh                 # digest / files / active paths
-sha256sum <DSH_HOME>/plugins/auto-skill-recall/__init__.py \
-          <DSH_HOME>/plugins/arsenal-enforce/__init__.py \
-          <DSH_HOME>/arsenal/route.py <DSH_HOME>/arsenal/routing.json
-md5sum <DSH_HOME>/config.yaml            # skills.disabled 列表整体
-cd <REPO> && git rev-parse --short HEAD && git diff --quiet && git ls-files -o --exclude-standard
+sha256sum /root/.hermes/plugins/auto-skill-recall/__init__.py \
+          /root/.hermes/plugins/arsenal-enforce/__init__.py \
+          /root/.hermes/arsenal/route.py /root/.hermes/arsenal/routing.json
+md5sum /root/.hermes/config.yaml            # skills.disabled 列表整体
+cd /root/TGSEC-Qtzuu && git rev-parse --short HEAD && git diff --quiet && git ls-files -o --exclude-standard
 bash /root/ir/test_msg.sh                    # ASR / AE_PRE / AE_GATE
-/usr/bin/python3 <DSH_HOME>/arsenal/skill_find.py 'redis 未授权 6379' --phase auth
+/usr/bin/python3 /root/.hermes/arsenal/skill_find.py 'redis 未授权 6379' --phase auth
 ```
 
 还要核对 `arsenal.db` 的 `total`、`enabled`、`disabled`：只复制 `skills/` 而不同的 `skills.disabled` 会让 active 数不一致。
@@ -176,7 +176,7 @@ bash /root/ir/test_msg.sh                    # ASR / AE_PRE / AE_GATE
 - ❌ 拿 `FLEET_PASS` 当新机 root 口令硬试十几个用户名 → 一轮被拒就停，要用户名或加 key。
 - ❌ 看到 UDP 500/1701 就装 VPN 客户端 → 没有 PSK/用户名，装了也只会得到 `NO_PROPOSAL_CHOSEN`/`No Authorization`。
 - ❌ 在目标还没有 shell 时写「已对齐」→ 交付物只能是接入阻塞报告。
-- ❌ 看到 `<DSH_HOME>` 就宣布「这台一致」→ 先 `systemctl --user list-units 'hermes-gateway-*'` 和 `ls <DSH_HOME>/profiles`；默认网关只是一个 bot，profile 是独立库。
+- ❌ 看到 `/root/.hermes` 就宣布「这台一致」→ 先 `systemctl --user list-units 'hermes-gateway-*'` 和 `ls /root/.hermes/profiles`；默认网关只是一个 bot，profile 是独立库。
 - ❌ 替换完 skills 立刻跑 digest/宣布一致 → 先 restart 网关，再清掉重新种回的 bundled 卡、补回被清掉的 `productivity/*/tests`，最后才跑 digest；补完不要再 restart。
 
 ## 参考

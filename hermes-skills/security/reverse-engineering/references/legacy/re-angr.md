@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/re-angr/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/re-angr/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-angr
@@ -6,7 +6,7 @@ description: angr 符号执行：符号化输入、求解。触发词：angr、�
 capabilities: [symbolic-execution]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/re-angr`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-angr/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/re-angr`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-angr/…')`，不要相对 `references/legacy/` 解析。
 
 # angr 符号执行（符号化输入 / 自动求解）
 

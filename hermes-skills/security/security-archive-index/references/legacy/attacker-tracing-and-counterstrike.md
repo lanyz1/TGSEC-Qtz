@@ -4,9 +4,9 @@ aliases: ["这攻击是从哪来的", "溯源到人怎么查", "反打他的工�
 description: 溯源/反制攻击者时用：日志指纹→画像→反打其工具链。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/attacker-tracing-and-counterstrike/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/attacker-tracing-and-counterstrike/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/attacker-tracing-and-counterstrike`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/attacker-tracing-and-counterstrike/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/attacker-tracing-and-counterstrike`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/attacker-tracing-and-counterstrike/…')`，不要相对 `references/legacy/` 解析。
 
 # 溯源与反制（测绘引擎）
 

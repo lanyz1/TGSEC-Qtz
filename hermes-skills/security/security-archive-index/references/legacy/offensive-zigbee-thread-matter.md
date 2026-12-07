@@ -3,9 +3,9 @@ name: offensive-zigbee-thread-matter
 description: "Zigbee, Thread, and Matter mesh-protocol attack methodology — IEEE 802.15.4 sniffing with TI CC2531 / CC2540 / Sonoff Zigbee Dongle E, KillerBee toolkit, Touchlink commissioning abuse with the well-known transport key, replay/injection attacks, Zigbee Cluster Library command abuse for door locks and bulbs, Thread network credential theft, Matter commissioning chain analysis, and 6LoWPAN/IPv6 routing exploitation. Use when targeting smart-home or commercial mesh deployments, Zigbee-based door locks, lighting, or sensor networks."
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/offensive-zigbee-thread-matter/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-zigbee-thread-matter/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-zigbee-thread-matter`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-zigbee-thread-matter/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-zigbee-thread-matter`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-zigbee-thread-matter/…')`，不要相对 `references/legacy/` 解析。
 
 # Zigbee / Thread / Matter Attacks
 

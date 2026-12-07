@@ -10,9 +10,9 @@ description: >-
   前置：wxapkg 已解包（Mac 走 wxapkg-mac-decrypt），目标在 scope。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/gov-wxmini-audit/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/gov-wxmini-audit/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/gov-wxmini-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/gov-wxmini-audit/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/gov-wxmini-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/gov-wxmini-audit/…')`，不要相对 `references/legacy/` 解析。
 
 
 # gov-wxmini-audit — 政务微信小程序安全审计

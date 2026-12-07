@@ -1,4 +1,5 @@
 ---
+layer: material
 name: claude-design
 aliases: ["帮我做个落地页原型", "一张HTML出设计稿", "让它出个deck页面", "一次性页面直接生成"]
 description: Design one-off HTML artifacts (landing, deck, prototype).

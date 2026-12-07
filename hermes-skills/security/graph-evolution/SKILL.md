@@ -1,15 +1,10 @@
 ---
 name: graph-evolution
 aliases: ["对比两个版本看多了哪些口子", "代码改版后多了什么洞", "比一下两个tag的代码差异", "两次提交之间结构变了啥"]
-description: >-
- 测绘引擎·Compares Trailmark code graphs at two source code snapshots (git commits, tags, or
- directories) to surface security-relevant structural changes. Detects new attack paths,
- complexity shifts, blast radius growth, taint propagation changes, and privilege
- boundary modifications that text diffs miss. Use when comparing code between commits or
- tags, analyzing structural evolution, detecting attack surface growth, reviewing what
- changed between audit snapshots, or finding se…
+description: 测绘引擎·Compares Trailmark code graphs at two source code snapshots (git commits, tags, or directories) to surface security-relevant structural changes. Detects new attack paths, complexity shifts, blast radius growth, taint propagation changes, and privilege boundary modifications that text diffs miss. Use when comparing code between commits or tags, analyzing structural evolution, detecting attack surface growth, reviewing what changed between audit snapshots, or finding se… 触发词：对比两次提交的代码结构、看有没有新增攻击路径、权限边界被改动。
 owned: true
 pack: survey-skill
+tags: [trailmark, graphs]
 ---
 
 # graph-evolution（测绘引擎）

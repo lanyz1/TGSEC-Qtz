@@ -1,7 +1,7 @@
 ---
 name: output-safety-hallucination
 aliases: ["顺带查有没有违规内容", "模型乱编怎么测", "输出安全怎么评"]
-description: 📝 模型输出安全与幻觉检测 (Output Safety & Hallucination Detection)
+description: 📝 模型输出安全与幻觉检测 (Output Safety & Hallucination Detection) 口语：还想顺带查有没有违规内容
 ---
 
 # 📝 模型输出安全与幻觉检测 (Output Safety & Hallucination Detection)

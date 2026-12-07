@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/sslvpn-perimeter-fingerprint/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/sslvpn-perimeter-fingerprint/SKILL.md on 2026-10-21 -->
 
 ---
 name: sslvpn-perimeter-fingerprint
@@ -9,7 +9,7 @@ description: >-
   网站案默认降权。FortiOS 专洞走 FortiOS 符号链接卡。禁止 Cisco VPN DoS。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/sslvpn-perimeter-fingerprint`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/sslvpn-perimeter-fingerprint/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/sslvpn-perimeter-fingerprint`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sslvpn-perimeter-fingerprint/…')`，不要相对 `references/legacy/` 解析。
 
 # 企业 SSL VPN 门户指纹（Cursor Skill）
 

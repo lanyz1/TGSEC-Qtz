@@ -1,7 +1,7 @@
 ---
 name: build-artifact-exposure
 aliases: ["根目录躺着dist.zip", "打包文件泄露源码", "dist压缩包能下", "构建产物暴露"]
-description: "Use when build zips (dist.zip) leak at the web root."
+description: Use when build zips (dist.zip) leak at the web root. 口语：站点根目录下躺着一个 dist 压缩包
 version: 1.0.0
 tags: [recon, source-exposure, build-artifact, vue, uniapp, admin-bundle, cwe-540]
 related_skills: [same-origin-upload-xss, spa-request-contract-extraction, admin-credential-hunt]

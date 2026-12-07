@@ -71,17 +71,17 @@ xx6 实测 90 条，无 token 逐条 POST（`site=<站点域名>`）后**只有 
 
 ## 5. self-scoped 自证（反幻觉闸）
 
-- `<WORKDIR>/info?uid=<任意>`：91 个不同 uid 打 91 次 → distinct uid=1 / phone=1 / nickname=1（恒回登录者本人）。
+- `/home/user/info?uid=<任意>`：91 个不同 uid 打 91 次 → distinct uid=1 / phone=1 / nickname=1（恒回登录者本人）。
 - `sing_user_list` 传 `id / uid / share_id / user_id / pid` → 每次只回 1 行、id 恒为调用者。
 - 判据模板：**N 个不同对象参数 → 返回体 distinct 主键数；=1 判 self-scoped，>1 才叫 IDOR**。不做这一步会把「自己的资料」写成「全站 PII 泄露」。
 
 ## 6. 盟主直播线（测过、对本站零收益，记录避免重跑）
 
-- `u.zmengzhu.com<WORKDIR>/login`：拿站内会员手机号 + `123456` 试 30 个 → 4 个成功（≈13%），拿到 `MZSID`。
+- `u.zmengzhu.com/home/user/login`：拿站内会员手机号 + `123456` 试 30 个 → 4 个成功（≈13%），拿到 `MZSID`。
 - 租户 `app1mzz08.ruizaiyun.com`（播放页 `/play/<id>`，该 id 即 `ticket_id`）：
   - `/p-business/wap/live/member_list?ticket_id=` → 200，53 场会议 `summary.total` 全 0、`list` 全空。
   - `/wap/channel/getWebinarInvitationsRank?ticket_id=` → 191 行（uid+nickname+num）；昵称里抠出 11 个手机号，撞本站 `check_phone` **0 命中**。
-  - `<WORKDIR>/info?uid=` → self-scoped（见 §5）。
+  - `/home/user/info?uid=` → self-scoped（见 §5）。
   - `chat11-api.zmengzhu.com/room/history/msg?room=` → `code=200 data=[]`；**room ≠ ticket_id**，需要 channel_id，未解。
 - 租户后台：`/admin /manage /console /backend /system /dashboard` 全 404，`/p-b/login` 302 → `nu.zmengzhu.com`。
 

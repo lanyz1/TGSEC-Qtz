@@ -63,7 +63,7 @@ GET /index.php
 
 ## 5. 真正有效的两个位移
 
-1. **换绝对路径**:规则拦 `..` 类穿越(实测 `?lang=../../` 直接 403),但**绝对路径不受约束**。实测把接口参数从 `path=../../` 换成 `path=<WORKDIR>/<站点>/.env` 就绕过了 `..` 规则(随后卡在应用层鉴权,见 `thinkphp-modern-pentest/references/hg-apidoc-and-debug-oracle.md`)。
+1. **换绝对路径**:规则拦 `..` 类穿越(实测 `?lang=../../` 直接 403),但**绝对路径不受约束**。实测把接口参数从 `path=../../` 换成 `path=/home/wwwroot/<站点>/.env` 就绕过了 `..` 规则(随后卡在应用层鉴权,见 `thinkphp-modern-pentest/references/hg-apidoc-and-debug-oracle.md`)。
 2. **换入口**:找不受同一规则约束的其它应用/组件(API 文档、调试接口)来读同一个文件系统。
 
 ## 6. 顺手的两条判据

@@ -90,7 +90,7 @@ GPU kernel: `D:\cuda_work\pbkdf2_batch.cu`(ctypes 调 pbkdf2_batch.dll)
 - 验签: coincurve PublicKey.from_signature_and_message(sig, sha256(raw), hasher=None)
 
 ## 产物路径 (2026-09 实测)
-- C:\Users\<USER>\Documents\ill_bloom_full_chain.py — 全链 POC (20/20)
-- C:\Users\<USER>\Documents\ill_bloom_sweeper.py — 4 模式收割器 (含 TG 推送钩子)
-- C:\Users\<USER>\Documents\tron_sweep_transfer.py — 命中即划转 (trx|usdt + --broadcast)
+- C:\Users\Administrator\Documents\ill_bloom_full_chain.py — 全链 POC (20/20)
+- C:\Users\Administrator\Documents\ill_bloom_sweeper.py — 4 模式收割器 (含 TG 推送钩子)
+- C:\Users\Administrator\Documents\tron_sweep_transfer.py — 命中即划转 (trx|usdt + --broadcast)
 - D:\cuda_work\pbkdf2_batch.cu / pbkdf2_batch.dll — GPU PBKDF2

@@ -36,7 +36,7 @@ description: "Use when 挖 PoC 语料：聚合站全文或 GitHub 直搜新 PoC 
 
 ```
 ① 抓详情 → details.jsonl
-② 建库内 CVE 集合：grep -rhoE 'CVE-[0-9]{4}-[0-9]{4,7}' <DSH_HOME>/skills/security/**/SKILL.md | sort -u
+② 建库内 CVE 集合：grep -rhoE 'CVE-[0-9]{4}-[0-9]{4,7}' /root/.hermes/skills/security/**/SKILL.md | sort -u
 ③ 差集：只处理库内没有的（544 条里出 137 个新 CVE）
 ④ 按 raw 长度降序读，长的先看（README 越长越可能有机制段）
 ```
@@ -49,7 +49,7 @@ description: "Use when 挖 PoC 语料：聚合站全文或 GitHub 直搜新 PoC 
 - **查通用词有效，查产品名无效**：`CVE-2026 poc|exploit|rce in:name,description` + `topic:cve-2026` 出真货（5 个查询 → 281 仓）；`confluence CVE-2026 poc` 直接 0。新产品洞还没被按产品名上传，要按产品找得从厂商 advisory 编号（`FG-IR-26-xxx` / `ZDI-26-xxx`）反查。
 - **「能实战」的判据**：unauth + 完整 PoC + 版本区间 → 独立卡；需已认证 / db_owner / 本地权限 → 进 pack 卡；README 出现 `based on typical controller structure` / `adjust parameter name if needed` 的是占位脚本，只能当探测，别写成利用链。
 - **脱敏打码不挡落卡**：CVE 号在回显里变 `[PWD]`，但目录名/README 是真值 —— 让脚本正则取真值直接写进卡和映射表，验收靠 `skill_find` / `vuln_find` / `repo_find`，不靠肉眼比对。
-- **落库必须三库同重建**：`arsenal_build.py` + `vuln_build.py` + `repo_build.py`。只跑第一个 → 新 clone 的 PoC 在 `vuln_find` 里零命中。`repo_build.py` 还得带 `TGSEC_REPO=<REPO>` —— 它的默认 ROOT 从脚本位置倒推成 `<DSH_HOME>`，不带就**静默 `entries: 0` 且 exit 0**，不报错。验收：`arsenal.db` 表名是 `skills`（不是 `cards`），本机无 `sqlite3` CLI 时用 `/usr/bin/python3 -c "import sqlite3;..."`。
+- **落库必须三库同重建**：`arsenal_build.py` + `vuln_build.py` + `repo_build.py`。只跑第一个 → 新 clone 的 PoC 在 `vuln_find` 里零命中。`repo_build.py` 还得带 `TGSEC_REPO=/root/TGSEC-Qtzuu` —— 它的默认 ROOT 从脚本位置倒推成 `/root/.hermes`，不带就**静默 `entries: 0` 且 exit 0**，不报错。验收：`arsenal.db` 表名是 `skills`（不是 `cards`），本机无 `sqlite3` CLI 时用 `/usr/bin/python3 -c "import sqlite3;..."`。
 
 完整查询词、过滤判据、抽取与验收、以及两个反复出现的根因族（**解析器语义分歧** / **守卫覆盖不全**）：`references/github-poc-harvest.md`。
 

@@ -81,7 +81,7 @@ cat ~/.claude/keysmith/<name>.md
 
 ## Windows Path Quirk
 
-MSYS bash maps `/tmp` to a different path than what Python's `tempfile.gettempdir()` returns. When passing `--file`, use the Windows native path (e.g., `C:\Users\<USER>\AppData\Local\Temp\`) rather than `/tmp/` to avoid `FileNotFoundError`.
+MSYS bash maps `/tmp` to a different path than what Python's `tempfile.gettempdir()` returns. When passing `--file`, use the Windows native path (e.g., `C:\Users\<user>\AppData\Local\Temp\`) rather than `/tmp/` to avoid `FileNotFoundError`.
 
 ## Commands Reference
 

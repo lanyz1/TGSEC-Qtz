@@ -2,6 +2,7 @@
 name: installer-endpoint-abuse
 aliases: ["install.php还在", "安装页面没删", "action参数试一下"]
 description: Use when install.php is exposed. Probe action= for SSRF.
+tags: [act, exposed]
 ---
 
 # Installer / setup wizard endpoints

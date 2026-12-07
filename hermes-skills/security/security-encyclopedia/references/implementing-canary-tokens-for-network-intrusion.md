@@ -123,7 +123,7 @@ AWS API endpoint.
 response = requests.post("https://canarytokens.org/generate", data={
     "type": "aws_keys",
     "email": "soc@company.com",
-    "memo": "DevOps jump box - <WORKDIR>/.aws/credentials",
+    "memo": "DevOps jump box - /home/deploy/.aws/credentials",
     "webhook_url": "https://hooks.slack.com/services/T.../B.../xxx"
 }, timeout=15)
 

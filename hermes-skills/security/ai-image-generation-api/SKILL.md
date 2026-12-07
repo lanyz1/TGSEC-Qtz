@@ -1,4 +1,5 @@
 ---
+layer: material
 name: ai-image-generation-api
 aliases: ["多模型生图接口怎么调", "批量出图用哪个网关", "生图接口老报错", "统一调各家画图接口"]
 description: "Use when generating AI images via multi-model API gateway."

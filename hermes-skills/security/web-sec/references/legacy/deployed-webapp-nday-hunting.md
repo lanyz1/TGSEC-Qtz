@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/deployed-webapp-nday-hunting/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/deployed-webapp-nday-hunting/SKILL.md on 2026-10-21 -->
 
 ---
 name: deployed-webapp-nday-hunting
 description: Use when attacking a self-hosted web app or panel.
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/deployed-webapp-nday-hunting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/deployed-webapp-nday-hunting/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/deployed-webapp-nday-hunting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/deployed-webapp-nday-hunting/…')`，不要相对 `references/legacy/` 解析。
 
 # Deployed web app: client recon -> version pin -> upstream diff
 

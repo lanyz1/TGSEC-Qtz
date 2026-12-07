@@ -107,4 +107,4 @@ POST /wps/verification/sms/noLogin    # 短信验证码(无token)
 
 ## 产物位置
 
-`C:\Users\<USER>\Desktop\gz778_recon\`:app.js / vendor.js / encrypt.js / whitelabel.json / chunks\
+`C:\Users\Administrator\Desktop\gz778_recon\`:app.js / vendor.js / encrypt.js / whitelabel.json / chunks\

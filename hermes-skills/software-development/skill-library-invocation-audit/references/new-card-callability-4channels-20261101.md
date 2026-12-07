@@ -8,7 +8,7 @@
 ```python
 import importlib.util
 spec = importlib.util.spec_from_file_location(
-    "asr", "<DSH_HOME>/plugins/auto-skill-recall/__init__.py")
+    "asr", "/root/.hermes/plugins/auto-skill-recall/__init__.py")
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 r = m.on_pre_llm_call(user_message="碰到一台 Cisco ASA 防火墙 开了 SSL VPN 要不要试 76418")
 print(len(r["context"]), "自动加载正文" in r["context"])

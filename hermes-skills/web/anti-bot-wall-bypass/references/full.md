@@ -1,6 +1,6 @@
 # anti-bot-wall-bypass — 全文续篇
 
-> 主卡保留前 6 节；本文件从第 7 节起。原文件：`<DSH_HOME>/skills/web/anti-bot-wall-bypass/SKILL.md`
+> 主卡保留前 6 节；本文件从第 7 节起。原文件：`/root/.hermes/skills/web/anti-bot-wall-bypass/SKILL.md`
 
 ## Step 6 — when only a REAL renderer gets through, make the request from inside the page
 

@@ -37,7 +37,7 @@
 - `route.py` 5,874B / `routing.json` 20,045B / `test_route.py` 1,391B
 - `plugins.enabled`：`auto-skill-recall`、`arsenal-load`、`arsenal-enforce`
 - `skills.disabled` 2,231 条，md5 `209c8c1ffbbca999`
-- `.23`：没有 Hermes（`<WORKDIR>/.hermes` 不存在；`<DSH_HOME>` 不可读），只有矿工，不存在技能库一致性
+- `.23`：没有 Hermes（`/home/haidelbert/.hermes` 不存在；`/root/.hermes` 不可读），只有矿工，不存在技能库一致性
 
 ## 4. 为什么 `find`/deep parity 的数会虚高
 
@@ -49,17 +49,17 @@
 
 ```bash
 # 三台各自 active 卡名
-bash scripts/fleet_active_names.sh <DSH_HOME>/skills --names > /tmp/local.names
+bash scripts/fleet_active_names.sh /root/.hermes/skills --names > /tmp/local.names
 ssh root@<host> 'bash -s' < scripts/fleet_active_names.sh > /tmp/<host>.names
 
 # 仓库层
 for h in <host-a> <host-b> <host-c>; do
-  ssh root@$h 'cd <REPO> && git rev-parse --short HEAD && git status --porcelain | wc -l'
+  ssh root@$h 'cd /root/TGSEC-Qtzuu && git rev-parse --short HEAD && git status --porcelain | wc -l'
 done
 
 # 逐文件深比（先改 HOSTS；旧脚本默认含 .archive 时要过滤）
 set -a; . /root/.deploy_env; set +a
-/usr/bin/python3 <DSH_HOME>/skills/devops/fleet-parity-ops/scripts/fleet_deep_parity.py --json /tmp/parity.json
+/usr/bin/python3 /root/.hermes/skills/devops/fleet-parity-ops/scripts/fleet_deep_parity.py --json /tmp/parity.json
 ```
 
 ## 6. 答复口径

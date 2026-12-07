@@ -6,11 +6,11 @@ description: "Use when 发布 TGSEC 仓库内容：案例课、情报层、或�
 
 # TGSEC 仓库发布 — 案例课 / 情报层 / 工具链迁移包
 
-**定位**：本机技能库（1200+ 单卡）是作战层；`<REPO>` 是**沉淀/交付层**。报告、战报、外部情报里的“可复用手法”以 **case-lesson** 形式进仓库 `domains/`，原文与凭据永不入库。
+**定位**：本机技能库（1200+ 单卡）是作战层；`/root/TGSEC-Qtzuu` 是**沉淀/交付层**。报告、战报、外部情报里的“可复用手法”以 **case-lesson** 形式进仓库 `domains/`，原文与凭据永不入库。
 
 ## 仓库契约（先认门）
 
-- 路径 `<REPO>`；远端 `git@github.com:lanyz1/TGSEC-Qtzuu.git`；分支 `master`
+- 路径 `/root/TGSEC-Qtzuu`；远端 `git@github.com:lanyz1/TGSEC-Qtzuu.git`；分支 `master`
 - `.claude/skills/` = 伞形技能卡（约 15 张），由 `scripts/sync-hermes-skills.sh` **从仓库同步到本机**（方向别搞反）
 - `domains/<域>/case-lessons/<slug>.md` = 案例课（唯一新增落点）
 - `domains/CASE-INDEX.md` = 总索引：分域表 + 总课数
@@ -40,7 +40,7 @@ description: "Use when 发布 TGSEC 仓库内容：案例课、情报层、或�
    - 插到对应域表末尾；同时改**域标题计数**和**头部总课数**，并追加本批生成行
 4. **写 INGEST**：`domains/INGEST-YYYYMMDD-PACK.md`，四段：来源与体量 / 战报→case-lessons 表 / 本机技能库同步（注明不入仓） / 未吸收与边界 + 脱敏声明。
 5. **提交**：`git add -A && git commit -m 'ingest(pack-YYYYMMDD): N case-lessons + M increments + INDEX sync <total> + INGEST doc'`
-6. **过闸**：`python3 /root/tgsec-guard/scan_push.py <REPO>` → 必须 `VERDICT: clear to push` / exit 0
+6. **过闸**：`python3 /root/tgsec-guard/scan_push.py /root/TGSEC-Qtzuu` → 必须 `VERDICT: clear to push` / exit 0
 7. **推送并自证**：`git push origin master`；然后**分三条跑，别 `&&` 串**：
    - `git rev-parse --short HEAD`
    - `git ls-remote origin refs/heads/master`
@@ -96,7 +96,7 @@ git ls-tree -r --name-only HEAD   hermes-skills | grep -c '/SKILL.md$'   # 推�
 
 完整命令、差集脚本与本次 124 文件实账：`references/local-to-repo-card-diff-sync-2026-11-26.md`。
 
-**push 后别把「仓库一致」当成「机群一致」**：`git push origin master` 只更新 GitHub；每台 worker 的 `<REPO>` 仍是旧 HEAD。逐台验收要跑 `git rev-parse --short HEAD` + `git ls-tree -r --name-only HEAD hermes-skills | grep -c '/SKILL.md$'`；卡库是否 active 对齐另算（见 `hermes-recall-plugin-ops` §6.1）。2026-11-26 实测：本机 `fcb6dc9c7` / 2,958，三台 worker 仍是 `c77c172c0` / 2,933。
+**push 后别把「仓库一致」当成「机群一致」**：`git push origin master` 只更新 GitHub；每台 worker 的 `/root/TGSEC-Qtzuu` 仍是旧 HEAD。逐台验收要跑 `git rev-parse --short HEAD` + `git ls-tree -r --name-only HEAD hermes-skills | grep -c '/SKILL.md$'`；卡库是否 active 对齐另算（见 `hermes-recall-plugin-ops` §6.1）。2026-11-26 实测：本机 `fcb6dc9c7` / 2,958，三台 worker 仍是 `c77c172c0` / 2,933。
 
 **答复「仓库和本机一致吗」必须分三层，不能只报 `git status`**：① Git 层：`HEAD == origin/master`、`git status --porcelain` 为 0；② 卡名层：本地 active 卡名集合 vs `git ls-tree -r --name-only HEAD hermes-skills` 的 `SKILL.md` 父目录名，差几张要叫出名字；③ 正文/引用层：逐文件 md5，仓库侧 `95306-data-collection-ops` 等脱敏页与本地不同是**故意**，不能算未同步。`git status` 干净只证明第①层。
 
@@ -104,7 +104,7 @@ git ls-tree -r --name-only HEAD   hermes-skills | grep -c '/SKILL.md$'   # 推�
 
 实账（全量同步 1,513 文件被覆盖 → 整体回滚 → 只增量 45 张、闸 BLOCK→OK 全过程、README/START 逐处 diff）：`references/incremental-sync-and-gate-recovery.md`
 
-一键体检：`bash scripts/verify_publish.sh <REPO>` · 索引对账：`python3 scripts/reconcile_case_index.py <REPO>`（加 `--fix` 自动补行 + 按实际文件重算计数）
+一键体检：`bash scripts/verify_publish.sh /root/TGSEC-Qtzuu` · 索引对账：`python3 scripts/reconcile_case_index.py /root/TGSEC-Qtzuu`（加 `--fix` 自动补行 + 按实际文件重算计数）
 
 ## 发布工具链/迁移包（不是案例课的那种发布）
 
@@ -140,7 +140,7 @@ git ls-tree -r --name-only HEAD   hermes-skills | grep -c '/SKILL.md$'   # 推�
 
 用户喊「为什么不能好好提交到仓库完整」时，先量再答，顺序不许反：
 
-1. **判可见性**：`bash scripts/repo_visibility_gate.sh <REPO>`（或 `curl -s https://api.github.com/repos/<owner/repo> | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d.get("visibility"))'`）。
+1. **判可见性**：`bash scripts/repo_visibility_gate.sh /root/TGSEC-Qtzuu`（或 `curl -s https://api.github.com/repos/<owner/repo> | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d.get("visibility"))'`）。
 2. **public → 只推脱敏副本，不推原树**（2026-10-23 已跑通一次，见下节）。本机实测（2026-10-22）：仓 public / 123MB；安装库 2146 张里 **46 个文件含 PRIVATE KEY 块、8 个 AKIA、1 个 `ghp_`、1 个 `sk-`、114 个文件有明文口令、1858 份带真实域名/IP 的 legacy 案卷**。
 3. **公开仓本来就在漏 lab 密钥**：tracked 内容里已有 60 个 `BEGIN … PRIVATE KEY`、16 个 AKIA、3 个 `ghp_`——抽样全是 CVE 靶场自签密钥（`lab/uaa.yml`）、扫描器正则、`AKIAIO...MPLE` 占位。再推 150MB 实战卡不是「补齐」，是开闸。
 
@@ -152,7 +152,7 @@ git ls-tree -r --name-only HEAD   hermes-skills | grep -c '/SKILL.md$'   # 推�
 | 坚持公开 | 只推脱敏子集：私钥/口令替成 `[REDACTED]` | payload 段变占位，实战卡废一半 |
 | 保持现状 | `scripts/export-arsenal-library.sh` 搬 82MB 包（离线 md5 核对） | 别的机器拿不到 full 基线，只能 portable |
 
-**「已蒸馏吸收」的实数**（2146 vs 仓 987 = domains 973 + 伞形 15）：同名 **837 = 39%**、仅本地 **1309 = 61%**；1309 里仅 525 个名字在仓正文出现过，且多半只是 `tools/arsenal/eval_core.json` / `docs/updates/*` 的路径引用；1856 份 legacy 里 931 个名字被提到、**925 个完全没影**。结论口径：**「仓库能给的都一致了」= 账对上，≠ 卡齐了、≠ 蒸馏完了**；报覆盖率就报这四个数。量法：`python3 scripts/measure_repo_coverage.py <REPO> ~/.hermes/skills`。
+**「已蒸馏吸收」的实数**（2146 vs 仓 987 = domains 973 + 伞形 15）：同名 **837 = 39%**、仅本地 **1309 = 61%**；1309 里仅 525 个名字在仓正文出现过，且多半只是 `tools/arsenal/eval_core.json` / `docs/updates/*` 的路径引用；1856 份 legacy 里 931 个名字被提到、**925 个完全没影**。结论口径：**「仓库能给的都一致了」= 账对上，≠ 卡齐了、≠ 蒸馏完了**；报覆盖率就报这四个数。量法：`python3 scripts/measure_repo_coverage.py /root/TGSEC-Qtzuu ~/.hermes/skills`。
 
 细节与原始命令输出：`references/full-library-push-gate-20261022.md`。
 
@@ -208,10 +208,10 @@ public 仓也能满足「完整覆盖」，前提是**只推脱敏副本**，本
 
 1. **`sync-hermes-skills.sh` 的 `DEST` 多套一层**。`DEST="$HERMES_DIR/skills/security"`，而源 `hermes-skills/` 本身就是 `security/` `general/` `web/` 多分类 → 卡落 `skills/security/security/<card>/`。Hermes 原生递归扫得到（`skill_view(name)` 仍可用），但 `arsenal_build.py` 的 legacy glob 只认 `ROOT/*/*/references/legacy/*.md` 两层 → **1856 份归档正文全部 miss**。修：`DEST="$HERMES_DIR/skills"`，分类目录平级拷。
 2. **`install-linux.sh` 只拷 `SKILL.md`**：不建 `arsenal.db`、不装 `auto-skill-recall`/`arsenal-load`、不写 `config.yaml` 的 `skills.disabled` → `skill_find`/`route.py` 不可用，2480 张全量进系统提示词。修：新增 `scripts/setup-hermes-arsenal.sh`（拷工具链 + 装插件 + 合并 disabled + 重建索引），`bootstrap.sh` 调它。
-3. **`arsenal_build.py` / `skill_find.py` 硬编码 `<DSH_HOME>`**：非 root HOME 索引写错位置。修：`ARSENAL_SKILLS` / `ARSENAL_DB` / `ARSENAL_LOG` 环境变量；`repo_find.py`/`repo_build.py` 用 `TGSEC_REPO`。
+3. **`arsenal_build.py` / `skill_find.py` 硬编码 `/root/.hermes`**：非 root HOME 索引写错位置。修：`ARSENAL_SKILLS` / `ARSENAL_DB` / `ARSENAL_LOG` 环境变量；`repo_find.py`/`repo_build.py` 用 `TGSEC_REPO`。
 4. **仓库只带 3 个 arsenal 工具**：新机不 clone 本机 `~/.hermes`，仓库里没有的就是用不到 → 一次补 13 个（`triggers.json` 73 键、`phase_cards.py`、`post_rebuild_gate.py`、`rebuild_if_stale.py`…）。
 
-**`HERMES_HOME` 污染（差点写坏本机库）**：Hermes 网关会把自己那份 `HERMES_HOME=<DSH_HOME>` **export 进 terminal 子进程**。在网关里改 `HOME=/tmp/fresh3` 做新机模拟时这个变量不跟着变，`HERMES="${HERMES_HOME:-$HOME/.hermes}"` 读到旧值 → 索引写回本机库，实测把 **412MB / 2766 卡写成 4KB**、`skill_find` 当场 0 命中。恢复：`ARSENAL_SKILLS=<DSH_HOME>/skills ARSENAL_DB=<DSH_HOME>/arsenal/arsenal.db python3 arsenal_build.py`（8 秒跑完，回到 `total 2766 / enabled 566 / legacy 1824`）。保护写法：
+**`HERMES_HOME` 污染（差点写坏本机库）**：Hermes 网关会把自己那份 `HERMES_HOME=/root/.hermes` **export 进 terminal 子进程**。在网关里改 `HOME=/tmp/fresh3` 做新机模拟时这个变量不跟着变，`HERMES="${HERMES_HOME:-$HOME/.hermes}"` 读到旧值 → 索引写回本机库，实测把 **412MB / 2766 卡写成 4KB**、`skill_find` 当场 0 命中。恢复：`ARSENAL_SKILLS=/root/.hermes/skills ARSENAL_DB=/root/.hermes/arsenal/arsenal.db python3 arsenal_build.py`（8 秒跑完，回到 `total 2766 / enabled 566 / legacy 1824`）。保护写法：
 
 ```bash
 if [ -n "${HERMES_HOME:-}" ] && [ "$HERMES_HOME" != "$HOME/.hermes" ] && [ -z "${TGSEC_ALLOW_FOREIGN_HOME:-}" ]; then
@@ -417,7 +417,7 @@ README 有**三处**会堆历史，每次发布一起收：
   - 仓库右上角 About 描述**改不了**（SSH deploy key 只能推代码，本机无 token/gh），交付时给一句可直接粘的描述文案，别装作已改。
   - 测量口径与实测值见 `references/doc-number-sync-and-one-command-import.md`；本轮 8 处逐条 diff：`references/selfdescription-sync-20261101.md`。
 - **长中文 commit body 别用 heredoc**：`git commit -q -F - <<'EOF' … EOF` 在本机会被命令守卫判成可疑串，`exit 1` 且不回显原因（同一份内容换 `-m` 立刻成功，2026-11-18 实测）。要么 `git commit -q -m "单行中文摘要"`，要么先把 body 写进文件再 `git commit -F <file>`。被拒时别怀疑提交内容，先换写法。
-- **带方括号正则的 `grep -v` 会被守卫整条 block**：`git status --porcelain | grep -vE '^[AM] '` 是筛「未暂存」的最自然写法，但 `'^[AM] '` 落在被当成 malformed payload 的形状里，整条命令被硬线拦下（`BLOCKED (hardline)`，原件存到 `<DSH_HOME>/cache/blocked-scripts/`）。**拆成两个不带方括号的具体匹配**即可：`grep -c '^??'`（未跟踪）/ `grep -c '^ M'`（已改未暂存）。
+- **带方括号正则的 `grep -v` 会被守卫整条 block**：`git status --porcelain | grep -vE '^[AM] '` 是筛「未暂存」的最自然写法，但 `'^[AM] '` 落在被当成 malformed payload 的形状里，整条命令被硬线拦下（`BLOCKED (hardline)`，原件存到 `/root/.hermes/cache/blocked-scripts/`）。**拆成两个不带方括号的具体匹配**即可：`grep -c '^??'`（未跟踪）/ `grep -c '^ M'`（已改未暂存）。
 - **会话临时物不进仓库根**：审计脚本、`*_run.log`、一次性的 `sync-*.sh` 用完就挪 `/root/audit-<date>/`。`git status` 一脏，用户直接一句「你怎么给我越改越乱了」；汇报前先 `git status --porcelain | wc -l` = 0。
 - **commit message 也是发布物**：本次把来源机真实 IP 写进提交信息，文件全干净、`git grep` 也查不出来（它只扫工作树），照样公开泄漏。提交信息里只写代号；改完 message 用 `git log -1 --format=%B | grep -E '<自有IP正则>'` 自查。
 - **引导标记会让每台机报 `dirty`**：`scripts/bootstrap.sh` 往仓库根写 `.tgsec-bootstrapped`，`.gitignore` 没这两行时 `git status` 永远是 `?? .tgsec-bootstrapped`，验收口径 `dirty=0` 直接不成立（一台实测就栽在这）。修法：`.gitignore` 加 `.tgsec-bootstrapped` / `.tgsec-bootstrapped.*`，各机 `fetch + reset --hard` 后 tracked 干净、untracked 被忽略即归零。
@@ -455,7 +455,7 @@ README 有**三处**会堆历史，每次发布一起收：
 - **计数漂移的根因**：批次行写在域表外 + 手工只改一处 → 别手改数字，跑 `reconcile_case_index.py --fix` 按实际文件重算（本次 143→147 同时修好 5 篇旧账课从未入索引的问题）
 - `git rev-parse --short HEAD origin/master` 曾在推送后报 `fatal: Needed a single revision`：换成 `git rev-parse --short HEAD` + `git ls-remote origin refs/heads/master` 两条分开跑，别把 ref 解析失败当成推送失败
 - **统计入库文件别用 `git show --stat | grep '^docs/playbooks/'`**：中文路径会被 git 加引号+转义，该 grep 归零（实测 87 页报成 0，差点当成没入库）。用 `git show --name-only -z --format="" HEAD | tr '\0' '\n' | awk -F/ '{print $1"/"$2}' | sort | uniq -c`，或 `git show --name-status -z`。
-- **索引对账必须双向**：`索引有→文件不存在` 与 `文件有→索引没有` 两个空集才算齐。本次一边补新写的 5 课，一边查出 **5 篇一年前就在仓、从未进索引的旧课**（总数 142 却只有 138 个 slug，差值就是它们）。只对总数不动集合，永远查不出来；跑 `python3 scripts/reconcile_case_index.py <REPO>` 看两行差集。
+- **索引对账必须双向**：`索引有→文件不存在` 与 `文件有→索引没有` 两个空集才算齐。本次一边补新写的 5 课，一边查出 **5 篇一年前就在仓、从未进索引的旧课**（总数 142 却只有 138 个 slug，差值就是它们）。只对总数不动集合，永远查不出来；跑 `python3 scripts/reconcile_case_index.py /root/TGSEC-Qtzuu` 看两行差集。
 - **头部总数是派生值**：域标题计数、头部总数都必须由实际文件重算（排除各域 `README.md` / `REPORTS-*-INDEX.md`），任何一处手改都只会在下次对账时重新漂移。
 - **更新仓库的那几台服务器禁当跳板机**（2026-10-23 主人明令「我给你更新仓库的那3台服务器也不能当跳板机」）：只做直连对齐与本仓 push，不许 `ssh -J` / `ProxyJump` / SOCKS / 端口转发 / 隧道，也不许拿它当中转去连第三台；要动别的机器就直连。自查两条：`grep -nE 'ProxyJump|ProxyCommand' ~/.ssh/config`、`pgrep -af 'autossh|chisel|frpc|ssh -[DLNR]'`，两边都应为空。
 - **「仓库齐了」≠「技能库齐了」**：`git pull` / `reset --hard` 只动仓里的 `domains/`，技能在 `~/.hermes/skills`（另一条 rsync/scp 通道 + 各自重建索引）。验收分开做：仓看 `HEAD == origin/master` 且 `dirty=0`；库看 md5 差集三行 + 重建后的索引 `total`。

@@ -1,6 +1,6 @@
 # object-storage-takeover-mining — 全文续篇
 
-> 主卡保留前 5 节；本文件从第 6 节起。原文件：`<DSH_HOME>/skills/security/object-storage-takeover-mining/SKILL.md`
+> 主卡保留前 5 节；本文件从第 6 节起。原文件：`/root/.hermes/skills/security/object-storage-takeover-mining/SKILL.md`
 
 ## Pitfalls
 

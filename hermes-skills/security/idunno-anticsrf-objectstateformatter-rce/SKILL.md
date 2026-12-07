@@ -6,7 +6,7 @@ version: 1.0.0
 revision_date: 2026-11-24
 license: MIT
 category: redteam
-tags: [aspnet, webforms, iis, w3wp, idunno, anticsrf, objectstateformatter, losformatter, deserialization, rce, cve-2026-131914, ysoserial, typeconfusedelegate, 反序列化]
+tags: [aspnet, webforms, iis, w3wp, idunno, anticsrf, objectstateformatter, losformatter, cve-2026-131914, ysoserial, typeconfusedelegate, we-prefix-hidden-field, unsigned-viewstate, no-mac-objectstateformatter]
 ---
 
 # Idunno.AntiCsrf — 无签名 ObjectStateFormatter 反序列化 RCE（CVE-2026-131914）

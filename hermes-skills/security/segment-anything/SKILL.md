@@ -1,4 +1,5 @@
 ---
+layer: material
 name: segment-anything
 aliases: ["点一下把图抠出来", "框选自动分割图", "给个点就能分割", "图片自动抠图怎么跑"]
 description: "SAM: zero-shot image segmentation via points, boxes, masks."

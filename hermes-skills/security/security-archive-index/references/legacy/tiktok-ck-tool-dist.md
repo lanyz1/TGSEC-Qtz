@@ -8,14 +8,14 @@ tier: ops
 pack: survey-skill
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/tiktok-ck-tool-dist/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/tiktok-ck-tool-dist/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/tiktok-ck-tool-dist/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/tiktok-ck-tool-dist/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/tiktok-ck-tool-dist`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tiktok-ck-tool-dist/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/tiktok-ck-tool-dist`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tiktok-ck-tool-dist/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/tiktok-ck-tool-dist`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tiktok-ck-tool-dist/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/tiktok-ck-tool-dist`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tiktok-ck-tool-dist/…')`，不要相对 `references/legacy/` 解析。
 
 # tiktok-ck-tool-dist（测绘引擎）
 
@@ -36,10 +36,10 @@ pack: survey-skill
 
 | 项 | 路径 |
 |---|---|
-| GUI 源码 | `C:\Users\<USER>\Desktop\ttck\tk_ck_gui.py`（主推，内置代理+更新） |
-| bat 版源码（旧） | `C:\Users\<USER>\Desktop\ttck\抓tk_ck.py` |
+| GUI 源码 | `C:\Users\Administrator\Desktop\ttck\tk_ck_gui.py`（主推，内置代理+更新） |
+| bat 版源码（旧） | `C:\Users\Administrator\Desktop\ttck\抓tk_ck.py` |
 | 打包 venv | `%LOCALAPPDATA%\Temp\pybuild`（pyinstaller + websocket-client） |
-| 交付目录 | `C:\Users\<USER>\Desktop\TikFlow-CK抓取工具\`（exe + chrome/ + 使用说明.txt） |
+| 交付目录 | `C:\Users\Administrator\Desktop\TikFlow-CK抓取工具\`（exe + chrome/ + 使用说明.txt） |
 | 全量 zip | 桌面 `TikFlow-CK抓取工具.zip`（~205MB 含 Chrome） |
 | 老客户更新包 | 桌面 `TikFlow-CK更新包.zip`（~12MB：新exe + 更新.bat + 更新说明.txt） |
 

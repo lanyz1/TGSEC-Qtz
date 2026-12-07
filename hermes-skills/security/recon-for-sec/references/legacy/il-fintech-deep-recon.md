@@ -1,7 +1,7 @@
-<!-- archived from <DSH_HOME>/skills/security/il-fintech-deep-recon/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/il-fintech-deep-recon/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/il-fintech-deep-recon/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/il-fintech-deep-recon/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/il-fintech-deep-recon/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/il-fintech-deep-recon/SKILL.md on 2026-10-21 -->
 
 ---
 name: il-fintech-deep-recon
@@ -14,11 +14,11 @@ description: >-
   纵深防御、持牌金融机构渗透、OTP 认证逆向。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/il-fintech-deep-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/il-fintech-deep-recon/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/il-fintech-deep-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/il-fintech-deep-recon/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/il-fintech-deep-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/il-fintech-deep-recon/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/il-fintech-deep-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/il-fintech-deep-recon/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/il-fintech-deep-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/il-fintech-deep-recon/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/il-fintech-deep-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/il-fintech-deep-recon/…')`，不要相对 `references/legacy/` 解析。
 
 # 以色列金融科技深度渗透方法论
 

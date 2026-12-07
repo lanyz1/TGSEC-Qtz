@@ -1,7 +1,7 @@
 ---
 name: origin-ip-catchall-admin-recon
 aliases: ["Host头泛解析扫到隐藏后台", "泛解析里冒出个没见过后台", "换个Host头能进另一个管理端", "泛解析后面是不是藏了后台"]
-description: "Use when origin IP Host/IP catch-all hides a second admin."
+description: Use when origin IP Host/IP catch-all hides a second admin. 口语：用 Host 头泛解析扫到一个隐藏的后台入口
 version: 1.0.0
 license: MIT
 platforms: [linux, macos, windows]

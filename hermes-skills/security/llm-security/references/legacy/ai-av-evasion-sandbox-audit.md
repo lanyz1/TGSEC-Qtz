@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/ai-av-evasion-sandbox-audit/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ai-av-evasion-sandbox-audit/SKILL.md on 2026-10-21 -->
 
 ---
 name: ai-av-evasion-sandbox-audit
 description: Use when 审计AI生成的免杀工具包:沙箱隔离验证与证伪。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ai-av-evasion-sandbox-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ai-av-evasion-sandbox-audit/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ai-av-evasion-sandbox-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-av-evasion-sandbox-audit/…')`，不要相对 `references/legacy/` 解析。
 
 # AI 生成免杀工具包的沙箱审计
 

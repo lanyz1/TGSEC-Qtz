@@ -5,6 +5,7 @@ description: "Use when a SPA hides an admin panel or encrypts its API."
 version: 1.0.0
 license: MIT
 platforms: [linux, macos, windows]
+tags: [panel, hides]
 ---
 # SPA 管理后台 / 加密 API 侦察
 

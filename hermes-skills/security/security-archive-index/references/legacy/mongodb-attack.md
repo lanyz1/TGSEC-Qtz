@@ -7,9 +7,9 @@ metadata:
   category: "exploit"
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/mongodb-attack/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/mongodb-attack/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/mongodb-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/mongodb-attack/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/mongodb-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/mongodb-attack/…')`，不要相对 `references/legacy/` 解析。
 
 # MongoDB 未授权访问与 NoSQL 注入利用
 

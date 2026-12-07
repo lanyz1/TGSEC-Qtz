@@ -1,4 +1,5 @@
 ---
+layer: material
 name: architecture-diagram
 aliases: ["画个暗色架构图", "帮我把拓扑画成图", "云上架构出张示意图", "用HTML画基础设施图"]
 description: "Dark-themed SVG architecture/cloud/infra diagrams as HTML."

@@ -1,7 +1,7 @@
 ---
 name: ntlm-relay-attack
 aliases: ["想用中间人转发凭据横向", "抓到NetNTLM哈希怎么用", "responder抓完哈希中继", "打印机把机器认证骗过来", "中继到域控加机器账户"]
-description: NTLM 中继攻击方法论。当目标网络存在 NTLM 认证、可以触发 SMB/HTTP 认证请求、或获取到 NetNTLM Hash 时使用。覆盖 Responder 毒化、ntlmrelayx 中继、打印机 Bug 强制认证、RBCD 中继、Shadow Credentials、ADCS…
+description: NTLM 中继攻击方法论。当目标网络存在 NTLM 认证、可以触发 SMB/HTTP 认证请求、或获取到 NetNTLM Hash 时使用。覆盖 Responder 毒化、ntlmrelayx 中继、打印机 Bug 强制认证、RBCD 中继、Shadow Credentials、ADCS… 口语：想用中间人转发凭据横向
 metadata:
   tags: "ntlm,relay,responder,中继,ntlmrelayx,coerce,petitpotam,printerbug,shadow credentials,rbcd,adcs"
   category: "lateral"

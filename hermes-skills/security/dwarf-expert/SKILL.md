@@ -8,6 +8,7 @@ description: >-
  or writing code that parses DWARF (libdwarf, pyelftools, gimli).
 owned: true
 pack: survey-skill
+tags: [information]
 ---
 
 # dwarf-expert（测绘引擎）

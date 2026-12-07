@@ -1,7 +1,7 @@
 ---
 name: app-metrics-api-surface-recon
 aliases: ["metrics端点把路由漏了", "actuator能不能直接访问", "监控接口吐出全部路径", "prometheus指标里有接口"]
-description: "Use when an app's own /metrics leaks its route table."
+description: Use when an app's own /metrics leaks its route table. 口语：客户端自带的监控端点把路由表漏出来了
 version: 1.0.0
 license: MIT
 platforms: [linux, macos]

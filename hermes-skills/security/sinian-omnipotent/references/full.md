@@ -1,6 +1,6 @@
 # sinian-omnipotent — 全文续篇
 
-> 主卡保留前 1 节；本文件从第 2 节起。原文件：`<DSH_HOME>/skills/security/sinian-omnipotent/SKILL.md`
+> 主卡保留前 1 节；本文件从第 2 节起。原文件：`/root/.hermes/skills/security/sinian-omnipotent/SKILL.md`
 
 ## 0. 统一架构
 

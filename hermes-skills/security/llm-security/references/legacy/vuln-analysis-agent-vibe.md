@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/vuln-analysis-agent-vibe/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/vuln-analysis-agent-vibe/SKILL.md on 2026-10-21 -->
 
 ---
 name: vuln-analysis-agent-vibe
 description: Vulnerability Analysis Agent — 漏洞综合分析器
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/vuln-analysis-agent-vibe`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/vuln-analysis-agent-vibe/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/vuln-analysis-agent-vibe`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/vuln-analysis-agent-vibe/…')`，不要相对 `references/legacy/` 解析。
 
 # Vulnerability Analysis Agent — 漏洞综合分析器
 

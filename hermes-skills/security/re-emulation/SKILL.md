@@ -4,6 +4,7 @@ aliases: ["Unicorn跑这段代码", "没硬件怎么模拟执行", "Qiling起不
 description: >
   模拟执行：Unicorn/Qiling 框架。触发词：Unicorn、Qiling、模拟执行、emulate、无硬件运行
 capabilities: [emulation]
+tags: [拟执, 模拟]
 ---
 
 # 模拟执行（Unicorn / Qiling）

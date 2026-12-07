@@ -44,4 +44,4 @@
 ## 复用注意
 - 采集器工作副本：`D:\跨境商城\会话产物\bambu_collector.py`（v2，含 16 列 txt 生成）
 - 清单文件：同目录 `bambu_printers.txt` / `bambu_filaments.txt`
-- 输出目录参数必须 Windows 路径（`C:\Users\<USER>`），MSYS 路径会把文件夹建到 `C:\c\...`
+- 输出目录参数必须 Windows 路径（`C:\Users\...`），MSYS 路径会把文件夹建到 `C:\c\...`

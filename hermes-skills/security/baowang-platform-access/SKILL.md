@@ -2,6 +2,7 @@
 name: baowang-platform-access
 aliases: ["包网后台怎么进去", "白牌站后台能不能登", "赌博站后台拿实时权限", "这套包网平台谁在运营"]
 description: "Use when a 包网/白牌 gambling platform needs live access."
+tags: [gambling]
 ---
 
 # 包网/白牌博彩平台实控接入

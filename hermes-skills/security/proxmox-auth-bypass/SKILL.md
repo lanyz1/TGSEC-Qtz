@@ -10,6 +10,7 @@ description: >-
  虚拟化管理、Proxmox 免密登录、Proxmox 勒索时使用。
 version: 1.0.0
 
+tags: [密认]
 ---
 
 # Proxmox VE 免密认证绕过 — CVE-2023-54391

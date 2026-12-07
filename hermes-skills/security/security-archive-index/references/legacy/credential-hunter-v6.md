@@ -4,9 +4,9 @@ aliases: ["heapdump里捞密码", "内存转储里淘凭据", "全自动抓密�
 description: "全自动凭证猎取与 JVM HeapDump 内存淘金（七重流水线）"
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/credential-hunter-v6/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/credential-hunter-v6/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/credential-hunter-v6`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/credential-hunter-v6/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/credential-hunter-v6`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/credential-hunter-v6/…')`，不要相对 `references/legacy/` 解析。
 
 # Credential Hunter v6 · 猎杀者 (韩立攻伐大成版)
 

@@ -1,6 +1,6 @@
 # 壳 / 全文两级存储：机制、全量对账、同步判据
 
-2026-11-21 全库实测（`<DSH_HOME>/arsenal/arsenal.db`）。
+2026-11-21 全库实测（`/root/.hermes/arsenal/arsenal.db`）。
 
 ## 1. 机制
 

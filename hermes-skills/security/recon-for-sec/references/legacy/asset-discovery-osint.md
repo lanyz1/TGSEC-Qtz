@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/asset-discovery-osint/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/asset-discovery-osint/SKILL.md on 2026-10-21 -->
 
 ---
 name: asset-discovery-osint
 description: 资产测绘与目标发现。Use when finding new targets via FOFA asset-search, or when the user asks to "找目标/找XX类型的站/自己找打"…
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/asset-discovery-osint`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/asset-discovery-osint/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/asset-discovery-osint`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/asset-discovery-osint/…')`，不要相对 `references/legacy/` 解析。
 
 ## GVA 魔改直播 SaaS h5 免登链打法（2026-10 实战）
 

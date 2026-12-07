@@ -217,7 +217,7 @@ curl -s -u USER:PASS http://TARGET:15672/api/channels | jq '.[] | {connection_de
 ```bash
 # 常见路径
 cat /var/lib/rabbitmq/.erlang.cookie
-cat <WORKDIR>/.erlang.cookie
+cat /home/rabbitmq/.erlang.cookie
 cat ~/.erlang.cookie
 
 # 环境变量

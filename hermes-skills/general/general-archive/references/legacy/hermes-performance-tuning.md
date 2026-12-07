@@ -11,9 +11,9 @@ metadata:
     tags: [hermes, compression, performance, tuning, aux-model, configuration]
 ---
 
-<!-- archived from <DSH_HOME>/skills/autonomous-ai-agents/hermes-performance-tuning/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/autonomous-ai-agents/hermes-performance-tuning/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/autonomous-ai-agents/hermes-performance-tuning`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/autonomous-ai-agents/hermes-performance-tuning/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/autonomous-ai-agents/hermes-performance-tuning`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/autonomous-ai-agents/hermes-performance-tuning/…')`，不要相对 `references/legacy/` 解析。
 
 # Hermes 上下文压缩与辅助模型性能调优
 

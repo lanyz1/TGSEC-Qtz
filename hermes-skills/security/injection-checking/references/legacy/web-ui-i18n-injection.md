@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/web-ui-i18n-injection/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/web-ui-i18n-injection/SKILL.md on 2026-10-21 -->
 
 ---
 name: web-ui-i18n-injection
@@ -6,7 +6,7 @@ description: >-
   测绘引擎·给Web后台/网页/APK加中英语言切换。触发词：加多语言、语言切换、中英切换、i18n、界面翻译、把英文界面改中文。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/web-ui-i18n-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/web-ui-i18n-injection/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/web-ui-i18n-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web-ui-i18n-injection/…')`，不要相对 `references/legacy/` 解析。
 
 # web-ui-i18n-injection（测绘引擎）
 

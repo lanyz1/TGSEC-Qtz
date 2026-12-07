@@ -7,7 +7,7 @@ author: Hermes Agent
 license: MIT
 metadata:
   hermes:
-    tags: [admin-panel, login, lockout, aspnet, webback, cloudflare, cpanel, triage]
+    tags: [lockout, aspnet, webback, cloudflare, cpanel, lockout-threshold, login-oracle, panel-auth-gate]
     related_skills: [aspnet-viewstate-hunt, laravel-pentest, recon-discriminators, cdn-origin-tracing]
 ---
 

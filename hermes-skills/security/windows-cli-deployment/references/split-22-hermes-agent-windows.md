@@ -66,7 +66,7 @@ hermes desktop            # 桌面版 = CLI 安装包自带，无需单独下载
 
 zip 含 6 文件，只需 3 个 exe：
 1. 有代理机器预下载 `https://github.com/trycua/cua/releases/download/cua-driver-rs-<ver>/cua-driver-rs-<ver>-windows-x86_64.zip`，传到目标机解压
-2. 复制 `cua-driver.exe`、`cua-driver-uia.exe`、`cua-cursor-theme.exe` 到 `C:\Users\<USER>\AppData\Local\Programs\Cua\cua-driver\bin\`
+2. 复制 `cua-driver.exe`、`cua-driver-uia.exe`、`cua-cursor-theme.exe` 到 `C:\Users\<user>\AppData\Local\Programs\Cua\cua-driver\bin\`
 3. bin 加入用户 PATH：`[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path','User') + ';<bin>', 'User')`
 4. 验证：`hermes computer-use doctor`
 （`hermes computer-use install` 官方脚本源在 raw.githubusercontent.com，国内同样失败）

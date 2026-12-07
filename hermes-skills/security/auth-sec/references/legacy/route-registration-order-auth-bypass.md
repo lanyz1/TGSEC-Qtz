@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/route-registration-order-auth-bypass/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/route-registration-order-auth-bypass/SKILL.md on 2026-10-21 -->
 
 ---
 name: route-registration-order-auth-bypass
 description: Use when 路由漏挂鉴权(整站401唯独它返业务错误). 注册顺序缺陷族.
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/route-registration-order-auth-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/route-registration-order-auth-bypass/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/route-registration-order-auth-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/route-registration-order-auth-bypass/…')`，不要相对 `references/legacy/` 解析。
 
 # 路由注册顺序导致鉴权漏挂（族）
 

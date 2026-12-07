@@ -6,9 +6,9 @@ argument-hint: "<target-or-program-or-phase>"
 level: 2
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/src-hunter/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/src-hunter/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/src-hunter`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/src-hunter/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/src-hunter`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/src-hunter/…')`，不要相对 `references/legacy/` 解析。
 
 ## ACTION REQUIRED（读完后立刻执行）
 

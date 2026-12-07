@@ -3,9 +3,9 @@ name: offensive-network-attacks
 description: "Dense description covering ARP spoofing, LLMNR/NBT-NS/mDNS poisoning, DNS poisoning, MITM attacks, VLAN hopping, DHCP attacks, 802.1X/NAC bypass, IPv6 attacks. Tools: Bettercap, Responder, mitm6, Ettercap, Wireshark. MITRE T1557, T1040. Use when conducting internal network assessments or testing Layer 2/3 attack surface."
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/offensive-network-attacks/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-network-attacks/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-network-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-network-attacks/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-network-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-network-attacks/…')`，不要相对 `references/legacy/` 解析。
 
 # Network Attacks (Layer 2/3) -- Offensive Methodology
 

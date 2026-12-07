@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/rbac-bypass-authz/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/rbac-bypass-authz/SKILL.md on 2026-10-21 -->
 
 ---
 name: rbac-bypass-authz
@@ -12,7 +12,7 @@ description: >-
  TG `/proxy/list` `/admin/users` 先经 tg-cloud-panel 认族。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/rbac-bypass-authz`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/rbac-bypass-authz/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/rbac-bypass-authz`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/rbac-bypass-authz/…')`，不要相对 `references/legacy/` 解析。
 
 # RBAC 权限绕过
 

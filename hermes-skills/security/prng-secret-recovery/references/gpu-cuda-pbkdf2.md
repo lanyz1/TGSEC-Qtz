@@ -57,5 +57,5 @@ scratch 布局: blk(128) + h_in(64) + h_out(64) + h(64) + u(64) + t(64) = 448B/�
 
 - `D:\cuda_work\pbkdf2_batch.cu` + `pbkdf2_batch.dll` — 最终 kernel
 - `D:\渗透\wallet_research\gpu\gpu_bench.py` — 正确性 (64/64) + 速率测试
-- `C:\Users\<USER>\Documents\gpu_pipeline_bench.py` — 混合流水线 (45k 地址/s)
+- `C:\Users\Administrator\Documents\gpu_pipeline_bench.py` — 混合流水线 (45k 地址/s)
 - `D:\渗透\wallet_research\gpu_acceleration_plan.md` — 完整方案文档

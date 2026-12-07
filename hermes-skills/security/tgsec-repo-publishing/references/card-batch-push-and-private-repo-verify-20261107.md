@@ -1,6 +1,6 @@
 # 技能卡批次推仓 + 私有仓验证（2026-11-07 实账）
 
-场景：把 11 个外部仓库吸收产出的 33 张新卡（12 本轮 + 21 历史欠账）+ 5 张补强从本机 `~/.hermes/skills/` 推到 `<REPO>`，并同批补更新说明。
+场景：把 11 个外部仓库吸收产出的 33 张新卡（12 本轮 + 21 历史欠账）+ 5 张补强从本机 `~/.hermes/skills/` 推到 `/root/TGSEC-Qtzuu`，并同批补更新说明。
 
 ## 一、整批数字
 
@@ -35,7 +35,7 @@ $ git diff --cached --name-only | wc -l
 ## 三、`scan_push.py` 在 commit 前的假白
 
 ```
-$ python3 /root/tgsec-guard/scan_push.py <REPO>
+$ python3 /root/tgsec-guard/scan_push.py /root/TGSEC-Qtzuu
 == no new commits vs origin/master (351ee7e7f1) — nothing to scan; clear to push.
 EXIT=0
 ```
@@ -43,7 +43,7 @@ EXIT=0
 **这不是通过，是没东西可扫**——guard 扫 `origin/master..HEAD`，工作区改动它看不见。必须先 commit，再跑 guard：
 
 ```
-$ python3 /root/tgsec-guard/scan_push.py <REPO>   # commit 651fa732 之后
+$ python3 /root/tgsec-guard/scan_push.py /root/TGSEC-Qtzuu   # commit 651fa732 之后
 ... VERDICT: clear to push
 ```
 

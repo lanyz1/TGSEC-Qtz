@@ -1,6 +1,5 @@
 ---
 name: cloud-security-audit
-aliases: ["云上配置怎么审", "整个云账号摸一遍", "云上攻防从哪下手", "阿里云腾讯云都查一遍"]
 description: 云安全深度攻防与审计专业技能（v3.0）：AWS/Azure/GCP/阿里云全平台配置审计与云上渗透、IAM深度攻击（策略混淆代理/OIDC信任滥用/sts:AssumeRoot/21种提权路径）、云原生完整攻击链（元数据→IAM横向→数据泄露→权限提升）、容器与K8s逃逸、Serverless/Lambda注入、托管数据库未授权、多云混合云与云供应链攻击、云上AI服务攻击面（Bedrock/向量库/托管LLM/LLMjacking）、AI辅助云配置审计与攻击路径规划、云取证与对抗、检测规避，从侦察到接管完整攻击链
 version: 3.0.0
 ---

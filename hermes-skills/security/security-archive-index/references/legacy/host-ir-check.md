@@ -8,9 +8,9 @@ description: >-
  提权走 linux_lpe_checker；不清痕迹、不改密。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/host-ir-check/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/host-ir-check/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/host-ir-check`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/host-ir-check/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/host-ir-check`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/host-ir-check/…')`，不要相对 `references/legacy/` 解析。
 
 # 授权主机应急响应（Cursor Skill）
 

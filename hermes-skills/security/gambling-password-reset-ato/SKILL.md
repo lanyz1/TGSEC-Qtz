@@ -1,9 +1,7 @@
 ---
 name: gambling-password-reset-ato
 aliases: ["博彩站找回密码能接管吗", "提现密码不用旧密码就能改", "验证码随便填就改别人密码", "提现账号能随便绑卡吗"]
-description: >-
-  盘口 resetPassword 任意 code / BOLA 换 userName / 提现密无旧密 /
-  withdrawAccount 任意绑址 / minWithdraw=0。先逻辑洞，禁止先爆破验证码。
+description: 盘口/博彩站专用：resetPassword 任意 code、BOLA 换 userName、提现密无旧密、withdrawAccount 任意绑址、minWithdraw=0。仅限博彩盘口场景；通用站点的找回密码接管走 password-reset-ato。
 version: 1.1.0
 license: MIT
 platforms: [linux, macos, windows]

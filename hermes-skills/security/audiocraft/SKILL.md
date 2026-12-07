@@ -1,4 +1,5 @@
 ---
+layer: material
 name: audiocraft
 aliases: ["文字生成音乐", "跑个MusicGen出曲子", "生成一段音效怎么弄"]
 description: "AudioCraft: MusicGen text-to-music, AudioGen text-to-sound."

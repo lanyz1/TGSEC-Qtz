@@ -1,7 +1,7 @@
 ---
 name: lmcache-zmq-pickle-rce
 aliases: ["推理缓存没认证就能收包", "缓存组件认证前能连吗", "大模型缓存层能打通吗", "反序列化点在哪找"]
-description: "Use when 打 LMCache/vLLM 缓存层：ZMQ pickle 预认证 RCE。"
+description: Use when 打 LMCache/vLLM 缓存层：ZMQ pickle 预认证 RCE。 口语：推理服务的缓存组件在认证前就能收数据
 ---
 
 # LMCache 多进程传输未认证 pickle 反序列化（CVE-2026-105192）

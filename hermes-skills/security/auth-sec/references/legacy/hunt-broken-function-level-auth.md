@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/hunt-broken-function-level-auth/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hunt-broken-function-level-auth/SKILL.md on 2026-10-21 -->
 
 ---
 name: hunt-broken-function-level-auth
@@ -16,7 +16,7 @@ related_skills:
   - hunt-api-misconfig
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/hunt-broken-function-level-auth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hunt-broken-function-level-auth/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/hunt-broken-function-level-auth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-broken-function-level-auth/…')`，不要相对 `references/legacy/` 解析。
 
 # Broken Function Level Authorization
 

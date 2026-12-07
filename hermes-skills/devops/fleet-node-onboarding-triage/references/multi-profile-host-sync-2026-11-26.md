@@ -3,8 +3,8 @@
 ## 拓扑
 
 - 目标：`154.219.127.87`，Ubuntu + Hermes v0.21.0。
-- 默认 `<DSH_HOME>` 对应 `hermes-gateway.service`，bot 为 `aaaobb_bot`（小晴晴）。
-- 同机另发现 5 个独立 profile：`aaoio`、`hhsssaw`、`nnge12`、`qqqooa`、`xhassw`。每个 profile 有自己的 `skills/` 和 `hermes-gateway-<profile>` 网关，技能数约 3,016–3,188；默认只同步 `<DSH_HOME>`，这 5 个未动。
+- 默认 `/root/.hermes` 对应 `hermes-gateway.service`，bot 为 `aaaobb_bot`（小晴晴）。
+- 同机另发现 5 个独立 profile：`aaoio`、`hhsssaw`、`nnge12`、`qqqooa`、`xhassw`。每个 profile 有自己的 `skills/` 和 `hermes-gateway-<profile>` 网关，技能数约 3,016–3,188；默认只同步 `/root/.hermes`，这 5 个未动。
 - 结论口径：**默认网关 digest 相同 ≠ 整机所有 profile 一致**。交付时必须写明范围。
 
 ## 接入
@@ -21,7 +21,7 @@
 sshpass -e ssh root@<ip> 'bash -s' < probe.sh
 
 # 2) 本地打 payload；排除备份和缓存
-cd <DSH_HOME>
+cd /root/.hermes
 tar czf /root/ir/payload.tgz \
   --exclude='skills/.curator_backups' --exclude='skills/.hub' \
   --exclude='*/__pycache__' --exclude='*.pyc' \
@@ -30,7 +30,7 @@ tar czf /root/ir/payload.tgz \
 # 3) 远端先备份、再解包；旧 skills 不删除，mv 成 skills.pre87-<ts>
 # 4) disabled 列表必须一起同步（本机 2,231 项），否则 active 数对不上
 /usr/bin/python3 /root/ir/apply_disabled.py \
-  <DSH_HOME>/config.yaml /root/ir/disabled_local.json
+  /root/.hermes/config.yaml /root/ir/disabled_local.json
 
 # 5) arsenal 重建约 8 分钟，远端后台跑，不要卡前台 420s
 nohup bash /root/ir/apply_rest.sh >/root/ir/apply_rest.out 2>&1 &

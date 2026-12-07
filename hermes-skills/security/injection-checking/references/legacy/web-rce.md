@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/web-rce/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/web-rce/SKILL.md on 2026-10-21 -->
 
 ---
 name: web-rce
 description: "Use when 找 web 应用 RCE 入口：调试 console/SSTI/反序列化/命令注入/文件写。"
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/web-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/web-rce/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/web-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web-rce/…')`，不要相对 `references/legacy/` 解析。
 
 # Web 应用 RCE 技术
 

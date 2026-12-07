@@ -6,9 +6,9 @@ version: 1.0.0
 tags: [pentest, file-write, upload, rce, pivot, oracle]
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/file-write-pivot/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/file-write-pivot/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/file-write-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/file-write-pivot/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/file-write-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/file-write-pivot/…')`，不要相对 `references/legacy/` 解析。
 
 # File Write → Execution Pivot
 

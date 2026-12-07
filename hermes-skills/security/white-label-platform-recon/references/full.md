@@ -1,6 +1,6 @@
 # white-label-platform-recon — 全文续篇
 
-> 主卡保留前 7 节；本文件从第 8 节起。原文件：`<DSH_HOME>/skills/security/white-label-platform-recon/SKILL.md`
+> 主卡保留前 7 节；本文件从第 8 节起。原文件：`/root/.hermes/skills/security/white-label-platform-recon/SKILL.md`
 
 ## 2f. ★★ The venue matrix is the credential harvest — one call, nineteen providers
 

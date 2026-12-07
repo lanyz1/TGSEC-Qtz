@@ -2,6 +2,7 @@
 name: fastadmin-admin-takeover
 aliases: ["fa后台超管怎么拿", "后台登进去不是管理员", "fa后台爆破进不去", "想接管这个商城后台"]
 description: "Use when attacking a FastAdmin admin panel black-box."
+tags: [pan, attacking]
 ---
 
 # FastAdmin 后台黑盒接管

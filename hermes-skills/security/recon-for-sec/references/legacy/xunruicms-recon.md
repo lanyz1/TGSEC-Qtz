@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/xunruicms-recon/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/xunruicms-recon/SKILL.md on 2026-10-21 -->
 
 ---
 name: xunruicms-recon
@@ -9,7 +9,7 @@ platforms: [windows, linux, macos]
 
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/xunruicms-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xunruicms-recon/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/xunruicms-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xunruicms-recon/…')`，不要相对 `references/legacy/` 解析。
 
 
 # XunRuiCMS(迅睿CMS)系站点逆向

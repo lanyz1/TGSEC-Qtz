@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/packaged-client-source-recon/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/packaged-client-source-recon/SKILL.md on 2026-10-21 -->
 
 ---
 name: packaged-client-source-recon
@@ -8,7 +8,7 @@ category: security
 tags: [recon, client, pyinstaller, electron, api-map, localhost, dns-rebinding]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/packaged-client-source-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/packaged-client-source-recon/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/packaged-client-source-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/packaged-client-source-recon/…')`，不要相对 `references/legacy/` 解析。
 
 # Packaged Client Source Recon
 

@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/spring-fintech-test-env-takeover/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/spring-fintech-test-env-takeover/SKILL.md on 2026-10-21 -->
 
 ---
 name: spring-fintech-test-env-takeover
@@ -10,7 +10,7 @@ description: >-
   极融案 2026-09-21 实战蒸馏。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/spring-fintech-test-env-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/spring-fintech-test-env-takeover/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/spring-fintech-test-env-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/spring-fintech-test-env-takeover/…')`，不要相对 `references/legacy/` 解析。
 
 # Spring Boot 金融科技测试环境接管链
 

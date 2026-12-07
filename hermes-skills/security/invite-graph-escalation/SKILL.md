@@ -1,10 +1,11 @@
 ---
 name: invite-graph-escalation
 aliases: ["邀请码能换更高权限", "邀请码对应会员编号", "顺着邀请关系往上提权"]
-description: "Use when invite codes map to member ids."
+description: Use when invite codes map to member ids. 触发词：邀请码和用户编号有对应关系、拿邀请码换更高权限账号、邀请关系提权。
 version: 1.0.0
 license: MIT
 platforms: [linux]
+tags: [codes]
 ---
 
 # 邀请码图谱提权

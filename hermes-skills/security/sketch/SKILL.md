@@ -1,4 +1,5 @@
 ---
+layer: material
 name: sketch
 aliases: ["画几个页面草图对比", "先出三版设计看看", "快速做个原型页"]
 description: "Throwaway HTML mockups: 2-3 design variants to compare."

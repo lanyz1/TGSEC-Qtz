@@ -1,4 +1,5 @@
 ---
+layer: material
 name: popular-web-designs
 aliases: ["找几个好看的网页模板", "仿Stripe那种页面样式", "要一套现成的设计系统", "落地页不知道咋排版", "有没有前端组件样式参考"]
 description: 54 real design systems (Stripe, Linear, Vercel) as HTML/CSS.

@@ -4,9 +4,9 @@ aliases: ["缺个技能怎么自动装", "找不到技能能自己拉吗", "本�
 description: Detect missing capabilities during an AI agent task, search local skill folders plus configured GitHub skill registries, then install and validate the best matching skill before continuing. Use when an agent has loaded this skill and realizes another skill would make the current job safer, faster, or more accurate. Compatible with Codex by default and adaptable to other agent runtimes.
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/auto-skill-installer/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/auto-skill-installer/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/auto-skill-installer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/auto-skill-installer/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/auto-skill-installer`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/auto-skill-installer/…')`，不要相对 `references/legacy/` 解析。
 
 # Auto Skill Installer
 

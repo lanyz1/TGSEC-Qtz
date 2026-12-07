@@ -1,7 +1,7 @@
-<!-- archived from <DSH_HOME>/skills/security/xxe-xml-external-entity/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/xxe-xml-external-entity/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/xxe-xml-external-entity/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/xxe-xml-external-entity/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/xxe-xml-external-entity/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/xxe-xml-external-entity/SKILL.md on 2026-10-21 -->
 
 ---
 name: xxe-xml-external-entity
@@ -9,11 +9,11 @@ description: >-
   XXE playbook. Use when XML, SVG, OOXML, SOAP, or parser-driven imports may resolve external entities, files, or internal network resources.
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/xxe-xml-external-entity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xxe-xml-external-entity/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/xxe-xml-external-entity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xxe-xml-external-entity/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/xxe-xml-external-entity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xxe-xml-external-entity/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/xxe-xml-external-entity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xxe-xml-external-entity/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/xxe-xml-external-entity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xxe-xml-external-entity/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/xxe-xml-external-entity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xxe-xml-external-entity/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: XML External Entity Injection (XXE) — Expert Attack Playbook
 
@@ -135,7 +135,7 @@ Use intentional error to leak data in error message:
 C:\Windows\System32\drivers\etc\hosts
 C:\inetpub\wwwroot\web.config    ← ASP.NET connection strings
 C:\xampp\htdocs\wp-config.php    ← WordPress DB credentials
-C:\Users\<USER>\.ssh\id_rsa
+C:\Users\Administrator\.ssh\id_rsa
 ```
 
 ---

@@ -1,4 +1,5 @@
 ---
+layer: material
 name: himalaya
 aliases: ["终端里收发邮件", "命令行连IMAP收信", "用命令行发SMTP邮件", "linux上直接读邮箱"]
 description: "Himalaya CLI: IMAP/SMTP email from terminal."

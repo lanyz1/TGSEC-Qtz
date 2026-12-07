@@ -7,16 +7,16 @@ description: >-
  Use when needing subsidiary/grandchild company discovery, equity penetration, or 子公司/孙公司域名收集.
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/xiaolanben-equity/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/xiaolanben-equity/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/xiaolanben-equity/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/xiaolanben-equity/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/xiaolanben-equity/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/xiaolanben-equity/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/xiaolanben-equity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xiaolanben-equity/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/xiaolanben-equity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xiaolanben-equity/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/xiaolanben-equity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xiaolanben-equity/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/xiaolanben-equity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xiaolanben-equity/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/xiaolanben-equity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xiaolanben-equity/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/xiaolanben-equity`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xiaolanben-equity/…')`，不要相对 `references/legacy/` 解析。
 
 # 小蓝本 股权穿透 + 域名提取
 

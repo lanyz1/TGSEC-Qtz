@@ -45,7 +45,7 @@ def pe_subsystem(path):
 **Step 1 — 导出**（`.ps1` 必须**纯 ASCII**，PS 5.1 按 ANSI/GBK 读脚本，含 UTF-8 中文会吞引号导致语法崩）：
 
 ```powershell
-$dir = 'C:\Users\<USER>\AppData\Local\Temp\taskxml'
+$dir = 'C:\Users\<user>\AppData\Local\Temp\taskxml'
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 Get-ChildItem $dir | Remove-Item -Force
 $i = 0
@@ -88,7 +88,7 @@ Set sh  = CreateObject("WScript.Shell")
 
 here   = fso.GetParentFolderName(WScript.ScriptFullName)
 script = here & "\sync_engine.py"
-py     = "C:\Users\<USER>\AppData\Local\hermes\hermes-agent\venv\Scripts\pythonw.exe"
+py     = "C:\Users\<user>\AppData\Local\hermes\hermes-agent\venv\Scripts\pythonw.exe"
 
 If Not fso.FileExists(script) Then WScript.Quit 2
 If Not fso.FileExists(py)     Then WScript.Quit 3

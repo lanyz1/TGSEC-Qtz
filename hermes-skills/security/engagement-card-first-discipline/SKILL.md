@@ -3,7 +3,7 @@ name: engagement-card-first-discipline
 aliases: ["新项目从哪张卡开始", "接手一个目标先干嘛", "开工前要先读什么", "打之前先翻哪张卡"]
 description: "Use when starting or resuming a pentest engagement."
 version: 1.0.0
-tags: [engagement-discipline, skill-cards, delivery, admin-plane, pivot]
+tags: [engagement-discipline, skill-cards, delivery, admin-plane, pivot, resuming]
 ---
 
 # 作业纪律：先按卡打，只交表

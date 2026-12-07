@@ -20,7 +20,7 @@
 ## 撞车实例（本卡 §1 的来源）
 
 停车后把 1,737 号的恢复任务排到 **2026-11-09 15:10**，结果 `cronjob list` 显示还有一个
-**2026-11-09 04:43** 的 `app987 主站解锁后重试撞库`（脚本 `<DSH_HOME>/scripts/app987_retry.sh` → `main_retry.py`，
+**2026-11-09 04:43** 的 `app987 主站解锁后重试撞库`（脚本 `/root/.hermes/scripts/app987_retry.sh` → `main_retry.py`，
 读 `main_exists.txt` = 同一批号）。
 
 - 若它先跑：每个号至少一次失败 ⇒ 计时器整体推到 11-10 04:43，15:10 的任务必然全 LOCK

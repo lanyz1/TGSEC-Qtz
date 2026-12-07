@@ -102,7 +102,7 @@ mlzg_805   d0d27979820aea2d9dddc1513dc34b35
 
 ## 6. 一个容易误判的副作用
 
-拿 `mlzg_3701` 走 SSO 成功后 `GET https://u.zmengzhu.com<WORKDIR>/info`（带 MZSID）回：
+拿 `mlzg_3701` 走 SSO 成功后 `GET https://u.zmengzhu.com/home/user/info`（带 MZSID）回：
 
 ```json
 {"nickname":"nick_mlzg_3701","phone":null,"recommend_uid":"1",

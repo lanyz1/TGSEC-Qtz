@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/request-smuggling/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/request-smuggling/SKILL.md on 2026-10-21 -->
 
 ---
 name: request-smuggling
@@ -9,7 +9,7 @@ description: >-
   exploring client-side desync via browser fetch pipelines.
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/request-smuggling`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/request-smuggling/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/request-smuggling`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/request-smuggling/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: HTTP Request Smuggling — Expert Attack Playbook
 

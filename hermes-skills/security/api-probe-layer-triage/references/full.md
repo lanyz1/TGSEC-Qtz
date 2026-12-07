@@ -1,6 +1,6 @@
 # api-probe-layer-triage — 全文续篇
 
-> 主卡保留前 2 节；本文件从第 3 节起。原文件：`<DSH_HOME>/skills/security/api-probe-layer-triage/SKILL.md`
+> 主卡保留前 2 节；本文件从第 3 节起。原文件：`/root/.hermes/skills/security/api-probe-layer-triage/SKILL.md`
 
 ## 让探针自证失败(下阴性结论的前提)
 

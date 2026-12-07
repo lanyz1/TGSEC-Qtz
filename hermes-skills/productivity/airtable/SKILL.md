@@ -1,4 +1,5 @@
 ---
+layer: material
 name: airtable
 aliases: ["在线表格接口拉数据", "多维表格接口怎么调", "表格记录批量导入", "拿接口改表格里的行"]
 description: Airtable REST API via curl. Records CRUD, filters, upserts.

@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/staged-bulk-exfil-sqli/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/staged-bulk-exfil-sqli/SKILL.md on 2026-10-21 -->
 
 ---
 name: staged-bulk-exfil-sqli
@@ -6,7 +6,7 @@ description: "Use when dumping a whole DB through SQL injection."
 triggers: [全库脱下来, 堆叠查询, staged exfil, 暂存表, 整库外带, bulk dump, STRING_AGG, 脱库引擎]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/staged-bulk-exfil-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/staged-bulk-exfil-sqli/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/staged-bulk-exfil-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/staged-bulk-exfil-sqli/…')`，不要相对 `references/legacy/` 解析。
 
 # 堆叠查询暂存式全库外带 (staged bulk exfil via SQLi)
 

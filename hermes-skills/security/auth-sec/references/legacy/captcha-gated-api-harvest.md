@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/captcha-gated-api-harvest/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/captcha-gated-api-harvest/SKILL.md on 2026-10-21 -->
 
 ---
 name: captcha-gated-api-harvest
 description: 人机验证挡住的免鉴权接口取数:换票闭环+读码吐吞+枚举轴判定。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/captcha-gated-api-harvest`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/captcha-gated-api-harvest/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/captcha-gated-api-harvest`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/captcha-gated-api-harvest/…')`，不要相对 `references/legacy/` 解析。
 
 # captcha-gated-api-harvest
 

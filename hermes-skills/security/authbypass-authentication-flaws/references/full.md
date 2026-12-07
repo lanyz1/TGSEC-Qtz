@@ -1,6 +1,6 @@
 # authbypass-authentication-flaws — 全文续篇
 
-> 主卡保留前 11 节；本文件从第 12 节起。原文件：`<DSH_HOME>/skills/security/authbypass-authentication-flaws/SKILL.md`
+> 主卡保留前 11 节；本文件从第 12 节起。原文件：`/root/.hermes/skills/security/authbypass-authentication-flaws/SKILL.md`
 
 ## 10. PASSWORD RESET ATTACK MATRIX (22 Patterns)
 

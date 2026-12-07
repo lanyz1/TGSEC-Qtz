@@ -1,4 +1,5 @@
 ---
+layer: material
 name: serving-llms-vllm
 aliases: ["大模型推理接口没鉴权", "模型服务怎么打", "量化模型服务能打吗"]
 description: "vLLM: high-throughput LLM serving, OpenAI API, quantization."

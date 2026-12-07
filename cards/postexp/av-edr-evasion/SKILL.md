@@ -37,7 +37,7 @@ version: 1.0.0
 ```powershell
 # Defender 本地引擎：先更新定义，否则测的是 3 天前的特征 = 假 clean
 & "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -SignatureUpdate
-& "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File "C:\Users\<USER>\s.exe"
+& "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File "C:\Users\Public\s.exe"
 "exit=$LASTEXITCODE"          # 0=无威胁  2=检出
 $t = (Get-Date).AddMinutes(-5)                                    # 只取时间窗内的检测记录
 Get-MpThreatDetection | Where-Object { $_.InitialDetectionTime -gt $t } | Format-Table ThreatID,Resources,ActionSuccess -Auto
@@ -154,7 +154,7 @@ strip -s --strip-all s.exe                     # 换掉编译期硬编码：prof
 8. **历史扫描日志报 clean**：某些产品对新文件会给误导性 `clean`；判定只来自即时引擎调用，日志只进 `reference` 字段。
 ## 六、清理与留痕
 - oracle 阶段本身会留痕：`MpCmdRun` 写 `Microsoft-Windows-Windows Defender/Operational`（1116/1117），`clamscan` 写 `clamav` 日志。这是**你自己的检测记录**，报告里要说明「做过本地引擎验证」。
-- 样本统一放 `C:\Users\<USER>\` 或 `/tmp/`，每版测完立刻 `del /f /q` / `shred -u -n 3`。
+- 样本统一放 `C:\Users\Public\` 或 `/tmp/`，每版测完立刻 `del /f /q` / `shred -u -n 3`。
 - 被隔离的样本在 `C:\ProgramData\Microsoft\Windows Defender\Quarantine`，取不回来；报告写「已隔离」，不写「已删除」——两者对取证方的意义完全不同。
 - AMSI/ETW 的 patch 只活在当前进程，进程退即消失，不用清；但 `ScriptBlockLogging=0` 这类注册表改动**必须回滚**并记录回滚时间。
 - 每版的「哈希 + oracle 三态 + 回连结果」落成一张表，这张表就是交付证据；只写「免杀成功」等于没交付。

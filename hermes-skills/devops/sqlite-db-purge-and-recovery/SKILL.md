@@ -27,7 +27,7 @@ tags: [sqlite, state-db, vacuum, malformed, integrity-check, trace-purge, recove
 
 ```python
 import binascii, os, sqlite3
-DB = "<DSH_HOME>/state.db"
+DB = "/root/.hermes/state.db"
 KW = [binascii.unhexlify(h).decode() for h in ("...hex...",)]   # 关键词绝不进 argv
 
 # 0) 基线 + 持锁者

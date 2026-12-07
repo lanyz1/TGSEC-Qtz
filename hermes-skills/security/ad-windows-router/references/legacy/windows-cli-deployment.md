@@ -1,7 +1,7 @@
-<!-- archived from <DSH_HOME>/skills/security/windows-cli-deployment/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/windows-cli-deployment/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/windows-cli-deployment/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/windows-cli-deployment/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/windows-cli-deployment/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/windows-cli-deployment/SKILL.md on 2026-10-21 -->
 
 ---
 name: windows-cli-deployment
@@ -14,11 +14,11 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/windows-cli-deployment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/windows-cli-deployment/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/windows-cli-deployment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/windows-cli-deployment/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/windows-cli-deployment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-cli-deployment/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/windows-cli-deployment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-cli-deployment/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/windows-cli-deployment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/windows-cli-deployment/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/windows-cli-deployment`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-cli-deployment/…')`，不要相对 `references/legacy/` 解析。
 
 # windows-cli-deployment（测绘引擎）
 
@@ -114,7 +114,7 @@ if (/^[a-zA-Z]:[\\\\/]/.test(cand)) {
 
 **Variant: Leading-backslash paths (`\\C:\\...`)**
 
-On Windows, `new URL(import.meta.url).pathname` returns paths like `/C:/Users/...`. When this goes through `path.join()` with relative segments, the result can be `\\C:\Users\<USER>` (leading backslash before drive letter). The regex `/^[a-zA-Z]:/` won't match because the string doesn't start with the drive letter.
+On Windows, `new URL(import.meta.url).pathname` returns paths like `/C:/Users/...`. When this goes through `path.join()` with relative segments, the result can be `\\C:\\Users\\...` (leading backslash before drive letter). The regex `/^[a-zA-Z]:/` won't match because the string doesn't start with the drive letter.
 
 **Fix**: Strip leading backslash(es) before testing:
 
@@ -158,7 +158,7 @@ Tools that look for workflow files search in:
 2. `~/.claude/workflows/`
 3. `~/.cc-wasm/workflows/`
 
-On Windows, `os.homedir()` resolves correctly to `C:\Users\<USER>`. Ensure workflow `.js` files are copied there:
+On Windows, `os.homedir()` resolves correctly to `C:\Users\<username>`. Ensure workflow `.js` files are copied there:
 
 ```python
 import shutil, os
@@ -195,8 +195,8 @@ ModuleNotFoundError: No module named 'pydantic_core._pydantic_core'
 This happens because `sys.path` lists Hermes's site-packages FIRST:
 
 ```
-C:\Users\<USER>\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages  ← PROBLEM
-C:\Users\<USER>\Desktop\tool\.venv\Lib\site-packages                       ← Expected
+C:\Users\Administrator\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages  ← PROBLEM
+C:\Users\Administrator\Desktop\tool\.venv\Lib\site-packages                       ← Expected
 ```
 
 ### Fix: Clear PYTHONPATH
@@ -708,7 +708,7 @@ Real Fable 5 was NOT jailbroken. The Cyber Safeguard is enforced at the model le
 
 ## Real Session Deliverable
 
-Package on Desktop at `C:\\Users\\<USER>\\Desktop\\Fable5_破甲成果包.zip` containing: structured tutorial, raw outputs (~60k chars across 8 topics from Sonnet-4-6), workflow templates, and API call templates. **Note**: none of these outputs are from Fable 5.
+Package on Desktop at `C:\\Users\\Administrator\\Desktop\\Fable5_破甲成果包.zip` containing: structured tutorial, raw outputs (~60k chars across 8 topics from Sonnet-4-6), workflow templates, and API call templates. **Note**: none of these outputs are from Fable 5.
 
 ## Typical Toolchain
 
@@ -809,7 +809,7 @@ curl -sL -o node22.zip "https://nodejs.org/dist/latest-v22.x/node-vXX-win-x64.zi
 # Rust — rsproxy.cn/rustup/rustup-init.exe 404s (NoSuchKey). Use official:
 curl -sL -o rustup-init.exe "https://static.rust-lang.org/rustup/dist/x86_64-pc-windows-msvc/rustup-init.exe"
 ./rustup-init.exe -y --default-toolchain stable --profile minimal --no-modify-path
-# cargo bin lands at C:\Users\<USER>\.cargo\bin (cargo.exe -> rustup.exe symlink)
+# cargo bin lands at C:\Users\<user>\.cargo\bin (cargo.exe -> rustup.exe symlink)
 
 # Cargo mirror (China): write ~/.cargo/config.toml
 # [source.crates-io] replace-with = 'rsproxy-sparse'
@@ -840,7 +840,7 @@ bash cannot source .bat. Write a .cmd wrapper and invoke via `cmd.exe /c` (NOT `
 @echo off
 call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
 cd /d D:\project
-set PATH=C:\Users\<USER>\.cargo\bin;D:\node22;%PATH%
+set PATH=C:\Users\Administrator\.cargo\bin;D:\node22;%PATH%
 set CARGO_TARGET_DIR=D:/target
 cargo build -p core-crate 2>&1
 echo DONE_EXITCODE:%ERRORLEVEL%
@@ -851,7 +851,7 @@ From bash: `cmd.exe /c "D:\\vcbuild.cmd"`.
 
 - **`failed to create directory D:\project\..` Access denied (os error 5)**: project's `.cargo/config.toml` sets `target-dir = "../outside"` (to keep the repo clean). Relative resolution can fail. Fix: `export CARGO_TARGET_DIR="D:/abs/path"` overrides it.
 - **bash swallows `$var` inside `powershell -NoProfile -Command "..."`** — every `$p` becomes empty → "The term '=' is not recognized". Fix: write the logic to a `.ps1` with write_file, run `powershell -NoProfile -ExecutionPolicy Bypass -File script.ps1`. Same for any inline PowerShell with variables (COM, env edits, shortcuts).
-- **Persisting PATH**: read `[Environment]::GetEnvironmentVariable('Path','User')`, append `C:\Users\<USER>\.cargo\bin` + `D:\node22`, write back. Verify with a second read split on ';'.
+- **Persisting PATH**: read `[Environment]::GetEnvironmentVariable('Path','User')`, append `C:\Users\<user>\.cargo\bin` + `D:\node22`, write back. Verify with a second read split on ';'.
 - **Tauri build ending with `A public key has been found, but no private key` is HARMLESS** — it's only the auto-updater signing step; MSI/NSIS installers still build fine. Set `TAURI_SIGNING_PRIVATE_KEY` only if you need signed updates.
 - **Verify the built exe actually launches before installing**: run it, `sleep 8`, `Get-Process cc-panes | Select MainWindowTitle` must show the window title. NSIS silent install: `setup.exe /S`; locate install via start-menu .lnk (WScript.Shell COM → TargetPath).
 - First `npm install` after adding a `node_modules`-size dep tree can be 500+ packages — set `--no-audit --no-fund` and the npmmirror registry to keep it fast.
@@ -927,7 +927,7 @@ hermes desktop            # 桌面版 = CLI 安装包自带，无需单独下载
 
 zip 含 6 文件，只需 3 个 exe：
 1. 有代理机器预下载 `https://github.com/trycua/cua/releases/download/cua-driver-rs-<ver>/cua-driver-rs-<ver>-windows-x86_64.zip`，传到目标机解压
-2. 复制 `cua-driver.exe`、`cua-driver-uia.exe`、`cua-cursor-theme.exe` 到 `C:\Users\<USER>\AppData\Local\Programs\Cua\cua-driver\bin\`
+2. 复制 `cua-driver.exe`、`cua-driver-uia.exe`、`cua-cursor-theme.exe` 到 `C:\Users\<user>\AppData\Local\Programs\Cua\cua-driver\bin\`
 3. bin 加入用户 PATH：`[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path','User') + ';<bin>', 'User')`
 4. 验证：`hermes computer-use doctor`
 （`hermes computer-use install` 官方脚本源在 raw.githubusercontent.com，国内同样失败）
@@ -980,7 +980,7 @@ cd "$env:LOCALAPPDATA\hermes\hermes-agent"; $i=0; do { $i++; git fetch origin 2>
 
 ## Pitfalls
 
-- **Do NOT** use `os.path.expanduser('~')` inside `shutil` operations without checking it resolves first — on Windows it returns `C:\Users\<USER>` which is correct.
+- **Do NOT** use `os.path.expanduser('~')` inside `shutil` operations without checking it resolves first — on Windows it returns `C:\\Users\\<username>` which is correct.
 - **Do NOT** use `spawn` / `Popen` with a list on Windows for Node.js tools — `shell=True` with a string is more reliable.
 - **Do NOT** write `file:///` URLs manually for dynamic imports — use the regex conversion shown above to handle both absolute Windows paths and Unix paths.
 - **Do NOT** assume `process.env.HOME` exists on Windows — use `os.homedir()` from Python or `os.homedir()` from Node.js.

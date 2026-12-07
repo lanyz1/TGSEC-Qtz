@@ -4,9 +4,9 @@ aliases: ["把这流程画成图", "时序图怎么画", "表格转成流程图"
 description: generate, refine, validate, and render diagrams from natural language, notes, code snippets, schemas, tables, or existing diagram source. use for flowcharts, swimlanes, sequence diagrams, state diagrams, er diagrams, class diagrams, architecture/c4-style diagrams, dependency graphs, gantt charts, mind maps, user journeys, sankey-style flows, org charts, network graphs, and other visual models. supports mermaid by default, graphviz dot for complex graph layout, plantuml for uml-heavy engineering diagrams, and svg output when direct markup is more reliable.
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/diagram-generator/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/diagram-generator/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/diagram-generator`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/diagram-generator/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/diagram-generator`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/diagram-generator/…')`，不要相对 `references/legacy/` 解析。
 
 # Diagram Generator
 

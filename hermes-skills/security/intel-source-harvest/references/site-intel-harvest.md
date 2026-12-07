@@ -81,7 +81,7 @@ curl -s "https://api.github.com/repos/<owner>/<repo>/git/trees/<br>?recursive=1"
 
 ```bash
 for c in 2026-110264 2026-34486 2025-27740; do
-  echo "$c -> $(grep -rl "$c" --include=SKILL.md <DSH_HOME>/skills | wc -l)"
+  echo "$c -> $(grep -rl "$c" --include=SKILL.md /root/.hermes/skills | wc -l)"
 done
 ```
 
@@ -105,7 +105,7 @@ done
 ```bash
 # 1) triggers.json 加产品别名（中文 + 英文 + 版本号线索）
 # 2) 重建（约 70s）
-cd <DSH_HOME>/arsenal && python3 arsenal_build.py
+cd /root/.hermes/arsenal && python3 arsenal_build.py
 # 3) 按"实战会怎么问"逐条实测，要求 TOP1
 python3 skill_find.py "Cisco ASA VPN 未授权 重载" --fast --top 1
 python3 skill_find.py "CVE-2026-34486" --fast --top 1

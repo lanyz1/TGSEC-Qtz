@@ -1,7 +1,7 @@
 ---
 name: registration-wall-contract-mining
 aliases: ["卡在注册墙怎么往下走", "验证码挡住怎么摸接口", "接口契约怎么扒出来", "注册流程走不通继续挖"]
-description: "Use when a registration or captcha wall blocks the flow."
+description: Use when a registration or captcha wall blocks the flow. 口语：接口契约怎么摸出来继续往下走
 version: 1.0.0
 platforms: [linux]
 ---

@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/offensive-jwt/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-jwt/SKILL.md on 2026-10-21 -->
 
 ---
 name: offensive-jwt
 description: "JWT attack methodology for penetration testers. Covers algorithm confusion (alg:none, RS256→HS256), weak HMAC secret brute force, kid parameter injection (SQLi, path traversal), jku/x5u/jwk header injection, JWKS cache poisoning, JWS/JWE confusion, timing attacks, and mobile JWT storage extraction. Use when testing JWT-based authentication, hunting auth bypass via token manipulation, or evaluating JWT implementation security in web or mobile apps."
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-jwt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-jwt/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-jwt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-jwt/…')`，不要相对 `references/legacy/` 解析。
 
 ## Overview
 

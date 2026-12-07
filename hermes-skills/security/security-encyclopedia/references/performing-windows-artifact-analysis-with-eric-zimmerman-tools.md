@@ -217,13 +217,13 @@ kape.exe --msource C:\Cases\Case001\Collected --mdest C:\Cases\Case001\Processed
 | MFTECmd | $MFT | Root of NTFS volume |
 | MFTECmd | $J (USN Journal) | $Extend\$UsnJrnl:$J |
 | PECmd | Prefetch files | C:\Windows\Prefetch\*.pf |
-| RECmd | NTUSER.DAT | C:\Users\<USER>\NTUSER.DAT |
+| RECmd | NTUSER.DAT | C:\Users\{user}\NTUSER.DAT |
 | RECmd | SYSTEM hive | C:\Windows\System32\config\SYSTEM |
 | RECmd | SAM hive | C:\Windows\System32\config\SAM |
 | RECmd | SOFTWARE hive | C:\Windows\System32\config\SOFTWARE |
 | EvtxECmd | Event logs | C:\Windows\System32\winevt\Logs\*.evtx |
-| LECmd | LNK files | C:\Users\<USER>\AppData\Roaming\Microsoft\Windows\Recent\ |
-| JLECmd | Jump lists | C:\Users\<USER>\AppData\Roaming\Microsoft\Windows\Recent\AutomaticDestinations\ |
+| LECmd | LNK files | C:\Users\{user}\AppData\Roaming\Microsoft\Windows\Recent\ |
+| JLECmd | Jump lists | C:\Users\{user}\AppData\Roaming\Microsoft\Windows\Recent\AutomaticDestinations\ |
 | SBECmd | Shellbags | NTUSER.DAT and UsrClass.dat registry hives |
 
 ## Common Investigation Scenarios

@@ -1,9 +1,9 @@
 ---
 name: cross-system-db-ownership-check
 aliases: ["两个站是不是同一个库", "这库到底归哪个系统", "改这边数据那边也变了", "共库怎么确认"]
-description: "Use when two systems might share one database."
+description: Use when two systems might share one database. 触发词：两个业务是不是同一个库、库归属判定、共库确认。
 version: 1.0.0
-tags: [data-ownership, token-cross-test, im-vs-platform, reconciliation, white-label]
+tags: [data-ownership, token-cross-test, im-vs-platform, reconciliation, white-label, might]
 ---
 
 # 「这两个系统是同一个库吗」三步实证

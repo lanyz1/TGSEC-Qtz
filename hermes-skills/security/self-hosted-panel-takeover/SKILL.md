@@ -210,7 +210,7 @@ POST <prefix>/api/v1/passport/auth/enroll
 ## 扩线（真正的收益在这里）
 - **同一产品 + 同一默认口令 + 同一漏洞在整支舰队复用**（本次 3 台全中，含监控/管理机）。
 - 舰队清单常白拿：监控面板暴露的 `/api/nodes` 一类接口无需鉴权，直接吐服务器名/系统/CPU。
-- **姊妹品牌站是免费扩线**：同平台多品牌共用后端时，逐站抓**两代 bundle**（老版 `<WORKDIR>/app.<hash>.js`、新版 `/static/js/app.<hash>.js`），
+- **姊妹品牌站是免费扩线**：同平台多品牌共用后端时，逐站抓**两代 bundle**（老版 `/home/js/app.<hash>.js`、新版 `/static/js/app.<hash>.js`），
   白拿新密钥（同时当签名候选与口令候选）、新 WSS/S3 集群、以及**开发服/开发邮件域**（`devserver.*`/`devmail.*`/`codeverify.*` —— 比生产软的面）。
   注意：新品牌的 `admin.*` 子域常不解析（NXDOMAIN），**别据此判定「新品牌没后台」**，它们仍共用老品牌的管理入口。
 - 拿到第二台先比对 `/proc/net/tcp` 是否互通（管理链路 = 横向路径）。

@@ -291,7 +291,7 @@ python scripts/tech_fingerprint.py --urls urls.txt --output tech_report.json
 
 **Precision rule:** always separate *confirmed* assets (resolved + responding) from *candidate* assets (CT-log only) in output, and tag the discovery source per asset so findings are reproducible.
 
-- **FOFA 补充扫描**：`asset_search.py fofa 'ip="x.x.x.x"'` 可发现 SYN 扫描不报告的服务——FOFA 记录真实 TLS 握手与 HTTP 响应，当服务器防火墙过滤 SYN 探针时仍能找到隐藏端口（本机 asset_search.py 路径 `/usr/local/bin/asset_search.py`）。执行方法：`python3 /usr/local/bin/asset_search.py fofa '<query>'`。关键词从 `ip=` 开始；需配置 `<DSH_HOME>/config.yaml` 的 `asset_search.fofa_key`。nmap 输出「filtered」的端口用 FOFA 复核常有惊喜。
+- **FOFA 补充扫描**：`asset_search.py fofa 'ip="x.x.x.x"'` 可发现 SYN 扫描不报告的服务——FOFA 记录真实 TLS 握手与 HTTP 响应，当服务器防火墙过滤 SYN 探针时仍能找到隐藏端口（本机 asset_search.py 路径 `/usr/local/bin/asset_search.py`）。执行方法：`python3 /usr/local/bin/asset_search.py fofa '<query>'`。关键词从 `ip=` 开始；需配置 `/root/.hermes/config.yaml` 的 `asset_search.fofa_key`。nmap 输出「filtered」的端口用 FOFA 复核常有惊喜。
 
 - **多部署 API 版本比对**：同一 IP 上不同端口可能运行同一系统的新旧版本。下载各端口的 api.js（或主前端 JS），diff 找出新增/移除的端点——新版本往往有未在旧版本前端暴露的接口（但同样受中间件保护，不开新的打入口，仅作为指纹发现辅助）。
 

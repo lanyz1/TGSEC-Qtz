@@ -7190,7 +7190,7 @@ Traditional Win32 App:              AppContainer App:
         ▼                                    ▼
 ┌────────────────────────┐         ┌────────────────────────┐
 │ File System            │         │ Virtualized FS         │
-│ - C:\Users\<USER>         │         │ - AppData\Local\       │
+│ - C:\Users\...         │         │ - AppData\Local\       │
 │ - Any location         │         │   Packages\<AppName>   │
 └────────────────────────┘         └────────────────────────┘
         │                                    │

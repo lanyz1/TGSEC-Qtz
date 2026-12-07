@@ -4,9 +4,9 @@ aliases: ["想把权限提到root", "Linux上怎么提权", "Windows提权该看
 description: "Privilege escalation encyclopedia — Linux SUID/capabilities/cron, Windows token/service/driver, UAC bypass, SeImpersonate. Trigger: privesc, privilege escalation, root…"
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/privilege-escalation/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/privilege-escalation/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/privilege-escalation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/privilege-escalation/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/privilege-escalation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/privilege-escalation/…')`，不要相对 `references/legacy/` 解析。
 
 # Privilege Escalation
 

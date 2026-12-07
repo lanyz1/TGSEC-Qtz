@@ -1,4 +1,5 @@
 ---
+layer: material
 name: excalidraw
 aliases: ["手绘风格架构图怎么画", "画个流程图交报告", "出个时序图给客户"]
 description: "Hand-drawn Excalidraw JSON diagrams (arch, flow, seq)."

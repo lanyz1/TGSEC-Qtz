@@ -19,7 +19,7 @@
 1. `rsync -e "sshpass -e ssh -o ..."` → `Permission denied, please try again`（rsync 退出码 12）。
    正确拼法：`sshpass -p "$PASS" rsync -az -e "ssh -o StrictHostKeyChecking=no -o PubkeyAuthentication=no"`。
 2. 把 `SSHOPT="-o StrictHostKeyChecking=no ..."` 直接展开成 rsync 参数 →
-   `rsync: [sender] link_stat "<DSH_HOME>/arsenal/StrictHostKeyChecking=no" failed`：
+   `rsync: [sender] link_stat "/root/.hermes/arsenal/StrictHostKeyChecking=no" failed`：
    rsync 把每个词当源文件。`-e` 里只放 ssh 命令本身。
 
 ## 部署脚本与守卫

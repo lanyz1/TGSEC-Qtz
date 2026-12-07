@@ -23,7 +23,7 @@ PHP/Java/.NET/Python 反序列化。共 **3** 条，最高 CVSS 7.5。
 ### CVE-2026-23869 — nextjs
 
 - CVSS: **7.5** ｜ 类型: `Deser` ｜ 落仓桶: `nextjs`
-- PoC 目录: `<REPO>/domains/0day-exploits/nextjs/CVE-2026-23869`
+- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/nextjs/CVE-2026-23869`
 - 机制: <p align="center"> <img src="https://img.shields.io/badge/CVE-2026--23869-red?style=for-the-badge&logo=hackthebox&logoColor=white" alt="CVE"> <img src="https://img.shields.io/badge/Severity-HIGH%207.5-orange?style=for-the-badge" alt="Severity"> <img src="https://img.shields.io/badge/React-≤19.2.4-blue?style=for-the-badge&logo=re
 
 ```
@@ -35,7 +35,7 @@ This means the **next `$Q0`** recomputes the exact same Map from scratch → cre
 ### CVE-2026-27172 — camel consul ConsulRegistry Deserialization Vulnerability Reproducer (
 
 - CVSS: **?** ｜ 类型: `Deser` ｜ 落仓桶: `apache-camel`
-- PoC 目录: `<REPO>/domains/0day-exploits/apache-camel/CVE-2026-27172`
+- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/apache-camel/CVE-2026-27172`
 - 机制: This project demonstrates a **Java deserialization vulnerability** in Apache Camel's `camel-consul` component (`ConsulRegistry`), tracked as **CVE-2026-27172**. It is the same class of issue as **CVE-2024-22369**, **CVE-2024-23114** and **CVE-2026-25747**, and was overlooked during the original remediation of those CVEs.
 
 ```
@@ -58,7 +58,7 @@ that executes when the registry lookup happens.
 ### CVE-2026-78006 — generic
 
 - CVSS: **?** ｜ 类型: `Deser` ｜ 落仓桶: `generic`
-- PoC 目录: `<REPO>/domains/0day-exploits/generic/CVE-2026-78006`
+- PoC 目录: `/root/TGSEC-Qtzuu/domains/0day-exploits/generic/CVE-2026-78006`
 - 机制: - Source repo: `CVE-2026-78006-POC` (ingested 2026-09-17) - Notes: CVE-2026-78006 PoC - Files copied: 2
 - 触发点: `/uploads/`
 

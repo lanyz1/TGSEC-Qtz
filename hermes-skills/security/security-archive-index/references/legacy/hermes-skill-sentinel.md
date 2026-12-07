@@ -9,9 +9,9 @@ description: >-
   长跑监控骨架见 长跑监控与哨兵作业链手法.md；打站仍走专卡。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/hermes-skill-sentinel/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hermes-skill-sentinel/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/hermes-skill-sentinel`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hermes-skill-sentinel/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/hermes-skill-sentinel`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hermes-skill-sentinel/…')`，不要相对 `references/legacy/` 解析。
 
 # Hermes 技能库自监控哨兵
 

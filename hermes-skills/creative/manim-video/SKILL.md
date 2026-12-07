@@ -1,4 +1,5 @@
 ---
+layer: material
 name: manim-video
 aliases: ["manim做个数学动画", "3b1b那种视频怎么搞", "算法可视化动画", "manim渲染不出来"]
 description: "Manim CE animations: 3Blue1Brown math/algo videos."

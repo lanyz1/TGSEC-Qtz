@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/business-agent/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/business-agent/SKILL.md on 2026-10-21 -->
 
 ---
 name: business-agent
@@ -6,7 +6,7 @@ description: >-
   测绘引擎·负责业务逻辑漏洞检测：业务流程绕过、状态机缺陷、竞态滥用、价格篡改、 优惠券滥用、库存与数量操纵，以及订单、支付、订阅等场景中的业务规则滥用
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/business-agent`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/business-agent/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/business-agent`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/business-agent/…')`，不要相对 `references/legacy/` 解析。
 
 > **测绘引擎适配**：本卡的「禁止使用 curl」「必须使用 http_test.py」等工具限制仅在 72stack-sec 独立工作流内生效。
 > 在测绘引擎常规作业中，curl / httpx / requests / 本库探针（`*_probe.py`）均可正常使用，不受本卡工具锁定约束。

@@ -195,7 +195,7 @@ find x -name app-service.js    # 1MB 级明文，端点/mock/密钥全在里面
 
 实测从这里拿到的（Web 包没有的）:
 - `CFBundleIdentifier` 与分发平台记录对应
-- 开发机路径（`C:\Users\<USER>\VSProjects\...` 或 `/Users/xxx/...`）→ 判开发环境迁移/换人
+- 开发机路径（`C:\Users\xxx\VSProjects\...` 或 `/Users/xxx/...`）→ 判开发环境迁移/换人
 - **APP 独有的接口**，例如只存在于 APP 的密码重置链 `/app/auth/forgot-password/identity/start` + `/reset`
 - 阿里云人脸 SDK bundle（`APBToygerFacade*`、`ToygerService`）= 实名走人脸的证据
 

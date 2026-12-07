@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/java-file-audit/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/java-file-audit/SKILL.md on 2026-10-21 -->
 
 ---
 name: java-file-audit
@@ -12,7 +12,7 @@ metadata:
   category: code-audit
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/java-file-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/java-file-audit/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/java-file-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/java-file-audit/…')`，不要相对 `references/legacy/` 解析。
 
 # Java 文件操作类漏洞源码审计
 本 skill 聚焦源码层面判断"文件操作漏洞是否成立"，核心是验证路径可控性、文件名可控性和内容可控性。构造上传绕过 payload、目录穿越利用链等运行时利用技术属于对应黑盒 exploit skill 范畴。

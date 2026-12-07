@@ -7,9 +7,9 @@ metadata:
     tags: [hermes, config, model, provider, aliases, gateway, custom]
 ---
 
-<!-- archived from <DSH_HOME>/skills/autonomous-ai-agents/hermes-model-provider-config/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/autonomous-ai-agents/hermes-model-provider-config/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/autonomous-ai-agents/hermes-model-provider-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/autonomous-ai-agents/hermes-model-provider-config/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/autonomous-ai-agents/hermes-model-provider-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/autonomous-ai-agents/hermes-model-provider-config/…')`，不要相对 `references/legacy/` 解析。
 
 # Hermes Custom Model Provider / Alias Config
 
@@ -70,7 +70,7 @@ introspect the parser directly (works from a normal shell):
 import sys, os
 sys.path.insert(0, "/usr/local/lib/hermes-agent")
 sys.path.insert(0, "/usr/local/lib/hermes-agent/venv/lib/python3.11/site-packages")
-os.environ.setdefault("HERMES_HOME", "<DSH_HOME>")
+os.environ.setdefault("HERMES_HOME", "/root/.hermes")
 from hermes_cli.model_switch import resolve_alias, _ensure_direct_aliases, DIRECT_ALIASES
 _ensure_direct_aliases()
 for n in ["glm-5.3", "zuz8-sol"]:

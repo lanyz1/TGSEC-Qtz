@@ -5,6 +5,7 @@ description: 针对 Microsoft SCCM/MECM (Configuration Manager) 的攻击方法�
 metadata:
   tags: "sccm,mecm,configmgr,configuration manager,NAA,network access account,client push,PXE,task sequence,site takeover,hierarchy,SharpSCCM,sccmhunter,AdminService,SCCMSecrets,distribution point"
   category: "lateral"
+tags: [microsoft]
 ---
 
 # SCCM/MECM 攻击

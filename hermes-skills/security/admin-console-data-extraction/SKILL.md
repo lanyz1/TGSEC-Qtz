@@ -1,7 +1,7 @@
 ---
 name: admin-console-data-extraction
 aliases: ["列表接口导成整表CSV", "分页翻到底导全表", "接口数据落盘成CSV"]
-description: "Use when admin console access must become full table CSV."
+description: 后台控制台「一个列表接口变成整表 CSV」的落库工序。触发词：列表导出成 CSV、全表落盘、分页翻到 0 新增。若页面自带导出按钮或要做的是全表收割，走 admin-console-export。
 version: 1.0.0
 tags: [admin-console, spa-chunk, export-pipeline, operation-log, laravel-paginator, pii, csv-join]
 ---

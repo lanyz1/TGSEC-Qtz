@@ -1,7 +1,7 @@
 ---
 name: etherpad-static-traversal-to-admin-rce
 aliases: ["9001的etherpad能穿越", "协作白板读文件进后台", "静态目录能跳出去读密钥"]
-description: "Use when Etherpad (port 9001) is exposed: /static pre-auth traversal reads secrets to admin RCE."
+description: 'Use when Etherpad (port 9001) is exposed: /static pre-auth traversal reads secrets to admin RCE.'
 tags: [etherpad, path-traversal, preauth, file-read, rce, nodejs, cve-2026-114516]
 ---
 

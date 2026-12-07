@@ -2,6 +2,7 @@
 name: deployed-webapp-nday-hunting
 aliases: ["面板站怎么找nday", "自建系统已知漏洞怎么打", "这套后台是哪个版本", "对上了版本找对应exp", "自托管应用怎么下手"]
 description: Use when attacking a self-hosted web app or panel.
+tags: [attacking]
 ---
 
 # Deployed web app: client recon -> version pin -> upstream diff

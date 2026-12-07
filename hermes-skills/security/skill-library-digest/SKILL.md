@@ -6,6 +6,7 @@ description: >-
 owned: true
 tier: ops
 pack: survey-skill
+tags: [inst, learn, asks]
 ---
 
 # skill-library-digest（测绘引擎）

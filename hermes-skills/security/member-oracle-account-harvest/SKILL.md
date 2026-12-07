@@ -2,6 +2,7 @@
 name: member-oracle-account-harvest
 aliases: ["接口能判断手机号存不存在", "注册那里返回存不存在", "拿存在性探测批量筛号", "试手机号看有没有注册"]
 description: Use when a member app leaks an existence oracle.
+tags: [existence]
 ---
 
 # Member oracle → account harvest

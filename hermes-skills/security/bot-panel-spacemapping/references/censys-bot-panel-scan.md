@@ -6,7 +6,7 @@ search.censys.io 已迁移到 platform.censys.io。Legacy 查询语法(services.
 
 ## 登录态恢复(chrome_censys profile)
 
-本机 `C:\Users\<USER>\chrome_censys` 是之前登录过 Censys 的 Chrome profile,存有有效 cookies:
+本机 `C:\Users\Administrator\chrome_censys` 是之前登录过 Censys 的 Chrome profile,存有有效 cookies:
 - `auth_v1`(.censys.io)
 - `search.censys.io.session.id`
 - `csrf_v2` / `csrf_token`
@@ -16,7 +16,7 @@ search.censys.io 已迁移到 platform.censys.io。Legacy 查询语法(services.
 用法:CDP 加载该 profile 即自动登录,无需账号密码:
 ```bash
 "/c/Program Files/Google/Chrome/Application/chrome.exe" --remote-debugging-port=9227 \
-  --user-data-dir="C:\Users\<USER>\chrome_censys" --no-first-run about:blank
+  --user-data-dir="C:\Users\Administrator\chrome_censys" --no-first-run about:blank
 ```
 
 注意:

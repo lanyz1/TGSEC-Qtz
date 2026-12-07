@@ -2,6 +2,7 @@
 name: lure-listener-ops
 aliases: ["起个监听等回连", "反弹shell收不到", "钓鱼页面挂哪儿", "诱饵页放上去没人点"]
 description: Use when running decoy pages or callback listeners.
+tags: [decoy]
 ---
 
 # 诱饵页 / 回连监听 运维清单

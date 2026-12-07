@@ -226,7 +226,7 @@ Type     | Value                    | Confidence | Context
 ---------|--------------------------|------------|--------
 SHA-256  | a1b2c3d4e5f6...         | 100        | Qakbot dropper
 SHA-256  | b2c3d4e5f6a7...         | 100        | Cobalt Strike beacon
-FilePath | C:\Users\<USER>\AppData\Local\Temp\update.exe | 85 | Dropper location
+FilePath | C:\Users\*\AppData\Local\Temp\update.exe | 85 | Dropper location
 RegKey   | HKCU\...\Run\svcupdate  | 90         | Persistence
 Mutex    | Global\MTX_0x1234ABCD   | 95         | Qakbot instance lock
 Task     | WindowsUpdate           | 90         | Scheduled task persistence

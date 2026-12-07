@@ -4,16 +4,16 @@ aliases: ["远程执行脚本引号老出错", "脚本跑一半超时", "跳板�
 description: "跳板机远程执行脚本的引号/超时/落盘纪律。"
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/remote-exec-script-harness/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/remote-exec-script-harness/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/remote-exec-script-harness/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/remote-exec-script-harness/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/remote-exec-script-harness/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/remote-exec-script-harness/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/remote-exec-script-harness`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/remote-exec-script-harness/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/remote-exec-script-harness`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/remote-exec-script-harness/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/remote-exec-script-harness`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/remote-exec-script-harness/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/remote-exec-script-harness`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/remote-exec-script-harness/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/remote-exec-script-harness`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/remote-exec-script-harness/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/remote-exec-script-harness`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/remote-exec-script-harness/…')`，不要相对 `references/legacy/` 解析。
 
 # 远程执行脚本骨架(Remote Exec Script Harness)
 

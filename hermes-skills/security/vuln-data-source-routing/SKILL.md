@@ -110,7 +110,7 @@ SKILL.md 里只要一行指针指向 references，不要把批量清单塞进正
 ## 五、落盘后的验收
 
 ```bash
-python3 <DSH_HOME>/arsenal/skill_find.py "<口语查询>"   # 命中首位才算挂上
+python3 /root/.hermes/arsenal/skill_find.py "<口语查询>"   # 命中首位才算挂上
 ```
 
 检索不中时**只补 `triggers.json`**，不硬改 description。
@@ -127,7 +127,7 @@ python3 <DSH_HOME>/arsenal/skill_find.py "<口语查询>"   # 命中首位才算
 >     d[k] = (old + " " + add).strip()
 > ```
 
-补完必须重建索引（`python3 <DSH_HOME>/arsenal/arsenal_build.py`），然后跑口语查询验证 TOP1。
+补完必须重建索引（`python3 /root/.hermes/arsenal/arsenal_build.py`），然后跑口语查询验证 TOP1。
 
 ## 六、回报格式
 

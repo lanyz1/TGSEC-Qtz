@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/xslt-injection-tgsec/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/xslt-injection-tgsec/SKILL.md on 2026-10-21 -->
 
 ---
 name: xslt-injection-tgsec
 description: XSLT 注入测试方法论。当目标存在用户可控的 XSLT/样式表输入、XML 转换端点、报表生成器、XML→HTML 转换器时使用。覆盖处理器指纹识别(Xalan/Saxon/libxslt/MSXML)、XXE via XSLT(DTD外部实体)、document() SSRF/文件读取、EXSLT 文件写入、PHP php:function…
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/xslt-injection-tgsec`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/xslt-injection-tgsec/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/xslt-injection-tgsec`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xslt-injection-tgsec/…')`，不要相对 `references/legacy/` 解析。
 
 # XSLT 注入测试方法论
 

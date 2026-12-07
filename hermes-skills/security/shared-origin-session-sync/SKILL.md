@@ -1,7 +1,7 @@
 ---
 name: shared-origin-session-sync
 aliases: ["兄弟站cookie能不能共用", "同源两个站会话同步", "父域cookie能带过去吗", "一个站登录另一个也能进"]
-description: Use when session-sync/fallbackProof shares sibling cookies.
+description: Use when session-sync/fallbackProof shares sibling cookies. 口语：同源兄弟站之间 cookie 能不能共用
 version: 1.0.0
 ---
 

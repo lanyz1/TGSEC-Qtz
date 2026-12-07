@@ -1,7 +1,7 @@
 ---
 name: exposed-ai-panel-hunting
 aliases: ["Jupyter没密码能进吗", "Gradio面板暴露在外", "GPU训练面板能直接开"]
-description: "Hunt exposed Jupyter/ComfyUI/Gradio/GPU panels."
+description: Hunt exposed Jupyter/ComfyUI/Gradio/GPU panels. 口语：ComfyUI 这类训练面板
 version: 1.0.0
 ---
 

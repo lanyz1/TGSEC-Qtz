@@ -1,4 +1,5 @@
 ---
+layer: material
 name: cursor-ide-ops
 aliases: ["编辑器里怎么配agent", "规则文件放哪", "agent模式老报错"]
 description: Configure and troubleshoot Cursor IDE for agentic work.

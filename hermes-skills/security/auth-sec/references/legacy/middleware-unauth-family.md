@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/middleware-unauth-family/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/middleware-unauth-family/SKILL.md on 2026-10-21 -->
 
 ---
 name: middleware-unauth-family
@@ -12,7 +12,7 @@ metadata:
     related_skills: [java-framework-deserialization-family, heapdump-credential-hunter, surveyengine-knowledge-pack]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/middleware-unauth-family`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/middleware-unauth-family/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/middleware-unauth-family`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/middleware-unauth-family/…')`，不要相对 `references/legacy/` 解析。
 
 # 中间件未授权渗透家族 (Middleware Unauth Family)
 

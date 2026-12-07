@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/unauthorized-access-common-services/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/unauthorized-access-common-services/SKILL.md on 2026-10-21 -->
 
 ---
 name: unauthorized-access-common-services
@@ -6,7 +6,7 @@ description: >-
   Unauthorized access playbook for common exposed services. Use when Redis, Rsync, PHP-FPM, AJP/Ghostcat, Hadoop YARN, H2 Console, or similar management interfaces are exposed without authentication.
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/unauthorized-access-common-services`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/unauthorized-access-common-services/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/unauthorized-access-common-services`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/unauthorized-access-common-services/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Unauthorized Access to Common Services — Expert Attack Playbook
 

@@ -35,7 +35,7 @@
 - webmssdk: `https://lf16-tiktok-web.tiktokcdn-us.com/obj/tiktok-web-tx/webmssdk/2.0.0.514/webmssdk.js`
 
 ## 用户侧抓 CK 工具(交付物)
-- `C:\Users\<USER>\Desktop\ttck\` — 抓tk登录ck.bat(GBK+CRLF) + 抓tk_ck.py
+- `C:\Users\Administrator\Desktop\ttck\` — 抓tk登录ck.bat(GBK+CRLF) + 抓tk_ck.py
 - 依赖: 仅 websocket-client(pip), 无需 playwright(浏览器用用户自己的 Chrome)
 - 流程: bat 检测 9222 → 无则(提示关 Chrome 后)以调试模式启动 → 用户登录 → python 抓取 → 剪贴板+ck.txt
 - wukong 同思路参考: `D:\渗透\wukong\cdp_get_all_cookies.py`(asyncio+websockets, 9225 端口)

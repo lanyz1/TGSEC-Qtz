@@ -1,7 +1,7 @@
 ---
 name: notify-bot-sms-ssrf
 aliases: ["TG机器人按链接查短信", "机器人功能打内网", "填个地址就能回显"]
-description: "Use when a TG bot offers SMS lookup by URL. SSRF."
+description: Use when a TG bot offers SMS lookup by URL. SSRF. 口语：TG 机器人有个按链接查短信的功能
 ---
 
 # 通知机器人「验证码查询」SSRF

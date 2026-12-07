@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/springboot-druid-jwt-aws-killchain/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/springboot-druid-jwt-aws-killchain/SKILL.md on 2026-10-21 -->
 
 ---
 name: springboot-druid-jwt-aws-killchain
@@ -30,7 +30,7 @@ metadata:
   source: 实战案例 HealthWealth 印度资金盘 2026-09
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/springboot-druid-jwt-aws-killchain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/springboot-druid-jwt-aws-killchain/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/springboot-druid-jwt-aws-killchain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/springboot-druid-jwt-aws-killchain/…')`，不要相对 `references/legacy/` 解析。
 
 # Spring Boot + Druid + JWT + AWS 多云杀伤链
 

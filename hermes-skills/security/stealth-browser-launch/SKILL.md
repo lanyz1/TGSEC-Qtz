@@ -187,7 +187,7 @@ cp /path/to/windows/fonts/SegoeUI*.ttf ~/.local/share/fonts/windows/
 fc-cache -f
 
 # Then launch with:
-browser = launch(args=["--fingerprint-fonts-dir=<WORKDIR>/.local/share/fonts/windows"])
+browser = launch(args=["--fingerprint-fonts-dir=/home/user/.local/share/fonts/windows"])
 ```
 
 ## Fingerprint Flag Reference

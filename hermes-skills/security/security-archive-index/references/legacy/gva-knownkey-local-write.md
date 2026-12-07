@@ -9,9 +9,9 @@ description: >-
   开放注册植入仍走 ginvue-admin-stealth-takeover；领奖走 ginvue-admin-reward。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/gva-knownkey-local-write/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/gva-knownkey-local-write/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/gva-knownkey-local-write`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/gva-knownkey-local-write/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/gva-knownkey-local-write`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/gva-knownkey-local-write/…')`，不要相对 `references/legacy/` 解析。
 
 # GVA 已知签名钥伪造 + 本地上传写文件
 

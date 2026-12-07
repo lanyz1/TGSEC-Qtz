@@ -1,7 +1,7 @@
 ---
 name: grafana-contactpoint-schema-downgrade-bypass
 aliases: ["grafana告警联系点改配置", "只有编辑权限怎么提权", "联系点降版本绕过限制"]
-description: "Use when a Grafana Editor can edit contact points: schema downgrade bypasses protected fields."
+description: 'Use when a Grafana Editor can edit contact points: schema downgrade bypasses protected fields.'
 tags: [grafana, authorization-bypass, alerting, contact-point, webhook, secret-exfil, cve-2026-100105]
 ---
 

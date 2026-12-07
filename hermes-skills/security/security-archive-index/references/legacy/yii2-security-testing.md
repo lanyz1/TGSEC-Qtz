@@ -3,9 +3,9 @@ name: yii2-security-testing
 description: Use when 目标为 Yii2/PHP 应用，测试 Debug/Gii 模块未授权与内部 token 提取。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/yii2-security-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/yii2-security-testing/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/yii2-security-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/yii2-security-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/yii2-security-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/yii2-security-testing/…')`，不要相对 `references/legacy/` 解析。
 
 # Yii2 Security Testing — Yii2 框架渗透测试
 

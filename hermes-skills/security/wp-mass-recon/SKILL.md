@@ -1,7 +1,7 @@
 ---
 name: wp-mass-recon
 aliases: ["一次批量摸多个站用户", "几百个站一起枚举用户", "批量跑wp指纹和用户", "多域名一起扫wp"]
-description: "Batch WP recon: users, CORS, XMLRPC, leaks across domains."
+description: "Batch WP recon: users, CORS, XMLRPC, leaks across domains. 口语：一次批量摸多个站点的用户枚举"
 version: 1.1.0
 revision_date: 2026-07-25
 license: MIT

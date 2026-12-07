@@ -1,7 +1,7 @@
 ---
 name: cn-scam-member-base-harvest
 aliases: ["接口只返回本人数据", "怎么拉全量用户", "只能查自己怎么扩全量", "会员接口越权拿全量"]
-description: "Use when a member API is self-scoped: harvest PII."
+description: "Use when a member API is self-scoped: harvest PII. 口语：怎么把它扩到全量用户信息"
 version: 0.1.0
 tags: [cn-scam, member-api, default-credential, pii-harvest, live-stream, zmengzhu, ruoyi, kyc-leak, java-satoken]
 ---

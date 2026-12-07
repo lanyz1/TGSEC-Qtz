@@ -5,6 +5,7 @@ description: >-
   弱 PRNG / LCG 反推：glibc、MSVC、Java LCG。钱包助记词/卡密连续输出。
   触发：弱随机、LCG、prng、weak-rng、助记词连续。
   BIP39 正规派生仍走 wallet-core-reverse。禁止对无关链上地址碰撞。
+tags: [lcg]
 ---
 
 # 弱随机 / LCG（测绘引擎）

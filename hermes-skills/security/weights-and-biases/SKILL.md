@@ -1,4 +1,5 @@
 ---
+layer: material
 name: weights-and-biases
 aliases: ["实验记录往哪传", "跑sweep参数怎么配", "模型版本怎么登记", "训练曲线在哪看"]
 description: "W&B: log ML experiments, sweeps, model registry, dashboards."

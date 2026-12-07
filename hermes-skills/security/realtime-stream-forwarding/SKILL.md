@@ -1,7 +1,7 @@
 ---
 name: realtime-stream-forwarding
 aliases: ["把日志实时推到TG", "目标机器日志转发到bot", "实时流怎么导出来推送", "日志接机器人上能配吗"]
-description: Use when 要把目标系统实时流导出并推送到 TG bot。
+description: Use when 要把目标系统实时流导出并推送到 TG bot。 口语：怎么把目标机器上的日志实时推到 TG 机器人里
 ---
 
 # 实时流导出转发（Realtime Stream Forwarding）

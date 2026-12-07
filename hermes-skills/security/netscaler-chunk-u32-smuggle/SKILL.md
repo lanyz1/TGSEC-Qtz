@@ -1,7 +1,7 @@
 ---
 name: netscaler-chunk-u32-smuggle
 aliases: ["citrix前面那层能走私吗", "chunk长度溢出打走私", "分块大小回绕能绕过吗", "前置代理能拆开请求吗"]
-description: "Use when Citrix NetScaler fronts HTTP: chunk-size u32 wrap causes request smuggling."
+description: 'Use when Citrix NetScaler fronts HTTP: chunk-size u32 wrap causes request smuggling.'
 tags: [netscaler, citrix, http-smuggling, chunked, preauth, nsppe, cve-2026-88773]
 ---
 

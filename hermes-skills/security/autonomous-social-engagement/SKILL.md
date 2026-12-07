@@ -1,12 +1,5 @@
 ---
 name: autonomous-social-engagement
-description: >-
-  技术面穷尽后的社工/代理推进完整卡。TG 客服/招商社工话术模板、
-  代理注册推进流程、客服钓鱼链构造、信息收集到初始访问的完整链。
-  Telegram 社工自动盯回复、固定人设、AI 自动回复、状态文件断点续跑。
-  触发：继续推进这两条线、自动盯回复、别等我下命令、代理招商社工、
-  客服建立信任、autonomous-social-engagement、tg-social-engage。
-  无入场券不许空转社工；号库入库/清库仍走 tg-account-library。
 aliases: ["TG客服话术怎么聊", "代理招商怎么推进", "自动盯回复别等我命令", "客服钓鱼链怎么搭", "号库入库走哪个卡"]
 category: social-engineering
 priority: P2
@@ -28,6 +21,13 @@ metadata:
   version: "2.0"
   updated: "2026-09-04"
   author: SurveyEngine
+description: >-
+  技术面穷尽后的社工/代理推进完整卡。TG 客服/招商社工话术模板、
+  代理注册推进流程、客服钓鱼链构造、信息收集到初始访问的完整链。
+  Telegram 社工自动盯回复、固定人设、AI 自动回复、状态文件断点续跑。
+  触发：继续推进这两条线、自动盯回复、别等我下命令、代理招商社工、
+  客服建立信任、autonomous-social-engagement、tg-social-engage。
+  无入场券不许空转社工；号库入库/清库仍走 tg-account-library。
 globs:
   - "*.session"
   - "*.json"

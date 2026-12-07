@@ -119,7 +119,7 @@
 
 ## 八、交付物清单
 
-`C:\Users\<USER>\Desktop\_tel_analyze\`
+`C:\Users\Administrator\Desktop\_tel_analyze\`
 
 | 文件 | 内容 |
 |---|---|

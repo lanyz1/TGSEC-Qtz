@@ -6,7 +6,7 @@ version: 1.1.0
 revision_date: 2026-07-25
 license: MIT
 category: redteam
-tags: [okta, sso, attack, redteam]
+tags: [okta, sso, attack, redteam, tenant]
 ---
 
 ## When to use this skill

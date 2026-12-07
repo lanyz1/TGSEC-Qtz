@@ -3,6 +3,7 @@ name: binary-recovery-json-transcoding
 aliases: ["导出文件全是json转义", "二进制文件被转义弄乱怎么还原", "转义损坏时恢复数据要注意什么"]
 description: >-
   测绘引擎·二进制/SQLite 被 JSON 转义损坏时恢复数据。触发词：malformed/转义还原。
+tags: [义损, 时恢]
 ---
 
 # binary-recovery-json-transcoding（测绘引擎）

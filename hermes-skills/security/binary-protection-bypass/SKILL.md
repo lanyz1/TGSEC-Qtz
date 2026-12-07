@@ -1,10 +1,7 @@
 ---
 name: binary-protection-bypass
 aliases: ["开了canary还能溢出吗", "PIE开着怎么找基址", "checksec一看全红", "NX开了怎么写shellcode", "RELRO全开还能改got吗"]
-description: >-
-  测绘引擎·Binary protection bypass playbook. Use when identifying and bypassing ASLR, PIE, NX
-  /DEP, stack canary, RELRO, FORTIFY_SOURCE, CET, and MTE protections in ELF binaries to e
-  nable exploitation.
+description: 测绘引擎·Binary protection bypass playbook. Use when identifying and bypassing ASLR, PIE, NX /DEP, stack canary, RELRO, FORTIFY_SOURCE, CET, and MTE protections in ELF binaries to e nable exploitation. 口语：栈保护和只读重定位
 ---
 
 # binary-protection-bypass（测绘引擎）

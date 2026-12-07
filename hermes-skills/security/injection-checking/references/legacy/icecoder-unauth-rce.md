@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/icecoder-unauth-rce/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/icecoder-unauth-rce/SKILL.md on 2026-10-21 -->
 
 ---
 name: icecoder-unauth-rce
@@ -8,7 +8,7 @@ description: >-
  在线 IDE 终端未授权时使用。默认 GET；--deep 才 POST command=id。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/icecoder-unauth-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/icecoder-unauth-rce/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/icecoder-unauth-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/icecoder-unauth-rce/…')`，不要相对 `references/legacy/` 解析。
 
 # ICEcoder 未授权 RCE
 

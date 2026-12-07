@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/offensive-sqli/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-sqli/SKILL.md on 2026-10-21 -->
 
 ---
 name: offensive-sqli
 description: "SQL injection testing skill for offensive security assessments and bug bounty hunting. Covers error-based, UNION-based, boolean/time-based blind, out-of-band, second-order, NoSQL, GraphQL, WebSocket, and JSON-operator SQLi. Includes WAF bypass techniques, database-specific exploitation (MySQL, MSSQL, PostgreSQL, Oracle), cloud-native attack paths, ORM CVE tracking, and SQLmap automation. Use when performing web application SQL injection testing, database enumeration, privilege escalation via SQLi, or assessing injection vectors in APIs and modern stacks."
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-sqli/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-sqli/…')`，不要相对 `references/legacy/` 解析。
 
 # SQL Injection — Offensive Testing Methodology
 

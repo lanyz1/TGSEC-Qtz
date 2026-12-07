@@ -1,4 +1,5 @@
 ---
+layer: material
 name: opencode
 aliases: ["让命令行帮我写代码", "叫它帮我改代码提pr", "代码review能不能交给它", "自动改完帮我提一下"]
 description: "Delegate coding to OpenCode CLI (features, PR review)."

@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/arbitrary-write-to-rce/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/arbitrary-write-to-rce/SKILL.md on 2026-10-21 -->
 
 ---
 name: arbitrary-write-to-rce
@@ -9,7 +9,7 @@ description: >-
   , .fini_array, or C++ vtables.
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/arbitrary-write-to-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/arbitrary-write-to-rce/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/arbitrary-write-to-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/arbitrary-write-to-rce/…')`，不要相对 `references/legacy/` 解析。
 
 # arbitrary-write-to-rce（测绘引擎）
 

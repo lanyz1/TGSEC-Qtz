@@ -168,7 +168,7 @@ sort strings.txt | uniq -c | sort -rn | head -50
 | Category | Keep | Reason |
 |----------|------|--------|
 | Mutex names | `Global\\MyMutex123` | Unique to family |
-| PDB paths | `C:\Users\<USER>\project\x.pdb` | Reveals dev environment |
+| PDB paths | `C:\Users\dev\project\x.pdb` | Reveals dev environment |
 | C2 paths | `/api/beacon.php` | Specific to campaign |
 | Stack strings | Built char-by-char | Unique patterns |
 | Error messages | Custom error text | Not library errors |

@@ -4,9 +4,9 @@ aliases: ["容器里怎么抓pg密码", "旁路抓redis认证", "截到scram认�
 description: 容器内被动MITM截获DB流量(PG/Redis)与SCRAM认证。Use when已控容器内需拿DB数据。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/db-traffic-mitm-capture/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/db-traffic-mitm-capture/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/db-traffic-mitm-capture`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/db-traffic-mitm-capture/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/db-traffic-mitm-capture`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/db-traffic-mitm-capture/…')`，不要相对 `references/legacy/` 解析。
 
 # 数据库流量 MITM 嗅探捕获（从已控容器被动截获）
 

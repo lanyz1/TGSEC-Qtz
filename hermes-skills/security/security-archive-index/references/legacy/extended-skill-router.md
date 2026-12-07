@@ -10,9 +10,9 @@ description: >-
  假支付/Actuator/GVA/ACG/Sticker云控仍优先对应专用 Skill。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/extended-skill-router/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/extended-skill-router/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/extended-skill-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/extended-skill-router/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/extended-skill-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/extended-skill-router/…')`，不要相对 `references/legacy/` 解析。
 
 # 扩展技能包路由（测绘引擎）
 

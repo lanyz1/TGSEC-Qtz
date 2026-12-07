@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/http-method-webdav/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/http-method-webdav/SKILL.md on 2026-10-21 -->
 
 ---
 name: http-method-webdav
@@ -8,7 +8,7 @@ description: >-
   落马走 file-upload-testing。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/http-method-webdav`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/http-method-webdav/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/http-method-webdav`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/http-method-webdav/…')`，不要相对 `references/legacy/` 解析。
 
 # HTTP 方法 / WebDAV
 

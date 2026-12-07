@@ -7,9 +7,9 @@ description: >-
   只对照本库专卡，不灌外来技能包。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/se-skill-alias/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/se-skill-alias/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/se-skill-alias`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/se-skill-alias/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/se-skill-alias`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/se-skill-alias/…')`，不要相对 `references/legacy/` 解析。
 
 # 技能别名路由（测绘引擎）
 

@@ -8,9 +8,9 @@ tier: general
 pack: survey-skill
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/hermes-config-tuning/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hermes-config-tuning/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/hermes-config-tuning`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hermes-config-tuning/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/hermes-config-tuning`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hermes-config-tuning/…')`，不要相对 `references/legacy/` 解析。
 
 # hermes-config-tuning（测绘引擎）
 
@@ -72,8 +72,8 @@ pack: survey-skill
 
 **修复**：完全退出 Hermes 桌面端/CLI 后从独立终端执行：
 ```bash
-cd /d "C:\Users\<USER>\AppData\Local\hermes\hermes-agent"
-"C:\Users\<USER>\AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe" -m pip install -e ".[all]"
+cd /d "C:\Users\Administrator\AppData\Local\hermes\hermes-agent"
+"C:\Users\Administrator\AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe" -m pip install -e ".[all]"
 ```
 然后重启 Hermes。（安装期 stash 恢复提示选 `n`，见 hermes-windows-cn-install 症状 4。）
 

@@ -1,4 +1,5 @@
 ---
+layer: material
 name: gif-search
 aliases: ["找几个GIF表情包", "Tenor上搜动图", "curl下GIF", "要GIF素材"]
 description: "Search/download GIFs from Tenor via curl + jq."

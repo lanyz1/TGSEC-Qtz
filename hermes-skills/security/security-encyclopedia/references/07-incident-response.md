@@ -173,7 +173,7 @@ tasklist /svc > processes.txt                     # Running processes
 netstat -ano > connections.txt                    # Network connections
 wmic process get caption,processid,parentprocessid,commandline > process_full.txt
 reg export HKLM reg_hklm.reg                     # Registry
-dir /s /a "C:\Users\<USER>\AppData\Roaming\*" > appdata.txt
+dir /s /a "C:\Users\*\AppData\Roaming\*" > appdata.txt
 
 # Linux — Live acquisition
 sudo avml /tmp/memory.lime                        # Memory dump (avml)

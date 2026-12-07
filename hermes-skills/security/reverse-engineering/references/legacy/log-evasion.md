@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/log-evasion/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/log-evasion/SKILL.md on 2026-10-21 -->
 
 ---
 name: log-evasion
@@ -9,7 +9,7 @@ metadata:
   mitre_attack: "T1070.001,T1070.002,T1562.002,T1562.001,T1562.006"
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/log-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/log-evasion/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/log-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/log-evasion/…')`，不要相对 `references/legacy/` 解析。
 
 # 日志分析与日志逃逸
 

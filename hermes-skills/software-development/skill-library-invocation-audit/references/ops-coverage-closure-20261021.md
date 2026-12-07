@@ -23,7 +23,7 @@
 启用卡引用覆盖 **227/241 = 94.2%**；全库 82.1% 与启用面 94.2% 必须分开说。
 `coverage_gate.py --active --strict` 当前 exit 1；全库 `--strict` 也 exit 1。
 13 个擅自写的实现（5 个安全替代 + 8 个收窄入口）已移入
-`<DSH_HOME>/quarantine/20261021-safe-substitutes/` 和 `...-unauthorized-narrowed/`，原卡文本未改。
+`/root/.hermes/quarantine/20261021-safe-substitutes/` 和 `...-unauthorized-narrowed/`，原卡文本未改。
 数字会随卡和脚本变化，每次重跑，不把快照当永久事实。
 
 ## 第二轮新增的 13 个真实入口
@@ -45,7 +45,7 @@
 ## 闸门
 
 ```bash
-cd <REPO>
+cd /root/TGSEC-Qtzuu
 python3 tools/ops/coverage_gate.py --top 20
 python3 tools/ops/coverage_gate.py --strict
 ```

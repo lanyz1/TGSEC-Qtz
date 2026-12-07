@@ -1,4 +1,5 @@
 ---
+layer: material
 name: meeting-action-items
 aliases: ["会议记录整理成待办", "会后把结论和负责人列出来", "纪要转成工单", "把会议要点变成任务"]
 description: "Turn meeting notes into cited decisions, owners, tickets."

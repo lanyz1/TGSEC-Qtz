@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/java-deserialization-jndi/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/java-deserialization-jndi/SKILL.md on 2026-10-21 -->
 
 ---
 name: java-deserialization-jndi
@@ -7,7 +7,7 @@ version: 1.0.0
 tags: [java, deserialization, jndi, gadget, commons-collections, snakeyaml, fastjson, templatesimpl, ruoyi]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/java-deserialization-jndi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/java-deserialization-jndi/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/java-deserialization-jndi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/java-deserialization-jndi/…')`，不要相对 `references/legacy/` 解析。
 
 # Java 反序列化 / JNDI 注入 RCE
 

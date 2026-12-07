@@ -5,6 +5,7 @@ description: >-
  测绘引擎·Skill: APK/IPA 逆向情报提取（博彩站专项）。
  用户要客户端渗透/组件导出/WebView/allowBackup/手势密码时，
  先本卡抽密钥，再走 docs/playbooks/Android客户端渗透检查清单.md。
+tags: [站专]
 ---
 
 # Skill: APK/IPA 逆向情报提取（博彩站专项）

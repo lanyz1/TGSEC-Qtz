@@ -15,7 +15,7 @@ openssl x509 -in cacert.der -out cacert.pem
 # 将证书放入模拟器 /system/etc/security/cacerts/ 并 chmod 644
 
 # 获取小程序包（本地缓存）
-# Windows: C:\Users\<USER>\AppData\Roaming\Tencent\xwechat\radium\Applet\packages
+# Windows: C:\Users\<user>\AppData\Roaming\Tencent\xwechat\radium\Applet\packages
 # Mac: ~/Library/Containers/com.tencent.xinWeChat/Data/.wxapplet/packages/
 
 # 反编译（主包+分包）

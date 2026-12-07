@@ -1,6 +1,5 @@
 ---
 name: auth-oracle-mask-brute
-aliases: ["手机号中间打码怎么还原", "把全站手机号捞出来", "打码手机号怎么爆破"]
 description: "Use when 要还原打码手机号或拿全站用户手机号/PII：存在性神谕爆中段→默认口令批量访问确认。"
 version: 0.1.0
 tags: [mask, oracle, login, ato, pii, enumeration, lockout, fastadmin]

@@ -63,7 +63,7 @@ HTML 内联 adminInfo：
 ## 3. 运营者账号：密码 `123456789` 命中 35%
 
 ```
-POST https://u.zmengzhu.com<WORKDIR>/login
+POST https://u.zmengzhu.com/home/user/login
      phone=<完整手机号>&password=123456789&jump=&from=1
 ```
 
@@ -93,8 +93,8 @@ POST https://u.zmengzhu.com<WORKDIR>/login
 每个撞开的运营者：
 
 ```
-GET <WORKDIR>/myList?page=1&limit=100                      → 他名下所有频道
-GET <WORKDIR>/webinarDataList?channel_id=<cid>&page=1&limit=100 → 每个频道的 webinar id
+GET /home/channel/myList?page=1&limit=100                      → 他名下所有频道
+GET /home/channel/webinarDataList?channel_id=<cid>&page=1&limit=100 → 每个频道的 webinar id
 GET /home/dataReport/userManageList?channel_id=<cid>&webinar_id=<wid>&page=N&limit=100
 ```
 
@@ -119,11 +119,11 @@ first_access_date / latest_leave_date / remarks / created_at / updated_at / nick
 
 | 接口 | 参数 | 说明 |
 |---|---|---|
-| `GET <WORKDIR>/exportViewUserList` | `channel_id` + **`ticket_id`**（不是 webinar_id） | 26 字段 CSV（门店/团长/首次邀约人/观看IP/时长） |
+| `GET /home/channel/exportViewUserList` | `channel_id` + **`ticket_id`**（不是 webinar_id） | 26 字段 CSV（门店/团长/首次邀约人/观看IP/时长） |
 | `GET /home/dataReport/userExport` | **只要 `channel_id`**（webinar_id 传了反而报「直播间ID不能为空」） | 16 列 xlsx |
 | `POST` 上面两个 | — | 回 `不支持的请求方式`，**只能 GET** |
 
-导出是**异步任务**：先写 `<WORKDIR>/list` 一条 `size=0` 的记录，几秒到几十秒后才填充；
+导出是**异步任务**：先写 `/home/reports/list` 一条 `size=0` 的记录，几秒到几十秒后才填充；
 轮询到 `size` 非 0 再下 `file_path`（`reports.zmengzhu.com` 公开 CDN，不带 cookie 直 GET）。
 
 **`size` 单位是 KB，不是 MB。** `656.5` = 656 KB、`488.4` = 488 KB、`2049.5` = 2 MB。

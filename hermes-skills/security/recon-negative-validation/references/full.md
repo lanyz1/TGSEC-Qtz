@@ -1,6 +1,6 @@
 # recon-negative-validation — 全文续篇
 
-> 主卡保留前 1 节；本文件从第 2 节起。原文件：`<DSH_HOME>/skills/security/recon-negative-validation/SKILL.md`
+> 主卡保留前 1 节；本文件从第 2 节起。原文件：`/root/.hermes/skills/security/recon-negative-validation/SKILL.md`
 
 ## 1. 三类假阴性源（全部实测）
 

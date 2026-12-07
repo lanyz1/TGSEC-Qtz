@@ -10,6 +10,7 @@ description: >-
  whole pattern family, and for triaging a set of lo…
 owned: true
 pack: survey-skill
+tags: [instances]
 ---
 
 # variant-analysis（测绘引擎）

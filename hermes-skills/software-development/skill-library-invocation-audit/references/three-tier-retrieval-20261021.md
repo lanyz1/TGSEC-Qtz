@@ -11,11 +11,11 @@
 ## 构建与验收
 
 ```bash
-python3 <DSH_HOME>/arsenal/arsenal_build.py
-python3 <DSH_HOME>/arsenal/selftest.py       # 30 条路由回归
-python3 <DSH_HOME>/arsenal/vuln_build.py
-python3 <DSH_HOME>/arsenal/repo_build.py
-python3 <DSH_HOME>/skills/software-development/skill-library-invocation-audit/scripts/audit_skill_paths.py
+python3 /root/.hermes/arsenal/arsenal_build.py
+python3 /root/.hermes/arsenal/selftest.py       # 30 条路由回归
+python3 /root/.hermes/arsenal/vuln_build.py
+python3 /root/.hermes/arsenal/repo_build.py
+python3 /root/.hermes/skills/software-development/skill-library-invocation-audit/scripts/audit_skill_paths.py
 ```
 
 - 技能检索回归：30/30。
@@ -31,7 +31,7 @@ python3 <DSH_HOME>/skills/software-development/skill-library-invocation-audit/sc
 
 ## 本次路径故障
 
-- `0day-exploit-library` 整卡引用旧仓 `/root/security-suite`，本机不存在；实际为 `<REPO>/domains/0day-exploits`。修改 19 个技能文件；旧概览 76 产品/90 漏洞改为实测 13,686 文件/960 目录/1,189 py/814 卡。
+- `0day-exploit-library` 整卡引用旧仓 `/root/security-suite`，本机不存在；实际为 `/root/TGSEC-Qtzuu/domains/0day-exploits`。修改 19 个技能文件；旧概览 76 产品/90 漏洞改为实测 13,686 文件/960 目录/1,189 py/814 卡。
 - `1day-nuclei-kit` 的 `tools/1day-kit/od_kit.py`、`docs/playbooks/*` 在本机不存在，已在卡内加“本机核验”警告，避免按空路径作业。
 - 教训：**索引命中 ≠ 执行路径存在**；合并/迁移后必须先做路径存在性审计，再重建三个库。
 

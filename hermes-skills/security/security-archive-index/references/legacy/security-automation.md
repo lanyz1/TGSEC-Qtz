@@ -5,16 +5,16 @@ description: 安全自动化顶级专业技能：DevSecOps全流程集成、CI/C
 version: 3.0.0
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/security-automation/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/security-automation/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/security-automation/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/security-automation/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/security-automation/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/security-automation/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/security-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/security-automation/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/security-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/security-automation/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/security-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/security-automation/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/security-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/security-automation/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/security-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/security-automation/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/security-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/security-automation/…')`，不要相对 `references/legacy/` 解析。
 
 # 安全自动化深度技能（攻防双视角 + AI 原生自动化）
 

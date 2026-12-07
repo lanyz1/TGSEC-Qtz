@@ -254,7 +254,7 @@ Get-Item -Path C:\file.txt -Stream *
 Get-Content -Path C:\file.txt -Stream hidden_data
 
 # dir /r shows ADS (Windows Vista+)
-dir /r C:\Users\<USER>\Documents\
+dir /r C:\Users\suspect\Documents\
 
 # Common ADS names to check:
 # Zone.Identifier — marks files downloaded from the internet
@@ -393,7 +393,7 @@ for subkey in names_key.iter_subkeys():
 
 ## PowerShell History as Timeline
 
-**Location:** `C:\Users\<USER>\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadline\ConsoleHost_history.txt`
+**Location:** `C:\Users\<user>\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadline\ConsoleHost_history.txt`
 
 PSReadLine writes commands incrementally. **USN journal DATA_EXTEND events on this file correspond to individual command executions:**
 

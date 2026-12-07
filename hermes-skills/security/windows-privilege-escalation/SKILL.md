@@ -80,7 +80,7 @@ wmic qfe list                      & REM Installed patches
 ```cmd
 netstat -ano                       & REM Listening ports + PIDs
 cmdkey /list                       & REM Stored credentials
-dir C:\Users\<USER>\AppData\Local\Microsoft\Credentials\*
+dir C:\Users\*\AppData\Local\Microsoft\Credentials\*
 reg query "HKLM\SOFTWARE\Microsoft\Windows NT\Currentversion\Winlogon" 2>nul
 ```
 

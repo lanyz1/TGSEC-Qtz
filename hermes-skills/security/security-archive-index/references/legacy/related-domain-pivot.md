@@ -4,9 +4,9 @@ aliases: ["同主体还有哪些域名", "从子公司域名横向找", "兄弟�
 description: "Use when mapping sibling domains or multi-entry fleets."
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/related-domain-pivot/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/related-domain-pivot/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/related-domain-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/related-domain-pivot/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/related-domain-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/related-domain-pivot/…')`，不要相对 `references/legacy/` 解析。
 
 # Related-Domain Pivot & Fleet Topology
 

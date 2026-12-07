@@ -4,9 +4,9 @@ aliases: ["编辑器里怎么配agent", "规则文件放哪", "agent模式老报
 description: Configure and troubleshoot Cursor IDE for agentic work.
 ---
 
-<!-- archived from <DSH_HOME>/skills/autonomous-ai-agents/cursor-ide-ops/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/autonomous-ai-agents/cursor-ide-ops/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/autonomous-ai-agents/cursor-ide-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/autonomous-ai-agents/cursor-ide-ops/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/autonomous-ai-agents/cursor-ide-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/autonomous-ai-agents/cursor-ide-ops/…')`，不要相对 `references/legacy/` 解析。
 
 # Cursor 配置与排障
 

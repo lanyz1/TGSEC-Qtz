@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/protocol-reverse/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/protocol-reverse/SKILL.md on 2026-10-21 -->
 
 ---
 name: protocol-reverse
@@ -7,7 +7,7 @@ description: >-
   HTTP 签名 / webpack 走 js-reverse；SPA js-websocket / 国密走 spa-protocol-reverse。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/protocol-reverse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/protocol-reverse/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/protocol-reverse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/protocol-reverse/…')`，不要相对 `references/legacy/` 解析。
 
 # protocol-reverse（测绘引擎）
 

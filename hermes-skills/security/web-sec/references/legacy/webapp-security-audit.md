@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/webapp-security-audit/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/webapp-security-audit/SKILL.md on 2026-10-21 -->
 
 ---
 name: webapp-security-audit
 description: "Audit webapp auth bypass, CSRF, brute-force; verify live."
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/webapp-security-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/webapp-security-audit/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/webapp-security-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/webapp-security-audit/…')`，不要相对 `references/legacy/` 解析。
 
 # Web Application Security Audit (login/auth focus)
 
@@ -36,7 +36,7 @@ Use when asked to audit a web application's login/authentication/authorization c
 
 ## Pitfalls
 
-- MSYS/Windows path mismatch: on this host bash `/tmp` = `C:\Users\<USER>\AppData\Local\Temp`, but write_file resolves `/tmp/x.py` to `C:\tmp\x.py`. When running native Windows python3 on a file created via MSYS paths, convert with `cygpath -w /tmp/x.py`.
+- MSYS/Windows path mismatch: on this host bash `/tmp` = `C:\Users\<user>\AppData\Local\Temp`, but write_file resolves `/tmp/x.py` to `C:\tmp\x.py`. When running native Windows python3 on a file created via MSYS paths, convert with `cygpath -w /tmp/x.py`.
 - Prefer standalone script files (write_file) over inline `python3 -c` inside shell loops — avoids smart-approval friction and is cleaner.
 - Don't assume source config == deployed config. A live cookie HMAC or response code is ground truth for whether a guard/secret is active (e.g. `.env` overrides).
 - CSRF forgery alone does NOT enable cross-site attacks when the cookie is SameSite=Lax (cross-site POST sends no cookie). Its real impact: automated attacks without token pre-fetch (brute force, spam), and any same-site context (subdomains, XSS). Report it accurately.

@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/web-security-hardening/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/web-security-hardening/SKILL.md on 2026-10-21 -->
 
 ---
 name: web-security-hardening
 description: Use when 给 web 后端(尤其 Go/Gin)做安全加固——安全响应头/CSP/登录爆破防护/CSRF。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/web-security-hardening`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/web-security-hardening/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/web-security-hardening`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web-security-hardening/…')`，不要相对 `references/legacy/` 解析。
 
 # Web 安全加固（Go/Gin 后端）
 

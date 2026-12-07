@@ -1,6 +1,5 @@
 ---
 name: metabase-preauth-sqli
-aliases: ["metabase未授权注入", "metabase盲注能打吗", "登录前SQL注入", "metabase有注入点吗"]
 description: "Use when Metabase found. Pre-auth blind SQLi."
 ---
 # CVE-2026-72898 Metabase Pre-Auth Blind SQLi (CVSS 10.0)

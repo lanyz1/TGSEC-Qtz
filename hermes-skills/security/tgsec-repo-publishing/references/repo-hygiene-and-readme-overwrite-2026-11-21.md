@@ -5,7 +5,7 @@
 ## 1. 仓库自带体检：`check-large-files.sh` 必须 ALL PASS
 
 ```bash
-cd <REPO> && bash scripts/check-large-files.sh > /tmp/clf.log 2>&1; echo "rc=$?"
+cd /root/TGSEC-Qtzuu && bash scripts/check-large-files.sh > /tmp/clf.log 2>&1; echo "rc=$?"
 grep -E '^\[|FAIL|PASS|ALL PASS|== ' /tmp/clf.log
 ```
 
@@ -39,7 +39,7 @@ files = [p.decode("utf-8", "surrogateescape") for p in raw.split(b"\0") if p]
 ## 4. 派生目录刷新（`TGSEC_TARGETS=auto` 会跳过仓库内副本）
 
 ```bash
-cd <REPO> && TGSEC_TARGETS=all bash scripts/sync-agent-skills.sh --project-only
+cd /root/TGSEC-Qtzuu && TGSEC_TARGETS=all bash scripts/sync-agent-skills.sh --project-only
 ```
 
 - 默认 `auto` 只往 `$HOME` 下真实存在的 AI 工具目录拷，**仓库内 5 个副本一律跳过** → `.claude/.cursor/.agents/.codex/.gemini` 会停在旧卡数（本轮实测 2,495 / 2,480）。

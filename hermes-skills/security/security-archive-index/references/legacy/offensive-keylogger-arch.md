@@ -3,9 +3,9 @@ name: offensive-keylogger-arch
 description: "Low-level keylogger architecture design: kernel driver hooks (WH_KEYBOARD_LL, SetWindowsHookEx), ETW-based input capture, user-mode vs kernel-mode approaches, stealth techniques, and data exfiltration. Use for understanding input capture mechanisms, EDR evasion research, or malware architecture analysis."
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/offensive-keylogger-arch/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-keylogger-arch/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-keylogger-arch`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-keylogger-arch/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-keylogger-arch`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-keylogger-arch/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Novel research
 

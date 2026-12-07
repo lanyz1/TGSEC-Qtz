@@ -2,6 +2,7 @@
 name: remote-control-panel-intel
 aliases: ["进了远控面板能看到啥", "木马面板里捞设备信息", "RAT后台有上线主机", "远控后台扒受害者数据"]
 description: "Use when a RAT panel is reached: mine device telemetry."
+tags: [rat, mine]
 ---
 
 # 远控面板落地后的情报开采（设备农场 telemetry → 凭据/资金）

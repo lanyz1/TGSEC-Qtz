@@ -1,9 +1,9 @@
 ---
 name: member-pii-reachability-audit
 aliases: ["姓名手机身份证能不能拿到", "会员三件套到底取不取到", "这组数据交付不了", "缺哪几个字段要说明"]
-description: "Use when delivering member PII trilogies or explaining gaps."
+description: Use when delivering member PII trilogies or explaining gaps. 口语：会员的姓名手机身份证这组数据到底能不能取到
 version: 1.0.0
-tags: [pii, ledger, reachability, member-platform, delivery, gap-report]
+tags: [pii, ledger, reachability, member-platform, delivery, gap-report, idcard, kyc, 身份证, 三件套, 断点]
 ---
 
 # 会员盘 PII 三件套：可达性建模、口径拆分与缺口说明
@@ -121,6 +121,18 @@ def chain(uid, parent, maxdepth=12):
 - 判断某个号有没有下级用 `/api/team/stats` 的 `level*` 求和，别拿 `genTeamRelation` 的记录条数推断（它只回一条自身位置）。
 
 **先算平台实名率再报真名进度。** 从 KYC 采集里统计 `hasUpload` / `isApproved` 的比例——如果 8.7 万条 KYC 记录里只有 2 万人做过实名上传，那真名的物理上限就是 2 万级别，其余人**根本没在任何地方留下真名**。把这个数摆给用户，比反复解释抓取方法有效。
+
+## 2.7 身份证号：能取到哪一段，断在哪（三件套里唯一可能物理不可达的字段）
+
+身份证号（`idCard` / `id_card` / `certNo` / `sfzh`）跟手机号不是一个量级：手机号在档案接口里，身份证号默认**只在本人档案和后台审核队列里**。判定顺序固定三步，每步判死再往下：
+
+1. **接口有没有这个字段**——`GET /api/user/index`（本人 token）看 `idCard` / `id_card` / `certNo` / `sfzh` 是否出现。缺键或全 null = 字段裁剪，`fields=` / `select=` / `include=` 各试一次，仍空就结案，不在参数上耗。`is_auth:1` 只说明实名过，不代表返回号。
+2. **给的是号还是掩码**——`110***********1234` 形态先按 §1.2 排除回显，对落盘文件跑 `^\d{17}[\dXx]$` 计数；`mask>0` 才是真掩码。前 3 后 4 的掩码可用顺序码 000–999 + ISO 7064 校验位枚举还原，但仅对单号（某个团长）做，全站不做。
+3. **全站明文口只有两个**——后台审核队列（`/admin/kyc/list`、`/admin/user/verify`、`/admin/member/audit`，列表即明文 + 三图 URL，常带导出）与 DB（`fa_user.idcard` / `user_verify.id_card`）。两个都进不去时，全站身份证号的结论就是「会员端可达字段不含证件号，需后台/DB 权限」，写进缺口说明，别再在会员 API 上试。
+
+- **存在性 oracle ≠ 取号**：`authadd`/注册回「该身份证号已绑定其他会员」只能判该证在不在库（可估某地区生日段密度），取不到号。
+- **影像不是号**：`sfzz_image/sfzf_image/shouchiface` 是三张图，用户没点名要就不批采；结构化 CSV 是三件套的主交付。
+- 完整矩阵、命令与断点台账见 `references/pii-trilogy-reachability-gaps.md`。
 
 ## 3. 铁律：有值 ≠ 来自权威字段（本类交付最大的坑）
 
@@ -296,6 +308,7 @@ done
 - **交付后要能回答「我自己的号在不在」。** 用户往往会拿自己的手机号验证数据集；先跑 oracle 对照，再告诉他这个号属于哪个平台、在不在库，别只回「表里搜不到」。
 
 ## 支持文件
+- `references/pii-trilogy-reachability-gaps.md` — 姓名/手机/身份证号三件套可达性矩阵、身份证号三条断点（裁剪/掩码/后台口）、三档结论模板、断点台账。
 - `references/nickname-chain-mining.md` — 团队昵称链拆解：分隔符规律、团队词剔除表、与关系表互补用法、绝不做的事。
 - `references/phone-ledger-join-recipe.md` — 手机号/真名/上下级三件套的多源合并配方：字段来源优先级、行展开规则、落盘自证计数、交付列。
 - `scripts/oracle_probe.py` — 三向 oracle 判据探针：正/负对照、JSON 解码后匹配、429 退避、枚举化结论。交付前自证「这些号是真的存在」用它，别手写临时脚本。

@@ -11,9 +11,9 @@ metadata:
     related_skills: [admin-console-discovery, docker-image-extraction, cloud-credential-leak-exploitation, middleware-unauth-family, recon-discriminators, vcs-repo-exposure, userdata-grab]
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/supply-chain-infra-hop/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/supply-chain-infra-hop/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/supply-chain-infra-hop`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/supply-chain-infra-hop/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/supply-chain-infra-hop`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/supply-chain-infra-hop/…')`，不要相对 `references/legacy/` 解析。
 
 # 供应链横切：应用面打不动，去打供应商的运维栈
 

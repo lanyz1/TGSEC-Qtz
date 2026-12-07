@@ -12,9 +12,9 @@ metadata:
     tags: [llama.cpp, GGUF, Quantization, Hugging Face Hub, CPU Inference, Apple Silicon, Edge Deployment, AMD GPUs, Intel GPUs, NVIDIA, URL-first]
 ---
 
-<!-- archived from <DSH_HOME>/skills/mlops/llama-cpp/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/mlops/llama-cpp/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/mlops/llama-cpp`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/mlops/llama-cpp/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/mlops/llama-cpp`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/mlops/llama-cpp/…')`，不要相对 `references/legacy/` 解析。
 
 # llama.cpp + GGUF
 

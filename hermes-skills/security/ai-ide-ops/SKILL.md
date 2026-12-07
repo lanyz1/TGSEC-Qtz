@@ -1,4 +1,5 @@
 ---
+layer: material
 name: ai-ide-ops
 aliases: ["Cursor连不上模型", "Cline报错不干活", "AI编辑器配代理", "Cursor里加自定义模型"]
 description: Use when configuring or debugging Cursor/Cline AI IDEs.

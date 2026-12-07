@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/litellm-badhost/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/litellm-badhost/SKILL.md on 2026-10-21 -->
 
 ---
 name: litellm-badhost
@@ -8,7 +8,7 @@ description: >-
   Langflow / Flowise / Ollama 走原专卡，不要对业务站发越狱包。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/litellm-badhost`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/litellm-badhost/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/litellm-badhost`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/litellm-badhost/…')`，不要相对 `references/legacy/` 解析。
 
 # LiteLLM BadHost 鉴权绕过
 

@@ -88,4 +88,4 @@ Hand-rolled, no libraries: fixed `viewBox` (760×240), `width:100%;height:auto`.
 - Step wizards (onboarding, product publish) share one `steps` component: `on/done` classes on step items + `display:none` on panels; update prev-button visibility and last-step button text (下一步→完成).
 - Verify-code buttons: disable + 60s countdown, re-enable on 0.
 - Modal: click-outside-to-close via mask listener `if(e.target===mask) close`; escape-hatch X button.
-- Files: save to `C:\Users\<USER>\Desktop\`, keep prior versions (`-v1`, `-v2`) when iterating.
+- Files: save to `C:\Users\Administrator\Desktop\`, keep prior versions (`-v1`, `-v2`) when iterating.

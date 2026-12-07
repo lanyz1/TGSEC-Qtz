@@ -6,7 +6,7 @@
 
 | 项 | 运行时 | 仓 | 判定 |
 |---|---|---|---|
-| 卡 SKILL.md | `<DSH_HOME>/skills/software-development/skill-library-invocation-audit/SKILL.md` 64,795B | `hermes-skills/.../SKILL.md` 47,898B | 残缺，缺整段 R27（grep 关键词 9 处 vs **0** 处） |
+| 卡 SKILL.md | `/root/.hermes/skills/software-development/skill-library-invocation-audit/SKILL.md` 64,795B | `hermes-skills/.../SKILL.md` 47,898B | 残缺，缺整段 R27（grep 关键词 9 处 vs **0** 处） |
 | 卡 references/ | 33 个 md | 同 | 一致（`diff -rq` 只报 SKILL.md 与 templates 两处） |
 | 卡 templates/ | `pre_llm_call_skill_recall.py` 5,458B | 同 | 一致（精简示范版） |
 | 机制 route.py | `~/.hermes/arsenal/route.py` 182 行 | `arsenal/` 无 | **缺失** |
@@ -19,14 +19,14 @@
 ## 仓库拓扑（踩坑点）
 
 ```
-<REPO>/            ← 唯一的 .git（44,310 tracked）
+/root/TGSEC-Qtzuu/            ← 唯一的 .git（44,310 tracked）
 ├── hermes-skills/            ← 普通目录，13,916 个被 track，**没有自己的 .git**
 ├── arsenal/                  ← 检索栈 + 引擎脚本
 ├── domains/                  ← 域知识
 └── scripts/
 ```
 
-`cd <REPO>/hermes-skills && git remote -v` 有输出是因为 git 向上查父仓。
+`cd /root/TGSEC-Qtzuu/hermes-skills && git remote -v` 有输出是因为 git 向上查父仓。
 错误结论链：看到 `git status` 空 + `rev-list --left-right --count origin/master...HEAD` = `0 0`
 → 以为「hermes-skills 子仓已同步」→ 实际是父仓状态，与子目录内容是否最新**毫无关系**。
 
@@ -34,7 +34,7 @@
 
 ```bash
 ls -ld hermes-skills/.git           # No such file → 无独立仓
-git -C <REPO> rev-parse --show-toplevel
+git -C /root/TGSEC-Qtzuu rev-parse --show-toplevel
 ```
 
 ## 修复（commit 8b8d54c5，2026-11-17）

@@ -1,7 +1,7 @@
 ---
 name: jfrog-artifactory-authbypass-2026
 aliases: ["那个制品库没登录就能拿管理员", "免登录进artifactory后台", "maven私服能直接进吗", "制品库admin怎么拿"]
-description: "Use when 目标跑 JFrog Artifactory（未认证拿 admin）。"
+description: Use when 目标跑 JFrog Artifactory（未认证拿 admin）。 口语：那个制品库没登录就能拿管理员
 version: 1.0.0
 tags: [jfrog, artifactory, jfrog-access, cve-2026-82329, 82329, unauth, auth-bypass, admin-token, join-key, blank-join-key, hmac, jwt, cluster-join, registry-join, 8082, 9-8, cwe-287, in-the-wild, 7-161-19, 7-161-20, token-forge]
 ---

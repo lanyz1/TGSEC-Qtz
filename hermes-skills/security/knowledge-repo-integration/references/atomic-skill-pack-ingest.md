@@ -11,7 +11,7 @@
 
 ```bash
 curl -fsSL https://api.github.com/repos/<owner>/<repo>   # 存在性/描述/语言/★/size/更新时间/许可证
-git clone --depth 1 https://github.com/<owner>/<repo> <REPO>/_probe_<name>/<repo>
+git clone --depth 1 https://github.com/<owner>/<repo> /root/TGSEC-Qtzuu/_probe_<name>/<repo>
 find <clone> -name SKILL.md | wc -l                       # 技能数, 不是 md 总数
 ```
 

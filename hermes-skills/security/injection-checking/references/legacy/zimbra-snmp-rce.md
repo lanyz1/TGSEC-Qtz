@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/zimbra-snmp-rce/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/zimbra-snmp-rce/SKILL.md on 2026-10-21 -->
 
 ---
 name: zimbra-snmp-rce
@@ -9,7 +9,7 @@ description: >-
  授权内全链（指纹→版本→SMTP 注入 RCE）。CVE 入库走 cve-daily-intel。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/zimbra-snmp-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/zimbra-snmp-rce/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/zimbra-snmp-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/zimbra-snmp-rce/…')`，不要相对 `references/legacy/` 解析。
 
 # Zimbra SNMP 命令注入（CVE-2026-73570）
 

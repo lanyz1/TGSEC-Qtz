@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/web-attack-methods/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/web-attack-methods/SKILL.md on 2026-10-21 -->
 
 ---
 name: web-attack-methods
@@ -8,7 +8,7 @@ metadata:
   tags: [渗透测试, penetration-testing, 红队]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/web-attack-methods`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/web-attack-methods/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/web-attack-methods`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web-attack-methods/…')`，不要相对 `references/legacy/` 解析。
 
 ## Web 攻击手法（注入 / 认证 / 服务端 / 杂项 / CDN）
 

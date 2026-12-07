@@ -195,7 +195,7 @@ md5sum /tmp/a /tmp/b   # 同哈希 = 参数完全被忽略，不是「过滤生�
 
 **单记录接口（按 id 查详情）用「N 个不同 id → 数 distinct 响应」证伪（2026-11-16 实测）**：只打 2 个 id 看不出差别。
 正确做法：同一 token 连打 30–100 个不同 `uid/user_id`，对返回的 `uid`/`phone`/`nickname` 各做一次 `len(set(...))`。
-实测 zmengzhu `<WORKDIR>/info?uid=`：**91 次请求 → distinct uid=1 / phone=1 / nickname=1** ⇒ 完全忽略 uid、恒回登录者本人，
+实测 zmengzhu `/home/user/info?uid=`：**91 次请求 → distinct uid=1 / phone=1 / nickname=1** ⇒ 完全忽略 uid、恒回登录者本人，
 这不是「碰巧相同」而是 self-scoped 的铁证。反之若 distinct>1，再逐字段比对哪些字段真的换了人。
 
 ## 2e. 判「服务端到底有没有打码」只能在代码里判（2026-11 血教训）

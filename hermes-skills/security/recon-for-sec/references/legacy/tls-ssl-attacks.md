@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/tls-ssl-attacks/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/tls-ssl-attacks/SKILL.md on 2026-10-21 -->
 
 ---
 name: tls-ssl-attacks
@@ -11,7 +11,7 @@ description: |
 version: "1.0"
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/tls-ssl-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/tls-ssl-attacks/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/tls-ssl-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tls-ssl-attacks/…')`，不要相对 `references/legacy/` 解析。
 
 # TLS/SSL 攻击 — 红队方法论
 

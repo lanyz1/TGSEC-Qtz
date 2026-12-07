@@ -112,7 +112,7 @@ C:\Windows\System32\config\SAM          ← NTLM hashes (often locked)
 C:\inetpub\wwwroot\web.config           ← ASP.NET DB connection strings
 C:\inetpub\wwwroot\global.asa
 C:\xampp\htdocs\wp-config.php
-C:\Users\<USER>\.ssh\id_rsa
+C:\Users\Administrator\.ssh\id_rsa
 C:\ProgramData\MySQL\MySQL Server 8\my.ini  ← MySQL config
 ```
 

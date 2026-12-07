@@ -1,7 +1,7 @@
 ---
 name: waf-fronted-login-attack
 aliases: ["登录口前面有防护怎么打", "有防护设备的登录页能爆吗", "登录框前面挂着防火墙"]
-description: "Use when a WAF-fronted login must be attacked."
+description: Use when a WAF-fronted login must be attacked. 口语：登录口前面挂着防护设备
 version: 0.1.0
 author: Hermes Agent
 license: MIT

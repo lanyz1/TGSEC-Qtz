@@ -3,7 +3,7 @@ name: dns-txt-bootstrap-recon
 aliases: ["txt记录里藏了接口域名", "从dns里翻api地址", "APP的接口藏在解析记录里", "查下这个域名的文本记录", "想知道真实接口域名在哪"]
 description: "Use when a CN app hides API domains in DNS TXT records."
 version: 1.0.0
-tags: [recon, dns, txt, doh, apk, cn-app, domain-rotation, openim]
+tags: [recon, dns, txt, doh, apk, cn-app, domain-rotation, openim, hides, domains]
 ---
 
 # DNS-TXT 引导：从死域名里捞出活域名

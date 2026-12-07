@@ -61,7 +61,7 @@ cd /root && git clone --depth 1 <url> <repo-name>
 - **多副本写偏陷阱**: 每个技能存在~11份副本(活库 + 历史 `security.bak.*` + 10个toolkit镜像)。裸名 `skill_manage`/`skill_view` 可能解析到 `security.bak.<STAMP>` 副本——写入"成功"但活库未变(2+副本命中时裸名直接报 Ambiguous 拒绝)。规则: 读写一律用带分类路径(`security/<skill>`); 改文件走绝对路径+通用 `patch` 工具(绕开解析); 每次写后验证活库(`grep`/`md5sum`); 若写进了 `.bak`, 把内容搬到活库+从完好副本还原 `.bak`(先 md5 对比, 通常只有一份被污染)。
 - **sync 备份禁止落在 skills 树内（P0，2026-09-20）**: `scripts/sync-hermes-skills.sh` 必须把快照写到 `~/.hermes/skill-backups/security.bak.<STAMP>/`（只留 3 份），**绝不能** `~/.hermes/skills/security.bak.*`——Hermes 裸名 rglob 会把 bak 当 Ambiguous，导致渗透调不到技能。旧树内 bak 要先迁走再 sync。详见 `references/runtime-skill-library-sync.md`。
 - **镜像先于同步**: `~/security-suite/hermes-skills/` 是源头, 同步单向 suite→活库, 只改活库不会回流。改完必须把文件镜像进 `hermes-skills/<skill>/`(md5 验证), 再 `bash scripts/sync-agent-skills.sh` 扩散到10个toolkit副本+活库+ensure 链。预检: 各toolkit目录应只含公开技能集(2026-09-12 实测10个全干净)。
-- 超长内联命令被硬拦截 → 载荷存 `<DSH_HOME>/cache/blocked-scripts/blocked-*.sh`, 审读后 `bash` 执行。
+- 超长内联命令被硬拦截 → 载荷存 `/root/.hermes/cache/blocked-scripts/blocked-*.sh`, 审读后 `bash` 执行。
 
 ## 多AI工具配置分发
 

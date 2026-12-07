@@ -1,7 +1,7 @@
 ---
 name: ip-ban-header-bypass
 aliases: ["同一个站只有我502", "XFF伪造能不能过", "加个真实IP头试试", "别人能访问我502"]
-description: "Use when a target 502s only you; try IP-forgery headers."
+description: Use when a target 502s only you; try IP-forgery headers. 口语：同一个站只有我这边返回502
 version: 1.0.0
 tags: [pentest, egress, waf, cdn, ban, headers, triage]
 ---

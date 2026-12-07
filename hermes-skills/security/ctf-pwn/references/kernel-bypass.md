@@ -418,4 +418,4 @@ base64 -d exploit.b64 | gunzip > /tmp/exploit && chmod +x /tmp/exploit
 upx --best exploit
 ```
 
-**Common pitfall:** If the exploit uses `setxattr()` with a file path, ensure the file exists in the remote environment. Local path (`/tmp/exploit`) may differ from remote path (`<WORKDIR>/exploit`).
+**Common pitfall:** If the exploit uses `setxattr()` with a file path, ensure the file exists in the remote environment. Local path (`/tmp/exploit`) may differ from remote path (`/home/user/exploit`).

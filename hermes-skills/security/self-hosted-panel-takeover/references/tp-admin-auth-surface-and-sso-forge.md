@@ -81,7 +81,7 @@ paths = sorted(set(re.findall(r'"/?(adminapi|channelapi|webapi)/[A-Za-z0-9_/]+',
 ## 5. 姊妹品牌 SPA = 免费密钥/资产矿
 同平台常有多个品牌站共用后端。扒它们的 bundle 就能扩张资产池与口令候选池：
 
-- **两代前端路径都要抓**：老版 `<WORKDIR>/app.<hash>.js`、新版 `/static/js/app.<hash>.js`（本案两代共存，各自泄不同密钥）。
+- **两代前端路径都要抓**：老版 `/home/js/app.<hash>.js`、新版 `/static/js/app.<hash>.js`（本案两代共存，各自泄不同密钥）。
 - 从 bundle 抠五类东西：① `httpSignSecret`/`apiKey`/`GameApiKey` 等明文密钥；
   ② `wss://server.*` 游戏/长连集群；③ `https://*.s3.<region>.amazonaws.com` 桶（本案白拿 `gulu3`/`company-fj`/`milagresbet`，跨 `sa-east-1`/`ap-east-1`）；
   ④ **开发域**：`devserver.*`、`devmail.*`、`codeverify.*`；⑤ 第三方聚合方域名（回到 §3 说明密钥归属）。

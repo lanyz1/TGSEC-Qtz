@@ -61,7 +61,7 @@ description: "扫同类站/找类似网站时用。全被动测绘→候选清�
 
 | 入口 | 挖法 | 例 |
 |---|---|---|
-| **源码 docroot 路径** | 报错页/phpinfo/慢查询日志里的绝对路径 | `<WORKDIR>/<客户>.looktp.com/` ⇒ 开发商域 = `looktp.com` |
+| **源码 docroot 路径** | 报错页/phpinfo/慢查询日志里的绝对路径 | `/home/wwwroot/<客户>.looktp.com/` ⇒ 开发商域 = `looktp.com` |
 | **页脚/注释** | `技术支持`/`Copyright`/HTML 注释 | `www.zxccc.net` |
 | **静态资源域** | 正文里 `src`/`href` 的**非本域**主机 | `cdn.ruituoyun.com` = 瑞拓云建站商 |
 

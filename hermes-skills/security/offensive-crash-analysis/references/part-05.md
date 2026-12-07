@@ -277,7 +277,7 @@ Program received signal SIGSEGV, Segmentation fault.
 #3  0x4141414141414141 in ?? ()
 Backtrace stopped: Cannot access memory at address 0x4141414141414149
 
-File:     <WORKDIR>/crash_analysis_lab/vuln_no_protect
+File:     /home/dev/crash_analysis_lab/vuln_no_protect
 Arch:     amd64
 RELRO:      Partial RELRO
 Stack:      No canary found
@@ -533,8 +533,8 @@ Crash A: stack-buffer-overflow(write)
 Crash B: heap-buffer-overflow(write)
 
 [2] Crash Location:
-Crash A: <WORKDIR>/crash_analysis_lab/src/vulnerable_suite.c:9:5
-Crash B: <WORKDIR>/crash_analysis_lab/src/vulnerable_suite.c:17:5
+Crash A: /home/dev/crash_analysis_lab/src/vulnerable_suite.c:9:5
+Crash B: /home/dev/crash_analysis_lab/src/vulnerable_suite.c:17:5
 
 [3] Stack Trace Comparison:
 Crash A top frames:
@@ -816,7 +816,7 @@ python3 multi_vuln_variant_finder.py ./vuln_no_protect variants/
 
 # Expected output:
 # [*] Testing vulnerability type 1...
-# [+] New variant (1): test=1, #0 in strcpy (<WORKDIR>/crash_analysis_lab/vuln_as...
+# [+] New variant (1): test=1, #0 in strcpy (/home/dev/crash_analysis_lab/vuln_as...
 #
 # [*] Testing vulnerability type 2...
 # (no crash - heap overflow is silent without ASAN)
@@ -825,10 +825,10 @@ python3 multi_vuln_variant_finder.py ./vuln_no_protect variants/
 # (no crash - UAF is silent without ASAN)
 #
 # [*] Testing vulnerability type 4...
-# [+] New variant (2): test=4, #0 in free (<WORKDIR>/crash_analysis_lab/vuln_asan...
+# [+] New variant (2): test=4, #0 in free (/home/dev/crash_analysis_lab/vuln_asan...
 #
 # [*] Testing vulnerability type 5...
-# [+] New variant (3): test=5, #0 in null_deref <WORKDIR>/crash_analysis_lab/src/...
+# [+] New variant (3): test=5, #0 in null_deref /home/dev/crash_analysis_lab/src/...
 #
 # [*] Found 3 unique crash variants across all tests
 
@@ -853,7 +853,7 @@ python3 crash_variant_finder.py ./vuln_no_protect crashes/stack_150.txt variants
 # Expected output:
 # [*] Original crash signature: #0 0x... in stack_overflow ...
 # [*] Progress: 0/1000, found 0 variants
-# [+] New variant (1): #0 0x555555659c75 in stack_overflow <WORKDIR>/...
+# [+] New variant (1): #0 0x555555659c75 in stack_overflow /home/dev/...
 # [*] Progress: 100/1000, found 2 variants
 # ...
 # [*] Found X unique crash variants

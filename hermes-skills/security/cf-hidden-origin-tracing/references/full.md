@@ -1,6 +1,6 @@
 # cf-hidden-origin-tracing — 全文续篇
 
-> 主卡保留前 1 节；本文件从第 2 节起。原文件：`<DSH_HOME>/skills/security/cf-hidden-origin-tracing/SKILL.md`
+> 主卡保留前 1 节；本文件从第 2 节起。原文件：`/root/.hermes/skills/security/cf-hidden-origin-tracing/SKILL.md`
 
 ## Verified techniques (each produced a real finding)
 

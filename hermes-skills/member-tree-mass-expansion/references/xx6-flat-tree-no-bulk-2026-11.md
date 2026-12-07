@@ -37,10 +37,10 @@
 - 通知 `reliefs-service.antisite.net` / 备用 `api.chuinong.top` / `api.sxinshe.top` / `api.fuwxs.top` 不解析；`43.248.100.19:1998` 不通。
 - 分发 `relifeg8eigu780gekkeil.top/reliefs.php`、`pings501.qx20oigklg8uei67hg.top/qx20.php`：直连 + Tor 全超时。
 - **直播 53 场（zmengzhu / app1mzz08.ruizaiyun.com）2026-11-16 深挖结论：对会员扩张 0 收益**
-  - `u.zmengzhu.com<WORKDIR>/login {phone,password:123456}`：xx6 会员号 30 个里 **4 个成功**（~13% 在盟主有账号）。
+  - `u.zmengzhu.com/home/user/login {phone,password:123456}`：xx6 会员号 30 个里 **4 个成功**（~13% 在盟主有账号）。
   - 带 MZSID 打 `/p-business/wap/live/member_list?ticket_id=<play_id>` → **200 OK 但 53 场 summary.total 全 0**（该视图是付费会员表，不是观众表）。
   - `/wap/channel/getWebinarInvitationsRank?ticket_id=` → 200，191 行（uid/nickname/num），昵称里抠出 11 个手机号 → 撞 xx6 **0 命中**。
-  - `<WORKDIR>/info?uid=` **忽略 uid**（91 次不同 uid → distinct uid/phone/nickname 各 1）。
+  - `/home/user/info?uid=` **忽略 uid**（91 次不同 uid → distinct uid/phone/nickname 各 1）。
   - `chat11-api.zmengzhu.com/room/history/msg?room=<play_id>` 回 `{code:200,data:[]}`：接口活，但 `room ≠ ticket_id`，需 channel_id；play 页纯 SPA 无内联 pageInfo。
 - **`.90` 源站直连复核**：22/80/443/3306/6379/8080/8088/9000/27017/2375/11211 **11/11 TCP timeout**（只放 CF）。
   `nmap -p-` 在该主机报的一堆 open 端口是防火墙假阳性，必须 TCP connect 复核，别写进报告。

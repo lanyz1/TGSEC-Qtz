@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/mssql-september-2026-rce-batch/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/mssql-september-2026-rce-batch/SKILL.md on 2026-10-21 -->
 
 ---
 name: mssql-september-2026-rce-batch
 description: MSSQL September 2026批量RCE：CVE-2026-78456/CVE-2026-67636等9个CVE；堆溢出+整数溢出+提权链；SQL Server 2017-2025全系列；与mssql-stacked-query-takeover互补
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/mssql-september-2026-rce-batch`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/mssql-september-2026-rce-batch/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/mssql-september-2026-rce-batch`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/mssql-september-2026-rce-batch/…')`，不要相对 `references/legacy/` 解析。
 
 # Microsoft SQL Server September 2026 RCE Batch
 

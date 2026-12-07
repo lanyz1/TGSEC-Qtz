@@ -1,6 +1,5 @@
 ---
 name: lobechat-ssrf-redirect
-aliases: ["聊天前端跳转能打内网", "让服务器替我访问内网", "对话页跳转地址没校验", "改个跳转就进内网了"]
 description: "Use when LobeChat/Lobe found. SSRF via redirect."
 ---
 # CVE-2024-47066 LobeChat SSRF via Redirect Bypass

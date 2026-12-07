@@ -3,7 +3,7 @@ name: cdn-block-and-whitelist-bypass
 aliases: ["CDN只让国内访问怎么办", "源站白名单怎么绕", "国外IP打不开站点", "回源被限制怎么打"]
 description: "Use when a CDN geo-blocks or whitelists its origin."
 version: 0.1.0
-tags: [cloudflare, geo-block, country-proxy, origin-whitelist, cdn-edge, open-proxy]
+tags: [cloudflare, geo-block, country-proxy, origin-whitelist, cdn-edge, open-proxy, whitelists]
 ---
 
 # CDN 地域封锁与源站白名单绕过

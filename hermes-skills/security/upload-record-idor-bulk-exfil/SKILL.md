@@ -1,7 +1,7 @@
 ---
 name: upload-record-idor-bulk-exfil
 aliases: ["文件编号能随便换着批量下", "上传完的文件id挨个试", "遍历编号把材料全拖下来"]
-description: Use when uploaded-file record IDs can be swapped.
+description: Use when uploaded-file record IDs can be swapped. 口语：上传完毕的文件编号能随便换
 ---
 
 # 上传记录 IDOR → 任意文件读取 → 批量脱取

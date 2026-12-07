@@ -1,6 +1,5 @@
 ---
 name: hack-skills
-aliases: ["web打点手册", "打web有没有现成打法", "打点用的套路合集本", "网页接口注入跨站攻击手册", "打比赛和内网渗透的招式本"]
 description: "Use for web/API/SQLi/XSS/AD/CTF playbooks."
 version: 1.0.0
 ---

@@ -32,7 +32,7 @@ Then look up the provider's `settings_config` JSON to get the env vars:
 
 ```python
 import json, sqlite3
-db = sqlite3.connect(r"C:\Users\<USER>\.cc-switch\cc-switch.db")
+db = sqlite3.connect(r"C:\Users\<user>\.cc-switch\cc-switch.db")
 cur = db.execute("SELECT settings_config FROM providers WHERE id=?", (provider_id,))
 settings = json.loads(cur.fetchone()[0])
 # env = settings.get("env", {})  →  ANTHROPIC_BASE_URL, etc.

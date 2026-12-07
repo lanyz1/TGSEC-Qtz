@@ -1,4 +1,5 @@
 ---
+layer: material
 name: github-issue-to-pr
 aliases: ["从issue直接提个pr", "issue改完怎么验证", "修完issue提pr跑CI", "接着issue做完整改动"]
 description: "Carry a GitHub issue to a verified PR with honest CI state."

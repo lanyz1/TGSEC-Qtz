@@ -10,6 +10,7 @@ description: >-
  static-analysis, or manual review with graph-derived candidate locations.
 owned: true
 pack: survey-skill
+tags: [suspected]
 ---
 
 # trailmark-variant-neighborhood（测绘引擎）

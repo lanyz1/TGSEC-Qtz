@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/cors-chain-automation/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/cors-chain-automation/SKILL.md on 2026-10-21 -->
 
 ---
 name: cors-chain-automation
@@ -10,7 +10,7 @@ category: redteam
 tags: [cors, automation, chain, redteam]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/cors-chain-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/cors-chain-automation/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/cors-chain-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cors-chain-automation/…')`，不要相对 `references/legacy/` 解析。
 
 # Multi-Endpoint CORS Triage
 

@@ -348,6 +348,6 @@ def mine_error_log(txt):
 
 - Error log MUST contain PHP error patterns (`[date] PHP Warning:`, `Stack trace:`, `Fatal error:`) to be valid.
 - Every credential extracted MUST be tested for validity (try MySQL connect, API key validation).
-- Server paths MUST match the known directory structure (e.g., `<WORKDIR>/public_html/`).
+- Server paths MUST match the known directory structure (e.g., `/home/user/public_html/`).
 - Document the error log URL, file size, date range, and key findings for the report.
 - API keys from error logs are almost always production keys (unlike JS bundle keys which are often restricted).

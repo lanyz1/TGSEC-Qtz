@@ -1,4 +1,5 @@
 ---
+layer: material
 name: teams-meeting-pipeline
 aliases: ["teams会议记录怎么自动拉", "graph订阅邮件日历", "开会内容能抓下来吗", "teams消息订阅接口"]
 description: Teams meeting summaries, job replay, Graph subscriptions.

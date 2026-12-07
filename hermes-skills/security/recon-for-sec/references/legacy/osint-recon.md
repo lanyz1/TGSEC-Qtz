@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/osint-recon/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/osint-recon/SKILL.md on 2026-10-21 -->
 
 ---
 name: osint-recon
@@ -9,7 +9,7 @@ description: >-
   源站/证书/FOFA 交接 origin_recon 与 space-search。业务站先 scope。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/osint-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/osint-recon/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/osint-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/osint-recon/…')`，不要相对 `references/legacy/` 解析。
 
 # 四维侦察（L1）
 

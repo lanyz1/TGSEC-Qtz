@@ -5,9 +5,9 @@ description: >-
   测绘引擎·白标博彩大厅AES配置解密。OSS密文→ECB解api_domain→体验号。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/cg-lobby-config-decrypt/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/cg-lobby-config-decrypt/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/cg-lobby-config-decrypt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/cg-lobby-config-decrypt/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/cg-lobby-config-decrypt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cg-lobby-config-decrypt/…')`，不要相对 `references/legacy/` 解析。
 
 # cg-lobby-config-decrypt（测绘引擎）
 

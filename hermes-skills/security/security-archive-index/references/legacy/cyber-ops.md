@@ -5,9 +5,9 @@ description: >-
   三域统一作战指挥层(web渗透/逆向破解/卡密爆破)。目标分类→打法家族加载→并行子agent分派→PoV证据验证→判胜收口→复盘回写。触发: cyber-ops, 作战指挥, 自主渗透, 自动打, 全面渗透, 全家桶, 自主逆向, 自动破解。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/cyber-ops/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/cyber-ops/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/cyber-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/cyber-ops/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/cyber-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cyber-ops/…')`，不要相对 `references/legacy/` 解析。
 
 # Cyber Ops — 作战指挥层(自进化渗透机器核心)
 

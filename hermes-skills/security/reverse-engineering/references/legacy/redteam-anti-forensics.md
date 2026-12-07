@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/redteam-anti-forensics/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/redteam-anti-forensics/SKILL.md on 2026-10-21 -->
 
 ---
 name: redteam-anti-forensics
@@ -12,7 +12,7 @@ description: |
 version: "1.0"
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/redteam-anti-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/redteam-anti-forensics/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/redteam-anti-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-anti-forensics/…')`，不要相对 `references/legacy/` 解析。
 
 # 红队反取证 — 痕迹清理方法论
 
@@ -158,13 +158,13 @@ debugfs -w /dev/sda1 -R "set_inode_field /tmp/payload ctime 202501150830"
 
 ```cmd
 rem 隐藏 payload 到 ADS
-type payload.exe > C:\Users\<USER>\readme.txt:payload.exe
+type payload.exe > C:\Users\Public\readme.txt:payload.exe
 
 rem 从 ADS 执行
-wmic process call create "C:\Users\<USER>\readme.txt:payload.exe"
+wmic process call create "C:\Users\Public\readme.txt:payload.exe"
 
 rem 列出 ADS
-dir /r C:\Users\<USER>\readme.txt
+dir /r C:\Users\Public\readme.txt
 ```
 
 ### 安全删除

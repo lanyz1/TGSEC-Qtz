@@ -4,9 +4,9 @@ aliases: ["挖矿木马怎么驻留下来的", "显卡被跑满了怎么排查",
 description: "Use when deploying or hunting GPU-miner persistence kits (phoenix-forge / fguard family)."
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/phoenix-forge/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/phoenix-forge/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/phoenix-forge`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/phoenix-forge/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/phoenix-forge`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/phoenix-forge/…')`，不要相对 `references/legacy/` 解析。
 
 # Phoenix Forge — GPU 矿机持久化熔炉（fguard 套件）
 

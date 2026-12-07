@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/ai-agent-rulebook/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ai-agent-rulebook/SKILL.md on 2026-10-21 -->
 
 ---
 name: ai-agent-rulebook
@@ -9,7 +9,7 @@ tier: general
 pack: survey-skill
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ai-agent-rulebook`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ai-agent-rulebook/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ai-agent-rulebook`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-agent-rulebook/…')`，不要相对 `references/legacy/` 解析。
 
 # ai-agent-rulebook（测绘引擎）
 

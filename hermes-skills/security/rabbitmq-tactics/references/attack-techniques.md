@@ -417,14 +417,14 @@ docker exec exfil-mq rabbitmqctl list_queues
 ```bash
 # RabbitMQ 默认 Cookie 路径
 /var/lib/rabbitmq/.erlang.cookie
-<WORKDIR>/.erlang.cookie
+/home/rabbitmq/.erlang.cookie
 ~/.erlang.cookie
 
 # Docker 容器中
 docker exec CONTAINER cat /var/lib/rabbitmq/.erlang.cookie
 
 # Windows
-C:\Users\<USER>\.erlang.cookie
+C:\Users\RABBITMQ_USER\.erlang.cookie
 C:\Windows\system32\config\systemprofile\.erlang.cookie
 
 # 环境变量

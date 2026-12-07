@@ -63,7 +63,7 @@ Content-Length: <超过 memory_limit 的 body>
 
 同批 7 个 Critical 的分档、版本矩阵、真假 PoC 甄别见 `php-2026-11-critical-wave`。本洞在该波里属 **D 档**（PoC 在但非纯 HTTP 可达）。
 
-nuclei：`<REPO>/domains/0day-exploits/php-2026-11/nuclei/129496/nuclei-template.yaml`（版本 + 暴露面，6 请求）。
+nuclei：`/root/TGSEC-Qtzuu/domains/0day-exploits/php-2026-11/nuclei/129496/nuclei-template.yaml`（版本 + 暴露面，6 请求）。
 
 ## 来源
 

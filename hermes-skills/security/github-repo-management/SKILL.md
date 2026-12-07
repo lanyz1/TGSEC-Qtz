@@ -1,4 +1,5 @@
 ---
+layer: material
 name: github-repo-management
 aliases: ["克隆仓库换远端", "怎么fork别人仓库", "发个release怎么弄", "仓库的远端怎么改"]
 description: "Clone/create/fork repos; manage remotes, releases."

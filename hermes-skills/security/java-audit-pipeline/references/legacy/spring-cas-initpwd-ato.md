@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/spring-cas-initpwd-ato/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/spring-cas-initpwd-ato/SKILL.md on 2026-10-21 -->
 
 ---
 name: spring-cas-initpwd-ato
@@ -11,7 +11,7 @@ description: >-
   RSA 前端加密登录、教育平台、乐课、letao、施强、Spring Actuator 路由枚举时使用。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/spring-cas-initpwd-ato`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/spring-cas-initpwd-ato/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/spring-cas-initpwd-ato`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/spring-cas-initpwd-ato/…')`，不要相对 `references/legacy/` 解析。
 
 # Spring CAS + initPassword ATO 杀伤链
 

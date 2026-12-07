@@ -1,6 +1,6 @@
 # cdn-origin-tracing — 全文续篇
 
-> 主卡保留前 13 节；本文件从第 14 节起。原文件：`<DSH_HOME>/skills/security/cdn-origin-tracing/SKILL.md`
+> 主卡保留前 13 节；本文件从第 14 节起。原文件：`/root/.hermes/skills/security/cdn-origin-tracing/SKILL.md`
 
 ## 溯源方法完整矩阵（v5.0 深度优化 · 50 种方法）
 

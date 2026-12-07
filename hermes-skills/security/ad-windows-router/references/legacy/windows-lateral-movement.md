@@ -1,7 +1,7 @@
-<!-- archived from <DSH_HOME>/skills/security/windows-lateral-movement/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/windows-lateral-movement/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/windows-lateral-movement/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/windows-lateral-movement/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/windows-lateral-movement/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/windows-lateral-movement/SKILL.md on 2026-10-21 -->
 
 ---
 name: windows-lateral-movement
@@ -9,11 +9,11 @@ description: >-
   Windows lateral movement playbook. Use when pivoting between Windows hosts via PsExec, WMI, WinRM, DCOM, RDP, pass-the-hash, overpass-the-hash, or pass-the-ticket techniques.
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/windows-lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/windows-lateral-movement/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/windows-lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/windows-lateral-movement/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/windows-lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-lateral-movement/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/windows-lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-lateral-movement/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/windows-lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/windows-lateral-movement/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/windows-lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-lateral-movement/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Windows Lateral Movement — Expert Attack Playbook
 

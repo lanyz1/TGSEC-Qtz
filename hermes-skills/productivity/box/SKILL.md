@@ -1,4 +1,5 @@
 ---
+layer: material
 name: box
 aliases: ["网盘共享链接能翻目录吗", "云盘文件接口怎么测", "企业网盘搜索接口", "文件元数据能不能改"]
 description: Box manages cloud files, sharing, search, and metadata.

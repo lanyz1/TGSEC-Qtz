@@ -8,9 +8,9 @@ metadata:
   mitre_attack: "T0800,T0801,T0802,T0803,T0831,T0855"
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/ot-ics-attack/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ot-ics-attack/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ot-ics-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ot-ics-attack/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ot-ics-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ot-ics-attack/…')`，不要相对 `references/legacy/` 解析。
 
 # OT/ICS 工控系统攻击方法论
 

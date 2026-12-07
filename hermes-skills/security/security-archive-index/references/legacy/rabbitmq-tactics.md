@@ -7,9 +7,9 @@ metadata:
   category: "postexploit"
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/rabbitmq-tactics/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/rabbitmq-tactics/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/rabbitmq-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/rabbitmq-tactics/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/rabbitmq-tactics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/rabbitmq-tactics/…')`，不要相对 `references/legacy/` 解析。
 
 # RabbitMQ 未授权访问与利用
 
@@ -221,7 +221,7 @@ curl -s -u USER:PASS http://TARGET:15672/api/channels | jq '.[] | {connection_de
 ```bash
 # 常见路径
 cat /var/lib/rabbitmq/.erlang.cookie
-cat <WORKDIR>/.erlang.cookie
+cat /home/rabbitmq/.erlang.cookie
 cat ~/.erlang.cookie
 
 # 环境变量

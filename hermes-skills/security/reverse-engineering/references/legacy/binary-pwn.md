@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/binary-pwn/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/binary-pwn/SKILL.md on 2026-10-21 -->
 
 ---
 name: binary-pwn
@@ -13,7 +13,7 @@ description: >-
  旧名 `heap-exploitation` / `echoes-of-heap-exploit` 已并入本卡（Zend 堆仍先读上述手法）。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/binary-pwn`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/binary-pwn/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/binary-pwn`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/binary-pwn/…')`，不要相对 `references/legacy/` 解析。
 
 # 二进制 Pwn 基础（Cursor Skill）
 

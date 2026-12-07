@@ -6,6 +6,7 @@ description: >-
   HITCON 多次公开（xmlrpc 暴露 / wp2shell）。用户提到 xmlrpc.php、multicall、
   pingback SSRF、WP XML-RPC 爆破面时使用。默认只探方法列表。
   已落地马走 WordPress高熵PHP马。插件 ATO 走 wordpress-plugin-unauth-takeover。
+tags: [权目, 露面, 标上]
 ---
 
 # WordPress xmlrpc 暴露面

@@ -4,9 +4,9 @@ aliases: ["Java源码怎么审", "反编译出来接着审", "php代码审计从
 description: 当用户要求审计 Java、.NET 或 PHP 源码/部署产物/反编译产物/安全发现，并需要默认脚本输出目录、报告输出目录、Java/.NET 反编译与反混淆参考、Java 组件 YAML 正则匹配扫描、确认漏洞判定标准、安全 Payload 和 BurpSuite 原始 HTTP 请求包证据时使用。仅用于授权代码审计和防御性安全验证。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/audit-skills/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/audit-skills/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/audit-skills`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/audit-skills/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/audit-skills`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/audit-skills/…')`，不要相对 `references/legacy/` 解析。
 
 # Audit Skills
 

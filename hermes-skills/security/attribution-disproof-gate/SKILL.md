@@ -82,8 +82,8 @@ grep -a "Failed password" /var/log/auth.log | grep -oE "for (invalid user )?[a-z
 
 ```sql
 -- session_search 的 FTS 表缺失时直接查库(FTS 正常时用 session_search)
-sqlite3 -noheader <DSH_HOME>/state.db "select id, substr(replace(content,char(10),' '),1,200) from messages where role='user' order by id desc limit 20;"
-sqlite3 -noheader <DSH_HOME>/state.db "select id, role, substr(content,1,200) from messages where content like '%<关键词>%' order by id desc limit 10;"
+sqlite3 -noheader /root/.hermes/state.db "select id, substr(replace(content,char(10),' '),1,200) from messages where role='user' order by id desc limit 20;"
+sqlite3 -noheader /root/.hermes/state.db "select id, role, substr(content,1,200) from messages where content like '%<关键词>%' order by id desc limit 10;"
 ```
 
 以操作员自己发的那条 URL/域名为准 —— **不以案卷标题、不以技能卡名、不以记忆条目为准**。

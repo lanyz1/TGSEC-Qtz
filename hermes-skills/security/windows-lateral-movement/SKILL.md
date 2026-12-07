@@ -1,8 +1,7 @@
 ---
 name: windows-lateral-movement
 aliases: ["哈希传递怎么打下一台", "psexec连不上换哪个", "域内横向哪个手法少留痕", "用票据能登别的机器吗"]
-description: >-
-  Windows lateral movement playbook. Use when pivoting between Windows hosts via PsExec, WMI, WinRM, DCOM, RDP, pass-the-hash, overpass-the-hash, or pass-the-ticket techniques.
+description: Windows lateral movement playbook. Use when pivoting between Windows hosts via PsExec, WMI, WinRM, DCOM, RDP, pass-the-hash, overpass-the-hash, or pass-the-ticket techniques. 口语：哪些远程执行手法好用又少留痕
 ---
 
 # SKILL: Windows Lateral Movement — Expert Attack Playbook

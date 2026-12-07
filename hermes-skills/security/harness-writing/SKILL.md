@@ -10,6 +10,7 @@ description: >-
  A poorly written harness can miss entire subsystem…
 owned: true
 pack: survey-skill
+tags: [effective]
 ---
 
 # harness-writing（测绘引擎）

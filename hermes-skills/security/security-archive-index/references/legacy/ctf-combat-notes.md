@@ -5,9 +5,9 @@ description: >-
   测绘引擎·CTF实战速查手册。工具指纹/漏洞速查/组合链/效率铁律。应对网络探测、指纹采集、漏洞匹配、攻击链构建场景。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/ctf-combat-notes/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ctf-combat-notes/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ctf-combat-notes`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ctf-combat-notes/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ctf-combat-notes`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ctf-combat-notes/…')`，不要相对 `references/legacy/` 解析。
 
 # ctf-combat-notes（测绘引擎）
 

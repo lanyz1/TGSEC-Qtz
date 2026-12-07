@@ -1,4 +1,5 @@
 ---
+layer: material
 name: baoyu-infographic
 aliases: ["做张信息图放报告里", "报告里配个可视化图", "这张图用什么排版好", "信息图风格怎么选"]
 description: "Infographics: 21 layouts x 21 styles (信息图, 可视化)."

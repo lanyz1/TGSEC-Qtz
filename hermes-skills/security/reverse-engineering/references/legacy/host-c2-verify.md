@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/host-c2-verify/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/host-c2-verify/SKILL.md on 2026-10-21 -->
 
 ---
 name: host-c2-verify
@@ -8,7 +8,7 @@ description: >-
  二进制不进 git（卫生），不是禁止做 C2。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/host-c2-verify`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/host-c2-verify/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/host-c2-verify`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/host-c2-verify/…')`，不要相对 `references/legacy/` 解析。
 
 # 授权主机 C2 落地验证（L3）
 

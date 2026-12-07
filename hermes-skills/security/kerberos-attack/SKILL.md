@@ -1,10 +1,9 @@
 ---
 name: kerberos-attack
 aliases: ["SPN打出来怎么破", "asrep拿票离线跑字典", "有票据能直接连机器吗", "银票据自己怎么签"]
-description: >-
- Kerberos 攻击全链：Kerberoasting（SPN 离线破解）、AS-REP Roasting、
- Pass-the-Ticket、Silver Ticket 伪造。用户提到 Kerberoast/AS-REP/Kerberos票据/SPN 时使用。
+description: Kerberos 攻击全链：Kerberoasting（SPN 离线破解）、AS-REP Roasting、 Pass-the-Ticket、Silver Ticket 伪造。用户提到 Kerberoast/AS-REP/Kerberos票据/SPN 时使用。触发词：kerberos attack、Kerberos 攻击、Kerberoasting、AS-REP、SPN 离线破解。
 version: 1.0.0
+tags: [击全, 线破, 全链]
 ---
 
 # Skill: Kerberos 攻击

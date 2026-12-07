@@ -4,9 +4,9 @@ aliases: ["跑分脚本怎么起", "TSec跑分连不上", "提交flag后要close
 description: "跑分评测编排: VPN预检→启容器→提交flag→close。触发: 跑分, TSec, benchmark。"
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/ctf-benchmark-runner/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ctf-benchmark-runner/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ctf-benchmark-runner`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ctf-benchmark-runner/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ctf-benchmark-runner`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ctf-benchmark-runner/…')`，不要相对 `references/legacy/` 解析。
 
 # CTF Benchmark Runner — API 驱动跑分评测编排
 

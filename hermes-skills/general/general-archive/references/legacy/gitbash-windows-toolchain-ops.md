@@ -4,9 +4,9 @@ aliases: ["windows上没linux命令咋办", "win机器缺grep怎么办", "window
 description: Run Linux CLI tools under git-bash on Windows.
 ---
 
-<!-- archived from <DSH_HOME>/skills/software-development/gitbash-windows-toolchain-ops/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/software-development/gitbash-windows-toolchain-ops/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/software-development/gitbash-windows-toolchain-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/gitbash-windows-toolchain-ops/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/software-development/gitbash-windows-toolchain-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/gitbash-windows-toolchain-ops/…')`，不要相对 `references/legacy/` 解析。
 
 # 在 Windows 的 git-bash(MSYS)里跑 Linux 向工具
 

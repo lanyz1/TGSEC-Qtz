@@ -1,7 +1,7 @@
 ---
 name: admin-panel-access-gates
 aliases: ["登录口打不动", "弱口令全试完没结果", "接口一直401", "后台进不去该走哪条"]
-description: Use when an admin panel blocks login or blind XSS.
+description: 后台登录被拦或需盲打 XSS 时的窄口径判定（禁用卡）。通用「登录口打不动 / 弱口令全阴 / 接口稳定 401」走 admin-panel-gate。 口语：Use when an admin panel blocks login or
 ---
 
 # Admin panel access gates

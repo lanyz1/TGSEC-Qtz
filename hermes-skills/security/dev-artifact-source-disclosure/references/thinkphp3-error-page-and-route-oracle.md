@@ -9,7 +9,7 @@
 ```
 GET /任意不存在的路径
 → 200  <title>系统发生错误</title>        (XHTML 1.0 Transitional 是 TP 默认错误模板)
-   FILE: <WORKDIR>/slowquery/slowquery2-master/ThinkPHP/Common/functions.php  LINE: 112
+   FILE: /home/wwwroot/slowquery/slowquery2-master/ThinkPHP/Common/functions.php  LINE: 112
    页脚: ThinkPHP 3.1.3
 ```
 

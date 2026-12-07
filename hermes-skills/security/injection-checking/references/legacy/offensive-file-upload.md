@@ -1,18 +1,18 @@
-<!-- archived from <DSH_HOME>/skills/security/offensive-file-upload/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/offensive-file-upload/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-file-upload/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-file-upload/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/offensive-file-upload/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-file-upload/SKILL.md on 2026-10-21 -->
 
 ---
 name: offensive-file-upload
 description: "File upload vulnerability checklist: MIME type bypass, extension bypass, magic byte manipulation, path traversal in filenames, stored XSS via SVG/HTML upload, server-side processing attacks, and race conditions. Use for assessing file upload endpoints in web app pentests or bug bounty."
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-file-upload`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-file-upload/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-file-upload`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-file-upload/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-file-upload`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-file-upload/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-file-upload`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-file-upload/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-file-upload`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-file-upload/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-file-upload`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-file-upload/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: File Upload Vulnerabilities
 

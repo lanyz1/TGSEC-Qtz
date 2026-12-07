@@ -13,7 +13,7 @@
 报错正文里会给出落盘路径,照它说的跑即可(命令没丢):
 
 ```
-bash C:\Users\<USER>\...\cache\blocked-scripts\blocked-<ts>.sh
+bash C:\Users\<user>\...\cache\blocked-scripts\blocked-<ts>.sh
 ```
 
 ## 预防法(三条都做)

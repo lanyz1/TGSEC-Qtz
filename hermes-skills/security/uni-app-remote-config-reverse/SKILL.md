@@ -1,7 +1,8 @@
 ---
 name: uni-app-remote-config-reverse
 aliases: ["真实接口藏在加密配置里", "远程配置加密怎么解", "前端配置里找不到api地址", "前端把真接口藏起来了"]
-description: "Use when uni-app hides real API in encrypted remote config."
+description: Use when uni-app hides real API in encrypted remote config. 口语：Use when uniapp hides real API in encryp
+tags: [hides, uniapp]
 ---
 
 # uni-app 远程配置域轮换 + 加密 API 逆向

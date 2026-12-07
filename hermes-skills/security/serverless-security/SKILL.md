@@ -1,7 +1,7 @@
 ---
 name: serverless-security
 aliases: ["云函数触发器配错了", "函数权限开太大有风险吗", "无服务器架构怎么测", "函数角色能不能提权"]
-description: ⚡ 无服务器架构安全 (Serverless Security)
+description: ⚡ 无服务器架构安全 (Serverless Security) 口语：云函数那块函数权限和触发器配置老出问题
 ---
 
 # ⚡ 无服务器架构安全 (Serverless Security)

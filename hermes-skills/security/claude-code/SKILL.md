@@ -1,4 +1,5 @@
 ---
+layer: material
 name: claude-code
 aliases: ["命令行里让它写代码", "让它自己改代码提PR", "AI自动改代码开分支", "叫它把功能写完提交"]
 description: "Delegate coding to Claude Code CLI (features, PRs)."

@@ -8,9 +8,9 @@ description: >-
   逆向分诊走 reverse-engineering。授权业务站不要用本卡替代专链。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/ctf-sandbox/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ctf-sandbox/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ctf-sandbox`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ctf-sandbox/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ctf-sandbox`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ctf-sandbox/…')`，不要相对 `references/legacy/` 解析。
 
 # CTF / 靶场（路由卡）
 

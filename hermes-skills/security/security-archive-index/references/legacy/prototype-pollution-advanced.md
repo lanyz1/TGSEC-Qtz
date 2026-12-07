@@ -5,9 +5,9 @@ description: >-
   Advanced prototype pollution playbook — server-side RCE, client-side gadgets, filter bypasses, and detection techniques. Companion to ../prototype-pollution/ for basics. Use when you've confirmed pollution and need to escalate to code execution or find framework-specific gadgets.
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/prototype-pollution-advanced/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/prototype-pollution-advanced/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/prototype-pollution-advanced`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/prototype-pollution-advanced/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/prototype-pollution-advanced`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/prototype-pollution-advanced/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: Prototype Pollution Advanced — RCE & Gadget Exploitation
 

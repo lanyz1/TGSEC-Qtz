@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/ollama-unauth/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ollama-unauth/SKILL.md on 2026-10-21 -->
 
 ---
 name: ollama-unauth
@@ -8,7 +8,7 @@ description: >-
   CVE-2024-37032、CVE-2026-7020 时使用。默认只 GET。广谱 1day 走 1day-nuclei-kit。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ollama-unauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ollama-unauth/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ollama-unauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ollama-unauth/…')`，不要相对 `references/legacy/` 解析。
 
 # Ollama 未授权 API
 

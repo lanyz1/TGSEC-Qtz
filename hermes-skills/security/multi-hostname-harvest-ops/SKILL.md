@@ -2,6 +2,7 @@
 name: multi-hostname-harvest-ops
 aliases: ["一个后端解析好多域名", "同个ip绑了一堆站点", "多域名怎么收集全", "证书里翻出来的域名怎么用"]
 description: Use when one backend answers on several hostnames.
+tags: [several, answers]
 ---
 
 # 多域名同后端 · 批量采集保活

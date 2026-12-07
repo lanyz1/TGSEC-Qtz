@@ -6,9 +6,9 @@ version: 0.1.0
 tags: [metabase, superset, bi, data-exfiltration, mbql, csv-export]
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/bi-platform-exfiltration/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/bi-platform-exfiltration/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/bi-platform-exfiltration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/bi-platform-exfiltration/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/bi-platform-exfiltration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/bi-platform-exfiltration/…')`，不要相对 `references/legacy/` 解析。
 
 # BI/分析台 → 数据仓库批量外带（Metabase 实拍为主）
 

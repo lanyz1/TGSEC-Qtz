@@ -139,7 +139,7 @@ BOOL TestIntegrityRestrictions(const char* label) {
 
     // Test 1: Write to user profile
     printf("    [TEST] Write to %%USERPROFILE%%\\il_test.txt: ");
-    FILE* f = fopen("C:\\Users\\<USER>\\il_test.txt", "w");
+    FILE* f = fopen("C:\\Users\\dev\\il_test.txt", "w");
     if (f) {
         fprintf(f, "test from %s IL\n", label);
         fclose(f);
@@ -174,7 +174,7 @@ BOOL TestIntegrityRestrictions(const char* label) {
 
     // Test 4: Read from user profile
     printf("    [TEST] Read from %%USERPROFILE%%\\Desktop\\desktop.ini: ");
-    f = fopen("C:\\Users\\<USER>\\Desktop\\desktop.ini", "r");
+    f = fopen("C:\\Users\\dev\\Desktop\\desktop.ini", "r");
     if (f) {
         fclose(f);
         printf("SUCCESS\n");

@@ -1,4 +1,5 @@
 ---
+layer: material
 name: ai-image-gen-integration
 aliases: ["做AI写真站怎么接", "结婚照生成用哪家接口", "APIMart网关怎么配", "人脸一致性老是崩"]
 description: AI生图/写真站建设:APIMart网关接入与人像一致性实测选型。触发:AI写真, 结婚照, APIMart, 生图。

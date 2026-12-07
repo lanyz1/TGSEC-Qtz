@@ -5,9 +5,9 @@ description: HackerOne 赏金项目 scope-guard 流程 — 读取 program scope�
 requires_target: false
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/hackerone/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hackerone/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/hackerone`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/hackerone/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/hackerone`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hackerone/…')`，不要相对 `references/legacy/` 解析。
 
 # HackerOne 赏金 scope-guard Skill
 

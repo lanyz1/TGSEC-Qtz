@@ -4,9 +4,9 @@ aliases: ["登录密码别落地", "密码只走vault通道", "带验证码的�
 description: Use when 登录带密码/验证码的站点：密码只走 vault 通道。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/vault-credential-login/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/vault-credential-login/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/vault-credential-login`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/vault-credential-login/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/vault-credential-login`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/vault-credential-login/…')`，不要相对 `references/legacy/` 解析。
 
 # 密码 / 验证码登录：只走 vault 通道
 

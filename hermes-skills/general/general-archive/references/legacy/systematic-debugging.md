@@ -12,9 +12,9 @@ metadata:
     related_skills: [test-driven-development, subagent-driven-development]
 ---
 
-<!-- archived from <DSH_HOME>/skills/software-development/systematic-debugging/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/software-development/systematic-debugging/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/software-development/systematic-debugging`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/software-development/systematic-debugging/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/software-development/systematic-debugging`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/software-development/systematic-debugging/…')`，不要相对 `references/legacy/` 解析。
 
 # Systematic Debugging
 

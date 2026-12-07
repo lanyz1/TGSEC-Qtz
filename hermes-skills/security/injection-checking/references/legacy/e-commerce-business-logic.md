@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/e-commerce-business-logic/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/e-commerce-business-logic/SKILL.md on 2026-10-21 -->
 
 ---
 name: e-commerce-business-logic
@@ -6,7 +6,7 @@ description: >-
   测绘引擎·电商号铺类目标全程复刻打法手册。照着一步步做，直到成功。覆盖资产枚举→免付充值→自助API key→批量提库存。照TG号铺实战报告的完整流程执行。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/e-commerce-business-logic`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/e-commerce-business-logic/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/e-commerce-business-logic`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/e-commerce-business-logic/…')`，不要相对 `references/legacy/` 解析。
 
 # e-commerce-business-logic（测绘引擎）
 

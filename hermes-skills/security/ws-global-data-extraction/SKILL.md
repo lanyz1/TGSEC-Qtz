@@ -1,7 +1,7 @@
 ---
 name: ws-global-data-extraction
 aliases: ["长连接全量数据怎么拉", "注册绕过拉全量数据", "长连接服务数据导不下来", "接口并发批量拉数据"]
-description: WS 协议全局数据接口批量提取(注册绕过+并发+池子估算)。
+description: WS 协议全局数据接口批量提取(注册绕过+并发+池子估算)。 口语：长连接服务的全量数据怎么批量拉下来
 version: 1.0.0
 license: MIT
 platforms: [windows, linux, macos]

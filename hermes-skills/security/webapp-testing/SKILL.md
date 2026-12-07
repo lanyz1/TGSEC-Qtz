@@ -7,6 +7,7 @@ description: >-
  screenshots, and viewing browser logs.
 owned: true
 pack: survey-skill
+tags: [interacting]
 ---
 
 # webapp-testing（测绘引擎）

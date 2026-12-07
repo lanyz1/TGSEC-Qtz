@@ -33,11 +33,11 @@
 
 ```python
 # 拉：远端 tar 出来直接本地解
-inner = "cd <DSH_HOME>/skills && tar czf - " + " ".join(shlex.quote(d) for d in dirs)
+inner = "cd /root/.hermes/skills && tar czf - " + " ".join(shlex.quote(d) for d in dirs)
 p1 = subprocess.Popen(cmd, stdout=PIPE); subprocess.run(["tar","xzf","-","-C",DEST], stdin=p1.stdout)
 
 # 推：本地 tar 出去，远端 tar xzf -
-inner = "mkdir -p <DSH_HOME>/skills && cd <DSH_HOME>/skills && tar xzf -"
+inner = "mkdir -p /root/.hermes/skills && cd /root/.hermes/skills && tar xzf -"
 # 两跳：外层 sshpass 到 jump，内层整串用 shlex.quote 当单参数压过去
 outer = "sshpass -p %s ssh %s root@%s %s" % (shlex.quote(PW), " ".join(SSH), host, shlex.quote(inner))
 ```

@@ -1,6 +1,5 @@
 ---
 name: frontend-key-material-replay
-aliases: ["密钥写在前端包里", "前端硬编码key能直接调", "拿包里的key重放请求", "签名密钥泄露了"]
 description: "Use when API crypto keys ship in the client bundle."
 version: 0.1.0
 tags: [crypto-envelope, rsa-private-key, aes-ecb, client-side-keys, offline-replay, api-reversing, ruoyi, uni-app]

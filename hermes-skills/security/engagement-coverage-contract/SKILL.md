@@ -50,7 +50,7 @@ tags: [作业流程, 覆盖合同, 验收判据, 穷尽标准, checklist, covera
 
 ```bash
 # 源1：bundle 静态提取
-python3 <DSH_HOME>/skills/security/spa-js-api-mapping/scripts/*.py 2>/dev/null || \
+python3 /root/.hermes/skills/security/spa-js-api-mapping/scripts/*.py 2>/dev/null || \
   grep -hoE '"/[a-zA-Z0-9_/-]{3,60}"' *.js | sort -u > src_bundle.txt
 # 源2：抓包（浏览器 devtools -> save all as HAR，再抽 URL）
 python3 - <<'EOF'

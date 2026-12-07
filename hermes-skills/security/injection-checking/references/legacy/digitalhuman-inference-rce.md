@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/digitalhuman-inference-rce/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/digitalhuman-inference-rce/SKILL.md on 2026-10-21 -->
 
 ---
 name: digitalhuman-inference-rce
@@ -11,7 +11,7 @@ description: >-
   通用 ;id 命令注入不走这张。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/digitalhuman-inference-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/digitalhuman-inference-rce/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/digitalhuman-inference-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/digitalhuman-inference-rce/…')`，不要相对 `references/legacy/` 解析。
 
 # 数字人推理管道 RCE
 

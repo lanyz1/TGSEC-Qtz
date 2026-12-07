@@ -1,6 +1,5 @@
 ---
 name: posture-assessment
-aliases: ["整体安全情况评估一下", "边界防护有没有漏", "权限控制做得怎么样", "这套系统安不安全"]
 description: Security posture assessment — automated security evaluation, boundary verification, access control audit. Trigger: assess posture, security assessment, posture check, boundary verify, access audit, 安全评估, 边界验证.
 ---
 

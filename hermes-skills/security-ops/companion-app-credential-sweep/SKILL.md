@@ -1,7 +1,7 @@
 ---
 name: companion-app-credential-sweep
 aliases: ["伴生app用主站手机号撞", "同个手机号能不能登小号", "伴生客户端拿名单当账号", "小号复用主站账号"]
-description: "Use when a companion IM app shares the platform phone list."
+description: 伴生客户端凭据收割：同一平台下的 IM/伴生 App 复用主站手机号名单时，如何把名单变成可用账号。触发词：伴生 App、companion app、共享手机号、同平台账号撞库。
 version: 1.0.0
 tags: [companion-app, im, credential-sweep, tor, socks-auth, population-oracle]
 ---

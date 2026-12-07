@@ -7,9 +7,9 @@ metadata:
   tags: [渗透测试, penetration-testing, 红队]
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/zero-day-discovery/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/zero-day-discovery/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/zero-day-discovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/zero-day-discovery/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/zero-day-discovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/zero-day-discovery/…')`，不要相对 `references/legacy/` 解析。
 
 ## 0day 自主发现引擎（全网搜不到漏洞时自己挖）
 

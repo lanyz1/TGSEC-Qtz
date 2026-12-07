@@ -1,4 +1,5 @@
 ---
+layer: material
 name: node-inspect-debugger
 aliases: ["调试端口能连吗", "inspect端口挂上去调试", "9229端口没关", "连node进程看变量"]
 description: "Debug Node.js via --inspect + Chrome DevTools Protocol CLI."

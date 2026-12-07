@@ -6,9 +6,9 @@ version: 1.0.0
 tags: [network, recon, proxy, allowlist, false-positive, vpn]
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/egress-path-triage/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/egress-path-triage/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/egress-path-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/egress-path-triage/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/egress-path-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/egress-path-triage/…')`，不要相对 `references/legacy/` 解析。
 
 # 出口路径三段判定（代理 / 端口 / 目标 allowlist）
 

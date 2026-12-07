@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/c2-zero-trust-console/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/c2-zero-trust-console/SKILL.md on 2026-10-21 -->
 
 ---
 name: c2-zero-trust-console
@@ -11,7 +11,7 @@ description: >-
   支付假付、彩虹易 return_url 不并进本卡。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/c2-zero-trust-console`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/c2-zero-trust-console/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/c2-zero-trust-console`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/c2-zero-trust-console/…')`，不要相对 `references/legacy/` 解析。
 
 # C2 零信任控制台（测绘引擎）
 

@@ -1,6 +1,6 @@
 # ai-customer-service-killchain — 全文续篇
 
-> 主卡保留前 14 节；本文件从第 15 节起。原文件：`<DSH_HOME>/skills/security/ai-customer-service-killchain/SKILL.md`
+> 主卡保留前 14 节；本文件从第 15 节起。原文件：`/root/.hermes/skills/security/ai-customer-service-killchain/SKILL.md`
 
 ## 3. 七条攻击路径(可独立执行;一条堵死就换下一条)
 

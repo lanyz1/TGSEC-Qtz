@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/prompt-injection-defense/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/prompt-injection-defense/SKILL.md on 2026-10-21 -->
 
 ---
 name: prompt-injection-defense
 description: 🧪 LLM提示注入与安全防护 (Prompt Injection & Defense)
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/prompt-injection-defense`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/prompt-injection-defense/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/prompt-injection-defense`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/prompt-injection-defense/…')`，不要相对 `references/legacy/` 解析。
 
 # 🧪 LLM提示注入与安全防护 (Prompt Injection & Defense)
 # 🧪 LLM提示注入与安全防护 (Prompt Injection & Defense)

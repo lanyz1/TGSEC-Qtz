@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/re-pwn/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/re-pwn/SKILL.md on 2026-10-21 -->
 
 ---
 name: re-pwn
@@ -8,7 +8,7 @@ description: >
 capabilities: [exploit-development]
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/re-pwn`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/re-pwn/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/re-pwn`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-pwn/…')`，不要相对 `references/legacy/` 解析。
 
 # CTF pwn 入门（栈溢出 / 格式化字符串 / ret2libc）
 

@@ -12,7 +12,7 @@ location: D:\测绘引擎\tools\ops\console_flash_hunter.py
 ## 用法
 ```bash
 # 务必 pythonw.exe 启动（否则自己的控制台污染观测）
-"C:\Users\<USER>\AppData\Local\hermes\hermes-agent\venv\Scripts\pythonw.exe" \
+"C:\Users\Administrator\AppData\Local\hermes\hermes-agent\venv\Scripts\pythonw.exe" \
   "D:\测绘引擎\tools\ops\console_flash_hunter.py" --minutes 20 \
   --out "D:\tmp\flash.txt"
 ```

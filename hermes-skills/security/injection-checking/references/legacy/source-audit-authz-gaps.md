@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/source-audit-authz-gaps/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/source-audit-authz-gaps/SKILL.md on 2026-10-21 -->
 
 ---
 name: source-audit-authz-gaps
 description: "源码审计找授权/校验缺失(路由/注解中间件差分、fail-open、网关单闸门)。触发: 差异法, 权限覆盖率, 越权审计。"
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/source-audit-authz-gaps`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/source-audit-authz-gaps/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/source-audit-authz-gaps`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/source-audit-authz-gaps/…')`，不要相对 `references/legacy/` 解析。
 
 # 源码审计: 找授权与校验缺失
 

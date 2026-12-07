@@ -1,4 +1,5 @@
 ---
+layer: material
 name: evaluating-llms-harness
 aliases: ["跑大模型评测榜单", "MMLU分数怎么测", "模型跑分用啥工具"]
 description: "lm-eval-harness: benchmark LLMs (MMLU, GSM8K, etc.)."

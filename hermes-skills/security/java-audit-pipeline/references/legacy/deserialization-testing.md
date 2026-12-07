@@ -1,7 +1,7 @@
-<!-- archived from <DSH_HOME>/skills/security/deserialization-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/deserialization-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/deserialization-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/deserialization-testing/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/deserialization-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/deserialization-testing/SKILL.md on 2026-10-21 -->
 
 ---
 name: deserialization-testing
@@ -9,11 +9,11 @@ description: 反序列化漏洞深度攻防专业技能：Java原生反序列化
 version: 3.0.0
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/deserialization-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/deserialization-testing/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/deserialization-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/deserialization-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/deserialization-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/deserialization-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/deserialization-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/deserialization-testing/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/deserialization-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/deserialization-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/deserialization-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/deserialization-testing/…')`，不要相对 `references/legacy/` 解析。
 
 # 反序列化漏洞深度攻防技能
 

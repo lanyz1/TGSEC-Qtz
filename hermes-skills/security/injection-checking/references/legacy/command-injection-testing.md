@@ -1,7 +1,7 @@
-<!-- archived from <DSH_HOME>/skills/security/command-injection-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/security/command-injection-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/command-injection-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/command-injection-testing/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/security/command-injection-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/command-injection-testing/SKILL.md on 2026-10-21 -->
 
 ---
 name: command-injection-testing
@@ -9,11 +9,11 @@ description: OS命令注入深度测试技能：全平台命令连接符/分隔�
 version: 2.0.0
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/command-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/command-injection-testing/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/security/command-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/command-injection-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/command-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/command-injection-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/command-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/command-injection-testing/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/command-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/command-injection-testing/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/command-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/command-injection-testing/…')`，不要相对 `references/legacy/` 解析。
 
 # OS命令注入深度测试技能
 

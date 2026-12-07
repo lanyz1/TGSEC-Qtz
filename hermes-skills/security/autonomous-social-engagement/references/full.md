@@ -1,6 +1,6 @@
 # autonomous-social-engagement — 全文续篇
 
-> 主卡保留前 7 节；本文件从第 8 节起。原文件：`<DSH_HOME>/skills/security/autonomous-social-engagement/SKILL.md`
+> 主卡保留前 7 节；本文件从第 8 节起。原文件：`/root/.hermes/skills/security/autonomous-social-engagement/SKILL.md`
 
 ## Phase 4: 钓鱼链构造
 

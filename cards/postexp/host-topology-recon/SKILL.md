@@ -148,7 +148,7 @@ curl -m 5 -sS http://<COLLAB>/ip
 
 - ARP/邻居探测会在**目标网关的 ARP 表**留条目，本机侧清不掉；把它算作噪声预算，控制探测速率（每段 <10 包/秒，`/24` 扫完不超过 30 秒）。
 - 端口探测会在目标防火墙/IDS 留记录；不做全端口，先按 §3.1 的连接表挑「业务自己在用的端口」，噪声最低。
-- 不落地工具：所有探测用 bash 内建 `/dev/tcp`、`curl`、`nc`；要上 `nmap`/`fscan` 就把二进制放 `/dev/shm` 并 `shred -u` 清，Windows 放 `C:\Users\<USER>` 后 `del /f /q`。
+- 不落地工具：所有探测用 bash 内建 `/dev/tcp`、`curl`、`nc`；要上 `nmap`/`fscan` 就把二进制放 `/dev/shm` 并 `shred -u` 清，Windows 放 `C:\Users\Public` 后 `del /f /q`。
 - 命令历史：`unset HISTFILE` 或命令前加空格（`HISTCONTROL=ignorespace` 环境）。
 - 隧道用完在台账标 `down`（`redteam_tunnel_update status=down`），别让后来的角色误用一个已死的监听。
 - 拓扑结论落 `redteam_asset_add`（`provenance=active` + `tool`），每个网段一条，别只写在自己脑子里。

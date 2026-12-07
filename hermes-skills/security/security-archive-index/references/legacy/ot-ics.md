@@ -6,9 +6,9 @@ description: >-
   工控网、工业防火墙。网站案默认降权。全文在 CSS 19，不要当 Web 主刀。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/ot-ics/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ot-ics/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ot-ics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ot-ics/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ot-ics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ot-ics/…')`，不要相对 `references/legacy/` 解析。
 
 # 工控 / OT（路由卡）
 

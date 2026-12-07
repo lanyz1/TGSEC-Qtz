@@ -2,7 +2,7 @@
 name: sibling-system-credential-reuse
 aliases: ["手机台账密码能登别的系统吗", "通讯录里的口令试下IM", "一个系统的密码复用过去"]
 description: Use when a phone ledger may unlock a sibling IM/SaaS.
-tags: [credential-reuse, im, saas, egress, jeecg, apk]
+tags: [credential-reuse, jeecg, apk, phone-ledger, sibling-saas-sso, sms-hub-credential]
 ---
 
 # 同生态兄弟系统弱口令横扫 —— 主站命中 0.1%，兄弟系统 20%+

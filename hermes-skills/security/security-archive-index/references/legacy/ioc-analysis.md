@@ -8,9 +8,9 @@ metadata:
   mitre_attack: "T1583,T1584,T1588,T1608,T1071"
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/ioc-analysis/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ioc-analysis/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ioc-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ioc-analysis/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ioc-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ioc-analysis/…')`，不要相对 `references/legacy/` 解析。
 
 # IOC 分析与对抗
 

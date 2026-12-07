@@ -80,7 +80,7 @@ git fetch origin -q && git merge --ff-only origin/master -q
 再在远端抽查**文件内容**（不是 HEAD）：
 
 ```bash
-ssh .31 "cd <REPO> && grep -c '2,923' README.md START.md \
+ssh .31 "cd /root/TGSEC-Qtzuu && grep -c '2,923' README.md START.md \
   && grep -c '八、同日后续' docs/updates/UPDATE-2026-11-21.md"
 ```
 

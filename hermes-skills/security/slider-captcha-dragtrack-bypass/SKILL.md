@@ -1,7 +1,7 @@
 ---
 name: slider-captcha-dragtrack-bypass
 aliases: ["滑块要交轨迹怎么过", "拖动轨迹怎么伪造", "滑块要移动距离和轨迹"]
-description: Use when a slider captcha needs moveX + dragTrack.
+description: Use when a slider captcha needs moveX + dragTrack. 口语：滑块验证码要提交移动距离和拖动轨迹
 version: 1.0.0
 tags: [captcha, slider, drag-track, registration, cn-app, opencv]
 ---

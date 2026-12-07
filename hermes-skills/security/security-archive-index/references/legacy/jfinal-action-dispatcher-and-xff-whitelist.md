@@ -4,9 +4,9 @@ aliases: ["jfinal那个裸入口能进吗", "若依IP白名单怎么绕", "改XF
 description: Use when JFinal 动作分发站或 RuoYi IP白名单登录. 裸 context 分发入口探测+三态判别.
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/jfinal-action-dispatcher-and-xff-whitelist/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/jfinal-action-dispatcher-and-xff-whitelist/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/jfinal-action-dispatcher-and-xff-whitelist`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/jfinal-action-dispatcher-and-xff-whitelist/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/jfinal-action-dispatcher-and-xff-whitelist`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/jfinal-action-dispatcher-and-xff-whitelist/…')`，不要相对 `references/legacy/` 解析。
 
 # JFinal 动作分发站 与 XFF 白名单绕过
 

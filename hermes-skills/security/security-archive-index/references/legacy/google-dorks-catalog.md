@@ -12,9 +12,9 @@ tags: [meta, google-dorks, secrets, passive-recon, osint]
 category: meta
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/google-dorks-catalog/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/google-dorks-catalog/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/google-dorks-catalog`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/google-dorks-catalog/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/google-dorks-catalog`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/google-dorks-catalog/…')`，不要相对 `references/legacy/` 解析。
 
 # Google Dorks Catalog -- Exposed Configs & Secrets
 

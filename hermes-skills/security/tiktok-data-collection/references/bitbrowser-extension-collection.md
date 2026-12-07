@@ -29,7 +29,7 @@ manifest      permissions: storage/scripting/tabs; host_permissions: https://*.t
 - **上传放 background**（content 的 fetch 受页面 CORS 限制；background fetch 无 CORS）
 - 作品字段映射与 tk_ck_gui 一致：`video.cover` 字符串 URL(或 originCover) → coverUrl；videoUrl 构造 `https://www.tiktok.com/@handle/video/<id>`；stats playCount/diggCount/commentCount/collectCount
 - 真实作品数：读 SSR `__UNIVERSAL_DATA_FOR_REHYDRATION__` 的 user-detail stats.videoCount
-- 安装：比特窗口 chrome://extensions → 开发者模式 → 加载已解压；扩展产物目录 `C:\Users\<USER>\Desktop\ttck\extension-tikflow\`（zip: TikFlow采集助手_v0.1.0.zip）
+- 安装：比特窗口 chrome://extensions → 开发者模式 → 加载已解压；扩展产物目录 `C:\Users\Administrator\Desktop\ttck\extension-tikflow\`（zip: TikFlow采集助手_v0.1.0.zip）
 
 ## 待验证点（PoC 未闭环）
 - 登录态主页 item_list 是否触发（游客模式实测触发；登录态此前在服务器端测试"不触发"——扩展里 hook+滚动实测待做）

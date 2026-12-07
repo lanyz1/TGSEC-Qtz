@@ -81,7 +81,7 @@ systemctl start systemd-journald.socket systemd-journald.service
 ## 6. 时间戳
 
 ```bash
-touch -d "$(stat -c %y <WORKDIR>/site/index.php)" <WORKDIR>/site/.user.ini   # 抄邻居
+touch -d "$(stat -c %y /home/www/site/index.php)" /home/www/site/.user.ini   # 抄邻居
 touch -d "2024-06-28 12:36:11" /etc/passwd /etc/shadow /root/.ssh/authorized_keys \
       /var/spool/cron/root /usr/local/sbin/<helper>
 ```

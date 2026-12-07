@@ -1,4 +1,5 @@
 ---
+layer: material
 name: findmy
 aliases: ["查苹果设备在哪", "Mac上看设备定位", "找一下丢的设备"]
 description: "Track Apple devices/AirTags via FindMy.app on macOS."

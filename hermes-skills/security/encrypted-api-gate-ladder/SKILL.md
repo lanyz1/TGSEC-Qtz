@@ -1,7 +1,7 @@
 ---
 name: encrypted-api-gate-ladder
 aliases: ["加密接口怎么一层层往下拆", "API加密拦住怎么往下走", "接口全是密文从哪破", "加密网关怎么一步步过"]
-description: "Use when an encrypted API refuses — triage the gate."
+description: Use when an encrypted API refuses — triage the gate. 口语：怎么一层层往下拆
 ---
 
 # 加密 API 的闸门阶梯（先判层，再改代码）

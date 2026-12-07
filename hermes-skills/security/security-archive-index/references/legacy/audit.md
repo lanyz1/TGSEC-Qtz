@@ -4,9 +4,9 @@ aliases: ["工控合规怎么审", "IEC62443对一遍", "工控那套合规检�
 description: 📋 工控安全合规审计 - IEC 62443 (ICS Compliance Audit - IEC 62443)
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/audit/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/audit/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/audit/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/audit/…')`，不要相对 `references/legacy/` 解析。
 
 # 📋 工控安全合规审计 - IEC 62443 (ICS Compliance Audit - IEC 62443)
 # 📋 工控安全合规审计 - IEC 62443 (ICS Compliance Audit - IEC 62443)

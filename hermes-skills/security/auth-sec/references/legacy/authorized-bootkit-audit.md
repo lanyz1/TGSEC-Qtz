@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/authorized-bootkit-audit/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/authorized-bootkit-audit/SKILL.md on 2026-10-21 -->
 
 ---
 name: authorized-bootkit-audit
@@ -7,7 +7,7 @@ description: >-
   默认只读。标记只写案卷，不改 MBR/ESP。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/authorized-bootkit-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/authorized-bootkit-audit/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/authorized-bootkit-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/authorized-bootkit-audit/…')`，不要相对 `references/legacy/` 解析。
 
 # 授权启动链审计（测绘引擎）
 

@@ -1,4 +1,5 @@
 ---
+layer: material
 name: heartmula
 aliases: ["输入歌词直接出歌", "类似Suno的写歌工具", "拿歌词生成一首歌", "做首歌要填什么标签"]
 description: "HeartMuLa: Suno-like song generation from lyrics + tags."

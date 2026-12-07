@@ -1,10 +1,7 @@
 ---
 name: anti-debugging-techniques
 aliases: ["程序检测到调试器", "反调试怎么绕过", "ptrace被占了连不上", "ida附加不上进程"]
-description: >-
-  测绘引擎·Anti-debugging detection and bypass playbook. Use when reversing protected binaries
-   that detect debuggers via ptrace, PEB flags, timing checks, or signal/exception handler
-  s on Linux and Windows.
+description: 测绘引擎·Anti-debugging detection and bypass playbook. Use when reversing protected binaries that detect debuggers via ptrace, PEB flags, timing checks, or signal/exception handler s on Linux and Windows. 口语：遇到反调试检测该怎么定位并绕过
 ---
 
 # anti-debugging-techniques（测绘引擎）

@@ -4,16 +4,16 @@ aliases: ["95306菜单B对不上", "采集机挂了怎么查", "池里家数不�
 description: 95306数据池/菜单B/bot运维与菜单样式对齐, 触发词 95306 菜单B 菜单样式 补漏 采集机 采集端 机队体检 代码漂移 数据池 bot 面板对齐 计数口径 家数对不上 池内 平台
 ---
 
-<!-- archived from <DSH_HOME>/skills/monitoring/95306-data-collection-ops/SKILL.md on 2026-10-21 -->
-<!-- archived from <DSH_HOME>/skills/monitoring/95306-data-collection-ops/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/monitoring/95306-data-collection-ops/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/monitoring/95306-data-collection-ops/SKILL.md on 2026-10-21 -->
 
-<!-- archived from <DSH_HOME>/skills/monitoring/95306-data-collection-ops/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/monitoring/95306-data-collection-ops/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/monitoring/95306-data-collection-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/monitoring/95306-data-collection-ops/…')`，不要相对 `references/legacy/` 解析。
-> 归档卡：原目录 `<DSH_HOME>/skills/monitoring/95306-data-collection-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/monitoring/95306-data-collection-ops/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/monitoring/95306-data-collection-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/monitoring/95306-data-collection-ops/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/monitoring/95306-data-collection-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/monitoring/95306-data-collection-ops/…')`，不要相对 `references/legacy/` 解析。
 
 
-> 归档卡：原目录 `<DSH_HOME>/skills/monitoring/95306-data-collection-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/monitoring/95306-data-collection-ops/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/monitoring/95306-data-collection-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/monitoring/95306-data-collection-ops/…')`，不要相对 `references/legacy/` 解析。
 
 # 95306 数据采集/补漏/展示系统运维
 

@@ -4,9 +4,9 @@ aliases: ["Eino技能包怎么跑", "满配示例技能在哪", "HTTP包内路�
 description: 满配示例技能包：SKILL.md + scripts/、references/、assets/ 等可选目录；验证 Eino skill 与 HTTP 包内路径（仅授权安全测试与教学）。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/cyberstrike-eino-demo/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/cyberstrike-eino-demo/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/cyberstrike-eino-demo`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/cyberstrike-eino-demo/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/cyberstrike-eino-demo`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cyberstrike-eino-demo/…')`，不要相对 `references/legacy/` 解析。
 
 # CyberStrike × Eino 满配技能演示
 

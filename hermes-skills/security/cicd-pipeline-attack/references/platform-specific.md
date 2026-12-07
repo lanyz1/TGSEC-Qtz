@@ -299,7 +299,7 @@ output "secret" {
 
 | 路径 | 内容 |
 |---|---|
-| `<WORKDIR>/.git-credentials` | VCS 访问凭据 |
+| `/home/atlantis/.git-credentials` | VCS 访问凭据 |
 | `/atlantis-data/atlantis.db` | VCS 凭据（含更多信息） |
 | `/atlantis-data/repos/<org>/<repo>/<pr>/<ws>/<dir>/.terraform/terraform.tfstate` | Terraform State |
 | `/proc/1/environ` | 环境变量（含 Provider 凭据） |

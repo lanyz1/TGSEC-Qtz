@@ -5,6 +5,7 @@ description: "PHP 安全特性绕过：disable_functions 和 open_basedir 限制
 metadata:
   tags: "disable_functions,open_basedir,php,bypass,rce,webshell,LD_PRELOAD,putenv,FFI,iconv,imagick,绕过,沙箱逃逸"
   category: "exploit"
+tags: [性绕, 全特]
 ---
 
 # PHP 安全特性绕过方法论

@@ -1,6 +1,6 @@
 # safe-bulk-cleanup — 全文续篇
 
-> 主卡保留前 1 节；本文件从第 2 节起。原文件：`<DSH_HOME>/skills/devops/safe-bulk-cleanup/SKILL.md`
+> 主卡保留前 1 节；本文件从第 2 节起。原文件：`/root/.hermes/skills/devops/safe-bulk-cleanup/SKILL.md`
 
 ## Workflow
 
@@ -75,7 +75,7 @@ The case dir can be gone while the conversation store still holds the same secre
 ### Step 2 — triage & provenance (critical pass)
 - **Open handles:** scan /proc cwd + fd symlinks for candidates (`ls -l /proc/[0-9]*/cwd 2>/dev/null | grep <pat>`; loop fds too). Any hit = keep.
 - **Other agents/profiles sharing the box:** check their cron, processes.json, session stores. Read-only only — never modify another profile's files. Another profile's active material → keep.
-- **Multi-bot shared host — hot-zone map FIRST:** `ls -l /proc/[0-9]*/cwd 2>/dev/null | grep -o "/root/cases/[^/]*" | sort | uniq -c | sort -rn` — any case dir with live processes = a running task (often another bot's) → 永不触碰. Then 4-check every retirement candidate: hot/fd scan → path refs in `/etc/cron.d/*` + `<DSH_HOME>/scripts/*` + cron jobs → `session_search` ownership → finality markers in its final report (完结封卷/FINAL = retire-able; 持续中/未拿/未拖 = keep). **Borrowed-key rule:** a cold case whose SSH keys are reread by another bot's running tunnel keepalive (`grep -rl <keypath> /root/cases/<other>/`) is off-limits even with zero cwd/fd hits. Full playbook + verdicts + retire protocol: `references/shared-agent-host-deletion-scope.md`.
+- **Multi-bot shared host — hot-zone map FIRST:** `ls -l /proc/[0-9]*/cwd 2>/dev/null | grep -o "/root/cases/[^/]*" | sort | uniq -c | sort -rn` — any case dir with live processes = a running task (often another bot's) → 永不触碰. Then 4-check every retirement candidate: hot/fd scan → path refs in `/etc/cron.d/*` + `/root/.hermes/scripts/*` + cron jobs → `session_search` ownership → finality markers in its final report (完结封卷/FINAL = retire-able; 持续中/未拿/未拖 = keep). **Borrowed-key rule:** a cold case whose SSH keys are reread by another bot's running tunnel keepalive (`grep -rl <keypath> /root/cases/<other>/`) is off-limits even with zero cwd/fd hits. Full playbook + verdicts + retire protocol: `references/shared-agent-host-deletion-scope.md`.
 - **Who wrote it & when:** Hermes profile `sessions/request_dump_*.json` timestamps reveal which session was live when dirs were written.
 - Classify each item: DELETE (staging, caches, stale backups, absorbed source dumps) / ARCHIVE+DELETE (campaign workspaces with reports+creds+loot) / KEEP (tooling, infrastructure, user's active ops) / ASK (irreplaceable + ambiguous).
 
@@ -184,7 +184,7 @@ When disk panic or explicit cleanup with no keep-list debate:
 - Force-copy oversized deliverables (e.g. `FULL_USERS_PARTIAL.json` >256K) outside the archive size cap — don't rely on the generic ≤256K filter alone.
 - When the user was shown a candidate list in your report and replies 「都删除」, that authorizes exactly that list (+ obvious trash discovered); keep small safety artifacts and disclose rather than deciding silently.
 - **「全部都清」 after a per-case inventory is a scope escalation, not a request to repeat the inventory.** The prior "others untouched" stance is suspended **only** by that explicit whole-root confirmation. Confirm the exact path/contents once; then delete the whole root and report the cross-tenant impact plainly. Do not ask a second time, and do not quietly delete only your own cases.
-- **The unit of deletion must be the named root.** `/root/cases` being purged does not authorize `<DSH_HOME>`, toolchains, `.cache`, models, or `case_*` siblings outside it. Conversely, `rm -rf /root/cases/*` can miss dotdirs and is harder to audit than `rm -rf -- /root/cases`.
+- **The unit of deletion must be the named root.** `/root/cases` being purged does not authorize `/root/.hermes`, toolchains, `.cache`, models, or `case_*` siblings outside it. Conversely, `rm -rf /root/cases/*` can miss dotdirs and is harder to audit than `rm -rf -- /root/cases`.
 - **Preflight cwd/cron scan is not a process-kill order.** `全部都清` is about files; if a cwd hit belongs to another bot, report it instead of killing an unattributable process. Data-dependent bots can error after their tree disappears — that is expected, not a reason to touch their PIDs.
 - User expectation on pause/switch: land the report + send the file via MEDIA *before* finishing — receipts matter.
 - **`git ls-tree` octal-escapes non-ASCII paths.** `git ls-tree -r -l HEAD` returns `…/\345\276\256\344\277\241.pdf`; `.strip('"')` leaves the escapes in place and every downstream `Path` / `PdfReader` call dies with `No such file or directory` (cost an entire 20-sample verification run). Always `git -c core.quotePath=false ls-tree …` when paths may be CJK.

@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/web-vuln-router/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/web-vuln-router/SKILL.md on 2026-10-21 -->
 
 ---
 name: web-vuln-router
@@ -10,7 +10,7 @@ description: >-
   SSI、ESI、WebDAV、OAuth redirect_uri、Next.js Server Actions、ASP.NET ViewState、gRPC 反射 时使用本路由。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/web-vuln-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/web-vuln-router/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/web-vuln-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web-vuln-router/…')`，不要相对 `references/legacy/` 解析。
 
 # 通用 Web 漏洞场景分流（Router）
 

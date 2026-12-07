@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/mrbs-ssrf/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/mrbs-ssrf/SKILL.md on 2026-10-21 -->
 
 ---
 name: mrbs-ssrf
@@ -8,7 +8,7 @@ description: >-
  广谱 1day 走 1day-nuclei-kit；CVE 入库走 cve-daily-intel；云元数据链可并行。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/mrbs-ssrf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/mrbs-ssrf/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/mrbs-ssrf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/mrbs-ssrf/…')`，不要相对 `references/legacy/` 解析。
 
 # MRBS SSRF / CVE-2026-46382（Cursor Skill）
 

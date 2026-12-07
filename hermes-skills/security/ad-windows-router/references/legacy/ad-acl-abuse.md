@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/ad-acl-abuse/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ad-acl-abuse/SKILL.md on 2026-10-21 -->
 
 ---
 name: ad-acl-abuse
@@ -9,7 +9,7 @@ metadata:
   mitre_attack: "T1222.001,T1098,T1484"
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ad-acl-abuse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ad-acl-abuse/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ad-acl-abuse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ad-acl-abuse/…')`，不要相对 `references/legacy/` 解析。
 
 # AD ACL 滥用攻击方法论
 

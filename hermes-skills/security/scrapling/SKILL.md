@@ -7,6 +7,7 @@ description: >-
  用户提到 Scrapling、抓页面、CF绕过、爬虫、StealthyFetcher、Spider爬取、
  全站路由发现、JS文件抓取、提取内容、网页截图 时使用。
  官方完整 API 参考：tools/scrapling/Scrapling-Official-Skill/Scrapling-Skill/SKILL.md
+tags: [爬绕]
 ---
 
 > 完整原文（含完整 CVE 表 / 变体矩阵 / 命令全集）：`skill_view(name='scrapling', file_path='references/full.md')`

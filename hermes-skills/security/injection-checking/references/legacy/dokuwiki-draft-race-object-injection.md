@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/dokuwiki-draft-race-object-injection/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/dokuwiki-draft-race-object-injection/SKILL.md on 2026-10-21 -->
 
 ---
 name: dokuwiki-draft-race-object-injection
 description: "Use when testing DokuWiki draft race to RCE."
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/dokuwiki-draft-race-object-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/dokuwiki-draft-race-object-injection/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/dokuwiki-draft-race-object-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/dokuwiki-draft-race-object-injection/…')`，不要相对 `references/legacy/` 解析。
 
 # DokuWiki 草稿竞争 → 反序列化对象注入 → 任意文件写 RCE
 

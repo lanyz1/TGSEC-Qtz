@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/offensive-active-directory/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-active-directory/SKILL.md on 2026-10-21 -->
 
 ---
 name: offensive-active-directory
 description: "Active Directory attack methodology for internal network red team engagements. Covers reconnaissance (BloodHound, PowerView, ADExplorer), credential abuse (Kerberoasting, ASREProasting, NTLM relay, LLMNR/NBT-NS poisoning), privilege escalation (ACL abuse, GPO abuse, unconstrained/constrained delegation), lateral movement (Pass-the-Hash, Pass-the-Ticket, Overpass-the-Hash, WMI/WinRM/PsExec), persistence (Golden/Silver/Diamond Tickets, DCSync, DCShadow, AdminSDHolder, Skeleton Key), forest trust attacks, ADCS abuse (ESC1-ESC15), and modern MDI/Defender for Identity evasion. Use when assessing on-prem AD, hybrid AD/Entra ID environments, or ADCS deployments."
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-active-directory`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-active-directory/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-active-directory`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-active-directory/…')`，不要相对 `references/legacy/` 解析。
 
 # Active Directory — Offensive Testing Methodology
 

@@ -3,7 +3,7 @@ name: fixed-password-ato-harvest
 aliases: ["弱口令撞库直接接管", "接口返回一堆手机号", "自己账号就能查出别人信息", "批量改密登别人号"]
 description: "Use when self-scoped APIs leak PII: weak-password ATO."
 version: 0.1.0
-tags: [ato, weak-password, 123456, self-scoped, pii-harvest, tor-circuits, ddddocr, member-app]
+tags: [ato, weak-password, 123456, self-scoped, pii-harvest, tor-circuits, ddddocr, member-app, apis, leak]
 ---
 
 # 固定弱口令 ATO → 逐账号 self-scoped 收割

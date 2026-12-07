@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/java-framework-audit/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/java-framework-audit/SKILL.md on 2026-10-21 -->
 
 ---
 name: java-framework-audit
@@ -13,7 +13,7 @@ metadata:
   category: code-audit
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/java-framework-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/java-framework-audit/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/java-framework-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/java-framework-audit/…')`，不要相对 `references/legacy/` 解析。
 
 # Java 框架特定漏洞源码审计
 框架漏洞的本质分两类: **框架自身缺陷**（已知 CVE，升级即修）和**框架误用**（开发者对框架安全机制理解不足导致的配置/编码缺陷）。本 skill 关注的核心问题是: 被审计项目的代码如何触发这些已知的框架缺陷模式。

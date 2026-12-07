@@ -517,7 +517,7 @@ DNS 已 `000`，而唯一能拉数据的 `improvelife-service.space-works.org` �
 
 ```python
 import sqlite3
-c = sqlite3.connect('<DSH_HOME>/state.db')
+c = sqlite3.connect('/root/.hermes/state.db')
 for kw in ('<brand>', '<siteCode>'):
     for r in c.execute("select id,session_id,substr(content,1,300) from messages "
                        "where role='user' and content like ? order by id asc limit 5", (f'%{kw}%',)):

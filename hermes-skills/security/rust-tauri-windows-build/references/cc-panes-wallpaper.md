@@ -1,7 +1,7 @@
 # CC-Panes live-particle wallpaper (kind="live")
 
 Work done 2026-08: added a real-time interactive particle background to CC-Panes
-(repo D:\cc-pane, install C:\Users\<USER>\AppData\Local\cc-panes\).
+(repo D:\cc-pane, install C:\Users\Administrator\AppData\Local\cc-panes\).
 
 ## Architecture (where wallpaper renders)
 

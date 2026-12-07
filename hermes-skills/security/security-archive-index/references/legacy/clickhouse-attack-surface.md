@@ -4,9 +4,9 @@ aliases: ["CK默认口令能进吗", "8123端口谁都能连", "库里能不能�
 description: "Use when ClickHouse exposed: default creds, file()/Executable walls, url() SSRF pivot."
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/clickhouse-attack-surface/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/clickhouse-attack-surface/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/clickhouse-attack-surface`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/clickhouse-attack-surface/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/clickhouse-attack-surface`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/clickhouse-attack-surface/…')`，不要相对 `references/legacy/` 解析。
 
 # ClickHouse 高权限攻击面
 

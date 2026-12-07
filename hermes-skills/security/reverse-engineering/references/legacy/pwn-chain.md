@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/pwn-chain/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/pwn-chain/SKILL.md on 2026-10-21 -->
 
 ---
 name: pwn-chain
@@ -10,7 +10,7 @@ description: |
  触发关键词：pwn、栈溢出、堆溢出、ROP、ret2libc、ret2csu、one_gadget、libc-database、堆利用、tcache、fastbin、unsorted bin、kernel pwn、kROP、SMEP、SMAP、KASLR、modprobe_path、pwntools、GEF、pwndbg。
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/pwn-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/pwn-chain/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/pwn-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/pwn-chain/…')`，不要相对 `references/legacy/` 解析。
 
 ## ACTION REQUIRED（读完后立刻执行）
 

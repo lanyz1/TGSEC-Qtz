@@ -1,4 +1,5 @@
 ---
+layer: material
 name: apple-reminders
 aliases: ["提醒事项里加个待办", "明天上午提醒我交报告", "苹果提醒事项怎么批量导", "把这条加到提醒事项"]
 description: "Apple Reminders via remindctl: add, list, complete. 口语：帮我在提醒事项里加一条；明天上午提醒我交报告"

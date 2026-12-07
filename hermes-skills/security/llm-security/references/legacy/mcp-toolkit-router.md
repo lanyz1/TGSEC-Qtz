@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/mcp-toolkit-router/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/mcp-toolkit-router/SKILL.md on 2026-10-21 -->
 
 ---
 name: mcp-toolkit-router
 description: "MCP 工具箱按需调用路由：chrome-devtools（动态 hook/XHR 拦截/DOM 分析）+ jshook（JS 运行时 hook/加密逆向）+ scrapling（CF 绕过爬虫）。触发：需要浏览器自动化/JS hook/动态加密逆向/anti-bot 绕过时使用。"
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/mcp-toolkit-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/mcp-toolkit-router/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/mcp-toolkit-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/mcp-toolkit-router/…')`，不要相对 `references/legacy/` 解析。
 
 # MCP 工具箱按需调用规则（4 机器人通用）
 

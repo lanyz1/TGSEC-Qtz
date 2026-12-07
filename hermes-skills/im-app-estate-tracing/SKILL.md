@@ -1,7 +1,7 @@
 ---
 name: im-app-estate-tracing
 aliases: ["这个App背后是谁在运营", "顺着App摸到资金平台", "App壳公司怎么往上查"]
-description: "Use when tracing an app to its operator's fund platform."
+description: Use when tracing an app to its operator's fund platform. 口语：这个 App 背后是哪家运营的；怎么顺着它摸到背后的资金平台
 ---
 
 # IM / App 下载页 → 运营方平台资产

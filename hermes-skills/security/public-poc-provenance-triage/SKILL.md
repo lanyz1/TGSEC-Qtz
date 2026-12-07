@@ -1,7 +1,7 @@
 ---
 name: public-poc-provenance-triage
 aliases: ["这POC是真能打通吗", "POC只在实验室有效", "公开exp靠不靠谱"]
-description: Use when judging if a public PoC is real or lab-only.
+description: Use when judging if a public PoC is real or lab-only. 口语：怎么判断是真能打通还是只在实验室环境有效
 ---
 
 # Public PoC provenance triage

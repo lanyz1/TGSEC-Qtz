@@ -1,4 +1,4 @@
-<!-- archived from <DSH_HOME>/skills/security/ai-data-security/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ai-data-security/SKILL.md on 2026-10-21 -->
 
 ---
 name: ai-data-security
@@ -12,7 +12,7 @@ metadata:
   category: ai-security
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ai-data-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ai-data-security/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ai-data-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-data-security/…')`，不要相对 `references/legacy/` 解析。
 
 # AI 数据安全测试方法论
 

@@ -1,4 +1,5 @@
 ---
+layer: material
 name: systematic-debugging
 aliases: ["先别改代码搞清楚为啥报错", "复现不了怎么查", "定位不到根因", "一步步排查问题出在哪", "别急着修先弄明白"]
 description: "4-phase root cause debugging: understand bugs before fixing."

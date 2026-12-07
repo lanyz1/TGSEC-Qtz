@@ -12,9 +12,9 @@ metadata:
     related_skills: [pdf, pdf, docx, notion]
 ---
 
-<!-- archived from <DSH_HOME>/skills/productivity/document-to-action-items/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/productivity/document-to-action-items/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/productivity/document-to-action-items`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/productivity/document-to-action-items/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/productivity/document-to-action-items`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/productivity/document-to-action-items/…')`，不要相对 `references/legacy/` 解析。
 
 # Document to Action Items
 

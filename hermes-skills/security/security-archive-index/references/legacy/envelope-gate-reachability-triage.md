@@ -4,9 +4,9 @@ aliases: ["这签名怎么都过不去", "是闸门坏了还是我错了", "加�
 description: Use when 自研加密信封/签名闸门打不动时. 判定「闸门自己坏」还是「我方错」, 并决定收线换面.
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/envelope-gate-reachability-triage/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/envelope-gate-reachability-triage/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/envelope-gate-reachability-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/envelope-gate-reachability-triage/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/envelope-gate-reachability-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/envelope-gate-reachability-triage/…')`，不要相对 `references/legacy/` 解析。
 
 # 加密信封 / 签名闸门：可达性判定与收线
 

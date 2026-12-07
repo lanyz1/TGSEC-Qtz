@@ -4,9 +4,9 @@ aliases: ["报错回显是编码过的", "回显跟我传的不一样", "参数�
 description: Use when 服务端报错回显解码后输入，需黑盒差分推出编解码变换。
 ---
 
-<!-- archived from <DSH_HOME>/skills/security/error-echo-transform-recovery/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/error-echo-transform-recovery/SKILL.md on 2026-10-21 -->
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/error-echo-transform-recovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/error-echo-transform-recovery/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/error-echo-transform-recovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/error-echo-transform-recovery/…')`，不要相对 `references/legacy/` 解析。
 
 # 从报错回显反推服务端编解码变换
 

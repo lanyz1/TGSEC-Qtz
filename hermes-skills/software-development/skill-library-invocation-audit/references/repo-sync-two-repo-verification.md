@@ -62,7 +62,7 @@ KB `b'\r\n'` 计数 0，Qtzuu 295。
 
 1. 本地修过仓库 bug → 保留修法（上表最后一条）。
 2. 本地独有卡 144 张（仓库没有）→ 全保留。
-3. Windows 路径卡 `tgsec-arsenal-router`（`C:\Users\<USER>\.dsh\`）→ 不装。
+3. Windows 路径卡 `tgsec-arsenal-router`（`C:\Users\Administrator\.dsh\`）→ 不装。
 
 覆盖方式：`shutil.copytree(src, dst, dirs_exist_ok=True)` 整目录带 `references/`；只拷 SKILL.md 会丢脚本。
 

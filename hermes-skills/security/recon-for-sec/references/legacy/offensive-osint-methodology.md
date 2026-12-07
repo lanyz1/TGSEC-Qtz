@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/offensive-osint-methodology/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-osint-methodology/SKILL.md on 2026-10-21 -->
 
 ---
 name: offensive-osint-methodology
 description: "Structured OSINT methodology framework: target definition, source selection, collection workflows, data correlation, timeline reconstruction, and reporting. Use to guide systematic OSINT campaigns or teach OSINT methodology."
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/offensive-osint-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/offensive-osint-methodology/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/offensive-osint-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-osint-methodology/…')`，不要相对 `references/legacy/` 解析。
 
 # SKILL: OSINT Methodology
 

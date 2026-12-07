@@ -1,11 +1,11 @@
-<!-- archived from <DSH_HOME>/skills/security/ai-customer-service-attack-surface/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ai-customer-service-attack-surface/SKILL.md on 2026-10-21 -->
 
 ---
 name: ai-customer-service-attack-surface
 description: "AI客服/bot/Agent入口渗透:形态判定+七层攻击面+弹药库。"
 ---
 
-> 归档卡：原目录 `<DSH_HOME>/skills/security/ai-customer-service-attack-surface`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('<DSH_HOME>/skills/security/ai-customer-service-attack-surface/…')`，不要相对 `references/legacy/` 解析。
+> 归档卡：原目录 `/root/.hermes/skills/security/ai-customer-service-attack-surface`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-customer-service-attack-surface/…')`，不要相对 `references/legacy/` 解析。
 
 # AI 客服 / Bot / Agent 攻击面
 
