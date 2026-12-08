@@ -63,7 +63,7 @@ confirm(){
 hsize(){ du -sh "$1" 2>/dev/null | cut -f1; }
 
 # 卡清单（排除 .archive 等隐藏目录）
-list_cards(){ find "$1" -name SKILL.md -printf '%P\n' 2>/dev/null | grep -vE '(^|/)\.' | grep -vE '(^|/)(references|assets|scripts|templates)/SKILL\.md$' | sort; }
+list_cards(){ find "$1" -name SKILL.md -printf '%P\n' 2>/dev/null | grep -vE '(^|/)\.' | grep -vE '(^|/)(references|assets|scripts|templates)/' | sort; }
 
 # ────────────────────────────── [1] 体检
 head1 "[1/6] 体检"

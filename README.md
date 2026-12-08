@@ -6,7 +6,7 @@
 - **修 10 张空壳卡**：`windows-persistence` 245 B → 29,601 B、`attack-router` 217 B → 33,143 B、`windows-lpe` 205 B → 26,224 B 等（删 `cards/` 前先回填真身）
 - **修 582 个失效指针 + 99 个仓库外 `body_path`** + 7 组同名卡去重 → 空壳卡归零、`skill_view` 不再 `Ambiguous`
 - **`awesome-poc-md` 清 505 个 GBK 乱码副本**，救回 2 篇容器逃逸唯一内容，8 个乱码目录清空；9.7 MB → 6.8 MB
-- 规模：`domains/` **42,689**（入库）· 技能卡 **3,071**（15,507 文件 / 185 MB）
+- 规模：`domains/` **42,689**（入库）· 技能卡 **3,030** 现役（全部 SKILL.md 3,170 = 3,030 + `.archive` 102 + `references/` 转储 38；`hermes-skills/` 15,507 文件 / 185 MB）
 - 详账：[`UPDATE-2026-12-08.md`](docs/updates/UPDATE-2026-12-08.md)，更早批次全在 [`docs/updates/`](docs/updates/)
 
 > **@TGSEC社区 · @TGSEC-Qtzuu 整理**  
@@ -37,7 +37,7 @@
 
 - **30** 个主题域（`domains/`，含跨域 `case-lessons/`）
 - **42,689** 文件（`domains/` 入库正文，`git ls-tree -r HEAD domains`；本地实测 42,709，差额为未入库脚本副本与隐藏文件）
-- **3,071** 张技能卡（`hermes-skills/`，15,507 文件 / 185 MB）
+- **3,030** 张现役技能卡（`hermes-skills/`，15,507 文件 / 185 MB；全部 SKILL.md 3,170 = 3,030 + `.archive` 102 + `references/` 转储 38）
 - **34** 个路由族 + `arsenal.db` **2,663** 条检索索引（启用 785 / 归档 1,878；三通道：FTS / headings / body）
 - **158** 份实战课（`domains/**/case-lessons/`，16 个 case-lessons 目录；跨域整案另见 `domains/case-lessons/`）
 - **80+** 工具清单（`scripts/tools-manifest.json` + `check-tools.sh` / `install-tools.sh`）
@@ -289,7 +289,7 @@ bash scripts/install-tools.sh        # 按清单补工具
 - **582 个 `superseded_by` 去路径前缀**、**99 个 `body_path` 回落 skills 根**（`arsenal_build.py` 改 `_SRV_ALT` 单根）、**7 组同名卡去重**（删 200 文件）、**45 组重复副本清理**（删 262 文件）
 - **`awesome-poc-md` 乱码治理**：删 505 个 GBK 乱码副本（`SIMILAR 453 / BAD_BIGGER 0`，无信息丢失）、救回 2 篇容器逃逸唯一内容、8 个乱码目录清空；1,690 → 1,186 文件
 - **覆盖矩阵 54/54 COVERED / 0 WEAK / 0 GAP**；三机索引 2,663 / 启用 785 / `route-hit 30/30`
-- **终态**：`domains/` 42,689 入库（本地 42,709）· 技能卡 3,071 / 15,507 文件 / 185 MB · 仓库工作树 548 MB、含 `.git` 752 MB
+- **终态**：`domains/` 42,689 入库（本地 42,709）· 技能卡 3,030 / 15,507 文件 / 185 MB · 仓库工作树 548 MB、含 `.git` 752 MB
 
 ### 上一批：2026-11-26（技能库 2,961）
 
