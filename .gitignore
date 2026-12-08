@@ -147,3 +147,4 @@ hermes-skills/.curator_ledger.jsonl
 domains/windows-post/Chrome-App-Bound-Encryption-Decryption/libs/sqlite/sqlite3.c
 *.tar.zst.part_*
 # vuln-wiki 下的大 PDF 已由文件头 "**/vuln-wiki/**/*.pdf" 规则覆盖
+hermes-skills/_stub-manifest.json
