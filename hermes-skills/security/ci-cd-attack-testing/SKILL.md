@@ -1,6 +1,6 @@
 ---
 name: ci-cd-attack-testing
-superseded_by: cards/nonweb/ci-cd-supply-chain
+superseded_by: ci-cd-supply-chain
 deprecated_on: 2026-12-04
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: hunt-api-misconfig
-superseded_by: cards/authz/bfla-vertical
+superseded_by: bfla-vertical
 deprecated_on: 2026-12-04
 ---
 

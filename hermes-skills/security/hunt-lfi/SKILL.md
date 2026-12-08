@@ -1,6 +1,6 @@
 ---
 name: hunt-lfi
-superseded_by: cards/file/lfi-rfi-deep
+superseded_by: lfi-rfi-deep
 deprecated_on: 2026-12-04
 ---
 

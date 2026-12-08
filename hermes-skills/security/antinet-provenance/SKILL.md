@@ -1,6 +1,6 @@
 ---
 name: antinet-provenance
-superseded_by: cards/postexp/evidence-index
+superseded_by: evidence-index
 deprecated_on: 2026-12-04
 ---
 

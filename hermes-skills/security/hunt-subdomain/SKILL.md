@@ -1,6 +1,6 @@
 ---
 name: hunt-subdomain
-superseded_by: cards/recon/asset-family-expansion
+superseded_by: asset-family-expansion
 deprecated_on: 2026-12-04
 ---
 

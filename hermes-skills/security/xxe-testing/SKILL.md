@@ -1,6 +1,6 @@
 ---
 name: xxe-testing
-superseded_by: cards/inject/xxe
+superseded_by: xxe
 deprecated_on: 2026-12-04
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: hunt-nosqli
-superseded_by: cards/inject/nosql-injection
+superseded_by: nosql-injection
 deprecated_on: 2026-12-04
 ---
 

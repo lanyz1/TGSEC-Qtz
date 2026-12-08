@@ -1,6 +1,6 @@
 ---
 name: offensive-open-redirect
-superseded_by: cards/http/host-header-attacks
+superseded_by: host-header-attacks
 deprecated_on: 2026-12-04
 ---
 

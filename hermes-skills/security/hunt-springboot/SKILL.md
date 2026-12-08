@@ -1,6 +1,6 @@
 ---
 name: hunt-springboot
-superseded_by: cards/inject/expression-language
+superseded_by: expression-language
 deprecated_on: 2026-12-04
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: offensive-fuzzing-course
-superseded_by: cards/dev/exploit-development
+superseded_by: exploit-development
 deprecated_on: 2026-12-04
 ---
 

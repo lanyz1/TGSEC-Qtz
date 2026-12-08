@@ -1,6 +1,6 @@
 ---
 name: offensive-advanced-redteam
-superseded_by: cards/route/engagement-handoff
+superseded_by: engagement-handoff
 deprecated_on: 2026-12-04
 ---
 

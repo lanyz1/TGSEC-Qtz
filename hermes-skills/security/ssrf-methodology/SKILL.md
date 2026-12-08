@@ -1,6 +1,6 @@
 ---
 name: ssrf-methodology
-superseded_by: cards/inject/ssrf
+superseded_by: ssrf
 deprecated_on: 2026-12-04
 ---
 

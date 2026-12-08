@@ -1,6 +1,6 @@
 ---
 name: hunt-dom
-superseded_by: cards/http/xss-to-admin
+superseded_by: xss-to-admin
 deprecated_on: 2026-12-04
 ---
 

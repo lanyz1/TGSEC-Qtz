@@ -1,6 +1,6 @@
 ---
 name: offensive-wpa2-psk
-superseded_by: cards/nonweb/wireless-rf
+superseded_by: wireless-rf
 deprecated_on: 2026-12-04
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: hunt-csrf
-superseded_by: cards/http/csrf
+superseded_by: csrf
 deprecated_on: 2026-12-04
 ---
 

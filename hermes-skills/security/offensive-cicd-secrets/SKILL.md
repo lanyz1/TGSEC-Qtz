@@ -1,6 +1,6 @@
 ---
 name: offensive-cicd-secrets
-superseded_by: cards/recon/source-leak-git-env
+superseded_by: source-leak-git-env
 deprecated_on: 2026-12-04
 ---
 

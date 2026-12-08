@@ -1,6 +1,6 @@
 ---
 name: yii2-security-testing
-superseded_by: cards/authz/admin-panel-gate
+superseded_by: admin-panel-gate
 deprecated_on: 2026-12-04
 ---
 

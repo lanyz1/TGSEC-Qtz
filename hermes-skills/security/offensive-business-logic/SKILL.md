@@ -1,6 +1,6 @@
 ---
 name: offensive-business-logic
-superseded_by: cards/biz/business-logic-misc
+superseded_by: business-logic-misc
 deprecated_on: 2026-12-04
 ---
 

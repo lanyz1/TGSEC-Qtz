@@ -1,6 +1,6 @@
 ---
 name: mobile-app-security-testing
-superseded_by: cards/nonweb/mobile-app-attack
+superseded_by: mobile-app-attack
 deprecated_on: 2026-12-04
 ---
 

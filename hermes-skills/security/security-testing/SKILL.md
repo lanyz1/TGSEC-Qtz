@@ -1,6 +1,6 @@
 ---
 name: security-testing
-superseded_by: cards/nonweb/ot-ics
+superseded_by: ot-ics
 deprecated_on: 2026-12-04
 ---
 

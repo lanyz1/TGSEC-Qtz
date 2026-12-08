@@ -1,6 +1,6 @@
 ---
 name: web-deserialization
-superseded_by: cards/inject/deserialization-java
+superseded_by: deserialization-java
 deprecated_on: 2026-12-04
 ---
 

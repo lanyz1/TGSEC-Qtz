@@ -1,6 +1,6 @@
 ---
 name: constant-time-testing
-superseded_by: cards/nonweb/crypto-attack
+superseded_by: crypto-attack
 deprecated_on: 2026-12-04
 ---
 

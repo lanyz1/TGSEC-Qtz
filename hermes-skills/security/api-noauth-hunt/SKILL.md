@@ -1,6 +1,6 @@
 ---
 name: api-noauth-hunt
-superseded_by: cards/auth/credential-attack
+superseded_by: credential-attack
 deprecated_on: 2026-12-04
 ---
 

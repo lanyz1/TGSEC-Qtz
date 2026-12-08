@@ -1,6 +1,6 @@
 ---
 name: hunt-websocket
-superseded_by: cards/http/websocket-grpc
+superseded_by: websocket-grpc
 deprecated_on: 2026-12-04
 ---
 

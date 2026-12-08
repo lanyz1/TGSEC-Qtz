@@ -1,6 +1,6 @@
 ---
 name: oauth2-password-grant-login-testing
-superseded_by: cards/auth/oauth-saml-sso
+superseded_by: oauth-saml-sso
 deprecated_on: 2026-12-04
 ---
 

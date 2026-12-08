@@ -1,6 +1,6 @@
 ---
 name: web-security-advanced
-superseded_by: cards/route/attack-router
+superseded_by: attack-router
 deprecated_on: 2026-12-04
 ---
 

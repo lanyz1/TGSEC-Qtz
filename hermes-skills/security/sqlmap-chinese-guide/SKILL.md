@@ -1,6 +1,6 @@
 ---
 name: sqlmap-chinese-guide
-superseded_by: cards/inject/sqli
+superseded_by: sqli
 deprecated_on: 2026-12-04
 ---
 

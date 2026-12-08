@@ -1,6 +1,6 @@
 ---
 name: offensive-anti-forensics
-superseded_by: cards/postexp/anti-forensics
+superseded_by: anti-forensics
 deprecated_on: 2026-12-04
 ---
 

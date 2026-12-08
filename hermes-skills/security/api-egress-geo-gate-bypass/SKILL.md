@@ -1,6 +1,6 @@
 ---
 name: api-egress-geo-gate-bypass
-superseded_by: cards/authz/admin-egress-allowlist
+superseded_by: admin-egress-allowlist
 deprecated_on: 2026-12-04
 ---
 

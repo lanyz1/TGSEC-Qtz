@@ -1,6 +1,6 @@
 ---
 name: offensive-windows-privesc
-superseded_by: cards/lpe/windows-lpe
+superseded_by: windows-lpe
 deprecated_on: 2026-12-04
 ---
 

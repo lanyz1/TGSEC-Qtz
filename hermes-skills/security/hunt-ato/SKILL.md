@@ -1,6 +1,6 @@
 ---
 name: hunt-ato
-superseded_by: cards/auth/account-takeover-chain
+superseded_by: account-takeover-chain
 deprecated_on: 2026-12-04
 ---
 

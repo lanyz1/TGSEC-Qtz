@@ -1,6 +1,6 @@
 ---
 name: saas-signup-multitenant-testing
-superseded_by: cards/authz/tenant-isolation
+superseded_by: tenant-isolation
 deprecated_on: 2026-12-04
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: hunt-aspnet
-superseded_by: cards/inject/deserialization-other
+superseded_by: deserialization-other
 deprecated_on: 2026-12-04
 ---
 

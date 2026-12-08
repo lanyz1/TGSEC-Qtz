@@ -1,6 +1,6 @@
 ---
 name: waf-bypass-techniques
-superseded_by: cards/recon/waf-id-baseline
+superseded_by: waf-id-baseline
 deprecated_on: 2026-12-04
 ---
 

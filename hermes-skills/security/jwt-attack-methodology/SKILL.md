@@ -1,6 +1,6 @@
 ---
 name: jwt-attack-methodology
-superseded_by: cards/auth/session-token-lifecycle
+superseded_by: session-token-lifecycle
 deprecated_on: 2026-12-04
 ---
 

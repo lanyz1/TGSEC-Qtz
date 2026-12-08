@@ -1,6 +1,6 @@
 ---
 name: hunt-cors
-superseded_by: cards/http/cors-postmessage
+superseded_by: cors-postmessage
 deprecated_on: 2026-12-04
 ---
 

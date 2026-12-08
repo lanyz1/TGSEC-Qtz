@@ -1,6 +1,6 @@
 ---
 name: offensive-iot
-superseded_by: cards/nonweb/voip-print-iot
+superseded_by: voip-print-iot
 deprecated_on: 2026-12-04
 ---
 

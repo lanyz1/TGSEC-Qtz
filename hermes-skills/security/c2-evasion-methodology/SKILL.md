@@ -1,6 +1,6 @@
 ---
 name: c2-evasion-methodology
-superseded_by: cards/postexp/tunnel-c2
+superseded_by: tunnel-c2
 deprecated_on: 2026-12-04
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: container-security-testing
-superseded_by: cards/nonweb/k8s-container-escape
+superseded_by: k8s-container-escape
 deprecated_on: 2026-12-04
 ---
 

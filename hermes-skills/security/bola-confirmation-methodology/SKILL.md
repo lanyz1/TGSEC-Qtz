@@ -1,6 +1,6 @@
 ---
 name: bola-confirmation-methodology
-superseded_by: cards/authz/idor-bola
+superseded_by: idor-bola
 deprecated_on: 2026-12-04
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: api-probe-layer-triage
-superseded_by: cards/route/evidence-gate
+superseded_by: evidence-gate
 deprecated_on: 2026-12-04
 ---
 

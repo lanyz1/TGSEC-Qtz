@@ -1,6 +1,6 @@
 ---
 name: api-aggregator-upstream-cred-traversal
-superseded_by: cards/file/path-traversal-read
+superseded_by: path-traversal-read
 deprecated_on: 2026-12-04
 ---
 

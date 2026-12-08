@@ -139,6 +139,63 @@ disabled 1,878 → 1603/1784/1858/miss 20；全量 → **TOP1 2,313 (86.9%) / TO
 `api-object-scope-audit` 4488→8199 · `bt-panel-pentest` 6693→8092 · `webapp-api-crypto-reverse` 9901→12234 ·
 `saml-sso-assertion-attacks` 2131→4014 · `unauth-sms-send-chain` 2013→3870。
 
+#### 2.0.4 覆盖矩阵验收：回答「每一项都测了吗」（2026-12-08，54 格）
+
+老板丢一份作战提示词（内含 §15 覆盖矩阵）并质问「覆盖完整了吗」时，**逐格打成表**，不要凭印象说「覆盖了」。
+
+```
+格清单 (gid, label, query) → skill_find "<query>" --fast --top 10 --json
+                          → 取 TOP1 卡名
+                          → 从 arsenal.db 的 skills 表取 body_path（body_path or path or alt_path）
+                          → 读字节，fences = b.count(b'```') // 2
+                          → COVERED = 命中 && fences>=1；WEAK = 命中 && fences==0；GAP = 无命中
+```
+
+**必踩坑：查卡文件不能走 `os.walk`。** 第一版按 `basename(root)==card` walk 全树，结果 **19 格假报 WEAK/GAP**：
+撞到 `.archive/` 下旧副本（同一张卡 2,500B 旧版 vs 3,530B 现役版，walk 先撞旧的），或卡在分类目录夹层里 basename 对不上。
+改一次读 db 建 `name -> body_path` 字典后，同一矩阵 **54/54 COVERED、0 WEAK、0 GAP**。
+
+**纪律：任何「这张卡里有没有 X」的内容判定，路径一律来自 `arsenal.db`；`os.walk` 只允许枚举目录。**
+
+真 WEAK 的典型形状（必须补，不许开脱）：28KB 全是判据（网关挑战页尺寸、边缘厂商差异、文案闸门比对值）却 **0 fence** —— 没有一行能复制跑；或 5KB 全是真参数（wasm 路径、头族、AES key、端点清单）却没包成可跑块。补法同 2.0.3，形状是 `CASE=<案卷根>` + `U='<TARGET>'` 开头、每步一行注释写「这一步判什么」、末尾给判据。
+
+**同一轮必须查的第二个缺陷：双根索引 = 命中但打不开。** `arsenal_build.py` 的
+`_SRV_ALT = ["~/.hermes/skills", "<repo>/cards"]` 双根时，dedupe 保留的是**仓库路径**，
+而 `skill_view` 只读 `~/.hermes/skills` → 只靠 `[ARSENAL FALLBACK]` 兜底。实测 99 张；插件一挂，54 格矩阵里 12 格全断。
+
+```
+修法两步都要：① 仓库卡物理复制进 ~/.hermes/skills/（连 references/scripts/templates）
+              ② _SRV_ALT 改单根 → arsenal_build.py
+验收只看这一行：body_path in_skills=N   in_repo=0     ← 三机都要 0
+```
+
+**`in_repo > 0` 就是缺陷。** 别用「多根索引下 cards 卡找不到属正常」当结论 —— 正常不等于可接受。
+
+**同名去重保留最大 SKILL.md，有一张例外**：`skill-library-invocation-audit` 必须保持双份（`devops/` + `software-development/`）。
+它 `skill_view` 回 ARSENAL FALLBACK，SKILL.md patch 与覆盖旧 references 均被 read-guard 拒（重试无效，别循环），
+只能写**新文件名**的 references。去重后 `dedupe=1` 是正确终态，不是没做完。
+
+**去重后还要清仓库侧孤儿**：本机移进 archive 后仓库 `hermes-skills/` 旧路径文件还在（实测 200 个），不 `git rm -r` 就是「本机单路径、仓库双路径」，下次同步又污染。`repo_only=0` 才算完。
+
+**终态五项**（回答「优化完成了吗」就报这五行，别只报一句完成）：
+
+```
+54 格覆盖矩阵     54/54 COVERED   0 WEAK   0 GAP
+三机索引          2,653 / 785 enabled   本机 = .31 = .60
+仓库 vs 远端      HEAD = remote = <sha>   dirty=0
+仓库 vs 本机      repo_only=0   local_only=15（全是点文件）
+body_path         in_skills=2653   in_repo=0
+```
+
+`local_only=15` 是 `.bundled_manifest` / `.curator_*` / `.hub/*` / `.usage.json`，`rsync --exclude='.*'` 故意排除，
+**保留是对的，要主动写这一句**，否则会被当成没清干净。
+
+**三机打包的坑**：`find` 会命中 `.archive/` 下旧副本 → 推错包、远端 total 一个数都没变。
+所有 find 统一加 `-not -path '*/.archive/*' -not -path '*/skills_dups_archive/*'`。
+
+完整实录（54 格表 / 双根修复 / 同名例外 / repo_only 归零 / 脱敏层只改显示）：
+`skill-library-invocation-audit` 的 `references/coverage-matrix-54cell-acceptance-2026-12.md`。
+
 ### 3. 案例课回写
 
 TTP 进技能卡解决的是「知道怎么做」；同面开打时还需要 case 才能「看过别人怎么做」。
@@ -246,6 +303,11 @@ ssh root@<host> "cd /root/.hermes/skills && find . -name SKILL.md -exec md5sum {
 - ❌ 拿 no_code 数字直接报「N 张卡不能用」——先按「有 scripts / 只有 references / 光秃秃」三分类，再扣方法论卡
 - ❌ 把 `full_reachability_audit.py` 的 MISS 直接当「孤儿卡」报给主人——先用卡自己的 `aliases` 原话复核（本次 27 MISS 里 7 张启用卡，复核 **11/11 RANK1**，真孤儿 0）
 - ❌ 只 patch 卡面无 fence 的 SKILL.md，不数 fence 闭合与 `[PWD]` 字面量就宣布「补完」——字节复核 `count(bytes([96])*3)==2`、`count(b'[PWD]')==0`
+- ❌ 用 `os.walk` 按 basename 找卡判「里面有没有命令块」——撞 `.archive/` 旧副本/分类夹层，本轮 54 格假报 19 格 WEAK；一律走 `arsenal.db` 的 `body_path`
+- ❌ 把「多根索引下 cards 卡在 `~/.hermes/skills` 找不到属正常」当结论——`body_path in_repo > 0` 就是缺陷，三机必须归 0
+- ❌ 同名去重只清本机不清仓库——`repo_only` 不归零，下次同步又把旧路径写回来
+- ❌ 给 `skill-library-invocation-audit` 打 patch 或覆盖旧 references —— read-guard 恒拒（重试也无效，别循环），只能写新文件名 references
+- ❌ 回答「每一项都测了吗」只给句「覆盖了」——必须给 N 行表（编号/面名/命中卡/字节+fence）+ `TOTAL N COVERED=x WEAK=y GAP=z`
 - ❌ **拿案卷自述当吸收证据**：案卷写“已新增 references/xxx.md”但文件不存在（本次实测 tw5500 那条全库 0 命中），属于假吸收；验收必须 `ls` 路径 + 全库 grep 双证
 - ❌ 拿 `find` 的卡数直接和 db 比（差 2 就是 `.archive/` 口径，不是掉卡）
 - ❌ 手算课数（139+4=143），不跑 `find`

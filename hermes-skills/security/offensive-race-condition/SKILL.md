@@ -1,6 +1,6 @@
 ---
 name: offensive-race-condition
-superseded_by: cards/biz/race-condition
+superseded_by: race-condition
 deprecated_on: 2026-12-04
 ---
 

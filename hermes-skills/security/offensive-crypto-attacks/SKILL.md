@@ -1,6 +1,6 @@
 ---
 name: offensive-crypto-attacks
-superseded_by: cards/biz/response-decrypt-recover
+superseded_by: response-decrypt-recover
 deprecated_on: 2026-12-04
 ---
 

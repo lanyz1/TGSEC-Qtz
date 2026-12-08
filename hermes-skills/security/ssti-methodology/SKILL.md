@@ -1,6 +1,6 @@
 ---
 name: ssti-methodology
-superseded_by: cards/inject/ssti
+superseded_by: ssti
 deprecated_on: 2026-12-04
 ---
 

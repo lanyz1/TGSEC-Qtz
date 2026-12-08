@@ -1,6 +1,6 @@
 ---
 name: offensive-persistence
-superseded_by: cards/postexp/windows-persistence
+superseded_by: windows-persistence
 deprecated_on: 2026-12-04
 ---
 

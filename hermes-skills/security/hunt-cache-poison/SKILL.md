@@ -1,6 +1,6 @@
 ---
 name: hunt-cache-poison
-superseded_by: cards/http/cache-poisoning
+superseded_by: cache-poisoning
 deprecated_on: 2026-12-04
 ---
 

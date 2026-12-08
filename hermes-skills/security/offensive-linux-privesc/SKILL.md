@@ -1,6 +1,6 @@
 ---
 name: offensive-linux-privesc
-superseded_by: cards/lpe/linux-lpe
+superseded_by: linux-lpe
 deprecated_on: 2026-12-04
 ---
 

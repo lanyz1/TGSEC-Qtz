@@ -1,6 +1,6 @@
 ---
 name: hunt-ldap
-superseded_by: cards/inject/ldap-xpath-injection
+superseded_by: ldap-xpath-injection
 deprecated_on: 2026-12-04
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: offensive-data-exfiltration
-superseded_by: cards/postexp/exfil
+superseded_by: exfil
 deprecated_on: 2026-12-04
 ---
 

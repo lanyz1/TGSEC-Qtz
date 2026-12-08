@@ -1,6 +1,6 @@
 ---
 name: command-injection-testing
-superseded_by: cards/inject/command-injection
+superseded_by: command-injection
 deprecated_on: 2026-12-04
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: hunt-file-upload
-superseded_by: cards/file/upload-getshell
+superseded_by: upload-getshell
 deprecated_on: 2026-12-04
 ---
 

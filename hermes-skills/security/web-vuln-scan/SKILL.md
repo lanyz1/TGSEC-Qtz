@@ -1,6 +1,6 @@
 ---
 name: web-vuln-scan
-superseded_by: cards/route/priority-triage
+superseded_by: priority-triage
 deprecated_on: 2026-12-04
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: offensive-netexec
-superseded_by: cards/postexp/lateral-movement
+superseded_by: lateral-movement
 deprecated_on: 2026-12-04
 ---
 

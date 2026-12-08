@@ -1,6 +1,6 @@
 ---
 name: password-reset-methodology
-superseded_by: cards/auth/credential-attack
+superseded_by: credential-attack
 deprecated_on: 2026-12-04
 ---
 

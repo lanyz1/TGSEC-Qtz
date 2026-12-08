@@ -1,6 +1,6 @@
 ---
 name: offensive-active-directory
-superseded_by: cards/postexp/ad-domain-dominance
+superseded_by: ad-domain-dominance
 deprecated_on: 2026-12-04
 ---
 

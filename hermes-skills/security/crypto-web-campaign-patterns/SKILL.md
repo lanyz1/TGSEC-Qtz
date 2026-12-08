@@ -1,6 +1,6 @@
 ---
 name: crypto-web-campaign-patterns
-superseded_by: cards/biz/payment-integrity
+superseded_by: payment-integrity
 deprecated_on: 2026-12-04
 ---
 

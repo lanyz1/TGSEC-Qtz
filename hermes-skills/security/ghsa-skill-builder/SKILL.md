@@ -1,6 +1,6 @@
 ---
 name: ghsa-skill-builder
-superseded_by: cards/recon/api-docs-delta
+superseded_by: api-docs-delta
 deprecated_on: 2026-12-04
 ---
 

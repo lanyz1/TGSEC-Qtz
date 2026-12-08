@@ -1,6 +1,6 @@
 ---
 name: offensive-request-smuggling
-superseded_by: cards/http/http-smuggling
+superseded_by: http-smuggling
 deprecated_on: 2026-12-04
 ---
 

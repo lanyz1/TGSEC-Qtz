@@ -1,6 +1,6 @@
 ---
 name: hunt-mass-assignment
-superseded_by: cards/authz/mass-assignment-role
+superseded_by: mass-assignment-role
 deprecated_on: 2026-12-04
 ---
 

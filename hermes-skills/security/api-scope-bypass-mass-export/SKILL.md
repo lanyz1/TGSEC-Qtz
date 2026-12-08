@@ -1,6 +1,6 @@
 ---
 name: api-scope-bypass-mass-export
-superseded_by: cards/biz/api-bulk-dump
+superseded_by: api-bulk-dump
 deprecated_on: 2026-12-04
 ---
 

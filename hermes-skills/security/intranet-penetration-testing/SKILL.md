@@ -1,6 +1,6 @@
 ---
 name: intranet-penetration-testing
-superseded_by: cards/postexp/internal-pivot-scan
+superseded_by: internal-pivot-scan
 deprecated_on: 2026-12-04
 ---
 

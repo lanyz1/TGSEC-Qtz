@@ -1,6 +1,6 @@
 ---
 name: hunt-sharepoint
-superseded_by: cards/recon/content-discovery
+superseded_by: content-discovery
 deprecated_on: 2026-12-04
 ---
 

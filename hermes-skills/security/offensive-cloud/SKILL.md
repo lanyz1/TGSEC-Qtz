@@ -1,6 +1,6 @@
 ---
 name: offensive-cloud
-superseded_by: cards/nonweb/cloud-iam-privesc
+superseded_by: cloud-iam-privesc
 deprecated_on: 2026-12-04
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: guidelines-advisor
-superseded_by: cards/route/phase-gate
+superseded_by: phase-gate
 deprecated_on: 2026-12-04
 ---
 

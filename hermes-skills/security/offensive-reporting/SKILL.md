@@ -1,6 +1,6 @@
 ---
 name: offensive-reporting
-superseded_by: cards/route/report-deliver
+superseded_by: report-deliver
 deprecated_on: 2026-12-04
 ---
 

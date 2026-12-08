@@ -1,6 +1,6 @@
 ---
 name: qavlixor-prod-ops
-superseded_by: cards/route/cleanup-verify
+superseded_by: cleanup-verify
 deprecated_on: 2026-12-04
 ---
 

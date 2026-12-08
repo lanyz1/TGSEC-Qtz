@@ -1,6 +1,6 @@
 ---
 name: hunt-nestjs
-superseded_by: cards/recon/js-spa-api-contract
+superseded_by: js-spa-api-contract
 deprecated_on: 2026-12-04
 ---
 

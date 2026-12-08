@@ -1,6 +1,6 @@
 ---
 name: slicing-code-context
-superseded_by: cards/route/skill-retrieval
+superseded_by: skill-retrieval
 deprecated_on: 2026-12-04
 ---
 

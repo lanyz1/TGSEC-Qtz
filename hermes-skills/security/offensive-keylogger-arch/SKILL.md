@@ -1,6 +1,6 @@
 ---
 name: offensive-keylogger-arch
-superseded_by: cards/postexp/av-edr-evasion
+superseded_by: av-edr-evasion
 deprecated_on: 2026-12-04
 ---
 
