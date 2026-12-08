@@ -148,17 +148,10 @@ paths, role_of = [], {}
 # 反而把索引里正常的 .archive 卡误判成「索引有、磁盘无」的 dangling。
 # 与 arsenal_build.iter_skill_md 口径一致：点目录照进，跳过元数据/工具点目录。
 DOT_SKIP_RE = re.compile(r"^\.(git|curator_backups|hub)$|^\.curator_ledger")
-# 与 arsenal_build.py 同口径：归档区 .archive 默认排除（归档卡 aliases 会顶掉现役卡排位），
-# ARSENAL_INCLUDE_ARCHIVE=1 时恢复纳入。两处必须同时改，否则门禁把 .archive 卡算成
-# 「磁盘有、索引无」→ 结构完整性 FAIL（这正是 5.4 节记的那个坑的反向版本）。
-ARCHIVE_SKIP_RE = re.compile(r"^\.archive$")
-INCLUDE_ARCHIVE = os.environ.get("ARSENAL_INCLUDE_ARCHIVE") == "1"
 
 def iter_skill_md(root):
     for dp, dns, fns in os.walk(root):
-        dns[:] = [d for d in dns
-                  if not DOT_SKIP_RE.match(d)
-                  and (INCLUDE_ARCHIVE or not ARCHIVE_SKIP_RE.match(d))]
+        dns[:] = [d for d in dns if not DOT_SKIP_RE.match(d)]
         f = os.path.join(dp, "SKILL.md")
         if "SKILL.md" in fns and os.path.isfile(f):
             yield f
