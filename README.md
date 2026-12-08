@@ -1,12 +1,13 @@
 # TGSEC-擎天柱@Qtzuu · 安全知识聚合库
 
-**本轮更新（2026-11-26）：**
+**本轮更新（2026-12-08）：仓库瘦身 62% + 可调用性收尾**
 
-- 新增 **25 张**技能卡：自动召回插件运维、AI/GPU 面板、云原生与认证面、国产后台与 Web 组件、后渗透与统计门户等
-- 补强 **2 张**：`api-contract-mining`（API 合约挖掘 357 行增量）、`arsenal-router`（入口纪律 + 四机调用基线）
-- 新增 **`hermes-recall-plugin-ops`**：自动召回 hook 的版本基线、三问回归矩阵、机群重启与两跳访问
-- 规模：`domains/` **43,741**（入库）· 技能卡 **2,961**（15,297 文件 / 200 MB）
-- 详账：[`UPDATE-2026-11-26.md`](docs/updates/UPDATE-2026-11-26.md)，更早批次全在 [`docs/updates/`](docs/updates/)
+- **删 1,096 MB**：五组 AI 工具全量副本 980 MB、clone 残留 94 MB（55 个嵌套 `.git`）、curator 运行时账本 16 MB、`cards/` 3 MB、CTF 测试数据 3.2 MB、`.git` gc 92 MB → **2.0 GB → 752 MB**
+- **修 10 张空壳卡**：`windows-persistence` 245 B → 29,601 B、`attack-router` 217 B → 33,143 B、`windows-lpe` 205 B → 26,224 B 等（删 `cards/` 前先回填真身）
+- **修 582 个失效指针 + 99 个仓库外 `body_path`** + 7 组同名卡去重 → 空壳卡归零、`skill_view` 不再 `Ambiguous`
+- **`awesome-poc-md` 清 505 个 GBK 乱码副本**，救回 2 篇容器逃逸唯一内容，8 个乱码目录清空；9.7 MB → 6.8 MB
+- 规模：`domains/` **42,689**（入库）· 技能卡 **3,071**（15,507 文件 / 185 MB）
+- 详账：[`UPDATE-2026-12-08.md`](docs/updates/UPDATE-2026-12-08.md)，更早批次全在 [`docs/updates/`](docs/updates/)
 
 > **@TGSEC社区 · @TGSEC-Qtzuu 整理**  
 > 面向 **AI + 人** 的授权安全知识库：渗透测试、挖洞、红队方法论，按**攻击面**组织，可直接丢给 Grok Build / Claude / Cursor / Hermes / Codex 等使用。
@@ -16,7 +17,7 @@
 **👉 完全零基础：只看 [`START.md`](START.md)（3 步）**  
 **👉 AI 查「说了啥去哪个目录」：[`ROUTING.md`](ROUTING.md)**  
 **👉 全部主题地图：[`MASTER.md`](MASTER.md)**  
-**👉 本轮更新说明：[`UPDATE-2026-11-26.md`](docs/updates/UPDATE-2026-11-26.md)（25 张新卡 + 2 张补强 · 技能库 2,961）· 历史批次全在 [`docs/updates/`](docs/updates/)**
+**👉 本轮更新说明：[`UPDATE-2026-12-08.md`](docs/updates/UPDATE-2026-12-08.md)（仓库瘦身 62% + 10 张空壳卡修复 + 582 指针 + 505 乱码清理）· 历史批次全在 [`docs/updates/`](docs/updates/)**
 
 ---
 
@@ -31,13 +32,13 @@
 | 初学可从 `START.md` 进，熟手可从 `MASTER`/`domains` 深挖 | 只有黑盒脚本、没有说明 |
 | **文档 + 工具链入口 + PoC/字典/战役脚本**一体 | 「只能读 md、真跑全靠宿主瞎猜」 |
 
-**规模（以本机实计，2026-11-26）：**
+**规模（以本机实计，2026-12-08）：**
 
-- **32** 个主题域（`domains/`，含跨域 `case-lessons/`）
-- **43,741** 文件（`domains/` 入库正文，`git ls-files domains`；本地实测 46,350，差额为未入库脚本副本与隐藏文件）
-- **2,961** 张技能卡（`hermes-skills/`，15,297 文件 / 200 MB）
-- **34** 个路由族 + `arsenal.db` **2,925** 条检索索引（启用 725 / 归档 2,200；三通道：FTS / headings / body）
-- **147** 份实战课（`domains/**/case-lessons/`，16 个 case-lessons 目录；跨域整案另见 `domains/case-lessons/`）
+- **30** 个主题域（`domains/`，含跨域 `case-lessons/`）
+- **42,689** 文件（`domains/` 入库正文，`git ls-tree -r HEAD domains`；本地实测 42,709，差额为未入库脚本副本与隐藏文件）
+- **3,071** 张技能卡（`hermes-skills/`，15,507 文件 / 185 MB）
+- **34** 个路由族 + `arsenal.db` **2,663** 条检索索引（启用 785 / 归档 1,878；三通道：FTS / headings / body）
+- **158** 份实战课（`domains/**/case-lessons/`，16 个 case-lessons 目录；跨域整案另见 `domains/case-lessons/`）
 - **80+** 工具清单（`scripts/tools-manifest.json` + `check-tools.sh` / `install-tools.sh`）
 
 > 旧文案里的「2879 / 3800+ / 5200+」是历史口径；**以本 README 与本地实计为准**。
@@ -154,7 +155,7 @@ scripts/
   sync-agent-skills.sh   Claude/Cursor/Codex/Gemini/agents/Hermes 一键技能
   sync-hermes-skills.sh  仅 Hermes
   check-tools.sh / install-tools.sh / tools-manifest.json
-domains/                 ★ 知识正文（按攻击面，43,741 文件）
+domains/                 ★ 知识正文（按攻击面，42,689 文件）
   recon/ web-injection/ web-attack/ api-security/ auth-security/
   file-vulns/ business-logic/ ad-attack/ windows-post/ linux-post/
   cloud-security/ mobile-security/ binary-pwn/ reverse-engineering/
@@ -279,7 +280,16 @@ bash scripts/install-tools.sh        # 按清单补工具
 
 ## 十、融合批次
 
-### 本轮：2026-11-26（技能库 2,961）
+### 本轮：2026-12-08（仓库瘦身 62%）
+
+- **删 1,096 MB 无关内容**：`.cursor/` `.codex/` `.gemini/` `.agents/` `.claude/skills/` 各 196 MB（2026-11-18 旧快照，与本机 skills `same=0`，`.gitignore` 早已排除）；`gh-2026-batch*` / `_auto-poc` 55 个嵌套 `.git`（94 MB）；`hermes-skills/.curator_ledger.jsonl`（16 MB）；`cards/`（3 MB）；CTF 进制测试数据（3.2 MB）；`.git` gc（92 MB，`size-pack 279.65 → 194.32 MiB`）
+- **10 张空壳卡回填**：`windows-persistence` 245 B → 29,601 B、`attack-router` 217 B → 33,143 B、`windows-lpe` 205 B → 26,224 B、`race-condition` 217 B → 22,881 B、`k8s-container-escape` 247 B → 21,227 B、`lateral-movement` 233 B → 20,597 B、`nosql-injection` 227 B → 18,112 B、`ot-ics` 191 B → 15,326 B、`account-takeover-chain` 251 B → 14,933 B、`hypothesis-ledger` 233 B → 11,303 B
+- **582 个 `superseded_by` 去路径前缀**、**99 个 `body_path` 回落 skills 根**（`arsenal_build.py` 改 `_SRV_ALT` 单根）、**7 组同名卡去重**（删 200 文件）、**45 组重复副本清理**（删 262 文件）
+- **`awesome-poc-md` 乱码治理**：删 505 个 GBK 乱码副本（`SIMILAR 453 / BAD_BIGGER 0`，无信息丢失）、救回 2 篇容器逃逸唯一内容、8 个乱码目录清空；1,690 → 1,186 文件
+- **覆盖矩阵 54/54 COVERED / 0 WEAK / 0 GAP**；三机索引 2,663 / 启用 785 / `route-hit 30/30`
+- **终态**：`domains/` 42,689 入库（本地 42,709）· 技能卡 3,071 / 15,507 文件 / 185 MB · 仓库工作树 548 MB、含 `.git` 752 MB
+
+### 上一批：2026-11-26（技能库 2,961）
 
 - **新增 25 张卡**：`ai-model-registry-pentest`、`ollama-attack-surface`、`ollama-pentest`、`comfyui-panel-exploitation`、`k8s-mcp-server-sse-noauth`、`kerberos-agent-jwt-default-key`、`spring-elmatcher-spel-injection`、`binary-parser-option-injection`、`avada-fusion-builder-pentest`、`mcy-shop-pentest`、`fabio-path-acl-bypass`、`cloudflare-access-gate-bypass`、`chrome-variations-http-seed-fallback`、`gov-statistics-portal-ops`、`statistics-portal-data-mining`、`icp-canister-recon`、`post-exp-ops-suite`、`miner-deployment-ops`、`windows-narrator-lockscreen-bypass`、`idunno-anticsrf-objectstateformatter-rce`、`panos-globalprotect-pentest`、`postgresql-type-confusion-rce-cve-2026-6460`、`source-to-card-absorption`、`sqlite-db-purge-and-recovery`、`hermes-recall-plugin-ops`
 - **补强 2 张**：`api-contract-mining`（接口合约挖掘 357 行增量）、`arsenal-router`（入口纪律 + 四机调用基线）
