@@ -6,6 +6,12 @@ description: Use when a public bucket holds user uploads; harvest creds.
 
 # Public Bucket → Credential → Account Chain
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/cn-member-api-auth-surface.md`（3.1K）— CN member-app auth surface (hd / moviecra style kit)
+
 ## When to use
 - A platform's file host (`file.*`, `img.*`, OSS/S3/MinIO) answers anonymously.
 - A member API returns presigned upload URLs (`/api/getUrl`) that expose endpoint, bucket path, AK and region.

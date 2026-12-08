@@ -10,6 +10,15 @@ version: 1.0.0
 
 用户丢来一个下载域名（数字域名、短域名、IM 落地页）说「找这个关联的资金盘/IM/后端」时的固定流程：**先画完整跳转链，再判断拿到的是真包还是诱饵，最后才碰壳。**
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/chain_walk.py`（4501B）— python3 chain_walk.py <landing-url>
+  `python3 scripts/chain_walk.py` ｜ 位置参数，见上面用法
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## 1. 画链，不跟跳
 
 `requests.get(url, allow_redirects=False)` 逐跳打印 URL / 状态码 / Location / Content-Type / 长度。

@@ -10,6 +10,12 @@ tags: [cn, realname, kyc, three-factor, registration-gate, fund-scam, member-api
 
 注册或实名时平台把三元组丢给运营商实名库比对。**本地合成/格式合法的身份证过不了**——这是与「只校验校验位」的假门最根本的区别。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/appai-pingzhai-3factor-case.md`（2.2K）— 2026-11 平债盘实证：三要素门完整阶梯
+
 ## 三种实名门，先分清再动手
 
 | 门型 | 指纹文案 | 合成身份能否过 |

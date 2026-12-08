@@ -10,6 +10,15 @@ tags: [pentest, recon, cloud, s3, oss, cos, gcs, bucket, exfiltration, data-mini
 
 Trigger: a config field or JS constant names a media/CDN base (`mediaServerAddress`, `ossUrl`, `bucketUrl`, `fileServer`), an upload endpoint's response embeds a bucket host, or a bucket name plus key/secret leaks from a config API. The bucket is usually the largest data face of the target and is normally reachable **without any of the API auth** the rest of the engagement is fighting — check it early.
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/list_bucket.py`（3084B）— python3 list_bucket.py <bucket-host> <out.txt> [prefix] <bucket-host> e.g. ossimagebu009.oss-cn-hongkong.aliyu
+  `python3 scripts/list_bucket.py` ｜ 位置参数，见上面用法
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## Always-on rules
 
 1. **The bucket host comes from the config, not from DNS.** A leaked config endpoint or a JS bundle hands you the exact host (`ossimagebu009.oss-cn-hongkong.aliyuncs.com`, `x-bucket.s3.amazonaws.com`, `<bucket>.cos.<region>.myqcloud.com`, `storage.googleapis.com/<bucket>`). Test the anonymous list call on the bucket root before anything else, in both virtual-host and path-style form.

@@ -20,6 +20,12 @@ pack: survey-skill
 
 # UI handoff to another AI coder — 1:1 fidelity enforcement
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/ocr-pixel-verification.md`（2.0K）— OCR + pixel verification of UI screenshots (no vision tool available)
+
 ## When to use
 - User asks to hand a prototype/baseline to Claude Code or another agent to replicate, extend, or deploy, and "效果和我做的不一样" comes up
 - Verifying another agent's UI output against a baseline without vision tools

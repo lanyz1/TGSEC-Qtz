@@ -17,6 +17,15 @@ The whole point of this skill: an admin gateway usually exposes far more than th
 and the *hard* part is almost never the password — it is (a) knowing which controller you need and
 (b) understanding that a valid token is not the same as an authorized token.
 
+## 参考文件
+
+本卡内容在 `references/`，共 4 件：
+
+- `references/destroy-authority-matrix.md`（6.3K）— Destroy / dismiss authority matrix (IM-overlay + RuoYi admin)
+- `references/openim-v3-attack-surface.md`（2.6K）— OpenIM v3 API Enumeration and Secret Brute-Force
+- `references/ruoyi-satoken-druid-chain.md`（3.8K）— RuoYi + Sa-Token (non-JWT) + Druid Intelligence Chain
+- `references/ruoyi-vue-plus-surface.md`（9.7K）— RuoYi-Vue-Plus admin surface — observed shapes
+
 ## 1. Find and map the gateway
 
 - One host fronting several modules IS the admin gateway. Probe sibling base paths (`/hosting-api`,

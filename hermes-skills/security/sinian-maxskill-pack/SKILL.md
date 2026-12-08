@@ -10,6 +10,12 @@ description: Use when 查思念maxskill整包(138卡)导航与吸收清单。
 **整包镜像**: `D:\博彩通杀\技能库\思念maxskill包\`(skills/ 全量 + 原 zip + 索引.md)。
 **状态**: 54 卡已进本库直接可用; 其余与既有体系同源, 留在镜像。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/absorption-detail.md`（3.3K）— 思念maxskill 吸收明细 (2026-10-02)
+
 ## 已吸收 54 卡(直接加载)
 - 旗舰: `sinian-omnipotent`(九域融合 18K 行) · `pentest-execution`(实战枢纽+45 附件) · `tgsec-suite`(TG 攻击面矩阵)
 - AI/编排: `stopen`(OODA Agent 含源码) · `cyberstrike-ai` · `claude-bughunter`

@@ -8,6 +8,15 @@ tags: [operator-attribution, pretty-number, im-directory, last-login-ip, mask-un
 
 # 运营方内部账号发现与溯源（会员盘 / 直播 / 白标平台通用）
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/operator_probe.py`（6112B）— python3 operator_probe.py pretty --base https://target --out pretty_hits.jsonl python3 operator_probe.py unmas
+  `python3 scripts/operator_probe.py` ｜ 参数 --base --path --field-user --field-pass --out --concurrency --default-pw --skip-self
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## 适用画像
 
 - 手机号 + 口令登录的会员端（资金盘 / 直播 / 白标赌场），运营方人员也在用户库里。

@@ -6,6 +6,13 @@ description: Use when /static/*.php leaks PHP-FPM on a PHP API.
 
 # PhalApi / PHP-FPM alias traversal + docs surface
 
+## 参考文件
+
+本卡内容在 `references/`，共 2 件：
+
+- `references/evidence-and-intel-packaging.md`（4.9K）— 资金链、受害者证据包与公开情报核验
+- `references/review-queue-xss-seeding.md`（3.8K）— 审核队列存储型 XSS：播种、回连与看门狗
+
 ## Trigger
 - Unknown paths return the app's JSON 404, but `/static/<x>.php` returns `File not found.` (about 16 bytes, text/html) — that location is PHP-FPM backed and `..` reaches the parent directory.
 - The API uses `?s=Controller.method` (PhalApi style) and only a small controller whitelist answers.

@@ -14,6 +14,19 @@ metadata:
 
 Auditing an HTTP API (FastAPI/DRF/Express/Spring) for broken authorization: endpoints that write, bind, mint, or read someone else's record with no credential. Complements — do not replace — the engagement's broad attack surface; on any target with an `openapi.json` this is usually the cheapest path to a real finding.
 
+## 参考文件
+
+本卡内容在 `references/`，共 8 件：
+
+- `references/always-on-rules-2.md`（15.0K）— Always-on rules（续：第 10–15 条）
+- `references/bola-parameter-sweep.md`（6.5K）— BOLA Parameter Sweep
+- `references/channel-keyed-message-idor.md`（4.9K）— Channel-keyed message / ledger IDOR
+- `references/credential-reachability-closure.md`（5.1K）— Credential reachability: locate the carrier, then close the face
+- `references/full.md`（6.1K）— api-access-control-audit — 全文续篇
+- `references/harvest-throughput-and-run-hygiene.md`（3.7K）— 枚举收割的吞吐与运行卫生（把一次“能拿”变成“全量拿完”）
+- `references/shared-data-stored-xss.md`（7.6K）— Shared-store stored XSS: low-priv account → admin / other-tenant browser
+- `references/unauth-session-minting.md`（5.4K）— Unauthorized session minting, hidden-route differential, and harmless credential verification
+
 ## Always-on rules
 
 1. **Spec first.** `GET /openapi.json`, `/openapi.yaml`, `/v3/api-docs`, `/swagger.json`, `/swagger-ui/index.html`, `/docs`. The spec hands you every path *and* the request schemas, so field names stop being guesses. Blind field guessing is how rounds get burned: a wrong name returns `422` or a generic "not found" that looks like an empty collection.

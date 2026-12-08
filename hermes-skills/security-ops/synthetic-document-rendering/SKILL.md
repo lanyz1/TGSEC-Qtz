@@ -8,6 +8,12 @@ description: Use when a synthetic ID image must pass OCR.
 
 测 KYC / 实名闸门、票据上传、表单 OCR 时，要拿合成样本去喂平台的自动审核。**能画出来 ≠ 机器能读出来**——本卡解决后者，以及「读不出来时到底是哪一层挂了」。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/tencent-idcard-ocr-errors.md`（2.5K）— 腾讯云身份证 OCR：错误码判定树 + 混排渲染
+
 ## 铁律
 
 1. **字体必须混排，且画完必须回读自检。**

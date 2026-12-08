@@ -28,6 +28,12 @@ This catalog maps observed web and WordPress behavior to the skill that owns
 its validation. Pattern IDs are navigation labels. They do not establish
 exploitability, severity, prevalence, or a confirmed attack path.
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/p-patterns.md`（3.3K）— Extended Web Pattern Notes
+
 ## When to Use
 
 - A recon result needs to be classified before focused testing.

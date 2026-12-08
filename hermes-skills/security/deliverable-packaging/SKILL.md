@@ -10,6 +10,19 @@ tags: [delivery, telegram, large-files, packaging, report, 分卷, 大文件投�
 
 把大件交付物（数据 dump / 整库 / 报告）送到聊天用户手上时用。核心事实：**Telegram 机器人单文件硬顶 ~50MB**（63MB 实发被拒 `Request Entity Too Large`；48MiB 分片稳定通过；文本/CSV 的 `tar | zstd -10` 实测压缩到 16.9%）。
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/gofile_upload.py`（1226B）— python gofile_upload.py <file> Validated 2026-10 with a 554MB archive (~40s on a fast pipe). Free/anonymous fi
+  `python3 scripts/gofile_upload.py` ｜ 位置参数，见上面用法
+- `scripts/md2docx.py`（2535B）— python md2docx.py <src.md> <dst.docx>
+  `python3 scripts/md2docx.py` ｜ 位置参数，见上面用法
+- `scripts/send_parts_via_hermes_send.py`（2500B）— python send_parts_via_hermes_send.py <archive> <chat-target> [part-size-MB] chat-target like 'telegram:8263338
+  `python3 scripts/send_parts_via_hermes_send.py` ｜ 位置参数，见上面用法
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## 交付形态决策
 
 1. **<50MB**：直接回复里 `MEDIA:/abs/path`（zip 优先，附 md5）。

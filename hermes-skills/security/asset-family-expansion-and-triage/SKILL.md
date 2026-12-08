@@ -11,6 +11,13 @@ tags: [recon, expansion, asset-family, port-service, egress, whitelabel]
 手里只有一个具名域或一个已知 IP，要**把同族资产一次扩出来**，并对新面做**零副作用**的可达性与脆弱服务初筛。
 本技能只管「扩线与初筛」这一步；引擎语法/额度坑见本库的空间测绘类技能（用户自有，勿改）。
 
+## 参考文件
+
+本卡内容在 `references/`，共 2 件：
+
+- `references/brand-pivot-upstream-supplier.md`（3.2K）— 品牌轴反查：从下游应用挖出上游供应商
+- `references/ip-reverse-expansion.md`（3.8K）— 从具名域/已知 IP 反查扩资产族 + 新面服务初筛
+
 ## 何时用
 
 - 单目标打不动，需要**横向找同族更松的站**

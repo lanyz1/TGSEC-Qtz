@@ -14,6 +14,12 @@ metadata:
 # Java 前端安全类漏洞源码审计
 本 skill 聚焦源码层面判断"前端安全漏洞是否成立"，核心是验证用户输入在输出到 HTTP 响应（HTML/Header/Cookie/重定向）过程中的过滤与转义是否充分。构造 payload、绕 WAF 等运行时利用技术属于对应黑盒 exploit skill 范畴。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/frontend-vuln-patterns.md`（10.7K）— Java 前端安全类漏洞审计模式参考
+
 ## 深入参考
 
 - 5 类前端漏洞的危险模式 / 安全模式代码对比 / EVID 证据示例 -> [references/frontend-vuln-patterns.md](references/frontend-vuln-patterns.md)

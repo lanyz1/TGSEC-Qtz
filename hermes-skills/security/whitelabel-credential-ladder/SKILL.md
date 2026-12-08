@@ -14,6 +14,12 @@ metadata:
 
 适用于响应信封 `{"status_code":<int>,"data":<...>,"message":"<中文>"}` 的 CN 白标站（会员 H5 + 管理 SPA + 多个镜像域）。当管理 API 被 IP 白名单或强口令挡住时，按本卡的顺序换面，而不是继续加字典。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/member-api-ato-contract.md`（3.2K）— 会员面 ATO 接口契约（Laravel 白标家族）
+
 ## 0. 先判门：四条文案对应四种门
 
 HTTP 多数时候是 200，真正的状态在 **body 的 `status_code`** 里，中文被转义成 `\uXXXX`。判定前先 `json.loads`，别拿字符串 grep（`\u8bf7\u5148\u767b\u5f55` 会让「请先登录」的检查静默失效，把 401 误判成 200 绕过）。

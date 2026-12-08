@@ -17,6 +17,13 @@ metadata:
 用平台**原生业务杠杆**(审核驳回/移出参标人/轮次淘汰/账号冻结/黑名单)达成,并保证可还原。
 2026-09 优智采系招标平台(zb.lyc.cn)实操定型;同样适用于博彩/房间类"踢人"目标。
 
+## 参考文件
+
+本卡内容在 `references/`，共 2 件：
+
+- `references/hang-effect-frontend-injection.md`（3.7K）— 「能进但出不了价」——前端注入可行性实测证据（zb.lyc.cn, 2026-09）
+- `references/lyc-zb-2026-09-participant-apis.md`（4.8K）— 招标/竞价平台参标方管控接口实测表 — zb.lyc.cn(优智采白标) 2026-09
+
 ## When to Use
 
 - 用户目标 = "阻断某家公司在某个项目/竞价室里的参与",不是拿 shell、不是拖数据

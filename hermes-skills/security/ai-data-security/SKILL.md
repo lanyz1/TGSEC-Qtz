@@ -13,6 +13,12 @@ metadata:
 
 # AI 数据安全测试方法论
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/data-attack-techniques.md`（10.4K）— AI 数据安全攻击技术详解
+
 ## 攻击面总览
 
 | 阶段 | 攻击类型 | 目标 |

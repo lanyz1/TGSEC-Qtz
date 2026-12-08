@@ -10,6 +10,12 @@ tags: [pentest, file-write, upload, rce, pivot, oracle]
 
 For platforms that expose a write path (upload service, bug-report/attachment endpoint, template or export upload, config write) with no read-back, and for upload-bypass work generally. A write primitive is a strong finding and a weak shell — this skill separates the two.
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/write-primitive-pivot.md`（13.2K）— Write primitives: oracle differentials, host fingerprinting, polyglots, triggers
+
 ## Always-on rules
 
 1. **Never report a write primitive as a shell.** RCE requires proving all three: the path is inside a docroot/executable path of a server you can reach, that server's runtime executes the extension you wrote, and the magic prefix does not break parsing. Prove with a marker request (`GET /<planted>.php?c=id` → command output). Otherwise the honest finding is "arbitrary file write as <user>, execution target not identified".

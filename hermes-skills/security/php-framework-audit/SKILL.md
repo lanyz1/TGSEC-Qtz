@@ -13,6 +13,14 @@ metadata:
 ---
 
 # PHP 框架特定安全审计
+## 参考文件
+
+本卡内容在 `references/`，共 3 件：
+
+- `references/laravel-patterns.md`（4.6K）— Laravel 安全审计模式
+- `references/thinkphp-patterns.md`（4.4K）— ThinkPHP 安全审计模式
+- `references/wordpress-patterns.md`（4.5K）— WordPress 安全审计模式
+
 ## 框架识别决策表
 
 | 识别特征 | 框架 | 深入参考 |

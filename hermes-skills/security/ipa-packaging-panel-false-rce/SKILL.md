@@ -10,6 +10,12 @@ tags: [pentest, ipa, packaging, panel, false-rce, post-auth, a6b9]
 
 触发：`IPA Tool Admin`、`admindabao`、`/agent/shell`、`/agent/exec`、打包台已进超管、用户要「提权拿 shell」。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/a6b9-ipa-tool-admin.md`（809B）— admin.a6b9.com IPA Tool Admin（2026-11 国梦旁线）
+
 ## 铁律
 
 **面板超管不是宿主机权。** 交付必须分行写：`超管=true/false` · `shell=true/false` · `DB=true/false`。

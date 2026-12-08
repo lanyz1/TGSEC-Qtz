@@ -12,6 +12,17 @@ tags: [pentest, oss, source-audit, self-hosted, cloudflare-worker]
 
 现代中文黑灰产/企业内网大量用**开源/市售产品**搭服务（临时邮箱、续费管理、K8s 控制台、任务调度、Git）。这类目标的最优路径不是盲打，而是：
 
+## 参考文件
+
+本卡内容在 `references/`，共 6 件：
+
+- `references/airflow.md`（4.6K）— Airflow 管理面实战（Airflow 3.x；betmaster/bmhub 案例验证于 3.1.8）
+- `references/internal-panel-chains.md`（3.3K）— 内部运营面板链 → 数据仓库全量（2026-10 实测）
+- `references/metabase.md`（5.4K）— Metabase 实战（2026-10 实测，v1.63.19，凭据到手后的全量取数）
+- `references/openmetadata.md`（5.8K）— OpenMetadata 管理面实战（1.x；betmaster 案例验证于 1.12.8，覆盖多轮深挖）
+- `references/oss-cases-2026-10.md`（2.9K）— 自部署开源应用案例集（2026-10）
+- `references/service-fingerprints.md`（4.9K）— 自部署服务指纹速查（2026-10 betmaster/bmhub 战役实证）
+
 ## 工作流
 
 1. **认牌子**（指纹）：title/版本号（如 `RenewHelper v3.8.4`、`Temp Email`、`Gitea`）、特征路径（`/open_api/settings`、`/api/v1/auth/setup`）、页面里的产品名/版权/仓库链接（`github.com/xxx/yyy`、`versync.pages.dev/xxx.json`）、JS 里的包名。

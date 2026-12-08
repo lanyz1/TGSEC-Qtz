@@ -8,6 +8,12 @@ description: Use when an admin login is gated by TOTP/Google Auth.
 
 Google Authenticator / TOTP on an admin login is not a hard stop. The gate is beatable when it sits **before** the captcha and is **global** (checked before the username lookup): the 10^6 code space can then be swept at request speed with no captcha cost and no per-account lockout. Confirm both properties before spending an hour on the sweep.
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/fastadmin-backend.md`（3.6K）— FastAdmin / ThinkPHP 5.0.x backend notes
+
 ## 1. Map the check order first
 
 Send a wrong 6-digit `code` together with a deliberately short `password` (1-2 chars), then read the error:

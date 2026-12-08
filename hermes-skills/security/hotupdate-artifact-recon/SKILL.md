@@ -8,6 +8,15 @@ description: "Use when mining a mobile hot-update bundle (.wgt)."
 
 Hybrid apps ship their frontend twice: the installed APK/IPA and a downloadable hot-update bundle. The bundle is often newer than the store build, sits unauthenticated on the same CDN/bucket, and hardcodes the API base, feature flags, new domains — sometimes an entirely different (newer) backend. Check for it before declaring the frontend surface exhausted.
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/wgt_mine.py`（2839B）— python3 wgt_mine.py <path-or-url> [--diff old_app-service.js] Prints manifest version, largest JS md5/size, AP
+  `python3 scripts/wgt_mine.py` ｜ 参数 --diff
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## When to use
 
 - Target is a uni-app / DCloud / H5-shell app, or any app with a remote JS bundle

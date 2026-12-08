@@ -8,6 +8,12 @@ description: "Use when target source is available to map routes and auth."
 
 手上已经有目标源码时，**先把路由表和鉴权覆盖面读出来**，再回头做黑盒测试。黑盒猜路径只会得到无信息的 404，而源码能直接把“这条路死在哪一层”写成可引用的判据。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/route-locations-by-stack.md`（3.0K）— 路由与鉴权代码位置速查
+
 ## 何时用
 
 - 目标指纹匹配某个开源项目（可直接拉 upstream 对照）

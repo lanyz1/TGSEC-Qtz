@@ -57,6 +57,55 @@ metadata:
 后果：手里别的脚本、别的 shell 的 token 全失效，看起来像「被踢了/被封了」。
 做法：改密前先落盘新密码，改完立刻重登刷新 token，别在改密后紧接着跑依赖旧 token 的矩阵。
 
+## 五层探针：可直接复制跑
+
+```python
+import json, time, urllib.request
+
+H = 'https://<host>'
+
+def post(path, body, tok=None):
+    h = {'Content-Type': 'application/json'}
+    if tok:
+        h['Authorization'] = tok
+    req = urllib.request.Request(H + path, data=json.dumps(body).encode(), headers=h)
+    return json.loads(urllib.request.urlopen(req, timeout=15).read())
+
+# L1 注册拿自增主键（拿到 userId 整数 = 真插了一行）
+r1 = post('/api/register', {'phone': '<号A>', 'password': '<口令>', 'code': '<验证码>'})
+d1 = r1.get('data') or {}
+uid = d1.get('userId') or d1.get('id')
+print('L1 userId=%s is_int=%s' % (uid, isinstance(uid, int)))
+
+# L2 同参数重注册 → 打 phone 唯一索引
+r2 = post('/api/register', {'phone': '<号A>', 'password': '<口令>', 'code': '<验证码>'})
+print('L2 code=%s msg=%s' % (r2.get('code'), (r2.get('msg') or '')[:60]))
+
+# L3 对照组：换新号 → 成功且 userId 递增（缺这一步 L2 无效）
+r3 = post('/api/register', {'phone': '<号B>', 'password': '<口令>', 'code': '<验证码>'})
+d3 = r3.get('data') or {}
+uid2 = d3.get('userId') or d3.get('id')
+print('L3 userId=%s 递增=%s' % (uid2, (uid2 == uid + 1) if isinstance(uid, int) and isinstance(uid2, int) else 'N/A'))
+
+# L4 重登回读：createdAt 必须像服务端时间戳，且多号之间不雷同
+r4 = post('/api/login', {'phone': '<号A>', 'password': '<口令>'})
+tok = (r4.get('data') or {}).get('token')
+prof = post('/api/user/self', {}, tok)
+d4 = prof.get('data') or {}
+print('L4 createdAt=%s lastLoginAt=%s invite=%s balance=%s'
+      % (d4.get('createdAt'), d4.get('lastLoginAt'), d4.get('inviteCode'), d4.get('balance')))
+
+# L5 状态写后复用旧 token：401 = tokenVersion 递增（最硬的一条）
+nick = 'probe_%d' % int(time.time())
+r5 = post('/api/user/updateNick', {'nick': nick}, tok)
+print('L5 write=%s' % r5.get('code'))
+prof2 = post('/api/user/self', {}, tok)
+still = isinstance(prof2.get('data'), dict) and prof2.get('data', {}).get('nick') == nick
+print('L5 旧token仍可用=%s  回读nick=%s' % (still, (prof2.get('data') or {}).get('nick')))
+# still=True 且 nick 变了 → UPDATE 落盘且未吊销会话
+# still=False(401) → tokenVersion 递增，同样证明 UPDATE 落盘（更强的证据）
+```
+
 ## 什么时候这五层**不**成立
 
 - 第 1 步拿不到自增 id（用 UUID/雪花）→ 不妨碍，第 2/3/4/5 照样成立

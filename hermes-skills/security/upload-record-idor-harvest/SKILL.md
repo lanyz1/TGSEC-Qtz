@@ -9,6 +9,15 @@ tags: [idor, 任意文件读取, cor_id, 上传记录, 身份证, dump, 全量�
 
 > 核心:凡是"把某条上传记录绑成头像/封面/附件/回调确认"的接口,参数是自增整数 ID、响应里回文件 URL,大概率**只校验 token→uid,不校验记录归属**。一次 GET 换一个真实文件 URL,顺序 ID 全空间遍历 = 全量实名证件库。
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/ocr_pipeline.py`（4682B）— python3 ocr_pipeline.py in.csv out.csv url_col id_col [N_DL] [N_OCR] 要点（每一条都烧过时间）: - tesseract 子进程必须 OMP_THREA
+  `python3 scripts/ocr_pipeline.py` ｜ 位置参数，见上面用法
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## 触发
 
 - 目标 App/小程序有头像上传、资产认证、实名认证、工单附件

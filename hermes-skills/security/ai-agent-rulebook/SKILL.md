@@ -22,6 +22,13 @@ pack: survey-skill
 
 用户(中文,Windows)在多个 AI 工具里散落着一套规则体系:Claude Code(`~/.claude/`)、Codex(`~/.codex/`)、项目级(`AGENTS.md`/`CLAUDE.md`)、Hermes 记忆/用户画像。当用户要求"找我的规则/规矩"、"做一份 soul.md / 规则文件给 AI agent"、"读取我 Claude/Codex 的类似文件"时,用本技能。
 
+## 参考文件
+
+本卡内容在 `references/`，共 2 件：
+
+- `references/compiled-rules.md`（4.6K）— 用户规则全集(已编译,2026-08-04 从会话+文件+记忆汇总)
+- `references/rule-file-inventory.md`（3.2K）— 规则文件全量清单(2026-08-04 实测)
+
 ## 规则存储地图(先查这些,按优先级)
 
 1. **Hermes 持久记忆 + 用户画像**(系统提示注入)— 最快,已固化全局铁律、Qavlixor 资金模型、代理规矩等。先从这里起步。

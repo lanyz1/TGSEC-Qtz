@@ -13,6 +13,15 @@ tags: [faka, dujiaoka, xiaoqi, epusdt, usdt, filter-saas, exeprog, appfilter, fi
 
 Overlap note: 与 user-owned `crypto-web-campaign-patterns` 同域；若已 `hermes curator adopt` 该技能，优先合并进它，本技能可作并行入口。
 
+## 参考文件
+
+本卡内容在 `references/`，共 4 件：
+
+- `references/approve-vs-fixed-usdt-table.md`（710B）— 授权盗 U vs 固定 USDT 收款（口头定性用）
+- `references/custom-order-v2-store.md`（1.4K）— 定制数字商品商城（/api/v2.php）
+- `references/dujiaoka-xiaoqi-epusdt.md`（1.1K）— 独角数卡 / 小柒 + epusdt / 易支付
+- `references/filter-saas-appfilter.md`（4.7K）— 社媒筛选 SaaS（appfilter / 智域筛选 / Nexora 类）
+
 ## When to load
 
 - 用户问「是授权盗U吗」且站像发卡/号商/能量/筛号/云控介绍页

@@ -16,6 +16,14 @@ description: >
    本库公开发布（npm + 插件市场），本地入库同样受约束。入库/发 issue 前必须做脱敏自检。
 </HARD-GATE>
 
+## 参考文件
+
+本卡内容在 `references/`，共 3 件：
+
+- `references/experience.md`（546B）— 经验全集
+- `references/intake.md`（3.8K）— 蒸馏方法论
+- `references/issue-template.md`（631B）— Issue 正文模板
+
 ## 完整工作流
 
 1. 收集（三源归一）：

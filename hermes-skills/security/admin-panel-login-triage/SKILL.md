@@ -15,6 +15,14 @@ metadata:
 
 后台登录面的第一原则:**先证明面板是真的、按钮是真的,再花锁定次数。** 很多「打不进去」不是密码错,而是面板根本不在、或 POST 按钮名不对、或锁定计数已悄悄耗尽。
 
+## 参考文件
+
+本卡内容在 `references/`，共 3 件：
+
+- `references/cf-proxied-panel-ports.md`（1.1K）— CF 代理端口与源站判读
+- `references/laravel-role-boundary.md`（816B）— Laravel 角色边界与批量赋值判据
+- `references/webback-cms.md`（1.9K）— WebBack CMS (ASP.NET) — 指纹、后台登录与锁定计数
+
 ## When to Use
 
 - 发现 `/admin`、`/login`、`/admin/core/login.aspx`、WHM/cPanel、CMS 后台

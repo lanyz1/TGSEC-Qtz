@@ -6,6 +6,14 @@ description: Use when 把授权后台数据抓全并交付 Excel（全量拉本�
 
 # 授权后台表格数据：抓全 → 交付 Excel
 
+## 参考文件
+
+本卡内容在 `references/`，共 3 件：
+
+- `references/corrupt-xlsx-recovery.md`（4.4K）— 损坏导出文件: 定责 → 抢救 → 换通道
+- `references/hidden-list-filters-and-pagination-oracle.md`（3.2K）— 列表接口的隐藏筛选与真分页参数: 用响应数值字段当 oracle
+- `references/robust-html-table-parser.md`（3.2K）— 无注释干扰的 HTML 表格解析 + 对齐验收
+
 ## 触发
 「把 X 全量给我拉到本地 D 盘」「把落到本地的数据整理成 excel，然后给我打开文件所在文件夹」「对应的注册手机号/微信号怎么没一起落盘」「把 26 年所有的 X 全部导出来」。
 目标形态：有登录态的后台管理系统（PHP/layui 服务端渲染、低代码后台、SaaS 运营后台），数据由 列表页 + 导出接口 + 详情页 三层构成。

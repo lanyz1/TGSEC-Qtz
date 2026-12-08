@@ -11,6 +11,13 @@ Use this on any branded self-hosted panel (mail, admin console, shop, chat backe
 upstream source may be public. Pinning the exact upstream release turns a black-box target
 into a white-box one; that is almost always faster than guessing payloads.
 
+## 参考文件
+
+本卡内容在 `references/`，共 2 件：
+
+- `references/cloud-mail-pangu-mail.md`（8.1K）— PanGu Mail / cloud-mail (Cloudflare Workers + D1 + KV)
+- `references/otp-login-recipe-replay.md`（3.6K）— Replaying an app's OTP login
+
 ## 1. Harvest the API surface from the client build, not from guesses
 
 The client ships the whole backend contract. Get it before probing anything.

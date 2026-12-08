@@ -8,6 +8,12 @@ description: Use when an admin panel login resists passwords.
 
 Use before spending login attempts on a hardened admin panel. The order of checks, the attempt budget, and the lock semantics decide whether a brute is viable at all.
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/ga-oracle.md`（905B）— FastAdmin GA oracle (single request, no lock)
+
 ## Procedure
 
 1. **Find the real gate.**

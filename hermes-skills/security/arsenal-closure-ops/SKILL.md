@@ -51,6 +51,94 @@ python3 /root/.hermes/arsenal/skill_find.py "<新卡关键词>" --phase recon
 验收标准：`skill_find.py "<新词>" --top 5` 的**前三行里必须有这张卡**。没有就是没索引上，不是「库里没这张卡」。
 实测反例：正文 261 行写满 MTU/QUIC/UDP 三分，检索 `mtu` 全场 0 命中；补 description+tags+标题后同一查询 score=1111 排第一。
 
+#### 2.0 排序整体失效：`aliases` 列被写成字符串 `"None"`（2026-12-08 实测抓到）
+
+比「新卡搜不到」更狠的一型：**所有卡一起坏，但没有任何报错**。
+
+`arsenal_build.py` 的 `alias_text()` 在 `meta.get("aliases")` / `meta.get("alias")` 都为 `None` 时直接 `str(v)` 落库 →
+**2,663 张卡的 `aliases` 全是字面量 `"None"`**。而 `skill_find.py` 的 phrase 通道规则是「别名短语被查询整体包含即 `+ALIAS_PW`(2000)」，
+于是**查询里只要出现 `none` / `null` 这类词，每张卡各加 2000 分**，排序退化成「其它列谁分高谁赢」，与查什么无关。
+
+三个症状凑齐就认得出：
+
+- `selftest` 只掉 1 条（29/30），看着像偶发不像系统性坏；
+- `jwt alg none` 的 TOP1 是 `smart-contract-onchain-audit`，真卡 `jwt-attacks` 前 6 都进不去；
+- 输出 `hits=` 带 `alias`，但去查那张卡的 `aliases` 明明是 `None` —— **这条是铁证**。
+
+检测一行：
+
+```bash
+sqlite3 /root/.hermes/arsenal/arsenal.db "select count(*) from skills where lower(aliases) in ('none','null','nil')"
+```
+
+非 0 即中招。修两头，只修一头不算修：
+
+1. builder：`None → ""`，并把 `none/null/nil/~` 字面量整条丢弃；
+2. finder：强命中门槛抬到 `len(a) >= 6`（4 字符通用词自然出局），弱命中（查询是短语子串）要求 ≥10 字符且权重压到 0.35。
+
+修完 `selftest` 30/30、`jwt alg none` 归位 `jwt-attacks`。通病：**任何 `str(x)` 落库前先判 `x is None`**；
+YAML/JSON 的 null 不会自己变空串。判据推广：凡「每张卡都命中同一个词」的排序异常，先查是不是某字段被批量写成了同一个值。
+
+#### 2.0.1 可达 ≠ 可用：no_code 三分类（同日实测 2,663 卡）
+
+`actionability_scan.py` 只数 SKILL.md 的 fenced block，会把「有 `scripts/*.py` 但卡面没贴命令」的卡误判成缺口。逐卡 stat 目录再分：
+
+| 分档 | 实测 | 判读 |
+|---|---|---|
+| A 卡面无 fence 但有可跑 `scripts/` | 54（启用 13） | 可用，只是没贴到卡面 |
+| B 只有 `references/` | 118 | 内容在参考件里 |
+| C 光秃秃（无 fence / 无 scripts / 无 references） | 99，启用 26 | 真缺口；约 10 张方法论卡本就不该有命令，约 16 张技术卡要补 |
+
+补法：读全卡 → 在 `## 陷阱` / `## 利用优先级` / `## 已验证可用的面` 这类小节**前**插 `## 可直接复制跑的命令`，
+只搬卡里已写死的端点/参数/判据，每条配一行「哪个回显算成立、哪个什么也不算」。写完用**原始字节**复核
+`open(p,'rb').read().count(b'```')`，别看 patch diff（脱敏是显示层，字节是好的）。
+
+交付形状：8 条现场口语 → `skill_find --fast --top 1` → 正则 `^\d+\.\s+\[\w\]\s+(\S+)`（**必须先跳过 `[E]`/`[D]` 标记**，
+写成 `^\d+\.\s+(\S+)` 会把 `[E]` 当卡名，整列全错）→ 判族 + 数 fence。本次 8/8 命中、8/8 带命令。
+完整实录与补卡清单：`references/index-pollution-and-actionability.md`。
+
+#### 2.0.2 MISS 数是查询构造的产物，不是孤儿卡（2026-12-08 复核 11/11 RANK1）
+
+`full_reachability_audit.py` 用「description 里 df 最低的 1-3 个专有词」当现场说法，落到中文写明英文 description 的卡上会被切成残句：
+`auditing apis member`、`hides gate its`、`reject pass url`、`blocked captcha waf`、`all-in-one key migration：窃`。
+2,663 卡跑出 27 MISS，其中 **7 张是启用卡**，包括主卡 `web-sec` 和刚补完命令的 `api-object-scope-audit`。
+
+**复核法（下「孤儿」结论前必跑）**：读该卡 `aliases` 字段第一条原话（那就是当初为现场口语写的触发词），原样喂 `skill_find --top 1`：
+
+```python
+import sqlite3, subprocess
+al = sqlite3.connect('/root/.hermes/arsenal/arsenal.db').execute(
+        'select aliases from skills where name=?', (name,)).fetchone()[0]
+q = al.split()[0]          # builder 用空格连多条短语；中文短语内部无空格 ⇒ split 正确
+out = subprocess.run(['/usr/bin/python3', '/root/.hermes/arsenal/skill_find.py', q,
+                      '--top', '1'], capture_output=True, text=True).stdout
+```
+
+本次 11 条全部 **RANK1**：`换个id能看到别人订单`→`api-object-scope-audit` · `后台路由404但存在`→`express-admin-path-case-bypass` ·
+`只有会员接口能出数据`→`member-api-oracle-enumeration` · `公开桶里翻用户上传`→`public-bucket-credential-mining` ·
+`单页后台的接口怎么挖`→`admin-spa-auth-mining` · `所有路径都跳域名提示页`→`cdn-domain-gate-tenant-pivot` ·
+`桶里有明文的账号密码`→`user-media-bucket-credential-mining` · `前端接口加密怎么解`→`cn-member-frontapi-reversal` ·
+`SQL注入有现成payload吗`→`web-sec` · `jeecg那套后台能进吗`→`jeecgboot-pentest` · `宝塔面板忘了密码`→`bt-panel-pentest`。
+
+**判据**：连自己的 alias 原话都调不到 → 真孤儿（补 alias 或合并）；alias 原话 RANK1 而审计脚本 MISS → 是脚本口径问题，**不许当「不可达」写进交付件**。
+
+**全量基线（2,663 卡，重建后）**：enabled 785 → TOP1 710 (90.4%) / TOP3 754 (96.1%) / TOP10 778 (99.1%) / miss 7；
+disabled 1,878 → 1603/1784/1858/miss 20；全量 → **TOP1 2,313 (86.9%) / TOP3 2,538 (95.3%) / TOP10 2,636 (98.99%) / miss 27**。
+相对上轮 2,657 卡的 2310/2535/2630/27 只涨 **+3/+3/+6** —— alias 污染只在查询含 `none`/`null` 时爆，
+**修 bug ≠ 可达率大涨**，两件事分开报。
+
+#### 2.0.3 补命令的工序与字节复核（2026-12-08，7 张验证）
+
+1. 读全卡，只补「判据和坑写好了、就是没给能抄的命令」的卡；纯方法论卡别动。
+2. 在某个 `##` 标题**前**插 `## 可直接复制跑的命令` + **单个** bash fence，按「指纹 → 判定 → 利用 → 验证」四段排，变量提到顶部。
+3. 只留必须操作员填的占位（host / 自有号 / token），其余写死：`curl -sk`、`-o /dev/null -w '%{http_code} %{size_download}B\n'`、`sleep 1`。
+4. **字节复核**：`b = open(p,'rb').read()` → `len(b)` / `b.count(bytes([96])*3) == 2`（一开一合）/ `b.count(b'[PWD]') == 0`。**别看 patch diff 下结论**——`[PWD]`、`130****0000`、压成一行的长回显都是显示层替换。
+5. 三机同步只认 `md5sum` 逐条 diff，`scp` 返回 OK ≠ 落地。
+
+本次 7 张（字节 前→后）：`jeecgboot-pentest` 3762→7137 · `cpanel-shared-host-takeover` 1552→3730 ·
+`api-object-scope-audit` 4488→8199 · `bt-panel-pentest` 6693→8092 · `webapp-api-crypto-reverse` 9901→12234 ·
+`saml-sso-assertion-attacks` 2131→4014 · `unauth-sms-send-chain` 2013→3870。
+
 ### 3. 案例课回写
 
 TTP 进技能卡解决的是「知道怎么做」；同面开打时还需要 case 才能「看过别人怎么做」。
@@ -154,6 +242,10 @@ ssh root@<host> "cd /root/.hermes/skills && find . -name SKILL.md -exec md5sum {
 
 - ❌ 吸收完只回一句「已落位 35 处」，不重建索引 → 新卡等于不存在
 - ❌ 拿 `head -6` 的检索结果下结论
+- ❌ 把 `selftest` 掉 1 条当「偶发波动」——先查 `aliases` 列是不是被批量写成了 `"None"`（全库等权加分，不报错）
+- ❌ 拿 no_code 数字直接报「N 张卡不能用」——先按「有 scripts / 只有 references / 光秃秃」三分类，再扣方法论卡
+- ❌ 把 `full_reachability_audit.py` 的 MISS 直接当「孤儿卡」报给主人——先用卡自己的 `aliases` 原话复核（本次 27 MISS 里 7 张启用卡，复核 **11/11 RANK1**，真孤儿 0）
+- ❌ 只 patch 卡面无 fence 的 SKILL.md，不数 fence 闭合与 `[PWD]` 字面量就宣布「补完」——字节复核 `count(bytes([96])*3)==2`、`count(b'[PWD]')==0`
 - ❌ **拿案卷自述当吸收证据**：案卷写“已新增 references/xxx.md”但文件不存在（本次实测 tw5500 那条全库 0 命中），属于假吸收；验收必须 `ls` 路径 + 全库 grep 双证
 - ❌ 拿 `find` 的卡数直接和 db 比（差 2 就是 `.archive/` 口径，不是掉卡）
 - ❌ 手算课数（139+4=143），不跑 `find`

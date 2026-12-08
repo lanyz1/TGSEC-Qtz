@@ -8,6 +8,12 @@ description: Use when judging if a public PoC is real or lab-only. 口语：怎�
 
 When the user drops two or three GitHub/blog links and asks **"到底哪个才是真实的 PoC、能在实战环境用，而不是靶场"**, the deliverable is a per-source verdict with evidence — not a CVE summary and not a status report on your current campaign.
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/php2shell-2026-10.md`（4.5K）— PHP2Shell — three-source provenance triage (2026-10-21)
+
 ## Answer shape (user preference)
 
 1. **First line names the winner outright**: "三个里只有 X 是真的，另外两个不是。" If none is field-usable, say that in the same breath — but still name which one is *real code*.

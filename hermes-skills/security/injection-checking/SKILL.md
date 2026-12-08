@@ -10,6 +10,19 @@ description: >-
 # Injection Testing Router
 
 <!-- MERGED-INDEX:START -->
+## 参考文件
+
+本卡是索引/归档卡，`references/` 下共 **127** 件，不逐个列。
+
+入口：
+- `references/index-part-01.md`（11.7K）— 子卡索引 第 1/4 片（33 张，admin-backend-source-audit → handlebars-ast-injection-rce）
+- `references/index-part-02.md`（11.7K）— 子卡索引 第 2/4 片（28 张，hfs2-unauth-template-rce → mssql-injection-family）
+- `references/index-part-03.md`（11.8K）— 子卡索引 第 3/4 片（37 张，mssql-september-2026-rce-batch → ssrf-testing）
+- `references/index-part-04.md`（9.3K）— 子卡索引 第 4/4 片（24 张，ssti-exploit → zimbra-snmp-rce）
+- `references/index.md`（530B）— 子卡索引（122 张，分 4 片，每片 ≤12KB）
+
+取用方式：先用标题定位分片，再 `read_file` 打开对应文件。
+
 ## 归档子卡（已合并 122 张）
 
 - 索引：`references/index.md`

@@ -11,6 +11,12 @@ tags: [payment, payout, daifu, oracle, ssrf, whitelist]
 用于：代付/代收/出金类 API 一发就被拒，需要判断“到底卡在哪一道门”而不是盲目换参数。
 厂商专项细节见 `pentest-execution` 的 `references/fenghuang-fhsys-platform.md`、`references/daifu-platform-attack-chain.md`（均为用户自有技能，本技能不复制其内容）。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/fenghuang-fhsys-platform.md`（399B）— [已合并] references/fenghuang-fhsys-platform.md
+
 ## 核心原则：错误文案顺序 = 校验代码顺序
 
 **逐个读回显，就能定位自己卡在哪一门。** 把不同门的拒绝混成一句“打不动”，会在已经穿过的门上反复白费力气。

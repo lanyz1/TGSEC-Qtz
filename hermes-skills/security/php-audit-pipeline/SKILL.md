@@ -14,6 +14,15 @@ metadata:
 # PHP 白盒审计总方法论
 白盒审计在源码层面发现漏洞，关注"代码为什么不安全"。发现漏洞后的实际利用技术（构造 payload、绕过 WAF）属于黑盒 exploit skill 范畴。
 
+## 参考文件
+
+本卡内容在 `references/`，共 4 件：
+
+- `references/evidence-contract.md`（6.2K）— 证据合约系统
+- `references/sast-toolchain.md`（5.0K）— 源码审计 SAST 工具链
+- `references/sink-reference.md`（10.0K）— PHP 危险函数分类速查表
+- `references/upstream-full-SKILL.md`（34.7K）— 运行依赖说明（避免误导）
+
 ## 深入参考
 
 - 证据合约系统与评分公式 → [references/evidence-contract.md](references/evidence-contract.md)

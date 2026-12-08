@@ -8,6 +8,15 @@ description: Use when asked if an LLM setting is really applied.
 
 Verify model settings at the provider boundary. Config keys, env vars, and CLI flags state what was *requested*; only the HTTP request and the provider response show what was *transmitted and honored*.
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/mitm_log_chat.py`（2022B）— mitmdump --mode reverse:https://api.deepseek.com -p 18080 \ -s scripts/mitm_log_chat.py --set connection_strat
+  `python3 scripts/mitm_log_chat.py` ｜ 无参数
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## Rules
 - Read the config first, then treat it as a hypothesis. Report three separate facts: config value, wire field, response evidence.
 - Always run a control: same prompt with the setting disabled, then diff wire fields and response usage. A single run cannot distinguish "honored" from "ignored".

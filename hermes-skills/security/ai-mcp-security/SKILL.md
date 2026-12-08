@@ -15,6 +15,18 @@ routing:
 
 **前置条件**：如果 AI 表面只是展示层，真正的阻塞仍是客户端签名或加密协议，先回到 `client-reverse` Skill。
 
+## 参考文件
+
+本卡内容在 `references/`，共 7 件：
+
+- `references/04-ai-and-mcp-security-integrated.md`（335.7K）— 04 AI And MCP Security Integrated
+- `references/ai-app-security.md`（71.0K）— AI应用安全
+- `references/ai-baseline-security.md`（41.2K）— AI基座安全
+- `references/ai-data-security.md`（61.6K）— AI数据安全
+- `references/ai-identity-security.md`（44.6K）— AI身份安全
+- `references/ai-model-security.md`（96.4K）— AI模型安全
+- `references/gaarm-risk-matrix.md`（14.5K）— GAARM 风险索引矩阵
+
 ## 场景路由
 
 | 风险类型 | 首选参考 |

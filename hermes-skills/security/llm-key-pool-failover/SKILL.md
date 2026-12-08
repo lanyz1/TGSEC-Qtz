@@ -23,6 +23,76 @@ N 个 LLM 配置排成有序链，请求按链序下发；成员在"尚未向调
 
 空链 `New` 返回 nil 退回裸 provider；单成员链等同裸 provider；全链走空返回包装 `ErrExhausted` 的错误。
 
+## 可直接复制跑的健康探测
+
+```bash
+# ── 1) 池内每个 key 打一次最小请求，记状态码 + 延迟 ──
+while read -r k; do
+  [ -z "$k" ] && continue
+  t0=$(date +%s%3N)
+  code=$(curl -s -o /dev/null -w '%{http_code}' 'https://api.openai.com/v1/models' \
+    -H "Authorization: Bearer $k" --max-time 30)
+  t1=$(date +%s%3N)
+  printf '%-12s code=%-4s %sms\n' "$(echo "$k" | cut -c1-8)..." "$code" "$((t1-t0))"
+done < keys.txt
+
+# ── 2) 状态码分档（决定硬熔断还是退避）──
+#   401/402/403/404 → 硬熔断，立刻摘除，冷却从 1m 起算
+#   429             → 读 Retry-After，退避后同一 key 重试（不是摘除）
+#   5xx / 000        → 瞬时失败，Fails++，连 3 次才软熔断
+curl -sk -D- -o /dev/null 'https://api.openai.com/v1/models' \
+  -H "Authorization: Bearer $k" | grep -iE '^(HTTP/|retry-after|x-ratelimit)'
+
+# ── 3) 熔断表落地（jsonl 累加，冷却梯度 1m/5m/30m）──
+/usr/bin/python3 - <<'PY'
+import json, time
+STATE = 'pool_state.jsonl'
+CD = (60, 300, 1800)          # 1m / 5m / 30m
+
+def trip(key_id, hard, err):
+    with open(STATE, 'a') as f:
+        f.write(json.dumps({'id': key_id, 'ts': int(time.time()),
+                            'hard': hard, 'err': err[:300]}) + '\n')
+
+def is_open(key_id):
+    trips = [json.loads(l) for l in open(STATE) if json.loads(l)['id'] == key_id]
+    if not trips:
+        return False
+    last = trips[-1]
+    # 硬失败直接按现有 trips 数取梯度；软失败累积
+    cd = CD[min(len(trips) - 1, len(CD) - 1)]
+    return int(time.time()) < last['ts'] + cd
+
+def pass_(key_id):
+    """成功 = 整条状态删除（不衰减），半开探测失败从 1 重计"""
+    keep = [l for l in open(STATE) if json.loads(l)['id'] != key_id]
+    open(STATE, 'w').writelines(keep)
+PY
+
+# ── 4) 轮转验证：连续 10 次，服务端回的 X-Backend 或 key 指纹应轮换 ──
+for i in $(seq 10); do
+  curl -s -o /dev/null -D- "https://<gateway>/v1/chat/completions" \
+    -H "Authorization: Bearer <pool-token>" \
+    -H 'Content-Type: application/json' \
+    -d '{"model":"<model>","messages":[{"role":"user","content":"hi"}],"max_tokens":1}' \
+    | grep -iE 'x-backend|x-key-id|x-request-id' | tr '\n' ' '
+  echo
+done
+#   每次 x-key-id 不同 = 同权轮转生效；一直是同一个 = Rank 被独占或链头没进组
+
+# ── 5) 粘性会话验证：同一 session 头打 3 次，后端应固定 ──
+SID="conv-$(date +%s)"
+for i in 1 2 3; do
+  curl -s -o /dev/null -D- "https://<gateway>/v1/chat/completions" \
+    -H "Authorization: Bearer <pool-token>" -H "X-Session-Id: $SID" \
+    -H 'Content-Type: application/json' \
+    -d '{"model":"<model>","messages":[{"role":"user","content":"hi"}],"max_tokens":1}' \
+    | grep -iE 'x-backend|x-key-id' | tr '\n' ' '
+  echo
+done
+#   三次同一后端 = 粘性命中；乱跳 = SessionHeaderKey 没配或网关没读
+```
+
 ## 健康度与打分
 
 `State{Fails, Trips, OpenUntil, LastError, LastAt}`，`Open()` 判 `now < OpenUntil`；`Trips` 兼作冷却梯度下标，`LastError` 裁到 300 字。

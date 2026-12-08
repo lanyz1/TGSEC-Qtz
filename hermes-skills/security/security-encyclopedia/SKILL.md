@@ -8,6 +8,15 @@ description: "Use when 需要蓝队/取证/合规/检测参考卡（930+ 卡）�
 
 930+ 张英文安全参考卡（Anthropic Cybersecurity Skills 系 + 蓝队/取证/GRC/云安全），**不单独占技能位**，统一走本入口。
 
+## 参考文件
+
+本卡是索引/归档卡，`references/` 下共 **930** 件，不逐个列。
+
+入口：
+- `references/INDEX.md`（136.9K）— 英文安全参考卡索引（930+卡，按需读取）
+
+取用方式：先用标题定位分片，再 `read_file` 打开对应文件。
+
 ## 用法
 
 1. 先读 `references/INDEX.md`（全量清单：卡名 | 字节 | 描述）

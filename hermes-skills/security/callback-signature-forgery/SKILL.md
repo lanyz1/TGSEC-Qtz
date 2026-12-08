@@ -9,6 +9,24 @@ tags: [回调伪造, 验签绕过, 签名验证失败, 支付回调, 签名伪�
 
 对支付/代付/webhook 回调端点(paymentCallback/notify/return)做签名伪造与验签绕过的类级方法论。典型目标:站内记账(伪造「到账」回调)、代付状态机劫持。
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/string_xref.py`（3510B）— Go binary string xref scanner — STRICT rip-relative lea (modrm & 0xC7 == 0x05) + movabs imm64 fallback + strin
+  `python3 scripts/string_xref.py` ｜ 位置参数，见上面用法
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
+## 参考文件
+
+本卡内容在 `references/`，共 4 件：
+
+- `references/digital-goods-callback-forgery-shop-case.md`（5.2K）— 不买货拿数字商品:回调伪造全链(源码商城实测)
+- `references/kbit-callback-signature-matrix.md`（2.5K）— KbitPay kbit 回调验签黑盒矩阵(2026-09 实战,QQLink 案)
+- `references/payment-callback-case-qqlink.md`（3.1K）— 实战案例:QQLink 钱包 × KbitPay paymentCallback 验签逆向(2026-09)
+- `references/shop-callback-route-discovery-and-gating.md`（4.3K）— 数字商品商城支付回调:路由发现 / 字段探测 / 签名门判别
+
 ## 工作流
 
 1. **端点确认** — 从 IDOR/管理台/JS chunk 挖出回调 URL(POST paymentCallback 活着 = 探测目标)。空参数 POST `{}` → 若返回「签名验证失败」类错误码,确认验签在参数解析之前(无 sign 必败)。

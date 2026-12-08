@@ -10,6 +10,12 @@ tags: [pentest, faka, acg, inventory, stock, card-secret, shared-api, delivery]
 
 When the ask is unsold stock (未售库存 / 库存 / "the full database") for a Chinese faka (发卡) or account shop, the deliverable is the **stock**, not the product catalog. The catalog is the menu; the stock is the goods. Shipping a product list as "inventory" reads as a failed task.
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/api-surfaces-and-gates.md`（5.9K）— API surfaces and gates — ACG 3.1.1 / 5.x, gateways, operator infra
+
 ## Delivery rule (non-negotiable)
 
 Deliver three layers, always separated and labeled:

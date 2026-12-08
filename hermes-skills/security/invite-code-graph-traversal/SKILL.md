@@ -7,6 +7,12 @@ tags: [signup, codes]
 
 # Invite-code graph traversal
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/registration-endpoint-reversing.md`（3.9K）— Registration endpoint reversing (CN member apps)
+
 ## When to use
 - Registration requires an invite/promotion code and members form a parent tree (`parentId`, `parentPath`).
 - You can read your own `id` and `inviteCode` from the member profile endpoint.

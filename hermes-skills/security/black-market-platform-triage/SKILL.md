@@ -14,6 +14,14 @@ tags: [blackmarket, triage, scam-platform, app-factory, packaging-platform, unia
 
 相关但由他人维护的深挖打法：`chinese-fund-scam-platform-pentest`（资金盘会员 API/数据面）、`apk-backend-pentest`（APK→后端→管理后台）、`operator-attribution`（归属判定）。本卡只管**定性判据 + 工厂级取包**，命中后再转过去。
 
+## 参考文件
+
+本卡内容在 `references/`，共 3 件：
+
+- `references/app-factory-harvesting.md`（3.1K）— APP 工厂横向取包（打包平台 → 全部客户品牌）
+- `references/dual-currency-mall-scam.md`（2.8K）— 双币商城盘画像（资金盘的兑付橱窗）
+- `references/triage-checks.md`（2.9K）— 6 条定性判据 + 取证顺序
+
 ## 核心产出
 
 1. `references/triage-checks.md` — 6 条定性判据（含实例原文）+ 取证顺序 + 报告口径 + 用户交互模式。

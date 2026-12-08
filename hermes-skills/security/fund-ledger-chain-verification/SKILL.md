@@ -10,6 +10,50 @@ tags: [pentest, fund-platform, tron, evm, btc, money-laundering, forensics]
 
 拿到资金盘/交易所后台（或它的导出数据）后，**不要直接把业务表里的充值/提现/归集数字写进结论**。同一套后台里，真实收款地址和编造的资金记录可以并存。
 
+## 可直接复制跑的三链复核
+
+```bash
+# ── TRON：余额 + TRC20 流水（trongrid；apilist.tronscanapi.com 会回空，别用）──
+TR='<T...地址>'
+curl -s "https://api.trongrid.io/v1/accounts/$TR" -o /tmp/tr.json
+/usr/bin/python3 -c "
+import json; d=json.load(open('/tmp/tr.json')); x=(d.get('data') or [{}])[0]
+print('TRX=', x.get('balance',0)/1e6)
+for t in (x.get('trc20') or []): print('trc20=', t)
+"
+# TRC20 流水（USDT 合约 TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t），跟随 meta.fingerprint 翻页
+curl -s "https://api.trongrid.io/v1/accounts/$TR/transactions/trc20?limit=200&contract_address=TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t&only_confirmed=true" -o /tmp/trx.json
+/usr/bin/python3 -c "
+import json; d=json.load(open('/tmp/trx.json'))
+rows=d.get('data') or []
+print('n=%d next=%s' % (len(rows), (d.get('meta') or {}).get('fingerprint')))
+for x in rows[:5]:
+    print(x.get('transaction_id'), x.get('value'), x.get('from'), '->', x.get('to'))
+"
+
+# ── EVM：原生余额 + USDT balanceOf（BSC / ETH）──
+RPC='https://bsc-dataseed.binance.org'
+ADDR='0x<地址>'
+USDT='0x55d398326f99059fF775485246999027B3197955'   # ETH 用 0xdAC17F958D2ee523a2206206994597C13D831ec7
+curl -s -X POST "$RPC" -H 'Content-Type: application/json' \
+  -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_getBalance\",\"params\":[\"$ADDR\",\"latest\"]}"
+PAD=$(printf '0%.0s' $(seq 1 24))$(echo "${ADDR#0x}" | tr 'A-Z' 'a-z')
+curl -s -X POST "$RPC" -H 'Content-Type: application/json' \
+  -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_call\",\"params\":[{\"to\":\"$USDT\",\"data\":\"0x70a08231$PAD\"},\"latest\"]}"
+#   返回 hex，除以 1e18 = USDT 数量
+
+# ── BTC：余额 + 笔数 + 累计收入，一次拿全 ──
+curl -s "https://blockchain.info/rawaddr/<btc地址>" -o /tmp/btc.json
+/usr/bin/python3 -c "
+import json; d=json.load(open('/tmp/btc.json'))
+print('final_balance=%s n_tx=%s total_received=%s' % (d.get('final_balance'), d.get('n_tx'), d.get('total_received')))
+"
+
+# ── 真伪判据（这一步决定结论）──
+#   声称的归集地址：final_balance=0 且 n_tx=0 → 充值/提现/归集记录全为库编
+#   此时必须撤回「资金中转盘」，改判「纯数据假盘/演示盘」
+```
+
 ## 步骤
 
 1. **先读操作日志，不读业务表。** 后台的 `operation-logs` / `audit-logs` 接口常可读（`?page=N&per_page=50`），价值高于 users/orders：

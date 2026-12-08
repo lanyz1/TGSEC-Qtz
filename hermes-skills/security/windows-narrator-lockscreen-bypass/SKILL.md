@@ -26,6 +26,43 @@ tags: [windows, lockscreen, narrator, bitlocker, physical, fastunlock, wsiaccoun
 5. 设置窗口里：`Bluetooth & Devices` → `AutoPlay` → `Removable Drive` → 勾 `Open folder to view files (File Explorer)`。
 6. 插 USB，Narrator 把焦点送到 explorer 挂载的 U 盘；同样 `Caps+方向键/Enter/Space` 导航，运行 U 盘里的 exe → 代码在 **WsiAccount** 上下文执行。
 
+## 三.5 判据验证（落地后用 PowerShell 自证）
+
+```powershell
+# ── L3 硬判据：explorer.exe 的 owner 必须是 WsiAccount ──
+Get-CimInstance Win32_Process -Filter "Name='explorer.exe'" | ForEach-Object {
+  $o = $_.GetOwner(); "{0}\{1}  pid={2}" -f $o.Domain, $o.User, $_.ProcessId
+}
+#   期望 WSI\WsiAccount（或 NT AUTHORITY\* 的降权上下文）；SYSTEM/当前登录用户 = 没绕成
+
+# ── 进程创建审计（需 Secpol 开 4688 + 命令行记录）──
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4688} -MaxEvents 30 -ErrorAction SilentlyContinue |
+  Where-Object { $_.Message -match 'WsiAccount' } |
+  Select-Object TimeCreated, @{n='Cmd';e={($_.Message -split "`n")[0]}} | Format-List
+
+# ── 当前会话 / 身份 ──
+query user
+whoami /all
+whoami /groups | Select-String 'Mandatory Label'
+
+# ── BitLocker 是否仍锁（前置边界确认）──
+manage-bde -status C: | Select-String 'Conversion Status|Protection Status|Percentage Encrypted'
+
+# ── Narrator 是否真在跑 + 路径 ──
+Get-Process Narrator -ErrorAction SilentlyContinue | Select-Object Id, Path, StartTime
+
+# ── U 盘挂载点（AutoPlay 触发前提）──
+Get-Volume | Where-Object DriveType -eq 'Removable' | Select-Object DriveLetter, FileSystemLabel, Size
+
+# ── 落地后第一件事：测可达面（WsiAccount 通常非管理员）──
+Get-ChildItem C:\Windows\System32\config\SAM -ErrorAction SilentlyContinue
+Get-ChildItem "$env:USERPROFILE\Desktop" -ErrorAction SilentlyContinue | Select-Object -First 5 Name
+#   能读用户目录但不能读 SAM ⇒ 边界正确；两个都能读 ⇒ 已是管理员上下文
+
+# ── 退出清理（不留 Narrator/explorer 痕迹）──
+Stop-Process -Name Narrator -Force -ErrorAction SilentlyContinue
+```
+
 ## 三、判据与边界
 
 - **L1**：`Win+U` 在锁屏可用；Narrator 启动后焦点落在不可见窗口（截图看不到但 Caps+方向键有朗读反馈）。

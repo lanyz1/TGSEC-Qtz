@@ -10,6 +10,24 @@ tags: [telegram, bot-api, osint, webhook, tg-platform]
 
 Using (owned) bot tokens to map an org's TG estate, and probing Chinese TG-platform webhook layers. Verified on youyoulai/folktec ecosystem 2026-10.
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/grab_twa_initdata.py`（1775B）— python3 grab_twa_initdata.py [out_file] Prereqs: - chromium launched: chromium --headless=new --no-sandbox --r
+  `python3 scripts/grab_twa_initdata.py` ｜ 位置参数，见上面用法
+- `scripts/tg_bot_click.py`（1821B）— python3 tg_bot_click.py <session_path> <bot_username> <button_text> [api_id] [api_hash] Notes: - These bots us
+  `python3 scripts/tg_bot_click.py` ｜ 位置参数，见上面用法
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
+## 参考文件
+
+本卡内容在 `references/`，共 2 件：
+
+- `references/pc28gj-ecosystem.md`（5.0K）— 「花」系 / pc28gj.cc 生态档案（2026-10 实测）
+- `references/twa-initdata-capture-webk.md`（3.9K）— TWA initData 抓取配方 — Web K + CDP（2026-10 实战验证）
+
 ## 1. `getChat` resolves ANY public identifier — with one working bot token
 
 - `GET https://api.telegram.org/bot{T}/getChat?chat_id=@username` works for **any public** user/bot/channel — returns numeric `id`, name, `type`, `description`, and for channels `pinned_message` **including `caption_entities`/`entities` — `text_link` URLs often reveal support-bot links** (e.g. `t.me/uulkf1`) and official sites.

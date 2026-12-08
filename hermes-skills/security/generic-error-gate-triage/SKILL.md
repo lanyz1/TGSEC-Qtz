@@ -13,6 +13,15 @@ metadata:
 
 # 同一句错误响应的闸层判定与方法白名单发现
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/method_matrix.py`（3407B）— python3 method_matrix.py --base https://host --token "<bearer>" --paths paths.txt python3 method_matrix.py ...
+  `python3 scripts/method_matrix.py` ｜ 参数 --base --prefix --token --paths --envelope --body --gate-re --methods
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## 何时用
 
 - 所有非 GET 请求返回同一句通用错误（「暂无可用线路，请联系客服反馈」/「Not Allowed」/「请求失败」/「Access Denied」）

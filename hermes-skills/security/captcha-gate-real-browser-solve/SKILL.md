@@ -14,6 +14,13 @@ platforms: [linux, macos, windows]
 
 配套（同库）：`spa-request-contract-extraction`（其《UI 驱动取证》节 + `references/browser-driven-request-capture.md`）= 路线 B 的 harness。
 
+## 参考文件
+
+本卡内容在 `references/`，共 2 件：
+
+- `references/slider-real-browser-drag.md`（3.4K）— 滑块过闸：真浏览器 + 真鼠标拖拽（完整 recipe）
+- `references/turnstile-token-harvest.md`（3.9K）— Turnstile token 取用（headed + 多出口）
+
 ## 触发
 
 - 端点回笼统码（`非法请求，请从首页重新登录` / `参数错误` / 统一 401），而 bundle 显示该端点载荷里带验证码字段。

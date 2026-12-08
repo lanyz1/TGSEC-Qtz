@@ -19,6 +19,16 @@ pack: survey-skill
 
 # 管理端/后台源码安全审计(静态)
 
+## 参考文件
+
+本卡内容在 `references/`，共 5 件：
+
+- `references/qavlixor-admin-audit-2026-08.md`（5.9K）— Qavlixor 商城管理端安全审计实例(2026-08)
+- `references/qavlixor-rescan-2026-08-13.md`（5.0K）— Qavlixor 商城安全复扫对照(2026-08-13)
+- `references/tikflow-audit-2026-08.md`（3.4K）— TikFlow 投流 SaaS 全量审计(2026-08)
+- `references/tikflow-audit-fix-2026-08.md`（6.1K）— TikFlow 审计修复落地 + 验证(2026-08)
+- `references/tikflow-rescan-2026-08-16.md`（2.7K）— TikFlow 复扫 + 新功能审计(2026-08-16)
+
 ## 触发
 用户要求对管理端(/admin 路径 + admin API + 权限体系 + 资金/订单/审核逻辑 + schema)做全量漏洞/逻辑缺陷扫描,输出缺陷清单。区别于运行时黑盒渗透(fintech-api-pentest / web-penetration-testing),本技能是**静态源码审计**。
 

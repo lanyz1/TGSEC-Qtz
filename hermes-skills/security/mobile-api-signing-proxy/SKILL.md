@@ -6,6 +6,17 @@ description: Use when an app signs API requests and key is unknown. 口语：怎
 
 # Mobile API Signing Proxy
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/patch_apk_baseurl.py`（4071B）— python3 patch_apk_baseurl.py app.apk out.apk \ 'https://api.example.com/v1=http://1.2.3.4/v1' \ 'https://api2.
+  `python3 scripts/patch_apk_baseurl.py` ｜ 参数 --keystore --ks-pass --alias
+- `scripts/signing_capture_proxy.py`（4837B）— Transparent logging reverse proxy for signed mobile-API capture. Listens on HTTP, writes every request (method
+  `python3 scripts/signing_capture_proxy.py` ｜ 参数 --port --target --log --health-path --health-body --probe-path --probe-log
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## When to use
 
 - The app sends `x-sign` / `x-nonce` / `x-timestamp` (or `sign`/`noncestr`/`appid`) and you do not have the key or algorithm.

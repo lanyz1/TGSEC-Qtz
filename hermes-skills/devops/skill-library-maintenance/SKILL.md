@@ -181,7 +181,173 @@ python3 /root/.hermes/arsenal/skill_find.py "udp 静默" --top 3         # 实�
 
 审计口径：`for 每张 enabled 卡: grep 出卡内所有反引号路径 → test -e`，缺失数写进交付，不写「应该存在」。
 
-## 五、坑
+## 五、actionability 加固：让卡「点开就能照抄执行」
+
+§四 解决「检索能不能命中」，本节解决「命中了、点开有没有东西可跑」。两件都过关才算实战可用；
+用户口径原文是「我要的是你蒸馏的也确实能在实战渗透当中运用得上，能调用得到，而不是堆数量」。
+
+### 5.1 口径：三类 + 三档
+
+`skill-library-invocation-audit/scripts/actionability_scan.py` 的产物 `/tmp/actionability.json` 是 **dict 里三个 list**（不是计数），
+读法 `len(d['no_code'])`：
+
+```
+no_code      正文无 fenced 命令块
+thin         正文极薄且无命令（<~1KB）
+router_only  路由卡（本来就不带命令，如 hack-skills / web-sec）
+```
+
+再按「内容到底在哪」拆三档，各档补法不同：
+
+```
+A  有 scripts/ 但 SKILL.md 没贴命令   → 补「## 脚本清单」
+B  正文空但 references/ 有货          → 补「## 参考文件」
+C  光秃秃（无脚本无参考）              → 补「## 可直接复制跑的命令」；方法论/架构/路由卡判为不该有命令，不补
+```
+
+2026-12-08 全库实测（2,663 卡 / 启用 785）：
+
+```
+no_code 250 → 232（补 13 张技术卡命令）→ 198（补 45 张脚本清单，-34）
+thin     21 →  20 → 19        router_only 22 不变
+```
+
+收敛后：启用 785 张 = 771 张有可执行块 + 45 张脚本清单 + 120 张参考清单，剩 **8 张**是
+方法论/架构/路由（`autonomous-pentest-agent-architecture`、`engagement-scope-gating`、
+`engagement-status-cadence`、`finding-traffic-evidence-chain`、`notify-channel-secret-masking`、
+`pentest-platform-data-model`、`hack-skills`、`exploitgrid-poc-index`）。**「点开发现没东西」的启用卡 = 0。**
+
+判据：补完必须报「按内容在哪分档的明细」，只报 no_code 下降数会被追问「还有多少是空壳」。
+
+### 5.2 「## 脚本清单」生成器：三个坑
+
+读 `<卡>/scripts/` 每个文件 → 抽描述 + 判参数形态 → 生成清单段插到第一个 `^## ` **之前**。
+本卡不随附生成器脚本（避免死链），核心不到 60 行，现写即可：
+
+```python
+import glob, os, re
+
+SK = os.path.expanduser('~/.hermes/skills')
+
+def find_dir(name):
+    h = glob.glob(SK + '/**/%s/SKILL.md' % name, recursive=True)
+    return os.path.dirname(h[0]) if h else None
+
+def scripts_block(card_dir):
+    sdir = os.path.join(card_dir, 'scripts')
+    if not os.path.isdir(sdir):
+        return None
+    files = sorted(f for f in os.listdir(sdir) if os.path.isfile(os.path.join(sdir, f)))
+    out = ['## 脚本清单', '', '本卡的可执行件在 `scripts/`，直接调，不用自己拼：', '']
+    for f in files:
+        t = open(os.path.join(sdir, f), encoding='utf-8', errors='replace').read()
+        # 描述：先找含「用法/Usage/Examples/python3 x.py」的行；窗口必须 900（200 会大面积落空）
+        m = re.search(r'(?:"""|\'\'\')(.{0,900}?)(?:"""|\'\'\')', t, re.S)
+        body = m.group(1) if m else ''
+        desc = ''
+        for ln in body.splitlines():
+            if re.search(r'(用法|Usage|Examples?|示例|python3 [\w./-]+\.py)', ln):
+                desc = ' '.join(ln.split()); break
+        desc = desc or ' '.join(body.split())[:110] or '（无 docstring，读源码顶部）'
+        # 参数形态：argparse -> sys.argv[1] -> os.environ -> 无参
+        args = re.findall(r"add_argument\(\s*['\"](--?[\w-]+)", t)
+        envs = sorted(set(re.findall(r"os\.environ(?:\.get)?\(\s*['\"]([A-Z_][A-Z0-9_]*)", t)))
+        if args:
+            how = '参数 ' + ' '.join(args[:8])
+        elif 'sys.argv[1]' in t:
+            how = '位置参数，见上面用法'
+        elif envs:
+            how = '环境变量 ' + '/'.join(envs[:4])
+        elif 'argparse' in t:
+            how = '-h 看全参'
+        else:
+            how = '无参数'
+        out.append('- `scripts/%s` — %s' % (f, desc[:110]))
+        out.append('  `python3 scripts/%s` ｜ %s' % (f, how))
+    return '\n'.join(out + [''])
+
+def splice(text, block):
+    if '## 脚本清单' in text:
+        return None
+    m = re.search(r'^## ', text, re.M)
+    if not m:
+        return text.rstrip() + '\n\n' + block
+    return text[:m.start()] + block + '\n' + text[m.start():]
+```
+
+`.sh` 换成 `bash scripts/x.sh`；`--write` 之前先 dry-run 打前 3 张样例核对，并备份到
+`/root/card_backup_<kind>_<ts>/<卡名>/SKILL.md`。
+
+- **描述**：优先 docstring 里含「用法 / Usage / Examples / `python3 xxx.py`」的那一行，否则 docstring 首句，否则首行注释。
+- **参数形态按序判**：`add_argument('--x')` → 列参数名；`sys.argv[1]` → 「位置参数」；`os.environ.get('X')` → 列环境变量名；有 argparse 无参 → 「-h 看全参」；`.sh` → `bash scripts/x.sh`。
+
+**坑一（真踩过）：docstring 正则窗口太窄。** `(.{0,200}?)` 对 61 个脚本里大半返回空 —— 长 docstring 直接不匹配，
+清单全变成「（无 docstring，读源码顶部）」。放宽到 `.{0,900}?` 后 **61/61 全抓到**。
+判据：生成完先看「无 docstring」占比，>10% 就是窗口不够，别信「这些脚本本来就没写说明」。
+
+**坑二：`sys.argv[1]` 和 `os.environ` 都不等于「无参数」。** 只看 argparse 会把 `collector.py` 标成「无参数」，
+实际它吃 `XSS_LOG` / `XSS_PORT` / `XSS_SPILL` 三个环境变量，照着「无参数」跑直接静默不落日志。
+
+**坑三：插入位置决定看不看得见。** 插在第一个 `^## ` 之前（标题后第一屏）。追加到文末等于没写。
+
+### 5.3 「## 参考文件」分档：别把 930 件的卡撑爆
+
+按 refs 数硬分三档：
+
+```
+≤20     全列（相对路径 + 大小 + 首行标题）
+21–60   列前 20 + 「其余 N 件分布在 references/<子目录>」
+>60     只给索引入口（INDEX.md / index-part-*.md），写明「共 N 件，不逐个列」
+```
+
+实测分布：**112 张 ≤20（241 件）、3 张 21–60（102 件）、5 张 >60（1,897 件）**。
+那 5 张是索引壳：`security-encyclopedia` 930、`security-archive-index` 646、`injection-checking` 127、
+`general-archive` 102、`recon-for-sec` 92。全列 = 一张卡 900 行清单，撑爆上下文且没人读。
+
+标题提取：`.md` 取首个 `^#{1,3}` 标题（去 `*` `` ` `` `_`），否则首个非空非表格行；`.json` → 「JSON 数据/配置」；
+`.py` → docstring 首句；`.sh` → 「Shell 脚本」。**小于 100B 的文件跳过**（占位/空壳）。
+
+### 5.4 半成品卡识别：正文真的含 `[truncated]`
+
+```bash
+grep -rl '\[truncated\]' --include=SKILL.md /root/.hermes/skills
+```
+
+命中即入库时被截断的卡。实例：`exploitgrid-poc-index` 只有 **374 B**，正文写 `本质：**GitHub CVE PoC 仓的自动聚...[truncated]`
+—— `[truncated]` 是文件里真实存在的字，不是显示层。按主题补全（该卡补到 2,983 B：本地 `vuln_find` 优先 →
+ExploitGrid 页面 → GitHub API → 判真假 → 记台账，五步 + 与其他 PoC 库的分工表）。
+
+### 5.5 误判「文件被截断」——这次自己踩的
+
+看到卡尾像断句（`…\`tool-gate-approval-interception\` 对应`）**先别改**：大概率是你自己打印时 `[:150]` 截的。
+本次错改 `pentest-platform-data-model`，改完才发现原文件 12,781 B 完整无缺。
+
+判据只用字节，不用行号切片：
+
+```bash
+wc -c <SKILL.md>                       # 真实字节
+tail -c 400 <SKILL.md>                 # 真实尾部
+grep -c '\[truncated\]' <SKILL.md>     # 只有这个 = 真截断
+```
+
+恢复来源优先级：`TGSEC-Qtzuu/hermes-skills/<cat>/<卡>/SKILL.md` → `skills_dups_archive/` → `.curator_backups/`。
+**仓库与本机字节相同 = 截断在源头，只能补不能恢复。** 恢复后两边 md5 必须一致才算清。
+
+### 5.6 批量同步到 fleet：ssh 会吃掉 `while read` 的剩余行
+
+补 N 张卡要同步 `.31` / `.60`，第一次跑只同步了 **1 个文件**就退出——经典坑：
+
+```bash
+while read -r f; do
+  sshpass -p "$FLEET_PASS" ssh ... "root@$H" "md5sum ..."   # ← ssh 读 stdin，吞掉剩余行
+done < /tmp/list.txt
+```
+
+修法：`ssh -n`（不读 stdin）+ `scp ... </dev/null`。文件多时直接打包：
+`tar czf /tmp/batch.tgz -C <skills根> -T <相对路径列表>` → 两台各 `scp` + `tar xzf -C <skills根>`。
+抽样每 8–15 个比一次 md5，**`bad=0` 才算同步完**，别只看 `EXTRACTED`。
+
+## 六、坑
 
 - **围栏感知**：算标题/统计 `## ` 时必须跳过 ``` 与 ~~~ 区块，代码块里的 `#` 注释会假报标题。
 - **rowid 不是下标**：`body_fts` 用 `skills.id`；用 `enumerate` 下标会覆盖别人的行。

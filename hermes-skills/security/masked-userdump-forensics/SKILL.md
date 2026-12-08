@@ -44,6 +44,66 @@ platforms: [linux]
 3. **打码手机聚簇**：同一 `前3后4`（`138****6781`）对应上百个账号 = 号码是生成的。
 实例：某盘 408,292 条里 288,208（70.6%）判机器号，最大单批 2,038 个连续 userId/分钟，峰值 2,599 个/分钟 → 真实用户仅约 12 万。
 
+## 四.5 可直接复制跑的判定脚本
+
+```python
+# ── 一、脱敏层判定三步（屏幕上看到的打码不算证据，只有字节算）──────────
+import csv, collections
+
+path = 'dump.csv'
+raw = open(path, encoding='utf-8-sig').read()
+rows = list(csv.DictReader(open(path, encoding='utf-8-sig')))
+s = (rows[0].get('mobile') or rows[0].get('phone') or '')
+
+print('样本 len=%d isdigit=%s' % (len(s), s.isdigit()))      # 真号: 11 / True
+print('前4 ord=', [ord(c) for c in s[:4]])                   # 42='*' ; 49-57=数字
+print('文件星号总数=', raw.count('*'))                        # 0 = 服务端根本没打码
+# 三步全过才敢写「服务端脱敏」；任一不过 = 是显示层/前端/自己搞错
+
+# ── 四、假量识别三准则（每一条都要出数）──────────────────────────
+def num(v):
+    try: return int(float(v))
+    except Exception: return 0
+for r in rows:
+    r['_uid'] = num(r.get('userId') or r.get('id'))
+    r['_ts'] = num(r.get('joinTime') or r.get('createTime') or r.get('regTime')) // 1000
+
+# 准则1 同秒批量：同一秒 >=5 个注册（人点不出 60 个/秒）
+per_sec = collections.Counter(r['_ts'] for r in rows if r['_ts'])
+hot_sec = {t: c for t, c in per_sec.items() if c >= 5}
+print('准则1 同秒>=5: %d 秒 / %d 账号' % (len(hot_sec), sum(hot_sec.values())))
+
+# 准则2 同分钟连续 userId：排序后同分钟内 uid 差值<=2 连续成段 >=20
+rs = sorted([r for r in rows if r['_uid']], key=lambda x: (x['_ts'], x['_uid']))
+grp = 1; best = 0; machine_uid = set()
+for i in range(1, len(rs)):
+    same_min = rs[i]['_ts'] // 60 == rs[i-1]['_ts'] // 60
+    near = 0 < rs[i]['_uid'] - rs[i-1]['_uid'] <= 2
+    if same_min and near:
+        grp += 1
+    else:
+        if grp >= 20:
+            machine_uid.update(x['_uid'] for x in rs[i-grp:i])
+        best = max(best, grp); grp = 1
+if grp >= 20:
+    machine_uid.update(x['_uid'] for x in rs[len(rs)-grp:])
+best = max(best, grp)
+print('准则2 最长连续段=%d 账号（>=20 判脚本导入）' % best)
+
+# 准则3 打码手机聚簇：同「前3后4」对应 >=100 个账号 = 号是生成的
+key = collections.Counter()
+for r in rows:
+    m = (r.get('mobileMask') or r.get('phoneMask') or '')
+    if len(m) >= 7:
+        key[m[:3] + m[-4:]] += 1
+print('准则3 同前3后4 >=100 的号码数=', sum(1 for c in key.values() if c >= 100))
+
+# ── 结论口径 ───────────────────────────────────────────────
+total = len(rows)
+mach = len(machine_uid)
+print('总记录=%d  机器号=%d (%.1f%%)  去假后约=%d' % (total, mach, 100.0*mach/max(total,1), total-mach))
+```
+
 ## 五、组织拓扑与真名还原
 - 群/团队的 `detail` 接口常常**不需要加入**就能读（群名 + 人数 + 群编号）→ 免费拿全部群清单。
 - 群编号有顺序语义（`000001~0000020` 手工建 / `OG-<雪花ID>` 系统批量建）→ 能看出运营分期。

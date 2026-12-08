@@ -6,6 +6,15 @@ description: "Privilege escalation encyclopedia — Linux SUID/capabilities/cron
 
 # Privilege Escalation
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/linpeas.py`（2042B）— Linux Privilege Escalation Assistant
+  `python3 scripts/linpeas.py` ｜ 无参数
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## Windows LPE: Microsoft Defender 提权链(Nightmare Eclipse 系列, 2026)
 一条持续更新的真机 SYSTEM 提权链(PoC 公开,部分**至今无补丁**):
 - 演进: **RoguePlanet**(2026-06 披露,7 月修)→ **ShieldBreak CVE-2026-69414**(2026-09 修)→ **ShieldCrash**(绕过 ShieldBreak 补丁的 0day)

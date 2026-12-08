@@ -15,6 +15,12 @@ metadata:
 # Java 框架特定漏洞源码审计
 框架漏洞的本质分两类: **框架自身缺陷**（已知 CVE，升级即修）和**框架误用**（开发者对框架安全机制理解不足导致的配置/编码缺陷）。本 skill 关注的核心问题是: 被审计项目的代码如何触发这些已知的框架缺陷模式。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/framework-vulns.md`（14.4K）— Java 框架特定漏洞模式详解
+
 ## 深入参考
 
 - 5 大框架/组件漏洞模式详解 → [references/framework-vulns.md](references/framework-vulns.md)

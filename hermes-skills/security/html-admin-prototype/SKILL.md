@@ -25,6 +25,12 @@ Use when the user wants a *clickable, multi-page* admin/backend/dashboard protot
 
 Known application: **Qavlixor 卖家端** (cross-border seller admin, USDT currency) — see `references/qavlixor-seller-center.md` for its locked design system, page inventory, and domain rules.
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/qavlixor-seller-center.md`（3.3K）— Qavlixor 卖家端 · 项目速查
+
 ## Architecture: single-file hash-routed SPA
 
 - Every page is a `<section class="view" id="view-<route>">` inside one `<main class="content">`.

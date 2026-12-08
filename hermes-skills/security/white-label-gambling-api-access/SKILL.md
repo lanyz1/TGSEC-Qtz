@@ -8,6 +8,15 @@ tags: [pentest, gambling, geo-block, api, crypto, white-label]
 
 # 白标博彩/资金盘：绕地域 + API 契约还原 + 家族测绘
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/h5_envelope.py`（3588B）— python3 h5_envelope.py unwrap '<base64>' python3 h5_envelope.py pwd 'MyPass123' --key j7NjOxTTWFzoEu0I python3
+  `python3 scripts/h5_envelope.py` ｜ 参数 --key --prefix --api --out
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## 触发
 - 目标站返回 **567**、空白拦截页、或只有静态 SPA（中国区博彩/资金盘 H5）
 - 需求是「注册个号 / 拿数据库 / 找管理端」

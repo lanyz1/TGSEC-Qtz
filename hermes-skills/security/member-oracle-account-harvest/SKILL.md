@@ -9,6 +9,12 @@ tags: [existence]
 
 Use when a consumer/member app reveals whether a phone/account exists (registration check, login error split, duplicate-register error) and provisions accounts with a shared default password.
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/phone-enumeration.md`（961B）— Phone enumeration recipes
+
 ## Procedure
 
 1. **Pin the oracle.** Test one known-registered and one known-unregistered value; record the exact code/msg pair. A registration endpoint that always returns "success" may be a decoy that writes nothing — verify with the oracle before counting.

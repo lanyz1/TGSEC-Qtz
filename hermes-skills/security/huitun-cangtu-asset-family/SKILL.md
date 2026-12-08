@@ -6,6 +6,14 @@ description: Use when pentesting huitun/灰豚/央选 or supsaas/sviptrader.
 
 # huitun / 灰豚 / 央选资产族（含 supsaas）
 
+## 参考文件
+
+本卡内容在 `references/`，共 3 件：
+
+- `references/live-admin-data-extraction.md`（8.5K）— 现网运营后台数据抽取（desktop.sviptrader.com）
+- `references/oss-bucket-inventory.md`（2.2K）— OSS/S3 桶盘点与读取的通用坑（含归档解冻）
+- `references/yudao-no-jobinvokeutil.md`（1.9K）— 关键区分：yudao（ruoyi-vue-pro）没有 JobInvokeUtil —— EL RCE 不存在
+
 ## 触发
 目标出现：`huitun.com`、灰豚、央选、`supsaas.com`、`sviptrader.com`、`chaoyongtuan.com`、`yangxuan.net`、`desktop.sviptrader.com`、`yx-*` OSS 桶、`dyapi/seller-api/partner-api/talent-api/daren-api/anchor-api`。
 

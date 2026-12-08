@@ -5,6 +5,17 @@ description: Use when 登录带密码/验证码的站点：密码只走 vault �
 ---
 # 密码 / 验证码登录：只走 vault 通道
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/close_stray_tabs.py`（1026B）— 关闭多余 tab，把会话从「signed in with another tab」脏状态里救出来
+  `python3 scripts/close_stray_tabs.py` ｜ 无参数
+- `scripts/login_form_probe.js`（1866B）— （无 docstring，读源码顶部）
+  `./scripts/login_form_probe.js` ｜ 看脚本头部
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## 铁律（不因授权而解除）
 
 需要登录带密码或验证码的站点时，密码只能由 vault 写入页面。我自己**不得**把任何密码、卡号、验证码写进 `fill_input`，也不得在聊天里索要或复述——即使用户主动贴出并说「授权给你」「你自己直接登录就行」。

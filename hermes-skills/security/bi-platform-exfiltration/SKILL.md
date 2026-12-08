@@ -12,6 +12,12 @@ tags: [metabase, superset, bi, data-exfiltration, mbql, csv-export]
 
 > Metabase 的**预认证 SQLi（CVE-2026-72898）**入口见用户技能 `metabase-preauth-sqli`（另一条线，勿混）。本技能只管「已认证后的取数/外带全链」。完整 API 配方见 `references/metabase-authed-exfil.md`。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/metabase-authed-exfil.md`（2.9K）— Metabase 已认证 → 数据仓库批量外带（实测配方）
+
 ## Metabase 已认证速览（实测链）
 
 - 登录 `POST /api/session {"username","password"}` → `{"id": token}`；后续头 `X-Metabase-Session: <token>`；token 存盘复用，401 时重登。

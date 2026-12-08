@@ -10,6 +10,12 @@ tags: [saas, multi-tenant, uploads, autoindex, pii, ocr, attribution, dirs]
 
 适用：目标用贴牌/托管 SaaS（客服、工单、CRM、发卡、商城），文件按 `tenant` 分目录存放；或主站打不动、需要横向到其 SaaS 供应商时。核心 = **文件按租户分目录 + hash 命名（不可枚举）+ 目录索引常没关**。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/case-2026-10-kefu-saas.md`（2.9K）— 案例：央企AI+ 客服中台（2026-10-24）
+
 ## 0. 先定位存储前缀
 
 - 从挂件 JS / SPA bundle 抽 `/(uploads|upload|files|static|storage)/` 路径与拼装方式（常为 `"/uploads/" + tenantId + "/" + hash + ext`）。

@@ -11,6 +11,12 @@ description: >-
 
 授权范围内的自动化安全评估：面测绘 → 控制验证 → 边界探测 → 配置审计 → 证据归档。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/full.md`（1.3K）— Security Posture Assessment
+
 ## Assessment Chain
 1. 面测绘 — `nmap-scan` / `recon` / `web2-recon`：暴露服务、端点、接口
 2. 控制验证 — `auth-bypass` 系 / `idor-bola-chain` / `api-authorization-and-bola`：认证、授权、输入校验

@@ -10,6 +10,12 @@ tags: [pentest, cn, whitelabel, account, api, upload, attacking]
 
 面向国内博彩/资金盘/会员盘的白标站：`/api/index/get_setting` 一把梭，登录/资料接口用 body 里的 `token` + `site`，H5 是 uni-app，后台常在 `localhost:8081`。本卡只管账号面、上传面和止损；平台家族/租户枚举见用户自有技能 `whitelabel-gambling-pentest`（需 `hermes curator adopt` 后才能合并）。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/sibling-im-backend.md`（2.1K）— 兄弟 IM / App 后端
+
 ## 1. 先挖配置，不要先猜密码
 
 `POST /api/index/get_setting` 的 200+ 项里优先看：

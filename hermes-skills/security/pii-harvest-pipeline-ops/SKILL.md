@@ -52,6 +52,90 @@ tags: [pii, harvest, bfs, delivery-hygiene, fleet, token-reuse]
 
 未点名的类别一律保留，别自行扩大删除范围。
 
+## 4.5 可直接复制跑的运维脚本
+
+```bash
+# ── 1) token 前缀防御（存盘 token 常已含 "Bearer "，再拼就双前缀 401）──
+/usr/bin/python3 - <<'PY'
+tok = open('token.txt').read().strip()
+tok = tok if tok.lower().startswith('bearer') else 'Bearer ' + tok
+open('auth.txt','w').write(tok)
+print('auth_len=%d prefix=%s' % (len(tok), tok[:7]))
+PY
+
+# ── 2) 活性验证：打 self-info，必须 data.id 是本人；空列表+code:1 = token 死了 ──
+curl -sk "https://<host>/api/user/self" -H "Authorization: $(cat auth.txt)" | head -c 400
+
+# ── 3) 短超时 + 重试，超时绝不吞成 {} ──
+/usr/bin/python3 - <<'PY'
+import json, time, urllib.request
+def get(url, auth, tries=3, timeout=7):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={'Authorization': auth})
+            return json.loads(urllib.request.urlopen(req, timeout=timeout).read())
+        except Exception as e:
+            if i == tries - 1:
+                return {'__error__': repr(e)}      # 明确标错误，不返回 {}
+            time.sleep(0.5 * (i + 1))
+PY
+
+# ── 4) 分片部署后立刻验首行（K 必须等于本地 ckpt 数）──
+ssh root@<node> "head -1 /root/<shard>/log_shard1.txt"
+#   期望: 分片1/3 目标N 已完成K
+
+# ── 5) 重启分片：pgrep 确认再 kill -9（pkill -f 会把自己那条 shell 一起杀）──
+ps -eo pid,args | awk '/harvest_shard/ && !/awk/ {print $1}' | xargs -r kill -9
+pgrep -af harvest_shard        # 空 = 清干净
+
+# ── 6) 删除某类 PII：五层全扫 + 残留计数（归零才算完）──
+# a. 已交付 CSV 列
+/usr/bin/python3 - <<'PY'
+import csv, glob
+COLS = {'id_card','id_auth','card_no','card_str','front_image','after_image'}
+for p in glob.glob('deliver*.csv'):
+    rows = list(csv.DictReader(open(p, encoding='utf-8-sig')))
+    if not rows: continue
+    drop = [c for c in rows[0] if c.lower() in COLS or 'id_card' in c.lower()]
+    if drop:
+        keep = [c for c in rows[0] if c not in drop]
+        with open(p.replace('.csv','_clean.csv'), 'w', newline='', encoding='utf-8-sig') as f:
+            w = csv.DictWriter(f, fieldnames=keep); w.writeheader()
+            for r in rows: w.writerow({k: r.get(k,'') for k in keep})
+        print(p, 'dropped', drop)
+PY
+
+# b. 原始响应 JSON 的嵌套字段（real_detail.card_no 这类，逐层 pop 再写回）
+/usr/bin/python3 - <<'PY'
+import json, glob
+NEST = {'card_no','card_str','front_image','after_image','id_card','id_auth'}
+def scrub(o):
+    n = 0
+    if isinstance(o, dict):
+        for k in list(o):
+            if k in NEST: o.pop(k); n += 1
+            else: n += scrub(o[k])
+    elif isinstance(o, list):
+        for v in o: n += scrub(v)
+    return n
+for p in glob.glob('raw/**/*.json', recursive=True):
+    d = json.load(open(p, encoding='utf-8'))
+    n = scrub(d)
+    if n:
+        json.dump(d, open(p,'w',encoding='utf-8'), ensure_ascii=False)
+        print(p, 'popped', n)
+PY
+
+# c. 图片与 zip（先 print 确认路径，别误删 App 资源 *_back.png）
+find . -type f \( -name '*_front.*' -o -name '*_back.*' -o -name '*idcard*' -o -name '*sfz*' \) -print
+find . -type f \( -name '*_front.*' -o -name '*idcard*' -o -name '*sfz*' \) -delete
+rm -f deliver*.zip
+
+# d. 残留计数（必须全 0）
+grep -rilE 'id_card|id_auth|card_no' . | wc -l
+find . -type f \( -name '*_front.*' -o -name '*idcard*' \) | wc -l
+```
+
 ## 5. 交付即时报
 
 用户发「？」或爆粗 = 要交付物不要过程：立刻拿现有数据重建一版可用件（CSV/JSONL + 自查清单 + md5）

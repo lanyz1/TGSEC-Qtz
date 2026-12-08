@@ -9,6 +9,52 @@ sources: art-content, operator_experience
 
 把一个外部平台（下称 Scopesentry 类资产平台）已扫出的域名、子域、IP、端口、站点、应用灌进本地资产图，按公司范围归并去重，让覆盖度统计与探索入口直接可用。
 
+## 可直接复制跑的控制面调用
+
+```bash
+GW='https://<自己的资产平台>'
+KEY='<平台管理员 token>'
+
+# 1) 状态：exists / configured / enabled / reachable / tools
+curl -sk "$GW/api/sync/scopesentry/status" -H "Authorization: Bearer $KEY" | python3 -m json.tool
+
+# 2) 配数据源（url 与 api_key 齐备才置 enabled；api_key 传空串 = 只改地址、旧 Key 保留）
+curl -sk -X POST "$GW/api/sync/scopesentry/datasource" \
+  -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' \
+  -d '{"url":"https://<scopesentry>/mcp","api_key":"ssk_<key>"}'
+#   Bearer 形态改 {"url":"...","api_key":"Bearer ssk_<key>"}；自签证书平台侧置 insecure=true
+
+# 3) 列项目 —— filter.project 必须填 ObjectID，填显示名查不到数据
+curl -sk "$GW/api/sync/scopesentry/projects?page=1&size=100&search=" \
+  -H "Authorization: Bearer $KEY" | /usr/bin/python3 -c "
+import json,sys
+d=json.load(sys.stdin); d=d.get('data') or d
+for x in (d.get('All') or []):
+    print(x.get('id'), x.get('name'))
+"
+
+# 4) 列任务 —— dimension=task 时 targets 填任务名
+curl -sk "$GW/api/sync/scopesentry/tasks?page=1&size=100&search=" \
+  -H "Authorization: Bearer $KEY" | /usr/bin/python3 -c "
+import json,sys
+d=json.load(sys.stdin); d=d.get('data') or d
+for x in (d.get('list') or []):
+    print(x.get('name'))
+"
+
+# 5) 触发同步（page_size 缺省 100，<=0 或 >500 一律按 100）
+curl -sk -X POST "$GW/api/sync/scopesentry/sync" \
+  -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' \
+  -d '{"dimension":"project","targets":["<ObjectID>"],
+       "asset_types":["subdomain","service","app"],
+       "create_company":false,"page_size":100}'
+
+# 6) 三类失败判据（先判再续跑，别盲目重试）
+#   密钥失效  → status.configured=true 但 reachable=false 或 tools=[] → 换 key 重跑第 2 步
+#   分页截断  → 本页返回条数 == size 且 total > 已拉数 → 循环 page++ 直到短页
+#   类型不识别 → 返回的 asset_type 不在 subdomain/service/app 内 → 落 skipped 清单，不计失败
+```
+
 ## 对接模型
 
 - 数据源是一行 http 传输的 MCP 记录：`name` 取平台默认名（schema 预置占位行，URL 与密钥为空、未启用），`url` 填该平台的 `/mcp` 端点，`env` 被当作逐请求 HTTP 头，API Key 放 `{"X-API-Key":"ssk_..."}`，Bearer 形态放 `{"Authorization":"Bearer ssk_..."}`；自签证书置 `insecure=true`。

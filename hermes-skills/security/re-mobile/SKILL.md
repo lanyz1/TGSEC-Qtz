@@ -5,6 +5,12 @@ description: 'Mobile reverse engineering and security review for Android/iOS app
 ---
 # 移动应用分析
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/experience.md`（1.9K）— re-mobile 经验全集
+
 ## 完整工作流
 
 1. 初勘：[[re-triage]]（能力：`triage`） —— file/哈希/熵确认输入类型（APK 与 IPA 都是 ZIP 容器，`file` 报 ZIP；纯 `.so` / Framework dylib 直接进第 4 步）；未走 [[re-analyze]] 入口则先补做，读取 `RE_*` 会话变量

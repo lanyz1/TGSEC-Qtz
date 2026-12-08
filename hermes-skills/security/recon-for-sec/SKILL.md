@@ -10,6 +10,19 @@ description: >-
 # Recon and Methodology Router
 
 <!-- MERGED-INDEX:START -->
+## 参考文件
+
+本卡是索引/归档卡，`references/` 下共 **92** 件，不逐个列。
+
+入口：
+- `references/index-part-01.md`（11.6K）— 子卡索引 第 1/4 片（29 张，401-403-bypass-techniques → hunt-mfa-bypass）
+- `references/index-part-02.md`（11.7K）— 子卡索引 第 2/4 片（22 张，hunt-subdomain → re-tls）
+- `references/index-part-03.md`（11.5K）— 子卡索引 第 3/4 片（34 张，recon → web2-recon）
+- `references/index-part-04.md`（593B）— 子卡索引 第 4/4 片（2 张，webapp-rebuild-from-recon → xunruicms-recon）
+- `references/index.md`（474B）— 子卡索引（87 张，分 4 片，每片 ≤12KB）
+
+取用方式：先用标题定位分片，再 `read_file` 打开对应文件。
+
 ## 归档子卡（已合并 87 张）
 
 - 索引：`references/index.md`

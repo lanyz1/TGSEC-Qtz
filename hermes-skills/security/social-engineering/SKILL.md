@@ -13,6 +13,12 @@ metadata:
 
 社工攻击的成功率取决于前期情报质量。本技能聚焦于人员和组织层面的情报收集，为后续的钓鱼/水坑/凭据猜测提供弹药。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/social-engineering-techniques.md`（5.3K）— 社工攻击技术参考
+
 ## Phase 1: 邮箱格式发现
 通过 `http_request` 或 `curl` 查询 Hunter API 搜索目标域名关联的邮箱地址。
 

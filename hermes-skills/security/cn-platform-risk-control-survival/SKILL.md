@@ -12,6 +12,13 @@ tags: [risk-control, 风控, account-pool, token-invalidation, cn-platform, harv
 
 **何时用**：已经靠弱口令/默认口令撞开了一批会员号，正在做团队树 BFS、银行卡收割、流水导出；或者准备批量登录、批量注册、走客服解封时。
 
+## 参考文件
+
+本卡内容在 `references/`，共 2 件：
+
+- `references/fumin-satoken-ruoyi-case.md`（5.4K）— 富民系实录：uni-app H5 + Java/Sa-Token + RuoYi 后台（2026-11）
+- `references/mass-public-list-traversal-ban-case.md`（3.5K）— 案例：公共列表接口全表连读 → 4 个账号批量封禁（2026-11）
+
 ## 触发面（实测会招来风控的动作，按危害排序）
 
 1. **同 IP / 同 UA 批量登录多个账号**（同一分钟内 >3-5 个）——最致命。实测：一次批量登录后 3 个核心号的 token 全部变 `token 无效`，刚解封的号也一起死。

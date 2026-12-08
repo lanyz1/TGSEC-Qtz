@@ -13,6 +13,15 @@ endpoint writing into it). Object counts and PII are the obvious finding; the op
 the valuable one — browser screenshots naming internal admin panels, spreadsheets of live traffic, and other
 attackers' payloads that prove which write path works. Run this before writing the bucket off as a data leak.
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/ocr_bucket_images.py`（3250B）— python3 ocr_bucket_images.py https://bucket.s3.ap-southeast-1.amazonaws.com uploads/images/ python3 ocr_bucket
+  `python3 scripts/ocr_bucket_images.py` ｜ 参数 --lang --keywords --psm
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## Procedure
 
 1. **Map structure with delimiter listings, not a flat key dump.** At the root and per prefix:

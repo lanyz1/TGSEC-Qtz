@@ -10,6 +10,15 @@ tags: [pentest, object-storage, bucket, minio, s3, kyc, ocr, credential, account
 
 前提：对象桶匿名可列/可读（判据见 `anonymous-object-storage-access`：path-style `GET /<prefix>/<bucket>/` 返回 `<ListBucketResult>`）。本卡只讲**从用户上传的图里挖凭据**这一段：用户在 KYC/客服流程里会把注册页、登录页截图当材料上传，截图里是**明文手机号 + 明文密码 + 姓名 + 身份证号**。
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/bucket_shot_harvest.py`（4769B）— python3 bucket_shot_harvest.py keys.tsv https://file.example.com/hds \ --min-size 300000 --max-size 600000 --t
+  `python3 scripts/bucket_shot_harvest.py` ｜ 参数 --min-size --max-size --threads --limit --out
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## 0. 先判断值不值得挖
 
 - 桶里是 UUID 命名的 JPEG/PNG、单文件 8KB–5MB → 用户上传媒体，值得。

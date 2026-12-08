@@ -10,6 +10,15 @@ tags: [pentest, export, pii, ruoyi, xlsx, rate-limit, service-collapse]
 
 管理后台的 PII 几乎总有两条路:列表接口(打码)和导出接口(明文)。本卡只管后者——怎么找到它、怎么不被它反噬、怎么把 xlsx 完整读出来。
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/xlsx_export_parse.py`（2690B）— python3 xlsx_export_parse.py <file.xlsx> [out.csv] 为什么不用 openpyxl: 导出文件的 <dimension ref="A1"/> 常是假声明,openpyxl
+  `python3 scripts/xlsx_export_parse.py` ｜ 位置参数，见上面用法
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## When to Use
 
 - 列表接口返回 `135****6807` / `张*` / `110***********1234`,而用户要全量手机号/姓名/身份证

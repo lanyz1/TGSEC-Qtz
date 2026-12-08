@@ -8,6 +8,15 @@ description: Use when 要把目标系统实时流导出并推送到 TG bot。 �
 
 把目标系统的实时事件流（告警/消息/数据）可靠导出并零值守推送给委托方（通常经 TG bot）。适用于「实时导出 / 监控推送 / 一有新的就发给我」类任务。
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/audit_alert_gaps.py`（949B）— python3 audit_alert_gaps.py <state.json> [since_id] state.json 需含 {"seen": [ids...]}（多连接合并采集器的去重集合）
+  `python3 scripts/audit_alert_gaps.py` ｜ 位置参数，见上面用法
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## 工作流
 
 1. **确认数据通道与事件载荷**：找出实时流端点（常见 `wss://host/ws` + 订阅事件，如 `{"event":"admin_subscribe"}`），确认单条事件是否携带完整业务数据（缺字段则需二次拉取，先确认有没有读接口）。前端 JS 常暴露订阅事件名与参数。

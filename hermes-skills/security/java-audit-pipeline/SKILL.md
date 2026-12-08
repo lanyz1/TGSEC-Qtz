@@ -14,6 +14,33 @@ metadata:
 # Java 白盒审计总方法论
 
 <!-- MERGED-INDEX:START -->
+## 参考文件
+
+本卡内容在 `references/`，共 43 件，前 20 件：
+
+- `references/decompile-strategy.md`（6.4K）— CFR 反编译策略
+- `references/evidence-contract.md`（8.7K）— 证据合约系统
+- `references/index-part-01.md`（14.2K）— 子卡索引 第 1/2 片（30 张，deserialization-insecure → spring-exploitation）
+- `references/index-part-02.md`（2.7K）— 子卡索引 第 2/2 片（6 张，spring-fintech-test-env-takeover → weblogic-proxy-cve-2026-21962）
+- `references/index.md`（355B）— 子卡索引（36 张，分 2 片，每片 ≤15KB）
+- `references/sast-toolchain.md`（5.0K）— 源码审计 SAST 工具链
+- `references/sink-reference.md`（9.5K）— Java 危险函数分类速查表
+- `references/legacy/deserialization-insecure.md`（25.8K）— SKILL: Insecure Deserialization — Expert Attack Playbook
+- `references/legacy/deserialization-methodology.md`（4.5K）— 反序列化漏洞方法论
+- `references/legacy/deserialization-testing.md`（64.4K）— 反序列化漏洞深度攻防技能
+- `references/legacy/druid-console-unauth.md`（8.9K）— Druid 监控控制台未授权 (StatViewServlet)
+- `references/legacy/fastjson-exploitation.md`（53.4K）— Fastjson反序列化漏洞深度利用技能
+- `references/legacy/hunt-deserialization.md`（9.2K）— HUNT-DESERIALIZATION — Insecure Deserialization
+- `references/legacy/hunt-springboot.md`（11.8K）— HUNT-SPRINGBOOT — Spring Boot Specific Vulnerabilities
+- `references/legacy/java-auth-config-audit.md`（6.0K）— Java 认证与配置安全源码审计
+- `references/legacy/java-deserialization-jndi.md`（5.7K）— Java 反序列化 / JNDI 注入 RCE
+- `references/legacy/java-deserialization-methodology.md`（3.4K）— Java 反序列化漏洞方法论
+- `references/legacy/java-deserialization.md`（7.1K）— Skill: 反序列化漏洞利用
+- `references/legacy/java-exploit-chain.md`（6.3K）— Java 漏洞利用链组装
+- `references/legacy/java-file-audit.md`（6.8K）— Java 文件操作类漏洞源码审计
+
+其余 23 件分布在 `references/legacy`，`ls references/` 看全量。
+
 ## 归档子卡（已合并 36 张）
 
 - 索引：`references/index.md`

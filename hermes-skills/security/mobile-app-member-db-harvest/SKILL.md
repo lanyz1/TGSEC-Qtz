@@ -9,6 +9,12 @@ platforms: [linux]
 
 # 移动端会员库全量收割 (App → 全表 → PII → 增量)
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/gfjy-gongfu.md`（3.1K）— 战例: 共富家园 / gfjy (ld.fnipsg.cn, 2026-10-28)
+
 ## 何时用
 - 目标是 App / 小程序 / Flutter 壳, 后端只有加密 API, 没有 phpMyAdmin、没有 SQLi
 - 用户要「整个库」「全量会员」「真名+身份证」

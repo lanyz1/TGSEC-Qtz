@@ -6,6 +6,13 @@ description: Use when uploaded-file record IDs can be swapped. 口语：上传�
 
 # 上传记录 IDOR → 任意文件读取 → 批量脱取
 
+## 参考文件
+
+本卡内容在 `references/`，共 2 件：
+
+- `references/bulk-enum-engineering.md`（2.2K）— 顺序 ID 批量枚举工程
+- `references/document-triage.md`（2.7K）— 证件照片分诊：几何 + 亮度优先，OCR 只做复核
+
 ## 何时用
 
 - 目标有文件上传，且存在「上传完成后回调」接口：`onUpdateAvatarDone` / `setXxxImage` / `confirmUpload` / `bindFile` / `updateFace` / 参数里带 `cor_id`、`file_id`、`cos_id`、`upload_id`。

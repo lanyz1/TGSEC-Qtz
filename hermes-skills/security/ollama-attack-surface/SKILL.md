@@ -8,6 +8,17 @@ description: "Use when attacking an exposed Ollama instance (11434)."
 
 Ollama 在 GPU 机器上几乎是默认组件（11434），而「从任意 registry 拉模型」这个功能本身就是攻击面。本卡覆盖：版本→CVE 判定、恶意 registry 的协议实现细节、导出通道、以及哪些做法走不通。
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/evil_registry.py`（6448B）— （无 docstring，读源码顶部）
+  `python3 scripts/evil_registry.py` ｜ 位置参数，见上面用法
+- `scripts/mk_gguf.py`（2414B）— python3 mk_gguf.py [out.gguf] [N] N = first dim
+  `python3 scripts/mk_gguf.py` ｜ 位置参数，见上面用法
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## 何时使用
 
 - 目标开 11434，`GET /` 回 `Ollama is running` 或 `/api/version` 有 JSON

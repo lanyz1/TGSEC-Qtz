@@ -13,6 +13,12 @@ metadata:
 
 单一来源的子域名枚举通常只能覆盖 30-50% 的实际资产。本方法论联合三种独立来源交叉验证，最大化覆盖率。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/enumeration-tools.md`（4.2K）— 子域名枚举工具详细参数
+
 ## Phase 1: DNS 枚举
 用 `subfinder` / `ksubdomain` 进行 DNS 子域名枚举（字典爆破 + 递归发现）。
 

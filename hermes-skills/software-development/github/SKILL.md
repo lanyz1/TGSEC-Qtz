@@ -21,6 +21,17 @@ management. This skill consolidates six former skills; each workflow lives
 complete in its reference file — ALWAYS read the matching reference before
 starting that workflow, the body below only routes.
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/gh-env.sh`（2556B）— GitHub environment detection helper for Hermes Agent skills. Usage (via terminal tool): source skills/github/g
+  `bash scripts/gh-env.sh` ｜ 看脚本头部
+- `scripts/git-credential-token.py`（1788B）— Print the first unambiguous GitHub token in a git credential-store file.
+  `python3 scripts/git-credential-token.py` ｜ 位置参数，见上面用法
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## Routing
 
 | Task | Read first |

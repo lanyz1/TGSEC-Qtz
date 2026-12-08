@@ -10,6 +10,13 @@ tags: [pentest, im, tim, quiet, takeover, otp, oneshot, waf]
 
 Use when the target is an HTTP appid/accid overlay on Tencent IM and the operator wants **session takeover or hard delete** without alerting human-monitored accounts. Companion to `im-chat-platform-pentest` (full surface) — this skill is the **stealth execution path**.
 
+## 参考文件
+
+本卡内容在 `references/`，共 2 件：
+
+- `references/controlled-mail-otp-remint.md`（2.2K）— Controlled product mail OTP remint (cloud-mail class)
+- `references/guerrilla-otp-read.md`（1.8K）— Guerrilla / grr.la OTP read (IM-overlay mail)
+
 ## Standing rules
 
 1. **No friend-add / invite noise.** Bulk `addFriends` / `inviteTeamMember` / friend pollers alert monitored nicks (接待/群主/凤凰) and get the mule blacklisted. Keep friendship **read-only** (`queryFriends` / `queryFriendsAppid` only).

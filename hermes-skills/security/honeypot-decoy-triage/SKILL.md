@@ -18,6 +18,12 @@ cross-source consistency check.
 **Core rule: never authenticate with, write to, or exfiltrate from a suspected decoy.**
 Discovery is read-only. Classify first, pivot second.
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/aime-honeypot-case.md`（1.9K）— Case Reference: Aime / Saturney-style Laravel Admin Decoy (2026-10)
+
 ## When to Use
 
 - A web root exposes `/.env`, `/.git/config`, logs, backups, or “leaked” credentials.

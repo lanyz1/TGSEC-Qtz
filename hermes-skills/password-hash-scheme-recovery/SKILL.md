@@ -8,6 +8,15 @@ description: Use when a hash+salt must yield its algorithm.
 
 Class: the target stores `passWord` + `passwordSalt` (or an equivalent pair) and you need to (a) identify the algorithm, (b) crack the whole user set offline, (c) turn cracked plaintexts into more valid sessions. Applies to any credential store where you can register your own account and read the stored entity back.
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/hash_scheme_sweep.py`（2908B）— Identify a password hash scheme from one known plaintext pair. python3 hash_scheme_sweep.py \ --plaintext 'abc
+  `python3 scripts/hash_scheme_sweep.py` ｜ 参数 --plaintext --hash --salt
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## Step 0 — obtain one known plaintext pair
 
 Register an account through the normal flow with a password you choose, then read the raw entity back. Look for endpoints that return the stored row rather than a DTO: profile, team/subordinate list, export, admin list.

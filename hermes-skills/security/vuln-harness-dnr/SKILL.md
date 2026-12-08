@@ -8,6 +8,33 @@ description: "Use when 无告警猎杀日志或批量打补丁：dnr-hunt/patch�
 
 来源 `anthropics/defending-code-reference-harness`（7712★，已停维护）。本库几乎全是攻击面，这条补的是**检测响应**和**修补**两块空白。
 
+## 参考文件
+
+本卡内容在 `references/`，共 28 件，前 20 件：
+
+- `references/customize.md`（12.4K）— Customize the vuln-pipeline
+- `references/dnr-hunt.md`（17.2K）— dnr-hunt
+- `references/dnr-respond.md`（13.0K）— dnr-respond
+- `references/patch.md`（25.0K）— patch
+- `references/quickstart.md`（5.7K）— /quickstart
+- `references/repo-README.md`（18.4K）— Defending Code Reference Harness
+- `references/threat-model.md`（7.2K）— threat-model
+- `references/triage.md`（44.0K）— triage
+- `references/verify.md`（2.3K）— Verifying harness changes on a docker-less host
+- `references/vuln-scan.md`（11.8K）— /vuln-scan
+- `references/vuln-scan/SKILL.md`（11.8K）— /vuln-scan
+- `references/dnr-hunt/README.md`（3.2K）— dnr-hunt
+- `references/dnr-hunt/SKILL.md`（17.2K）— dnr-hunt
+- `references/triage/README.md`（3.4K）— triage
+- `references/triage/SKILL.md`（44.0K）— triage
+- `references/threat-model/README.md`（5.1K）— threat-model
+- `references/threat-model/SKILL.md`（7.2K）— threat-model
+- `references/threat-model/bootstrap.md`（21.5K）— /threat-model bootstrap
+- `references/threat-model/interview.md`（8.8K）— /threat-model interview
+- `references/threat-model/schema.md`（6.7K）— THREATMODEL.md schema
+
+其余 8 件分布在 `references/customize` / `references/dnr-respond` / `references/patch` / `references/quickstart` / `references/verify`，`ls references/` 看全量。
+
 ## 一、dnr-hunt：无告警入口的威胁猎杀
 
 **入口假设**：没有人给你告警。问题是「这堆日志里有没有不该在的东西」。

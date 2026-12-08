@@ -13,6 +13,12 @@ Laravel/Dcat「财神系统」+ Luna 前台 + TRON **heyue** 合约抽币。硬�
 Related: `defi-authorize-drain`（ops 归集铁律）· `pentest-execution` USDT scam ref。  
 Detail casebook: `references/playbook.md`.
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/playbook.md`（1.6K）— Playbook — 财神 / heyue faka authorize-drain
+
 ## Triggers
 
 - 标题「财神杂货铺」/ 后台「财神系统 - 后台控制中心」

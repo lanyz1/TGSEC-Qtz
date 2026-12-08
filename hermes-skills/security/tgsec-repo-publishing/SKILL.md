@@ -133,6 +133,28 @@ git -c core.quotepath=false status --porcelain -uall | wc -l          # ⑤ 看�
 
 本次全流程命令、727 分类、脱敏闸两轮 BLOCK 修复、fleet 13 文件回灌：`references/remote-ahead-divergence-and-repo-purge-2026-12-08.md`。
 
+### 同卡双路径（顶层 `<name>/` vs `security/<name>/`）：先补后删，别按「本机在哪侧」直接删另一侧
+
+2026-12-08 第二轮实测：**45 组卡在仓库里各有两条路径**，且两侧版本新旧不一（`pentest-execution` 顶层 57,183B 全卡 / `security/` 下 225B stub；`0day-exploit-library` 反过来）。只按「本机在哪一侧」删仓库另一侧会**丢内容**：`security/pentest-execution/` 里有 152 个 references/scripts/templates（`cdc_mongo_replay.py`、`oss_pii_massgrab.py`、`copy-fail-payload_custom.c`），本机顶层只有 28 个；`security/web-sec/` 43 个 references 同理。
+
+固定顺序（**先补后删**）：
+
+1. **四侧点数**：对每个卡名打 `local_top / local_sec / repo_top / repo_sec` 的**文件总数**（`os.walk` 计数，不是 SKILL.md 字节数）。字节大的一侧可能是全卡，文件多的一侧才藏着 references。
+2. **定规范侧**：本机在哪一侧，那一侧就是规范（本机是权威源，仓库跟随）。
+3. **补**：把仓库非规范侧里本机缺的文件**逐个 copy 到本机规范目录**，`SKILL.md` 本身跳过（那是 stub 指针）。实测回填 169 个（125 + 1 + 43）。
+4. **再删**：`git rm -r` 仓库非规范侧整目录。45 组落地为 **262 删 + 168 rename**。
+5. **验**：`git status --porcelain | cut -c1-2 | sort | uniq -c` 只该出现 `D` / `R` / `M`；**出现孤立 `A` 先停手**（多半是 `_stub-manifest.json` 这类内部治理被 rsync 带进来了）。
+
+反方向同理：**仓库独有 ≠ 垃圾**，分三类处置 —— `.bak*` / `*.orig` / `*~` **删**；`.archive/` **留**（可回溯）；其余（整卡 / references / scripts / `.claude-plugin/` 元数据）**拉回本机**。实测拉回 266 文件，含 `monitoring/95306-data-collection-ops` 183 个实战笔记 —— 本机连 `monitoring/` 目录都没有，那些是别的机器推的，删了等于毁证据。
+
+### 对账脚本的排除清单只能点名，不能 blanket 排 `.` 目录
+
+`os.walk` 里写 `dirs[:] = [d for d in dirs if not d.startswith('.')]` 会把 **`.claude-plugin/`**（卡的插件元数据）一起排掉 → 报「一致」，实际 `marketplace.json` / `plugin.json` 两个文件 md5 都不同（1,236 vs 1,270 / 419 vs 432）。同理 `rsync --exclude='.*'` 排不掉**下划线开头**的 `_stub-manifest.json`，每轮 rsync 都把它重新带进仓库（`.gitignore` 点名 + `git rm --cached` 才断根）。
+
+正确写法：排除**具名**路径（`.archive`、`.curator_backups`、`.hub`、`__pycache__`）+ 具名文件清单（`_stub-manifest.json`、`.disabled.json`、`.usage.json`、`.usage.json.lock`、`.curator_state`、`.curator_suppressed`、`.bundled_manifest`、`.curator_ledger.jsonl`），其余一律纳入比对。
+
+一键双向对账：`python3 scripts/repo-local-parity.py /root/TGSEC-Qtzuo [本机skills目录]` —— 输出 `共同路径 / 内容相同 / 内容不同 / 本机独有 / 仓库独有` 五数 + 同卡双路径清单，末行 `VERDICT: IDENTICAL` 才算一致（本机独有全是 `.curator_*` 内部治理即正常，脚本已按此判）。2026-12-08 终态：**共同路径 15,577 / 内容相同 15,577 / 不同 0 / 仓库独有 0 / 本机独有 4（全是 `.curator_*`）**。
+
 **push 后别把「仓库一致」当成「机群一致」**：`git push origin master` 只更新 GitHub；每台 worker 的 `/root/TGSEC-Qtzuu` 仍是旧 HEAD。逐台验收要跑 `git rev-parse --short HEAD` + `git ls-tree -r --name-only HEAD hermes-skills | grep -c '/SKILL.md$'`；卡库是否 active 对齐另算（见 `hermes-recall-plugin-ops` §6.1）。2026-11-26 实测：本机 `fcb6dc9c7` / 2,958，三台 worker 仍是 `c77c172c0` / 2,933。
 
 **答复「仓库和本机一致吗」必须分三层，不能只报 `git status`**：① Git 层：`HEAD == origin/master`、`git status --porcelain` 为 0；② 卡名层：本地 active 卡名集合 vs `git ls-tree -r --name-only HEAD hermes-skills` 的 `SKILL.md` 父目录名，差几张要叫出名字；③ 正文/引用层：逐文件 md5，仓库侧 `95306-data-collection-ops` 等脱敏页与本地不同是**故意**，不能算未同步。`git status` 干净只证明第①层。
@@ -461,6 +483,7 @@ README 有**三处**会堆历史，每次发布一起收：
 - **跨机搬包别把口令带上目标机**：解密放案卷机做，目标机只收 `.tar` + `.sha256`。目标机装 gpg 只为解一次包 = 多一个口令落地面。
 - **`git add` 之前先数凭据**：`git grep -lI "BEGIN.*PRIVATE KEY" -- .` / `AKIA[0-9A-Z]{16}` / `ghp_[A-Za-z0-9]{20,}` / 明文口令。公开仓里这些命中可能是 lab 测试件，但也是推全量库前唯一的硬证据；先跑 `scripts/repo_visibility_gate.sh`，再谈提交。
 - **自有 IP 正则会把版本号当 IP**：`12.2.1.4`（WebLogic）、`7.2.3.2`（Rails）、`3.1.8.9`（Bricksforge）、`8.0.5.1` 全命中 `\d+\.\d+\.\d+\.\d+`。小批量（20 个目录）扫完**肉眼看一遍那 8~10 条**，别为了清零把版本号改成 `x.x.x`——那是在破坏技术信息。真正要清的是本机出口/落地机 IP，目标方 IP 是证据，保留。
+- **`git push ... | tail -12; echo $?` 的 `$?` 是 `tail` 的退出码，不是 git 的**：2026-12-08 第一轮就这样「报成功」，实际没验证。判 push 只认两条 —— `git ls-remote origin refs/heads/master | cut -c1-9` == `git rev-parse --short HEAD`，且 `git status --porcelain | wc -l` == 0。管道只用来截屏，判据另取。
 - **`git push` 工具超时 ≠ 推送失败**：420s 被工具截断后，后台 git 仍把 `4a6e3a25..4f3ab31a` 推完（`PUSH_RC=0` 晚到一条通知）。超时后先 `git ls-remote origin master` 再决定重试，否则会重复推、或把「其实成功了」报成失败。
 - **`commit` 了 ≠ 推了，差多少要按子树量**：本地 ahead 1 摆了一夜，用户看到的就是「前面让你优化的全没提交」。三连定位：`git status -sb`（ahead N）、`git rev-list --left-right --count origin/master...HEAD`、`git ls-tree -r --name-only origin/master | grep -c '^hermes-skills/.*SKILL.md$'`（实测远端 **0** / 本地 2,217 = 整棵子树没上去，不是部分遗漏）。
 - **脱敏要连 `ai-config/hermes/MEMORY{,.payload}.md` 一起扫**：上一版只扫 `hermes-skills/`，自有 IP/域名在人格记忆 payload 里原样躺在公开仓（本轮才补成 `[OWN_IP]`/`[OWN_DOMAIN]`）。记忆里带自有链路的，公开版一律占位，新机灌库后再从本机拷真值。

@@ -8,6 +8,21 @@ description: "Windows security boundary taxonomy and attack surface enumeration:
 
 # SKILL: Week 7: Defeating Windows Security Boundaries
 
+## 参考文件
+
+本卡内容在 `references/`，共 10 件：
+
+- `references/appendix-a-redirection-guard.md`（37.8K）— Appendix A: Redirection Guard
+- `references/appendix-b-win32-app-isolation.md`（25.2K）— Appendix B: Win32 App Isolation
+- `references/day-1-offensive-reconnaissance-mitigation-fingerprintin.md`（62.3K）— Day 1: Offensive Reconnaissance & Mitigation Fingerprinting
+- `references/day-2-amsi-bypass-and-script-based-attack-techniques.md`（99.0K）— Day 2: AMSI Bypass and Script-Based Attack Techniques
+- `references/day-3-ppl-bypass-and-protected-process-exploitation.md`（81.1K）— Day 3: PPL Bypass and Protected Process Exploitation
+- `references/day-4-sandbox-integrity-level-and-appcontainer.md`（60.6K）— Day 4: Sandbox, Integrity Level, and AppContainer
+- `references/day-5-wdac-and-attack-surface-reduction-asr-bypass.md`（65.0K）— Day 5: WDAC and Attack Surface Reduction (ASR) Bypass
+- `references/day-6-etw-manipulation-and-telemetry-blinding.md`（99.8K）— Day 6: ETW Manipulation and Telemetry Blinding
+- `references/day-7-full-chain-capstone-breaking-all-windows-security.md`（19.8K）— Day 7: Full Chain Capstone - Breaking All Windows Security Boundaries
+- `references/full.md`（554.5K）— SKILL: Week 7: Defeating Windows Security Boundaries
+
 ## Metadata
 - **Skill Name**: windows-boundaries
 - **Folder**: offensive-windows-boundaries

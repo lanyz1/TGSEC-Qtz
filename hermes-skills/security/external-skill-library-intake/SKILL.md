@@ -10,6 +10,21 @@ tags: [skills, intake, diff, dedupe, hermes]
 
 场景：用户丢来别人（或另一台机）的 Hermes/Claude 技能库导出——几百到几千张 `SKILL.md`，常和战报、源码、数据混在一个 zip 里。硬规则与 `security-kb-ingest` §0 同一道门：**先差分、出决策表、用户拍板，才动 `~/.hermes/skills`**。
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/diff_skill_export.py`（5352B）— python3 diff_skill_export.py <zip|tar|dir> [--local DIR] [--json OUT] Buckets every skill by normalized direct
+  `python3 scripts/diff_skill_export.py` ｜ 参数 --local --json
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/2026-10-17-export-diff.md`（1.8K）— 2026-10-17 技能库导出包差分（实测）
+
 ## 流程
 
 1. **解包**：中文 Windows zip 需 GBK 修名（见 `large-file-intake/scripts/unzip_gbk.py`）；滤 `..` 防 zip-slip。

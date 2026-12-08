@@ -10,6 +10,15 @@ tags: [cn-member, registration, invite-code, uid, kyc, idcard, webhook, thinkphp
 
 适用：国产会员制平台（ThinkPHP / uni-app / 自研 PHP）的注册被「邀请码无效」「请填写正确的身份信息」「等待审核」挡住，或需要判断库有多大、审核端在哪、注册链路是否真坏。
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/cn_idcard.py`（1306B）— python3 cn_idcard.py # random valid id python3 cn_idcard.py 440301 19900307 123 python3 cn_idcard.py --check 1
+  `python3 scripts/cn_idcard.py` ｜ 位置参数，见上面用法
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## 0. 铁律
 
 - **只打用户点名的目标。** 周边系统（IM / 客服 / 支付 / 下载站 / 姊妹域）只在主线穷尽后动，且第一句说明「为什么必须绕到它」；主线没穷尽就转场 = 跑题。

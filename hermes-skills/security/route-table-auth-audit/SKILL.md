@@ -12,6 +12,12 @@ with evidence instead of vibes.
 
 Full recipe: `references/audit-recipe.md`
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/audit-recipe.md`（3.1K）— 路由表白盒审计法 — 实操配方
+
 ## When to run this
 
 - Upstream/framework source is available (public repo, `.git` leak, deployment bundle).

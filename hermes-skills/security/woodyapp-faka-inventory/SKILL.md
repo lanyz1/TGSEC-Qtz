@@ -14,6 +14,12 @@ Fingerprint in 30s: title `爱交易`; `/static/app/theme/default/js/woodyapp.js
 
 Related: `faka-shop-inventory-extraction` covers ACG Shared API shops — stay here for woodyapp. That skill is user-owned; recommend `hermes curator adopt faka-shop-inventory-extraction` if this family should live there instead.
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/woodyapp-consignment.md`（1.6K）— Woodyapp / 爱交易 端点表
+
 ## Procedure
 
 1. **Land + bind cookie.** `GET` the shop URL. Parse `userid`, every `data-cateid`, and path strings from `woodyapp.js` (`/ajax/getgoodlistjson`, `/ajax/selectcard`, `/ajax/getdiscount`, `/ajax/getrate`, `/ajax/checkpwdforbuy`, `/index/Order/getLastOrder`).

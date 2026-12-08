@@ -12,6 +12,15 @@ tags: [idor, media, ocr, idcard, bulk-extraction, pii, cdn]
 
 本卡覆盖从确认 oracle 到交付人员表的全过程；纯 OCR 引擎选型见 `bulk-ocr-extraction`，PhalApi 接口面挖掘见 `phalapi-api-pentest`。
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/idcard_fields.py`（4753B）— python3 idcard_fields.py in.csv out.csv [--raw-col raw] in.csv 至少含一列原始 OCR 文本（默认列名 raw），可另带 cor_id/url
+  `python3 scripts/idcard_fields.py` ｜ 位置参数，见上面用法
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## 0. 判据（先确认是这一类，再投入）
 
 找一个「写自己的资料但引用别人 ID」的接口，三发确认：

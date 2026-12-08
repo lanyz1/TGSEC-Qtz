@@ -17,6 +17,15 @@ Stored XSS and image beacons only pay off if three things are solved before depl
 
 Use together with the hunting skills (`xss-session-harvest`, `admin-panel-xss-exfil`) — this card is the substrate they assume.
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/collector.py`（2562B）— HTTPS XSS collector: logs every hit to xss_hits.log
+  `python3 scripts/collector.py` ｜ 环境变量 XSS_LOG/XSS_PORT/XSS_SPILL
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## 1. Pin the auth storage before writing the payload
 
 - Many Vue/React admin panels (RuoYi plus-ui and forks) keep the token in `localStorage` (`Admin-Token`, `token`, `access_token`) and send `Authorization: Bearer <t>`. `fetch(url,{credentials:'include'})` carries **cookies only** → 401 even for a logged-in admin.

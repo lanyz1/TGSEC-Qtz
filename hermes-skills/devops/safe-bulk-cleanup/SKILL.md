@@ -10,6 +10,23 @@ Triggers:「清理掉所有没有用的」「能删除的 用不到的都删除�
 
 Goal: maximum space reclaimed, ZERO collateral damage. A wrong `rm` can kill live ops, another agent's work, or the only copy of campaign loot — and it is irreversible.
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/git_history_rewrite.sh`（4411B）— Shrink a git repo for real: backup -> N filter-repo passes -> gc -> assertions -> (optional) force push + read
+  `bash scripts/git_history_rewrite.sh` ｜ 看脚本头部
+- `scripts/git_repo_audit.py`（5900B）— Git repo bloat inventory — what is big, what is redundant, what a rewrite would reclaim. python3 git_repo_audi
+  `python3 scripts/git_repo_audit.py` ｜ 参数 --min-mb
+- `scripts/repo-poc-gate.sh`（2544B）— check-large-files.sh — repo gate: FAIL on demo media / duplicate skill mirrors, WARN on PoC weapon binaries. C
+  `bash scripts/repo-poc-gate.sh` ｜ 看脚本头部
+- `scripts/roots_purge_preflight.sh`（1155B）— Read-only preflight for deleting a case root. NEVER deletes. Usage: sh roots_purge_preflight.sh [/root/cases]
+  `bash scripts/roots_purge_preflight.sh` ｜ 看脚本头部
+- `scripts/scan_procs.py`（1266B）— python3 scan_procs.py <keyword> [keyword2 ...] Prints "PID cmdline" for matches (case-insensitive, OR), or "(n
+  `python3 scripts/scan_procs.py` ｜ 无参数
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## Iron rules
 1. **Provenance before deleting shared/unknown dirs.** Fresh mtime (written today) = least likely to be "unused". Identify who created it and whether anything still references/uses it first.
 2. **Archive before delete.** Copy small high-value files (reports, creds, notes, cookies, small scripts — ≤256K, non-binary) into an archive dir. Bulk (captchas, dumps, logs, node_modules) doesn't need archiving.

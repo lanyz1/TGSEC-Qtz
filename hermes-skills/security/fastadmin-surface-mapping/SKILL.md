@@ -9,6 +9,12 @@ tags: [targeting]
 
 FastAdmin hides a second application (the member frontend) behind the same domain as the API and the admin panel. The expensive mistakes are: concluding the frontend is closed from `/index.php` root behavior, missing an `app_trace` structure leak, and burning hours on a public exploit that this build already patched. Map first, then attack.
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/auth-and-patch-checks.md`（3.5K）— FastAdmin auth model and patch checks
+
 ## Standing rules
 
 1. **Never conclude the frontend is closed from the root path.** `/index.php` returning 302/404 or a decoy JSON endpoint says nothing about `/index/user/*`. Probe the frontend controllers directly before writing it off.

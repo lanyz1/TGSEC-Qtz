@@ -10,6 +10,15 @@ tags: [ships]
 An app that updates weekly is a free intel feed: every release advertises what the backend is
 about to expose. Diff the JS bundle of two builds and you get tomorrow's attack surface today.
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/diff_endpoints.py`（1112B）— diff_endpoints.py old_app-service.js new_app-service.js
+  `python3 scripts/diff_endpoints.py` ｜ 位置参数，见上面用法
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## When this pays
 
 - You hold an older APK/wgt from a previous round, and `get_setting` / `checkVersionUniapp`

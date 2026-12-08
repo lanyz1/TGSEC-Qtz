@@ -8,6 +8,12 @@ description: Use when an admin API token is the only path to full data. 口语�
 
 Use when: every privileged route returns 401/403, the admin SPA is a JS bundle you can read, and the full user/records table sits behind that one token. The goal is an admin session — not a report.
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/admin-gate-matrices.md`（4.1K）— Admin gate matrices
+
 ## Order of operations
 
 1. **Pin the auth contract before spending a single guess.** Submit the login with the exact JSON field names the bundle uses (`user_name` vs `name`, `mobile` vs `username`). A wrong field returns a field-validation error, not a credential error — reading it as "wrong password" wastes a whole dictionary. Map the response ladder first: field-empty → captcha-wrong → user-exists-wrong-password → success.

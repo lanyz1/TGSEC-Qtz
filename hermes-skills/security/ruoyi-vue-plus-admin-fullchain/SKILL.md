@@ -13,6 +13,16 @@ metadata:
 
 # 若依-Vue-Plus 系后台:五层下潜全链
 
+## 参考文件
+
+本卡内容在 `references/`，共 5 件：
+
+- `references/01-origin-locate-bare-ports.md`（2.3K）— 源站定位与裸端口面(若依-Vue-Plus 实战实测)
+- `references/02-ruoyi-secret-planes.md`（3.1K）— 若依-Vue-Plus 密钥面:一张 sysconfig ≈ 整条下潜链
+- `references/03-mysql-minio-object-storage.md`（2.6K）— L4 中间件:MySQL 边界判定 + MinIO 接管 + 公开桶与任意上传
+- `references/04-negative-verdicts-and-redlines.md`（2.8K）— 负面判据与红线(逐条实测,避免重复劳动)
+- `references/05-taskking-126310-case.md`（4.3K）— 实战回放:taskking.shop(ENG-20260924-02)「126310后台管理」+ 风暴扑克 + FB 刷单盘
+
 ## When to Use
 
 - 指纹 `RuoYi-Vue-Plus 4.x` / 二开 `com.ruoyi.<模块>.*` 自研包 / `POST /prod-api/login` → `/prod-api/getInfo` 返回 `permissions:["*:*:*"]`

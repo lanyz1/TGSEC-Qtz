@@ -10,6 +10,12 @@ tags: [route-enumeration, cms, oracle, admin-discovery, multi-tenant, header-rou
 
 Directory brute force dies when the app answers every path with the same 200 template or the same 404 shell. The app still tells you what exists — through **differential error responses**. Find the oracle first, then enumerate controllers, then actions. This is how you find a hidden admin/management route space on a custom CMS that has no discoverable panel directory.
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/dx065-cms-case.md`（4.5K）— DX-065 style CMS: concrete case notes
+
 ## 1. Find the oracle before touching a wordlist
 
 Probe one known-good route and one guaranteed-bad route, then diff status, length, body and headers. Typical oracles on custom Chinese CMS / MVC apps:

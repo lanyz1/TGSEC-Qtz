@@ -30,6 +30,33 @@ tags: [跨平, 内核]
 
 <!-- split-index -->
 
+## 参考文件
+
+本卡内容在 `references/`，共 31 件，前 20 件：
+
+- `references/android-kernel.md`（3.6K）— Android 内核模块分支（GKI / vendor module）
+- `references/freebsd-kernel.md`（5.8K）— FreeBSD 内核：linker sets / SYSINIT / KLD
+- `references/genode.md`（6.7K）— Genode：组件树 / session / quota 捐赠 / 局部命名
+- `references/haiku.md`（8.0K）— Haiku：devicenode 树 / 内核对象模型 / KDL / BeOS 兼容边界
+- `references/helenos.md`（4.7K）— HelenOS：fibril / 用户态 DDF 驱动 / devman
+- `references/hic.md`（11.0K）— HIC：capability + 物理沙箱 + 多版本驱动系统
+- `references/ibmi.md`（11.8K）— IBM i：单一存储层 / MI 层次 / 程序模型 / 指针与 activation group
+- `references/illumos-kernel.md`（7.9K）— illumos / Solaris：DDI/DKI 驱动骨架 / devops / cbops
+- `references/linux-kernel.md`（18.5K）— Linux 内核模块分支（.ko / LKM / 运行态内核）
+- `references/macos-kernel.md`（18.3K）— macOS 低层分支：KEXT / DriverKit(DEXT) / System Extension / 内核集合
+- `references/minix3.md`（6.6K）— MINIX 3：RS 自愈 / endpoint 身份 / grants / live update
+- `references/netbsd-kernel.md`（5.8K）— NetBSD：按需自动加载模块 / 兼容性约束 / 模块路径布局
+- `references/openbsd-kernel.md`（6.2K）— OpenBSD：KARL 重链接 / autoconf / pledge·unveil
+- `references/openvms.md`（10.8K）— OpenVMS：AST / $QIO / 条件处理 / 镜像激活与共享镜像
+- `references/plan9.md`（6.4K）— Plan 9 / 9front：进程私有命名空间 / /srv / 9P
+- `references/redox.md`（9.5K）— Redox OS：scheme / 启动链 / relibc / 驱动即用户态 daemon
+- `references/sel4-kernel.md`（13.9K）— seL4 分析分支：capability 系统的逆向
+- `references/split-01-section.md`（5.3K）— 平台差异（不是同义替换）
+- `references/split-02-section.md`（9.4K）— 失败模式决策表（本技能的主入口）
+- `references/split-03-section.md`（834B）— 操作步骤（跨平台通用主线）
+
+其余 11 件分布在 `references`，`ls references/` 看全量。
+
 ## Section index
 
 - [平台差异（不是同义替换）](references/split-01-section.md)

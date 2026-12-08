@@ -7,6 +7,15 @@ tags: [pan, attacking]
 
 # FastAdmin 后台黑盒接管
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/xss_payload_server.py`（2762B）— PAYLOAD_FILE=payload.js PORT=8083 LOG=hits.log python3 xss_payload_server.py Routes: GET /p -> payload file, C
+  `python3 scripts/xss_payload_server.py` ｜ 环境变量 LOG/PAYLOAD_FILE/PORT
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## 何时用
 
 - 目标跑 FastAdmin / ThinkPHP 5.x（`/master.php` 或改名入口、`fa_` 表前缀、`/assets/js/backend/` 可读）

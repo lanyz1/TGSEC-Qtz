@@ -20,6 +20,13 @@ pack: survey-skill
 
 # Interactive HTML UI Prototyping (dashboards / admin consoles)
 
+## 参考文件
+
+本卡内容在 `references/`，共 2 件：
+
+- `references/apple-minimal-tokens.md`（3.0K）— Apple-Minimal (A2) token set — instant re-application
+- `references/bulk-localization-cjk-to-en.md`（4.3K）— Bulk CJK→English localization of a large single-file HTML prototype
+
 ## When to use
 - User asks to design/redesign a web app UI (admin panel, seller center, dashboard) as a clickable prototype
 - User first asks to strip a design spec to functionality-only (fields/states/actions, no colors/radii), then rebuild visuals

@@ -14,6 +14,12 @@ metadata:
 # PHP 认证配置与逻辑类漏洞源码审计
 本 skill 聚焦源码层面的认证、授权、配置、密码学和业务逻辑缺陷。运行时利用（如 JWT 伪造、条件竞争脚本）属于对应黑盒 exploit skill 范畴。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/auth-config-patterns.md`（9.0K）— PHP 认证配置与逻辑类漏洞审计模式参考
+
 ## 深入参考
 
 - 5 类风险的危险模式 / 安全模式代码对比 / 检测方法 → [references/auth-config-patterns.md](references/auth-config-patterns.md)

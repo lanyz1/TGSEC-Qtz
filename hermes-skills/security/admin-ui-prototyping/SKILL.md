@@ -23,6 +23,12 @@ tags: [uis]
 
 Build admin/seller consoles (Shopify/TikTok Shop-style seller centers, dashboards) as clickable single-file HTML prototypes. Proven on the Qavlixor 卖家端 project (15 pages, hash-routed SPA).
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/qavlixor.md`（2.5K）— Qavlixor 卖家端 — Project State
+
 ## Workflow
 
 1. **Functional spec first**: when user hands over a design doc they dislike, strip it to functions/modules/fields/states only (drop colors/radii/layout descriptions) → user approves → then build.

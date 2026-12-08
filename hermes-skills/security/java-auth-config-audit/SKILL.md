@@ -16,6 +16,12 @@ metadata:
 
 Java 后端项目中认证、授权与安全配置是最高频的漏洞产出面。本 skill 提供 6 大类白盒审计的完整检测思路，适用于 Spring Boot/Spring Security、Apache Shiro 及自定义框架。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/auth-config-patterns.md`（12.9K）— Java 认证与配置安全 — 6 类漏洞详细模式
+
 ## 相关 Skill
 
 - `java-framework-audit` — Spring/Struts/MyBatis 框架审计

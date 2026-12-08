@@ -8,6 +8,12 @@ description: Audit PHP web app source for vulns (IDOR, SQLi, auth).
 
 Static security audit of PHP web application codebases (CMS, e-commerce, plugin ecosystems). Goal: find IDOR, SQL injection, broken access control, payment/price logic flaws, and produce an actionable findings report with file+line evidence.
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/php-vuln-pattern-catalog.md`（5.3K）— PHP Audit — Vulnerability Pattern Catalog
+
 ## When to use
 - User provides a codebase path (e.g. `/tmp/xxx_full`, a git repo) and asks to "审计/audit" specific modules (orders, cards/卡密, coupons, recharge, payment).
 - Reviewing a third-party or downloaded PHP application for vulnerabilities from source (static, not necessarily running).

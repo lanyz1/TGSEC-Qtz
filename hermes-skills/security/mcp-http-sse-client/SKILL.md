@@ -17,6 +17,56 @@ sources: art-content, operator_experience
 
 握手都在构造函数里走完：`initialize`（`protocolVersion` 取 `c.protocol`、`capabilities` 空对象、`clientInfo` 固定 `{name, version}`）紧跟 `notifications/initialized`。legacy 的 initialize 失败先 `Close` 再返错，不留悬挂协程。
 
+## 可直接复制跑的传输验证
+
+```bash
+# ── 形态 1：Streamable HTTP（单 URL 接 POST 帧 + DELETE 收尾）──
+# 1) initialize：三件头缺一不可
+curl -sk -i -X POST 'https://<mcp-host>/mcp' \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -H 'MCP-Protocol-Version: 2025-06-18' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"probe","version":"0.1"}}}'
+#   抄下响应头 Mcp-Session-Id: <sid>
+
+# 2) initialized 通知（无 id，期望 202 空体）
+curl -sk -i -X POST 'https://<mcp-host>/mcp' \
+  -H 'Content-Type: application/json' -H 'MCP-Protocol-Version: 2025-06-18' \
+  -H 'Mcp-Session-Id: <sid>' -d '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+
+# 3) tools/list —— 拿工具表
+curl -sk -X POST 'https://<mcp-host>/mcp' \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -H 'Mcp-Session-Id: <sid>' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+
+# 4) 判本端点走流式还是单帧（看 Content-Type）
+curl -sk -D- -o /dev/null -X POST 'https://<mcp-host>/mcp' \
+  -H 'Content-Type: application/json' -H 'Mcp-Protocol-Version: 2025-06-18' \
+  -d '{"jsonrpc":"2.0","id":9,"method":"tools/list"}' \
+  | grep -iE 'content-type|mcp-session-id'
+#   text/event-stream → parseSSE 路径；application/json → 单帧直解
+
+# 5) DELETE 收尾（服务端不支持会回 405，正常）
+curl -sk -X DELETE 'https://<mcp-host>/mcp' -H 'Mcp-Session-Id: <sid>' \
+  -o /dev/null -w 'delete=%{http_code}\n'
+
+# ── 形态 2：legacy SSE（GET 长连 + 端点公告 + query 会话）──
+# 6) 拿端点公告：第一条非空 data: 就是 messageURL
+curl -sk -N 'https://<mcp-host>/sse' -H 'Accept: text/event-stream' --max-time 8 | head -5
+#   期望 event: endpoint / data: https://host/message?sessionId=<id>
+
+# 7) 调用打公告里的 messageURL（Accept 只要 application/json，会话在 query 里）
+curl -sk -X POST 'https://<mcp-host>/message?sessionId=<id>' \
+  -H 'Content-Type: application/json' -H 'Accept: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+
+# ── 三层错误面判据 ──
+# HTTP 层：401/403 = 鉴权；404 = 路径错；405 = 方法不支持（DELETE 常见）
+# JSON-RPC 层：error.code -32601 方法不存在 / -32602 参数错 / -32000 服务端自定义
+# 传输层：分帧失败 = 多行 data 未按 \n\n 收尾 / 单行超 8MB 上限 / 心跳注释行被当成事件
+```
+
 ## JSON-RPC 关联
 
 `rpcRequest{JSONRPC, ID int, Method, Params}` 与 `rpcResponse{JSONRPC, ID int, Result json.RawMessage, Error *rpcError}`。ID 是 `c.mu` 内 `c.nextID++`，从 1 起；`id` 带 `omitempty`，于是通知帧（`notify`）根本没有 id，POST 回 `202 Accepted` 空体，`roundTrip(expectResp=false)` 返 `nil, nil`。

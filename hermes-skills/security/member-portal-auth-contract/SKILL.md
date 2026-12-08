@@ -8,6 +8,12 @@ description: Use when a member login's identifier column is unclear.
 
 Closed member and agent portals hide their auth model. Before any brute force, learn exactly which column the login and the invite code match. Guessing wrong burns a whole session on the wrong identifier.
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/auth-contract-probes.md`（2.1K）— Auth contract probes (exact shapes)
+
 ## Step 1 — Map the columns with one account you control
 
 Read the profile (`POST /appai/member/getUserInfo` with the token). It returns `userid` (sequential), `uid` (random, usually the invite code), `username`, `phone`, `mail` (short numeric).

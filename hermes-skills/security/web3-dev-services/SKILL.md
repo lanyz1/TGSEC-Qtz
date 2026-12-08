@@ -15,6 +15,20 @@ author: 思念 (狗盾思念)
 
 <!-- split-index -->
 
+## 参考文件
+
+本卡内容在 `references/`，共 9 件：
+
+- `references/split-01-0-related-routing.md`（521B）— 0. RELATED ROUTING
+- `references/split-02-1.md`（2.7K）— 1. 技术栈全景
+- `references/split-03-2-evm-solana.md`（28.2K）— 2. EVM链 & Solana链智能合约开发
+- `references/split-04-3-dapp-defi-web3.md`（7.5K）— 3. DApp/DeFi项目定制 & Web3官网 & 白皮书
+- `references/split-05-4-bitget-kol.md`（8.8K）— 4. 合约审计 & Bitget上币 & KOL资源 & 海外站台
+- `references/split-06-5.md`（1.6K）— 5. 项目交付流程
+- `references/split-07-6.md`（1.3K）— 6. 常见问题与解决方案
+- `references/split-08-7.md`（1.3K）— 7. 工具链与资源
+- `references/split-09-8-2026-web3.md`（45.2K）— 8. 2026 深度强化：Web3 最新生态与商业化全栈服务
+
 ## Section index
 
 - [0. RELATED ROUTING](references/split-01-0-related-routing.md)

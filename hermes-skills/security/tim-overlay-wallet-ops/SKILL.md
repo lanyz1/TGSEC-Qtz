@@ -12,6 +12,13 @@ Companion to user-owned `im-chat-platform-pentest` / `im-overlay-quiet-takeover`
 
 Recognition: platform HTTP (`/userApi`, `/teamApi`, `/walletApi`, `/orderApi`) over a Tencent IM tenant; login returns `access_token` (eyJ) + `token` (eJwt userSig) + `accid` + `imAppid`.
 
+## 参考文件
+
+本卡内容在 `references/`，共 2 件：
+
+- `references/tim-binfo-ws-protocol.md`（4.3K）— TIM binfo WebSocket client protocol
+- `references/wallet-openGroup-exchange.md`（4.5K）— Wallet / openGroup / C2C order money layer
+
 ## Standing rules
 
 1. **Three header modes — probe both App-Authorization styles before declaring 401.** Mode A: `App-Authorization: wuquan` (fixed product string) + `Authorization: Bearer <at>`. Mode B: `App-Authorization: <at>` + `token: <at>` + `Authorization: Bearer <at>` (historical free-CN / www host). Same path can 200 under one and CF-HTML under the other.

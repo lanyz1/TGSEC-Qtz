@@ -10,6 +10,15 @@ tags: [pentest, web, flutter, dart2js, api, recon, contract-recovery]
 
 来源：2026-11 知聊/LIVEHUB 案例。Flutter Web 编译产物是 `main.dart.js`（Dart2JS 压缩后 JS），**与 APK 的 `libapp.so` 是两套完全不同的东西**：不要装 blutter，不要找 `libflutter.so`，不要按 AOT 快照的思路做。
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/dart_paths.py`（945B）— python3 dart_paths.py ./main.dart.js python3 dart_paths.py https://target/assets/main.dart.js
+  `python3 scripts/dart_paths.py` ｜ 位置参数，见上面用法
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## 认页（三个特征同时满足即是）
 
 - `<title>` 为空，页面 HTML 只有 2–3KB 外壳

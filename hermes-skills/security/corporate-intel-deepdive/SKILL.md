@@ -17,6 +17,13 @@ metadata:
 
 Research on companies, deals, and industries has two levels: **news level** (SERP, aggregators, press coverage) and **primary-source level** (regulatory disclosure files, corporate registries, patents, official press rooms, IR documents). Deliver the second. When the user asks for depth — or pushes back with any variant of "not search-level" / "dig deeper" — pivot to primary sources immediately; more SERP rounds is a non-answer.
 
+## 参考文件
+
+本卡内容在 `references/`，共 2 件：
+
+- `references/korea-dart-playbook.md`（4.9K）— Korea DART Playbook — dart.fss.or.kr
+- `references/rare-earth-sector-notes.md`（9.2K）— Rare-Earth Sector Notes (Vietnam & non-china supply chains)
+
 ## When to use
 - "Dig deeper", "不是搜索到的", or dissatisfaction with news-level output on a company/deal/industry
 - Due-diligence style questions: ownership, money flows, terms, partners, progress, people

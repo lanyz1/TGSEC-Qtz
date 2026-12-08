@@ -13,6 +13,12 @@ H5 会员盘 + `运营管理后台` + `只读分后台` 共一套 `/api/v1`。�
 
 用户点名 **root / 超管 / 服务器权限 / 先拿机器**：本卡立刻停。会员 API 打穿 ≠ 源站 shell。切 `sni-locked-origin-landing`（SNI 落地 + `-p-` + SSH 钥匙一次）再 `vps-provider-panel-pentest`。四条链卡 admin/branch 会话时也先报这个分流，别再开一轮邀请码/OSS 猜对象。
 
+## 参考文件
+
+本卡内容在 `references/`，共 1 件：
+
+- `references/oracle-error-codes.md`（3.6K）— 三平面错误码神谔（侧渠证码）
+
 ## 1. 先抽完路径再测
 
 从三份 SPA 各抽一遍，别只 grep `/api/v1/`：

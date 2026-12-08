@@ -8,6 +8,15 @@ tags: [admin, cdn, waf, ip-allowlist, lockout, brute, privilege-escalation, whit
 
 # 白标 Admin API 多边缘差分与提权
 
+## 脚本清单
+
+本卡的可执行件在 `scripts/`，直接调，不用自己拼：
+
+- `scripts/edge_probe.py`（2780B）— python3 edge_probe.py https://api.a.com https://api.b.com ... python3 edge_probe.py --rate https://api.a.com 1
+  `python3 scripts/edge_probe.py` ｜ 无参数
+
+占位符 `<host>` / `<token>` 按现场替换；带 `-h` 的先跑一遍看全参。
+
 ## 何时用
 
 - 管理端登录被 `您的 IP 已被禁止访问` / `账号已被锁定` / `登录失败次数过多` 挡住
