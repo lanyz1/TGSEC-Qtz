@@ -18,6 +18,7 @@
 **👉 AI 查「说了啥去哪个目录」：[`ROUTING.md`](ROUTING.md)**  
 **👉 全部主题地图：[`MASTER.md`](MASTER.md)**  
 **👉 本轮更新说明：[`UPDATE-2026-12-08.md`](docs/updates/UPDATE-2026-12-08.md)（仓库瘦身 62% + 10 张空壳卡修复 + 582 指针 + 505 乱码清理）· 历史批次全在 [`docs/updates/`](docs/updates/)**
+**👉 从旧版升级：[`UPGRADE.md`](UPGRADE.md)（git pull + 清残留 + 重建索引 + 三项验收；一条命令 `bash scripts/upgrade-from-old.sh --yes`）**
 
 ---
 
@@ -141,6 +142,7 @@ domains/<面>/README.md
 ```text
 START.md                 小白 3 步
 INSTALL.md               安装速查
+UPGRADE.md               旧版升级指南（清残留 / 对齐 / 验收）
 README.md                本说明（详细自述）
 AGENTS.md                任意 AI 第一指令 / 完整路由规则
 ROUTING.md               全 AI 关键词 → 路径表（不绑 Hermes）

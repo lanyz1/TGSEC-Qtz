@@ -424,3 +424,14 @@ def _read_body(h):
 - [盲测集（12 条，已烧，仅作回归）](references/holdout-blind-queries-20261022.md)
 - [真正的自动召回：pre_llm_call 插件（2026-11-01，v0.2 含正文注入）](references/auto-skill-recall-plugin-20261101.md) · 模板 `templates/pre_llm_call_skill_recall.py`
 - 脚本：`scripts/prompt_index_probe.py`（读 state.db 渲染后的系统提示，量技能目录行数/字符数/截断率/触发词被砍的卡）/ `scripts/library_index_health.py`（索引健康体检：磁盘卡 vs 索引卡双向差集 / disabled 条数 / 最新卡是否入库 / stale，`--fix` 重建）/ `scripts/diff_cards.py`（四分类比对）/ `scripts/archive_full.py`（全文归档，幂等）/ `scripts/ttp_metadata_check.py`（元数据可调率）/ `scripts/add_meta_triggers.py`（补长尾 tags）/ `scripts/route_eval.py`（现场口语评测，TOP1/TOP3/MISS）/ `scripts/full_reachability_audit.py`（全库逐张反向可达，2151/2178 直命 + 27 换词全中）/ `scripts/trim_scan.py`（只读裁卡扫描：重复簇/桩卡/零使用重资产，产出 trim_scan.json）/ `scripts/trim_execute.sh`（裁卡执行：备份→删→TRIM-MANIFEST→重建→门禁）/ `scripts/actionability_scan.py`（调得到≠用得到：正文命令/payload 覆盖）。仓库蒸馏覆盖率（2146 张里同名 837=39%、仅本地 1309=61%，1856 份 legacy 中 925 份在仓里零提及）用 `tgsec-repo-publishing/scripts/measure_repo_coverage.py` 量，别用「已吸收」含糊过去。整栈搬到别的机器（工具入仓 + 升级脚本 + 旧克隆迁移文档）见 `tgsec-repo-publishing` 的「发布工具链/迁移包」——拷贝必须整目录，`build_termdf.py`/`selftest.py`/`route_eval.py` 漏一个首次重建就炸。
+
+## 参考文件
+
+本轮（2026-12-08）审计实录，按主题：
+
+- `references/actionability-three-tier-remediation.md` — actionability 三档补法（no_code 250 → 196 的实操路径）
+- `references/alias-pollution-and-fake-miss.md` — alias 全库污染 + 假 MISS 复核（2,663 卡实测）
+- `references/coverage-matrix-54cell-acceptance-2026-12.md` — 54 格覆盖矩阵验收表
+- `references/reachability-and-actionability-2026-12-08.md` — 可达率口径修正 + 整改实操
+
+历史 references 37 份（`channel-deadlocks.md`、`library-merge-playbook.md`、`split-01..08-section.md`、`fleet-parity-orphan-node.md` 等）同目录，`ls references/` 查看。

@@ -22,7 +22,7 @@ SRC="$SUITE_DIR/hermes-skills"
 if [ -n "${TGSEC_SKILLS_SRC:-}" ]; then
   SRC="$TGSEC_SKILLS_SRC"
 elif [ ! -d "$SRC" ] && [ -d "$SUITE_DIR/.claude/skills" ]; then
-  # 2026-10-02 瘦身后 hermes-skills/ 已不入仓（.gitignore L14）；技能源统一到 .claude/skills/
+  # 2026-10-02 瘦身后 hermes-skills/ 自 2026-12-08 起已入仓（tracked）（.gitignore L14）；技能源统一到 .claude/skills/
   SRC="$SUITE_DIR/.claude/skills"
   echo "[i] hermes-skills/ 不在仓内（瘦身后已 gitignore）→ 源回退 .claude/skills/"
 fi
