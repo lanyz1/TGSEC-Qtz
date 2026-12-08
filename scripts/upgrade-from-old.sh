@@ -115,6 +115,11 @@ list_cards "$ROOT/hermes-skills" > "$TMP/repo.txt"
 L=$(wc -l < "$TMP/local.txt"); R=$(wc -l < "$TMP/repo.txt")
 ARCH=$(find "$SKILLS_DEST" -path '*/.archive/*' -name SKILL.md 2>/dev/null | wc -l | tr -d ' ')
 say "  本地现役卡: $L   （另有 .archive 历史归档 $ARCH 张，不参与比对）"
+SK_CARDS=0
+if [ -d "$SKILLS_DEST/cards" ]; then
+  say "  [有] skills/cards/  — 旧卡目录副本（$(hsize "$SKILLS_DEST/cards")）"
+  SK_CARDS=1
+fi
 say "  仓库现役卡: $R"
 comm -13 "$TMP/repo.txt" "$TMP/local.txt" > "$TMP/localonly.txt"
 comm -23 "$TMP/repo.txt" "$TMP/local.txt" > "$TMP/repoonly.txt"
@@ -163,10 +168,11 @@ fi
 
 # ────────────────────────────── [3] 残留清理
 head1 "[3/6] 残留清理"
-if [ "$(( ${#FOUND_DIRS[@]} + ${#FOUND_FILES[@]} + ${#FOUND_GLOB[@]} ))" = 0 ]; then
+if [ "$(( ${#FOUND_DIRS[@]} + ${#FOUND_FILES[@]} + ${#FOUND_GLOB[@]} ))" = 0 ] && [ "${SK_CARDS:-0}" = 0 ]; then
   say "  无需清理"
 else
   say "  将删除："
+  [ "${SK_CARDS:-0}" = 1 ] && say "    $SKILLS_DEST/cards  ($(hsize "$SKILLS_DEST/cards"))"
   for p in "${FOUND_DIRS[@]}";  do say "    $ROOT/$p  ($(hsize "$ROOT/$p"))"; done
   for p in "${FOUND_FILES[@]}"; do say "    $ROOT/$p  ($(hsize "$ROOT/$p"))"; done
   for p in "${FOUND_GLOB[@]}";  do say "    $ROOT/$p  ($(hsize "$ROOT/$p"))"; done
@@ -174,6 +180,7 @@ else
     for p in "${FOUND_DIRS[@]}";  do run "rm -rf '$ROOT/$p'"; done
     for p in "${FOUND_FILES[@]}"; do run "rm -f '$ROOT/$p'"; done
     for p in "${FOUND_GLOB[@]}";  do run "rm -rf '$ROOT/$p'"; done
+    [ "${SK_CARDS:-0}" = 1 ] && run "rm -rf '$SKILLS_DEST/cards'"
     say "  [✓] 清理完成"
   else
     say "  跳过"
@@ -243,17 +250,30 @@ if [ "$DRY" = 0 ]; then
   list_cards "$SKILLS_DEST" > "$TMP/l2.txt"
   list_cards "$ROOT/hermes-skills" > "$TMP/r2.txt"
   L=$(wc -l < "$TMP/l2.txt"); R=$(wc -l < "$TMP/r2.txt")
-  ORPH=$(find "$SKILLS_DEST" -name SKILL.md -size -400c 2>/dev/null | xargs -r grep -l 'superseded_by' 2>/dev/null | wc -l | tr -d ' ')
+  # 孤儿 stub = 本地有、仓库无
+  comm -13 "$TMP/r2.txt" "$TMP/l2.txt" > "$TMP/lo2.txt"
+  : > "$TMP/orph2.txt"
+  while IFS= read -r p; do
+    [ -z "$p" ] && continue
+    f="$SKILLS_DEST/$p"
+    [ -f "$f" ] || continue
+    sz=$(stat -c%s "$f" 2>/dev/null || echo 0)
+    if [ "$sz" -lt 400 ] && grep -q 'superseded_by' "$f" 2>/dev/null; then echo "$p" >> "$TMP/orph2.txt"; fi
+  done < "$TMP/lo2.txt"
+  ORPH=$(wc -l < "$TMP/orph2.txt")
+  # 同名：排除 references/ 等资料目录（list_cards 已过滤），只算真卡
   DUP=$(awk -F/ '{print $(NF-1)}' "$TMP/l2.txt" | sort | uniq -d | wc -l | tr -d ' ')
   say "  本地现役卡 : $L"
   say "  仓库现役卡 : $R   （差 $(($L - $R))，正数=私有卡）"
+  say "  孤儿 stub  : $ORPH   (应为 0)"
   say "  同名重复   : $DUP   (应为 0)"
   say "  仓库体积   : $(hsize "$ROOT")"
   say ""
-  if [ "$DUP" = 0 ]; then
-    say "  [✓] 硬指标通过：无同名重复"
+  if [ "$DUP" = 0 ] && [ "$ORPH" = 0 ]; then
+    say "  [✓] 硬指标通过：孤儿 stub 0 / 同名 0"
   else
-    say "  [!] 仍有 $DUP 组同名，多为私有卡与现役卡撞名，用 skill_view 确认是否 Ambiguous"
+    [ "$ORPH" != 0 ] && { say "  [!] $ORPH 个孤儿 stub 未清"; head -5 "$TMP/orph2.txt" | sed 's/^/      /'; }
+    [ "$DUP" != 0 ] && say "  [!] $DUP 组同名（多为私有卡撞名，skill_view 确认 Ambiguous）"
   fi
   say ""
   say "  下一步：开新会话（或重启 gateway）让 skill 目录刷新"
