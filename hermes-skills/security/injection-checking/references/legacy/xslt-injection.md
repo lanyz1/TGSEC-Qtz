@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/xslt-injection/SKILL.md on 2026-10-21 -->
-
 ---
 name: xslt-injection
+aliases: ["样式表注入怎么测", "document读文件", "报表模板能注入吗"]
 description: >-
   测绘引擎·XSLT injection testing: processor fingerprinting, XXE and document() SSRF, EXSLT wr
   ite primitives, PHP/Java/.NET extension RCE surfaces. Use when user-controlled XSLT/styl
   esheet input or transform endpoints are in scope.
 ---
+
+<!-- archived from /root/.hermes/skills/security/xslt-injection/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/xslt-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xslt-injection/…')`，不要相对 `references/legacy/` 解析。
 

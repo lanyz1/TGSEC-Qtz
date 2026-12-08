@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/2fa-bypass/SKILL.md on 2026-10-21 -->
-
 ---
 name: 2fa-bypass
+aliases: ["双因素怎么绕过去", "OTP能爆破吗", "验证码改个包就过了", "备份码哪里能拿到", "密码重置绕过双因素"]
 description: >-
  2FA/MFA 完全绕过手法：OTP 暴力破解（无速率限制）、
  Response Manipulation（改 false→true）、
@@ -12,6 +11,8 @@ description: >-
  账户接管链走 account-takeover-chain；密码重置走 auth-brute。
 version: 1.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/2fa-bypass/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/2fa-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/2fa-bypass/…')`，不要相对 `references/legacy/` 解析。
 

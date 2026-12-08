@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/sharepoint-unauth-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: sharepoint-unauth-rce
+aliases: ["本地部署的SharePoint打点", "看到TeamServices响应头", "JWT绕过进SharePoint", "BCS那个洞还能用吗", "未授权面CVE202650522"]
 description: >-
  授权目标上 on-prem SharePoint 未授权面：CVE-2026-50522 反序列化 RCE；
  同窗 CVE-2026-55040 JWT 绕过 + CVE-2026-63520 BCS RCE。
@@ -9,6 +8,8 @@ description: >-
  machine key、CVE-2026-50522、55040、63520 时使用。
  广谱 1day 走 1day-nuclei-kit；CVE 入库走 cve-daily-intel。
 ---
+
+<!-- archived from /root/.hermes/skills/security/sharepoint-unauth-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/sharepoint-unauth-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sharepoint-unauth-rce/…')`，不要相对 `references/legacy/` 解析。
 

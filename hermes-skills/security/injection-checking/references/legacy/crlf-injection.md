@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/crlf-injection/SKILL.md on 2026-10-21 -->
-
 ---
 name: crlf-injection
+aliases: ["换行符注入响应头", "location头能不能插", "cookie里塞换行", "日志里插换行伪造"]
 description: >-
   测绘引擎·CRLF injection playbook. Use when user input reaches HTTP response headers, Locatio
   n redirects, Set-Cookie values, or log files where carriage-return/line-feed characters 
   can split or inject content.
 ---
+
+<!-- archived from /root/.hermes/skills/security/crlf-injection/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/crlf-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/crlf-injection/…')`，不要相对 `references/legacy/` 解析。
 

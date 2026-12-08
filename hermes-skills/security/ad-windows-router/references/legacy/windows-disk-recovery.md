@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/windows-disk-recovery/SKILL.md on 2026-10-21 -->
-
 ---
 name: windows-disk-recovery
+aliases: ["C盘满了怎么清", "磁盘空间被谁吃了", "软件装D盘怎么迁", "哪些缓存能直接删"]
 description: >-
   测绘引擎·Windows disk space analysis, identifying space hogs, safely moving data between
   drives, AppData symlink relocation, and cache cleanup. Systematic approach for when the
@@ -10,6 +9,8 @@ owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/windows-disk-recovery/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-disk-recovery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-disk-recovery/…')`，不要相对 `references/legacy/` 解析。
 

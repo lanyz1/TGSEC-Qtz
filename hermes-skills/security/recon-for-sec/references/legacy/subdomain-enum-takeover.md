@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/subdomain-enum-takeover/SKILL.md on 2026-10-21 -->
-
 ---
 name: subdomain-enum-takeover
+aliases: ["子域枚举顺手查接管", "哪些子域能接管", "CNAME指到别人家", "枚举完回头看接管"]
 description: "子域名枚举与DNS接管检测时使用。触发: 子域名枚举, 子域爆破, subdomain, DNS接管。"
 version: 1.0.0
 license: MIT
@@ -11,6 +10,8 @@ metadata:
     tags: [pentest, recon, subdomain, dns, takeover, surveyengine-absorbed]
     related_skills: [site-recon-bypass, space-mapping-engine-recon, cdn-origin-tracing-v51, surveyengine-knowledge-pack]
 ---
+
+<!-- archived from /root/.hermes/skills/security/subdomain-enum-takeover/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/subdomain-enum-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/subdomain-enum-takeover/…')`，不要相对 `references/legacy/` 解析。
 

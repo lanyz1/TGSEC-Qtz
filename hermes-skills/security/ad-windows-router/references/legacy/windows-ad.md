@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/windows-ad/SKILL.md on 2026-10-21 -->
-
 ---
 name: windows-ad
+aliases: ["域里怎么提权", "kerberos票据怎么打", "NTLM中继怎么搞", "普通域用户怎么往上走"]
 description: Use for authorized Active Directory and Windows identity attacks including Kerberos, AD CS, BloodHound paths, NTLM relay, and domain privilege escalation research.
 ---
+
+<!-- archived from /root/.hermes/skills/security/windows-ad/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-ad`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-ad/…')`，不要相对 `references/legacy/` 解析。
 

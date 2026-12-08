@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/websocket-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: websocket-attack
+aliases: ["101那个协议怎么测", "ws连接能不能越权", "消息注入试过没", "跨站劫持ws拿数据"]
 description: "WebSocket 安全测试。当目标使用 ws:// 或 wss:// 协议、页面 JS 中有 new WebSocket() 调用、或发现 101 Switching Protocols 响应时使用。覆盖 WS 劫持(CSWSH)、消息注入、认证绕过、信息泄露"
 metadata:
   tags: "websocket,ws,wss,cswsh,hijack,real-time,socket,upgrade"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/websocket-attack/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/websocket-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/websocket-attack/…')`，不要相对 `references/legacy/` 解析。
 

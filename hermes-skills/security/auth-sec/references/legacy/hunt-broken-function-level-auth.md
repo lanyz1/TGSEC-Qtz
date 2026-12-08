@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-broken-function-level-auth/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-broken-function-level-auth
 description: Hunt broken function-level authorization via verb drift, route shadowing, and transport gaps.
@@ -15,6 +13,8 @@ related_skills:
   - hunt-auth-bypass
   - hunt-api-misconfig
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-broken-function-level-auth/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-broken-function-level-auth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-broken-function-level-auth/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/re-address-space/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-address-space
+aliases: ["gdb里地址对不上", "pie基址到底怎么算", "ida和ghidra地址差多少", "固件加载地址和链接地址不一样"]
 type: atomic
 description: >
   地址空间换算统一处理：PIE/ASLR 基址确定、RVA/VA 转换、loader offset（固件加载地址 vs 链接地址）、
@@ -9,6 +8,8 @@ description: >
   触发词：PIE、ASLR、基址、RVA、VA、loader offset、地址换算、重定位地址、gdb算地址、angr地址。
 capabilities: [address-translation, elf-parser]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-address-space/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-address-space`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-address-space/…')`，不要相对 `references/legacy/` 解析。
 

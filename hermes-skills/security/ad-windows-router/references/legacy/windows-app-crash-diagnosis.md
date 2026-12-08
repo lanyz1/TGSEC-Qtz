@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/windows-app-crash-diagnosis/SKILL.md on 2026-10-21 -->
-
 ---
 name: windows-app-crash-diagnosis
+aliases: ["客户端一开就闪退", "程序老是崩怎么查", "软件点开就没了", "跑一会儿自己退出"]
 description: >-
   测绘引擎·Use when a Windows desktop app keeps crashing/闪退.
 owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/windows-app-crash-diagnosis/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-app-crash-diagnosis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-app-crash-diagnosis/…')`，不要相对 `references/legacy/` 解析。
 

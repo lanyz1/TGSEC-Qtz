@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-hardware-io/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-hardware-io
+aliases: ["串口连上去没回显", "JTAG怎么接线", "flash芯片怎么读", "逻辑分析仪抓什么"]
 description: >
   硬件接口：JTAG/UART/flash 读取。
   触发词：JTAG、UART、串口、flash芯片、硬件提取、逻辑分析仪
 capabilities: [hardware-interface]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-hardware-io/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-hardware-io`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-hardware-io/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/request-smuggling/SKILL.md on 2026-10-21 -->
-
 ---
 name: request-smuggling
+aliases: ["前端代理跟后端解析不一致", "CL和TE打架怎么测", "请求走私怎么打", "H2降到1.1怎么绕"]
 description: >-
   HTTP request smuggling and desynchronization testing. Use when front proxies,
   CDNs, or load balancers disagree with the origin on message framing
   (Content-Length vs Transfer-Encoding), on HTTP/2→HTTP/1 translation, or when
   exploring client-side desync via browser fetch pipelines.
 ---
+
+<!-- archived from /root/.hermes/skills/security/request-smuggling/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/request-smuggling`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/request-smuggling/…')`，不要相对 `references/legacy/` 解析。
 

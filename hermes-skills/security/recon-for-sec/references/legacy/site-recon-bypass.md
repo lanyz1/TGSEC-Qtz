@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/site-recon-bypass/SKILL.md on 2026-10-21 -->
-
 ---
 name: site-recon-bypass
+aliases: ["真实IP怎么找", "套了CDN怎么找源站", "JWT能不能自己签", "后台只让内网访问怎么绕"]
 description: "测绘边界绕过总纲:源站主IP/CF/WAF/白名单/JWT。触发:测绘,找源站,真实IP,CF绕过,jwt"
 ---
+
+<!-- archived from /root/.hermes/skills/security/site-recon-bypass/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/site-recon-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/site-recon-bypass/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/lowcode-admin-rce-primitives/SKILL.md on 2026-10-21 -->
-
 ---
 name: lowcode-admin-rce-primitives
+aliases: ["后台装插件能不能执行", "改配置文件写个马进去", "二开后台能写webshell吗", "低代码后台拿执行权限"]
 description: "二开后台文件写/执行原语体检: 配置写、插件安装。"
 version: 1.0.0
 license: MIT
 
 ---
+
+<!-- archived from /root/.hermes/skills/security/lowcode-admin-rce-primitives/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/lowcode-admin-rce-primitives`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/lowcode-admin-rce-primitives/…')`，不要相对 `references/legacy/` 解析。
 

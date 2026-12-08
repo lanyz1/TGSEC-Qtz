@@ -1,16 +1,17 @@
-<!-- archived from /root/.hermes/skills/security/cf-rate-limit-evasion-bulk-dump/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/cf-rate-limit-evasion-bulk-dump/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/cf-rate-limit-evasion-bulk-dump/SKILL.md on 2026-10-21 -->
-
 ---
 name: cf-rate-limit-evasion-bulk-dump
+aliases: ["CF一直403空body怎么拖库", "换代理池慢速跑IDOR", "被CF限速了怎么批量拉数据", "轮换IP慢速把数据拖下来"]
 description: "CF铁墙下批量IDOR拖库: 403空body=风控, 免费SOCK5池轮换+慢速+新会话可绕."
 version: 1.0.0
 license: MIT
 platforms: [linux, macos, windows]
 
 ---
+
+<!-- archived from /root/.hermes/skills/security/cf-rate-limit-evasion-bulk-dump/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/cf-rate-limit-evasion-bulk-dump/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/cf-rate-limit-evasion-bulk-dump/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/cf-rate-limit-evasion-bulk-dump`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cf-rate-limit-evasion-bulk-dump/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/cf-rate-limit-evasion-bulk-dump`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cf-rate-limit-evasion-bulk-dump/…')`，不要相对 `references/legacy/` 解析。

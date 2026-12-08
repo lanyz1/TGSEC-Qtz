@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/re-vuln/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-vuln
+aliases: ["想挖个洞从哪下手", "AFL跑fuzz怎么配", "崩溃了怎么往下分析", "目标程序怎么开始fuzz"]
 type: gateway
 description: >
   漏洞挖掘网关。编排：目标与输入面识别 → 覆盖率引导 fuzzing →
@@ -11,6 +10,8 @@ description: >
   crash、vulnerability hunting、fuzzing。
 capabilities: [fuzzing, symbolic-execution, constraint-solving]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-vuln/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-vuln`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-vuln/…')`，不要相对 `references/legacy/` 解析。
 

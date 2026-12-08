@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/flowise-internal-header-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: flowise-internal-header-rce
+aliases: ["内部头一加就能绕过", "低代码编排平台没鉴权", "节点自定义函数能执行", "大模型编排后台未授权"]
 description: >-
  授权目标上 Flowise（LLM 低代码编排）内部头密钥泄露衔接到 NodeVM 面：
  CVE-2025-58434 变体（GET /api/v1/apikey + x-request-from: internal）与
@@ -10,6 +9,8 @@ description: >-
  授权内全链（指纹→内部头密钥→NodeVM 逃逸→IMDS）。
  广谱 1day 仍走 1day-nuclei-kit；CVE 入库走 cve-daily-intel。
 ---
+
+<!-- archived from /root/.hermes/skills/security/flowise-internal-header-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/flowise-internal-header-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/flowise-internal-header-rce/…')`，不要相对 `references/legacy/` 解析。
 

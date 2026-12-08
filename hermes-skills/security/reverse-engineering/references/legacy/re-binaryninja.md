@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/re-binaryninja/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-binaryninja
+aliases: ["MLIL中间语言在哪看", "想写脚本批量改函数名", "这个反编译器怎么下断点", "交叉引用怎么看"]
 description: >
   Binary Ninja 工作流：MLIL、脚本 API。触发词：Binary Ninja、binaryninja、bn、MLIL
 capabilities: [decompilation]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-binaryninja/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-binaryninja`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-binaryninja/…')`，不要相对 `references/legacy/` 解析。
 

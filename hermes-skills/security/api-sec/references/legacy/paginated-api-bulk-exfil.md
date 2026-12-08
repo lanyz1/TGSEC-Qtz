@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/paginated-api-bulk-exfil/SKILL.md on 2026-10-21 -->
-
 ---
 name: paginated-api-bulk-exfil
+aliases: ["分页接口全量拖", "怎么证明拖全了", "翻页翻到天花板", "按条数对账才收工"]
 description: Use when 分页 API 全量拖库并要证明完整性. 逐项对账+天花板判定+去重合并。
 ---
+
+<!-- archived from /root/.hermes/skills/security/paginated-api-bulk-exfil/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/paginated-api-bulk-exfil`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/paginated-api-bulk-exfil/…')`，不要相对 `references/legacy/` 解析。
 

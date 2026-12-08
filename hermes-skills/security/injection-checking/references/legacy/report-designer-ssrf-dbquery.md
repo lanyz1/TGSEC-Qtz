@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/report-designer-ssrf-dbquery/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/report-designer-ssrf-dbquery/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/report-designer-ssrf-dbquery/SKILL.md on 2026-10-21 -->
-
 ---
 name: report-designer-ssrf-dbquery
+aliases: ["帆软报表数据源代理", "模板设计器打内网代理", "报表系统数据源查询接口", "积木报表连数据库"]
 description: >-
   报表/模板设计器 SSRF + DB Query 利用。
   当目标运行 XTY 模板设计器、帆软 FineReport、
@@ -15,6 +11,11 @@ description: >-
   connectionString、dbType、http proxy SSRF、
   禁止连接系统数据库、Keyword not supported port。
 ---
+
+<!-- archived from /root/.hermes/skills/security/report-designer-ssrf-dbquery/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/report-designer-ssrf-dbquery/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/report-designer-ssrf-dbquery/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/report-designer-ssrf-dbquery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/report-designer-ssrf-dbquery/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/report-designer-ssrf-dbquery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/report-designer-ssrf-dbquery/…')`，不要相对 `references/legacy/` 解析。

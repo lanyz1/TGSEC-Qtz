@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-lldb/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-lldb
+aliases: ["lldb怎么attach进程", "苹果上怎么调试app", "imagelist看不到模块", "断点断不下来怎么办", "调试macOSiOSattach"]
 description: >
   lldb 调试（macOS/iOS）：attach、expr、image。
   触发词：lldb、macOS调试、iOS调试
 capabilities: [debugging]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-lldb/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-lldb`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-lldb/…')`，不要相对 `references/legacy/` 解析。
 

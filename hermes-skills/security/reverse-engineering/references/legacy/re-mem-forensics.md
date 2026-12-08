@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-mem-forensics/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-mem-forensics
+aliases: ["内存镜像怎么分析", "Volatility跑不起来", "想从内存里捞密码", "内存取证找账号密码"]
 description: >
   Volatility 3 内存取证：进程/内核对象/网络/凭据线索。
   触发词：内存取证、Volatility、memdump分析、进程列表、mimikatz线索
 capabilities: [memory-forensics]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-mem-forensics/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-mem-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-mem-forensics/…')`，不要相对 `references/legacy/` 解析。
 

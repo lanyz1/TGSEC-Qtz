@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/object-storage-exposure/SKILL.md on 2026-10-21 -->
-
 ---
 name: object-storage-exposure
+aliases: ["js里翻到bucket地址", "配置文件里写了存储桶", "前端源码里带密钥", "桶名泄露了能干嘛"]
 description: "Use when a bucket/blob store is found in config or JS."
 version: 1.0.0
 tags: [pentest, recon, cloud, s3, oss, cos, gcs, bucket, exfiltration, data-mining, pii]
 ---
+
+<!-- archived from /root/.hermes/skills/security/object-storage-exposure/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/object-storage-exposure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/object-storage-exposure/…')`，不要相对 `references/legacy/` 解析。
 

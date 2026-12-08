@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/re-z3/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-z3
+aliases: ["z3解这个约束", "用SMT把flag推出来", "这方程能不能跑求解器", "约束条件写进去算一下"]
 description: Z3 约束求解：建模、密钥/flag 推导。触发词：z3、约束求解、solver、SMT
 capabilities: [constraint-solving]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-z3/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-z3`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-z3/…')`，不要相对 `references/legacy/` 解析。
 

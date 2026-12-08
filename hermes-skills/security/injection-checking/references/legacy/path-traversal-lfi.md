@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/path-traversal-lfi/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/path-traversal-lfi/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/path-traversal-lfi/SKILL.md on 2026-10-21 -->
-
 ---
 name: path-traversal-lfi
+aliases: ["下载接口能读别的文件吗", "参数带路径试试穿越", "包含文件能不能读passwd", "解压的时候穿越目录"]
 description: >-
   Path traversal and LFI playbook. Use when file paths, download endpoints, include operations, archive extraction, or wrapper behavior may expose filesystem control.
 ---
+
+<!-- archived from /root/.hermes/skills/security/path-traversal-lfi/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/path-traversal-lfi/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/path-traversal-lfi/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/path-traversal-lfi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/path-traversal-lfi/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/path-traversal-lfi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/path-traversal-lfi/…')`，不要相对 `references/legacy/` 解析。

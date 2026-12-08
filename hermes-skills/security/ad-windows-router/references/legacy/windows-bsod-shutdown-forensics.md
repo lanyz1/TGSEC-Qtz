@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/windows-bsod-shutdown-forensics/SKILL.md on 2026-10-21 -->
-
 ---
 name: windows-bsod-shutdown-forensics
+aliases: ["电脑几点关机的", "蓝屏是哪个驱动搞的", "dump文件怎么分析", "半夜自动重启查原因"]
 description: Use when 查电脑何时关机/重启或蓝屏原因. 事件时间线→minidump 解析→归因到具体驱动+时间戳关联.
 ---
+
+<!-- archived from /root/.hermes/skills/security/windows-bsod-shutdown-forensics/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-bsod-shutdown-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-bsod-shutdown-forensics/…')`，不要相对 `references/legacy/` 解析。
 

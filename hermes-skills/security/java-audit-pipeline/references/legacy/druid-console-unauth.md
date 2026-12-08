@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/druid-console-unauth/SKILL.md on 2026-10-21 -->
-
 ---
 name: druid-console-unauth
+aliases: ["druid未授权怎么绕WAF", "druid被拦了试编码", "%64ruid绕过试试", "监控台只读那四张表"]
 description: "打 Druid 监控控制台未授权时用:%64ruid 绕 WAF,只读四表拿内网坐标。"
 version: 1.0.0
 license: MIT
@@ -11,6 +10,8 @@ metadata:
     tags: [pentest, middleware, java, spring, druid, unauth]
     related_skills: [middleware-unauth-family, spring-actuator-cloud-takeover, heapdump-credential-hunter, pentest-report-autogen]
 ---
+
+<!-- archived from /root/.hermes/skills/security/druid-console-unauth/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/druid-console-unauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/druid-console-unauth/…')`，不要相对 `references/legacy/` 解析。
 

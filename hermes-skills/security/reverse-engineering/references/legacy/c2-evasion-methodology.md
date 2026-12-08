@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/c2-evasion-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: c2-evasion-methodology
 description: "C2框架免杀方法论：分析 C2 源码、搜索检测规则(YARA/Sigma/Snort)、逐规则分析、修改源码绕过检测。当遇到 YARA/Sigma/Snort 规则触发告警、beacon/implant 被杀软检测到时使用。第一步：确认 implant/beacon 语言和架构；第二步：搜索对应检测规则并逐规则分析修改"
@@ -8,6 +6,8 @@ metadata:
   category: "evasion"
   mitre_attack: "T1071,T1573,T1090,T1572,T1001"
 ---
+
+<!-- archived from /root/.hermes/skills/security/c2-evasion-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/c2-evasion-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/c2-evasion-methodology/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,8 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-rce/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/hunt-rce/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/hunt-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-rce
 description: "Hunting skill for rce vulnerabilities. Built from 67 public bug bounty reports. Use when hunting rce on any target."
@@ -12,6 +7,11 @@ license: MIT
 category: redteam
 tags: [rce, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-rce/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hunt-rce/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/hunt-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-rce/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-rce/…')`，不要相对 `references/legacy/` 解析。

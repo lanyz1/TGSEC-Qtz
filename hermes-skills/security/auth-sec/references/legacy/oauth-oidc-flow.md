@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/oauth-oidc-flow/SKILL.md on 2026-10-21 -->
-
 ---
 name: oauth-oidc-flow
+aliases: ["回调地址能改成我的站", "授权码怎么换token", "登录跳转带了code参数", "state参数没校验", "拿别人code登进去"]
 description: >-
   OAuth2 / OIDC 授权码流与 redirect_uri。触发：openid-configuration、
   authorization_code、redirect_uri 劫持、/oauth/authorize、SSO 越权、
   implicit flow、#access_token。grant_type=password 立刻切
   oauth2-password-grant-login-testing。
 ---
+
+<!-- archived from /root/.hermes/skills/security/oauth-oidc-flow/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/oauth-oidc-flow`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/oauth-oidc-flow/…')`，不要相对 `references/legacy/` 解析。
 

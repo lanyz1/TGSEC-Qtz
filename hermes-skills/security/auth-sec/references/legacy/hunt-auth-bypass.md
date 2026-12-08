@@ -1,8 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-auth-bypass/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/hunt-auth-bypass/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/hunt-auth-bypass/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-auth-bypass
 description: Hunting skill for auth bypass vulnerabilities. Built from 12 public bug bounty reports across SAML XSW / parser-differential (GitHub Enterprise CVE-2025-25291/25292), SAML signature stripping (Uber, Rocket.Chat, samlify CVE-2025-47949), SAML domain enforcement bypass via control characters (HackerOne 2024), partner-portal cross-IdP assertion reuse (Slack), WordPress XMLRPC bypassing SSO (Uber), JWT alg-confusion HS256/RS256 (Jitsi), JWT signature-validation skip (Linktree, Newspack), and token-audience confusion (Argo CD CVE-2023-22482). Use when hunting auth bypass — see the Legacy-Protocol Matrix for branded-UI vs legacy-endpoint patterns.
@@ -12,6 +7,11 @@ license: MIT
 category: redteam
 tags: [auth, bypass, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-auth-bypass/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hunt-auth-bypass/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/hunt-auth-bypass/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-auth-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-auth-bypass/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-auth-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-auth-bypass/…')`，不要相对 `references/legacy/` 解析。

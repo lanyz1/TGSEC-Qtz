@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/java-frontend-audit/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/java-frontend-audit/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/java-frontend-audit/SKILL.md on 2026-10-21 -->
-
 ---
 name: java-frontend-audit
+aliases: ["页面输出有没有XSS", "跳转链接能不能外跳", "session固定怎么利用"]
 description: |
   Java 源码前端安全类漏洞审计。当在 Java 白盒审计中需要检测前端安全漏洞时触发。
   覆盖 5 类风险: XSS(JSP/Thymeleaf/FreeMarker 输出转义)、CSRF(Spring Security/自定义 Token)、
@@ -14,6 +10,11 @@ metadata:
   tags: xss, csrf, open redirect, crlf injection, session, jsp, thymeleaf, freemarker, spring security, 前端安全, java source audit
   category: code-audit
 ---
+
+<!-- archived from /root/.hermes/skills/security/java-frontend-audit/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/java-frontend-audit/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/java-frontend-audit/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/java-frontend-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/java-frontend-audit/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/java-frontend-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/java-frontend-audit/…')`，不要相对 `references/legacy/` 解析。

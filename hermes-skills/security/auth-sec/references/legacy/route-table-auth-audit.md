@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/route-table-auth-audit/SKILL.md on 2026-10-21 -->
-
 ---
 name: route-table-auth-audit
+aliases: ["路由表里哪些没鉴权", "源码里翻路由配置", "哪个接口忘了加权限", "对着路由挨个看校验"]
 description: "Use when app source is available: audit its route table."
 ---
+
+<!-- archived from /root/.hermes/skills/security/route-table-auth-audit/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/route-table-auth-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/route-table-auth-audit/…')`，不要相对 `references/legacy/` 解析。
 

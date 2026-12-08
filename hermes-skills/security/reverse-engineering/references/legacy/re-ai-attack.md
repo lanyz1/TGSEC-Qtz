@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/re-ai-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-ai-attack
+aliases: ["能不能把模型偷出来", "黑盒调接口复制一份模型", "模型指纹怎么验证", "成员推断能不能测"]
 type: atomic
 description: >
   AI 模型安全评估与取证（行为层）：extraction assessment（API 黑盒提取评估）、
@@ -11,6 +10,8 @@ description: >
 guard: {"require_authorization": true, "forbidden": ["unauthorized_api_testing", "bypass_access_control", "model_theft_against_third_party"]}
 capabilities: [ai-model-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-ai-attack/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-ai-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-ai-attack/…')`，不要相对 `references/legacy/` 解析。
 

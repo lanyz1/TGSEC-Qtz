@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/zimbra-snmp-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: zimbra-snmp-rce
+aliases: ["zimbrasnmp命令注入", "邮件服务器能打进系统吗", "发封信就能执行命令"]
 description: >-
  授权目标上 Zimbra Collaboration SNMP 通知命令注入（CVE-2026-73570）：可选
  zimbra-snmp + snmp_notify + swatchdog 时，未认证 SMTP 可以 zimbra 用户执行命令。
  用户提到 Zimbra、ZCS、ZimbraWebClient、CVE-2026-73570、zimbra-snmp 时使用。
  授权内全链（指纹→版本→SMTP 注入 RCE）。CVE 入库走 cve-daily-intel。
 ---
+
+<!-- archived from /root/.hermes/skills/security/zimbra-snmp-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/zimbra-snmp-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/zimbra-snmp-rce/…')`，不要相对 `references/legacy/` 解析。
 

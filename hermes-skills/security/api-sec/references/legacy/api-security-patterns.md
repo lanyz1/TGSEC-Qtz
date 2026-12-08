@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/api-security-patterns/SKILL.md on 2026-10-21 -->
-
 ---
 name: api-security-patterns
+aliases: ["JWT能不能伪造", "token过期还能不能用", "接口鉴权是怎么设计的", "多租户数据会不会串", "跨域配置有没有放开"]
 description: >-
   测绘引擎·Designs and documents authentication, authorization, and security patterns for any
   API. Use whenever the user asks about OAuth 2.0, JWT, API keys, RBAC, ABAC, rate
@@ -13,6 +12,8 @@ owned: true
 tier: ops
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/api-security-patterns/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/api-security-patterns`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/api-security-patterns/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-springboot/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-springboot
 description: Hunt Spring Boot specific vulnerabilities — Actuator endpoints (heapdump, env, loggers, mappings, shutdown), Spring Expression Language (SpEL) injection → RCE, H2 console RCE, Jolokia JMX exposure, Spring4Shell (CVE-2022-22965), Spring Cloud Function SPEL (CVE-2022-22963), heap dump credential extraction. Use when target runs Spring Boot — detected via X-Application-Context header, /actuator, Whitelabel Error Page, or Java stack traces.
@@ -9,6 +7,8 @@ license: MIT
 category: redteam
 tags: [springboot, hunt, redteam, java]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-springboot/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-springboot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-springboot/…')`，不要相对 `references/legacy/` 解析。
 

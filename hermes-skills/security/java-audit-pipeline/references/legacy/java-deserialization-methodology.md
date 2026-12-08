@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/java-deserialization-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: java-deserialization-methodology
 description: Java 反序列化漏洞检测与利用。当目标是 Java 应用（Tomcat/Spring/WebLogic/JBoss/Jenkins）、发现 rO0AB/aced0005 开头的 Base64 数据、HTTP 请求中有 application/x-java-serialized-object Content-Type、或存在…
@@ -7,6 +5,8 @@ metadata:
   tags: "java,deserialization,反序列化,ysoserial,jndi,rmi,ldap,fastjson,jackson,shiro,weblogic,jboss,jenkins,log4j,gadget,rce"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/java-deserialization-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/java-deserialization-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/java-deserialization-methodology/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/hunt-captcha-bypass/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-captcha-bypass
 description: "Hunt CAPTCHA Bypass — 6 distinct patterns: (1) CAPTCHA field simply omitted from the request (server-side validation absent), (2) CAPTCHA token replayed from a solved challenge (no single-use enforcement), (3) CAPTCHA response accepted on a different endpoint than it was solved on (no binding to action/session), (4) static or predictable CAPTCHA values accepted (e.g. '0', 'null', empty string), (5) audio/accessibility CAPTCHA trivially solvable programmatically, (6) CAPTCHA only enforced after N failures (first N requests bypass it). Detection: intercept a successful form submission, remove the CAPTCHA field entirely, replay — if it still succeeds, server-side validation is absent. Medium severity standalone; High when it removes the only rate-limit gate protecting a login, registration, or payment endpoint."
 sources: public_research, operator_experience
 report_count: 6
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-captcha-bypass/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-captcha-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-captcha-bypass/…')`，不要相对 `references/legacy/` 解析。
 

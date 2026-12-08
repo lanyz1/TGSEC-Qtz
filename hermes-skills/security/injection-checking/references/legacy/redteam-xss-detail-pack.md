@@ -1,9 +1,9 @@
-<!-- archived from /root/.hermes/skills/security/redteam-xss-detail-pack/SKILL.md on 2026-10-21 -->
-
 ---
 name: redteam-xss-detail-pack
 description: Domain routing and boundary guidance for authorized cross-site scripting testing, including reflected, stored, DOM-based…
 ---
+
+<!-- archived from /root/.hermes/skills/security/redteam-xss-detail-pack/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/redteam-xss-detail-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-xss-detail-pack/…')`，不要相对 `references/legacy/` 解析。
 

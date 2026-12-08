@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/web-logic-bypass-family/SKILL.md on 2026-10-21 -->
-
 ---
 name: web-logic-bypass-family
+aliases: ["原型链污染怎么打", "批量赋值能不能改管理员", "开放重定向能跳到哪", "类型混淆绕过校验"]
 description: "业务逻辑漏洞测试时使用。触发: 类型混淆, 原型链污染, Mass Assignment, 开放重定向。"
 version: 1.0.0
 license: MIT
 
 ---
+
+<!-- archived from /root/.hermes/skills/security/web-logic-bypass-family/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/web-logic-bypass-family`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web-logic-bypass-family/…')`，不要相对 `references/legacy/` 解析。
 

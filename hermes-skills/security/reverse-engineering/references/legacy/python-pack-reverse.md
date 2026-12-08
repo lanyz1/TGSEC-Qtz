@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/python-pack-reverse/SKILL.md on 2026-10-21 -->
-
 ---
 name: python-pack-reverse
+aliases: ["Nuitka打包的怎么逆向", "卡密授权包认个族", "PYZ里抽模块名"]
 description: >-
   Nuitka / PyInstaller 授权包认族、列 TOC、抽 auth 模块名。
   触发：Nuitka、PyInstaller、PYZ、onefile、pyc 逆向。
   网络验证/卡密接着 net-license-crack。
 ---
+
+<!-- archived from /root/.hermes/skills/security/python-pack-reverse/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/python-pack-reverse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/python-pack-reverse/…')`，不要相对 `references/legacy/` 解析。
 

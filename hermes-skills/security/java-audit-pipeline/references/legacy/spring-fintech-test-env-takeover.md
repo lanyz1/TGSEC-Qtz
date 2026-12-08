@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/spring-fintech-test-env-takeover/SKILL.md on 2026-10-21 -->
-
 ---
 name: spring-fintech-test-env-takeover
+aliases: ["测试环境怎么混进去", "调试登录接口绑会话", "联合登录伪造cookie", "随便冒充一个用户"]
 description: >-
   Spring Boot 金融科技测试环境接管链：Swagger WAF绕过 → 调试登录端点Session绑定 →
   联合登录Cookie伪造 → 任意用户冒充。触发词: Spring Boot 测试环境、testLogin、
@@ -9,6 +8,8 @@ description: >-
   /v2;/api-docs、双层认证、NWD Session、union login。
   极融案 2026-09-21 实战蒸馏。
 ---
+
+<!-- archived from /root/.hermes/skills/security/spring-fintech-test-env-takeover/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/spring-fintech-test-env-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/spring-fintech-test-env-takeover/…')`，不要相对 `references/legacy/` 解析。
 

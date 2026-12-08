@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-xxe/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-xxe
 description: "Hunting skill for xxe vulnerabilities. Built from 10 public bug bounty reports including SVG-upload XXE, Office-doc (PPTX/DOCX) XXE, SOAP XXE, SAML AssertionConsumer XXE, blind OOB XXE via DTD callback, parameter-entity XXE, XXE-to-LFI, XXE-to-SSRF, and XXE-to-RCE chains (Adobe Commerce CosmicSting CVE-2024-34102). Use when hunting XXE on any target — emphasis on OOB-Or-It-Didn't-Happen Gate for blind cases."
@@ -9,6 +7,8 @@ license: MIT
 category: redteam
 tags: [xxe, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-xxe/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-xxe`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-xxe/…')`，不要相对 `references/legacy/` 解析。
 

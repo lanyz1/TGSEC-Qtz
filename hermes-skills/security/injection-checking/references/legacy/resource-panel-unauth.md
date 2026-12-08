@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/resource-panel-unauth/SKILL.md on 2026-10-21 -->
-
 ---
 name: resource-panel-unauth
+aliases: ["VPS面板没登录就能进", "资源面板列表泄露密码", "面板能白嫖开机器", "未授权面板批量造资源"]
 description: "Use when 未授权资源/VPS管理面板：list泄露下游root密码、create批量造资源白捡。"
 version: 1.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/resource-panel-unauth/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/resource-panel-unauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/resource-panel-unauth/…')`，不要相对 `references/legacy/` 解析。
 

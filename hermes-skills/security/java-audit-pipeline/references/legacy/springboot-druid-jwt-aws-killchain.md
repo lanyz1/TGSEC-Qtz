@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/springboot-druid-jwt-aws-killchain/SKILL.md on 2026-10-21 -->
-
 ---
 name: springboot-druid-jwt-aws-killchain
+aliases: ["druid监控台没密码", "jwt密钥伪造身份", "海外云资金盘怎么打", "fastjson反序列化怎么打"]
 description: >-
   Spring Boot + Druid + JWT + AWS/多云架构的完整杀伤链。适用于中国开发团队部署在
   海外云（AWS/阿里云）的资金盘/博彩/SaaS 平台。涵盖：Druid 情报收割 → JWT 密钥
@@ -29,6 +28,8 @@ metadata:
   target_stack: [java, spring-boot, mysql, redis, aws, alibaba-cloud]
   source: 实战案例 HealthWealth 印度资金盘 2026-09
 ---
+
+<!-- archived from /root/.hermes/skills/security/springboot-druid-jwt-aws-killchain/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/springboot-druid-jwt-aws-killchain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/springboot-druid-jwt-aws-killchain/…')`，不要相对 `references/legacy/` 解析。
 

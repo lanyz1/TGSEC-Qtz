@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/magento-polyshell-write/SKILL.md on 2026-10-21 -->
-
 ---
 name: magento-polyshell-write
+aliases: ["magento传文件不用登录", "polyshell写文件怎么打", "magento上传点能直接写", "guard绕不过去咋办"]
 description: "Magento PolyShell unauth file-write + guard bypasses."
 ---
+
+<!-- archived from /root/.hermes/skills/security/magento-polyshell-write/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/magento-polyshell-write`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/magento-polyshell-write/…')`，不要相对 `references/legacy/` 解析。
 

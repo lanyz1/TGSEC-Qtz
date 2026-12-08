@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/simple-git-config-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: simple-git-config-rce
+aliases: ["npm那个git库能命令执行", "克隆仓库时命令被执行", "拉代码的地方能不能打"]
 description: "Use when simple-git npm lib. --config ext:: RCE."
 ---
+
+<!-- archived from /root/.hermes/skills/security/simple-git-config-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/simple-git-config-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/simple-git-config-rce/…')`，不要相对 `references/legacy/` 解析。
 

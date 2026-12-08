@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-format-elf/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-format-elf
+aliases: ["so文件格式怎么解析", "GOT表在哪看", "ELF头怎么读", "符号被strip了怎么恢复"]
 description: >
   ELF 格式解析：ehdr/phdr/shdr、GOT/PLT、init_array、符号恢复。
   触发词：ELF、解析so、dynamic section
 capabilities: [elf-parser]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-format-elf/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-format-elf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-format-elf/…')`，不要相对 `references/legacy/` 解析。
 

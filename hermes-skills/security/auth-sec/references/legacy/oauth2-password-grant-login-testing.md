@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/oauth2-password-grant-login-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: oauth2-password-grant-login-testing
 description: "FastAPI OAuth2 password grant 登录链渗透：账号枚举、密码重置 oracle、邮箱变更 IDOR、token 刷新竞态。触发：FastAPI/OAuth2/password grant/access_token+refresh_token。"
@@ -8,6 +6,8 @@ license: MIT
 platforms: [linux]
 
 ---
+
+<!-- archived from /root/.hermes/skills/security/oauth2-password-grant-login-testing/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/oauth2-password-grant-login-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/oauth2-password-grant-login-testing/…')`，不要相对 `references/legacy/` 解析。
 

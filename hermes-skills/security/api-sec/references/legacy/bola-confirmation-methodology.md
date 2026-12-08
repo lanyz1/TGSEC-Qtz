@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/bola-confirmation-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: bola-confirmation-methodology
 description: >-
@@ -9,6 +7,8 @@ description: >-
   来源：cardopay_20260802 实战提炼。
 version: 1.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/bola-confirmation-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/bola-confirmation-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/bola-confirmation-methodology/…')`，不要相对 `references/legacy/` 解析。
 

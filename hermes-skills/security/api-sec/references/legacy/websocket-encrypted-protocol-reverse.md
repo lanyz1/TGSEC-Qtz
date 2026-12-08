@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/websocket-encrypted-protocol-reverse/SKILL.md on 2026-10-21 -->
-
 ---
 name: websocket-encrypted-protocol-reverse
+aliases: ["竞价室那个加密通道怎么解", "ws消息加密了怎么破", "抓到的加密包看不懂", "加密通道有权限边界吗"]
 description: "逆向WebSocket加密通道(URL参数+消息解密+权限边界)。触发: websocket, wss://, 竞价室。"
 ---
+
+<!-- archived from /root/.hermes/skills/security/websocket-encrypted-protocol-reverse/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/websocket-encrypted-protocol-reverse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/websocket-encrypted-protocol-reverse/…')`，不要相对 `references/legacy/` 解析。
 

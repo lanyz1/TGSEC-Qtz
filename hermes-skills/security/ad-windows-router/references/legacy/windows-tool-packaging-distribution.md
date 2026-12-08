@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/windows-tool-packaging-distribution/SKILL.md on 2026-10-21 -->
-
 ---
 name: windows-tool-packaging-distribution
+aliases: ["python脚本打包成exe", "工具怎么发给客户直接跑", "打包成单个文件不报毒", "客户机器没环境怎么运行"]
 description: >-
   测绘引擎·Package Python tools as Windows exe for customers.
 owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/windows-tool-packaging-distribution/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-tool-packaging-distribution`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-tool-packaging-distribution/…')`，不要相对 `references/legacy/` 解析。
 

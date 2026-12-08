@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/cms-updater-zip-extract-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: cms-updater-zip-extract-rce
+aliases: ["升级包上传能解压吗", "后台传个zip解到网站根", "自更新功能能传包", "上传升级包能不能执行"]
 description: "打 CMS 自更新/升级包解压: 上传 ZIP→解压 web 根→RCE。"
 version: 1.0.0
 license: MIT
@@ -10,6 +9,8 @@ metadata:
     tags: [pentest, cms, laravel, updater, zip-slip, rce, arbitrary-file-write, active-ecommerce]
     related_skills: [php-fpm-fastcgi-rce, nginx-misconfig, admin-backdoor-persistence, file-upload-webshell, laravel-app-pentest]
 ---
+
+<!-- archived from /root/.hermes/skills/security/cms-updater-zip-extract-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/cms-updater-zip-extract-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cms-updater-zip-extract-rce/…')`，不要相对 `references/legacy/` 解析。
 

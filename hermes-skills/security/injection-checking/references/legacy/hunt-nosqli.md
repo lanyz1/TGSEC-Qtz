@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-nosqli/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-nosqli
 description: Hunt NoSQL Injection — MongoDB operator injection ($where, $regex, $gt, $ne), CouchDB, Redis command injection, auth bypass via NoSQLi, data dump. Use when target uses MongoDB/Mongoose, CouchDB, Redis, or shows NoSQL error messages.
@@ -9,6 +7,8 @@ license: MIT
 category: redteam
 tags: [nosql, injection, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-nosqli/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-nosqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-nosqli/…')`，不要相对 `references/legacy/` 解析。
 

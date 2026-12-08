@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/sliver-c2/SKILL.md on 2026-10-21 -->
-
 ---
 name: sliver-c2
+aliases: ["C2通道怎么建", "上线马怎么管", "植入体连不上", "多协议回连怎么配"]
 description: "Sliver C2 框架操作指南。当需要建立命令与控制通道、管理植入体、进行后渗透操作时使用。支持 mTLS/HTTPS/DNS/WireGuard 多协议、Session/Beacon 双模式、SOCKS5 代理、TCP/Named Pipe 多层穿透。适用于红队行动和渗透测试场景。"
 metadata:
   tags: "sliver,c2,command-and-control,implant,beacon,session,mtls,socks5,pivoting,named-pipe,post-exploitation,bof"
   category: "evasion"
 ---
+
+<!-- archived from /root/.hermes/skills/security/sliver-c2/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/sliver-c2`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sliver-c2/…')`，不要相对 `references/legacy/` 解析。
 

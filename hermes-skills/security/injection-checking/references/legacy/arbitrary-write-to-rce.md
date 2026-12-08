@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/arbitrary-write-to-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: arbitrary-write-to-rce
+aliases: ["有任意写怎么打成命令执行", "改GOT表能不能拿shell", "任意地址写下一步怎么打"]
 description: >-
   测绘引擎·Arbitrary write to RCE playbook. Use when you have an arbitrary write primitive (fr
   om heap exploitation, format string, or OOB write) and need to convert it into code exec
   ution by targeting GOT, hooks, _IO_FILE vtable, exit_funcs, TLS_dtor_list, modprobe_path
   , .fini_array, or C++ vtables.
 ---
+
+<!-- archived from /root/.hermes/skills/security/arbitrary-write-to-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/arbitrary-write-to-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/arbitrary-write-to-rce/…')`，不要相对 `references/legacy/` 解析。
 

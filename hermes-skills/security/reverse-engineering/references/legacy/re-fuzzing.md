@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/re-fuzzing/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-fuzzing
+aliases: ["跑afl怎么起", "想用fuzz挖洞", "语料怎么准备", "覆盖率上不去"]
 description: >
   覆盖率引导模糊测试：AFL++/libFuzzer/honggfuzz、插桩与语料初始化、
   afl-fuzz 运行参数、覆盖率(afl-cov)、字典/结构化输入。
@@ -9,6 +8,8 @@ description: >
   覆盖率、corpus、语料、dictionary、挖洞、fuzzing。
 capabilities: [fuzzing]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-fuzzing/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-fuzzing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-fuzzing/…')`，不要相对 `references/legacy/` 解析。
 

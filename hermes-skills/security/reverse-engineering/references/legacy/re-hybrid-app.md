@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-hybrid-app/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-hybrid-app
+aliases: ["Flutter应用怎么逆", "libapp.so扒不出来", "RN的bundle在哪", "dart代码能还原吗"]
 description: >
   Flutter/React Native 混合应用逆向。
   触发词：Flutter、React Native、混合应用、dart、libapp.so、Hermes、Hermes 字节码、hbc、RN bundle、index.android.bundle、NativeModules、TurboModule、Metro
 capabilities: [hybrid-app-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-hybrid-app/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-hybrid-app`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-hybrid-app/…')`，不要相对 `references/legacy/` 解析。
 

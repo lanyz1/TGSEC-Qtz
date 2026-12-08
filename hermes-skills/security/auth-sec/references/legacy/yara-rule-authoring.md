@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/yara-rule-authoring/SKILL.md on 2026-10-21 -->
-
 ---
 name: yara-rule-authoring
+aliases: ["写一条YARA规则", "老YARA规则迁移怎么写", "规则误报太多怎么调", "YARA字符串怎么选"]
 description: >-
  测绘引擎·Guides authoring of high-quality YARA-X detection rules for malware identification.
  Use when writing, reviewing, or optimizing YARA rules. Covers naming conventions, string
@@ -12,6 +11,8 @@ description: >-
 owned: true
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/yara-rule-authoring/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/yara-rule-authoring`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/yara-rule-authoring/…')`，不要相对 `references/legacy/` 解析。
 

@@ -90,7 +90,7 @@ curl --max-time 30 --connect-timeout 10 -sk "https://$TARGET/firebase.json" | py
 
 ## Phase 2 — Firebase Project Reconnaissance
 
-Once you have a Firebase API key (format: `AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX`), you can probe the project.
+Once you have a Firebase API key (format: `AIza_REDACTED`), you can probe the project.
 
 ### 2.1 Identify Firebase Project ID
 ```bash

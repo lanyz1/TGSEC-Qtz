@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/jetengine-unauth-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: jetengine-unauth-rce
+aliases: ["jetengine插件什么版本", "crocoblock那套插件", "wordpress插件没登录能打吗", "先翻readme看版本号"]
 description: >-
  授权 WordPress 上 Crocoblock JetEngine CVE-2026-66613 未认证 SSTI/RCE 版本指纹。
  用户提到 JetEngine、jet-engine、Crocoblock、CVE-2026-66613 时使用。
  只核对 readme 版本，禁止自造 SSTI。其它 WP 插件 ATO 走
  wordpress-plugin-unauth-takeover。
 ---
+
+<!-- archived from /root/.hermes/skills/security/jetengine-unauth-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/jetengine-unauth-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/jetengine-unauth-rce/…')`，不要相对 `references/legacy/` 解析。
 

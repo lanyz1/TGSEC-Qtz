@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/csp-bypass-advanced/SKILL.md on 2026-10-21 -->
-
 ---
 name: csp-bypass-advanced
+aliases: ["CSP怎么绕", "有CSP还能不能打XSS", "可信域名能不能挂脚本", "nonce能不能偷到", "被拦了数据怎么带出去"]
 description: >-
   测绘引擎·Advanced Content Security Policy bypass techniques. Use when XSS or data exfiltrati
   on is blocked by CSP and you need to find policy weaknesses, trusted endpoint abuse, non
   ce leakage, or exfiltration channels that CSP cannot block.
 ---
+
+<!-- archived from /root/.hermes/skills/security/csp-bypass-advanced/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/csp-bypass-advanced`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/csp-bypass-advanced/…')`，不要相对 `references/legacy/` 解析。
 

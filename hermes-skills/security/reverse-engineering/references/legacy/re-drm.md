@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-drm/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-drm
+aliases: ["视频的DRM怎么扒", "Widevine解密器怎么还原", "许可证流程走一遍看看"]
 description: >
   DRM 分析：PlayReady/Widevine 实现、许可证流程、解密器还原。
   触发词：DRM、PlayReady、Widevine、许可证、内容保护
 capabilities: [drm-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-drm/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-drm`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-drm/…')`，不要相对 `references/legacy/` 解析。
 

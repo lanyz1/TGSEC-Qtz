@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-source-leak/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-source-leak
 description: "Hunt source code and build artifact leakage — JavaScript source maps (.js.map) reconstructing TypeScript/ES6 source, Swagger/OpenAPI JSON endpoint discovery, .env/.git exposure, webpack chunks with hardcoded secrets, robots.txt/security.txt recon, build-info files, asset-manifest.json API route discovery, .DS_Store file listing. Use at the START of every recon session — these findings often unlock the entire attack surface."
@@ -9,6 +7,8 @@ license: MIT
 category: redteam
 tags: [source, leak, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-source-leak/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-source-leak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-source-leak/…')`，不要相对 `references/legacy/` 解析。
 

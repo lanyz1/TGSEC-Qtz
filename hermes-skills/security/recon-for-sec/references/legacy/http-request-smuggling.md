@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/http-request-smuggling/SKILL.md on 2026-10-21 -->
-
 ---
 name: http-request-smuggling
+aliases: ["请求走私怎么确认", "CL.TE怎么测", "前端拦住后端没拦", "反代后面能走私吗"]
 description: >-
  HTTP 请求走私（Request Smuggling）完整手法：CL.TE / TE.CL / TE.TE 变体识别、
  走私绕过前端访问控制、会话捕获、反射 XSS 转存储、
@@ -11,6 +10,8 @@ description: >-
  纯 CDN 指纹识别走 cdn-origin-bypass；WAF 绕过走 evasion。
 version: 1.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/http-request-smuggling/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/http-request-smuggling`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/http-request-smuggling/…')`，不要相对 `references/legacy/` 解析。
 

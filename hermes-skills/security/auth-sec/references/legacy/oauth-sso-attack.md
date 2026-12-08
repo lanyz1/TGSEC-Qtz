@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/oauth-sso-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: oauth-sso-attack
+aliases: ["微信登录能不能劫持", "第三方登录越权进别人号", "点一下登进了别人账号", "授权流程能不能重放"]
 description: OAuth 2.0 / SSO / OpenID Connect 认证流程攻击。当目标有「使用 Google/GitHub/微信 登录」按钮、redirect_uri 参数、authorization_code 流程、或 /.well-known/openid-configuration…
 metadata:
   tags: "oauth,sso,openid,oidc,redirect_uri,authorization,token,login,认证,第三方登录,cas,saml"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/oauth-sso-attack/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/oauth-sso-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/oauth-sso-attack/…')`，不要相对 `references/legacy/` 解析。
 

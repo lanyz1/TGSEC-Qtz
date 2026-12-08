@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/browser-reverse-mcp/SKILL.md on 2026-10-21 -->
-
 ---
 name: browser-reverse-mcp
+aliases: ["Firefox里断点抓加密", "hookXHR看请求", "MCP驱动浏览器逆向", "动态hook加密函数"]
 description: "通过 frx-director MCP 驱动 Firefox 浏览器自动化逆向：XHR 拦截、JS 断点、动态 hook、加密协议分析。触发：需要浏览器级动态分析/加密逆向/anti-bot 场景。"
 version: 1.0.0
 created_by: agent
 ---
+
+<!-- archived from /root/.hermes/skills/security/browser-reverse-mcp/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/browser-reverse-mcp`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/browser-reverse-mcp/…')`，不要相对 `references/legacy/` 解析。
 

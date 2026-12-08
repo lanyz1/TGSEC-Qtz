@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/ssrf-server-side-request-forgery/SKILL.md on 2026-10-21 -->
-
 ---
 name: ssrf-server-side-request-forgery
+aliases: ["服务器帮我发请求", "图片url加载了内网", "远程导入能打进内网", "预览抓取能不能出网"]
 description: >-
   SSRF playbook. Use when the server fetches URLs, resolves hostnames, imports remote content, or can be driven toward internal networks, cloud metadata, or secondary protocols.
 ---
+
+<!-- archived from /root/.hermes/skills/security/ssrf-server-side-request-forgery/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ssrf-server-side-request-forgery`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ssrf-server-side-request-forgery/…')`，不要相对 `references/legacy/` 解析。
 

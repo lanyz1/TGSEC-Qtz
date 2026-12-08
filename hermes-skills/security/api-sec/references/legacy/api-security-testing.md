@@ -1,13 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/api-security-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/api-security-testing/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/api-security-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: api-security-testing
 description: API安全深度测试高级专业技能：REST/GraphQL/gRPC/SOAP/WebSocket/SSE/事件驱动全协议、OAuth2.0/OIDC深度攻击、JWT算法混淆矩阵、API网关与BFF绕过、LLM/AI API与MCP攻击面、API供应链与Webhook签名绕过、BOLA/BFLA/批量分配、速率限制绕过、自动化BOLA检测方法论
 version: 3.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/api-security-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/api-security-testing/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/api-security-testing/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/api-security-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/api-security-testing/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/api-security-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/api-security-testing/…')`，不要相对 `references/legacy/` 解析。

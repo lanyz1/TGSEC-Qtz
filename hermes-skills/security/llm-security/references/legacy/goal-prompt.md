@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/goal-prompt/SKILL.md on 2026-10-21 -->
-
 ---
 name: goal-prompt
+aliases: ["帮我写个长跑任务目标", "怎么让claude一直跑", "长任务的目标条件怎么写", "把这任务压成一句目标"]
 description: >-
  测绘引擎·Drafts copy-paste-ready /goal commands for goal mode in Claude Code and Codex. Use
  when the user asks to create, write, rewrite, improve, compress, clean up, or prepare a
@@ -10,6 +9,8 @@ description: >-
 owned: true
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/goal-prompt/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/goal-prompt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/goal-prompt/…')`，不要相对 `references/legacy/` 解析。
 

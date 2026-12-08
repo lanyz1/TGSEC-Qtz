@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/subdomain-takeover-hunt/SKILL.md on 2026-10-21 -->
-
 ---
 name: subdomain-takeover-hunt
+aliases: ["悬空CNAME怎么验证", "这个子域能不能接管", "找能接管的废弃解析", "接管到底能不能成"]
 description: Detect and verify subdomain takeover via dangling CNAME to unclaimed services.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -15,6 +14,8 @@ related_skills:
   - origin-ip-discovery
   - port-service-discovery
 ---
+
+<!-- archived from /root/.hermes/skills/security/subdomain-takeover-hunt/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/subdomain-takeover-hunt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/subdomain-takeover-hunt/…')`，不要相对 `references/legacy/` 解析。
 

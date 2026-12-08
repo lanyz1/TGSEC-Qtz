@@ -1,13 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/xss-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/xss-testing/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/xss-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: xss-testing
 description: XSS跨站脚本深度测试与利用高级技能：反射/存储/DOM/mXSS/vXSS/Blind/Universal全类型、20+注入上下文矩阵、WAF深度绕过与Hackvertor编码矩阵、CSP高级绕过（script gadget/JSONP/strict-dynamic/Trusted Types对抗）、DOMPurify历史绕过谱系、现代框架（React/Vue/Angular/Svelte）危险Sink审计、DOM Clobbering与原型污染链式XSS、Service Worker持久化、XSS→CSRF→账户接管完整链、AI大模型辅助生成polyglot与盲打自动化、BeEF浏览器后渗透
 version: 3.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/xss-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/xss-testing/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/xss-testing/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/xss-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xss-testing/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/xss-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xss-testing/…')`，不要相对 `references/legacy/` 解析。

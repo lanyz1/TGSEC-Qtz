@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/global-http-probes/SKILL.md on 2026-10-21 -->
-
 ---
 name: global-http-probes
+aliases: ["国外节点访问不了", "源站能不能直连", "被地域封了怎么看", "换地区测回源"]
 description: "Use when testing geo-blocking or origin reachability."
 version: 1.0.0
 tags: [recon, reachability, geo-blocking, globalping, cdn]
 ---
+
+<!-- archived from /root/.hermes/skills/security/global-http-probes/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/global-http-probes`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/global-http-probes/…')`，不要相对 `references/legacy/` 解析。
 

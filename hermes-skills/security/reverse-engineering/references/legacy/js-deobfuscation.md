@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/js-deobfuscation/SKILL.md on 2026-10-21 -->
-
 ---
 name: js-deobfuscation
+aliases: ["js混淆得看不懂", "obfuscator混淆怎么还原", "这段js怎么反混淆", "变量名全是乱码怎么读"]
 description: "Use when target JS is heavily obfuscated (obfuscator.io)."
 ---
+
+<!-- archived from /root/.hermes/skills/security/js-deobfuscation/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/js-deobfuscation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/js-deobfuscation/…')`，不要相对 `references/legacy/` 解析。
 

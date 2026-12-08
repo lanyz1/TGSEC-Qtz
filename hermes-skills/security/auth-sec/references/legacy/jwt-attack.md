@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/jwt-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: jwt-attack
+aliases: ["抓到token想爆破密钥", "令牌签名能不能去掉", "Bearer头怎么伪造", "这串eyJ开头的是啥"]
 description: Decode, forge, brute JWTs when Bearer auth header is seen.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -15,6 +14,8 @@ related_skills:
   - js-secrets-extraction
   - firebase-supabase-attack
 ---
+
+<!-- archived from /root/.hermes/skills/security/jwt-attack/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/jwt-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/jwt-attack/…')`，不要相对 `references/legacy/` 解析。
 

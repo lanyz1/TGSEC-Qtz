@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/vuln-analysis-agent/SKILL.md on 2026-10-21 -->
-
 ---
 name: vuln-analysis-agent
+aliases: ["把漏洞串成攻击链", "分析下这些扫描结果", "漏洞证据再核一遍"]
 description: >-
   测绘引擎·Vibe Pentest 漏洞综合分析 Agent。固定负责 Phase 5.5 攻击链分析与 Phase 5.6 漏洞证据复查：读取已启用的渗透 Agent 的 f
   indings，输出 attack_chains.json
 ---
+
+<!-- archived from /root/.hermes/skills/security/vuln-analysis-agent/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/vuln-analysis-agent`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/vuln-analysis-agent/…')`，不要相对 `references/legacy/` 解析。
 

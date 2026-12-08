@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/ad-persistence/SKILL.md on 2026-10-21 -->
-
 ---
 name: ad-persistence
+aliases: ["域里怎么留后门", "改完密码还能回去吗", "计划任务留个持久", "重启后怎么再连回去", "金票银票做持久"]
 description: AD 域环境持久化技术。当已获取域管/本地管理员权限、需要建立持久访问以确保重启或密码更改后仍能回到目标环境时使用。覆盖主机级持久化（计划任务/注册表Run/COM劫持/WMI事件订阅/Windows服务/启动文件夹）、域级持久化（Golden Ticket/Silver Ticket/Skeleton…
 metadata:
   tags: "persistence,golden-ticket,silver-ticket,skeleton-key,dsrm,adminsdholder,scheduled-task,com-hijack,wmi-subscription,registry-run,sharpersist,dcshadow,goldengmsa,shadow-principals,pam-trust,delegation-to-krbtgt,kds-root-key"
   category: "lateral"
 ---
+
+<!-- archived from /root/.hermes/skills/security/ad-persistence/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ad-persistence`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ad-persistence/…')`，不要相对 `references/legacy/` 解析。
 

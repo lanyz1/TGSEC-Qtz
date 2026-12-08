@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/tauri-windows-build/SKILL.md on 2026-10-21 -->
-
 ---
 name: tauri-windows-build
+aliases: ["tauri程序怎么打安装包", "自己编译桌面客户端", "客户端改完怎么出包", "编译tauri老报错"]
 description: >-
   测绘引擎·Build/customize Tauri 2 apps on Windows (CC-Panes etc.).
 owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/tauri-windows-build/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/tauri-windows-build`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tauri-windows-build/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/file-upload-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: file-upload-methodology
 description: "任意文件上传的检测、绕过和利用。当目标有上传功能(头像、附件、导入)、multipart表单、文件管理接口时使用。包含扩展名/Content-Type/Magic Bytes三层绕过、.htaccess覆盖、.user.ini+auto_prepend_file、图片马二次渲染绕过、ZIP解压利用、上传路径猜解方法"
@@ -7,6 +5,8 @@ metadata:
   tags: "arbitrary_file_upload,file upload,webshell,bypass,path-traversal,rce,upload,multipart,Content-Type绕过,双扩展名,MIME,文件上传,avatar,头像,attachment,附件,import,导入,图片上传,image upload"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/file-upload-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/file-upload-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/file-upload-methodology/…')`，不要相对 `references/legacy/` 解析。
 

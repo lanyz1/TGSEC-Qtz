@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/re-zig/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-zig
+aliases: ["zig编译出来的东西怎么看", "comptime展开成啥了", "zig产物逆向从哪入手", "panic路径能看出什么"]
 type: atomic
 description: >
   Zig 编译产物逆向：产物识别、comptime 展开、panic/错误处理路径、C ABI 边界。
   触发词：Zig逆向、zig、comptime、zig 产物、panic。
 capabilities: [lang-runtime-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-zig/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-zig`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-zig/…')`，不要相对 `references/legacy/` 解析。
 

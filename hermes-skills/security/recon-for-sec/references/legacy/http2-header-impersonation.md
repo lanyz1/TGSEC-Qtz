@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/http2-header-impersonation/SKILL.md on 2026-10-21 -->
-
 ---
 name: http2-header-impersonation
+aliases: ["伪装浏览器指纹", "头顺序改成浏览器那样", "假SETTINGS帧能不能过", "改成正常浏览器发的包"]
 description: Spoof HTTP/2 SETTINGS frames and pseudo-header order per browser profile.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -14,6 +13,8 @@ related_skills:
   - tls-fingerprint-impersonation
   - stealth-browser-launch
 ---
+
+<!-- archived from /root/.hermes/skills/security/http2-header-impersonation/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/http2-header-impersonation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/http2-header-impersonation/…')`，不要相对 `references/legacy/` 解析。
 

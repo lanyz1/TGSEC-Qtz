@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/memory-forensics-evasion/SKILL.md on 2026-10-21 -->
-
 ---
 name: memory-forensics-evasion
+aliases: ["内存dump怎么分析", "怎么躲内存取证", "volatility查进程", "恶意进程怎么藏内存里"]
 description: "内存取证与反内存取证方法论。从蓝队视角理解内存取证如何发现恶意行为（Volatility3 分析流程），从红队视角掌握如何规避内存检测（进程隐藏、内存加密、痕迹清除）。当需要分析内存 dump 或设计反取证策略时使用"
 metadata:
   tags: "memory,forensics,volatility,anti-forensics,process-hollow,injection,内存取证,反取证,进程隐藏"
   category: "dfir"
   mitre_attack: "T1055,T1070.004,T1014,T1620,T1055.012"
 ---
+
+<!-- archived from /root/.hermes/skills/security/memory-forensics-evasion/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/memory-forensics-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/memory-forensics-evasion/…')`，不要相对 `references/legacy/` 解析。
 

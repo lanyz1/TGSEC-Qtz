@@ -1,6 +1,5 @@
 ---
 name: attack-surface-mapping
-aliases: ["就看到一个登录页", "登录框后面还有啥", "先把攻击面画清楚", "只给个登录口怎么下手"]
 description: >-
   Draw a testable attack surface from one authorized target URL or one
   application. Use when the user says 攻击面, 供给面, 画攻击面, map the surface,

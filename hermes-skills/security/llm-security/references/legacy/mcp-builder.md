@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/mcp-builder/SKILL.md on 2026-10-21 -->
-
 ---
 name: mcp-builder
+aliases: ["给模型接个工具服务", "写个工具服务让大模型调", "模型调外部接口怎么封装", "MCP服务端怎么起"]
 description: >-
  测绘引擎·Guide for creating high-quality MCP (Model Context Protocol) servers that enable
  LLMs to interact with external services through well-designed tools. Use when building
@@ -10,6 +9,8 @@ description: >-
 owned: true
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/mcp-builder/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/mcp-builder`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/mcp-builder/…')`，不要相对 `references/legacy/` 解析。
 

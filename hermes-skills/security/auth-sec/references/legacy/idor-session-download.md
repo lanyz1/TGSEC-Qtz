@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/idor-session-download/SKILL.md on 2026-10-21 -->
-
 ---
 name: idor-session-download
+aliases: ["跨租户能拿到session", "云控后台跨租读session", "换个租户号就看到别人会话", "改个参数直接下别人会话文件", "测绘平台上跨租户越权下载"]
 description: >-
   测绘引擎·云控跨租IDOR→session直链。py-api任务跨租→account_path→GET.session。
 ---
+
+<!-- archived from /root/.hermes/skills/security/idor-session-download/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/idor-session-download`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/idor-session-download/…')`，不要相对 `references/legacy/` 解析。
 

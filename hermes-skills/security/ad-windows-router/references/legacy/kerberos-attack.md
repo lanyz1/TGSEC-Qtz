@@ -1,15 +1,16 @@
-<!-- archived from /root/.hermes/skills/security/kerberos-attack/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/kerberos-attack/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/kerberos-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: kerberos-attack
+aliases: ["SPN打出来怎么破", "asrep拿票离线跑字典", "有票据能直接连机器吗", "银票据自己怎么签"]
 description: >-
  Kerberos 攻击全链：Kerberoasting（SPN 离线破解）、AS-REP Roasting、
  Pass-the-Ticket、Silver Ticket 伪造。用户提到 Kerberoast/AS-REP/Kerberos票据/SPN 时使用。
 version: 1.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/kerberos-attack/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/kerberos-attack/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/kerberos-attack/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/kerberos-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/kerberos-attack/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/kerberos-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/kerberos-attack/…')`，不要相对 `references/legacy/` 解析。

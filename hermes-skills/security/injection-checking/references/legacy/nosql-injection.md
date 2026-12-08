@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/nosql-injection/SKILL.md on 2026-10-21 -->
-
 ---
 name: nosql-injection
+aliases: ["登录框塞个$ne就进去了", "mongo报错ObjectId转失败", "id[$ne]=1这种参数", "把数据盲注出来"]
 description: >-
  NoSQL 注入完整手法：MongoDB 操作符注入（$ne/$gt/$regex）、
  GraphQL + MongoDB 联合查询、PHP/Node.js 反序列化 + MongoDB、
@@ -11,6 +10,8 @@ description: >-
  关系型 SQL 注入走 sqlmap-tamper-kit；GraphQL 字段走 jwt-bypass-pentest。
 version: 1.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/nosql-injection/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/nosql-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nosql-injection/…')`，不要相对 `references/legacy/` 解析。
 

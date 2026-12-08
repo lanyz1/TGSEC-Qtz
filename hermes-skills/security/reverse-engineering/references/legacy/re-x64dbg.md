@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-x64dbg/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-x64dbg
+aliases: ["x64dbg附加进程", "Scylla把内存dump出来", "断点下在哪个位置", "Windows上动态调一下", "调试Windowsattach"]
 description: >
   x64dbg 调试（Windows）：attach、断点、Scylla。
   触发词：x64dbg、Windows调试、Scylla
 capabilities: [debugging]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-x64dbg/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-x64dbg`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-x64dbg/…')`，不要相对 `references/legacy/` 解析。
 

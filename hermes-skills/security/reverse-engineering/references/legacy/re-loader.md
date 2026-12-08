@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-loader/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-loader
+aliases: ["样本一直在下载下一层", "内存加载的怎么dump", "投放器怎么分析", "模块拼接起来的马怎么拆"]
 description: >
   加载器/投放器分析：多层下载、内存加载、模块拼接。
   触发词：加载器、loader、dropper、投放器、内存加载、模块拼接
 capabilities: [malware-behavior]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-loader/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-loader`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-loader/…')`，不要相对 `references/legacy/` 解析。
 

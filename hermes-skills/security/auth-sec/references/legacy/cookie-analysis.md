@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/cookie-analysis/SKILL.md on 2026-10-21 -->
-
 ---
 name: cookie-analysis
+aliases: ["cookie能不能直接改", "flask签名cookie怎么破", "session是哪种类型", "base64的cookie直接伪造"]
 description: Session cookie 分析与伪造方法论。当发现 Web 应用使用 cookie 进行认证、需要判断 cookie 类型并选择伪造方法时使用。覆盖 unsigned base64 cookie 直接伪造、Flask 签名 cookie（flask-unsign 爆破密钥）、加密/二进制 cookie…
 metadata:
   tags: "cookie,session,flask,base64,forgery,authentication,bypass,cookie-analysis,认证绕过,flask-unsign,session cookie,itsdangerous,cookie伪造,unsigned cookie"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/cookie-analysis/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/cookie-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cookie-analysis/…')`，不要相对 `references/legacy/` 解析。
 

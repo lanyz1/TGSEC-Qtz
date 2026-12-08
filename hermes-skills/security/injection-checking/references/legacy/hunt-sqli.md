@@ -1,8 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-sqli/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/hunt-sqli/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/hunt-sqli/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-sqli
 description: Hunting skill for sqli vulnerabilities. Built from 12 public bug bounty reports including modern NoSQL injection (Rocket.Chat CVE-2021-22911 MongoDB $regex, Mongoose ORM CVE-2024-53900 $where bypass), modern ORM raw-fragment SQLi (Django CVE-2024-42005, Sequelize GHSA-wrh9-cjv3-2hpw), second-order SOQL injection (HackerOne Salesforce), time-based blind SQLi in GraphQL resolvers, and SQLi on OIDC-proxy backends. Use when hunting SQLi / NoSQLi on any target.
@@ -12,6 +7,11 @@ license: MIT
 category: redteam
 tags: [sql, injection, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-sqli/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hunt-sqli/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/hunt-sqli/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-sqli/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-sqli/…')`，不要相对 `references/legacy/` 解析。

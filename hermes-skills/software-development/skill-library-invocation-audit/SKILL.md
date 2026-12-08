@@ -10,6 +10,17 @@ description: Use when 技能库可调用性体检/技能太多调不到/巨卡�
 
 回答“怎么调用”时，直接给命令 + 真实路径 + `read:`/`run:`；不要只讲索引架构或只报 token/条目数。
 
+## 四类「调不到」死锁：全量审计必查（2026-12-08，2,661 卡实测）
+
+当老板问「是否都能用到实战 / 是不是蒸馏完调不到」时，只报索引数、selftest、可达率不够。按下面四个死锁逐项验证，每一类都真实存在且会让核心卡完全打不开。终局数字（以此为准，覆盖 2026-10/11 旧账）：索引 **2,661**（skills 2,552 + cards 111）· enabled 785 · `GATE OK（full）` · core96 **TOP3 96/96 MISS 0** · 全库反向可达 2,657 卡 **TOP1 86.9% / TOP3 95.4% / MISS 0**。完整实录与命令：`references/channel-deadlocks.md`。
+
+1. **同名双份 = skill_view 直接 Ambiguous 拒载**。本次 41 组（含 `pentest-execution`/`web-sec`/`pentest-redteam`/`hack-skills`/`0day-exploit-library`），核心卡全部打不开。检测：glob `skills/**/SKILL.md` 按 `basename(dirname)` 计重名。处置分三型：纯子集副本（小份行集合 ⊆ 大份）直接归档；4 行 `superseded_by` 指针卡归档指针；真双版本（各有独有行）**看谁 `references/` 更全**再保留（本次 `security-kb-ingest`、`lfi-rfi-exploit` 都是小份但 references 更全的那边胜出）。归档到 `/root/.hermes/skills_dups_archive/<TS>/` + MIGRATIONS.md，可原样恢复。修复后磁盘同名必须 = 0 才能说「调得到」。
+2. **repo_find / body_path 路径漂移 = 查得到读不到**。本次 `repo_find "支付 回调"` TOP1 三条 read 路径全部 MISSING：DB 存相对路径，运行时用 `dirname(dirname(__file__))` 拼成 `/root/.hermes`。修法：ROOT 默认取 `TGSEC_REPO`，否则 `/root/TGSEC-Qtzuu`（存在时），`repo_build.py` 同改并重建（6,477 entries）。**纪律：检索器返回的每条 `read:`/`body_path` 都要 stat 前 3 条**，DB 自检绿不代表可达。
+3. **superseded_by 悬空 = 卡被「合并」合并没了**。295 张指针卡设计性跳过，但目标必须逐条验实体。本次 4 个目标缺失（`smart-contract-audit`/`-onchain-audit`/`-vulnerabilities`/`meme-coin-audit`），内容只活在 `/root/TGSEC-Qtzuu/domains/crypto-attacks/` 与 `/root/TGSEC-Qtzuu/.agents/skills/security/`；恢复法：备份指针目录 → 真卡写回 `~/.hermes/skills/security/<name>/`（references 一并带）→ 重建，gate 报「新增 4 张」。
+4. **插件通道两个隐形杀手（修好也必报「待重启」）**：① `arsenal_load` 的 handler 签名不兼容 Hermes registry —— registry 是 `entry.handler(args, **kwargs)` 位置传整个参数字典，写成 `def handle(name,...)` 就 `AttributeError: 'dict' object has no attribute 'strip'`，必须 `def handle(args=None, name='', ...)` 双兼容；② `arsenal-enforce` 用失败词（disabled/not found/不存在/missing）检测加载失败，而卡正文本身常含这些词 → 成功结果被降级成 `MAX_BODY` 截断正文（24K 截 48K），必须加 `if '"success": true' in low[:300]: return None` 短路并把 MAX_BODY 提到 60,000。**插件改动不重启不生效，且进程内重启被拦（systemd-run 变体也可能被拦）——报告时必须写「待网关重启生效」，不能算已可用。**
+
+判读补充：`skill_view` 报失败不一定是真失败（本会话 hook 误判时所有卡都报「禁用/缺失」）；要判某卡是否真不可载，直接 `python3 -c "from tools.skills_tool import skill_view; print(skill_view('x')['success'])"`。多根索引下 `cards/**` 卡在 `~/.hermes/skills` 找不到属正常，判 orphan 用 DB `body_path` 存在性。固定修复顺序：去同名 → 补悬空 superseded → 重建索引 → gate → 反向可达 → stat read 路径 → 插件通道实测。
+
 ## 清理与死引用纪律（2026-10-21）
 
 - **先分清“文件”和“引用”**：`tools/ops/<name>.py` 缺失是卡面引用，不是可删文件。删卡里的引用会让 `coverage_gate` 假绿、破坏原卡知识；不要用删除刷指标。

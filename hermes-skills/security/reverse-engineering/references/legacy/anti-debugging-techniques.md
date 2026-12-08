@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/anti-debugging-techniques/SKILL.md on 2026-10-21 -->
-
 ---
 name: anti-debugging-techniques
+aliases: ["程序检测到调试器", "反调试怎么绕过", "ptrace被占了连不上", "ida附加不上进程"]
 description: >-
   测绘引擎·Anti-debugging detection and bypass playbook. Use when reversing protected binaries
    that detect debuggers via ptrace, PEB flags, timing checks, or signal/exception handler
   s on Linux and Windows.
 ---
+
+<!-- archived from /root/.hermes/skills/security/anti-debugging-techniques/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/anti-debugging-techniques`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/anti-debugging-techniques/…')`，不要相对 `references/legacy/` 解析。
 

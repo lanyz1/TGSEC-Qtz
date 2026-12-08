@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/ai-ml-security/SKILL.md on 2026-10-21 -->
-
 ---
 name: ai-ml-security
+aliases: ["模型文件能不能反序列化", "pickle加载就上线", "模型被偷走怎么查", "权重投毒怎么验"]
 description: >-
   测绘引擎·AI/ML security playbook. Use when assessing model supply chain attacks (pickle RCE,
    poisoned weights), adversarial examples, model poisoning, model stealing, data privacy 
   attacks (membership inference, model inversion), and autonomous agent security risks.
 ---
+
+<!-- archived from /root/.hermes/skills/security/ai-ml-security/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ai-ml-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-ml-security/…')`，不要相对 `references/legacy/` 解析。
 

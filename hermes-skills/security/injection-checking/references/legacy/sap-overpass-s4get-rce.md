@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/sap-overpass-s4get-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: sap-overpass-s4get-rce
+aliases: ["那个10.0分的洞怎么打", "消息服务器能未授权接管吗", "ERP不用账号直接打进去", "栈溢出preauth直接拿shell"]
 description: SAP ICM/Web Dispatcher/disp+work EPP栈溢出Pre-Auth RCE (CVE-2026-44756 CVSS 10.0) + NetWeaver Message Server未授权接管 (CVE-2026-58240 CVSS 9.8)；SAP Kernel Notes 3747649+3759472
 ---
+
+<!-- archived from /root/.hermes/skills/security/sap-overpass-s4get-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/sap-overpass-s4get-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sap-overpass-s4get-rce/…')`，不要相对 `references/legacy/` 解析。
 

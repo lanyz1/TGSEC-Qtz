@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-fw-rootfs/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-fw-rootfs
+aliases: ["rootfs里翻密码", "squashfs怎么解", "固件里的配置在哪", "启动脚本里有啥"]
 description: >
   固件文件系统分析：rootfs、配置、密钥、启动脚本。
   触发词：rootfs、文件系统分析、squashfs、cramfs、配置文件
 capabilities: [firmware-extraction]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-fw-rootfs/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-fw-rootfs`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-fw-rootfs/…')`，不要相对 `references/legacy/` 解析。
 

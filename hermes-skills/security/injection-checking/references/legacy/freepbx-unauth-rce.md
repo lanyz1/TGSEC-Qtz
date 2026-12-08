@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/freepbx-unauth-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: freepbx-unauth-rce
+aliases: ["话务台没登录能打进去", "电话交换系统未授权口", "8001那个管理口怎么绕", "missedcall注入改超管"]
 description: >-
  授权目标上 FreePBX 未授权面：CVE-2026-73665 UCP Socket.IO namespace
  绕过衔 AMI RCE；CVE-2026-73663 missedcall SIP From SQLi 改超管。
@@ -9,6 +8,8 @@ description: >-
  CVE-2026-73665、CVE-2026-73663 时使用。
  广谱 1day 走 1day-nuclei-kit；CVE 入库走 cve-daily-intel。
 ---
+
+<!-- archived from /root/.hermes/skills/security/freepbx-unauth-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/freepbx-unauth-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/freepbx-unauth-rce/…')`，不要相对 `references/legacy/` 解析。
 

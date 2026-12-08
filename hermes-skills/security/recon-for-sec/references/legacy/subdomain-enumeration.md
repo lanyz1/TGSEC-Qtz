@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/subdomain-enumeration/SKILL.md on 2026-10-21 -->
-
 ---
 name: subdomain-enumeration
+aliases: ["证书透明查子域", "crt.sh拉一遍子域", "开局先把子域列出来", "被动源拉子域名"]
 description: Map subdomains via crt.sh and subfinder at recon kickoff.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -16,6 +15,8 @@ related_skills:
   - deep-invade
   - recon-playbook
 ---
+
+<!-- archived from /root/.hermes/skills/security/subdomain-enumeration/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/subdomain-enumeration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/subdomain-enumeration/…')`，不要相对 `references/legacy/` 解析。
 

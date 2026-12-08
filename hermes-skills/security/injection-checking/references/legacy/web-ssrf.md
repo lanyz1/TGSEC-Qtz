@@ -1,9 +1,9 @@
-<!-- archived from /root/.hermes/skills/security/web-ssrf/SKILL.md on 2026-10-21 -->
-
 ---
 name: web-ssrf
 description: "SSRF attack techniques — internal port scanning, cloud metadata access, gopher/redis exploitation, blind SSRF, DNS rebinding. Trigger: ssrf, server-side request…"
 ---
+
+<!-- archived from /root/.hermes/skills/security/web-ssrf/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/web-ssrf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web-ssrf/…')`，不要相对 `references/legacy/` 解析。
 

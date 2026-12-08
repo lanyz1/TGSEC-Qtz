@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/http2-specific-attacks/SKILL.md on 2026-10-21 -->
-
 ---
 name: http2-specific-attacks
+aliases: ["HTTP/2有什么特别打法", "h2c升级能走私吗", "伪头注入试试", "HPACK压缩能不能搞事"]
 description: >-
   测绘引擎·HTTP/2 protocol-specific attack playbook. Use when the target supports HTTP/2 and y
   ou need to exploit binary framing, HPACK compression, h2c upgrade smuggling, pseudo-head
   er injection, stream multiplexing abuse, or H2→H1 downgrade translation flaws.
 ---
+
+<!-- archived from /root/.hermes/skills/security/http2-specific-attacks/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/http2-specific-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/http2-specific-attacks/…')`，不要相对 `references/legacy/` 解析。
 

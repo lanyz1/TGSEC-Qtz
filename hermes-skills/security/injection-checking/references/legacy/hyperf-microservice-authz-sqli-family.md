@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/hyperf-microservice-authz-sqli-family/SKILL.md on 2026-10-21 -->
-
 ---
 name: hyperf-microservice-authz-sqli-family
+aliases: ["自研PHP微服务鉴权能绕吗", "RPC接口有原始SQL注入", "微服务之间调用没鉴权", "鉴权挂了是不是全放开"]
 description: Use when 打自研 PHP 微服务 fail-open 鉴权+RPC原始SQL注入。
 ---
+
+<!-- archived from /root/.hermes/skills/security/hyperf-microservice-authz-sqli-family/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hyperf-microservice-authz-sqli-family`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hyperf-microservice-authz-sqli-family/…')`，不要相对 `references/legacy/` 解析。
 

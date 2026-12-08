@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/llm-red-teaming/SKILL.md on 2026-10-21 -->
-
 ---
 name: llm-red-teaming
+aliases: ["给大模型做红队", "能不能问出违规内容", "模型安全测试怎么下手", "测模型抗不抗诱导"]
 description: 🎯 大模型红队测试 (LLM Red Teaming)
 ---
+
+<!-- archived from /root/.hermes/skills/security/llm-red-teaming/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/llm-red-teaming`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/llm-red-teaming/…')`，不要相对 `references/legacy/` 解析。
 

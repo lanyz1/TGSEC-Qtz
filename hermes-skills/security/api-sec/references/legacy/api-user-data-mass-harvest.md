@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/api-user-data-mass-harvest/SKILL.md on 2026-10-21 -->
-
 ---
 name: api-user-data-mass-harvest
 description: "Use when mass-harvesting an app user base via its API."
 version: 1.0.0
 tags: [api, harvest, waf, captcha, pii, whitelabel, mobile]
 ---
+
+<!-- archived from /root/.hermes/skills/security/api-user-data-mass-harvest/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/api-user-data-mass-harvest`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/api-user-data-mass-harvest/…')`，不要相对 `references/legacy/` 解析。
 

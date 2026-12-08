@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/ssi-esi-injection/SKILL.md on 2026-10-21 -->
-
 ---
 name: ssi-esi-injection
+aliases: ["shtml页面能注入吗", "<!--#exec能不能打", "esiinclude有回显", "边缘包含注入怎么测"]
 description: >-
   SSI / ESI 注入。触发：Server-Side Include、.shtml、<!--#echo、<!--#exec、
   Edge Side Include、esi:include、Surrogate-Control、Akamai ESI。
   模板引擎走 ssti-exploit；Java EL 走 expression-language-injection。
 ---
+
+<!-- archived from /root/.hermes/skills/security/ssi-esi-injection/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ssi-esi-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ssi-esi-injection/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/graphql-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: graphql-methodology
 description: "GraphQL API 安全测试。当发现 /graphql 端点、POST JSON 查询、GraphQL Playground/Explorer 页面、响应中有 data/errors JSON 结构时使用。包含 Introspection 泄露、注入攻击、权限绕过、嵌套查询 DoS"
@@ -7,6 +5,8 @@ metadata:
   tags: "graphql,graphql injection,api,introspection,injection,authorization"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/graphql-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/graphql-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/graphql-methodology/…')`，不要相对 `references/legacy/` 解析。
 

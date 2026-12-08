@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/captcha-bypass-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: captcha-bypass-methodology
 description: "图片验证码/点击式验证码（click captcha）绕过与识别方法论。当目标登录、注册、密码重置、短信发送等接口存在图片验证码、点击验证码、滑块验证码需要绕过或识别时使用。覆盖验证码类型识别、OCR/打码平台识别、点击坐标验证码模拟、验证码逻辑绕过（复用/回显/空值）、频率限制绕过与授权边界"
@@ -7,6 +5,8 @@ metadata:
   tags: "验证码,图片验证码,点击验证码,click,captcha,绕过,识别,ocr,打码,滑块,登录,爆破,绕过验证码,unlock,assessment"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/captcha-bypass-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/captcha-bypass-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/captcha-bypass-methodology/…')`，不要相对 `references/legacy/` 解析。
 

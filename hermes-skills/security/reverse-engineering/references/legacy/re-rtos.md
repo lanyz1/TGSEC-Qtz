@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/re-rtos/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/re-rtos/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/re-rtos/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-rtos
+aliases: ["这固件跑的是FreeRTOS吗", "任务表在哪个位置", "RTOS的TCB结构怎么找"]
 description: RTOS 结构分析：FreeRTOS/ThreadX/Zephyr/RT-Thread/VxWorks/QNX/RTEMS/NuttX/eCos/µC-OS/SYS-BIOS/SAFERTOS/CMSIS-RTX5/T-Kernel/TOPPERS/OSE/INTEGRITY/ARINC 653/PikeOS/Deos 运行模型判定、任务表与 TCB…
 capabilities: [rtos-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-rtos/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/re-rtos/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/re-rtos/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-rtos`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-rtos/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/re-rtos`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-rtos/…')`，不要相对 `references/legacy/` 解析。

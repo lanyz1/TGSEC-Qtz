@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/lfi-rfi-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: lfi-rfi-methodology
 description: 本地文件包含(LFI)/远程文件包含(RFI)/任意文件读取的检测和利用。当目标有文件包含参数(page/file/include/lang)、PHP应用、日志文件可写时使用。包含file_exists()陷阱、PHP include()语法错误诊断、日志投毒正确payload、pearcmd.php利用、PHP filter chain…
@@ -7,6 +5,8 @@ metadata:
   tags: "lfi,rfi,file inclusion,file-inclusion,local file inclusion,path-traversal,rce,log-poisoning,目录穿越,文件包含,php://filter,data://,expect://,proc/self,etc/passwd,pearcmd,auto_prepend,文件读取,任意文件读取"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/lfi-rfi-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/lfi-rfi-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/lfi-rfi-methodology/…')`，不要相对 `references/legacy/` 解析。
 

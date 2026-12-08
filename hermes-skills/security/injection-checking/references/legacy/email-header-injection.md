@@ -1,16 +1,17 @@
-<!-- archived from /root/.hermes/skills/security/email-header-injection/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/email-header-injection/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/email-header-injection/SKILL.md on 2026-10-21 -->
-
 ---
 name: email-header-injection
+aliases: ["联系表单能注入邮件头吗", "密码重置邮件能劫持吗", "CRLF注入到邮件头", "SPFDKIM能不能绕过"]
 description: >-
   测绘引擎·Email header injection and spoofing playbook. Use when testing contact forms, email
    APIs, password reset flows, or any feature that constructs SMTP messages with user-cont
   rolled fields. Covers CRLF injection in headers, SPF/DKIM/DMARC bypass, and phishing amp
   lification.
 ---
+
+<!-- archived from /root/.hermes/skills/security/email-header-injection/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/email-header-injection/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/email-header-injection/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/email-header-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/email-header-injection/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/email-header-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/email-header-injection/…')`，不要相对 `references/legacy/` 解析。

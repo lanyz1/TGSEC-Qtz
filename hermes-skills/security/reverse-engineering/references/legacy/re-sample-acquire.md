@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/re-sample-acquire/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-sample-acquire
+aliases: ["只有现象没样本", "内存马怎么捞出来", "样本不落盘怎么抓", "从进程里掏一份出来"]
 description: >
   样本现场采集（从现象到可用样本）：目标没有独立进程、样本不落盘时，以「异常执行内存 + 到达该内存的执行上下文」为核心定位载体并运行时提取。
   覆盖四种观测模型：Windows（VAD/线程/ETW）、Linux（VMA/BPF LSM）、macOS（Mach VM/Endpoint Security）、seL4（capability provenance）。
@@ -9,6 +8,8 @@ description: >
   English triggers: sample acquisition, live acquisition, no sample, fileless, injected code, memory-resident, runtime capture.
 capabilities: [sample-acquisition]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-sample-acquire/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-sample-acquire`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-sample-acquire/…')`，不要相对 `references/legacy/` 解析。
 

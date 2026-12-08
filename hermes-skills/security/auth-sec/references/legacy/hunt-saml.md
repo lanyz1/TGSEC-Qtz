@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/hunt-saml/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/hunt-saml/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/hunt-saml/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-saml
+aliases: ["断言改了签名还能过吗", "单点登录能不能伪造身份", "签名剥掉还能登进去吗", "单点登录的断言报文", "服务端认错身份"]
 description: "Hunt SAML / SSO attacks. Patterns: XML Signature Wrapping (XSW) — modify Assertion while keeping Signature valid by relocating signed element, comment injection in NameID (<EMAIL-REDACTED><!--evil-->@attacker.com → some parsers see <EMAIL-REDACTED>), signature stripping (remove Signature element entirely, server should reject but doesn't), key confusion (signed by attacker's IdP, accepted by SP), audience-restriction not validated, replay attack (same Assertion accepted twice within validity window). Tools: SAML Raider Burp extension, samlmagic, manual XML manipulation. Detection: any /saml endpoint, /Shibboleth.sso, /sso/saml/, Microsoft ADFS endpoints. Validate: account takeover via altered NameID, admin role injection via altered AttributeStatement. Use when hunting SSO flows, when SAML AssertionConsumerService is reachable, when chaining IdP-trust to SP-impersonation."
 version: 1.1.0
 revision_date: 2026-07-25
@@ -12,6 +8,11 @@ license: MIT
 category: redteam
 tags: [saml, hunt, redteam, sso]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-saml/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hunt-saml/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/hunt-saml/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-saml`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-saml/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-saml`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-saml/…')`，不要相对 `references/legacy/` 解析。

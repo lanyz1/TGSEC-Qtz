@@ -1,13 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/file-upload-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/file-upload-testing/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/file-upload-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: file-upload-testing
 description: 文件上传漏洞深度测试专业技能：14种WAF绕过策略、分语言免杀WebShell、解析漏洞全场景、从黑名单绕过到RCE完整攻击链
 version: 2.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/file-upload-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/file-upload-testing/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/file-upload-testing/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/file-upload-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/file-upload-testing/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/file-upload-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/file-upload-testing/…')`，不要相对 `references/legacy/` 解析。

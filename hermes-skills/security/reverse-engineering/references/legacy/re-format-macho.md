@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-format-macho/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-format-macho
+aliases: ["Mac程序怎么解析", "machheader里看什么", "dyld信息怎么找", "苹果的二进制格式长啥样"]
 description: >
   Mach-O 格式解析：mach_header、LC_*、segment、dyld 信息。
   触发词：Mach-O、解析mac程序、dyld
 capabilities: [macho-parser]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-format-macho/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-format-macho`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-format-macho/…')`，不要相对 `references/legacy/` 解析。
 

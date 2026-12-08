@@ -1,13 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/xpath-injection-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/xpath-injection-testing/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/xpath-injection-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: xpath-injection-testing
 description: XPath/XQuery注入深度攻防专业技能：认证绕过、盲注高效提取（二分/字符集二分/位运算/超时外带/OAST）、任意节点读取完整攻击链、XPath 1.0/2.0/3.1差异、XQuery注入面（BaseX/eXist/MarkLogic）、XML安全联动（XXE/XInclude/XSLT RCE）、现代语言库差异（Python lxml/Java XPathFactory/PHP DOMXPath/.NET XPathNavigator）、WAF绕过、SAML/SSO认证滥用（XSW签名包装）、信息泄露→敏感数据提取攻击链（CVE-2026-53582/CVE-2026-44962）、AI大模型辅助攻防
 version: 3.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/xpath-injection-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/xpath-injection-testing/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/xpath-injection-testing/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/xpath-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xpath-injection-testing/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/xpath-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xpath-injection-testing/…')`，不要相对 `references/legacy/` 解析。

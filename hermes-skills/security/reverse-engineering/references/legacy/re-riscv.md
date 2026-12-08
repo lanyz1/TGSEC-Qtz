@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-riscv/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-riscv
+aliases: ["RV32压缩指令看不懂", "ecall系统调用怎么认", "ESP32-C3的固件能拆吗"]
 description: >
   RISC-V 架构逆向：RV32/RV64、压缩指令（RVC）、gp 相对寻址、ABI 与 ecall 系统调用约定、工具链指纹。
   触发词：RISC-V、riscv、RV32、RV64、RVC、压缩指令、ecall、ESP32-C3、GD32V。
 capabilities: [arch-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-riscv/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-riscv`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-riscv/…')`，不要相对 `references/legacy/` 解析。
 

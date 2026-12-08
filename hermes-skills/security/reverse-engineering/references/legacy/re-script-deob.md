@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/re-script-deob/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-script-deob
+aliases: ["VBA宏怎么去混淆", "这段JS混淆了看不懂", "脚本里的解密函数在哪", "脚本宏去混淆PowerShell"]
 description: 脚本/宏去混淆：PowerShell、VBA、JavaScript。触发词：PowerShell混淆、VBA宏、JS去混淆、脚本解密、恶意脚本
 capabilities: [deobfuscation]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-script-deob/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-script-deob`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-script-deob/…')`，不要相对 `references/legacy/` 解析。
 

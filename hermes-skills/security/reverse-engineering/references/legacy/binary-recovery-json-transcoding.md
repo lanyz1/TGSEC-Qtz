@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/binary-recovery-json-transcoding/SKILL.md on 2026-10-21 -->
-
 ---
 name: binary-recovery-json-transcoding
+aliases: ["导出文件全是json转义", "二进制文件被转义弄乱怎么还原", "转义损坏时恢复数据要注意什么"]
 description: >-
   测绘引擎·二进制/SQLite 被 JSON 转义损坏时恢复数据。触发词：malformed/转义还原。
 ---
+
+<!-- archived from /root/.hermes/skills/security/binary-recovery-json-transcoding/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/binary-recovery-json-transcoding`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/binary-recovery-json-transcoding/…')`，不要相对 `references/legacy/` 解析。
 

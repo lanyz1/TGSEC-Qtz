@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/authorized-ddos-surface/SKILL.md on 2026-10-21 -->
-
 ---
 name: authorized-ddos-surface
+aliases: ["反射器指纹怎么摸", "小流量压测能不能打", "NTP放大器还有没有", "打DDoS只用限速那种", "验证下SYN洪水抗不抗"]
 description: >-
   授权可用性面。触发：ddos、SYN 洪水、反射放大、NTP/SSDP amplifier、压测。
   只做反射器指纹 + 限速小流量（n≤30、rps≤5）。禁止写 SYN/DNS 放大发送器。
 ---
+
+<!-- archived from /root/.hermes/skills/security/authorized-ddos-surface/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/authorized-ddos-surface`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/authorized-ddos-surface/…')`，不要相对 `references/legacy/` 解析。
 

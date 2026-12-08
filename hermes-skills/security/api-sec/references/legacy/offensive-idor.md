@@ -1,9 +1,9 @@
-<!-- archived from /root/.hermes/skills/security/offensive-idor/SKILL.md on 2026-10-21 -->
-
 ---
 name: offensive-idor
 description: "IDOR (Insecure Direct Object Reference) testing checklist: object ID enumeration, horizontal/vertical privilege escalation, GUID predictability, indirect references via hashes, chained IDOR, and API endpoint IDOR. Use for web app pentests and bug bounty IDOR discovery."
 ---
+
+<!-- archived from /root/.hermes/skills/security/offensive-idor/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-idor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-idor/…')`，不要相对 `references/legacy/` 解析。
 

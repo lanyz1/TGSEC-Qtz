@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-proto-rev/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-proto-rev
+aliases: ["自定义协议怎么还原", "用scapy把消息拼出来", "协议状态机怎么画", "报文结构怎么拆"]
 description: >
   协议状态机重建：Scapy 解析、消息结构。
   触发词：协议逆向、状态机、scapy、自定义协议
 capabilities: [protocol-recovery]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-proto-rev/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-proto-rev`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-proto-rev/…')`，不要相对 `references/legacy/` 解析。
 

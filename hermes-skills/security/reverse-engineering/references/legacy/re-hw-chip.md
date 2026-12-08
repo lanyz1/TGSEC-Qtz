@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/re-hw-chip/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-hw-chip
+aliases: ["芯片怎么开盖", "PCB走线怎么追", "想做故障注入", "侧信道能打吗"]
 type: atomic
 description: >
   物理层硬件逆向：去封装、裸片分析、探针与 FIB、PCB 电路分析、硬件木马检测。
   触发词：芯片逆向、去封装、decapping、PCB、硬件木马、电路分析、裸片、FIB、侧信道、SPA、DPA、故障注入、时钟毛刺、电压毛刺。
 capabilities: [chip-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-hw-chip/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-hw-chip`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-hw-chip/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/http2-cookie-bomb-dos/SKILL.md on 2026-10-21 -->
-
 ---
 name: http2-cookie-bomb-dos
+aliases: ["Cookie塞爆内存", "往请求头里狂塞cookie", "HTTP/2能不能打挂", "cookie炸弹怎么打"]
 description: "Use when HTTP/2 target. Cookie bomb memory DoS."
 ---
+
+<!-- archived from /root/.hermes/skills/security/http2-cookie-bomb-dos/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/http2-cookie-bomb-dos`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/http2-cookie-bomb-dos/…')`，不要相对 `references/legacy/` 解析。
 

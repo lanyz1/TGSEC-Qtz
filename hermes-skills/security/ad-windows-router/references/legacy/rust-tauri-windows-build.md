@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/rust-tauri-windows-build/SKILL.md on 2026-10-21 -->
-
 ---
 name: rust-tauri-windows-build
+aliases: ["桌面端程序怎么打包", "Windows上编桌面端老报错", "桌面壳子怎么编译出来", "打安装包一直失败"]
 description: >-
   测绘引擎·Deploy/build Rust/Tauri 2 desktop apps on Windows.
 owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/rust-tauri-windows-build/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/rust-tauri-windows-build`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/rust-tauri-windows-build/…')`，不要相对 `references/legacy/` 解析。
 

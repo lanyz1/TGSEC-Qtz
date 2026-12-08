@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/jwt-oauth-token-attacks/SKILL.md on 2026-10-21 -->
-
 ---
 name: jwt-oauth-token-attacks
+aliases: ["oauth绑定能换账号吗", "三方登录绑到我自己号", "claim里角色能改吗", "签名算法能不能换"]
 description: >-
   JWT and OAuth token attack playbook. Use when validating token trust, signing algorithms, key handling, claim abuse, bearer flows, and OAuth account-binding weaknesses.
 ---
+
+<!-- archived from /root/.hermes/skills/security/jwt-oauth-token-attacks/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/jwt-oauth-token-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/jwt-oauth-token-attacks/…')`，不要相对 `references/legacy/` 解析。
 

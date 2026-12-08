@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-anti-cheat/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-anti-cheat
+aliases: ["游戏反作弊怎么绕", "EAC驱动怎么分析", "内存校验过不去"]
 description: >
   反作弊对抗分析：EAC/BattlEye 驱动、内存校验、检测机制还原。
   触发词：反作弊、EAC、BattlEye、内存校验、anti-cheat
 capabilities: [kernel-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-anti-cheat/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-anti-cheat`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-anti-cheat/…')`，不要相对 `references/legacy/` 解析。
 

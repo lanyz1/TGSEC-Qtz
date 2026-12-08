@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/ssti-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: ssti-methodology
 description: "服务端模板注入(SSTI)的检测、引擎识别和利用。当目标是Flask/Jinja2/Django/Twig/Mako/Pug应用、存在用户输入回显、参数名含template/name/message/greeting时使用。Phase 0/1即覆盖快速检测和引擎识别，无须单独skill。如只需快速检测定位可直接使用Phase 0/1，无需阅读完整利用部分"
@@ -7,6 +5,8 @@ metadata:
   tags: "ssti,template injection,template-injection,server-side template injection,jinja2,django,twig,mako,rce,sandbox-escape"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/ssti-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ssti-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ssti-methodology/…')`，不要相对 `references/legacy/` 解析。
 

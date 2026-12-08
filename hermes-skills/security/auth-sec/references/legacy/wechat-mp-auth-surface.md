@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/wechat-mp-auth-surface/SKILL.md on 2026-10-21 -->
-
 ---
 name: wechat-mp-auth-surface
+aliases: ["公众号扫码登录怎么绕", "openid能不能伪造", "回调签名校验能不能过", "公众号token怎么拿"]
 description: "打微信公众号扫码登录/事件回调时用: openid/签名/token。"
 version: 1.0.0
 license: MIT
@@ -11,6 +10,8 @@ metadata:
     tags: [pentest, wechat, oauth, openid, callback, account-takeover]
     related_skills: [oauth-attack, api-param-name-discovery, wxmini-static-audit, account-takeover-chain]
 ---
+
+<!-- archived from /root/.hermes/skills/security/wechat-mp-auth-surface/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/wechat-mp-auth-surface`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/wechat-mp-auth-surface/…')`，不要相对 `references/legacy/` 解析。
 

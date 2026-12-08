@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/re-deobfuscate/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-deobfuscate
+aliases: ["这堆花指令看不懂", "字符串全加密了怎么解", "控制流平坦化怎么还原", "反编译出来一堆乱跳转", "混淆过的样本怎么读"]
 description: 反混淆：花指令、控制流平坦化、字符串加密。触发词：反混淆、花指令、控制流平坦化、字符串解密、obfuscation
 capabilities: [deobfuscation]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-deobfuscate/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-deobfuscate`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-deobfuscate/…')`，不要相对 `references/legacy/` 解析。
 

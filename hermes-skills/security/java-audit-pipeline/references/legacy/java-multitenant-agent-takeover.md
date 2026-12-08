@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/java-multitenant-agent-takeover/SKILL.md on 2026-10-21 -->
-
 ---
 name: java-multitenant-agent-takeover
+aliases: ["登录接口换成别人的id", "谷歌验证码密钥泄露了", "多租户平台怎么冒充管理员", "OSS的AK能不能拿到"]
 description: >-
   Java Spring Boot 多租户代理平台（资金盘/代付/博彩）：getGoogleAuthAdmin 泄露 TOTP Secret
   绕过 2FA → BFLA login/{userId} 冒充全用户 → OSS policy AK 泄露。
@@ -11,6 +10,8 @@ description: >-
 version: 1.0.0
 author: 测绘引擎
 ---
+
+<!-- archived from /root/.hermes/skills/security/java-multitenant-agent-takeover/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/java-multitenant-agent-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/java-multitenant-agent-takeover/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/fernet-session-decrypt/SKILL.md on 2026-10-21 -->
-
 ---
 name: fernet-session-decrypt
+aliases: ["gAAAAA密文怎么解", "session串解不开", "拿密钥解session", "telethon登录串解不出来", "缺密钥登不上tg"]
 description: >-
  授权物资上 Fernet 加密的 Telethon/Pyrogram session_string（gAAAAA...）碰撞解密：
  从 .env / Vite@fs / 主机读盘收集 ENCRYPTION_KEY，解出可外连明文 session。
  用户提到 Fernet、ENCRYPTION_KEY、gAAAAA、session_string 密文、Sticker 解 session、
  缺密钥无法登录时使用。上游 tg-cloud-panel；挖钥可并行 vite-fs-read。
 ---
+
+<!-- archived from /root/.hermes/skills/security/fernet-session-decrypt/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/fernet-session-decrypt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/fernet-session-decrypt/…')`，不要相对 `references/legacy/` 解析。
 

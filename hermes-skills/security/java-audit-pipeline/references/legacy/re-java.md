@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/re-java/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-java
+aliases: ["jar包怎么反编译", "class文件看不懂", "反编译出来一堆乱码", "加固的jar怎么脱"]
 description: Java 字节码逆向：CFR/JD-GUI、jar 解包、Java 加固。触发词：Java、jar、字节码、JD-GUI、CFR、class文件
 capabilities: [bytecode-parser]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-java/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-java`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-java/…')`，不要相对 `references/legacy/` 解析。
 

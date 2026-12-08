@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/aig-agent-redteam/SKILL.md on 2026-10-21 -->
-
 ---
 name: aig-agent-redteam
+aliases: ["给Agent做红队评估", "AI产品安全演习怎么搞", "提示词注入测一轮", "插件和Skill审一遍"]
 description: |
   当用户要求 AI/Agent 安全评估、蓝军演习、AI 安全审查、提示词注入测试、MCP/Skill/插件/代码包审计、Agent 工具链滥用测试，或需要生成类似渗透测试报告的 Markdown/HTML 时，必须使用本 skill。本 skill 让 Agent 以授权蓝军视角成为 AI 安全专家，面向 AI 产品、Agent、MCP Server、Skill、代码仓库和 AI 基础设施进行安全演习。优先使用第一性原理推理和真实证据，而不是机械跑 payload 库；脚本只用于 HTTP 指纹识别、证据聚合、报告渲染等确定性辅助任务。
 version: 5.0.0
 metadata: {"author": "Tencent Zhuque Lab", "repo": "https://github.com/tencent/AI-Infra-Guard", "license": "Apache-2.0"}
 ---
+
+<!-- archived from /root/.hermes/skills/security/aig-agent-redteam/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/aig-agent-redteam`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/aig-agent-redteam/…')`，不要相对 `references/legacy/` 解析。
 

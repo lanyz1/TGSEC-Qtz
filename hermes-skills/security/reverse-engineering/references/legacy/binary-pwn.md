@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/binary-pwn/SKILL.md on 2026-10-21 -->
-
 ---
 name: binary-pwn
+aliases: ["有个二进制程序先看保护", "栈溢出点怎么找", "ROP链怎么拼", "远程打不通是不是偏移错了"]
 description: >-
  授权目标/靶场上的通用二进制 Pwn 初筛与作业路由：保护位、敏感字符串、ROP gadget 摘要。
  用户提到 pwn、ELF、ROP、checksec、栈溢出、二进制漏洞、objdump 逆向时使用。
@@ -12,6 +11,8 @@ description: >-
  PHP 自定义扩展堆，切 PHP自定义扩展Zend堆OffByOne手法（先 strings/凭据，禁止先堆喷）。
  旧名 `heap-exploitation` / `echoes-of-heap-exploit` 已并入本卡（Zend 堆仍先读上述手法）。
 ---
+
+<!-- archived from /root/.hermes/skills/security/binary-pwn/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/binary-pwn`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/binary-pwn/…')`，不要相对 `references/legacy/` 解析。
 

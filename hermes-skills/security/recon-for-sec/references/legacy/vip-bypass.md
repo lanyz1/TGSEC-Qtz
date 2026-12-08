@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/vip-bypass/SKILL.md on 2026-10-21 -->
-
 ---
 name: vip-bypass
+aliases: ["会员能白嫖吗", "付费墙怎么绕过去", "订阅破解思路", "VIP怎么免费开"]
 description: >-
   VIP/payment/subscription bypass workflow. Trigger: vip bypass, bypass vip, bypass payment, premium bypass, 绕过VIP, 绕过付费, 绕过会员, 会员破解, subscription bypass.
 ---
+
+<!-- archived from /root/.hermes/skills/security/vip-bypass/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/vip-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/vip-bypass/…')`，不要相对 `references/legacy/` 解析。
 

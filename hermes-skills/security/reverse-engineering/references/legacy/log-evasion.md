@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/log-evasion/SKILL.md on 2026-10-21 -->
-
 ---
 name: log-evasion
+aliases: ["怎么操作才不留日志", "把日志清干净", "蓝队靠日志怎么抓我", "日志监控覆盖哪些地方"]
 description: "日志分析与日志逃逸方法论。理解蓝队如何通过日志追踪攻击行为（SIEM/Event Log/Syslog），以及红队如何规避日志记录或精准清除痕迹。当需要设计无痕操作或分析日志监控覆盖范围时使用"
 metadata:
   tags: "log,evasion,event-log,syslog,siem,etw,反日志,痕迹清除,audit,detection"
   category: "dfir"
   mitre_attack: "T1070.001,T1070.002,T1562.002,T1562.001,T1562.006"
 ---
+
+<!-- archived from /root/.hermes/skills/security/log-evasion/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/log-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/log-evasion/…')`，不要相对 `references/legacy/` 解析。
 

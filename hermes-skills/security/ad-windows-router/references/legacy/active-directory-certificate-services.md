@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/active-directory-certificate-services/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/active-directory-certificate-services/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/active-directory-certificate-services/SKILL.md on 2026-10-21 -->
-
 ---
 name: active-directory-certificate-services
+aliases: ["证书模板配错能提权", "ESC1具体怎么打", "域里那台证书服务器", "申请张证书就拿域管"]
 description: >-
   AD Certificate Services attack playbook. Use when targeting misconfigured AD CS for privilege escalation via ESC1-ESC13 template abuse, NTLM relay to enrollment, CA officer abuse, and certificate-based persistence.
 ---
+
+<!-- archived from /root/.hermes/skills/security/active-directory-certificate-services/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/active-directory-certificate-services/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/active-directory-certificate-services/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/active-directory-certificate-services`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/active-directory-certificate-services/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/active-directory-certificate-services`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/active-directory-certificate-services/…')`，不要相对 `references/legacy/` 解析。

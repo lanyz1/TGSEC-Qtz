@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/lanzou-pan-recon/SKILL.md on 2026-10-21 -->
-
 ---
 name: lanzou-pan-recon
+aliases: ["蓝奏云分享链接怎么解析", "蓝奏云直链怎么扒出来", "蓝奏那个acw参数怎么算", "蓝奏云目录能不能列"]
 description: "Use when 解析蓝奏云(lanzou)分享做分发挖掘. 列目录+直链协议+acw_sc__v2."
 ---
+
+<!-- archived from /root/.hermes/skills/security/lanzou-pan-recon/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/lanzou-pan-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/lanzou-pan-recon/…')`，不要相对 `references/legacy/` 解析。
 

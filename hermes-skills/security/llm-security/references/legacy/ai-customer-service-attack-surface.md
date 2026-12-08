@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/ai-customer-service-attack-surface/SKILL.md on 2026-10-21 -->
-
 ---
 name: ai-customer-service-attack-surface
+aliases: ["在线客服能打哪", "AI客服入口怎么下手", "客服机器人测什么", "公众号客服有几个面"]
 description: "AI客服/bot/Agent入口渗透:形态判定+七层攻击面+弹药库。"
 ---
+
+<!-- archived from /root/.hermes/skills/security/ai-customer-service-attack-surface/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ai-customer-service-attack-surface`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-customer-service-attack-surface/…')`，不要相对 `references/legacy/` 解析。
 

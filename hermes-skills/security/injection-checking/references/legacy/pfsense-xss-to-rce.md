@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/pfsense-xss-to-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: pfsense-xss-to-rce
+aliases: ["pfsense后台弹个xss", "xss打到命令执行", "防火墙后台存XSS", "从pfsense后台拿root"]
 description: "Use when pfSense found. Stored XSS to RCE chain."
 ---
+
+<!-- archived from /root/.hermes/skills/security/pfsense-xss-to-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/pfsense-xss-to-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/pfsense-xss-to-rce/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/recon-scope-triage/SKILL.md on 2026-10-21 -->
-
 ---
 name: recon-scope-triage
+aliases: ["扫出一堆同名公司", "这些资产到底是不是他的", "品牌名撞名怎么区分", "怎么确认资产归属"]
 description: Triage ASM/recon output for ownership before testing — separate the target's real assets from namespace-collision noise. Automated recon keyword-matches on the brand name, so for any target whose name is a common/dictionary word, the output is dominated by assets belonging to UNRELATED same-named companies (repos, cloud buckets, mobile apps, breach corpora, typosquats). Built from an authorized engagement where an ASM report's "Criticals" were overwhelmingly false positives and the combo/repos/mobile/bucket lists were polluted with unrelated same-named orgs. Use at the START of any engagement, immediately on receiving any ASM/recon/OSINT dataset, BEFORE testing anything.
 sources: authorized-engagement
 report_count: 1
 ---
+
+<!-- archived from /root/.hermes/skills/security/recon-scope-triage/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/recon-scope-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/recon-scope-triage/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/business-agent/SKILL.md on 2026-10-21 -->
-
 ---
 name: business-agent
+aliases: ["业务流程能绕过吗", "改价格下单能过吗", "并发抢库存试试", "状态机跳步能不能行"]
 description: >-
   测绘引擎·负责业务逻辑漏洞检测：业务流程绕过、状态机缺陷、竞态滥用、价格篡改、 优惠券滥用、库存与数量操纵，以及订单、支付、订阅等场景中的业务规则滥用
 ---
+
+<!-- archived from /root/.hermes/skills/security/business-agent/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/business-agent`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/business-agent/…')`，不要相对 `references/legacy/` 解析。
 

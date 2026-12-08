@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/source-informed-endpoint-audit/SKILL.md on 2026-10-21 -->
-
 ---
 name: source-informed-endpoint-audit
+aliases: ["有源码先从哪看接口", "拿着代码理路由和鉴权", "源码里翻哪些接口没鉴权", "有代码怎么快速找入口"]
 description: "Use when target source is available to map routes and auth."
 ---
+
+<!-- archived from /root/.hermes/skills/security/source-informed-endpoint-audit/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/source-informed-endpoint-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/source-informed-endpoint-audit/…')`，不要相对 `references/legacy/` 解析。
 

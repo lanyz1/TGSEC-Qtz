@@ -1,12 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/offensive-edr-evasion/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/offensive-edr-evasion/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/offensive-edr-evasion/SKILL.md on 2026-10-21 -->
-
 ---
 name: offensive-edr-evasion
 description: "EDR evasion offensive checklist: hook unhooking (user/kernel), direct syscalls, PPID spoofing, process injection variants, AMSI bypass, ETW patching, memory encryption, and behavior-based evasion. Use when planning EDR bypass during red team engagements or researching AV/EDR evasion techniques."
 ---
+
+<!-- archived from /root/.hermes/skills/security/offensive-edr-evasion/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/offensive-edr-evasion/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/offensive-edr-evasion/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-edr-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-edr-evasion/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-edr-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-edr-evasion/…')`，不要相对 `references/legacy/` 解析。

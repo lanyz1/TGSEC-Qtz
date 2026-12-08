@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/whgame-tp5-login-sqli/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/whgame-tp5-login-sqli/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/whgame-tp5-login-sqli/SKILL.md on 2026-10-21 -->
-
 ---
 name: whgame-tp5-login-sqli
+aliases: ["网狐棋牌登录注入", "登录机器码能注吗", "QP库怎么脱出来", "棋牌后台数据库拿密码", "十六进制绕WAF盲注"]
 description: >-
  网狐棋牌 + ThinkPHP5 登录布尔盲注：Cocos/CashVegas、?data=base64、
  protocal=167、Machine 注入、QPAccountsDB/QPPlatformDB/QPTreasureDB/
@@ -13,6 +9,11 @@ description: >-
  hex LIKE 绕 WAF 时使用。ThinkPHP RCE/Client-IP 仍走 ThinkPHP 卡；
  假支付走 payment-callback-forgery。
 ---
+
+<!-- archived from /root/.hermes/skills/security/whgame-tp5-login-sqli/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/whgame-tp5-login-sqli/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/whgame-tp5-login-sqli/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/whgame-tp5-login-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/whgame-tp5-login-sqli/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/whgame-tp5-login-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/whgame-tp5-login-sqli/…')`，不要相对 `references/legacy/` 解析。

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/object-matrix-authz/SKILL.md on 2026-10-21 -->
-
 ---
 name: object-matrix-authz
+aliases: ["改userId看别人订单", "接口换成别人id能读", "给自己加钱失败就停了", "普通用户能不能看超管数据", "所有接口都换别人id试一遍"]
 description: >-
  对象矩阵闸（不是又一张专卡）：开案/开始/深挖/接管且已有任意身份时，
  先填自己vs他人的读/写/加款/配置，专卡阴性必须回表。
@@ -11,6 +10,8 @@ description: >-
  自证链、OAuth2 password grant、验证码绕过默认账、super_admin、
  文件配置接口、COS/OSS 账号钥、TG 养号 session 库时使用。
 ---
+
+<!-- archived from /root/.hermes/skills/security/object-matrix-authz/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/object-matrix-authz`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/object-matrix-authz/…')`，不要相对 `references/legacy/` 解析。
 

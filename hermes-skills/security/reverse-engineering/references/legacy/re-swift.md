@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/re-swift/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-swift
+aliases: ["Swift的符号怎么还原", "swiftdemangle怎么搞", "闭包捕获看不懂", "跟ObjC互操作那块怎么认"]
 type: atomic
 description: >
   Swift 二进制逆向：mangling 解码、协议 witness table、闭包捕获、ObjC 互操作。
   触发词：Swift逆向、swiftc、witness table、swift demangle、闭包捕获、Swift 产物。
 capabilities: [lang-runtime-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-swift/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-swift`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-swift/…')`，不要相对 `references/legacy/` 解析。
 

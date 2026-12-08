@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/re-go/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-go
+aliases: ["Go程序符号没删", "goroutine怎么找", "go编译的怎么下手", "字符串表翻不到东西"]
 description: Go 二进制逆向：符号保留、字符串表、goroutine。触发词：Go、golang、Go二进制、goroutine、go build
 capabilities: [lang-runtime-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-go/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-go`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-go/…')`，不要相对 `references/legacy/` 解析。
 

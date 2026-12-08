@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/ai-av-evasion-optimized/SKILL.md on 2026-10-21 -->
-
 ---
 name: ai-av-evasion-optimized
+aliases: ["AI生成免杀loader", "Shellcode怎么过杀软", "免杀怎么绕EDR", "间接系统调用免杀"]
 description: 使用AI生成免杀Loader和处理Shellcode，结合Indirect Syscall、ETW补丁、Module Stomping、字符串加密、IPv4混淆等免杀技术绕过主流杀软和EDR检测
 version: 5.2
 date: 2026-08-10
 status: Indirect Syscall + 单文件部署版
 ---
+
+<!-- archived from /root/.hermes/skills/security/ai-av-evasion-optimized/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ai-av-evasion-optimized`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-av-evasion-optimized/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/hermes-windows-cn-install/SKILL.md on 2026-10-21 -->
-
 ---
 name: hermes-windows-cn-install
+aliases: ["墙内Windows上装它", "国内装不上怎么办", "装到一半卡住了", "Windows装完起不来"]
 description: >-
   测绘引擎·Use when installing Hermes on Windows behind GFW.
 owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/hermes-windows-cn-install/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hermes-windows-cn-install`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hermes-windows-cn-install/…')`，不要相对 `references/legacy/` 解析。
 

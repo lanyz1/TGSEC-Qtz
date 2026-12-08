@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/auth-server-emulation/SKILL.md on 2026-10-21 -->
-
 ---
 name: auth-server-emulation
 description: Fake an auth server by swapping the client RSA key.
@@ -8,6 +6,8 @@ license: MIT
 platforms: [windows, linux, macos]
 
 ---
+
+<!-- archived from /root/.hermes/skills/security/auth-server-emulation/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/auth-server-emulation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/auth-server-emulation/…')`，不要相对 `references/legacy/` 解析。
 

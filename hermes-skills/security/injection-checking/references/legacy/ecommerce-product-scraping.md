@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/ecommerce-product-scraping/SKILL.md on 2026-10-21 -->
-
 ---
 name: ecommerce-product-scraping
+aliases: ["把商品采成上架素材", "按模板出商品信息txt", "采集商品图片落地保存", "整站商品批量抓下来"]
 description: >-
   测绘引擎·采集电商商品成上架素材，JSON-LD/sitemap/图片落地/按模板出商品信息txt。
 owned: true
 tier: ops
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/ecommerce-product-scraping/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ecommerce-product-scraping`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ecommerce-product-scraping/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/re-rust/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-rust
+aliases: ["Rust编译的怎么找main", "满屏的符号看不懂", "cargo产物怎么逆向", "所有权那套在汇编里啥样"]
 description: Rust 二进制逆向：符号、monomorphization、所有权模式。触发词：Rust、rust、Rust二进制、cargo
 capabilities: [lang-runtime-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-rust/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-rust`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-rust/…')`，不要相对 `references/legacy/` 解析。
 

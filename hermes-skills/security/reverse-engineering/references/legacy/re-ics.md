@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-ics/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-ics
+aliases: ["Modbus协议怎么抓", "PLC在跑什么", "工控流量看不懂", "OPCUA怎么逆"]
 description: >
   工控协议逆向：Modbus/DNP3/OPC UA。
   触发词：工控、ICS、Modbus、DNP3、OPC UA、SCADA、PLC
 capabilities: [protocol-recovery]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-ics/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-ics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-ics/…')`，不要相对 `references/legacy/` 解析。
 

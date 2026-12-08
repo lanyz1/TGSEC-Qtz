@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/xunruicms-recon/SKILL.md on 2026-10-21 -->
-
 ---
 name: xunruicms-recon
+aliases: ["迅睿那套商城怎么摸", "长安COD那站什么框架", "迅睿CMS下单接口怎么走", "迅睿模板接口能读吗"]
 description: "迅睿CMS系PHP商城逆向: 路由/下单/模板API。触发:迅睿CMS/长安COD, csrf_cookie_name。"
 version: 1.0.0
 license: MIT
 platforms: [windows, linux, macos]
 
 ---
+
+<!-- archived from /root/.hermes/skills/security/xunruicms-recon/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/xunruicms-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xunruicms-recon/…')`，不要相对 `references/legacy/` 解析。
 

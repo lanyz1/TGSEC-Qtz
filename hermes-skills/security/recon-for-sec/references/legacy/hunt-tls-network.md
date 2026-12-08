@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/hunt-tls-network/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/hunt-tls-network/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/hunt-tls-network/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-tls-network
+aliases: ["证书过期了能不能利用", "域名能做区域传送吗", "CNAME指到别家能接管吗", "SPF没配能不能伪造邮件", "HSTS没开能降级吗"]
 description: "Hunt TLS/SSL and DNS misconfigurations — missing HSTS (downgrade attack), weak cipher suites, expired/invalid certificates, mTLS bypass, missing SPF/DKIM/DMARC (email spoofing), DNS Zone Transfer (AXFR), dangling CNAME subdomain takeover, CAA records. Most of these are Info/Low on their own — this skill is opinionated about which findings actually pay (spoofable DMARC with delivered-to-inbox proof, AXFR returning internal hosts, dangling-CNAME takeover) versus which get rejected as best-practice noise (missing CAA, missing HSTS with no MitM position). Use during recon to find infrastructure weaknesses, and to TRIAGE them honestly before reporting."
 version: 1.1.0
 revision_date: 2026-07-25
@@ -12,6 +8,11 @@ license: MIT
 category: redteam
 tags: [tls, network, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-tls-network/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hunt-tls-network/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/hunt-tls-network/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-tls-network`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-tls-network/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-tls-network`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-tls-network/…')`，不要相对 `references/legacy/` 解析。

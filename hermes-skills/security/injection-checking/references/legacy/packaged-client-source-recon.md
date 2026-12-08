@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/packaged-client-source-recon/SKILL.md on 2026-10-21 -->
-
 ---
 name: packaged-client-source-recon
+aliases: ["客户端拆包找后端地址", "exe解包看接口", "桌面端反编译摸后台"]
 description: "Use when unpacking a desktop client for backend recon."
 version: 1.0.0
 category: security
 tags: [recon, client, pyinstaller, electron, api-map, localhost, dns-rebinding]
 ---
+
+<!-- archived from /root/.hermes/skills/security/packaged-client-source-recon/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/packaged-client-source-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/packaged-client-source-recon/…')`，不要相对 `references/legacy/` 解析。
 

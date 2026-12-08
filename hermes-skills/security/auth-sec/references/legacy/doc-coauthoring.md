@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/doc-coauthoring/SKILL.md on 2026-10-21 -->
-
 ---
 name: doc-coauthoring
+aliases: ["文档一起写怎么开头", "帮我梳理技术方案文档", "写决策文档没头绪", "多人协作写文档的流程"]
 description: >-
  测绘引擎·Guide users through a structured workflow for co-authoring documentation. Use when
  user wants to write documentation, proposals, technical specs, decision docs, or similar
@@ -12,6 +11,8 @@ description: >-
 owned: true
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/doc-coauthoring/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/doc-coauthoring`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/doc-coauthoring/…')`，不要相对 `references/legacy/` 解析。
 

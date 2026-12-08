@@ -1,6 +1,5 @@
 ---
 name: secknowledge-skill
-aliases: ["实战渗透测试知识库", "乌云案例在哪查", "AI大模型怎么测", "挖洞案例库在哪"]
 description: |
   Web+AI 安全测试知识库。融合 WooYun 88,636 案例 + 先知 L1-L4 方法论 + GAARM 173 风险
   + OWASP Top 10 (LLM/ASI/WSTG)。

@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/re-keygen/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-keygen
+aliases: ["注册机算法怎么还原", "序列号怎么算出来的", "想写个注册机", "授权码生成规律怎么找"]
 description: 注册机算法还原。触发词：注册机、keygen、算法还原、序列号生成
 capabilities: [license-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-keygen/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-keygen`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-keygen/…')`，不要相对 `references/legacy/` 解析。
 

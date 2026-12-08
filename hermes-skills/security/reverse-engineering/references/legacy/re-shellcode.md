@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-shellcode/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-shellcode
+aliases: ["这段shellcode怎么解", "解码循环怎么找", "载荷能不能模拟跑一下", "位置无关代码怎么定位"]
 description: >
   Shellcode 分析：提取、解码循环、模拟执行。
   触发词：shellcode、shell code、位置无关、解码循环、恶意载荷
 capabilities: [shellcode-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-shellcode/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-shellcode`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-shellcode/…')`，不要相对 `references/legacy/` 解析。
 

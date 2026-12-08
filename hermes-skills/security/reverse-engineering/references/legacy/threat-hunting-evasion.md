@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/threat-hunting-evasion/SKILL.md on 2026-10-21 -->
-
 ---
 name: threat-hunting-evasion
+aliases: ["怎么不被蓝队猎到", "操作会不会被检出", "躲威胁猎杀怎么设计", "行为画像能不能藏住"]
 description: "威胁猎杀原理与规避方法论。理解蓝队如何主动猎杀（Hypothesis-driven / IOC-driven / Analytics-driven），红队如何设计行为使自己不被猎杀到。当需要评估自身操作是否可被威胁猎杀发现时使用"
 metadata:
   tags: "threat-hunting,detection,evasion,sigma,yara,hypothesis,威胁猎杀,规避,检测规则"
   category: "threat-intel"
   mitre_attack: "T1562,T1070,T1036,T1027,T1055"
 ---
+
+<!-- archived from /root/.hermes/skills/security/threat-hunting-evasion/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/threat-hunting-evasion`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/threat-hunting-evasion/…')`，不要相对 `references/legacy/` 解析。
 

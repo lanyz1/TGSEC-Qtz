@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-netcap/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-netcap
+aliases: ["怎么抓包看流量", "tcpdump抓不到包", "pcap文件怎么分析", "wireshark跟着流看"]
 description: >
   网络流量捕获：tcpdump/Wireshark/抓包。
   触发词：抓包、tcpdump、wireshark、流量分析、pcap
 capabilities: [network-capture]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-netcap/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-netcap`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-netcap/…')`，不要相对 `references/legacy/` 解析。
 

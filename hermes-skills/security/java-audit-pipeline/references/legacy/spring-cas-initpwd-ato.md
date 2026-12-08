@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/spring-cas-initpwd-ato/SKILL.md on 2026-10-21 -->
-
 ---
 name: spring-cas-initpwd-ato
+aliases: ["单点登录怎么打进去", "改密码接口越权", "路径加js绕过403", "验证码自动识别登超管", "教育平台那套单点登录"]
 description: >-
   Spring Boot + CAS 教育/SaaS 平台渗透链：`;.js` Actuator/Swagger 403 绕过 →
   Prometheus 全量路由枚举 → 学生票越权 admin API（initPassword IDOR）→
@@ -10,6 +9,8 @@ description: >-
   用户提到 CAS ticket、initPassword、`;.js` 绕过、Prometheus 路由发现、
   RSA 前端加密登录、教育平台、乐课、letao、施强、Spring Actuator 路由枚举时使用。
 ---
+
+<!-- archived from /root/.hermes/skills/security/spring-cas-initpwd-ato/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/spring-cas-initpwd-ato`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/spring-cas-initpwd-ato/…')`，不要相对 `references/legacy/` 解析。
 

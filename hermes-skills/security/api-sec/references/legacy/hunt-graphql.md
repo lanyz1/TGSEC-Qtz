@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-graphql/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-graphql
 description: Hunting skill for graphql vulnerabilities. Built from 12 public bug bounty reports across IDOR via node() / GID, mutation IDOR including AI/LLM features, cross-tenant IDOR, SSRF via argument, batching-DoS, query-cost-bypass, SQLi via argument, broken-object-level-authz, auth-bypass via unscoped mutations, and PII exposure from missing field-level authz. Use when hunting graphql on any target.
@@ -9,6 +7,8 @@ license: MIT
 category: redteam
 tags: [graphql, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-graphql/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-graphql`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-graphql/…')`，不要相对 `references/legacy/` 解析。
 

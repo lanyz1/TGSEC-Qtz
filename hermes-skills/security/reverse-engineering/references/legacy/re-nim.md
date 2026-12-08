@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/re-nim/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-nim
+aliases: ["运行时是怎么认出来的", "异常和GC路径怎么跟", "这语言编译的样本怎么逆", "入口NimMain怎么找", "字符串结构看着不对"]
 type: atomic
 description: >
   Nim 编译产物逆向：运行时识别、NimString 结构、异常与 GC 路径。
   触发词：Nim逆向、nim、NimString、NimMain、nim 产物。
 capabilities: [lang-runtime-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-nim/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-nim`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-nim/…')`，不要相对 `references/legacy/` 解析。
 

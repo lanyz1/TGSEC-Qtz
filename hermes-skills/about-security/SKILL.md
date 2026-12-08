@@ -48,3 +48,7 @@ read_file(/root/AboutSecurity/Payload/xss/xxx.txt)
 - Full 1.3M dump: `/root/SQL-Wordlist/everything.txt` (path only)
 
 @TGSEC社区 · @TGSEC-Qtzuu 整理
+
+## 补：词表路径（自 security 副本合并）
+
+- Suite: `/root/TGSEC-Qtzuu/domains/web-injection/Payload/sqli/sql-wordlist-orwa.txt` (1080)

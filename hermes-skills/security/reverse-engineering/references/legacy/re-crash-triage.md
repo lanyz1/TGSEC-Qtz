@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/re-crash-triage/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-crash-triage
+aliases: ["样本一跑就崩", "ASAN报告怎么读", "段错误定位到哪一行", "怎么把它稳定复现", "崩了之后怎么出PoC"]
 description: >
   崩溃/漏洞样本分析：确定性复现、ASAN/UBSAN 报告解读、输入最小化
   (afl-tmin/cmin)、gdb 回溯定位、rr 录制重放、PoC 产出。
@@ -9,6 +8,8 @@ description: >
   core dump、PoC、漏洞分析、崩溃分析。
 capabilities: [debugging]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-crash-triage/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-crash-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-crash-triage/…')`，不要相对 `references/legacy/` 解析。
 

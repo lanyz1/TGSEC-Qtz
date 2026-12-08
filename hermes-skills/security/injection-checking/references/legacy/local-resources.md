@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/local-resources/SKILL.md on 2026-10-21 -->
-
 ---
 name: local-resources
+aliases: ["字典在哪个目录", "爆破字典去哪找", "payload模板在哪", "poc库怎么搜"]
 description: "本地资源库导航——字典库(Dic)、Payload库、POC库的结构和使用方法。当需要使用 ffuf/spray 目录爆破、密码爆破、或构造 Fuzz payload 时必读。覆盖字典选择策略、payload 模板调用、POC 库搜索方法。字典库统一安装在 /pentest 目录下"
 metadata:
   category: "general"
   tags: "dictionary,wordlist,payload,poc,ffuf,spray,resource,字典,工具"
 ---
+
+<!-- archived from /root/.hermes/skills/security/local-resources/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/local-resources`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/local-resources/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/ollama-unauth/SKILL.md on 2026-10-21 -->
-
 ---
 name: ollama-unauth
+aliases: ["ollama没鉴权直接进", "api/tags能不能列模型", "11434未授权怎么确认", "本地大模型没密码能连"]
 description: >-
   授权目标上 Ollama HTTP API 未授权：/api/version、/api/tags 列模型。
   HITCON ZD-2026-00572 同类。用户提到 Ollama、11434、/api/tags、本地大模型未授权、
   CVE-2024-37032、CVE-2026-7020 时使用。默认只 GET。广谱 1day 走 1day-nuclei-kit。
 ---
+
+<!-- archived from /root/.hermes/skills/security/ollama-unauth/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ollama-unauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ollama-unauth/…')`，不要相对 `references/legacy/` 解析。
 

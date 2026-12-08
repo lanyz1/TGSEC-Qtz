@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/imunify360-direct-ip-bypass/SKILL.md on 2026-10-21 -->
-
 ---
 name: imunify360-direct-ip-bypass
+aliases: ["Imunify360拦了怎么绕", "反爬JS挑战过不去", "直连真实IP改Host", "wsidchk这玩意怎么破"]
 description: >-
   Imunify360 / OpenResty 反爬 JS 挑战绕过：通过直连真实 IP + Host 头欺骗
   完全绕过 Imunify360 的 bot-protection。适用于 Plesk/cPanel 生态中部署了
@@ -12,6 +11,8 @@ globs:
   - "exports/bot-recovery/*/测绘/antibot*"
   - "exports/bot-recovery/*/测绘/imunify*"
 ---
+
+<!-- archived from /root/.hermes/skills/security/imunify360-direct-ip-bypass/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/imunify360-direct-ip-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/imunify360-direct-ip-bypass/…')`，不要相对 `references/legacy/` 解析。
 

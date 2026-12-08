@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/jwt-stateless-persist/SKILL.md on 2026-10-21 -->
-
 ---
 name: jwt-stateless-persist
+aliases: ["改完密码旧票还能进", "踢下线了token还是200", "无状态票怎么让他失效", "旧票一直能用算漏洞吗"]
 description: >-
   改密后旧 JWT 仍活（无状态持久化）。触发：JWT 无状态、改密码票还在、旧票仍 200。
   不改原超管密。none/弱密钥仍走 jwt-bypass-pentest。
 ---
+
+<!-- archived from /root/.hermes/skills/security/jwt-stateless-persist/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/jwt-stateless-persist`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/jwt-stateless-persist/…')`，不要相对 `references/legacy/` 解析。
 

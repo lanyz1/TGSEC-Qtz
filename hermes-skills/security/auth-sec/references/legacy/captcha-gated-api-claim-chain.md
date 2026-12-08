@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/captcha-gated-api-claim-chain/SKILL.md on 2026-10-21 -->
-
 ---
 name: captcha-gated-api-claim-chain
+aliases: ["领奖接口被码挡住", "点选验证码过不去", "环境字段校验卡住领奖"]
 description: "Use when 领奖端点被环境字段闸门+图像点选验证码挡住。"
 version: 1.0.0
 license: MIT
 platforms: [linux, macos, windows]
 ---
+
+<!-- archived from /root/.hermes/skills/security/captcha-gated-api-claim-chain/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/captcha-gated-api-claim-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/captcha-gated-api-claim-chain/…')`，不要相对 `references/legacy/` 解析。
 

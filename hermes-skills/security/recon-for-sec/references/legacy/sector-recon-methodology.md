@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/sector-recon-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: sector-recon-methodology
 description: Pick sectors, compile targets, batch recon for campaigns.
@@ -18,6 +16,8 @@ related_skills:
   - cross-wave-delta-analysis
   - web-enumeration
 ---
+
+<!-- archived from /root/.hermes/skills/security/sector-recon-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/sector-recon-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sector-recon-methodology/…')`，不要相对 `references/legacy/` 解析。
 

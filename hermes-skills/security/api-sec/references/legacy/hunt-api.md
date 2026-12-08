@@ -1,9 +1,9 @@
-<!-- archived from /root/.hermes/skills/security/hunt-api/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-api
 description: API attack hunting (REST / GraphQL / gRPC) - BOLA/IDOR, BFLA, mass assignment, excessive data exposure, auth/JWT, introspection +…
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-api/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-api`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-api/…')`，不要相对 `references/legacy/` 解析。
 

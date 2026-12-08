@@ -1,9 +1,9 @@
-<!-- archived from /root/.hermes/skills/security/offensive-xss/SKILL.md on 2026-10-21 -->
-
 ---
 name: offensive-xss
 description: "Cross-Site Scripting testing checklist: stored/reflected/DOM/blind XSS discovery, polyglot payloads, CSP bypass, XSS filter bypass, event handler injection, DOM clobbering, mutation XSS, and impact escalation (session hijack, phishing, keylogging). Use for web app XSS testing and bug bounty."
 ---
+
+<!-- archived from /root/.hermes/skills/security/offensive-xss/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-xss`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-xss/…')`，不要相对 `references/legacy/` 解析。
 

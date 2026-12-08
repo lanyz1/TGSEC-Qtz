@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/re-sdr/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-sdr
+aliases: ["遥控信号能不能重放", "频谱里那一段是什么", "无线协议怎么还原"]
 type: atomic
 description: >
   射频逆向：信号采集、频谱分析、解调、帧同步与协议恢复、重放。
   触发词：SDR、射频、信号分析、解调、RTL-SDR、HackRF、无线协议、遥测。
 capabilities: [rf-analysis, sdr-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-sdr/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-sdr`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-sdr/…')`，不要相对 `references/legacy/` 解析。
 

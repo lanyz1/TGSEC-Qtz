@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/http-host-header-attacks/SKILL.md on 2026-10-21 -->
-
 ---
 name: http-host-header-attacks
+aliases: ["改主机头试试", "密码重置链接指向哪", "主机头能打进内网吗", "换主机头就进后台了", "缓存被主机头投毒了"]
 description: >-
   测绘引擎·HTTP Host header injection and routing abuse playbook. Use when the application tru
   sts the Host header for generating URLs, routing requests, or access control — enabling 
   password reset poisoning, web cache poisoning, SSRF via routing, and virtual host bypass
   .
 ---
+
+<!-- archived from /root/.hermes/skills/security/http-host-header-attacks/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/http-host-header-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/http-host-header-attacks/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/fofa-mapping-unauth-services/SKILL.md on 2026-10-21 -->
-
 ---
 name: fofa-mapping-unauth-services
+aliases: ["fofa搜境外空口令", "nacos没密码能进", "redis未授权直接连", "测绘找一堆未授权服务"]
 description: "Use when 用 fofa 测绘定位境外目标 + Nacos/Redis 等未授权服务打点拖库。"
 ---
+
+<!-- archived from /root/.hermes/skills/security/fofa-mapping-unauth-services/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/fofa-mapping-unauth-services`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/fofa-mapping-unauth-services/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/websocket-security-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: websocket-security-testing
 description: "WebSocket渗透时使用。触发: wss://, CSWSH, Socket.IO越权, WS注入, 房间IDOR。"
@@ -11,6 +9,8 @@ metadata:
     tags: [pentest, websocket, cswsh, socketio, idor, wss, surveyengine-absorbed]
     related_skills: [websocket-encrypted-protocol-reverse, web-ssrf, api-authz-idor-testing, surveyengine-knowledge-pack]
 ---
+
+<!-- archived from /root/.hermes/skills/security/websocket-security-testing/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/websocket-security-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/websocket-security-testing/…')`，不要相对 `references/legacy/` 解析。
 

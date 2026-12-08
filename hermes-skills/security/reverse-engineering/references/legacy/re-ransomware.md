@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-ransomware/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-ransomware
+aliases: ["文件被加密了怎么解", "勒索信里写的什么", "中勒索了还能恢复吗", "加密用的什么算法"]
 description: >
   勒索软件分析：加密识别、勒索信、解密恢复思路。
   触发词：勒索、ransomware、加密文件、勒索信、解密恢复
 capabilities: [malware-behavior, crypto-identification]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-ransomware/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-ransomware`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-ransomware/…')`，不要相对 `references/legacy/` 解析。
 

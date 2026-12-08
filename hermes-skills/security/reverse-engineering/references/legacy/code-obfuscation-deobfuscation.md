@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/code-obfuscation-deobfuscation/SKILL.md on 2026-10-21 -->
-
 ---
 name: code-obfuscation-deobfuscation
+aliases: ["花指令壳怎么脱", "虚拟机保护怎么还原", "反混淆看不懂逻辑", "不透明谓词怎么处理"]
 description: >-
   测绘引擎·Code obfuscation analysis and deobfuscation playbook. Use when reversing binaries p
   rotected by junk code, opaque predicates, self-modifying code, control flow flattening, 
   VM protection, or string encryption.
 ---
+
+<!-- archived from /root/.hermes/skills/security/code-obfuscation-deobfuscation/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/code-obfuscation-deobfuscation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/code-obfuscation-deobfuscation/…')`，不要相对 `references/legacy/` 解析。
 

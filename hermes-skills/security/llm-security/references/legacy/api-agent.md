@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/api-agent/SKILL.md on 2026-10-21 -->
-
 ---
 name: api-agent
 description: >-
   测绘引擎·负责 API 安全类漏洞检测：未授权访问/BOLA/BFLA/批量赋值/GraphQL 深度测试/ API 参数篡改/隐藏参数发现/WebSocket 安全/API 
   版本枚举/ 过度数据暴露
 ---
+
+<!-- archived from /root/.hermes/skills/security/api-agent/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/api-agent`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/api-agent/…')`，不要相对 `references/legacy/` 解析。
 

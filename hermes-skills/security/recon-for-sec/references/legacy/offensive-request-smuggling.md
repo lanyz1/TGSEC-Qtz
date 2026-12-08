@@ -1,9 +1,9 @@
-<!-- archived from /root/.hermes/skills/security/offensive-request-smuggling/SKILL.md on 2026-10-21 -->
-
 ---
 name: offensive-request-smuggling
 description: "HTTP request smuggling checklist: CL.TE, TE.CL, TE.TE variants, detection with timing and differential responses, WAF bypass, cache poisoning, credential hijacking, and request smuggling via HTTP/2. Use when testing reverse proxy/load balancer configurations."
 ---
+
+<!-- archived from /root/.hermes/skills/security/offensive-request-smuggling/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-request-smuggling`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-request-smuggling/…')`，不要相对 `references/legacy/` 解析。
 

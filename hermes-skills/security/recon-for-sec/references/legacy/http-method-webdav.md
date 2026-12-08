@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/http-method-webdav/SKILL.md on 2026-10-21 -->
-
 ---
 name: http-method-webdav
+aliases: ["OPTIONS看允许哪些方法", "PUT直接传文件能成吗", "TRACE方法是不是开着", "列目录那个请求能发吗"]
 description: >-
   HTTP 方法与 WebDAV 面。触发：OPTIONS Allow、TRACE、TRACK、PUT 上传、
   PROPFIND、MKCOL、MOVE、WebDAV、XST。ownCloud 预签名走专卡。
   落马走 file-upload-testing。
 ---
+
+<!-- archived from /root/.hermes/skills/security/http-method-webdav/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/http-method-webdav`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/http-method-webdav/…')`，不要相对 `references/legacy/` 解析。
 

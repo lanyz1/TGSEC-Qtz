@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/admin-export-template-sqli/SKILL.md on 2026-10-21 -->
-
 ---
 name: admin-export-template-sqli
+aliases: ["导出模板那个点能注吗", "导入excel那里有注入", "模板导出能不能读文件", "导出模板写个马进去"]
 description: "导出模板注入(读+任意写)时使用。触发: sysExportTemplate, importExcel。"
 version: 1.0.0
 license: MIT
@@ -12,6 +11,8 @@ metadata:
     related_skills: [cn-admin-framework-pentest, goframe-api-pentest, lowcode-admin-data-exfil, lowcode-admin-rce-primitives, sqlmap-chinese-guide]
     category: security
 ---
+
+<!-- archived from /root/.hermes/skills/security/admin-export-template-sqli/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/admin-export-template-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/admin-export-template-sqli/…')`，不要相对 `references/legacy/` 解析。
 

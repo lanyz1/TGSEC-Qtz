@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/middleware-unauth-family/SKILL.md on 2026-10-21 -->
-
 ---
 name: middleware-unauth-family
+aliases: ["nacos未授权能进吗", "xxljob后台默认口令", "doris没密码能连吗", "etcd未授权读配置"]
 description: "中间件未授权渗透时使用。触发: Nacos, XXL-JOB, Doris, etcd, MongoDB。"
 version: 1.0.0
 license: MIT
@@ -11,6 +10,8 @@ metadata:
     tags: [pentest, middleware, nacos, xxljob, doris, etcd, mongodb, redis, elasticsearch, memcached, surveyengine-absorbed]
     related_skills: [java-framework-deserialization-family, heapdump-credential-hunter, surveyengine-knowledge-pack]
 ---
+
+<!-- archived from /root/.hermes/skills/security/middleware-unauth-family/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/middleware-unauth-family`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/middleware-unauth-family/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/local-ai-assistant-windows/SKILL.md on 2026-10-21 -->
-
 ---
 name: local-ai-assistant-windows
+aliases: ["自己电脑上装个语音助手", "台式机上跑语音助手", "本机装语音助手怎么弄", "想在自己电脑搞个助手"]
 description: >-
   测绘引擎·Use when building local AI voice assistants on Windows.
 owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/local-ai-assistant-windows/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/local-ai-assistant-windows`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/local-ai-assistant-windows/…')`，不要相对 `references/legacy/` 解析。
 

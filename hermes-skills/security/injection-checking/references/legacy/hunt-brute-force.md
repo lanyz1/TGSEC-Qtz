@@ -1,8 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-brute-force/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/hunt-brute-force/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/hunt-brute-force/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-brute-force
 description: "Hunt Missing/Weak Rate Limiting — login brute force, OTP/2FA brute force (10^6 keyspace), password-reset-token brute, credential stuffing, username/email enumeration via error-string / status-code / timing differences, weak password policy, missing CAPTCHA, IP-based rate-limit bypass via X-Forwarded-For and friends, ReDoS. Distinguishes hard lockout vs soft IP-throttle vs CAPTCHA-injection vs silent shadow-throttling (avoids false-negative 'no rate limit' conclusions). Medium to Critical depending on what the brute reaches (OTP→ATO = Critical)."
@@ -12,6 +7,11 @@ license: MIT
 category: redteam
 tags: [brute-force, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-brute-force/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hunt-brute-force/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/hunt-brute-force/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-brute-force`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-brute-force/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-brute-force`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-brute-force/…')`，不要相对 `references/legacy/` 解析。

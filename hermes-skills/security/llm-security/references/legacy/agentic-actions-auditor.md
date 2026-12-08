@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/agentic-actions-auditor/SKILL.md on 2026-10-21 -->
-
 ---
 name: agentic-actions-auditor
+aliases: ["Actions里跑AI有洞吗", "CI里ClaudeAction怎么审", "工作流注入怎么查", "Actions环境变量能不能打"]
 description: >-
  测绘引擎·Audits GitHub Actions workflows for security vulnerabilities in AI agent
  integrations including Claude Code Action, Gemini CLI, OpenAI Codex, and GitHub AI
@@ -12,6 +11,8 @@ description: >-
 owned: true
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/agentic-actions-auditor/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/agentic-actions-auditor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/agentic-actions-auditor/…')`，不要相对 `references/legacy/` 解析。
 

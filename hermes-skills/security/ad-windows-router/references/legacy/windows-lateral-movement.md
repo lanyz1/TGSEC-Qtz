@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/windows-lateral-movement/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/windows-lateral-movement/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/windows-lateral-movement/SKILL.md on 2026-10-21 -->
-
 ---
 name: windows-lateral-movement
+aliases: ["哈希传递怎么打下一台", "psexec连不上换哪个", "域内横向哪个手法少留痕", "用票据能登别的机器吗"]
 description: >-
   Windows lateral movement playbook. Use when pivoting between Windows hosts via PsExec, WMI, WinRM, DCOM, RDP, pass-the-hash, overpass-the-hash, or pass-the-ticket techniques.
 ---
+
+<!-- archived from /root/.hermes/skills/security/windows-lateral-movement/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/windows-lateral-movement/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/windows-lateral-movement/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-lateral-movement/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-lateral-movement`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-lateral-movement/…')`，不要相对 `references/legacy/` 解析。

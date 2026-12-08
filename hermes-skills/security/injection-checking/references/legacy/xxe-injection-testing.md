@@ -1,13 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/xxe-injection-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/xxe-injection-testing/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/xxe-injection-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: xxe-injection-testing
 description: XXE XML外部实体注入深度测试与利用专业技能v3.0：全解析器默认配置风险矩阵、防护方案系统化绕过矩阵、OOB Blind XXE/CDATA/错误消息盲提取、XInclude深度利用、XXE→SSRF→内网渗透完整链、SOAP/SAML/JSON混合协议、文档类载体全谱系(SVG/OOXML/PDF-XFA/EPUB/ZUGFeRD)、php://filter与jar协议深度利用、Billion Laughs DoS家族、2025-2026新CVE情报、AI大模型结合(AI生成payload/LLM审计XML代码/大模型应用XML攻击面)
 version: 3.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/xxe-injection-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/xxe-injection-testing/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/xxe-injection-testing/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/xxe-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xxe-injection-testing/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/xxe-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xxe-injection-testing/…')`，不要相对 `references/legacy/` 解析。

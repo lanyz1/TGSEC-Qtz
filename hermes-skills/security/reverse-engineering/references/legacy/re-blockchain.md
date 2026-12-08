@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-blockchain/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-blockchain
+aliases: ["合约字节码怎么反编译", "看看这合约有没有洞", "Solidity编译后怎么还原", "链上合约被人薅了"]
 description: >
   EVM 智能合约逆向：字节码反编译、漏洞分析。
   触发词：智能合约、EVM、Solidity、字节码、合约漏洞、ABI、Solana、Move、BPF
 capabilities: [blockchain-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-blockchain/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-blockchain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-blockchain/…')`，不要相对 `references/legacy/` 解析。
 

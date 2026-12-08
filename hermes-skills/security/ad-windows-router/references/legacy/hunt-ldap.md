@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-ldap/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-ldap
 description: "Hunt LDAP Injection and XPath Injection — authentication bypass, blind char-by-char attribute exfiltration, AD user/group enumeration, XML-store XPath bypass. Covers the LDAP special-character set (* ( ) \\ NUL /), search-filter-context vs DN-injection, parenthesis-balancing, AND/OR filter logic, and {SSHA}/{CRYPT} userPassword exfil on non-AD directories. Use when target uses LDAP/AD authentication, corporate SSO with a directory backend, an address-book/people-search API, or XML-based data stores queried with XPath."
@@ -9,6 +7,8 @@ license: MIT
 category: redteam
 tags: [ldap, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-ldap/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-ldap`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-ldap/…')`，不要相对 `references/legacy/` 解析。
 

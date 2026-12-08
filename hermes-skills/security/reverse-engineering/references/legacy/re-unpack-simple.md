@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/re-unpack-simple/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-unpack-simple
+aliases: ["UPX脱一下", "ESP定律找OEP", "这壳看着像ASPack", "压缩壳怎么快速脱"]
 description: 压缩壳脱壳：UPX/ASPack/FSG。触发词：脱壳、unpack、UPX、esp定律、OEP
 capabilities: [unpack]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-unpack-simple/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-unpack-simple`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-unpack-simple/…')`，不要相对 `references/legacy/` 解析。
 

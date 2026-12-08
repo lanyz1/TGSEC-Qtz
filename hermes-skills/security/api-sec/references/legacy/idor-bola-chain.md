@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/idor-bola-chain/SKILL.md on 2026-10-21 -->
-
 ---
 name: idor-bola-chain
+aliases: ["订单ID枚举能批量读", "水平越权能不能写", "嵌套对象越权怎么测", "支付订单号能遍历吗"]
 description: >-
  授权目标上 IDOR/BOLA（越权读/写）完整攻击链：ID 枚举（顺序/UUID/哈希）、
  对象矩阵交叉验证、参数污染越权、间接对象引用、批量对象泄露、
@@ -12,6 +11,8 @@ description: >-
  资金面 `wallet_id` / 双路径 / 展示层地址 / 幽灵单走 `fund-edge-ops`。
  旧名 `api-security` / `api-sec` / `api-security-testing` / `api-authorization-and-bola` 已并入本卡。垂直越权走 `rbac-bypass-authz`。
 ---
+
+<!-- archived from /root/.hermes/skills/security/idor-bola-chain/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/idor-bola-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/idor-bola-chain/…')`，不要相对 `references/legacy/` 解析。
 

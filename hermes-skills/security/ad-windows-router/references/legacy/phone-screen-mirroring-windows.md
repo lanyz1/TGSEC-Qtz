@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/phone-screen-mirroring-windows/SKILL.md on 2026-10-21 -->
-
 ---
 name: phone-screen-mirroring-windows
+aliases: ["手机投屏到电脑怎么弄", "爱思投屏报错连不上", "安卓手机远程控制电脑", "iPhone投屏画面出不来"]
 description: >-
   测绘引擎·Use when 用户要把 iPhone/安卓投屏或远程控制到 Windows 电脑,或爱思投屏报错排查.
 owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/phone-screen-mirroring-windows/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/phone-screen-mirroring-windows`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/phone-screen-mirroring-windows/…')`，不要相对 `references/legacy/` 解析。
 

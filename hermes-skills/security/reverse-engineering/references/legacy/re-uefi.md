@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-uefi/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-uefi
+aliases: ["BIOS固件怎么拆开看", "这bootkit藏在哪个阶段", "固件里的DXE驱动在哪"]
 description: >
   UEFI/BIOS 固件：SEC/PEI/DXE/BDS 阶段判定、DXE 驱动、UEFI 模块、bootkit。
   触发词：UEFI、BIOS、DXE、PEI、SEC、PEIM、HOB、bootkit、Secure Boot、EFI 固件、runtime driver
 capabilities: [uefi-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-uefi/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-uefi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-uefi/…')`，不要相对 `references/legacy/` 解析。
 

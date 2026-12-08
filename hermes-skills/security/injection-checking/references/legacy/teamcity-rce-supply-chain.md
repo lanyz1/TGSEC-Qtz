@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/teamcity-rce-supply-chain/SKILL.md on 2026-10-21 -->
-
 ---
 name: teamcity-rce-supply-chain
+aliases: ["teamcity有漏洞能打吗", "把构建流水线接管了", "teamcity打进内网", "通过构建服务器投毒"]
 description: >-
  测绘引擎·Skill: TeamCity CVE-2026-63077 供应链接管
 ---
+
+<!-- archived from /root/.hermes/skills/security/teamcity-rce-supply-chain/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/teamcity-rce-supply-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/teamcity-rce-supply-chain/…')`，不要相对 `references/legacy/` 解析。
 

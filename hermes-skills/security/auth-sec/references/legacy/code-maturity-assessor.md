@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/code-maturity-assessor/SKILL.md on 2026-10-21 -->
-
 ---
 name: code-maturity-assessor
+aliases: ["代码成熟度打分", "给代码库评个分", "代码质量评估怎么做"]
 description: >-
  测绘引擎·Systematic code maturity assessment using Trail of Bits' 9-category framework.
  Analyzes codebase for arithmetic safety, auditing practices, access controls,
@@ -11,6 +10,8 @@ description: >-
 owned: true
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/code-maturity-assessor/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/code-maturity-assessor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/code-maturity-assessor/…')`，不要相对 `references/legacy/` 解析。
 

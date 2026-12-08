@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/dns-rebinding-attacks/SKILL.md on 2026-10-21 -->
-
 ---
 name: dns-rebinding-attacks
+aliases: ["dns重绑定打内网", "浏览器里访问内网服务", "前端请求能不能绕同源"]
 description: >-
   测绘引擎·DNS rebinding attack playbook. Use when testing applications that trust DNS resolut
   ion for origin checks, interact with internal services from browser context, or when SSR
   F is not possible server-side but the target has client-side fetch/XHR to attacker-contr
   olled domains.
 ---
+
+<!-- archived from /root/.hermes/skills/security/dns-rebinding-attacks/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/dns-rebinding-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/dns-rebinding-attacks/…')`，不要相对 `references/legacy/` 解析。
 

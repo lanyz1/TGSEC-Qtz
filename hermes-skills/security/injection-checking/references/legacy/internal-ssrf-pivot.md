@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/internal-ssrf-pivot/SKILL.md on 2026-10-21 -->
-
 ---
 name: internal-ssrf-pivot
+aliases: ["nacos里注derby拿数据", "内网取数是干什么的", "靠回显服务端请求打内网取数", "用外部监听确认服务端请求成功", "通过配置中心数据库做任意查询"]
 description: "内网取数:回显SSRF+OOB监听+Nacos Derby任意SELECT。触发:回显SSRF,OOB。"
 version: 1.0.0
 author: hermes-curator
@@ -10,6 +9,8 @@ metadata:
     tags: [pentest, ssrf, oob, nacos, internal-recon, java-platform]
     related_skills: [web-ssrf, middleware-unauth-family, ip-ban-bypass, remote-daemon-ops]
 ---
+
+<!-- archived from /root/.hermes/skills/security/internal-ssrf-pivot/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/internal-ssrf-pivot`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/internal-ssrf-pivot/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/java-deserialization-jndi/SKILL.md on 2026-10-21 -->
-
 ---
 name: java-deserialization-jndi
+aliases: ["JNDI注入点在哪", "rmi和ldap回连不上", "gadget链怎么拼出来", "反序列化入口找不到"]
 description: "Use when 构造 Java 反序列化/JNDI 注入 RCE gadget 链。"
 version: 1.0.0
 tags: [java, deserialization, jndi, gadget, commons-collections, snakeyaml, fastjson, templatesimpl, ruoyi]
 ---
+
+<!-- archived from /root/.hermes/skills/security/java-deserialization-jndi/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/java-deserialization-jndi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/java-deserialization-jndi/…')`，不要相对 `references/legacy/` 解析。
 

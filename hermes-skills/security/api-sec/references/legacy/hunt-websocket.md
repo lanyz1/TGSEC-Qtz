@@ -1,8 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-websocket/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/hunt-websocket/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/hunt-websocket/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-websocket
 description: "Hunt WebSocket vulnerabilities — Cross-Site WebSocket Hijacking (CSWSH), missing/weak Origin validation on the WS handshake, no per-message authentication, message tampering, socket.io namespace/room authorization bypass, and handshake-layer Upgrade smuggling. Use when target has WebSocket endpoints (ws:// or wss://), socket.io / SignalR / Phoenix Channels, real-time features, chat, live dashboards, notifications, or trading platforms."
@@ -12,6 +7,11 @@ license: MIT
 category: redteam
 tags: [websocket, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-websocket/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hunt-websocket/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/hunt-websocket/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-websocket`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-websocket/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-websocket`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-websocket/…')`，不要相对 `references/legacy/` 解析。

@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/re-unpack-advanced/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-unpack-advanced
+aliases: ["VMP壳怎么脱", "Themida硬脱有招吗", "虚拟化壳手动怎么搞", "这壳调半天出不来", "强壳脱壳VMProtectThemida"]
 description: 强壳脱壳：VMProtect/Themida。触发词：VMProtect、Themida、强壳、虚拟化壳、手动脱壳
 capabilities: [unpack]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-unpack-advanced/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-unpack-advanced`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-unpack-advanced/…')`，不要相对 `references/legacy/` 解析。
 

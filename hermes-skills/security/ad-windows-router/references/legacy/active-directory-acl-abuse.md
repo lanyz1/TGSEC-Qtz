@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/active-directory-acl-abuse/SKILL.md on 2026-10-21 -->
-
 ---
 name: active-directory-acl-abuse
+aliases: ["域内写权限能提权吗", "有改别人密码的权限", "域控上给了写权限"]
 description: >-
   Active Directory ACL abuse playbook. Use when exploiting misconfigured AD permissions including GenericAll, WriteDACL, DCSync rights, shadow credentials, LAPS reading, GPO abuse, and BloodHound-guided attack paths.
 ---
+
+<!-- archived from /root/.hermes/skills/security/active-directory-acl-abuse/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/active-directory-acl-abuse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/active-directory-acl-abuse/…')`，不要相对 `references/legacy/` 解析。
 

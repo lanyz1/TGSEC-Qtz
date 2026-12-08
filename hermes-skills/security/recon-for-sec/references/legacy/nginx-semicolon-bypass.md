@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/nginx-semicolon-bypass/SKILL.md on 2026-10-21 -->
-
 ---
 name: nginx-semicolon-bypass
+aliases: ["分号绕过nginx拦截", "actuator被拦加个分号", "加个分号就进去了", "路径被拦怎么绕过去"]
 description: >-
   Nginx 分号路径旁路：利用 Nginx $uri 在分号处截断而 Spring/Tomcat
   忽略分号继续路由的差异，绕过 Nginx location 关键词拦截。
@@ -10,6 +9,8 @@ description: >-
   来源：a2c_20260813 实战提炼。
 version: 1.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/nginx-semicolon-bypass/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/nginx-semicolon-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nginx-semicolon-bypass/…')`，不要相对 `references/legacy/` 解析。
 

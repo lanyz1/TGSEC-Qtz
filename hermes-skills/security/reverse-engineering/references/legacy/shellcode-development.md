@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/shellcode-development/SKILL.md on 2026-10-21 -->
-
 ---
 name: shellcode-development
+aliases: ["自己写一段shellcode", "PEBwalk怎么找API", "把exe转成shellcode", "反弹shell汇编怎么写", "Donut转换老报错"]
 description: |
   Shellcode 开发全流程：PIC 技术、PEB Walk、API 哈希解析、加载器架构、
   PE-to-Shellcode 转换、注入技术、编码/加密、跨平台（x64/ARM64/macOS）。
@@ -10,6 +9,8 @@ description: |
   PE-to-shellcode、Donut、sRDI、NtAllocateVirtualMemory、反弹 shell 汇编。
 version: "1.0"
 ---
+
+<!-- archived from /root/.hermes/skills/security/shellcode-development/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/shellcode-development`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/shellcode-development/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/rapid-checklist/SKILL.md on 2026-10-21 -->
-
 ---
 name: rapid-checklist
+aliases: ["有没有现成的payload清单", "常见payload在哪查", "快速看下绕过姿势", "打点步骤速查表"]
 description: 渗透速查与Payload — 快速Payload家族、绕过提醒、验证顺序、常见测试卡片，适用于已知测试方向后快速查找
 ---
+
+<!-- archived from /root/.hermes/skills/security/rapid-checklist/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/rapid-checklist`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/rapid-checklist/…')`，不要相对 `references/legacy/` 解析。
 

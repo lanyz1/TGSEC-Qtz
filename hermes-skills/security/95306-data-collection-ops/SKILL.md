@@ -39,3 +39,8 @@ description: 95306数据池/菜单B/bot运维与菜单样式对齐, 触发词 95
 - [★ 计数口径：行数 ≠ 家数（客户问「池内 19 / 平台 12」这类对不上时先读本卡）](references/split-23-19-12.md)
 - [bot 修改部署流程](references/split-24-bot.md)
 - [AI 数据助手(/ai)](references/split-25-ai-ai.md)
+
+## 补：采集编队权威（自 monitoring 副本合并）
+
+12台国内采集机(SHARD 0-11)→ 主服 `192.0.2.92`(`ssh -i ~/.ssh/v6_master_key -p 12971`;旧卡写的 192.0.2.73 **实测已不通,勿再用**):/data_pool → pix_bot_server 菜单B。
+**★编队名单唯一权威 = 主控 `/opt/v6/jumpers.json`**(`collectors[]` = `{shard,name,ip,port,pwd}`;`conf/master.ini` 的 `jumpers` 键指向它)。**一律现读,不按记忆/旧卡写死** —— 台会换机、名

@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/re-hunting/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-hunting
+aliases: ["想搞威胁狩猎", "日志里怎么找异常", "狩猎从哪下手", "怎么定基线对比"]
 type: atomic
 description: >
   威胁狩猎方法论：假设驱动、遥测源选择、基线对比与验证闭环。
   触发词：威胁狩猎、狩猎、hunting、假设驱动、遥测分析、异常检测。
 capabilities: [threat-intel]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-hunting/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-hunting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-hunting/…')`，不要相对 `references/legacy/` 解析。
 

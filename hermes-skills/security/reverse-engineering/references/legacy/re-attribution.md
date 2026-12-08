@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/re-attribution/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-attribution
+aliases: ["这波攻击是谁干的", "想溯源到具体组织", "基础设施怎么串起来", "归因报告要写置信度"]
 type: atomic
 description: >
   威胁归因方法论：钻石模型、基础设施图谱、置信度分级与归因报告。
   触发词：归因、APT、attribution、攻击者身份、基础设施图谱、钻石模型、威胁组织。
 capabilities: [threat-intel]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-attribution/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-attribution`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-attribution/…')`，不要相对 `references/legacy/` 解析。
 

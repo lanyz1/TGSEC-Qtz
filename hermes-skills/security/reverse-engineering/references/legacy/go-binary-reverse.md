@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/go-binary-reverse/SKILL.md on 2026-10-21 -->
-
 ---
 name: go-binary-reverse
+aliases: ["go程序怎么逆", "符号被剥了怎么找函数", "pclntab恢复函数名", "go二进制找不到main"]
 description: "Use when reversing Go binaries: pclntab, envelopes."
 version: 1.0.0
 tags: [reverse, golang, pclntab, capstone, c2, agent, tauri]
 ---
+
+<!-- archived from /root/.hermes/skills/security/go-binary-reverse/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/go-binary-reverse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/go-binary-reverse/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/ghsa-diff-unauth-mining/SKILL.md on 2026-10-21 -->
-
 ---
 name: ghsa-diff-unauth-mining
+aliases: ["拿官方advisory差分找洞", "已知版本挖没修的洞", "对着补丁看哪里没打", "上游公告比对挖未授权"]
 description: Use when 已知产品版本要挖未修补漏洞. 上游advisory差分+实证.
 ---
+
+<!-- archived from /root/.hermes/skills/security/ghsa-diff-unauth-mining/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ghsa-diff-unauth-mining`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ghsa-diff-unauth-mining/…')`，不要相对 `references/legacy/` 解析。
 

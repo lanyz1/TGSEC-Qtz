@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/windows-exe-cracking/SKILL.md on 2026-10-21 -->
-
 ---
 name: windows-exe-cracking
+aliases: ["软件卡密怎么绕过去", "试用到期还能接着用吗", "注册码能不能爆破", "改了授权文件还是提示过期"]
 description: "Bypass Windows EXE card-key/license verification."
 version: 1.0.0
 license: MIT
 platforms: [windows, linux, macos]
 
 ---
+
+<!-- archived from /root/.hermes/skills/security/windows-exe-cracking/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-exe-cracking`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-exe-cracking/…')`，不要相对 `references/legacy/` 解析。
 

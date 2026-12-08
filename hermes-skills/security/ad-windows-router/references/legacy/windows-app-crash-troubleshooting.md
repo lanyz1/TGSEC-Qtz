@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/windows-app-crash-troubleshooting/SKILL.md on 2026-10-21 -->
-
 ---
 name: windows-app-crash-troubleshooting
+aliases: ["双击没反应怎么办", "崩溃日志在哪看", "闪退原因怎么定位", "重装完还是崩"]
 description: >-
   测绘引擎·Use when a Windows app闪退/crashes: diagnose and fix.
 owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/windows-app-crash-troubleshooting/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-app-crash-troubleshooting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-app-crash-troubleshooting/…')`，不要相对 `references/legacy/` 解析。
 

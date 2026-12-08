@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/ai-mcp-security/SKILL.md on 2026-10-21 -->
-
 ---
 name: ai-mcp-security
+aliases: ["MCP服务能越权吗", "提示词注入打Agent", "工具调用被滥用", "MCP信任边界怎么破"]
 description: AI与MCP安全评估 — Prompt注入、工具滥用、MCP信任边界、Agent权限逃逸、数据泄露、模型风险、GAARM风险矩阵
 routing:
   target_types: [ai_agent, mcp]
@@ -9,6 +8,8 @@ routing:
   technologies: [llm, rag, memory, plugin]
   vulnerability_classes: [prompt_injection, tool_abuse, info_disclosure]
 ---
+
+<!-- archived from /root/.hermes/skills/security/ai-mcp-security/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ai-mcp-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-mcp-security/…')`，不要相对 `references/legacy/` 解析。
 

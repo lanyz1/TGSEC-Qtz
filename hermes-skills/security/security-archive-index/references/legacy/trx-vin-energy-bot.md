@@ -57,9 +57,9 @@ description: >-
 ### 1.2 获取 bot_token
 从泄露清单中提取：
 ```
-U789Bot:      7808457770:AAE7pfhCT3bTrzBqf_Dko9SIQ_BxA3PVMl4  →  u7.trx.vin
-HXNL_bot:     7951908709:AAFzXoP455Ggyad93Wj-dKqZiPJewLC2d7I  →  hx.trx.vin
-TrxVinBot:    8611949738:AAE6F462W9PFxcenUp27RIPyOtg8Aw3cm-c  →  va.trx.vin
+U789Bot:      BOT_TOKEN_REDACTED  →  u7.trx.vin
+HXNL_bot:     BOT_TOKEN_REDACTED  →  hx.trx.vin
+TrxVinBot:    BOT_TOKEN_REDACTED  →  va.trx.vin
 ```
 
 ---
@@ -114,7 +114,7 @@ curl -s -X POST "https://u7.trx.vin/api/claim_free_energy" \
 ```python
 import random, time, requests
 
-BOT_TOKEN = "7808457770:AAE7pfhCT3bTrzBqf_Dko9SIQ_BxA3PVMl4"
+BOT_TOKEN = "BOT_TOKEN_REDACTED"
 BASE_URL = "https://u7.trx.vin"
 
 def claim_energy(tg_id, tron_addr):

@@ -1,13 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/deserialization-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/deserialization-testing/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/deserialization-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: deserialization-testing
 description: 反序列化漏洞深度攻防专业技能：Java原生反序列化(JRMP/RMI/IIOP)、CommonsCollections全链与版本兼容矩阵、TemplatesImpl深度分析、JEP 290/ObjectInputFilter过滤绕过(CVE-2026-47065)、PHP POP链构造实战、Python pickle利用面(含PyYAML/ruamel/torch.load)、AI大模型框架反序列化面(LangChain CVE-2025-68664/vLLM/PyTorch/MCP)、Gadget挖掘方法论、AI辅助攻防、反序列化→RCE→内网渗透完整链、不出网利用与回显技术、多语言工具链与WAF对抗
 version: 3.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/deserialization-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/deserialization-testing/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/deserialization-testing/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/deserialization-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/deserialization-testing/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/deserialization-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/deserialization-testing/…')`，不要相对 `references/legacy/` 解析。

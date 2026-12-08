@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/edr-bypass-re/SKILL.md on 2026-10-21 -->
-
 ---
 name: edr-bypass-re
+aliases: ["免杀落地Sliver回连", "怎么过EDR和杀软", "清理特征再上线", "AMSI和ETW怎么绕"]
 description: >-
   测绘引擎授权主机免杀与 EDR 对抗。特征清理、AMSI/ETW、杀软隔离、
   Sliver/Havoc 落地、回连验证。先扫自己的样本再落地。
   WAF/流量走 evasion-kit，不要和本卡混。
 ---
+
+<!-- archived from /root/.hermes/skills/security/edr-bypass-re/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/edr-bypass-re`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/edr-bypass-re/…')`，不要相对 `references/legacy/` 解析。
 

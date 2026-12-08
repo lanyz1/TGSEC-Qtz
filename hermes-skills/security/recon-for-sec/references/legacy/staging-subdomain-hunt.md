@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/staging-subdomain-hunt/SKILL.md on 2026-10-21 -->
-
 ---
 name: staging-subdomain-hunt
+aliases: ["主站上waf找测试域名", "用crt.sh找staging", "生产打不动找测试站"]
 description: Hunt staging via crt.sh when production is WAF-hardened.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -19,6 +18,8 @@ related_skills:
   - source-leak-hunt
   - phpinfo-to-rce
 ---
+
+<!-- archived from /root/.hermes/skills/security/staging-subdomain-hunt/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/staging-subdomain-hunt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/staging-subdomain-hunt/…')`，不要相对 `references/legacy/` 解析。
 

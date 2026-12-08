@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/re-stego/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-stego
+aliases: ["图片里是不是藏东西了", "文件尾部多出来的东西", "LSB隐写怎么提取", "音频里能藏数据吗"]
 type: atomic
 description: >
   隐写术检测与提取：文件尾附加、图片 LSB、音频与其他载体、提取验证。
   触发词：隐写、stego、LSB、文件尾附加、隐写提取、图片隐写。
 capabilities: [stego-detection]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-stego/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-stego`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-stego/…')`，不要相对 `references/legacy/` 解析。
 

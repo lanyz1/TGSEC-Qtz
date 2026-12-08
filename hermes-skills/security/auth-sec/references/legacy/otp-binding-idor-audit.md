@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/otp-binding-idor-audit/SKILL.md on 2026-10-21 -->
-
 ---
 name: otp-binding-idor-audit
+aliases: ["验证码没绑订单号能越权", "OTP只绑手机号不绑业务", "改订单号换验证码", "二次验证能越权"]
 description: >-
   OTP 验证码绑定模型审计：检查 OTP 的 Redis/后端存储 key 是否绑定了
   业务对象 ID（如 card_id、order_id），未绑定则存在 IDOR。
@@ -9,6 +8,8 @@ description: >-
   来源：cardopay_20260802 实战提炼。
 version: 1.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/otp-binding-idor-audit/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/otp-binding-idor-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/otp-binding-idor-audit/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/redteam-anti-forensics/SKILL.md on 2026-10-21 -->
-
 ---
 name: redteam-anti-forensics
+aliases: ["打完怎么清日志", "windows事件日志怎么删", "时间戳怎么改回去", "痕迹清除要做哪些"]
 description: |
   红队反取证方法论：日志清理（Windows 事件日志/Linux syslog/journal）、
   时间戳篡改（Timestomp/touch -r/debugfs ctime）、文件系统反取证（NTFS ADS/安全删除）、
@@ -11,6 +10,8 @@ description: |
   USN journal、history clearing、ETW blind、evidence destruction、痕迹清理。
 version: "1.0"
 ---
+
+<!-- archived from /root/.hermes/skills/security/redteam-anti-forensics/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/redteam-anti-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-anti-forensics/…')`，不要相对 `references/legacy/` 解析。
 

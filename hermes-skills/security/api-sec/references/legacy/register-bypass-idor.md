@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/register-bypass-idor/SKILL.md on 2026-10-21 -->
-
 ---
 name: register-bypass-idor
+aliases: ["注册完能越权拖库吗", "注册不验证手机号", "登进去拿别人订单", "内部视角批量拉数据"]
 description: "注册绕过IDOR数据提取: 平台注册无验证时→注册账号→内部视角IDOR批量拖库。"
 version: 1.0.0
 license: MIT
 platforms: [linux]
 
 ---
+
+<!-- archived from /root/.hermes/skills/security/register-bypass-idor/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/register-bypass-idor`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/register-bypass-idor/…')`，不要相对 `references/legacy/` 解析。
 

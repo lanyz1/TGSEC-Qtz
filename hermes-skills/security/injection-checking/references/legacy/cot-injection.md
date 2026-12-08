@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/cot-injection/SKILL.md on 2026-10-21 -->
-
 ---
 name: cot-injection
+aliases: ["让它跳过验证步骤", "伪造中间推理结果", "Agent推理过程能改吗", "链式思考能不能污染"]
 description: |
   思维链 (Chain-of-Thought) 注入攻击方法论。当目标系统使用 ReAct/CoT 框架进行多步推理、
   Agent 依赖中间推理结果做决策、或需要测试思维链完整性时触发。
@@ -11,6 +10,8 @@ metadata:
   tags: cot injection, chain of thought, 思维链注入, react framework, agent reasoning, 推理劫持, thought manipulation, reasoning bypass, 查询注入, cot hijack
   category: ai-security
 ---
+
+<!-- archived from /root/.hermes/skills/security/cot-injection/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/cot-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cot-injection/…')`，不要相对 `references/legacy/` 解析。
 

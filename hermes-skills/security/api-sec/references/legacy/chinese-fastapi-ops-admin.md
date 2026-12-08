@@ -1,15 +1,16 @@
-<!-- archived from /root/.hermes/skills/security/chinese-fastapi-ops-admin/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/chinese-fastapi-ops-admin/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/chinese-fastapi-ops-admin/SKILL.md on 2026-10-21 -->
-
 ---
 name: chinese-fastapi-ops-admin
+aliases: ["FG那套FastAPI后台", "听雨运营后台怎么进", "抖音泄露的运营后台", "运营后台接口能越权吗"]
 description: "Use for FG/听雨 FastAPI ops admins and sibling Douyin dumps."
 version: 1.0.9
 tags: [fastapi, openapi, fg-accounting, telegram-admin, tingyu, douyin, license]
 related_skills: [cdn-origin-tracing, python-basehttp-panel, chinese-tg-bookkeeping-bot]
 ---
+
+<!-- archived from /root/.hermes/skills/security/chinese-fastapi-ops-admin/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/chinese-fastapi-ops-admin/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/chinese-fastapi-ops-admin/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/chinese-fastapi-ops-admin`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/chinese-fastapi-ops-admin/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/chinese-fastapi-ops-admin`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/chinese-fastapi-ops-admin/…')`，不要相对 `references/legacy/` 解析。

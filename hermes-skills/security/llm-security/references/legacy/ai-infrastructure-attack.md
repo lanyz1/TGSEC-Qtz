@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/ai-infrastructure-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: ai-infrastructure-attack
+aliases: ["Jupyter没密码能进吗", "MLflow面板能RCE吗", "Gradio应用怎么打"]
 description: AI/ML 基础设施安全测试。当目标涉及 Jupyter Notebook/JupyterHub/JupyterLab、MLflow、Ray Dashboard、Kubeflow、Gradio/Streamlit 应用、vLLM/TGI/Ollama…
 metadata:
   tags: "ai,ml,jupyter,notebook,mlflow,ray,kubeflow,gradio,streamlit,ollama,vllm,模型,推理,机器学习,AI安全"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/ai-infrastructure-attack/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ai-infrastructure-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-infrastructure-attack/…')`，不要相对 `references/legacy/` 解析。
 

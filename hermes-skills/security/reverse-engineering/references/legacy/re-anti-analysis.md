@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/re-anti-analysis/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-anti-analysis
+aliases: ["看着像加壳了怎么脱", "脱完壳还是花指令", "反调试一直被我踩到", "这壳是什么牌子的"]
 type: gateway
 description: >
   反分析对抗网关。编排：壳识别 → 简单壳脱壳 → 强壳脱壳 → 反混淆。
@@ -9,6 +8,8 @@ description: >
   触发词：脱壳、查壳、加壳识别、壳、UPX、VMProtect、Themida、反调试、反混淆、花指令、unpack、anti-analysis。
 capabilities: [unpack, deobfuscation, evasion-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-anti-analysis/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-anti-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-anti-analysis/…')`，不要相对 `references/legacy/` 解析。
 

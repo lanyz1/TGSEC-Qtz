@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/ctf-reverse/SKILL.md on 2026-10-21 -->
-
 ---
 name: ctf-reverse
+aliases: ["不知道这二进制干啥的", "游戏客户端怎么破", "代码混淆了怎么还原", "自定义VM怎么跑起来"]
 description: "CTF 逆向工程技术。当挑战提供未知二进制文件需要分析算法逻辑、游戏客户端需要破解验证、混淆代码需要还原、自定义 VM 需要解释执行时使用。覆盖 Ghidra/IDA 静态分析、GDB/Frida 动态调试、反调试绕过、WASM/.NET/APK/Python 字节码/Go/Rust 多平台逆向"
 metadata:
   tags: "ctf,reverse,逆向,ghidra,gdb,ida,frida,angr,反调试,binary,ELF,binary analysis,disassembly"
   category: "ctf"
 ---
+
+<!-- archived from /root/.hermes/skills/security/ctf-reverse/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ctf-reverse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ctf-reverse/…')`，不要相对 `references/legacy/` 解析。
 

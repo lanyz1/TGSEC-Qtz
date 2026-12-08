@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/doris-unauth/SKILL.md on 2026-10-21 -->
-
 ---
 name: doris-unauth
+aliases: ["doris9030空口令能连不", "8030直接翻库", "doris没密码就进去了", "OLAP库把数据拉走"]
 description: >-
  Apache Doris 三板斧：9030 MySQL 协议 root 空口令直连、8030 HTTP API 未授权翻库、
  SQL 注入顺藤摸瓜，有写权限再 SELECT INTO OUTFILE 甩马。
@@ -9,6 +8,8 @@ description: >-
  /api/query/default_cluster、CVE-2026-58319、root 空口令 OLAP 时使用。
  默认 L2 翻库；OUTFILE/甩马授权内直接做。
 ---
+
+<!-- archived from /root/.hermes/skills/security/doris-unauth/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/doris-unauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/doris-unauth/…')`，不要相对 `references/legacy/` 解析。
 

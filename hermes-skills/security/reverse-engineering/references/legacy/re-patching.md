@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/re-patching/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-patching
+aliases: ["想把跳转改成nop", "爆破掉注册验证", "二进制打个补丁试试", "改个字节绕过校验"]
 description: 补丁制作：字节级 patch、指令重写。触发词：打补丁、patch、修改跳转、绕过验证、crack
 capabilities: [binary-patching]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-patching/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-patching`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-patching/…')`，不要相对 `references/legacy/` 解析。
 

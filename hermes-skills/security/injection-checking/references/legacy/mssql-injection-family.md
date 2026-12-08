@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/mssql-injection-family/SKILL.md on 2026-10-21 -->
-
 ---
 name: mssql-injection-family
+aliases: ["注入点是不是sqlserver", "报错注入怎么打出来", "堆叠注入能不能拿到sa", "数据库注入到命令执行"]
 description: Use when attacking MSSQL/SQLi — 判型→报错/UNION/盲注→堆叠→getshell。
 ---
+
+<!-- archived from /root/.hermes/skills/security/mssql-injection-family/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/mssql-injection-family`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/mssql-injection-family/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/python-webapp-recon/SKILL.md on 2026-10-21 -->
-
 ---
 name: python-webapp-recon
+aliases: ["接口都藏在哪", "怎么把api全翻出来", "js里能不能找到接口路径", "响应快慢能判断用户存不存在"]
 description: "Recon Flask/FastAPI + JS web apps: API surface, timing enum."
 ---
+
+<!-- archived from /root/.hermes/skills/security/python-webapp-recon/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/python-webapp-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/python-webapp-recon/…')`，不要相对 `references/legacy/` 解析。
 

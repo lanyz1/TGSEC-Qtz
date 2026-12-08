@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/re-binary-core/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-binary-core
+aliases: ["拿到个样本从哪下手", "这文件是什么格式", "反编译用哪个工具", "先初勘看哪些信息"]
 type: gateway
 description: >
   软件逆向核心网关（公共底座）。编排：初勘 → 格式解析 → 反编译 → 调试/跟踪 → 内存。
@@ -14,6 +13,8 @@ description: >
   触发词：静态分析、看这个程序的逻辑、反编译、逆向这个二进制、binary analysis。
 capabilities: [decompilation, debugging, memory-dump, elf-parser, pe-parser, macho-parser]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-binary-core/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-binary-core`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-binary-core/…')`，不要相对 `references/legacy/` 解析。
 

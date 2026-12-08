@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/ai-product-catalog/SKILL.md on 2026-10-21 -->
-
 ---
 name: ai-product-catalog
+aliases: ["做产品报价图册", "左图右价怎么生成", "批量出产品图册", "厂家图册自动填"]
 description: >-
   测绘引擎·生成厂家报价图或产品图册(左图右价), AI 场景图批量生成加 HTML 画册填充。
 owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/ai-product-catalog/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ai-product-catalog`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-product-catalog/…')`，不要相对 `references/legacy/` 解析。
 

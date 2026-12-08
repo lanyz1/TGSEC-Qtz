@@ -1,10 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/xxe-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: xxe-testing
 description: XXE深度测试——从基础文件读取到盲XXE OOB外带，覆盖参数实体、Error-Based XXE、Office文档XXE、SVG XXE、SOAP XXE等完整利用链及JDK/PHP/.NET解析器差异对比
 version: 2.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/xxe-testing/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/xxe-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xxe-testing/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/free-package-claim-bypass/SKILL.md on 2026-10-21 -->
-
 ---
 name: free-package-claim-bypass
+aliases: ["白嫖付费礼包", "免费领取能领付费的", "价格改成零能到账吗", "充值接口不验价格"]
 description: >-
   测绘引擎·免费领取接口未校验价格领付费礼包。博彩/游戏/充值类站。前端拦price!=0但服务端不验→未付到账。
 ---
+
+<!-- archived from /root/.hermes/skills/security/free-package-claim-bypass/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/free-package-claim-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/free-package-claim-bypass/…')`，不要相对 `references/legacy/` 解析。
 

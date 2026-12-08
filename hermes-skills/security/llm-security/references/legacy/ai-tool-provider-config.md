@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/ai-tool-provider-config/SKILL.md on 2026-10-21 -->
-
 ---
 name: ai-tool-provider-config
+aliases: ["AI编辑器接自己的接口", "自定义供应商怎么填", "把模型换成中转的", "工具里改接口地址"]
 description: >-
   测绘引擎·Configure AI coding tool custom API providers.
 owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/ai-tool-provider-config/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ai-tool-provider-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-tool-provider-config/…')`，不要相对 `references/legacy/` 解析。
 

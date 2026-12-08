@@ -11,7 +11,7 @@
 8888/tcp filtered  sun-answerbook
 ```
 
-curl 一律 `000`。这不是机器死，通常是**目标侧 fail2ban / 云防火墙封了我们的出口 IP**。2026-11 实测：52.51.65.79 直连全 filtered，换 Tor 后 `/api/status` 200，同一台 `up 121 days`，root 通道完好。
+curl 一律 `000`。这不是机器死，通常是**目标侧 fail2ban / 云防火墙封了我们的出口 IP**。2026-11 实测：<TARGET_IP> 直连全 filtered，换 Tor 后 `/api/status` 200，同一台 `up 121 days`，root 通道完好。
 
 ## 判据顺序（别跳步）
 

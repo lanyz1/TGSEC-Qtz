@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/ai-api-relay-configuration/SKILL.md on 2026-10-21 -->
-
 ---
 name: ai-api-relay-configuration
+aliases: ["API中转站接Cursor", "AI中转站配置", "中转站到要注意什么"]
 description: >-
   测绘引擎·配置AI中转站到CC Switch/Claude Code/Codex CLI/Cursor等工具。
 owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/ai-api-relay-configuration/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ai-api-relay-configuration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-api-relay-configuration/…')`，不要相对 `references/legacy/` 解析。
 

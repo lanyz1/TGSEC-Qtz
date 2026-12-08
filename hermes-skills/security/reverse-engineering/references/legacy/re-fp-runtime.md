@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/re-fp-runtime/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-fp-runtime
+aliases: ["Haskell编译的怎么逆", "OCaml程序看不明白", "一堆闭包怎么理清", "thunk套thunk怎么跟"]
 type: atomic
 description: >
   函数式语言运行时逆向（Haskell/OCaml）：闭包/堆对象模型、调用约定、数据流优先策略。
   触发词：Haskell逆向、OCaml逆向、GHC RTS、thunk、STG、OCaml runtime、闭包、函数式产物。
 capabilities: [lang-runtime-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-fp-runtime/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-fp-runtime`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-fp-runtime/…')`，不要相对 `references/legacy/` 解析。
 

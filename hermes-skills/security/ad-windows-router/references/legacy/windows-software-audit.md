@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/windows-software-audit/SKILL.md on 2026-10-21 -->
-
 ---
 name: windows-software-audit
+aliases: ["机器上装了哪些软件", "导出软件清单给客户", "统计安装列表做迁移", "看看有没有装老版本运行库"]
 description: >-
   测绘引擎·Comprehensive software inventory on Windows and Linux migration compatibility
   assessment. Uses winget list, registry queries, start menu inspection, and dev tool
@@ -10,6 +9,8 @@ owned: true
 tier: ops
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/windows-software-audit/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-software-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-software-audit/…')`，不要相对 `references/legacy/` 解析。
 

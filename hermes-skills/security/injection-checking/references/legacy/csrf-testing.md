@@ -1,13 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/csrf-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/csrf-testing/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/csrf-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: csrf-testing
 description: CSRF跨站请求伪造高级攻防专业技能：GET/POST/JSON/Flash/SOAP全请求类型、CSRF Token绕过矩阵、SameSite跨浏览器绕过(Lax+POST窗口/方法覆盖/CSWSH)、双提交Cookie绕过、CORS+CSRF链式利用与Token泄露、登录CSRF与OAuth授权码CSRF(账户劫持)、WebSocket/GraphQL/REST状态改变API、Service Worker劫持与缓存投毒、CSPT2CSRF、CSRF→账户接管→业务影响完整攻击链、AI大模型辅助PoC生成与Token校验逻辑审计
 version: 3.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/csrf-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/csrf-testing/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/csrf-testing/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/csrf-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/csrf-testing/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/csrf-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/csrf-testing/…')`，不要相对 `references/legacy/` 解析。

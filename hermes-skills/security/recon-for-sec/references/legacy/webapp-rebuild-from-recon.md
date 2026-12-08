@@ -1,16 +1,17 @@
-<!-- archived from /root/.hermes/skills/security/webapp-rebuild-from-recon/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/webapp-rebuild-from-recon/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/webapp-rebuild-from-recon/SKILL.md on 2026-10-21 -->
-
 ---
 name: webapp-rebuild-from-recon
+aliases: ["源码丢了怎么恢复", "照着目标复刻一套系统", "从抓包还原接口文档", "把对方系统抄一遍"]
 description: "重建丢失源码的Web应用: 源码包+架构+API文档。触发: 恢复源码, 源码丢了, 复刻系统, 一模一样。"
 version: 1.0.0
 license: MIT
 platforms: [windows, linux, macos]
 
 ---
+
+<!-- archived from /root/.hermes/skills/security/webapp-rebuild-from-recon/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/webapp-rebuild-from-recon/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/webapp-rebuild-from-recon/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/webapp-rebuild-from-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/webapp-rebuild-from-recon/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/webapp-rebuild-from-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/webapp-rebuild-from-recon/…')`，不要相对 `references/legacy/` 解析。

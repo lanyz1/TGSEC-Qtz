@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/chrome-mcp-troubleshooting/SKILL.md on 2026-10-21 -->
-
 ---
 name: chrome-mcp-troubleshooting
+aliases: ["MCP扩展没连上", "浏览器扩展掉了", "MCP连不上浏览器", "Chrome工具一直报错"]
 description: >-
  测绘引擎·Diagnose and fix Claude in Chrome MCP extension connectivity issues. Use when
  mcp__claude-in-chrome__* tools fail, return "Browser extension is not connected", or
@@ -9,6 +8,8 @@ description: >-
 owned: true
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/chrome-mcp-troubleshooting/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/chrome-mcp-troubleshooting`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/chrome-mcp-troubleshooting/…')`，不要相对 `references/legacy/` 解析。
 

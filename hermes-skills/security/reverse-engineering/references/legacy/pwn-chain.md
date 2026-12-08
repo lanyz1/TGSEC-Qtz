@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/pwn-chain/SKILL.md on 2026-10-21 -->
-
 ---
 name: pwn-chain
+aliases: ["本地能打通远程一打就崩", "写个稳定能打的exp", "堆题远程打不通", "内核pwn起不来"]
 description: |
  从逆向走到可用利用 (Working Exploit) 的全链路工程化方法。
  适用场景：拿到了二进制 + 漏洞点 + 目标环境，需要写出一个能稳定打通的 exploit（不是只能本地复现一下、远程一打就崩的脚本）。
@@ -9,6 +8,8 @@ description: |
  核心工具链：pwntools + GEF/pwndbg + ROPgadget/Ropper + one_gadget + libc-database + qemu-system 内核调试。
  触发关键词：pwn、栈溢出、堆溢出、ROP、ret2libc、ret2csu、one_gadget、libc-database、堆利用、tcache、fastbin、unsorted bin、kernel pwn、kROP、SMEP、SMAP、KASLR、modprobe_path、pwntools、GEF、pwndbg。
 ---
+
+<!-- archived from /root/.hermes/skills/security/pwn-chain/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/pwn-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/pwn-chain/…')`，不要相对 `references/legacy/` 解析。
 

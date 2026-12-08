@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/tls-fingerprint-impersonation/SKILL.md on 2026-10-21 -->
-
 ---
 name: tls-fingerprint-impersonation
+aliases: ["JA4指纹对不上被拦", "改ClientHello装浏览器", "TLS指纹怎么伪装", "对方查指纹不放行"]
 description: Spoof TLS ClientHello and JA4 fingerprints for browser impersonation.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -15,6 +14,8 @@ related_skills:
   - stealth-browser-launch
   - humanize-automation
 ---
+
+<!-- archived from /root/.hermes/skills/security/tls-fingerprint-impersonation/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/tls-fingerprint-impersonation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tls-fingerprint-impersonation/…')`，不要相对 `references/legacy/` 解析。
 

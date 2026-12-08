@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/vuln-analysis-agent-vibe/SKILL.md on 2026-10-21 -->
-
 ---
 name: vuln-analysis-agent-vibe
+aliases: ["综合分析器跑一下", "帮我把漏洞归归类", "这批漏洞怎么排优先级"]
 description: Vulnerability Analysis Agent — 漏洞综合分析器
 ---
+
+<!-- archived from /root/.hermes/skills/security/vuln-analysis-agent-vibe/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/vuln-analysis-agent-vibe`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/vuln-analysis-agent-vibe/…')`，不要相对 `references/legacy/` 解析。
 

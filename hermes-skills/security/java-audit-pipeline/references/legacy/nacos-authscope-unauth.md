@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/nacos-authscope-unauth/SKILL.md on 2026-10-21 -->
-
 ---
 name: nacos-authscope-unauth
+aliases: ["nacos不用登录能建号", "nacos配置全读到了", "v3鉴权接口直接加管理员", "没凭证也能发全权限", "3x300323鉴权作"]
 description: >-
   Nacos 3.x（3.0.0~3.2.3）鉴权作用域错配：UserControllerV3/RoleControllerV3/PermissionControllerV3
   落在默认关闭的 OPEN_API 作用域，无需任何凭证即可建号 → 绑自定义角色 → 发 *:* 权限 → 登录 → 读写全部配置，
@@ -10,6 +9,8 @@ description: >-
   未授权建管理员、nacos-authscope、鉴权作用域错配时使用。
   默认 L2 读配置；建号前先 --check-only 确认；不得改生产 admin 密码。
 ---
+
+<!-- archived from /root/.hermes/skills/security/nacos-authscope-unauth/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/nacos-authscope-unauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/nacos-authscope-unauth/…')`，不要相对 `references/legacy/` 解析。
 

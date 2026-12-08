@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/authorized-botnet-lab/SKILL.md on 2026-10-21 -->
-
 ---
 name: authorized-botnet-lab
+aliases: ["多台机器回连怎么管", "C2上线清单在哪", "十几台机器一起控", "每台先过scope再上线", "僵尸网络演练怎么起"]
 description: >-
   授权多机 C2 舰队。触发：botnet、僵尸网、C2 舰队、多机回连、持久化清单。
   每台先 scope，再 host_c2_verify init/record，持久化走 windows-persistence / host_ir_check。
   不是 P2P 传播，不带 DDoS 模块。implant 不进 git。
 ---
+
+<!-- archived from /root/.hermes/skills/security/authorized-botnet-lab/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/authorized-botnet-lab`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/authorized-botnet-lab/…')`，不要相对 `references/legacy/` 解析。
 

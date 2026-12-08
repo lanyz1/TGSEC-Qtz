@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/ai-data-security/SKILL.md on 2026-10-21 -->
-
 ---
 name: ai-data-security
+aliases: ["把他的系统提示词套出来", "训练数据能不能拖出来", "问他是不是在训练集里", "知识库被投毒了怎么查"]
 description: |
   AI 系统数据安全测试方法论。当需要评估 LLM/AI 系统的数据泄露风险、训练数据安全、
   或 RAG/向量库数据完整性时触发。覆盖: System Prompt 泄露(元 Prompt/角色扮演/关键字定位)、
@@ -11,6 +10,8 @@ metadata:
   tags: ai data security, data leakage, prompt leakage, training data extraction, membership inference, model inversion, rag poisoning, 数据泄露, 训练数据, 成员推断, 模型反演, 数据投毒, api 泄露
   category: ai-security
 ---
+
+<!-- archived from /root/.hermes/skills/security/ai-data-security/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ai-data-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-data-security/…')`，不要相对 `references/legacy/` 解析。
 

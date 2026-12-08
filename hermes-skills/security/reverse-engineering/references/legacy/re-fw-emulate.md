@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-fw-emulate/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-fw-emulate
+aliases: ["固件能不能跑起来", "QEMU仿真固件", "路由器固件模拟", "固件跑起来就崩"]
 description: >
   固件仿真：QEMU 用户态/全系统。
   触发词：仿真、QEMU、firmadyne、跑固件
 capabilities: [emulation]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-fw-emulate/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-fw-emulate`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-fw-emulate/…')`，不要相对 `references/legacy/` 解析。
 

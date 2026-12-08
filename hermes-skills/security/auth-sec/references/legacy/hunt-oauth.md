@@ -1,8 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-oauth/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/hunt-oauth/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/hunt-oauth/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-oauth
 description: "Hunting skill for oauth vulnerabilities. Built from 19 public bug bounty reports. Use when hunting oauth on any target."
@@ -12,6 +7,11 @@ license: MIT
 category: redteam
 tags: [oauth, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-oauth/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hunt-oauth/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/hunt-oauth/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-oauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-oauth/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-oauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-oauth/…')`，不要相对 `references/legacy/` 解析。

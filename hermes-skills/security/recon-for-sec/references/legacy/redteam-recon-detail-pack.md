@@ -1,9 +1,9 @@
-<!-- archived from /root/.hermes/skills/security/redteam-recon-detail-pack/SKILL.md on 2026-10-21 -->
-
 ---
 name: redteam-recon-detail-pack
 description: Domain routing and boundary guidance for authorized reconnaissance and information gathering, including subdomain enumeration, port scanning, directory discovery…
 ---
+
+<!-- archived from /root/.hermes/skills/security/redteam-recon-detail-pack/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/redteam-recon-detail-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-recon-detail-pack/…')`，不要相对 `references/legacy/` 解析。
 

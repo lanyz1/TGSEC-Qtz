@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/puzzle-slider-captcha-bypass/SKILL.md on 2026-10-21 -->
-
 ---
 name: puzzle-slider-captcha-bypass
+aliases: ["拼图滑块怎么过", "验证码缺口距离算不出来", "拼图滑块拖不过去", "爆破被滑块挡了"]
 description: "Use when 绕过 GoCaptcha(go-captcha) 拼图滑块验证码。"
 ---
+
+<!-- archived from /root/.hermes/skills/security/puzzle-slider-captcha-bypass/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/puzzle-slider-captcha-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/puzzle-slider-captcha-bypass/…')`，不要相对 `references/legacy/` 解析。
 

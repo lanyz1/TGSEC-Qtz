@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/java-framework-deserialization-family/SKILL.md on 2026-10-21 -->
-
 ---
 name: java-framework-deserialization-family
+aliases: ["Spring内存马怎么打", "Shiro一直打不进去", "Fastjson版本怎么绕", "内存马会不会被杀"]
 description: "Java框架漏洞利用时使用。触发: Spring, Shiro, Fastjson, 内存马。"
 version: 1.0.0
 license: MIT
@@ -11,6 +10,8 @@ metadata:
     tags: [pentest, java, spring, shiro, fastjson, deserialization, memory-shell, surveyengine-absorbed]
     related_skills: [web-deserialization, heapdump-credential-hunter, server-getshell-playbook, surveyengine-knowledge-pack]
 ---
+
+<!-- archived from /root/.hermes/skills/security/java-framework-deserialization-family/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/java-framework-deserialization-family`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/java-framework-deserialization-family/…')`，不要相对 `references/legacy/` 解析。
 

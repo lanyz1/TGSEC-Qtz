@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/jwt-attack-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: jwt-attack-methodology
 description: "JWT Token 攻击方法论。当响应头/Cookie 中出现 eyJ 开头的字符串（三段式 base64，Header.Payload.Signature）、Authorization: Bearer token、API 返回 token/access_token…"
@@ -7,6 +5,8 @@ metadata:
   tags: "jwt,json web token,authentication,token,none-algorithm,weak-secret,bearer,eyJ,jwt_tool,HS256,RS256,kid,jku,算法混淆,密钥爆破,alg none,claims篡改"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/jwt-attack-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/jwt-attack-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/jwt-attack-methodology/…')`，不要相对 `references/legacy/` 解析。
 

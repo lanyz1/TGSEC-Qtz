@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/re-variant/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-variant
+aliases: ["两个样本是不是同源", "补丁diff对比一下", "函数匹配跑一遍看看", "这变种是从哪冒出来的"]
 type: atomic
 description: >
   二进制变体/补丁对比：函数匹配、N-day 补丁 diff、变体溯源与相似度分析。
   触发词：二进制对比、补丁对比、N-day、变体分析、BinDiff、函数匹配、样本相似。
 capabilities: [binary-diffing]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-variant/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-variant`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-variant/…')`，不要相对 `references/legacy/` 解析。
 

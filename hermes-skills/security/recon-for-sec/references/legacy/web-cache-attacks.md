@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/web-cache-attacks/SKILL.md on 2026-10-21 -->
-
 ---
 name: web-cache-attacks
 description: "Web缓存投毒/欺骗测试时使用。触发: 缓存投毒, cache poisoning, 未键控头, 缓存欺骗。"
@@ -11,6 +9,8 @@ metadata:
     tags: [pentest, cache, poisoning, deception, unkeyed, x-forwarded-host, surveyengine-absorbed]
     related_skills: [http-smuggling-protocol-abuse, web-logic-bypass-family, surveyengine-knowledge-pack]
 ---
+
+<!-- archived from /root/.hermes/skills/security/web-cache-attacks/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/web-cache-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web-cache-attacks/…')`，不要相对 `references/legacy/` 解析。
 

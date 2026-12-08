@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/n8n-form-trigger-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: n8n-form-trigger-rce
+aliases: ["表单触发能读服务器文件", "工作流平台打命令执行", "webhook那接口能利用吗", "低代码平台读文件怎么读"]
 description: "Use when n8n workflow automation. File read + RCE."
 ---
+
+<!-- archived from /root/.hermes/skills/security/n8n-form-trigger-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/n8n-form-trigger-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/n8n-form-trigger-rce/…')`，不要相对 `references/legacy/` 解析。
 

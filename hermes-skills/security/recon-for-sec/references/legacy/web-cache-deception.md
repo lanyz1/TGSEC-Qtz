@@ -1,10 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/web-cache-deception/SKILL.md on 2026-10-21 -->
-
 ---
 name: web-cache-deception
 description: >-
   Web cache deception and poisoning playbook. Use when CDN, reverse proxy, or application caching may serve sensitive authenticated content to other users due to path confusion or cache key manipulation.
 ---
+
+<!-- archived from /root/.hermes/skills/security/web-cache-deception/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/web-cache-deception`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web-cache-deception/…')`，不要相对 `references/legacy/` 解析。
 

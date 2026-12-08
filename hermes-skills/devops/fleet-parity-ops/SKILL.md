@@ -460,8 +460,18 @@ cmd = ["sshpass", "-p", PW, "ssh"] + SSH + ["root@" + jump, outer]
 
 ```bash
 cd /root/.hermes/arsenal && TGSEC_REPO=/root/TGSEC-Qtzuu /usr/bin/python3 arsenal_build.py
-# 三台输出必须同为：total 2883 / enabled 683 / disabled 2200 / legacy 1856
+# 三台输出必须同为：total 2661 / enabled 785 / disabled 1876 / legacy 1856（2026-12-08 实测）
 ```
+
+### 9.4.1 远端有 `arsenal_keeper.py` 时 build 会撞车（2026-12-08 `.31` 实测）
+
+`.31` 上有本机没有的 `arsenal_keeper.py`（卡片改动守护：检测到改动自动跑 `arsenal_build.py` + `post_rebuild_gate.py`）。你在 ssh 会话里手动 build 时两者并发，`arsenal.db` 在 publish 阶段被对方替换：
+
+- 现象：probe 报 `db_bytes: 28672` / `idx_total: 0` / `idx_enabled: 0`，而 `ls -la` 看主库是 363MB → **读到的是 build 中间态，不是真坏**
+- 残留物：`arsenal.db.new-wal`（365MB）+ `.new-shm`，既占磁盘又让下次 publish 再撞
+- 修法：`rm -f arsenal.db.new arsenal.db.new-wal arsenal.db.new-shm` → 重跑一次 build（确认输出 `"published": ..., "bytes": 384802816`）→ selftest + gate 复验
+- 判据：`post_rebuild_gate.py` 报 `✗ term_df 缺失（全文 DF 表没建）` = publish 没走完（term_df 在 publish 尾部写入），不是 `build_termdf.py` 丢了
+- 预防：同步前 `pgrep -f arsenal_keeper` 看有没有在跑；在跑就等它完成或先停，别并发
 
 ### 9.5 终检表（这一步是交付物，不是过程）
 

@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/public-poc-provenance-triage/SKILL.md on 2026-10-21 -->
-
 ---
 name: public-poc-provenance-triage
+aliases: ["这POC是真能打通吗", "POC只在实验室有效", "公开exp靠不靠谱"]
 description: Use when judging if a public PoC is real or lab-only.
 ---
+
+<!-- archived from /root/.hermes/skills/security/public-poc-provenance-triage/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/public-poc-provenance-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/public-poc-provenance-triage/…')`，不要相对 `references/legacy/` 解析。
 

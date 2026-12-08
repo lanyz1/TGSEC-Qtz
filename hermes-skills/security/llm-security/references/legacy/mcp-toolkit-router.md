@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/mcp-toolkit-router/SKILL.md on 2026-10-21 -->
-
 ---
 name: mcp-toolkit-router
+aliases: ["浏览器自动化该用哪个", "JS运行时hook怎么搞", "过CF用啥爬", "动态加密逆向走哪个工具"]
 description: "MCP 工具箱按需调用路由：chrome-devtools（动态 hook/XHR 拦截/DOM 分析）+ jshook（JS 运行时 hook/加密逆向）+ scrapling（CF 绕过爬虫）。触发：需要浏览器自动化/JS hook/动态加密逆向/anti-bot 绕过时使用。"
 ---
+
+<!-- archived from /root/.hermes/skills/security/mcp-toolkit-router/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/mcp-toolkit-router`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/mcp-toolkit-router/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/idor-broken-object-authorization/SKILL.md on 2026-10-21 -->
-
 ---
 name: idor-broken-object-authorization
+aliases: ["对象ID没做权限校验", "换个租户ID能读到数据", "字段能越权写进去吗", "只校验登录没校验归属"]
 description: >-
   IDOR and broken object authorization testing playbook. Use when requests expose object identifiers, tenant boundaries, writable fields, or missing object-level authorization checks.
 ---
+
+<!-- archived from /root/.hermes/skills/security/idor-broken-object-authorization/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/idor-broken-object-authorization`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/idor-broken-object-authorization/…')`，不要相对 `references/legacy/` 解析。
 

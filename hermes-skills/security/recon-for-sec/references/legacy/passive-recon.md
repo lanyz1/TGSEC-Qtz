@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/passive-recon/SKILL.md on 2026-10-21 -->
-
 ---
 name: passive-recon
+aliases: ["不碰目标先摸摸底", "FOFA上先搜一遍", "纯被动收集资产", "多引擎交叉比对资产"]
 description: "纯被动 OSINT 情报收集，不触碰目标。当需要在不被目标察觉的情况下收集资产情报、在正式渗透前做预研、或通过 FOFA/Quake/Hunter 等搜索引擎发现暴露资产时使用。同时适用于需要从多引擎交叉比对获取完整资产视图的场景"
 metadata:
   tags: "osint,passive,fofa,quake,hunter,被动侦察,情报收集,资产发现,搜索引擎,whois,dns"
   category: "recon"
 ---
+
+<!-- archived from /root/.hermes/skills/security/passive-recon/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/passive-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/passive-recon/…')`，不要相对 `references/legacy/` 解析。
 

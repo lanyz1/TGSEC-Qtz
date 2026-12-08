@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-console/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-console
+aliases: ["Switch游戏包怎么拆", "PS4固件什么结构", "老游戏卡带怎么读", "模拟器存档能改吗"]
 description: >
   现代主机与复古平台逆向：Switch NSO/NPDM 容器与加密分区、PS4/PS5 ORBIS 结构、SDK 库指纹；复古 ROM 头/卡带格式/存档与 Cheat 码。
   触发词：主机逆向、Switch、NSO、NPDM、PS4、PS5、ORBIS、Xbox、复古、ROM、NES、GBA、模拟器、Cheat。
 capabilities: [console-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-console/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-console`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-console/…')`，不要相对 `references/legacy/` 解析。
 

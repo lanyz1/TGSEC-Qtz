@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/subdomain-enum/SKILL.md on 2026-10-21 -->
-
 ---
 name: subdomain-enum
+aliases: ["先把子域名跑一遍", "子域爆破加证书透明", "看看有没有DNS接管", "子域名批量收集"]
 description: >-
  子域名枚举全链：Subfinder/Amass/OneForAll 被动枚举 → DNS 爆破 → 证书透明度 →
  DNS 接管检测 → 存活探测。用户提到子域名枚举/子域爆破/DNS 接管 时使用。
 version: 1.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/subdomain-enum/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/subdomain-enum`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/subdomain-enum/…')`，不要相对 `references/legacy/` 解析。
 

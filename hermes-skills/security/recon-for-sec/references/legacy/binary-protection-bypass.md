@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/binary-protection-bypass/SKILL.md on 2026-10-21 -->
-
 ---
 name: binary-protection-bypass
+aliases: ["开了canary还能溢出吗", "PIE开着怎么找基址", "checksec一看全红", "NX开了怎么写shellcode", "RELRO全开还能改got吗"]
 description: >-
   测绘引擎·Binary protection bypass playbook. Use when identifying and bypassing ASLR, PIE, NX
   /DEP, stack canary, RELRO, FORTIFY_SOURCE, CET, and MTE protections in ELF binaries to e
   nable exploitation.
 ---
+
+<!-- archived from /root/.hermes/skills/security/binary-protection-bypass/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/binary-protection-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/binary-protection-bypass/…')`，不要相对 `references/legacy/` 解析。
 

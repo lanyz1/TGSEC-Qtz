@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/electron-app-source-recon/SKILL.md on 2026-10-21 -->
-
 ---
 name: electron-app-source-recon
+aliases: ["想把国产客户端源码扒出来", "electron应用怎么反编译", "客户端源码能全量走读吗", "asar包解开看源码"]
 description: Electron 应用源码深挖与复刻。触发 Electron 源码分析、复刻国产软件、全量源码走读。
 ---
+
+<!-- archived from /root/.hermes/skills/security/electron-app-source-recon/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/electron-app-source-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/electron-app-source-recon/…')`，不要相对 `references/legacy/` 解析。
 

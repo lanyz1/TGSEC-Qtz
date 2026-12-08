@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/orm-json-key-sqli/SKILL.md on 2026-10-21 -->
-
 ---
 name: orm-json-key-sqli
+aliases: ["json字段拼接能注吗", "排序参数能不能注", "查询条件塞对象能注", "报错里带sql语句"]
 description: "Use when Sequelize/MikroORM/HoneySQL. ORM SQLi."
 ---
+
+<!-- archived from /root/.hermes/skills/security/orm-json-key-sqli/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/orm-json-key-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/orm-json-key-sqli/…')`，不要相对 `references/legacy/` 解析。
 

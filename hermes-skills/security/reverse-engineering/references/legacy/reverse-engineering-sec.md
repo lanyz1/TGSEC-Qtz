@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/reverse-engineering-sec/SKILL.md on 2026-10-21 -->
-
 ---
 name: reverse-engineering-sec
+aliases: ["逆向专家手册在哪", "拿到样本先干啥", "二进制逆向整体思路", "逆向该从哪下手"]
 description: "SKILL: 逆向工程 — 专家攻击手册"
 ---
+
+<!-- archived from /root/.hermes/skills/security/reverse-engineering-sec/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/reverse-engineering-sec`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/reverse-engineering-sec/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/re-ai-model/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-ai-model
+aliases: ["onnx模型文件怎么解", "权重能不能直接提出来", "pth文件结构怎么还原", "模型文件里有没有藏水印"]
 description: >
   AI 模型文件逆向与静态分析：ONNX/PyTorch/Safetensors/TFLite 格式解析、
   网络结构还原、权重提取、文件级水印分析（权重 pattern/metadata/tensor hash/embedding 异常）。
   触发词：模型文件、权重提取、ONNX解析、safetensors、pth分析、pt文件、模型结构还原、文件级水印
 capabilities: [ai-model-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-ai-model/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-ai-model`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-ai-model/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/re-python/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-python
+aliases: ["pyc能给反编译吗", "python写的东西怎么拆", "pyinstaller打的包怎么解", "exe是py打包的怎么拆", "pyc反编译出来乱码"]
 type: atomic
 description: >
   Python 打包/混淆样本分析：PyInstaller/PyArmor/Nuitka/Cython 解包、pyc 版本识别与反编译。
   触发词：Python打包、PyInstaller、PyArmor、pyc、python exe、Python 样本、打包样本。
 capabilities: [bytecode-parser]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-python/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-python`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-python/…')`，不要相对 `references/legacy/` 解析。
 

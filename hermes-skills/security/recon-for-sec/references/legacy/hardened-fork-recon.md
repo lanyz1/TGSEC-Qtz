@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/hardened-fork-recon/SKILL.md on 2026-10-21 -->
-
 ---
 name: hardened-fork-recon
+aliases: ["加固过的分支怎么打", "先列已加固的点再找漏", "二开版本还有啥弱点"]
 description: "打加固/二开分支时用:先取已加固清单,再找残留弱面。"
 version: 1.0.0
 license: MIT
 platforms: [linux, macos, windows]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hardened-fork-recon/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hardened-fork-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hardened-fork-recon/…')`，不要相对 `references/legacy/` 解析。
 

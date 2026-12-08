@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/kestra-unauth-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: kestra-unauth-rce
+aliases: ["编排面板没登录能建流程吗", "configs后缀绕白名单", "workflow平台能直接命令执行吗", "这套调度系统打不打穿"]
 description: >-
   Kestra OSS CVE-2026-49869：AuthenticationFilter endsWith("/configs") 白名单后缀匹配绕过
   → 未授权创建并执行任意 workflow → RCE。影响 <1.0.45 / <1.3.21。
   CVSS 10.0 CRITICAL，在野利用，exploit 可用。KEV 2026-09-02。
   用户提到 Kestra / CVE-2026-49869 / workflow orchestration RCE / /api/v1/flows 时使用。
 ---
+
+<!-- archived from /root/.hermes/skills/security/kestra-unauth-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/kestra-unauth-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/kestra-unauth-rce/…')`，不要相对 `references/legacy/` 解析。
 

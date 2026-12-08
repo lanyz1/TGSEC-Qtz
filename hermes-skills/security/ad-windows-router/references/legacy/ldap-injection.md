@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/ldap-injection/SKILL.md on 2026-10-21 -->
-
 ---
 name: ldap-injection
+aliases: ["登录框输星号返回所有人", "ldap注入怎么测", "统一认证那个口子能注吗", "报错说括号不匹配"]
 description: LDAP 注入检测与利用。当目标有 LDAP 认证入口（企业登录/SSO/统一认证）、发现 389/636/3268/3269 端口、URL 参数中出现 uid/cn/ou/dc 等 LDAP 属性名、或后端使用 LDAP 进行用户查询时使用。LDAP 注入与 SQL…
 metadata:
   tags: "ldap,injection,LDAP注入,认证绕过,搜索过滤器,active directory,389,636,blind ldap,域环境"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/ldap-injection/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ldap-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ldap-injection/…')`，不要相对 `references/legacy/` 解析。
 

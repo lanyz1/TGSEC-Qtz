@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/vm-and-bytecode-reverse/SKILL.md on 2026-10-21 -->
-
 ---
 name: vm-and-bytecode-reverse
+aliases: ["题里是自定义虚拟机", "看不懂的字节码怎么逆", "迷宫题跑不出正确路径", "分发器循环绕不出来"]
 description: >-
   测绘引擎·Custom VM and bytecode reverse engineering playbook. Use when CTF challenges or pro
   tected software implement custom virtual machines with proprietary bytecode, dispatcher 
   loops, or maze-style challenges.
 ---
+
+<!-- archived from /root/.hermes/skills/security/vm-and-bytecode-reverse/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/vm-and-bytecode-reverse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/vm-and-bytecode-reverse/…')`，不要相对 `references/legacy/` 解析。
 

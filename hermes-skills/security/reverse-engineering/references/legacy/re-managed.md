@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/re-managed/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-managed
+aliases: ["dnSpy反编译全是混淆", "VBA宏怎么看", "托管代码怎么逆", "浏览器插件能不能逆"]
 type: gateway
 description: >
   托管代码逆向网关。编排：识别运行时 → 反编译 → 去混淆 → 恶意场景转 [[re-malware]]。
@@ -9,6 +8,8 @@ description: >
   触发词：.NET、dnSpy、ILSpy、Java、jar、字节码、PowerShell混淆、VBA宏、JS去混淆、托管代码、managed code。
 capabilities: [bytecode-parser, deobfuscation]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-managed/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-managed`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-managed/…')`，不要相对 `references/legacy/` 解析。
 

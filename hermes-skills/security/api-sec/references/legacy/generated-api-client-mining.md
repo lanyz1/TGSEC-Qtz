@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/generated-api-client-mining/SKILL.md on 2026-10-21 -->
-
 ---
 name: generated-api-client-mining
+aliases: ["前端包里翻接口清单", "SPA的接口怎么全扒出来", "生成的客户端能捡接口", "从js里扒全部接口"]
 description: "Use when a SPA ships an OpenAPI-generated API client."
 version: 1.0.0
 metadata:
   tags: "api,openapi,nestjs,swagger,spa,bundle,recon,admin,idore"
   category: "recon"
 ---
+
+<!-- archived from /root/.hermes/skills/security/generated-api-client-mining/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/generated-api-client-mining`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/generated-api-client-mining/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-sandbox/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-sandbox
+aliases: ["分析样本在哪跑安全", "搭个隔离环境", "跑之前先打个快照", "沙箱里跑会不会漏"]
 description: >
   沙箱环境搭建（动态分析强制前置）。
   触发词：沙箱、隔离环境、firejail、VM快照、安全运行
 capabilities: [sandbox-setup]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-sandbox/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-sandbox`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-sandbox/…')`，不要相对 `references/legacy/` 解析。
 

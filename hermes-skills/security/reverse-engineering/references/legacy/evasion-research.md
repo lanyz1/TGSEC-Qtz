@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/evasion-research/SKILL.md on 2026-10-21 -->
-
 ---
 name: evasion-research
+aliases: ["找现成的高星loader", "不知道用啥免杀技术", "搜点别人写的加载器"]
 description: "GitHub 安全研究方法论：搜索 GitHub 上的免杀/Loader/C2 技术仓库，分析代码模式，提取新技术入库。当知识库中没有针对当前检测环境的免杀技术时使用——先搜索 GitHub 高星仓库，分析代码后写入 evasion-techniques-db.json 或 loader-components-db.json 入库"
 metadata:
   tags: "research,github,evasion,loader,shellcode,technique,knowledge-base,规避研究,检测绕过,bypass研究,规避检测"
   category: "evasion"
 ---
+
+<!-- archived from /root/.hermes/skills/security/evasion-research/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/evasion-research`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/evasion-research/…')`，不要相对 `references/legacy/` 解析。
 

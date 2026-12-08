@@ -1,6 +1,5 @@
 ---
 name: php-audit-pipeline
-aliases: ["PHP源码怎么整套审下来", "白盒审计从哪开始下手", "先把路由捋一遍再挖", "怎么避免审出一堆假漏洞"]
 description: PHP Web 全链路白盒代码安全审计流水线（多文件版编排）。作为总编排参考，按 Sink 类型调用各子审计 skill（`php-route-mapper/php-auth-audit/php-route-tracer/php-*-audit`），并复用统一输出与分级标准。
 ---
 

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/java-injection-audit/SKILL.md on 2026-10-21 -->
-
 ---
 name: java-injection-audit
+aliases: ["SQL注入点在哪找", "命令执行能不能打通", "源码注入类漏洞审计是干什么的"]
 description: |
   Java 源码注入类漏洞审计。当在 Java 白盒审计中需要检测注入类漏洞时触发。
   覆盖 6 种注入: SQL 注入(JDBC/MyBatis/Hibernate/JPA)、命令注入(Runtime.exec/ProcessBuilder)、
@@ -11,6 +10,8 @@ metadata:
   tags: java injection, sql injection, command injection, ssrf, spel, ognl, ldap injection, mybatis, hibernate, jpa, nosql, 注入审计, java source audit
   category: code-audit
 ---
+
+<!-- archived from /root/.hermes/skills/security/java-injection-audit/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/java-injection-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/java-injection-audit/…')`，不要相对 `references/legacy/` 解析。
 

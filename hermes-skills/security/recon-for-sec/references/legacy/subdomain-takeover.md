@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/subdomain-takeover/SKILL.md on 2026-10-21 -->
-
 ---
 name: subdomain-takeover
+aliases: ["子域名被抢注了", "CNAME悬空能接管", "云资源释放了域名还在"]
 description: >-
   测绘引擎·Subdomain takeover detection and exploitation playbook. Use when targets have dangl
   ing CNAME/NS/MX records pointing to deprovisioned cloud resources, expired third-party s
   ervices, or unclaimed SaaS tenants that an attacker can register to serve content under 
   the victim's domain.
 ---
+
+<!-- archived from /root/.hermes/skills/security/subdomain-takeover/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/subdomain-takeover`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/subdomain-takeover/…')`，不要相对 `references/legacy/` 解析。
 

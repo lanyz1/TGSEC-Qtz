@@ -1,15 +1,16 @@
-<!-- archived from /root/.hermes/skills/security/poc-agent/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/poc-agent/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/poc-agent/SKILL.md on 2026-10-21 -->
-
 ---
 name: poc-agent
+aliases: ["指纹出来找poc", "本地poc库里搜", "poc验证脚本跑一遍", "按指纹对已知漏洞", "基于指纹识别结果te"]
 description: >-
   测绘引擎·基于指纹识别结果（tech_stack），优先匹配本地 POC；在用户明确授权时补充联网搜索 POC，并通过 http_test.py 验证已知漏洞。 工作流程：读取
   指纹识别结果 → 提取关键字搜索本地与联网 POC → 整理待验证清单 → 解析 POC 定义 → 构造 http_test.py 命令 → 评估匹配器 → 回填 findin
   gs。
 ---
+
+<!-- archived from /root/.hermes/skills/security/poc-agent/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/poc-agent/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/poc-agent/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/poc-agent`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/poc-agent/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/poc-agent`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/poc-agent/…')`，不要相对 `references/legacy/` 解析。

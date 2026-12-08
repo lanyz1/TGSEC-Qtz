@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/linux-security-bypass/SKILL.md on 2026-10-21 -->
-
 ---
 name: linux-security-bypass
+aliases: ["rbash限制怎么绕出去", "只读文件系统写不进去", "命令被审计全记下来了", "noexec目录还能执行吗"]
 description: >-
   Linux security mechanism bypass playbook. Use when facing restricted bash/rbash, read-only or noexec filesystems, AppArmor, SELinux, seccomp filters, or audit logging that must be evaded during post-exploitation.
 ---
+
+<!-- archived from /root/.hermes/skills/security/linux-security-bypass/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/linux-security-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/linux-security-bypass/…')`，不要相对 `references/legacy/` 解析。
 

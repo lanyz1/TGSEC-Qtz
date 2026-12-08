@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-format-pe/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-format-pe
+aliases: ["exe的节表怎么看", "导入表导出了啥", "TLS回调里藏了东西", "老Delphi程序怎么定位", "格式解析DOSNT"]
 description: >
   PE 格式解析：DOS/NT 头、节表、导入导出、TLS 回调、Rich Header、证书表。
   触发词：PE格式、解析exe、section表、Delphi、VB6、vmt、MSVBVM60、RTTI、老程序
 capabilities: [pe-parser]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-format-pe/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-format-pe`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-format-pe/…')`，不要相对 `references/legacy/` 解析。
 

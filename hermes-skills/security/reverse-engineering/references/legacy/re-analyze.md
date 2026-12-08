@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/re-analyze/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-analyze
+aliases: ["帮我看看这个样本", "这个文件是干什么的", "逆向该从哪开始", "脱壳找密钥怎么弄"]
 type: entry
 description: >
   逆向分析唯一入口。流程：环境探测(probe.sh) → 偏好询问(分析目标/反编译器/深度/报告/平台) →
@@ -9,6 +8,8 @@ description: >
   触发词：分析、逆向、reverse、RE、帮我看看这个文件、这个样本是干什么的、
   脱壳、找密钥、破解、固件分析、恶意软件分析、analyze this binary。
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-analyze/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-analyze`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-analyze/…')`，不要相对 `references/legacy/` 解析。
 

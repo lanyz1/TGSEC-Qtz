@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/dotnet-reverse/SKILL.md on 2026-10-21 -->
-
 ---
 name: dotnet-reverse
+aliases: ["dnSpy反编译看源码", "这dll是.NET写的怎么逆", "C#程序混淆了怎么还原", "红队工具反编译看逻辑"]
 description: .NET / C# 二进制逆向。当目标是 .NET assembly（PE 头含 CLR、.exe/.dll 托管程序）、C# 编译产物（含 NativeAOT）、红队 Sharp* 工具（Rubeus / SharpHound / SharpHound 等）、.NET 混淆程序（ConfuserEx / SmartAssembly / Babel / Eazfuscator）、.NET loader / info-stealer / 套壳 malware 时使用。优先用 dnSpyEx + de4dot，需要 AI 直接操作时联动 dnSpy MCP。不用于纯 native 二进制（走 reverse-engineering / ida-reverse）。
 license: MIT
 compatibility: Requires a filesystem-based code agent or CLI with shell access, Windows host preferred (dnSpyEx 是 Windows GUI)；Linux/macOS 可用 ILSpy/de4dot CLI + mono/dotnet runtime。
@@ -9,6 +8,8 @@ allowed-tools: Bash Read Write Edit Glob Grep Task WebFetch WebSearch
 metadata:
  user-invocable: "false"
 ---
+
+<!-- archived from /root/.hermes/skills/security/dotnet-reverse/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/dotnet-reverse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/dotnet-reverse/…')`，不要相对 `references/legacy/` 解析。
 

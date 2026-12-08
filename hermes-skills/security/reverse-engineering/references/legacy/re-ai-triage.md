@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/re-ai-triage/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-ai-triage
+aliases: ["拿到个模型文件从哪看", "ai模型分析从哪进", "模型泄露了怎么查", "只有一个接口怎么评估"]
 type: atomic
 description: >
   AI 模型分析第一入口（分流器）：识别输入形态——模型文件走文件层逆向（re-ai-model）、
@@ -9,6 +8,8 @@ description: >
   触发词：AI模型分析、AI模型安全、模型文件、模型泄露、模型逆向、模型分析入口。
 capabilities: [triage]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-ai-triage/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-ai-triage`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-ai-triage/…')`，不要相对 `references/legacy/` 解析。
 

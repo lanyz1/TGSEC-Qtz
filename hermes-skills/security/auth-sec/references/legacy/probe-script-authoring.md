@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/probe-script-authoring/SKILL.md on 2026-10-21 -->
-
 ---
 name: probe-script-authoring
+aliases: ["写个探针脚本", "1day模板怎么加路由", "脚本里授权闸门怎么加", "探测脚本模板放哪"]
 description: Use when 写 tools/ops 探针脚本、加 1day 模板路由或自检授权闸门。
 ---
+
+<!-- archived from /root/.hermes/skills/security/probe-script-authoring/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/probe-script-authoring`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/probe-script-authoring/…')`，不要相对 `references/legacy/` 解析。
 

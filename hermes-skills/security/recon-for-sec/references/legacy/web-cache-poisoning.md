@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/web-cache-poisoning/SKILL.md on 2026-10-21 -->
-
 ---
 name: web-cache-poisoning
 description: >-
@@ -11,6 +9,8 @@ description: >-
  WAF 绕过走 evasion；HTTP 走私走 http-request-smuggling。
 version: 1.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/web-cache-poisoning/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/web-cache-poisoning`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web-cache-poisoning/…')`，不要相对 `references/legacy/` 解析。
 

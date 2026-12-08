@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/handlebars-ast-injection-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: handlebars-ast-injection-rce
+aliases: ["handlebars模板能打吗", "模板注入能不能rce", "模板渲染报错是不是注入了", "node模板引擎注入点"]
 description: "Use when Handlebars.js templates. AST inject RCE."
 ---
+
+<!-- archived from /root/.hermes/skills/security/handlebars-ast-injection-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/handlebars-ast-injection-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/handlebars-ast-injection-rce/…')`，不要相对 `references/legacy/` 解析。
 

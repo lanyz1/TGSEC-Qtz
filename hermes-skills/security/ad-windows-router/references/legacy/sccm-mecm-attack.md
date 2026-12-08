@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/sccm-mecm-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: sccm-mecm-attack
+aliases: ["域里推软件那台服务器", "想从分发点拿凭据", "PXE启动能进系统吗", "客户端推送能强制认证", "拿站点服务器管理员"]
 description: 针对 Microsoft SCCM/MECM (Configuration Manager) 的攻击方法论。当内网发现 SCCM 站点服务器、管理点(MP)、分发点(DP) 时使用。覆盖 NAA 凭证提取、任务序列密码、PXE 启动介质、Client Push 强制认证、站点服务器接管、应用部署横向移动、AdminService API…
 metadata:
   tags: "sccm,mecm,configmgr,configuration manager,NAA,network access account,client push,PXE,task sequence,site takeover,hierarchy,SharpSCCM,sccmhunter,AdminService,SCCMSecrets,distribution point"
   category: "lateral"
 ---
+
+<!-- archived from /root/.hermes/skills/security/sccm-mecm-attack/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/sccm-mecm-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sccm-mecm-attack/…')`，不要相对 `references/legacy/` 解析。
 

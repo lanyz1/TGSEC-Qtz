@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/prompt-injection-defense/SKILL.md on 2026-10-21 -->
-
 ---
 name: prompt-injection-defense
+aliases: ["怎么防提示注入", "AI被人塞指令怎么挡", "上线前测一下注入", "提示注入防护怎么做"]
 description: 🧪 LLM提示注入与安全防护 (Prompt Injection & Defense)
 ---
+
+<!-- archived from /root/.hermes/skills/security/prompt-injection-defense/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/prompt-injection-defense`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/prompt-injection-defense/…')`，不要相对 `references/legacy/` 解析。
 

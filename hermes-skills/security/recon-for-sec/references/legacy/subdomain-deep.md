@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/subdomain-deep/SKILL.md on 2026-10-21 -->
-
 ---
 name: subdomain-deep
+aliases: ["子域名挖不全怎么办", "多源一起挖子域", "上了CDN怎么挖子域", "常规枚举不够用了"]
 description: "深度子域名挖掘，多源联合枚举。当需要最大化子域名发现覆盖率、常规 DNS 枚举结果不足、或目标使用了 CDN/通配符 DNS 时使用。联合 DNS 爆破、OSINT 引擎、爬虫三种方式交叉发现"
 metadata:
   tags: "recon,subdomain,dns,osint,crawl,子域名,枚举,爆破,DNS,资产发现,amass,subfinder"
   category: "recon"
 ---
+
+<!-- archived from /root/.hermes/skills/security/subdomain-deep/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/subdomain-deep`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/subdomain-deep/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/hunt-ssrf/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-ssrf
 description: Hunting skill for ssrf vulnerabilities. Built from 15 public bug bounty reports including AWS metadata SSRF (HackerOne $25k Analytics PDF, Shopify Exchange $25k, Capital One 106M-record breach, Dropbox/HelloSign $4,913), GCP metadata SSRF (Snapchat $4k), Azure IMDS SSRF (Azure DevOps $15k chain, ChatGPT Custom Actions MSRC), DNS rebinding SSRF (Concrete CMS, GitLab UrlBlocker), gopher-protocol-to-Redis-RCE (Yahoo Mail $15k), link-preview SSRF (Reddit Matrix $6k), and headless-browser PDF-generator SSRF chains. Use when hunting SSRF on any target — OOB Collaborator confirmation mandatory for blind cases.
 sources: github, hackerone_public, portswigger_research, binarysecurity_research
 report_count: 34
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-ssrf/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-ssrf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-ssrf/…')`，不要相对 `references/legacy/` 解析。
 

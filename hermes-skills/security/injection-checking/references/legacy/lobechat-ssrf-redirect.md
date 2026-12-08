@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/lobechat-ssrf-redirect/SKILL.md on 2026-10-21 -->
-
 ---
 name: lobechat-ssrf-redirect
+aliases: ["聊天前端跳转能打内网", "让服务器替我访问内网", "对话页跳转地址没校验", "改个跳转就进内网了"]
 description: "Use when LobeChat/Lobe found. SSRF via redirect."
 ---
+
+<!-- archived from /root/.hermes/skills/security/lobechat-ssrf-redirect/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/lobechat-ssrf-redirect`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/lobechat-ssrf-redirect/…')`，不要相对 `references/legacy/` 解析。
 

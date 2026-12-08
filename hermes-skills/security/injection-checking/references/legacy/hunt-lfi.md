@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-lfi/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-lfi
 description: "Hunt Local File Inclusion (LFI), Remote File Inclusion (RFI), and Path Traversal — /etc/passwd read, log poisoning → RCE, PHP filter-chain RCE (no upload needed), php:// / data:// / zip:// / phar:// wrappers, RFI via allow_url_include, directory traversal read/write/delete. Covers OOB/blind LFI confirmation and false-positive discipline. Use when hunting file-include or path-traversal bugs on any target."
@@ -9,6 +7,8 @@ license: MIT
 category: redteam
 tags: [lfi, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-lfi/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-lfi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-lfi/…')`，不要相对 `references/legacy/` 解析。
 

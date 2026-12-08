@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/ai-agent-rulebook/SKILL.md on 2026-10-21 -->
-
 ---
 name: ai-agent-rulebook
+aliases: ["agent规则文件在哪", "找用户的AI规则配置", "提示词规则文件怎么翻", "agent的rule文件"]
 description: >-
   测绘引擎·Use when finding/compiling user's AI-agent rule files.
 owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/ai-agent-rulebook/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ai-agent-rulebook`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-agent-rulebook/…')`，不要相对 `references/legacy/` 解析。
 

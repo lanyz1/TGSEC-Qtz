@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/ggex-market-maker-api/SKILL.md on 2026-10-21 -->
-
 ---
 name: ggex-market-maker-api
+aliases: ["做市系统前端有个LFI", "Vite那个任意文件读", "按这套复刻打法走一遍"]
 description: >-
   测绘引擎·GGEX做市系统Vite+LFI+无认证FastAPI后端复刻打法。遇到类似目标按此手册执行。
 ---
+
+<!-- archived from /root/.hermes/skills/security/ggex-market-maker-api/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ggex-market-maker-api`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ggex-market-maker-api/…')`，不要相对 `references/legacy/` 解析。
 

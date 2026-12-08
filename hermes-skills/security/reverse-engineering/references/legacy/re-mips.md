@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-mips/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-mips
+aliases: ["路由器固件怎么逆", "mipsel大端还是小端", "延迟槽看着晕"]
 description: >
   MIPS 架构逆向与路由器固件分析方法论：延迟槽、$gp 调用约定、大小端判断、httpd 定位。
   触发词：MIPS、mipsel、路由器固件、嵌入式、延迟槽、big-endian、大端、小端、httpd、busybox
 capabilities: [arch-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-mips/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-mips`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-mips/…')`，不要相对 `references/legacy/` 解析。
 

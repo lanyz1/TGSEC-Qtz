@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/re-forensics/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-forensics
+aliases: ["内存dump怎么分析", "这样本什么来路", "上VirusTotal查一下", "这波攻击是谁干的"]
 type: gateway
 description: >
   内存取证/威胁情报网关。编排：转储来源 → 内存取证 → 线索提取 → 情报关联。
@@ -9,6 +8,8 @@ description: >
   触发词：内存取证、memdump分析、威胁情报、样本背景、VirusTotal、MISP、forensics、threat intelligence。
 capabilities: [memory-forensics, threat-intel, mobile-forensics]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-forensics/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-forensics/…')`，不要相对 `references/legacy/` 解析。
 

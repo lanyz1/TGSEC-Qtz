@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/signed-api-gate-oracle-hunt/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/signed-api-gate-oracle-hunt/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/signed-api-gate-oracle-hunt/SKILL.md on 2026-10-21 -->
-
 ---
 name: signed-api-gate-oracle-hunt
+aliases: ["签名算不出来怎么逆", "易支付网关签名怎么破", "带nonce的接口怎么打"]
 description: Use when API gated by sign/nonce/HMAC you cannot forge. 含聚合支付/易支付网关契约逆推与配置载体定位。
 ---
+
+<!-- archived from /root/.hermes/skills/security/signed-api-gate-oracle-hunt/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/signed-api-gate-oracle-hunt/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/signed-api-gate-oracle-hunt/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/signed-api-gate-oracle-hunt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/signed-api-gate-oracle-hunt/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/signed-api-gate-oracle-hunt`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/signed-api-gate-oracle-hunt/…')`，不要相对 `references/legacy/` 解析。

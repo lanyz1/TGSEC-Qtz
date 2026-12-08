@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/bloodhound-enum/SKILL.md on 2026-10-21 -->
-
 ---
 name: bloodhound-enum
+aliases: ["域里用户组怎么全捞出来", "域内攻击路径怎么分析", "域信任关系怎么查"]
 description: 使用 BloodHound.py 进行 Active Directory 信息采集。当需要枚举域内用户、组、计算机、会话、ACL、信任关系，分析域内攻击路径时使用。BloodHound.py 是 BloodHound 的 Python…
 metadata:
   tags: "bloodhound,AD,域渗透,Active Directory,LDAP,Kerberos,枚举,ACL,信任关系,攻击路径,域控"
   category: "tool"
 ---
+
+<!-- archived from /root/.hermes/skills/security/bloodhound-enum/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/bloodhound-enum`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/bloodhound-enum/…')`，不要相对 `references/legacy/` 解析。
 

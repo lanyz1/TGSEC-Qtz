@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/ad-domain-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: ad-domain-attack
+aliases: ["进了域环境怎么打", "systeminfo看到Domain", "88389端口开着", "有域账号密码下一步"]
 description: Active Directory 域环境攻击全链路。当目标主机在域环境中（systeminfo 显示 Domain 非 WORKGROUP）、发现 88/389/636 端口、或获取到域用户凭据时使用。…
 metadata:
   tags: "ad,domain,kerberos,kerberoasting,asrep,delegation,dcsync,golden ticket,acl,域,域控,横向移动,ntlm,bloodhound,zerologon,CVE-2020-1472,netlogon"
   category: "lateral"
   mitre_attack: "T1558.003,T1558.004,T1003.006,T1550.002,T1550.003,T1098,T1484"
 ---
+
+<!-- archived from /root/.hermes/skills/security/ad-domain-attack/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ad-domain-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ad-domain-attack/…')`，不要相对 `references/legacy/` 解析。
 

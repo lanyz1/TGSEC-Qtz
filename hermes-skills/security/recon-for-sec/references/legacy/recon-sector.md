@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/recon-sector/SKILL.md on 2026-10-21 -->
-
 ---
 name: recon-sector
+aliases: ["按行业批量找目标", "同行公司一起测", "行业库批量扩域名", "这个行业还有哪些站"]
 description: Parameterized sector recon using sector database.
 version: 2.0.0
 revision_date: 2026-07-25
@@ -19,6 +18,8 @@ related_skills:
   - deep-invade
   - recon-playbook
 ---
+
+<!-- archived from /root/.hermes/skills/security/recon-sector/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/recon-sector`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/recon-sector/…')`，不要相对 `references/legacy/` 解析。
 

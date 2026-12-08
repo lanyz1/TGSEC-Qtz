@@ -1,8 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-xss/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/hunt-xss/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/hunt-xss/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-xss
 description: "Hunting skill for xss vulnerabilities. Built from 174 public bug bounty reports. Use when hunting xss on any target."
@@ -12,6 +7,11 @@ license: MIT
 category: redteam
 tags: [xss, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-xss/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hunt-xss/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/hunt-xss/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-xss`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-xss/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-xss`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-xss/…')`，不要相对 `references/legacy/` 解析。

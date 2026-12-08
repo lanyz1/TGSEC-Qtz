@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/deserialization-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: deserialization-methodology
 description: "不安全反序列化漏洞利用。当发现 Base64 编码的 Cookie/参数、Python pickle 数据、PHP serialized 字符串(O:4:...)、Java serialized 数据(rO0AB...)时使用。可直接获取 RCE"
@@ -7,6 +5,8 @@ metadata:
   tags: "insecure_deserialization,deserialization,insecure deserialization,pickle,unserialize,php,java,rce"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/deserialization-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/deserialization-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/deserialization-methodology/…')`，不要相对 `references/legacy/` 解析。
 

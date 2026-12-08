@@ -1,13 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/command-injection-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/command-injection-testing/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/command-injection-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: command-injection-testing
 description: OS命令注入深度测试技能：全平台命令连接符/分隔符、空格/关键字/通配符绕过、WAF绕过、无回显外带、沙箱逃逸
 version: 2.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/command-injection-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/command-injection-testing/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/command-injection-testing/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/command-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/command-injection-testing/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/command-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/command-injection-testing/…')`，不要相对 `references/legacy/` 解析。

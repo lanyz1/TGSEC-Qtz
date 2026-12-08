@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/keycloak-reset-flow-bypass/SKILL.md on 2026-10-21 -->
-
 ---
 name: keycloak-reset-flow-bypass
+aliases: ["keycloak重置密码能绕过", "忘记密码那步能不能跳", "改密码不验旧密码", "认证面板的重置流程要绕"]
 description: "Use when Keycloak found. Reset-credentials bypass."
 ---
+
+<!-- archived from /root/.hermes/skills/security/keycloak-reset-flow-bypass/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/keycloak-reset-flow-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/keycloak-reset-flow-bypass/…')`，不要相对 `references/legacy/` 解析。
 

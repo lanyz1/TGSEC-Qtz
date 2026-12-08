@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/python-basehttp-panel/SKILL.md on 2026-10-21 -->
-
 ---
 name: python-basehttp-panel
+aliases: ["http.server写的登录页", "python起的小面板", "py起的小面板怎么进", "登录框是http.server写的", "面板默认口令试过没"]
 description: "Use for Python BaseHTTP/http.server custom login panels."
 version: 0.1.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/python-basehttp-panel/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/python-basehttp-panel`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/python-basehttp-panel/…')`，不要相对 `references/legacy/` 解析。
 

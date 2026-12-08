@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-api-misconfig/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-api-misconfig
 description: "Hunt API security misconfiguration — mass assignment, JWT attacks, prototype pollution, HTTP verb tampering. Mass assignment: send {is_admin:true, role:admin, verified:true} on profile/account/reset endpoints — server blindly applies. JWT: alg=none, weak HMAC bruteforce, kid path traversal, JWK injection, token confusion. Prototype pollution: __proto__ injection in JSON merge / Object.assign / lodash _.merge → polluted prototype reaches sink (RCE in Node, XSS in browser). HTTP verb: GET-bypass-CSRF, X-HTTP-Method-Override, TRACE enabled. Detection: API responses with extra fields, JWTs in headers (decode at jwt.io). CORS misconfiguration (reflect-any-origin, null origin, subdomain-regex bypass, postMessage) is owned by hunt-cors. Use when hunting API misconfigs, JWT flaws, mass-assignment, prototype pollution."
@@ -9,6 +7,8 @@ license: MIT
 category: redteam
 tags: [api, misconfiguration, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-api-misconfig/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-api-misconfig`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-api-misconfig/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,6 +1,5 @@
 ---
 name: python-pack-reverse
-aliases: ["Nuitka打包的怎么逆向", "卡密授权包认个族", "PYZ里抽模块名"]
 description: >-
   Nuitka / PyInstaller 授权包认族、列 TOC、抽 auth 模块名。
   触发：Nuitka、PyInstaller、PYZ、onefile、pyc 逆向。

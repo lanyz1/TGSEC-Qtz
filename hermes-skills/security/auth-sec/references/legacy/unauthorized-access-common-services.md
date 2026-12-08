@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/unauthorized-access-common-services/SKILL.md on 2026-10-21 -->
-
 ---
 name: unauthorized-access-common-services
+aliases: ["redis没密码直接进", "rsync能同步下来吗", "hadoopyarn能提权吗", "h2控制台能进吗", "常见服务裸奔怎么打"]
 description: >-
   Unauthorized access playbook for common exposed services. Use when Redis, Rsync, PHP-FPM, AJP/Ghostcat, Hadoop YARN, H2 Console, or similar management interfaces are exposed without authentication.
 ---
+
+<!-- archived from /root/.hermes/skills/security/unauthorized-access-common-services/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/unauthorized-access-common-services`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/unauthorized-access-common-services/…')`，不要相对 `references/legacy/` 解析。
 

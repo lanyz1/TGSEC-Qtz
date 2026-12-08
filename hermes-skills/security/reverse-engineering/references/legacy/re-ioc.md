@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-ioc/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-ioc
+aliases: ["提取IOC写报告", "YARA规则怎么写", "样本hash整理一下", "分析报告要哪些内容"]
 description: >
   IOC 提取与 YARA 规则、报告结构。
   触发词：IOC、YARA、写规则、分析报告、hash列表
 capabilities: [threat-intel]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-ioc/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-ioc`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-ioc/…')`，不要相对 `references/legacy/` 解析。
 

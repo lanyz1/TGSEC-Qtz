@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-fw-extract/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-fw-extract
+aliases: ["binwalk拆不开", "固件怎么解包", "hex文件怎么还原", "拿到固件先干啥"]
 description: >
   固件提取与解包：binwalk/unblob、magic 扫描、字节序。
   触发词：固件、binwalk、解包固件、firmware、IoT、MCU、8051、AVR、PIC、MSP430、Intel HEX、.hex
 capabilities: [firmware-extraction]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-fw-extract/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-fw-extract`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-fw-extract/…')`，不要相对 `references/legacy/` 解析。
 

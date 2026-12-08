@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-harmonyos/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-harmonyos
+aliases: ["鸿蒙hap包怎么拆", "abc字节码怎么看", "方舟编译器逆不动", "鸿蒙应用想看看"]
 description: >
   鸿蒙（HarmonyOS）应用逆向：hap/hsp/har 包结构、ArkTS 字节码（.abc、ArkCompiler）分析。
   触发词：鸿蒙、HarmonyOS、hap、ArkTS、abc 字节码、方舟编译器
 capabilities: [bytecode-parser]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-harmonyos/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-harmonyos`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-harmonyos/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-behavior/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-behavior
+aliases: ["这马到底干了啥", "它在哪写的启动项", "有没有注入别的进程", "对一下对应哪个技战术"]
 description: >
   恶意行为分析：持久化、注入、进程树、文件/注册表、ATT&CK 映射。
   触发词：行为分析、持久化、注册表、进程注入、它在干什么
 capabilities: [malware-behavior]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-behavior/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-behavior`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-behavior/…')`，不要相对 `references/legacy/` 解析。
 

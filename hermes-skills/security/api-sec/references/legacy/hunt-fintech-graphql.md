@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/hunt-fintech-graphql/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-fintech-graphql
 description: "Hunt fintech-specific GraphQL vulnerabilities: money-movement mutations (transfers, redemptions, withdrawals, card top-ups), ledger/balance/portfolio query IDOR, decimal-precision and rounding abuse, idempotency-key bypass enabling double-spend, KYC/PII field-level authorization gaps, and admin-override mutations reachable via mass assignment. Distinct from hunt-graphql, which owns generic GraphQL discovery and IDOR/mutation methodology — this skill owns the delta introduced when a GraphQL layer sits in front of a ledger, wallet, payments, banking, brokerage, or lending backend, where a resolver bug moves real money instead of just leaking data. Use when hunting a fintech, banking, payments, wallet, neobank, brokerage, or lending target that exposes a GraphQL API, or when a schema/response includes balance, transfer, ledger, redeem, quote, KYC, or account-linking fields."
 sources: owasp_api_top10_2023, public_research
 report_count: 0
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-fintech-graphql/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-fintech-graphql`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-fintech-graphql/…')`，不要相对 `references/legacy/` 解析。
 

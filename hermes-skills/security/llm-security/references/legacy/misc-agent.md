@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/misc-agent/SKILL.md on 2026-10-21 -->
-
 ---
 name: misc-agent
+aliases: ["扫出来全是403怎么绕", "子域名被人接管了", "安全头缺失一堆", "开放重定向能打吗", "CORS配置宽松能利用吗"]
 description: >-
   测绘引擎·负责外围攻击面与协议边界安全检测：信息泄露/开放重定向/CORS/CSP/安全头/目录索引/子域名接管/401-403绕过/Web缓存欺骗/Clickjacking/
   Host头攻击
 ---
+
+<!-- archived from /root/.hermes/skills/security/misc-agent/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/misc-agent`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/misc-agent/…')`，不要相对 `references/legacy/` 解析。
 

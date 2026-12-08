@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/upload-insecure-files/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/upload-insecure-files/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/upload-insecure-files/SKILL.md on 2026-10-21 -->
-
 ---
 name: upload-insecure-files
+aliases: ["文件上传点怎么测", "上传只限了前端后缀", "改个contenttype就过了", "上传目录能不能直接访问"]
 description: >-
   Insecure file upload playbook. Use when testing upload validation, storage paths, processing pipelines, preview behavior, overwrite risks, and upload-to-RCE chains.
 ---
+
+<!-- archived from /root/.hermes/skills/security/upload-insecure-files/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/upload-insecure-files/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/upload-insecure-files/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/upload-insecure-files`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/upload-insecure-files/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/upload-insecure-files`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/upload-insecure-files/…')`，不要相对 `references/legacy/` 解析。

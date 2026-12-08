@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/llm-selfhost-planning/SKILL.md on 2026-10-21 -->
-
 ---
 name: llm-selfhost-planning
+aliases: ["自己搭模型要买什么卡", "租云GPU划算吗", "开源模型硬件怎么选", "算一下自建要多少钱"]
 description: >-
   测绘引擎·Size hardware & rent cloud GPUs to self-host open LLMs.
 owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/llm-selfhost-planning/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/llm-selfhost-planning`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/llm-selfhost-planning/…')`，不要相对 `references/legacy/` 解析。
 

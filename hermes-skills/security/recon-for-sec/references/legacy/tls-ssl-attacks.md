@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/tls-ssl-attacks/SKILL.md on 2026-10-21 -->
-
 ---
 name: tls-ssl-attacks
+aliases: ["Heartbleed还能打吗", "testssl扫一遍看看", "证书钉扎怎么绕", "0RTT重放能成吗", "攻击方法论POODLE"]
 description: |
   TLS/SSL 攻击方法论：POODLE、DROWN、Heartbleed、BEAST、CRIME/BREACH、
   Logjam、FREAK、Sweet32、ROBOT、Raccoon、证书钉扎绕过、0-RTT 重放、
@@ -10,6 +9,8 @@ description: |
   POODLE、DROWN、Heartbleed、0-RTT replay、downgrade attack、testssl。
 version: "1.0"
 ---
+
+<!-- archived from /root/.hermes/skills/security/tls-ssl-attacks/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/tls-ssl-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/tls-ssl-attacks/…')`，不要相对 `references/legacy/` 解析。
 

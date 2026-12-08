@@ -1,6 +1,5 @@
 ---
 name: webapp-rebuild-from-recon
-aliases: ["源码丢了怎么恢复", "照着目标复刻一套系统", "从抓包还原接口文档", "把对方系统抄一遍"]
 description: "重建丢失源码的Web应用: 源码包+架构+API文档。触发: 恢复源码, 源码丢了, 复刻系统, 一模一样。"
 version: 1.0.0
 license: MIT

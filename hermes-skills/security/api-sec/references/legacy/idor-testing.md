@@ -1,13 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/idor-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/idor-testing/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/idor-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: idor-testing
 description: IDOR越权访问深度测试高级专业技能：水平/垂直越权/BOLA/BFLA、可预测标识符逆向(UUIDv1时间戳/熵分析/顺序ID)、多租户与跨租户SaaS隔离失效、LLM/AI平台对象越权(Langflow/Chainlit案例)、关系链IDOR、间接对象引用绕过、批量分配/原型污染、自动化BOLA检测方法论
 version: 3.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/idor-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/idor-testing/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/idor-testing/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/idor-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/idor-testing/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/idor-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/idor-testing/…')`，不要相对 `references/legacy/` 解析。

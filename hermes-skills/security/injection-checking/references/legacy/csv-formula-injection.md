@@ -1,15 +1,16 @@
-<!-- archived from /root/.hermes/skills/security/csv-formula-injection/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/csv-formula-injection/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/csv-formula-injection/SKILL.md on 2026-10-21 -->
-
 ---
 name: csv-formula-injection
+aliases: ["导出表格公式能执行吗", "CSV里塞等号会不会弹", "Excel打开导出文件中招"]
 description: >-
   CSV and spreadsheet formula injection playbook. Use when an application
   exports user-controlled data to CSV, TSV, XLSX, or other spreadsheet formats
   that downstream users open in Excel, LibreOffice, or Google Sheets.
 ---
+
+<!-- archived from /root/.hermes/skills/security/csv-formula-injection/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/csv-formula-injection/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/csv-formula-injection/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/csv-formula-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/csv-formula-injection/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/csv-formula-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/csv-formula-injection/…')`，不要相对 `references/legacy/` 解析。

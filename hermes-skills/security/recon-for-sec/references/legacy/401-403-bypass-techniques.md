@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/401-403-bypass-techniques/SKILL.md on 2026-10-21 -->
-
 ---
 name: 401-403-bypass-techniques
 description: >-
@@ -7,6 +5,8 @@ description: >-
   els, API endpoints, or restricted paths. Covers path manipulation, HTTP method tampering
   , header injection, protocol downgrade, and automated bypass tools.
 ---
+
+<!-- archived from /root/.hermes/skills/security/401-403-bypass-techniques/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/401-403-bypass-techniques`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/401-403-bypass-techniques/…')`，不要相对 `references/legacy/` 解析。
 

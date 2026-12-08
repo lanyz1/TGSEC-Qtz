@@ -1,15 +1,16 @@
-<!-- archived from /root/.hermes/skills/security/windows-exe-crack-methodology/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/windows-exe-crack-methodology/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/windows-exe-crack-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: windows-exe-crack-methodology
+aliases: ["先静态看再打补丁", "exe破解从哪下手", "改完还要重链接吗", "爆破点怎么找"]
 description: "Crack Windows EXE auth: static RE first, then patch/relink."
 version: 1.0.0
 license: internal
 
 ---
+
+<!-- archived from /root/.hermes/skills/security/windows-exe-crack-methodology/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/windows-exe-crack-methodology/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/windows-exe-crack-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-exe-crack-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-exe-crack-methodology/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-exe-crack-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-exe-crack-methodology/…')`，不要相对 `references/legacy/` 解析。

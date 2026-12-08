@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/java-deserialization/SKILL.md on 2026-10-21 -->
-
 ---
 name: java-deserialization
+aliases: ["ysoserial生成的链打不通", "Shiro的rememberme能不能打", "PHP反序列化有没有链"]
 description: >-
  Java/PHP/.NET 反序列化漏洞利用：ysoserial 链构造、常见框架（Shiro/WebLogic/FastJson/Jackson/Log4Shell）
  的反序列化 RCE、PHP/Python 反序列化。用户提到反序列化/ysoserial/Shiro/WebLogic RCE 时使用。
 version: 1.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/java-deserialization/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/java-deserialization`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/java-deserialization/…')`，不要相对 `references/legacy/` 解析。
 

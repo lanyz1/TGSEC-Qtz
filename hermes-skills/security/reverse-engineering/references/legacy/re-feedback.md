@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-feedback/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-feedback
+aliases: ["这次复盘写下来入库", "经验怎么沉淀进去", "提交一条踩坑心得", "这个坑值得记一条"]
 type: gateway
 description: >
   经验反馈元网关。三源收集（会话复盘/文章扫描/手动输入）→ 蒸馏脱敏 → 归域 → 三档处理（发表 issue/本地入库/不入库）。
   触发词：反馈经验、经验入库、提交经验、经验复盘、心得沉淀、lessons learned。
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-feedback/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-feedback`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-feedback/…')`，不要相对 `references/legacy/` 解析。
 

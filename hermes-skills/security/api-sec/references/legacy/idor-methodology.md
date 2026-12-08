@@ -1,8 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/idor-methodology/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/idor-methodology/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/idor-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: idor-methodology
 description: IDOR 不安全直接对象引用与未授权访问检测与利用。当 API/URL 中出现 user_id、account、订单号、文件名等可预测标识符，或需要测试水平越权（访问他人数据）、垂直越权（普通用户获取 admin…
@@ -10,6 +5,11 @@ metadata:
   tags: "idor,insecure direct object reference,privilege_escalation,authorization,access-control,bola,越权,水平越权,垂直越权,权限绕过,对象引用,绕过,hpp,文件越权,批量操作,api,permission,role,admin,user_id,account,权限,token,session,jwt,接口越权,未授权访问"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/idor-methodology/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/idor-methodology/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/idor-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/idor-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/idor-methodology/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/idor-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/idor-methodology/…')`，不要相对 `references/legacy/` 解析。

@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-ntlm-info/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-ntlm-info
 description: "Hunt NTLM/Negotiate information disclosure on internet-reachable IIS/SharePoint/Exchange. Anonymous NTLM Type-2 challenge capture leaks NetBIOS domain, internal DNS forest, computer name, AD timestamp via AV_PAIRS structure. Default Windows-installer hostnames (WIN-XXXXXXXXXXX pattern) signal lazy provisioning. Use when target advertises `WWW-Authenticate: NTLM` or `Negotiate` headers anonymously."
@@ -9,6 +7,8 @@ license: MIT
 category: redteam
 tags: [ntlm, information-disclosure, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-ntlm-info/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-ntlm-info`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-ntlm-info/…')`，不要相对 `references/legacy/` 解析。
 

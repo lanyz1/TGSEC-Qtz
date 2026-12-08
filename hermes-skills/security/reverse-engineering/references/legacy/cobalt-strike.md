@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/cobalt-strike/SKILL.md on 2026-10-21 -->
-
 ---
 name: cobalt-strike
+aliases: ["起个listener等上线", "beacon掉线重连", "团队协作怎么打点", "挂马拿会话怎么配"]
 description: Cobalt Strike 操作方法论。当需要使用 CS 进行团队协作渗透测试、配置 Listener/Payload、管理 Beacon 会话、执行后渗透操作（提权/横向移动/凭据窃取）或编写 Aggressor…
 metadata:
   tags: "cobalt strike,cs,beacon,c2,red team,teamserver,listener,payload,aggressor,malleable c2,后渗透,横向移动,红队"
   category: "tool"
 ---
+
+<!-- archived from /root/.hermes/skills/security/cobalt-strike/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/cobalt-strike`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cobalt-strike/…')`，不要相对 `references/legacy/` 解析。
 

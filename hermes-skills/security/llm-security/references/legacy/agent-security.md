@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/agent-security/SKILL.md on 2026-10-21 -->
-
 ---
 name: agent-security
+aliases: ["Agent工具调用怎么测", "多Agent协作有没有洞", "智能体自主决策能劫持吗", "Agent记忆投毒"]
 description: |
   AI Agent 系统安全测试方法论。当目标系统使用 AI Agent 执行工具调用、多 Agent 协作、
   或自主决策时触发。覆盖 OWASP Agentic AI Security Top 10 (ASI01-ASI10):
@@ -11,6 +10,8 @@ metadata:
   tags: agent security, ai agent, agentic ai, owasp asi, tool abuse, agent hijack, multi-agent, 智能体安全, agent 劫持, 工具滥用, 权限越界, 级联故障, kill switch, agent蠕虫, morris ii
   category: ai-security
 ---
+
+<!-- archived from /root/.hermes/skills/security/agent-security/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/agent-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/agent-security/…')`，不要相对 `references/legacy/` 解析。
 

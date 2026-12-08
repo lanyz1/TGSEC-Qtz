@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/macos-security-bypass/SKILL.md on 2026-10-21 -->
-
 ---
 name: macos-security-bypass
+aliases: ["TCC权限怎么绕", "Gatekeeper拦了怎么过", "把SIP关掉", "沙箱里怎么跑出来"]
 description: >-
   测绘引擎·macOS security bypass playbook. Use when targeting macOS endpoints and need to bypa
   ss TCC, Gatekeeper, SIP, sandbox, code signing, or entitlement-based protections during 
   authorized red team or pentest engagements.
 ---
+
+<!-- archived from /root/.hermes/skills/security/macos-security-bypass/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/macos-security-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/macos-security-bypass/…')`，不要相对 `references/legacy/` 解析。
 

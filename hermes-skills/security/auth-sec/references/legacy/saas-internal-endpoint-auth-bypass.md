@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/saas-internal-endpoint-auth-bypass/SKILL.md on 2026-10-21 -->
-
 ---
 name: saas-internal-endpoint-auth-bypass
+aliases: ["内部RPC接口没鉴权", "preAuthSign能不能免密进", "内部命名空间直接调", "内部服务漏配鉴权"]
 description: "SaaS内部RPC命名空间漏配鉴权+preAuthSign免密接管链。"
 ---
+
+<!-- archived from /root/.hermes/skills/security/saas-internal-endpoint-auth-bypass/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/saas-internal-endpoint-auth-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/saas-internal-endpoint-auth-bypass/…')`，不要相对 `references/legacy/` 解析。
 

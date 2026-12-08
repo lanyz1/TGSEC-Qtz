@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/saml-sso-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: saml-sso-attack
+aliases: ["签名剥离还能登进去", "交换断言把身份换掉", "metadata里捞证书", "单点登录断言伪造"]
 description: Attack SAML SSO via XSW, signature strip, metadata extract.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -15,6 +14,8 @@ related_skills:
   - exchange-owa-attack
   - api-noauth-hunt
 ---
+
+<!-- archived from /root/.hermes/skills/security/saml-sso-attack/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/saml-sso-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/saml-sso-attack/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/cmdi-command-injection/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/cmdi-command-injection/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/cmdi-command-injection/SKILL.md on 2026-10-21 -->
-
 ---
 name: cmdi-command-injection
+aliases: ["能不能执行系统命令", "拼个分号试试反弹", "命令注入有回显吗", "ping一下我的dnslog", "导出功能能跑命令"]
 description: >-
   Command injection playbook. Use when user input may reach shell commands, process execution, converters, import pipelines, or blind out-of-band command sinks.
 ---
+
+<!-- archived from /root/.hermes/skills/security/cmdi-command-injection/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/cmdi-command-injection/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/cmdi-command-injection/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/cmdi-command-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cmdi-command-injection/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/cmdi-command-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cmdi-command-injection/…')`，不要相对 `references/legacy/` 解析。

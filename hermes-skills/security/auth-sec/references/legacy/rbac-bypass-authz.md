@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/rbac-bypass-authz/SKILL.md on 2026-10-21 -->
-
 ---
 name: rbac-bypass-authz
+aliases: ["普通账号去打管理接口", "改个role字段成管理员", "低权token能不能越权", "批量删的时候混进别人的id", "接口换成put再试一次"]
 description: >-
  RBAC/BFLA 垂直越权：已有低权票时打管理 API、角色继承/参数提权、
  X-HTTP-Method-Override、PATCH/PUT、批量 ids、/me 写 role/authorityId、
@@ -11,6 +10,8 @@ description: >-
  水平 IDOR 走对象矩阵；GVA authorityId 走静默提权；弱 JWT 走 jwt_gql_probe。
  TG `/proxy/list` `/admin/users` 先经 tg-cloud-panel 认族。
 ---
+
+<!-- archived from /root/.hermes/skills/security/rbac-bypass-authz/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/rbac-bypass-authz`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/rbac-bypass-authz/…')`，不要相对 `references/legacy/` 解析。
 

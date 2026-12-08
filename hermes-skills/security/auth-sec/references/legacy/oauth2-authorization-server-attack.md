@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/oauth2-authorization-server-attack/SKILL.md on 2026-10-21 -->
-
 ---
 name: oauth2-authorization-server-attack
+aliases: ["客户端id能不能枚举", "授权服务器换token试试", "拿客户端id骗token", "授权码用两次还能换吗"]
 description: "OAuth2 auth-server attacks - client_id oracle, token."
 ---
+
+<!-- archived from /root/.hermes/skills/security/oauth2-authorization-server-attack/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/oauth2-authorization-server-attack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/oauth2-authorization-server-attack/…')`，不要相对 `references/legacy/` 解析。
 

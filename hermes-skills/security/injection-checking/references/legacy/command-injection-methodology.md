@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/command-injection-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: command-injection-methodology
 description: "OS命令注入的检测、利用、盲注和输出绕过。当目标有Ping/Traceroute/DNS查询等网络工具、参数传入shell命令时使用。包含分隔符大全、输出过滤绕过策略、正则匹配伪造技巧"
@@ -7,6 +5,8 @@ metadata:
   tags: "command injection,command_injection,rce,os-injection,os injection,ping,blind,output-filter,parser-bypass,命令注入,命令执行,blind command,time-based,带外,OOB"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/command-injection-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/command-injection-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/command-injection-methodology/…')`，不要相对 `references/legacy/` 解析。
 

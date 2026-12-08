@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/browser-extension-reverse/SKILL.md on 2026-10-21 -->
-
 ---
 name: browser-extension-reverse
+aliases: ["crx包怎么拆", "浏览器插件逆向", "MV3扩展怎么调试", "恶意插件看它偷啥"]
 description: >-
   浏览器扩展逆向。触发：crx、xpi、Chrome/Firefox 扩展、MV3、
   service_worker、host_permissions、<all_urls>、恶意扩展。
   普通网页 JS 走 js-reverse，不要用本卡。
 ---
+
+<!-- archived from /root/.hermes/skills/security/browser-extension-reverse/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/browser-extension-reverse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/browser-extension-reverse/…')`，不要相对 `references/legacy/` 解析。
 

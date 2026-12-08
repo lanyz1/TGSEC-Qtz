@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/re-cpp-abi/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-cpp-abi
+aliases: ["虚表怎么还原", "RTTI信息还有没有", "反编译全是类名乱码", "异常处理怎么定位"]
 type: atomic
 description: >
   现代 C++ 二进制逆向：RTTI/异常/虚表恢复、ABI 识别、mangling 解码。
   触发词：C++逆向、RTTI、虚表恢复、异常处理、C++ ABI、mangling、C++反编译。
 capabilities: [decompilation]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-cpp-abi/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-cpp-abi`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-cpp-abi/…')`，不要相对 `references/legacy/` 解析。
 

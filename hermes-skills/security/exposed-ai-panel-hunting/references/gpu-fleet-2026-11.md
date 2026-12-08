@@ -60,9 +60,9 @@ port="8265" && body="Ray Dashboard"
 
 ## 拿到的落地（本会话）
 
-- root：`52.51.65.79:8888`（ENUB1664-4，Debian 4.19，2c2G，已被第三方植入 xmr 马）、`139.30.204.212:48888`（Opentrons OT3，aarch64）
-- shell：`https://20.222.62.127` JupyterHub 开放注册，uid=1155 / Jupyter-Study-01 / Ubuntu 18.04
-- 内网横向：从 52.51.65.79（10.1.0.65）扫 10.1.0.0/24 → .20 Asterisk PBX、.29 Laravel 登录、.41/.100 SPA、.75 Shiny Server、.98 Apache
+- root：`<TARGET_IP>:8888`（<HOST>，Debian 4.19，2c2G，已被第三方植入 xmr 马）、`<TARGET_IP>:48888`（Opentrons OT3，aarch64）
+- shell：`https://<TARGET_IP>` JupyterHub 开放注册，uid=1155 / Jupyter-Study-01 / Ubuntu 18.04
+- 内网横向：从 <TARGET_IP>（10.1.0.65）扫 10.1.0.0/24 → .20 Asterisk PBX、.29 Laravel 登录、.41/.100 SPA、.75 Shiny Server、.98 Apache
 
 ## 已知假货样本（判据可复用）
 

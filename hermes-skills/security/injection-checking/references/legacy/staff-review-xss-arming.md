@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/staff-review-xss-arming/SKILL.md on 2026-10-21 -->
-
 ---
 name: staff-review-xss-arming
+aliases: ["后台审核处打存储xss", "客服审核能弹窗吗", "员工审核界面xss", "审核通过触发xss"]
 description: Use when arming stored XSS via staff review/apply flows.
 version: 1.0.0
 license: MIT
 platforms: [linux]
 ---
+
+<!-- archived from /root/.hermes/skills/security/staff-review-xss-arming/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/staff-review-xss-arming`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/staff-review-xss-arming/…')`，不要相对 `references/legacy/` 解析。
 

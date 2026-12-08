@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-disk-forensics/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-disk-forensics
+aliases: ["删掉的文件还能恢复吗", "时间线怎么拉出来", "硬盘里翻可疑文件", "ext4分区怎么查"]
 description: >
   磁盘/文件系统取证：删除恢复、时间线、可疑文件定位。
   触发词：磁盘取证、文件系统、删除恢复、时间线、ext4、NTFS
 capabilities: [disk-forensics]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-disk-forensics/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-disk-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-disk-forensics/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/2fa-otp-bypass/SKILL.md on 2026-10-21 -->
-
 ---
 name: 2fa-otp-bypass
+aliases: ["六位验证码能撞吗", "OTP没限速怎么爆", "跳过2FA直接进后台", "TOTP密钥泄露了"]
 description: "2FA/MFA/OTP绕过时使用。触发: 2FA绕过, OTP爆破, MFA bypass, TOTP, 双因素认证。"
 version: 1.0.0
 license: MIT
@@ -11,6 +10,8 @@ metadata:
     tags: [pentest, 2fa, otp, mfa, totp, bypass, account-takeover, surveyengine-absorbed]
     related_skills: [jwt-attacks, captcha-registration-bypass, frontend-auth-bypass, surveyengine-knowledge-pack]
 ---
+
+<!-- archived from /root/.hermes/skills/security/2fa-otp-bypass/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/2fa-otp-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/2fa-otp-bypass/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/upsnap-unauth-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: upsnap-unauth-rce
+aliases: ["唤醒面板没登录就能进", "局域网开机那套没认证", "面板初始管理员能直接建", "远程唤醒服务未授权打命令"]
 description: >-
  授权目标上 UpSnap（Wake-on-LAN）未认证初始超管衔接到 wake_cmd RCE：
  CVE-2026-49819 / CVE-2026-49481。用户提到 UpSnap、init-superuser、wake_cmd、
  CVE-2026-49819、CVE-2026-49481、WoL 面板未授权时使用。
  广谱 1day 仍走 1day-nuclei-kit；CVE 入库走 cve-daily-intel。
 ---
+
+<!-- archived from /root/.hermes/skills/security/upsnap-unauth-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/upsnap-unauth-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/upsnap-unauth-rce/…')`，不要相对 `references/legacy/` 解析。
 

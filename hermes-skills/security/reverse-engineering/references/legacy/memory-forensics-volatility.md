@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/memory-forensics-volatility/SKILL.md on 2026-10-21 -->
-
 ---
 name: memory-forensics-volatility
+aliases: ["内存镜像怎么取证", "dump里找注入代码", "内存里翻密码", "volatility怎么跑起来"]
 description: >-
   Memory forensics playbook using Volatility 2/3. Use when analyzing memory dumps for malware analysis, credential extraction, process investigation, code injection detection, and incident response timeline reconstruction.
 ---
+
+<!-- archived from /root/.hermes/skills/security/memory-forensics-volatility/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/memory-forensics-volatility`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/memory-forensics-volatility/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/mathjs-sandbox-escape-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: mathjs-sandbox-escape-rce
+aliases: ["计算接口能执行命令吗", "表达式求值弹shell", "公式接口传命令能跑吗", "算数接口能不能getshell"]
 description: "Use when math.js evaluate endpoint. Sandbox RCE."
 ---
+
+<!-- archived from /root/.hermes/skills/security/mathjs-sandbox-escape-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/mathjs-sandbox-escape-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/mathjs-sandbox-escape-rce/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/re-emulation/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-emulation
+aliases: ["Unicorn跑这段代码", "没硬件怎么模拟执行", "Qiling起不来怎么办", "用模拟器跑shellcode"]
 description: >
   模拟执行：Unicorn/Qiling 框架。触发词：Unicorn、Qiling、模拟执行、emulate、无硬件运行
 capabilities: [emulation]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-emulation/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-emulation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-emulation/…')`，不要相对 `references/legacy/` 解析。
 

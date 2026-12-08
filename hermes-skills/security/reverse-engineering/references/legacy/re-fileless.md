@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-fileless/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-fileless
+aliases: ["进程里没文件怎么跑起来的", "注册表里藏的东西怎么找", "内存里执行怎么查"]
 description: >
   无文件恶意软件：内存执行、持久化、PowerShell 链。
   触发词：无文件、fileless、内存执行、PowerShell 无文件、注册表持久化
 capabilities: [malware-behavior]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-fileless/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-fileless`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-fileless/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,13 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/ldap-injection-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/ldap-injection-testing/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/ldap-injection-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: ldap-injection-testing
 description: LDAP注入深度测试与域渗透联动高级技能：RFC 4515过滤器语义深度、AND/OR注入、通配符滥用横向接管、认证绕过、RDN/过滤器混淆、盲注高效提取（二分/位运算OID/OAST外带）、非标准属性与AD专属属性利用、LDAPS/StartTLS/通道绑定与NTLM Relay、Spring Data LDAP/ldap3/ldapjs等框架注入差异、WAF绕过、LDAP注入→域枚举→Kerberoasting/noPac/gMSA→提权完整攻击链、2025-2026新CVE实战（CVE-2026-46619/CVE-2026-40459/CVE-2026-58222/CVE-2026-42568）、AI大模型辅助生成Payload与审计LDAP拼接代码
 version: 3.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/ldap-injection-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ldap-injection-testing/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/ldap-injection-testing/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ldap-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ldap-injection-testing/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/ldap-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ldap-injection-testing/…')`，不要相对 `references/legacy/` 解析。

@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-whitebox/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-whitebox
+aliases: ["白盒加密的密钥怎么提", "这算法是不是白盒实现", "密钥藏在表里怎么找"]
 description: >
   白盒加密分析：白盒实现识别、密钥提取。
   触发词：白盒、whitebox、白盒加密、密钥隐藏
 capabilities: [crypto-identification, key-extraction]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-whitebox/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-whitebox`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-whitebox/…')`，不要相对 `references/legacy/` 解析。
 

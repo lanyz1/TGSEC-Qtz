@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/digitalhuman-inference-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: digitalhuman-inference-rce
+aliases: ["数字人推理接口能命令执行吗", "素材参数里塞反引号", "模型下载接口外带文件", "通用分号注入打不动这个"]
 description: >-
   数字人 / Img2Avatar / FancyTalk / MimicTalk 推理管道：
   POST /inference 的 ref_sequence 落在 bash 双引号内，反引号/$() 可 RCE，
@@ -10,6 +9,8 @@ description: >-
   fancy-digitalhuman、Img2Avatar、MimicTalk、vlm_avatar_node。
   通用 ;id 命令注入不走这张。
 ---
+
+<!-- archived from /root/.hermes/skills/security/digitalhuman-inference-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/digitalhuman-inference-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/digitalhuman-inference-rce/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/langflow-unauth-rce/SKILL.md on 2026-10-21 -->
-
 ---
 name: langflow-unauth-rce
+aliases: ["langflow没登录就能命令执行", "代码校验接口能打通吗", "换个换行符就绕过waf", "大模型工作流平台rce"]
 description: >-
  授权目标上 Langflow（Python LLM 工作流）未授权 RCE：CVE-2025-3248
  （/api/v1/validate/code 装饰器面）、CVE-2026-9198（auto_login→validate/code）、
@@ -10,6 +9,8 @@ description: >-
  403 先做路径编码差分；授权内全链（exec / IMDS 直接做）。
  广谱 1day 仍走 1day-nuclei-kit。
 ---
+
+<!-- archived from /root/.hermes/skills/security/langflow-unauth-rce/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/langflow-unauth-rce`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/langflow-unauth-rce/…')`，不要相对 `references/legacy/` 解析。
 

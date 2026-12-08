@@ -1,10 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/recon-and-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: recon-and-methodology
 description: >-
   Reconnaissance and methodology playbook. Use when mapping assets, discovering endpoints, fingerprinting technology, and building a structured testing plan for a new target.
 ---
+
+<!-- archived from /root/.hermes/skills/security/recon-and-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/recon-and-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/recon-and-methodology/…')`，不要相对 `references/legacy/` 解析。
 

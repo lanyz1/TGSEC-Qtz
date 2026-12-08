@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/hunt-mcp-security/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-mcp-security
+aliases: ["MCP服务端有没有认证", "AI工具调用接口怎么打", "mcp工具列表能随便列吗", "接进来的AI插件能不能提权"]
 description: Hunt Model Context Protocol (MCP) vulnerabilities in AI-tool integration systems.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -15,6 +14,8 @@ related_skills:
   - hunt-api-misconfig
   - hunt-auth-bypass
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-mcp-security/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-mcp-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-mcp-security/…')`，不要相对 `references/legacy/` 解析。
 

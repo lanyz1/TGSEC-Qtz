@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/react-spa-tempuser-idor-otp-chain/SKILL.md on 2026-10-21 -->
-
 ---
 name: react-spa-tempuser-idor-otp-chain
+aliases: ["window.myConfig里翻到凭据", "注册个低权号能不能越权", "OTP接口明文返回验证码", "resetAuthtoken接管管理员"]
 description: >-
   React SPA 企业门户系统完整攻击链：从 window.myConfig 挖配置凭据 →
   注册 TempRole 低权账户 → IDOR 全量用户dump → OTP API 明文泄露 绕 2FA →
@@ -18,6 +17,8 @@ references:
   - references/epiq-ddp-case-study.md
   - references/pitfalls-and-traps.md
 ---
+
+<!-- archived from /root/.hermes/skills/security/react-spa-tempuser-idor-otp-chain/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/react-spa-tempuser-idor-otp-chain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/react-spa-tempuser-idor-otp-chain/…')`，不要相对 `references/legacy/` 解析。
 

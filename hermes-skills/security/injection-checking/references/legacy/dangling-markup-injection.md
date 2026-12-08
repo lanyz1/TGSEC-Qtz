@@ -1,16 +1,17 @@
-<!-- archived from /root/.hermes/skills/security/dangling-markup-injection/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/dangling-markup-injection/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/dangling-markup-injection/SKILL.md on 2026-10-21 -->
-
 ---
 name: dangling-markup-injection
+aliases: ["有HTML注入但打不了JS", "CSP卡住脚本怎么绕", "注入没闭合标签捞token", "sanitizer把事件全删了"]
 description: >-
   测绘引擎·Dangling markup injection playbook. Use when HTML injection is possible but JavaScr
   ipt execution is blocked (CSP, sanitizer strips event handlers, WAF blocks script tags) 
   — exfiltrate CSRF tokens, session data, and page content by injecting unclosed HTML tags
    that capture subsequent page content.
 ---
+
+<!-- archived from /root/.hermes/skills/security/dangling-markup-injection/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/dangling-markup-injection/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/dangling-markup-injection/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/dangling-markup-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/dangling-markup-injection/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/dangling-markup-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/dangling-markup-injection/…')`，不要相对 `references/legacy/` 解析。

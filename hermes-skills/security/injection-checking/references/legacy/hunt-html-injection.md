@@ -1,11 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/hunt-html-injection/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-html-injection
 description: "Hunt HTML Injection — user-supplied input is rendered as raw HTML in the response without sanitisation, allowing an attacker to inject arbitrary HTML tags (but not necessarily JavaScript). Lower severity than XSS but enables phishing, UI manipulation, and credential harvesting via injected forms. Use when testing text-display surfaces (search results, profile fields, comments, error messages, feedback forms). For markup that executes JavaScript, escalate to hunt-xss."
 sources: hackerone_public, public_research
 report_count: 6
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-html-injection/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-html-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-html-injection/…')`，不要相对 `references/legacy/` 解析。
 

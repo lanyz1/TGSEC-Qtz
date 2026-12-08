@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/web-enumeration/SKILL.md on 2026-10-21 -->
-
 ---
 name: web-enumeration
 description: "Sensitive file scanning, path traversal bypass, vHost enum, .env extract, log mining, Varnish detect"
@@ -9,6 +7,8 @@ license: MIT
 category: recon
 tags: [web, enumeration, sensitive-files, path-traversal, vhost, recon]
 ---
+
+<!-- archived from /root/.hermes/skills/security/web-enumeration/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/web-enumeration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/web-enumeration/…')`，不要相对 `references/legacy/` 解析。
 

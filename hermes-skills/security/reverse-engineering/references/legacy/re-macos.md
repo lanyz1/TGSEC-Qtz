@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/re-macos/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-macos
+aliases: ["苹果app怎么逆向", "entitlements怎么看", "签名公证怎么绕过", "钥匙串里的密码怎么读", "TCC弹窗怎么绕过去"]
 type: atomic
 description: >
   macOS 原生应用逆向：App Bundle/签名公证、entitlements、沙箱与 TCC、钥匙串与 Secure Enclave。
   触发词：macOS逆向、mac app、entitlements、Secure Enclave、钥匙串、TCC、codesign、公证。
 capabilities: [macho-parser]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-macos/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-macos`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-macos/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/osint-recon/SKILL.md on 2026-10-21 -->
-
 ---
 name: osint-recon
+aliases: ["crt.sh查子域名", "whois反查同一个人", "开源情报先摸一遍"]
 description: >-
   测绘引擎四维侦察：服务器 / 网站 / 域名 /（条件）人员。
   用户提到 OSINT、开源情报、四维信息收集、WHOIS、crt.sh、旁站、作者追踪、
   人员画像时使用。人员维默认关闭。只做到 L1。
   源站/证书/FOFA 交接 origin_recon 与 space-search。业务站先 scope。
 ---
+
+<!-- archived from /root/.hermes/skills/security/osint-recon/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/osint-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/osint-recon/…')`，不要相对 `references/legacy/` 解析。
 

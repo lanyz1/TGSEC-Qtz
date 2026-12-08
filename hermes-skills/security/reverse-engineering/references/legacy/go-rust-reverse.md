@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/go-rust-reverse/SKILL.md on 2026-10-21 -->
-
 ---
 name: go-rust-reverse
+aliases: ["rust程序怎么逆", "符号被剥的go面板", "剥离符号的样本怎么看", "rust二进制找不到入口"]
 description: >-
   测绘引擎剥离符号的 Go / Rust 逆向。pclntab、go.buildid、GoReSym、
   rust_begin_unwind、stripped Go 面板。普通 C/ELF 走 ghidra/ida/binary-pwn。
 ---
+
+<!-- archived from /root/.hermes/skills/security/go-rust-reverse/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/go-rust-reverse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/go-rust-reverse/…')`，不要相对 `references/legacy/` 解析。
 

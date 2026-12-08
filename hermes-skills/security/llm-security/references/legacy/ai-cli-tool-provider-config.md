@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/ai-cli-tool-provider-config/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/ai-cli-tool-provider-config/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/ai-cli-tool-provider-config/SKILL.md on 2026-10-21 -->
-
 ---
 name: ai-cli-tool-provider-config
+aliases: ["命令行工具接自己key", "换中转站要改哪个文件", "环境变量里塞key怎么弄", "Windows上这些命令行咋配"]
 description: >-
   测绘引擎·Locate and understand model/provider configuration across Claude Code, ReClaude,
   Codex, and CC-Switch on Windows. Covers config file locations, the ReClaude daemon
@@ -16,6 +12,11 @@ owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/ai-cli-tool-provider-config/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ai-cli-tool-provider-config/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/ai-cli-tool-provider-config/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ai-cli-tool-provider-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-cli-tool-provider-config/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/ai-cli-tool-provider-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-cli-tool-provider-config/…')`，不要相对 `references/legacy/` 解析。

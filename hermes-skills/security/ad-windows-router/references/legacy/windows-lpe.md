@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/windows-lpe/SKILL.md on 2026-10-21 -->
-
 ---
 name: windows-lpe
+aliases: ["拿到iis低权shell怎么提", "土豆提权还能用吗", "服务账号想变system", "有SeDebug特权怎么用", "medium完整性怎么往上提"]
 description: >-
  Windows 本地权限提升：Token 窃取、UAC 绕过、AlwaysInstallElevated、
  服务配置错误、Potato 系列（JuicyPotato/PrintSpoofer/GodPotato）、DLL 劫持。
  用户提到 Windows 提权/UAC绕过/Potato/SeImpersonate 时使用。
 version: 1.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/windows-lpe/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-lpe`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-lpe/…')`，不要相对 `references/legacy/` 解析。
 

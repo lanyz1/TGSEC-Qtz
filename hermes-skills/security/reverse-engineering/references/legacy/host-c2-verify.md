@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/host-c2-verify/SKILL.md on 2026-10-21 -->
-
 ---
 name: host-c2-verify
+aliases: ["Sliver上线了没", "马儿回连没反应", "监听开了收不到会话", "C2会话验证一下"]
 description: >-
  授权主机 C2（默认 Sliver，也可用 Havoc/其它）落地、回连、会话验证。
  免杀/特征清理先 edr-bypass-re + sig_cleanup_scan，再本卡记 av_action。
  二进制不进 git（卫生），不是禁止做 C2。
 ---
+
+<!-- archived from /root/.hermes/skills/security/host-c2-verify/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/host-c2-verify`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/host-c2-verify/…')`，不要相对 `references/legacy/` 解析。
 

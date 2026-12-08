@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/api-fuzz/SKILL.md on 2026-10-21 -->
-
 ---
 name: api-fuzz
 description: REST/GraphQL API 安全测试方法论。当目标有 API 端点（/api/、JSON 响应）、Swagger/OpenAPI 文档暴露、通过 js-api-extract 或目录扫描获得端点列表时使用。…
@@ -7,6 +5,8 @@ metadata:
   tags: "api,fuzz,rest,json,swagger,openapi,endpoint,认证,原型链污染,semantic,parameter,crud,权限,参数猜测,智能fuzz"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/api-fuzz/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/api-fuzz`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/api-fuzz/…')`，不要相对 `references/legacy/` 解析。
 

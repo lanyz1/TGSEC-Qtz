@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/unauth-api-flow-hijack/SKILL.md on 2026-10-21 -->
-
 ---
 name: unauth-api-flow-hijack
+aliases: ["没登录能走完整个流程", "多步接口不带token能过", "下单流程不用登录", "接口分几步走完不用认证"]
 description: Exploit unauthenticated multi-step API flows without credentials.
 version: 1.1.0
 revision_date: 2026-07-25
@@ -16,6 +15,8 @@ related_skills:
   - hunt-write-gap
   - hunt-idor
 ---
+
+<!-- archived from /root/.hermes/skills/security/unauth-api-flow-hijack/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/unauth-api-flow-hijack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/unauth-api-flow-hijack/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/admin-cred-and-auth-bypass/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/admin-cred-and-auth-bypass/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/admin-cred-and-auth-bypass/SKILL.md on 2026-10-21 -->
-
 ---
 name: admin-cred-and-auth-bypass
+aliases: ["后台密码不知道从哪找", "弱口令全试完了进不去", "有没有别的路子进后台", "管理员口令都试遍了"]
 description: "admin管理后台打不进去时用:凭据产地14类+登录绕过13族,非弱口令爆破。"
 version: 1.0.0
 author: hermes-curator
@@ -14,6 +10,11 @@ metadata:
     tags: [pentest, admin-panel, credential-acquisition, auth-bypass, default-credentials, jwt, actuator, cwe-306, cwe-862, surveyengine-absorbed]
     related_skills: [admin-console-discovery, sensitive-dir-credential-hunt, heapdump-credential-hunter, jwt-attacks, frontend-auth-bypass, reset-token-disclosure-ato, api-authz-idor-testing, middleware-unauth-family, cn-admin-framework-pentest, spring-boot-api-pentest, admin-backdoor-persistence, credential-stuffing, vcs-repo-exposure, vendor-doc-default-credentials, server-getshell-playbook]
 ---
+
+<!-- archived from /root/.hermes/skills/security/admin-cred-and-auth-bypass/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/admin-cred-and-auth-bypass/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/admin-cred-and-auth-bypass/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/admin-cred-and-auth-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/admin-cred-and-auth-bypass/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/admin-cred-and-auth-bypass`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/admin-cred-and-auth-bypass/…')`，不要相对 `references/legacy/` 解析。

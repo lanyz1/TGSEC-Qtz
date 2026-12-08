@@ -1,8 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-subdomain/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/hunt-subdomain/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/hunt-subdomain/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-subdomain
 description: "Hunting skill for subdomain takeover vulnerabilities. Includes modern provider fingerprints — Microsoft Azure DevOps `cloudapp.azure.com` regional-pool re-issue (1-click OAuth ATO via wildcard `reply_to`, Binary Security), Zendesk help-desk takeover → email interception → password reset chain (0xprial writeup), Vercel `cname.vercel-dns.com` deleted-project takeover, plus general Fastly CDN service re-attach and S3 dangling-bucket cookie-scope techniques. Use when hunting subdomain takeover — emphasis on ATO-chain primitives (OAuth `redirect_uri`, cookie-domain, email DNS)."
@@ -12,6 +7,11 @@ license: MIT
 category: redteam
 tags: [subdomain, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-subdomain/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/hunt-subdomain/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/hunt-subdomain/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-subdomain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-subdomain/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-subdomain`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-subdomain/…')`，不要相对 `references/legacy/` 解析。

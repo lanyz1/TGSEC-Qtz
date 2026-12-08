@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/http-parameter-pollution/SKILL.md on 2026-10-21 -->
-
 ---
 name: http-parameter-pollution
+aliases: ["参数传两遍会怎样", "同名参数到底谁生效", "WAF和后端取的参数不一样", "重复参数能不能绕拦截", "参数污染能绕过校验吗"]
 description: >-
   测绘引擎·HTTP Parameter Pollution (HPP): duplicate query/body keys parsed differently by ser
   vers, proxies, WAFs, and app frameworks. Use when filters and application layers disagre
   e on which value wins, enabling bypass, SSRF second URL, logic abuse, or CSRF token conf
   usion.
 ---
+
+<!-- archived from /root/.hermes/skills/security/http-parameter-pollution/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/http-parameter-pollution`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/http-parameter-pollution/…')`，不要相对 `references/legacy/` 解析。
 

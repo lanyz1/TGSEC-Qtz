@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/windows-persistence/SKILL.md on 2026-10-21 -->
-
 ---
 name: windows-persistence
+aliases: ["重启完还得能进去", "怎么在目标上留后门", "改完密码之后还能进", "计划任务驻留怎么做", "影子账户怎么加一个"]
 description: >-
   Windows 域/主机权限维持全集：31种持久化机制（注册表/计划任务/服务/DLL劫持/WMI/COM组件等）、
   Linux持久化（crontab/SSH/rootkit）、Windows日志清除（wevtutil/3389记录清除）。
@@ -11,6 +10,8 @@ author: 测绘引擎
 metadata:
   source_ref: "域渗透一条龙手册 §10/§12/§13"
 ---
+
+<!-- archived from /root/.hermes/skills/security/windows-persistence/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-persistence`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-persistence/…')`，不要相对 `references/legacy/` 解析。
 

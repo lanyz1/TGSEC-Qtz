@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/http-smuggling-protocol-abuse/SKILL.md on 2026-10-21 -->
-
 ---
 name: http-smuggling-protocol-abuse
+aliases: ["h2c能不能走私", "CRLF注入试试看", "Host头攻击怎么打", "协议层滥用怎么下手"]
 description: "HTTP走私/协议滥用时使用。触发: CL.TE, TE.CL, h2c走私, CRLF注入, Host头攻击。"
 version: 1.0.0
 license: MIT
@@ -11,6 +10,8 @@ metadata:
     tags: [pentest, smuggling, clte, tecl, h2c, crlf, host-header, surveyengine-absorbed]
     related_skills: [web-ssrf, cdn-origin-tracing-v51, spring-security-csrf-bypass, surveyengine-knowledge-pack]
 ---
+
+<!-- archived from /root/.hermes/skills/security/http-smuggling-protocol-abuse/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/http-smuggling-protocol-abuse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/http-smuggling-protocol-abuse/…')`，不要相对 `references/legacy/` 解析。
 

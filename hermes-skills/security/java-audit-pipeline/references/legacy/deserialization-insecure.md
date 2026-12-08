@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/deserialization-insecure/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/deserialization-insecure/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/deserialization-insecure/SKILL.md on 2026-10-21 -->
-
 ---
 name: deserialization-insecure
+aliases: ["反序列化能RCE吗", "unserialize传参能打吗", "pickle反序列化怎么用", "Java反序列化入口在哪"]
 description: >-
   Insecure deserialization playbook. Use when Java, PHP, or Python applications deserialize untrusted data via ObjectInputStream, unserialize, pickle, or similar mechanisms that may lead to RCE, file access, or privilege escalation.
 ---
+
+<!-- archived from /root/.hermes/skills/security/deserialization-insecure/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/deserialization-insecure/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/deserialization-insecure/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/deserialization-insecure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/deserialization-insecure/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/deserialization-insecure`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/deserialization-insecure/…')`，不要相对 `references/legacy/` 解析。

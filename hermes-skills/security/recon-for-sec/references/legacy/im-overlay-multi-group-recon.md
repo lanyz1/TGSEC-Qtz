@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/im-overlay-multi-group-recon/SKILL.md on 2026-10-21 -->
-
 ---
 name: im-overlay-multi-group-recon
+aliases: ["多个IM群怎么批量摸", "TIM群成员能拉出来吗", "群组信息怎么批量收集"]
 description: "Use when multi TIM/IM family groups need recon or dismiss."
 version: 1.0.0
 tags: [pentest, im, tim, multi-group, recon, dismiss, quiet]
 ---
+
+<!-- archived from /root/.hermes/skills/security/im-overlay-multi-group-recon/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/im-overlay-multi-group-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/im-overlay-multi-group-recon/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/asset-discovery-osint/SKILL.md on 2026-10-21 -->
-
 ---
 name: asset-discovery-osint
+aliases: ["帮我找点目标", "fofa上搜这类站", "测绘找新目标"]
 description: 资产测绘与目标发现。Use when finding new targets via FOFA asset-search, or when the user asks to "找目标/找XX类型的站/自己找打"…
 ---
+
+<!-- archived from /root/.hermes/skills/security/asset-discovery-osint/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/asset-discovery-osint`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/asset-discovery-osint/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,10 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/il-fintech-deep-recon/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/il-fintech-deep-recon/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/il-fintech-deep-recon/SKILL.md on 2026-10-21 -->
-
 ---
 name: il-fintech-deep-recon
+aliases: ["以色列那家券商怎么打", "Auth0多租户怎么绕", "Link11那层WAF怎么过", "JS包里翻硬编码密钥"]
 description: >-
   以色列金融科技深度渗透方法论 — 从 xnes.co.il（Excellence Nessuah）48h/121漏洞实战蒸馏。
   Auth0 多租户攻击面、Azure AD 企业账户枚举、Link11 WAF 绕过、WCF .NET 后端、
@@ -13,6 +9,11 @@ description: >-
   WCF JSON、金融 SPA、eToro 白标、ESOP Portal、Solitics CRM、证券经纪商、
   纵深防御、持牌金融机构渗透、OTP 认证逆向。
 ---
+
+<!-- archived from /root/.hermes/skills/security/il-fintech-deep-recon/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/il-fintech-deep-recon/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/il-fintech-deep-recon/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/il-fintech-deep-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/il-fintech-deep-recon/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/il-fintech-deep-recon`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/il-fintech-deep-recon/…')`，不要相对 `references/legacy/` 解析。

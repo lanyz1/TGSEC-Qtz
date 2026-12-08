@@ -1,6 +1,5 @@
 ---
 name: heapdump-lanniao-hunter
-aliases: ["堆转储里翻数据库密码", "内存快照里捞云AK", "上传的堆文件怎么抽凭据", "堆镜像里有redis口令吗"]
 description: >-
   蓝鸟猎手 / JDumpSpider / heapdump 对象图抽凭据。
   触发（用户不必说蓝鸟）：/actuator/heapdump、heapdump.hprof、heapdump.bin、

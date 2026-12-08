@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/re-tee/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-tee
+aliases: ["SMC调用怎么找", "设备密钥存哪了", "安全世界代码怎么逆", "可信应用怎么扒出来", "trustzone那块怎么下手"]
 description: >
   TEE/TrustZone 逆向：OP-TEE 架构、可信应用（Trusted App）、secure storage、SMC 接口与设备密钥。
   触发词：TEE、TrustZone、OP-TEE、可信应用、Trusted App、secure world、SMC、安全存储、secure storage、设备密钥
 capabilities: [tee-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-tee/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-tee`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-tee/…')`，不要相对 `references/legacy/` 解析。
 

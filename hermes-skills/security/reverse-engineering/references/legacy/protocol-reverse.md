@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/protocol-reverse/SKILL.md on 2026-10-21 -->
-
 ---
 name: protocol-reverse
+aliases: ["抓包看不懂这个协议", "自定义二进制协议怎么逆", "grpc报文怎么解", "pcap里字段怎么对"]
 description: >-
   测绘引擎自定义二进制协议 / Protobuf / gRPC / PCAP。
   HTTP 签名 / webpack 走 js-reverse；SPA js-websocket / 国密走 spa-protocol-reverse。
 ---
+
+<!-- archived from /root/.hermes/skills/security/protocol-reverse/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/protocol-reverse`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/protocol-reverse/…')`，不要相对 `references/legacy/` 解析。
 

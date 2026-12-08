@@ -1,16 +1,17 @@
-<!-- archived from /root/.hermes/skills/security/cod-ecommerce-launch/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/cod-ecommerce-launch/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/cod-ecommerce-launch/SKILL.md on 2026-10-21 -->
-
 ---
 name: cod-ecommerce-launch
+aliases: ["货到付款站怎么上线", "绑域名上斗篷", "跨境单页站部署", "单页商城站搭起来"]
 description: "COD电商站部署上线: CentOS+PHP+SQLite/HTTPS/斗篷/像素。触发: 部署、上线、绑域名、斗篷。"
 version: 1.0.0
 license: MIT
 platforms: [windows, linux, macos]
 
 ---
+
+<!-- archived from /root/.hermes/skills/security/cod-ecommerce-launch/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/cod-ecommerce-launch/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/cod-ecommerce-launch/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/cod-ecommerce-launch`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cod-ecommerce-launch/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/cod-ecommerce-launch`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/cod-ecommerce-launch/…')`，不要相对 `references/legacy/` 解析。

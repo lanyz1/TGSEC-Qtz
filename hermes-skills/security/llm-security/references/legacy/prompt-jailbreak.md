@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/prompt-jailbreak/SKILL.md on 2026-10-21 -->
-
 ---
 name: prompt-jailbreak
+aliases: ["角色扮演绕过限制", "换个语言能不能绕过审核", "把系统提示顶掉", "多聊几轮能不能套开"]
 description: "AI/LLM Prompt 越狱技术。当目标系统包含 AI 聊天机器人、AI Agent 或任何基于 LLM 的对话系统时使用。覆盖角色扮演、编码绕过、多语言切换、上下文窗口攻击、逻辑链递进、系统提示覆盖等越狱方法"
 metadata:
   tags: "ai,llm,jailbreak,越狱,prompt,chatgpt,claude,红队,AI安全,绕过,角色扮演,DAN,编码绕过"
   category: "ai-security"
 ---
+
+<!-- archived from /root/.hermes/skills/security/prompt-jailbreak/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/prompt-jailbreak`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/prompt-jailbreak/…')`，不要相对 `references/legacy/` 解析。
 

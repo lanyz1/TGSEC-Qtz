@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/encrypted-api-spa/SKILL.md on 2026-10-21 -->
-
 ---
 name: encrypted-api-spa
+aliases: ["encrypt网关返回base64怎么解", "加密密钥没鉴权能直接拿吗", "companycode头是干嘛的", "kaiyuancp白标怎么认"]
 description: >-
  授权目标上 Web SPA 加密网关：/app-api/encrypt 返回 base64、sk_encrypt.json
  未授权密钥、companycode 头、kaiyuancp 白标。
@@ -11,6 +10,8 @@ description: >-
  TMA 每请求 RSA 信封走 yudao-appapi-pentest；仅 MD5 签名走 gambling-api-crypto-reversal。
  旧名 `encrypted-api-gateway-reversal` / `encrypted-api-gateway-reversing` 已并入本卡。
 ---
+
+<!-- archived from /root/.hermes/skills/security/encrypted-api-spa/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/encrypted-api-spa`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/encrypted-api-spa/…')`，不要相对 `references/legacy/` 解析。
 

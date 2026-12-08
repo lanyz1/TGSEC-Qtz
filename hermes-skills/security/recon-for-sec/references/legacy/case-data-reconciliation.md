@@ -1,11 +1,12 @@
-<!-- archived from /root/.hermes/skills/security/case-data-reconciliation/SKILL.md on 2026-10-21 -->
-
 ---
 name: case-data-reconciliation
+aliases: ["案卷里一共多少个目标", "这批数据总数是多少", "把案卷数量对一遍", "统计一下挖了多少个"]
 description: "Use when asked a total over case data (『一共有多少』)."
 version: 1.0.0
 tags: [case-management, deliverables, data-accounting, union, dedupe]
 ---
+
+<!-- archived from /root/.hermes/skills/security/case-data-reconciliation/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/case-data-reconciliation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/case-data-reconciliation/…')`，不要相对 `references/legacy/` 解析。
 

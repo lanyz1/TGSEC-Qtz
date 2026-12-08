@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/hunt-ssti/SKILL.md on 2026-10-21 -->
-
 ---
 name: hunt-ssti
 description: "Hunt server-side template injection (SSTI) across Jinja2 (Flask/Django), Twig (Symfony), Freemarker (Java), ERB (Rails), Spring, Velocity, Mako, Thymeleaf, Smarty. Detection probes use double-curly and dollar-curly math expressions evaluated server-side. Once an engine is fingerprinted, escalate to RCE via the engine-specific class-walker, callback-registrar, or Execute-utility patterns documented in disclosed reports. Detection patterns: error messages reveal engine, blank or numeric eval reveals expression mode. Targets: email templates, PDF/report generators, CMS preview features, error pages with user input. Use when hunting RCE via template rendering, when content shows engine fingerprints, when finding endpoints that compose strings with user input before render."
@@ -9,6 +7,8 @@ license: MIT
 category: redteam
 tags: [ssti, hunt, redteam]
 ---
+
+<!-- archived from /root/.hermes/skills/security/hunt-ssti/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/hunt-ssti`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/hunt-ssti/…')`，不要相对 `references/legacy/` 解析。
 

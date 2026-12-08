@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/dokuwiki-draft-race-object-injection/SKILL.md on 2026-10-21 -->
-
 ---
 name: dokuwiki-draft-race-object-injection
+aliases: ["doku草稿竞态打RCE", "wiki草稿上传能执行吗", "doku那套能拿shell吗", "草稿写进php拿权限"]
 description: "Use when testing DokuWiki draft race to RCE."
 ---
+
+<!-- archived from /root/.hermes/skills/security/dokuwiki-draft-race-object-injection/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/dokuwiki-draft-race-object-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/dokuwiki-draft-race-object-injection/…')`，不要相对 `references/legacy/` 解析。
 

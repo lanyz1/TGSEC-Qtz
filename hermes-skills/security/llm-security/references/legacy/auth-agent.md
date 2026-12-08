@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/auth-agent/SKILL.md on 2026-10-21 -->
-
 ---
 name: auth-agent
 description: >-
@@ -7,6 +5,8 @@ description: >-
   密码重置绕过/验证码绕过/不安全随机数/用户枚举/OIDC/CSRF。
   受控密码测试为条件执行：根据用户授权、测试账号情况、验证码类型和登录保护强度自主决策。
 ---
+
+<!-- archived from /root/.hermes/skills/security/auth-agent/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/auth-agent`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/auth-agent/…')`，不要相对 `references/legacy/` 解析。
 

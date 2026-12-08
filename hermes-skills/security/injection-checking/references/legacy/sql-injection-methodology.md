@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/sql-injection-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: sql-injection-methodology
 description: "SQL注入检测、利用、绕过的完整方法论。当目标有表单提交、登录页面、搜索功能、数据查询接口时使用。包含POST参数完整性检查、EXTRACTVALUE截断陷阱、UNION/报错/盲注/sqlmap全流程"
@@ -8,6 +6,8 @@ metadata:
   category: "exploit"
   mitre_attack: "T1190,T1059"
 ---
+
+<!-- archived from /root/.hermes/skills/security/sql-injection-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/sql-injection-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sql-injection-methodology/…')`，不要相对 `references/legacy/` 解析。
 

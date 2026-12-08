@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/ai-identity-security/SKILL.md on 2026-10-21 -->
-
 ---
 name: ai-identity-security
+aliases: ["让Agent忘掉自己是谁", "多Agent互相冒充", "MCP凭据泄露了", "角色设定被绕过去"]
 description: |
   AI 系统身份与权限安全测试方法论。当目标系统涉及 Agent 身份认证、多 Agent 权限管理、
   角色设定安全、会话管理、或 MCP/API 凭据管控时触发。
@@ -11,6 +10,8 @@ metadata:
   tags: ai identity, role escape, 角色逃逸, agent impersonation, 身份伪造, action permission, 权限失控, session hijack, 会话劫持, credential abuse, mcp unauthorized, 凭据泄露, multi-agent identity, 越权访问
   category: ai-security
 ---
+
+<!-- archived from /root/.hermes/skills/security/ai-identity-security/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ai-identity-security`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-identity-security/…')`，不要相对 `references/legacy/` 解析。
 

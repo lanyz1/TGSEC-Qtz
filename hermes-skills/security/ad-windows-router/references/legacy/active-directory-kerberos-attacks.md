@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/active-directory-kerberos-attacks/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/active-directory-kerberos-attacks/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/active-directory-kerberos-attacks/SKILL.md on 2026-10-21 -->
-
 ---
 name: active-directory-kerberos-attacks
+aliases: ["kerberoast爆破SPN", "SPN服务账号怎么找", "黄金票据怎么造出来", "服务票据离线跑密码"]
 description: >-
   Kerberos attack playbook for Active Directory. Use when targeting AD authentication via AS-REP roasting, Kerberoasting, golden/silver/diamond tickets, delegation abuse, or pass-the-ticket attacks.
 ---
+
+<!-- archived from /root/.hermes/skills/security/active-directory-kerberos-attacks/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/active-directory-kerberos-attacks/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/active-directory-kerberos-attacks/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/active-directory-kerberos-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/active-directory-kerberos-attacks/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/active-directory-kerberos-attacks`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/active-directory-kerberos-attacks/…')`，不要相对 `references/legacy/` 解析。

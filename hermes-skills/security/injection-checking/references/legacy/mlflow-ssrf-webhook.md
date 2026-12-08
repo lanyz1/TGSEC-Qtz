@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/mlflow-ssrf-webhook/SKILL.md on 2026-10-21 -->
-
 ---
 name: mlflow-ssrf-webhook
+aliases: ["MLflowwebhook能读内网", "mlflow5000端口未授权", "webhook测试跟302读内网", "从MLflow读云元数据"]
 description: >-
  授权目标上 MLflow Tracking Server webhook SSRF（CVE-2026-64849）：未认证
  /webhooks/{id}/test 跟随 302 可全回读内网/云元数据。用户提到 MLflow、Tracking
@@ -9,6 +8,8 @@ description: >-
  默认指纹和未授权 list；协作 URL 可验；授权内直接做。
  CVE 入库走 cve-daily-intel。
 ---
+
+<!-- archived from /root/.hermes/skills/security/mlflow-ssrf-webhook/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/mlflow-ssrf-webhook`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/mlflow-ssrf-webhook/…')`，不要相对 `references/legacy/` 解析。
 

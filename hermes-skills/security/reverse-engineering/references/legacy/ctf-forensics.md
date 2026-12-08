@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/ctf-forensics/SKILL.md on 2026-10-21 -->
-
 ---
 name: ctf-forensics
+aliases: ["给了个内存dump", "pcap流量怎么还原", "磁盘镜像怎么挂起来", "图片里好像有隐写"]
 description: "CTF 数字取证与信号分析技术。当挑战提供磁盘镜像(.dd/.E01)、内存 dump(.raw/.vmem)、网络抓包(.pcap/.pcapng)、隐写图片/音频、Windows 事件日志(.evtx)时使用。覆盖 Volatility 内存分析、Wireshark 流量还原、binwalk 隐写提取、文件系统恢复等取证全链路"
 metadata:
   tags: "ctf,forensics,取证,volatility,pcap,steganography,隐写,磁盘,内存,网络"
   category: "ctf"
 ---
+
+<!-- archived from /root/.hermes/skills/security/ctf-forensics/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ctf-forensics`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ctf-forensics/…')`，不要相对 `references/legacy/` 解析。
 

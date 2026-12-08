@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/expression-language-injection/SKILL.md on 2026-10-21 -->
-
 ---
 name: expression-language-injection
+aliases: ["Spring的EL能注入吗", "Struts2的%{}怎么打", "Confluence表达式注入", "MVEL表达式能执行"]
 description: >-
   测绘引擎·Expression Language injection playbook. Use when Java EL, SpEL, OGNL, or MVEL expre
   ssions may evaluate attacker-controlled input in Spring, Struts2, Confluence, or similar
    frameworks.
 ---
+
+<!-- archived from /root/.hermes/skills/security/expression-language-injection/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/expression-language-injection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/expression-language-injection/…')`，不要相对 `references/legacy/` 解析。
 

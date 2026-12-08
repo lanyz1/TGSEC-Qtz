@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/ai-content-automation/SKILL.md on 2026-10-21 -->
-
 ---
 name: ai-content-automation
+aliases: ["AI返回的JSON解析炸了", "自动发文管线老断", "大模型吐的格式不对", "批量生成内容推不出去"]
 description: >-
   测绘引擎·Use when 构建/维护 LLM 自动生成内容的管线或 AI 返回 JSON 解析失败。含容错解析代码与推送渠道坑。
 owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/ai-content-automation/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ai-content-automation`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-content-automation/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/re-wasm/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-wasm
+aliases: ["网页里那段二进制怎么还原", "wat转出来看看逻辑", "浏览器里跑的能反编译吗"]
 description: WASM 逆向：格式解析、wasm2wat、浏览器侧。触发词：WASM、wasm、WebAssembly、wat
 capabilities: [web-assembly]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-wasm/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-wasm`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-wasm/…')`，不要相对 `references/legacy/` 解析。
 

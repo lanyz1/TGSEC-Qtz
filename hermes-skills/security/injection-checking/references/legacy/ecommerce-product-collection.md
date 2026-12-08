@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/ecommerce-product-collection/SKILL.md on 2026-10-21 -->
-
 ---
 name: ecommerce-product-collection
+aliases: ["整理供应商商品做上架", "抓一批供应商商品信息", "上架前先收商品资料"]
 description: >-
   测绘引擎·Use when collecting vendor product data for listing prep.
 owned: true
 tier: ops
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/ecommerce-product-collection/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ecommerce-product-collection`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ecommerce-product-collection/…')`，不要相对 `references/legacy/` 解析。
 

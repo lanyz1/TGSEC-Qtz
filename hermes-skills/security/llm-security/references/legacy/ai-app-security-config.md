@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/ai-app-security-config/SKILL.md on 2026-10-21 -->
-
 ---
 name: ai-app-security-config
+aliases: ["AI应用配置怎么审", "模型APIkey泄露检查", "大模型应用配置审计", "AI应用安全配置有没有问题"]
 description: ⚙️ AI应用安全配置审计 (AI Application Security Configuration Audit)
 ---
+
+<!-- archived from /root/.hermes/skills/security/ai-app-security-config/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ai-app-security-config`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ai-app-security-config/…')`，不要相对 `references/legacy/` 解析。
 

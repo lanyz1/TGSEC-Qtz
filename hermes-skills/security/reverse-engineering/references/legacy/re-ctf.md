@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/re-ctf/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-ctf
+aliases: ["这题逆向怎么入手", "比赛题目怎么找flag", "babyre卡住了", "让脚本自动跑出flag"]
 type: gateway
 description: >
   CTF 实践网关。编排：题型识别 → 简单题直接 [[re-binary-core]] →
@@ -10,6 +9,8 @@ description: >
   触发词：CTF、赛题、逆向题、pwn、babyre、自动解题、符号执行、angr、z3、solver、找flag。
 capabilities: [constraint-solving, stego-detection, shellcode-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-ctf/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-ctf`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-ctf/…')`，不要相对 `references/legacy/` 解析。
 

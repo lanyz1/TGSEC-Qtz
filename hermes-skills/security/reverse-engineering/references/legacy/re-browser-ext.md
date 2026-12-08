@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/re-browser-ext/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-browser-ext
+aliases: ["Chrome插件怎么拆", "这扩展要了啥权限", "插件里混淆怎么还原", "是不是在偷cookie"]
 type: atomic
 description: >
   浏览器扩展逆向：权限清单、恶意行为定位、混淆还原、上架审查绕过面。
   触发词：浏览器扩展、Chrome扩展、Firefox扩展、恶意扩展、extension。
 capabilities: [browser-extension]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-browser-ext/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-browser-ext`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-browser-ext/…')`，不要相对 `references/legacy/` 解析。
 

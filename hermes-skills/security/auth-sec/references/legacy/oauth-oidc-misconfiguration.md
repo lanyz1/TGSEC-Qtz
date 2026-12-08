@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/oauth-oidc-misconfiguration/SKILL.md on 2026-10-21 -->
-
 ---
 name: oauth-oidc-misconfiguration
+aliases: ["回调地址随便填都能过", "state和nonce没校验", "pkce能不能绕", "token是不是发给别人的", "身份提供方信任配错了"]
 description: >-
   OAuth and OIDC misconfiguration testing playbook. Use when reviewing redirect URI handling, state and nonce validation, PKCE, token audience, callback binding, and identity-provider trust flaws.
 ---
+
+<!-- archived from /root/.hermes/skills/security/oauth-oidc-misconfiguration/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/oauth-oidc-misconfiguration`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/oauth-oidc-misconfiguration/…')`，不要相对 `references/legacy/` 解析。
 

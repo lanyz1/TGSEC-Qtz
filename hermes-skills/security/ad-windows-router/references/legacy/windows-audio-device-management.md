@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/windows-audio-device-management/SKILL.md on 2026-10-21 -->
-
 ---
 name: windows-audio-device-management
+aliases: ["声音输出切到耳机", "音响没声音怎么切设备", "默认播放设备怎么改", "插上耳机还外放"]
 description: >-
   测绘引擎·Use when switching Windows audio output devices.
 owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/windows-audio-device-management/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/windows-audio-device-management`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/windows-audio-device-management/…')`，不要相对 `references/legacy/` 解析。
 

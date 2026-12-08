@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/local-diffusion-setup/SKILL.md on 2026-10-21 -->
-
 ---
 name: local-diffusion-setup
+aliases: ["本地装个画图模型", "显卡上跑AI绘画", "出图软件怎么装", "自己电脑装绘画模型"]
 description: >-
   测绘引擎·Use when installing ComfyUI/SD/Flux locally on Windows.
 owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/local-diffusion-setup/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/local-diffusion-setup`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/local-diffusion-setup/…')`，不要相对 `references/legacy/` 解析。
 

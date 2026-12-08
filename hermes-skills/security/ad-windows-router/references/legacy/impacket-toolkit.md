@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/impacket-toolkit/SKILL.md on 2026-10-21 -->
-
 ---
 name: impacket-toolkit
+aliases: ["secretsdump导哈希", "psexec远程执行怎么用", "wmiexec连不上目标", "域内横向打不动了", "Kerberos票据怎么拿"]
 description: "Impacket Windows 协议工具集。当需要通过 SMB/Kerberos/WMI/DCOM/MSSQL 等 Windows 协议进行远程操作时使用。覆盖 secretsdump 凭据导出、psexec/wmiexec 远程执行、Kerberos 攻击、NTLM 中继，是域渗透和 Windows 横向移动的基础工具集"
 metadata:
   tags: "impacket,secretsdump,psexec,wmiexec,smbexec,dcomexec,ntlmrelayx,kerberos,smb,windows,域,横向移动,凭据,GetNPUsers,GetUserSPNs"
   category: "tool"
 ---
+
+<!-- archived from /root/.hermes/skills/security/impacket-toolkit/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/impacket-toolkit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/impacket-toolkit/…')`，不要相对 `references/legacy/` 解析。
 

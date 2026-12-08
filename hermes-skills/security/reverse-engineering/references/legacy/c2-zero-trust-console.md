@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/c2-zero-trust-console/SKILL.md on 2026-10-21 -->
-
 ---
 name: c2-zero-trust-console
+aliases: ["端口敲不开怎么办", "控制台敲门敲不进去", "nftables全DROP怎么进", "SPAKE2认证怎么过"]
 description: >-
   打授权目标上的 C2 零信任控制台：nftables 黑洞、两步 API 敲门、CF 仅回源、
   时间窗 HMAC / SPAKE2、Vue Console / PTY 8889 / WebRTC H.264、内存沙箱。
@@ -10,6 +9,8 @@ description: >-
   不是 host-c2-verify（那是授权机上验我们自己的 Sliver 落地）。
   支付假付、彩虹易 return_url 不并进本卡。
 ---
+
+<!-- archived from /root/.hermes/skills/security/c2-zero-trust-console/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/c2-zero-trust-console`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/c2-zero-trust-console/…')`，不要相对 `references/legacy/` 解析。
 

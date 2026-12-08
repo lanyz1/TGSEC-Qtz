@@ -1,9 +1,9 @@
-<!-- archived from /root/.hermes/skills/security/redteam-subdomain-takeover-detail-pack/SKILL.md on 2026-10-21 -->
-
 ---
 name: redteam-subdomain-takeover-detail-pack
 description: Domain routing and boundary guidance for authorized subdomain takeover testing, including dangling CNAME records, NS takeover, and cloud service takeover paths such as S3…
 ---
+
+<!-- archived from /root/.hermes/skills/security/redteam-subdomain-takeover-detail-pack/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/redteam-subdomain-takeover-detail-pack`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/redteam-subdomain-takeover-detail-pack/…')`，不要相对 `references/legacy/` 解析。
 

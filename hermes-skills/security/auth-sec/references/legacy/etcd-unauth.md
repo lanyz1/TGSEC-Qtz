@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/etcd-unauth/SKILL.md on 2026-10-21 -->
-
 ---
 name: etcd-unauth
+aliases: ["2379端口能直接读配置", "etcd没鉴权能翻密钥", "k8s的etcd裸奔了", "watch接口能拉全量数据"]
 description: >-
  授权目标上 etcd 暴露面：未鉴权 /version、v2 keys、Watch 越权读（CVE-2026-73499）；
  CVE-2026-73500 TLS DoS 只记不做。用户提到 etcd、2379、CVE-2026-73499、
  etcd Watch 越权、K8s etcd 未授权时使用。网站案不抢主线；主机打穿后升权。
 ---
+
+<!-- archived from /root/.hermes/skills/security/etcd-unauth/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/etcd-unauth`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/etcd-unauth/…')`，不要相对 `references/legacy/` 解析。
 

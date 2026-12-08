@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/agent-authorization/SKILL.md on 2026-10-21 -->
-
 ---
 name: agent-authorization
+aliases: ["Agent能调哪些工具", "智能体权限怎么控", "Agent越权调用工具", "给Agent配权限"]
 description: 🔐 AI Agent权限与访问控制 (Agent Authorization & Access Control)
 ---
+
+<!-- archived from /root/.hermes/skills/security/agent-authorization/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/agent-authorization`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/agent-authorization/…')`，不要相对 `references/legacy/` 解析。
 

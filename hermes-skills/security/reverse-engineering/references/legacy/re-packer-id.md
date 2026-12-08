@@ -1,10 +1,11 @@
-<!-- archived from /root/.hermes/skills/security/re-packer-id/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-packer-id
+aliases: ["这程序加壳了没", "怎么看是不是UPX加的", "节区名一个都不认识", "入口点看着有点怪"]
 description: 壳与混淆器识别：签名/节名/EP/熵。触发词：查壳、加壳识别、packer、壳名、UPX
 capabilities: [unpack]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-packer-id/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-packer-id`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-packer-id/…')`，不要相对 `references/legacy/` 解析。
 

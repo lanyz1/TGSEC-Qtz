@@ -1,12 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/challenge-waf-channel-ops/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/challenge-waf-channel-ops/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/challenge-waf-channel-ops/SKILL.md on 2026-10-21 -->
-
 ---
 name: challenge-waf-channel-ops
+aliases: ["JS挑战型WAF过不去", "CF质询卡住怎么继续", "ACW挡着怎么打", "浏览器取数后怎么投递"]
 description: Use when 打 JS 挑战型 WAF(ACW/CF 质询)挡住时. 通道矩阵+浏览器取数与投递.
 ---
+
+<!-- archived from /root/.hermes/skills/security/challenge-waf-channel-ops/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/challenge-waf-channel-ops/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/challenge-waf-channel-ops/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/challenge-waf-channel-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/challenge-waf-channel-ops/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/challenge-waf-channel-ops`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/challenge-waf-channel-ops/…')`，不要相对 `references/legacy/` 解析。

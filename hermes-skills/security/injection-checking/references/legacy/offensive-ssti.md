@@ -1,9 +1,9 @@
-<!-- archived from /root/.hermes/skills/security/offensive-ssti/SKILL.md on 2026-10-21 -->
-
 ---
 name: offensive-ssti
 description: "Dense description covering Server-Side Template Injection across Jinja2, Twig, Freemarker, Velocity, Pebble, Smarty, Mako, Handlebars, ERB, Thymeleaf, EJS, Pug. Engine fingerprinting, filter bypass, blind exploitation, WAF evasion, SSTI-to-RCE chains. Tools: tplmap. CWE-1336. MITRE T1190. Use when testing template rendering endpoints or exploiting template injection for code execution."
 ---
+
+<!-- archived from /root/.hermes/skills/security/offensive-ssti/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/offensive-ssti`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/offensive-ssti/…')`，不要相对 `references/legacy/` 解析。
 

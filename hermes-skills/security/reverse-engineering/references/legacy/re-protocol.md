@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/re-protocol/SKILL.md on 2026-10-21 -->
-
 ---
 name: re-protocol
+aliases: ["抓的包全是乱码", "流量加密了怎么解", "C2通信怎么还原", "抓包看不懂求分析", "解出来的明文在哪看"]
 type: gateway
 description: >
   协议逆向网关。编排：捕获 → 加密识别 → 密钥 → 解密 → 状态机重建。
@@ -9,6 +8,8 @@ description: >
   触发词：协议逆向、抓包、流量分析、解密流量、C2协议、自定义协议、protocol analysis。
 capabilities: [network-capture, protocol-recovery, crypto-identification, crypto-decryption, key-extraction, tls-analysis]
 ---
+
+<!-- archived from /root/.hermes/skills/security/re-protocol/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/re-protocol`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/re-protocol/…')`，不要相对 `references/legacy/` 解析。
 

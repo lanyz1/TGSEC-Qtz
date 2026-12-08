@@ -1,7 +1,6 @@
-<!-- archived from /root/.hermes/skills/security/coverage-analysis/SKILL.md on 2026-10-21 -->
-
 ---
 name: coverage-analysis
+aliases: ["fuzz跑到哪些代码", "看覆盖率找卡点", "模糊测试覆盖率上不去"]
 description: >-
  测绘引擎·Coverage analysis measures code exercised during fuzzing. Use when assessing
  harness effectiveness or identifying fuzzing blockers. --- # Coverage Analysis Coverage
@@ -12,6 +11,8 @@ description: >-
 owned: true
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/coverage-analysis/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/coverage-analysis`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/coverage-analysis/…')`，不要相对 `references/legacy/` 解析。
 

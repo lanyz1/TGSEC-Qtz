@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/ssrf-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: ssrf-methodology
 description: 服务端请求伪造(SSRF)的检测与利用方法论。当目标有 URL 获取/预览/导入功能、PDF 生成、Webhook、远程图片加载、RSS 导入时使用。包含 IP 过滤绕过大全、协议利用(file/gopher/dict)、云元数据窃取、内网服务探测。…
@@ -7,6 +5,8 @@ metadata:
   tags: "ssrf,server-side request forgery,internal-network,file-read,gopher,metadata,ip-bypass,cloud-metadata,webhook,gopherus"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/ssrf-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ssrf-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ssrf-methodology/…')`，不要相对 `references/legacy/` 解析。
 

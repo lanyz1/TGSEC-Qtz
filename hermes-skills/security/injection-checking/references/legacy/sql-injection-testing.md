@@ -1,13 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/sql-injection-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/sql-injection-testing/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/sql-injection-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: sql-injection-testing
 description: SQL注入深度测试专业技能：覆盖全数据库注入面、高级混淆与WAF绕过、分数据库版本定制Payload、AI驱动语义绕过
 version: 2.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/sql-injection-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/sql-injection-testing/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/sql-injection-testing/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/sql-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sql-injection-testing/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/sql-injection-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sql-injection-testing/…')`，不要相对 `references/legacy/` 解析。

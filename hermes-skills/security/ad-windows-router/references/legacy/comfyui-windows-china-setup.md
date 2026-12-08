@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/comfyui-windows-china-setup/SKILL.md on 2026-10-21 -->
-
 ---
 name: comfyui-windows-china-setup
+aliases: ["模型下不来装不上", "windows上跑起来出不了图", "装的时候依赖老报错"]
 description: >-
   测绘引擎·Use when installing/running ComfyUI on Windows in China.
 owned: true
 tier: general
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/comfyui-windows-china-setup/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/comfyui-windows-china-setup`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/comfyui-windows-china-setup/…')`，不要相对 `references/legacy/` 解析。
 

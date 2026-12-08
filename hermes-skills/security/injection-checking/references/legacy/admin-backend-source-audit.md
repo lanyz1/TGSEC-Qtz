@@ -1,16 +1,17 @@
-<!-- archived from /root/.hermes/skills/security/admin-backend-source-audit/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/admin-backend-source-audit/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/admin-backend-source-audit/SKILL.md on 2026-10-21 -->
-
 ---
 name: admin-backend-source-audit
+aliases: ["资金流转这几块怎么查", "后台源码重点审哪几处", "状态机改单漏洞怎么找"]
 description: >-
   测绘引擎·Use when auditing admin/backend source code for 权限/资金/状态机漏洞.
 owned: true
 tier: ops
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/admin-backend-source-audit/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/admin-backend-source-audit/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/admin-backend-source-audit/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/admin-backend-source-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/admin-backend-source-audit/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/admin-backend-source-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/admin-backend-source-audit/…')`，不要相对 `references/legacy/` 解析。

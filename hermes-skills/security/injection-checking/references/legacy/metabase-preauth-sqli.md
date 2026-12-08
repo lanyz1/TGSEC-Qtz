@@ -1,9 +1,10 @@
-<!-- archived from /root/.hermes/skills/security/metabase-preauth-sqli/SKILL.md on 2026-10-21 -->
-
 ---
 name: metabase-preauth-sqli
+aliases: ["metabase未授权注入", "metabase盲注能打吗", "登录前SQL注入", "metabase有注入点吗"]
 description: "Use when Metabase found. Pre-auth blind SQLi."
 ---
+
+<!-- archived from /root/.hermes/skills/security/metabase-preauth-sqli/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/metabase-preauth-sqli`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/metabase-preauth-sqli/…')`，不要相对 `references/legacy/` 解析。
 

@@ -1,13 +1,13 @@
-<!-- archived from /root/.hermes/skills/security/ssrf-testing/SKILL.md on 2026-10-21 -->
-<!-- archived from /root/.hermes/skills/security/ssrf-testing/SKILL.md on 2026-10-21 -->
-
-<!-- archived from /root/.hermes/skills/security/ssrf-testing/SKILL.md on 2026-10-21 -->
-
 ---
 name: ssrf-testing
 description: SSRF服务器端请求伪造深度测试技能：内网渗透全协议攻击面、云元数据、Gopher/Dict全协议利用、WAF绕过、Redis/FastCGI/Memcached RCE利用链
 version: 2.0.0
 ---
+
+<!-- archived from /root/.hermes/skills/security/ssrf-testing/SKILL.md on 2026-10-21 -->
+<!-- archived from /root/.hermes/skills/security/ssrf-testing/SKILL.md on 2026-10-21 -->
+
+<!-- archived from /root/.hermes/skills/security/ssrf-testing/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/ssrf-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ssrf-testing/…')`，不要相对 `references/legacy/` 解析。
 > 归档卡：原目录 `/root/.hermes/skills/security/ssrf-testing`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/ssrf-testing/…')`，不要相对 `references/legacy/` 解析。

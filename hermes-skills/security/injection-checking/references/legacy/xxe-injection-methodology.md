@@ -1,5 +1,3 @@
-<!-- archived from /root/.hermes/skills/security/xxe-injection-methodology/SKILL.md on 2026-10-21 -->
-
 ---
 name: xxe-injection-methodology
 description: XML外部实体注入(XXE)的检测与利用方法论。当目标有 XML 解析、SOAP API、文件上传（DOCX/XLSX/SVG）、或任何接受 XML 输入的端点时使用。包含基础文件读取、盲 XXE 外带（参数实体+外部DTD）、SVG/DOCX XXE、SOAP Envelope XXE、JSON→XML…
@@ -7,6 +5,8 @@ metadata:
   tags: "xxe,xml,xml external entity,blind-xxe,dtd,soap,svg,docx,file-read,oob,parameter-entity,application/xml,text/xml,DOCTYPE,ENTITY,外部实体,xml解析,Content-Type: xml"
   category: "exploit"
 ---
+
+<!-- archived from /root/.hermes/skills/security/xxe-injection-methodology/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/xxe-injection-methodology`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/xxe-injection-methodology/…')`，不要相对 `references/legacy/` 解析。
 

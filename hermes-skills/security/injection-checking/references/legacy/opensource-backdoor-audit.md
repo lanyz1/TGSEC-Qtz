@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/opensource-backdoor-audit/SKILL.md on 2026-10-21 -->
-
 ---
 name: opensource-backdoor-audit
+aliases: ["下的开源项目有没有埋后门", "用之前怎么确认代码干净", "这仓库是不是被人动过手脚", "开源组件里有没有留后门"]
 description: >-
   测绘引擎·Audit downloaded OSS repos for backdoors before use.
 owned: true
 tier: ops
 pack: survey-skill
 ---
+
+<!-- archived from /root/.hermes/skills/security/opensource-backdoor-audit/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/opensource-backdoor-audit`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/opensource-backdoor-audit/…')`，不要相对 `references/legacy/` 解析。
 

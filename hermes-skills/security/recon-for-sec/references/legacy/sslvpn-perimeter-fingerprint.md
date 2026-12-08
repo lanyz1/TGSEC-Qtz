@@ -1,13 +1,14 @@
-<!-- archived from /root/.hermes/skills/security/sslvpn-perimeter-fingerprint/SKILL.md on 2026-10-21 -->
-
 ---
 name: sslvpn-perimeter-fingerprint
+aliases: ["这是哪家SSLVPN", "webvpn登录页认一下", "飞塔VPN门户怎么认"]
 description: >-
   企业 SSL VPN 门户指纹：Cisco ASA/+CSCOE+、FortiGate /remote/login、
   Citrix NetScaler、PAN GlobalProtect、Ivanti/Pulse dana-na、F5 BIGip。
   触发：webvpn、SVPNCOOKIE、NSC_AAA、DSAuthSession、AnyConnect、GlobalProtect。
   网站案默认降权。FortiOS 专洞走 FortiOS 符号链接卡。禁止 Cisco VPN DoS。
 ---
+
+<!-- archived from /root/.hermes/skills/security/sslvpn-perimeter-fingerprint/SKILL.md on 2026-10-21 -->
 
 > 归档卡：原目录 `/root/.hermes/skills/security/sslvpn-perimeter-fingerprint`。卡内 `references/…`、`scripts/…`、`templates/…` 均相对原目录；读取用 `read_file('/root/.hermes/skills/security/sslvpn-perimeter-fingerprint/…')`，不要相对 `references/legacy/` 解析。
 
