@@ -121,7 +121,7 @@ GET /resources/阮严灵丰丰甲来/secret.properties  # CVE-2025-41242
 ### 6. Angus Mail SMTP 注入（A 族）
 
 ```
-From: <EMAIL-REDACTED>瘍瘊Subject: Reset瘍瘊To: <EMAIL-REDACTED>瘍瘊瘍瘊Your code is 1234
+From: user@example.com瘍瘊Subject: Reset瘍瘊To: user@example.com瘍瘊瘍瘊Your code is 1234
 ```
 `瘍瘊` = `\r\n`，邮件五行头+体 → 高保真钓鱼（SPF/DKIM/DMARC 全过）。
 

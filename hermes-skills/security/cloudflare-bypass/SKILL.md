@@ -195,7 +195,7 @@ curl -s -X POST "https://target/api/auth/register" \
   -H "Content-Type: application/json" \
   -H "Content-Type: text/plain" \
   -H "User-Agent: Mozilla/5.0" \
-  -d '{"name":"T","email":"<EMAIL-REDACTED>","password":"Pass1234!","turnstile_token":""}'
+  -d '{"name":"T","email":"user@example.com","password":"Pass1234!","turnstile_token":""}'
 # 429 → 200 或 422 → 只要不再是 429 就算破
 ```
 

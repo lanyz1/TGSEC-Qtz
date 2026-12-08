@@ -12,7 +12,7 @@ key) or scope (key added but read-only). Both are fixable in one round.
 
 ## When to use
 
-- `ssh -T <EMAIL-REDACTED>` → `Permission denied (publickey)`
+- `ssh -T user@example.com` → `Permission denied (publickey)`
 - `git ls-remote https://github.com/o/r.git` → `could not read Username for 'https://github.com': No such device or address`
 - `gh auth status` → not logged in / `gh: command not found`, but you still must push
 - A recurring fusion/sync workflow must push to a long-lived repo (e.g. a knowledge-base repo the user maintains) and the current box is fresh
@@ -20,7 +20,7 @@ key) or scope (key added but read-only). Both are fixable in one round.
 ## Step 1 — diagnose in one shot
 
 ```sh
-ssh -T <EMAIL-REDACTED> 2>&1 | head -3          # Permission denied = key not registered
+ssh -T user@example.com 2>&1 | head -3          # Permission denied = key not registered
 ls ~/.ssh/                                     # no id_* file = nothing to register
 command -v gh git                              # gh may be absent; plain git over SSH is enough
 git -C <repo> remote -v                        # https remote? switch it to SSH later

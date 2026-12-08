@@ -54,7 +54,7 @@ redirect_uri=https://evil.com/steal
 - 重点考察 redirect_uri 绕过，Flag 在管理员 token 或高权限 scope API 中
 
 ### 6.2 账户接管 — 邮箱预关联攻击
-1. 攻击者注册 `<EMAIL-REDACTED>`（后缀匹配利用）
+1. 攻击者注册 `user@example.com`（后缀匹配利用）
 2. 在第三方平台修改邮箱为受害者邮箱
 3. 受害者 OAuth 登录时自动关联到已有账户（邮箱匹配）
 4. 关键：检查目标是否验证邮箱（绕过邮箱验证）

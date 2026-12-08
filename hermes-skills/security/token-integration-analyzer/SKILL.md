@@ -152,11 +152,11 @@ Medium Issues: 4
 ## 1. GENERAL CONSIDERATIONS
 
 ✓ Contract audited by CertiK (June 2023)
-✓ Team contactable via <EMAIL-REDACTED>
+✓ Team contactable via user@example.com
 ✗ No security mailing list for critical announcements
 
 **Risk:** Users won't be notified of critical issues
-**Action:** Set up <EMAIL-REDACTED> mailing list
+**Action:** Set up user@example.com mailing list
 
 ---
 

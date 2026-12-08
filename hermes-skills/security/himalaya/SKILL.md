@@ -60,7 +60,7 @@ Or create `~/.config/himalaya/config.toml` manually:
 
 ```toml
 [accounts.personal]
-email = "<EMAIL-REDACTED>"
+email = "user@example.com"
 display-name = "Your Name"
 default = true
 
@@ -68,7 +68,7 @@ backend.type = "imap"
 backend.host = "imap.example.com"
 backend.port = 993
 backend.encryption.type = "tls"
-backend.login = "<EMAIL-REDACTED>"
+backend.login = "user@example.com"
 backend.auth.type = "password"
 backend.auth.cmd = "pass show email/imap"  # or use keyring
 
@@ -76,7 +76,7 @@ message.send.backend.type = "smtp"
 message.send.backend.host = "smtp.example.com"
 message.send.backend.port = 587
 message.send.backend.encryption.type = "start-tls"
-message.send.backend.login = "<EMAIL-REDACTED>"
+message.send.backend.login = "user@example.com"
 message.send.backend.auth.type = "password"
 message.send.backend.auth.cmd = "pass show email/smtp"
 
@@ -139,7 +139,7 @@ himalaya envelope list --page 1 --page-size 20
 ### Search Emails
 
 ```bash
-himalaya envelope list from <EMAIL-REDACTED> subject meeting
+himalaya envelope list from user@example.com subject meeting
 ```
 
 ### Read an Email
@@ -169,8 +169,8 @@ Or build the reply manually:
 
 ```bash
 cat << 'EOF' | himalaya template send
-From: <EMAIL-REDACTED>
-To: <EMAIL-REDACTED>
+From: user@example.com
+To: user@example.com
 Subject: Re: Original Subject
 In-Reply-To: <original-message-id>
 
@@ -188,7 +188,7 @@ himalaya message reply 42 --all
 
 ```bash
 # Get forward template and pipe with modifications
-himalaya template forward 42 | sed 's/^To:.*/To: <EMAIL-REDACTED>/' | himalaya template send
+himalaya template forward 42 | sed 's/^To:.*/To: user@example.com/' | himalaya template send
 ```
 
 ### Write a New Email
@@ -197,8 +197,8 @@ himalaya template forward 42 | sed 's/^To:.*/To: <EMAIL-REDACTED>/' | himalaya t
 
 ```bash
 cat << 'EOF' | himalaya template send
-From: <EMAIL-REDACTED>
-To: <EMAIL-REDACTED>
+From: user@example.com
+To: user@example.com
 Subject: Test Message
 
 Hello from Himalaya!
@@ -208,7 +208,7 @@ EOF
 Or with headers flag:
 
 ```bash
-himalaya message write -H "To:<EMAIL-REDACTED>" -H "Subject:Test" "Message body here"
+himalaya message write -H "To:user@example.com" -H "Subject:Test" "Message body here"
 ```
 
 Note: `himalaya message write` without piped input opens `$EDITOR`. This works with `pty=true` + background mode, but piping is simpler and more reliable.

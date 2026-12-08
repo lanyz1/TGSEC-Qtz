@@ -153,7 +153,7 @@ CF 的 JS 挑战页用 `Sec-Fetch-*` 导航头一套就过（详见 `anti-bot-wa
 **注册接口不校验邮箱验证码（Xboard 系实测可复现，零收信）**：
 ```
 POST <prefix>/api/v1/passport/auth/enroll
-{"email":"<EMAIL-REDACTED>","password":"Test123456","invite_code":"<comm/config 里的>","email_code":"000000"}
+{"email":"user@example.com","password":"Test123456","invite_code":"<comm/config 里的>","email_code":"000000"}
 ```
 ⇒ 账号直接入库（重复注册回「邮箱已存在系统中」= 确证已创建）。**开号即可，不用任何信箱**。
 

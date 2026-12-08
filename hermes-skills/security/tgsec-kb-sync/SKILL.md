@@ -50,7 +50,7 @@ bash repo/scripts/sync-hermes-skills.sh          # overlay：覆盖同名，保�
 - **脚本会静默失效**：`SRC` 指向已不存在的目录时它打印 `[!] missing … repo incomplete` 然后 `exit 1`，**一张技能都不装**却像跑完了。改完 SRC 必须重跑并核对（§5）。
 - 默认 overlay = 不删本地私有技能（要的就是这个）；`--prune` 会删，一般别用。
 - **2026-11-17 起上游 `hermes-skills/` 是分类树**（`hermes-skills/security/<卡>/`、`hermes-skills/<顶层卡>/`，共 2480 张）：脚本 `cp -a $SRC/* → ~/.hermes/skills/security/`，于是 `security/security/<卡>`、`security/devops/<卡>` 这类**同名副本**被灌进来（实测 +2350 SKILL.md），`skill_view` 裸名 rglob 会判 Ambiguous。同步完必须去重扁平化：同名且**整目录 tree-hash**相同→删嵌套副本（只比 SKILL.md 会误删，实测光删嵌套丢了 195 个仓库独有 reference/script 文件）；同名但本次更新改过→用仓库版覆盖扁平目录；无同名→上移一层；最后删空的分类目录（`DESCRIPTION.md`/`README.md` 留着无害）。验收 = 全树 `basename` 唯一 + 本次 63 张变更卡与仓库逐张 hash 相等。
-- **仓库是脱敏版、本地是明文版**（上游硬门：报告/参考只入提炼层并打 `<REDACTED>`/`[REDACTED]`/`<EMAIL-REDACTED>`/`<PHONE-REDACTED>`）。逐文件 diff 时别把哈希不等就覆盖——实测 954 个文件差异全部是「本地明文 vs 仓库脱敏」，覆盖会丢掉真实口令/密钥/手机号。正确姿势：只在仓库侧有**非脱敏新行**时才抄回来；`sk-`/私钥/手机类差异一律保留本地。
+- **仓库是脱敏版、本地是明文版**（上游硬门：报告/参考只入提炼层并打 `<REDACTED>`/`[REDACTED]`/`user@example.com`/`<PHONE-REDACTED>`）。逐文件 diff 时别把哈希不等就覆盖——实测 954 个文件差异全部是「本地明文 vs 仓库脱敏」，覆盖会丢掉真实口令/密钥/手机号。正确姿势：只在仓库侧有**非脱敏新行**时才抄回来；`sk-`/私钥/手机类差异一律保留本地。
 - 技能在**会话启动时加载**，落盘后下个会话生效。
 
 ## 5. 验证：看方向，不看数量

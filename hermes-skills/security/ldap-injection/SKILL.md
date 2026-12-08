@@ -15,7 +15,7 @@ LDAP（轻量目录访问协议）广泛用于企业用户认证和目录查询�
 
 | 信号 | 含义 |
 |------|------|
-| 登录表单中有"域\用户名"或"<EMAIL-REDACTED>"格式 | 可能是 LDAP/AD 认证 |
+| 登录表单中有"域\用户名"或"user@example.com"格式 | 可能是 LDAP/AD 认证 |
 | 端口 389(LDAP)/636(LDAPS)/3268(Global Catalog) 开放 | 确认 LDAP 服务 |
 | 错误信息含 `LDAP`、`javax.naming`、`ldap_bind` | 确认 LDAP 后端 |
 | URL 参数中有 `uid`、`cn`、`ou`、`dc`、`sAMAccountName` | LDAP 属性名 |

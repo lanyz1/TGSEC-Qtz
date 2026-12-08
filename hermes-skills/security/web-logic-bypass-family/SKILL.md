@@ -79,7 +79,7 @@ curl -s -X POST "https://target/api/register" -H "Content-Type: application/json
 ## 4. 开放重定向链(Open Redirect → 升级)
 - **发现参数**: `?next=` `?redirect=` `?url=` `?return=` `?goto=` `?target=` `?dest=` `?r=`
 - **绕过白名单**:
-  - 双斜杠: `//evil.com`;协议混淆 `https://evil.com` 伪装 `https://<EMAIL-REDACTED>`
+  - 双斜杠: `//evil.com`;协议混淆 `https://evil.com` 伪装 `https://user@example.com`
   - 白名单前后缀: `evil.com`(子域)、`target.com.evil.com`、`target.com%2eevil.com`
   - 参数污染: `?next=target.com&next=evil.com`(取后)
 - **升级**: OAuth 状态绕过(redirect_uri)、SSRF(`http://127.0.0.1`)、token 泄露(redirect 带 token 到攻击域)

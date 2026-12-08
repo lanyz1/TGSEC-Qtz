@@ -189,7 +189,7 @@ Create three files in `projects/<your-project>/`:
 ```yaml
 homepage: "https://github.com/yourorg/yourproject"
 language: c++
-primary_contact: "<EMAIL-REDACTED>"
+primary_contact: "user@example.com"
 main_repo: "https://github.com/yourorg/yourproject"
 fuzzing_engines:
  - libfuzzer

@@ -63,14 +63,14 @@ print("FINAL:", known)
 1. **只污染 email 不够**：`{"email":{"$ne":null}}` + password 留字符串 →
    存在/不存在都返回 401（密码比较失败早退），oracle 不存在。**必须让
    password 本身成为类型冲突值**（`{}` 最稳，`$ne`/`$gt` 也行）。
-2. **时序侧信道会骗你**：本例时序先给出 `<EMAIL-REDACTED>` 假信号
+2. **时序侧信道会骗你**：本例时序先给出 `user@example.com` 假信号
    （~980ms vs 基线 640ms，疑似噪声/慢哈希路径），oracle 才纠正真值为
-   `<EMAIL-REDACTED>`。并发负载下时序基线漂移，response-code oracle 优先。
+   `user@example.com`。并发负载下时序基线漂移，response-code oracle 优先。
 3. **Mongoose Cast 错误是二次确认**：`User validation failed: inviteCode:
    Cast to string failed for value "{'$ne': null}"` 说明操作符值已到达
    schema 层 —— 注入活着，即使该字段不是直接注入点。
-4. **真邮箱可能是开发者默认命名**：提取出 `<EMAIL-REDACTED>` 而非
-   `<EMAIL-REDACTED>`。拿到真值后立即接小定向字典（本例 `password123`
+4. **真邮箱可能是开发者默认命名**：提取出 `user@example.com` 而非
+   `user@example.com`。拿到真值后立即接小定向字典（本例 `password123`
    第 10 次命中）—— 弱口令优先级铁律。
 5. **失效条件**：框架层 cast（对象直接 400/422）；bcrypt 前有预校验；
    Pydantic 严格类型栈（FastAPI）天然免疫。PHP/Node 老栈高发。

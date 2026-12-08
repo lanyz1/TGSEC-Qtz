@@ -20,9 +20,9 @@ description: ⚡ MEV与跨链桥安全 (MEV & Cross-Chain Bridge Security)
 curl -s https://boost-relay.flashbots.net/relay/v1/data/validator_registration
 
 # 检查中继器延迟
-for relay in "https://<EMAIL-REDACTED>" \
-             "https://<EMAIL-REDACTED>" \
-             "https://<EMAIL-REDACTED>"; do
+for relay in "https://user@example.com" \
+             "https://user@example.com" \
+             "https://user@example.com"; do
     start=$(date +%s%N)
     response=$(curl -s -o /dev/null -w "%{http_code}" $relay)
     end=$(date +%s%N)

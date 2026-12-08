@@ -78,7 +78,7 @@ metadata:
 ```json
 // StringLike 通配符 — 不同上下文含义不同
 "Condition": {"StringLike": {"sns:Endpoint": "*@company.com"}}
-// email 协议: Endpoint = 邮箱 → 必须是 <EMAIL-REDACTED>
+// email 协议: Endpoint = 邮箱 → 必须是 user@example.com
 // https 协议: Endpoint = URL → URL 中包含 @company.com 即可绕过
 
 // IpAddress 条件 — 可能有 VPN/代理绕过

@@ -58,7 +58,7 @@ https://授权站/redirect?url=\/\/evil.com
 https://授权站/redirect?url=%2F%2Fevil.com
 
 # 带白名单域（如需包含 target.com）
-https://授权站/redirect?url=//<EMAIL-REDACTED>
+https://授权站/redirect?url=//user@example.com
 https://授权站/redirect?url=//target.com.evil.com
 https://授权站/redirect?url=https://evil.com%23target.com
 ```
@@ -98,7 +98,7 @@ https://授权站/redirect?url=https://legit.com#https://evil.com
 https://授权站/redirect?url=https://target.com.evil.com # 以 target.com 开头
 https://授权站/redirect?url=https://evil-target.com # 包含 target
 https://授权站/redirect?url=https://eviltarget.com.target.com # 后缀
-https://授权站/redirect?url=https://<EMAIL-REDACTED> # @ 分隔
+https://授权站/redirect?url=https://user@example.com # @ 分隔
 ```
 
 ---
@@ -326,7 +326,7 @@ dalfox url "https://授权站/login?next=test" --only-discovery
 **A. 过滤绕过十连**（@ethical_h4ck3r_ 2026-10-04；`---->` 为推文箭头，取其后载荷）：
 ```
 \/evil.com          \/\/evil.com         \\evil.com
-//evil.com          //<EMAIL-REDACTED>  ////evil.com
+//evil.com          //user@example.com  ////evil.com
 //google%E3%80%82com （。全角句点）       //%2F/evil.com
 /%2F/yoururl.com    ////evil.com
 ```

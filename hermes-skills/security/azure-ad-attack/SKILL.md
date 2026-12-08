@@ -76,10 +76,10 @@ Get-AADIntAccessTokenForMSGraph  # 获取 Graph API token
 
 ```bash
 # AzureHound — BloodHound 的 Azure 版本
-azurehound list -u <EMAIL-REDACTED> -p 'password' --tenant target.onmicrosoft.com -o output.json
+azurehound list -u user@example.com -p 'password' --tenant target.onmicrosoft.com -o output.json
 
 # ROADtools — Azure AD 完整枚举
-roadrecon auth -u <EMAIL-REDACTED> -p 'password'
+roadrecon auth -u user@example.com -p 'password'
 roadrecon gather
 roadrecon gui  # Web UI 浏览结果
 

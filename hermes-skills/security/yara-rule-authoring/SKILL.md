@@ -352,7 +352,7 @@ Every rule needs `description` (starting with "Detects"), `author`, `reference`,
 ```yara
 meta:
  description = "Detects Example malware via unique mutex and C2 path"
- author = "Your Name <<EMAIL-REDACTED>>"
+ author = "Your Name <user@example.com>"
  reference = "https://example.com/analysis"
  date = "2025-01-29"
 ```

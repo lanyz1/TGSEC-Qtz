@@ -165,7 +165,7 @@ curl -s "$T/_next/static/<oldBuildId>/_buildManifest.js"   # 含 __routerFilterS
 # 发送一次验证码后连续提交错误码:
 for i in 111111 222222 333333 444444 555555 666666; do
   curl -s -X POST "$T/api/auth/register" -H 'Content-Type: application/json' \
-    -d "{\"email\":\"<EMAIL-REDACTED>\",\"emailCode\":\"$i\",...}"
+    -d "{\"email\":\"user@example.com\",\"emailCode\":\"$i\",...}"
 done
 # 出现"错误次数过多,请重新获取"= 有锁定(本案例 5 次),6位数字暴力不可行,转注册提权/账号接管思路
 ```

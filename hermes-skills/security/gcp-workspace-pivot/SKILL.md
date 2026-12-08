@@ -120,7 +120,7 @@ credentials = service_account.Credentials.from_service_account_file(
     'sa-key.json', scopes=SCOPES
 )
 # 冒充目标用户（Super Admin 效果最佳）
-delegated_creds = credentials.with_subject('<EMAIL-REDACTED>')
+delegated_creds = credentials.with_subject('user@example.com')
 
 # 获取 Access Token
 request = google.auth.transport.requests.Request()
@@ -171,7 +171,7 @@ for scope in SCOPE_LIST:
         creds = service_account.Credentials.from_service_account_file(
             'sa-key.json', scopes=[scope]
         )
-        delegated = creds.with_subject('<EMAIL-REDACTED>')
+        delegated = creds.with_subject('user@example.com')
         delegated.refresh(google.auth.transport.requests.Request())
         print(f"[+] 有效 Scope: {scope}")
     except Exception as e:

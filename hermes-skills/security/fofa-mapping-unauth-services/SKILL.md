@@ -45,7 +45,7 @@ body="RuoYi-Vue-Plus" && country!="CN"  # 非中国若依后台
 port="6379" && country="KH"          # 柬埔寨 Redis
 ```
 
-**脱敏 pitfall**：博彩/娱乐城/casino/赌场 等敏感关键词会被镜像脱敏成 `0.0.0.0`（`Protected data, Please contact <EMAIL-REDACTED>`）——返回的 IP 是假的，别拿去做扫描。但 `博彩`/`彩票`/`棋牌` 正常返回。选词时先单关键词探测命中和数据真实性，再决定用哪个词。
+**脱敏 pitfall**：博彩/娱乐城/casino/赌场 等敏感关键词会被镜像脱敏成 `0.0.0.0`（`Protected data, Please contact user@example.com`）——返回的 IP 是假的，别拿去做扫描。但 `博彩`/`彩票`/`棋牌` 正常返回。选词时先单关键词探测命中和数据真实性，再决定用哪个词。
 
 **pitfall**：组合查询返回 0 时，先拆开单查每个条件确认真实命中；单条件有数据、组合为 0 就是真无交集，不是语法错。
 

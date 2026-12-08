@@ -74,7 +74,7 @@ A remote is GitHub-hosted when its URL host is `github.com`, in any of these for
 
 - `https://github.com/OWNER/REPO(.git)`
 - `git@github.com:OWNER/REPO(.git)`
-- `ssh://<EMAIL-REDACTED>/OWNER/REPO(.git)`
+- `ssh://user@example.com/OWNER/REPO(.git)`
 
 Normalize each to `OWNER/REPO` and de-duplicate (a fork setup may have `origin`
 and `upstream` pointing at different GitHub repos; multiple remotes pointing at

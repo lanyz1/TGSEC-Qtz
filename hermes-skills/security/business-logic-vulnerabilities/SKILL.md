@@ -194,7 +194,7 @@ Password reset flow:
   4. Set new password (requires valid token from step 3)
 
 Attack: Try going to step 4 without completing step 3:
-POST /reset/password {"email": "<EMAIL-REDACTED>", "token": "invalid", "new_pass": "hacked"}
+POST /reset/password {"email": "user@example.com", "token": "invalid", "new_pass": "hacked"}
 → Does server check that token was properly validated?
 
 Or: Try token from old/expired flow → still accepted?

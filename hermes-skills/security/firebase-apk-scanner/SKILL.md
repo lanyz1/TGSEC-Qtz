@@ -165,7 +165,7 @@ Once you have the PROJECT_ID and API_KEY:
 ```bash
 # Test open signup
 curl -s -X POST -H "Content-Type: application/json" \
- -d '{"email":"<EMAIL-REDACTED>","password":"Test123!","returnSecureToken":true}' \
+ -d '{"email":"user@example.com","password":"Test123!","returnSecureToken":true}' \
  "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=API_KEY"
 
 # Test anonymous auth
