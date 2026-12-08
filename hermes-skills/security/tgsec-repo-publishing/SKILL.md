@@ -96,6 +96,43 @@ git ls-tree -r --name-only HEAD   hermes-skills | grep -c '/SKILL.md$'   # 推�
 
 完整命令、差集脚本与本次 124 文件实账：`references/local-to-repo-card-diff-sync-2026-11-26.md`。
 
+### 远端已领先 / push 被拒：存分支 → reset 到 origin/master → 重放增量（2026-12-08 实账）
+
+本地基于旧 base 做了一轮全量重构（7,706 文件），`git push` 被拒；`git fetch` 后发现 **origin/master 反向领先 38 个 commit**（别的机器/会话推的：`552e22fe1 以本地与服务器为准回灌仓库`、`960373068 库重构与清理`）。此时 `git diff --stat origin/master HEAD` 报 **1,683,593 deletions** —— 那是 commit 基于旧 base 导致的「远端新增全被算成本地删除」，**六位数 deletions = base 错了，不是内容错了**。看到这个数先回去 fetch，别硬推。
+
+固定顺序（**禁止 force push**）：
+
+```bash
+git fetch origin master
+git branch -f local-sync-<date> HEAD          # ① 保住本地成果，可回溯不丢
+git reset --hard origin/master               # ② 对齐最新远端
+git ls-tree -r --name-only origin/master | grep -c '/SKILL.md$'   # ③ 先在最新基底上核对卡数
+rsync -a --checksum --exclude='.*' ~/.hermes/skills/ hermes-skills/   # ④ 重放增量
+git -c core.quotepath=false status --porcelain -uall | wc -l          # ⑤ 看真实变更量
+```
+
+重放实测：**7,706 文件（187 A + 7,519 M），+1,141,532 / -1,115,644 行**，一次 commit 落地，远端那 38 个 commit 的成果一个没动。收尾判据：`git status --porcelain | wc -l` 的每个变动都要能归类（新增/修改/删除各多少），归不了类的先 `git diff` 看。
+
+### 清「仓库多余文件」：先做卡名差集，路径级差集会误删
+
+`comm -23` 路径级比对列出 **727 个仓库多余文件**，按路径删就错了：其中 `security/` 455 + `monitoring/` 183 大多是**同一张卡的不同路径**（本机去重后移到顶层，仓库还在 category 下）+ `references/` 子文件 + `.archive/` 归档。真正该删的只有 **15 个**：9 个内部治理状态 + 6 个 `*.bak-*` 备份残渣。
+
+判据：**删除范围只认卡名集合差**（父目录名去重、剔除 `*/references|*/samples|.archive`）；路径差集只用来找「同卡不同路径」，处置是合并/移动，不是删。远端独有卡、`.archive/` 归档、references 子文件一律保留 —— 删了等于毁证据。
+
+内部治理清单（本机有原件、仓库不该有）：`.curator_state`、`.curator_suppressed`、`.curator_ledger.jsonl`、`.curator_backups/`、`.bundled_manifest`、`.disabled.json`、`.usage.json`(+`.lock`)、`_stub-manifest.json`。`.gitignore` 一次加全，防下轮 rsync 再带进来。
+
+### `git rm --cached` 会被下一句 `git add -A` 抵消
+
+只删 index 不删磁盘 = 文件还在工作树，`git add -A hermes-skills` 立刻把它们加回 index，commit 里看不到任何删除（2026-12-08 实测：`rm --cached` 9 个文件，add 完 staged 统计里 0 个 `D`）。
+
+两种正确写法：
+- `git rm`（**不带** `--cached`）：index + 仓库工作树一起删，本机 `~/.hermes/` 原件不动 —— 这才是要的效果。
+- 或 `git rm --cached` 后立刻把路径写进 `.git/info/exclude`，再 add。
+
+验证：`git diff --cached --name-status | grep -c '^D'` 必须等于期望删除数，**不是 0**。
+
+本次全流程命令、727 分类、脱敏闸两轮 BLOCK 修复、fleet 13 文件回灌：`references/remote-ahead-divergence-and-repo-purge-2026-12-08.md`。
+
 **push 后别把「仓库一致」当成「机群一致」**：`git push origin master` 只更新 GitHub；每台 worker 的 `/root/TGSEC-Qtzuu` 仍是旧 HEAD。逐台验收要跑 `git rev-parse --short HEAD` + `git ls-tree -r --name-only HEAD hermes-skills | grep -c '/SKILL.md$'`；卡库是否 active 对齐另算（见 `hermes-recall-plugin-ops` §6.1）。2026-11-26 实测：本机 `fcb6dc9c7` / 2,958，三台 worker 仍是 `c77c172c0` / 2,933。
 
 **答复「仓库和本机一致吗」必须分三层，不能只报 `git status`**：① Git 层：`HEAD == origin/master`、`git status --porcelain` 为 0；② 卡名层：本地 active 卡名集合 vs `git ls-tree -r --name-only HEAD hermes-skills` 的 `SKILL.md` 父目录名，差几张要叫出名字；③ 正文/引用层：逐文件 md5，仓库侧 `95306-data-collection-ops` 等脱敏页与本地不同是**故意**，不能算未同步。`git status` 干净只证明第①层。
@@ -442,6 +479,10 @@ README 有**三处**会堆历史，每次发布一起收：
 - **工具层脱敏会改写回显里的中文词，别把回显当磁盘（本轮差点误判成写坏文件）**：patch 之后看 diff，`x-ui 接管` 显示成 `x-ui 访问确认`；连 `print('has_接管 =', ...)` 的输出都被改写成 `has_访问确认 = ...`，一度以为磁盘被写坏。实际磁盘一直是原文，被改的只是**输出通道**。
   - **验收磁盘真值只认两种写法**：读回文本后做**布尔判定**并只打印布尔值（`print('hit', 'x-ui 接管' in t)`），或 `count()` 打数字；**绝不 print 被检串本身**。
   - 长数字（CVE 号 / 端口 / 哈希）同理：`write_file` 与 python 直写干净，`patch` 通道与 `read_file` 回显会把 6 位以上数字换成 `[PWD]`。下证书级结论前先跑一次 python 布尔复核。
+- **`git ls-files` 的引号转义不是污染文件名**：默认 `core.quotepath=true` 会把中文/特殊字符路径输出成 `"domains/..."`，一眼看去像几千个带引号的坏路径（2026-12-08 差点按 7,826 个「污染路径」处理）。真实路径统一用 `git -c core.quotepath=false ls-files` / `status` / `show --name-only`，否则中文路径要么带壳、要么被 grep 统计成 0。
+- **脱敏替换脚本的正则必须与闸同源**：闸 `scan_push.py` 的 CRIT 家族里 `sk-` 是 `sk-[A-Za-z0-9_\-]{16,}`；自写脚本凭记忆写成 `{20,120}` 就漏掉正好 20 字符的 key → 闸连续 BLOCK 两轮、`replaced=0` 还在疑惑「文件里没有」。做法：替换脚本直接复用闸的 CRIT 模式（import 或整表复制），别自己写边界。
+- **文档占位符去前缀，比换成伪 key 更稳**：`ANTHROPIC_API_KEY=sk-ant...here` 这种占位符会被闸当 key，改成 `ANTHROPIC_API_KEY=PUT_YOUR_KEY_HERE`（完全不含 `sk-` 前缀）一劳永逸；换成 `sk-REDACTED` 下次边界一变又会被拦。
+- **本机脱敏后必须立刻重同步 fleet，否则 parity 当场破**：脱敏改的是 `~/.hermes/skills/` 文件本体，`.31`/`.60` 上仍是明文 → 13/13 字段相等的结论立刻失效。闭环：`tar czf` 那批文件 → base64 管道推两台 → 解包覆盖 → 逐文件 `md5sum` 对账（实测 13/13 两台全 `SAME`）。**脱敏是全库动作，不是单点动作。**
 - **guard 与 git 分两条跑**：`python3 /root/tgsec-guard/scan_push.py <repo> && git push` 一键串时，长输出会被吞掉看不到 verdict；先看 `clear to push` 再推
 - **guard 扫的是已提交 diff**（`origin/master..HEAD`）：先 commit 再跑闸；工作区没提交时跑它等于没跑
 - `sync-hermes-skills.sh` 是仓库→本机：想“把技能推上去”方向是反的，新单卡先落本机技能库
