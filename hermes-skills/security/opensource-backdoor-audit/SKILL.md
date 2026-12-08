@@ -100,3 +100,18 @@ grep -rnE "curl .*\|.*sh|download.*exec"
 
 ## Support files
 - scripts/audit_scan.sh — 一键跑全部 grep 扫描（git 溯源/可疑模式/URL/IP/遥测/base64/hex/可疑 crate），带良好过滤清单，减少误报
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `audit_scan.sh` | Open-source backdoor audit scanner — one-shot grep sweep with good-list filters. |
+
+```bash
+cd /root/.hermes/skills/security/opensource-backdoor-audit/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

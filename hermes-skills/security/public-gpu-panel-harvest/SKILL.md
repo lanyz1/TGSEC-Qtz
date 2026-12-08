@@ -200,3 +200,21 @@ URL | GPU型号 | VRAM | ComfyUI版本 | 验证状态(实跑出图/仅提交/加
 - `scripts/gcp_escalate.py` — metadata → 实例 SA → 全项目 list/setMetadata/start/impersonate
 - `references/gcp-fleet-escalation.md` — VULN_REPORT 池子复刻与 GCP 放大链实测记录
 - `scripts/jupyter_gexec.py` — Jupyter kernel 命令执行（suppress_origin 版）
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `fofa_harvest.py` | FOFA 批量测绘 → 去重主机表。 |
+| `gcp_escalate.py` | 从 GCE 机器上的 shell（或 SSRF）放大到整个项目 —— VULN_REPORT §V2/V3 可执行版。 |
+| `jupyter_gexec.py` | Jupyter 无鉴权 kernel 命令执行（Tornado，suppress_origin 版）。 |
+| `probe_ml_panels.py` | 批量分类公网 ML 面板：Jupyter / ComfyUI / SD WebUI / Gradio，并提取 GPU 信息。 |
+
+```bash
+cd /root/.hermes/skills/security/public-gpu-panel-harvest/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

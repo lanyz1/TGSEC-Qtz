@@ -72,7 +72,7 @@ def sessions(root, keyword, minutes):
             found_any = True
             print("\n--- %s" % db)
             seen = set()
-            for sid, role, tname, ts, txt = rows:
+            for sid, role, tname, ts, txt in rows:
                 stamp = datetime.datetime.fromtimestamp(ts).strftime("%H:%M:%S")
                 key = (stamp, sid, txt[:80])
                 if key in seen:

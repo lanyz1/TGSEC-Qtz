@@ -182,3 +182,18 @@ if(/^(zsys\.net|zsyss\.cc)$/.test(location.hostname)) location.replace("https://
 - `references/zglw-ofssi-case-20261027.md` — 完整实测：ofssi.com 换线域、TXT 解码、上传三探原文、117 chunk 结果。
 - `references/xx8-shell-config-and-deploy-drift.md` — 壳页 inline 域池/高防后端提取、部署漂移判据（同错字串）、全 self-scoped 数据面的负结果清单。
 - `references/remote-config-oss-and-twin-domain.md` — OSS 远程配置桶（`app-config.json` 总开关）定性四发、双域同源三步证据链、宝塔自签证书 SAN 泄 VPC 内网 IP。附完整命令与真实回显。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `dns_switch_probe.py` | DNS 换线开关探针 — 解析 CN 反封生态的 TXT 线路表。 |
+
+```bash
+cd /root/.hermes/skills/security/client-runtime-config-mining/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

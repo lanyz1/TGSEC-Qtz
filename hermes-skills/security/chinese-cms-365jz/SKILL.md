@@ -115,3 +115,18 @@ PCRE 回溯炸弹 ✗ · `;` 堆叠 ✗(mysqli 单语句)· 反斜杠/引号剥�
 
 已控站当外站 SSRF/CN 跳板(kitp 反代/gopher/本机 MySQL)见 `references/backend-rce-chain.md` §5。
 站群同盘批量马 / qz 纯语句 / 独立机指纹见 `references/fleet-lateral-and-qz-shell.md`。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `365jz_probe.py` | 365jz quick channel probe. |
+
+```bash
+cd /root/.hermes/skills/security/chinese-cms-365jz/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

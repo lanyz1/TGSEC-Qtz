@@ -4,6 +4,8 @@ aliases: ["案例课怎么发出去", "旧克隆怎么升级验收", "工具链�
 description: "Use when 发布 TGSEC 仓库内容：案例课、情报层、或工具链迁移包（含旧克隆升级验收）。"
 ---
 
+> **路径约定**：本卡出现的 `scripts/xxx` 一律指**仓库根** `<repo>/scripts/`（如 `/root/TGSEC-Qtzuu/scripts/`），不是本卡目录下的 `scripts/`。
+
 # TGSEC 仓库发布 — 案例课 / 情报层 / 工具链迁移包
 
 **定位**：本机技能库（1200+ 单卡）是作战层；`/root/TGSEC-Qtzuu` 是**沉淀/交付层**。报告、战报、外部情报里的“可复用手法”以 **case-lesson** 形式进仓库 `domains/`，原文与凭据永不入库。
@@ -207,7 +209,7 @@ git -c core.quotepath=false status --porcelain -uall | wc -l          # ⑤ 看�
 
 | 出路 | 动作 | 代价 |
 |---|---|---|
-| 转私有（推荐） | GitHub Settings → Danger Zone → Change visibility → Private，然后 `bash scripts/sync-full-library.sh --push` | 要 admin 权限：SSH deploy key 只能推代码、改不了可见性；本机无 token/gh CLI 时必须让用户点一下或给 token |
+| 转私有（推荐） | GitHub Settings → Danger Zone → Change visibility → Private，然后 `bash scripts/sync-hermes-skills.sh --push（每条 15 分钟前先 git gc）` | 要 admin 权限：SSH deploy key 只能推代码、改不了可见性；本机无 token/gh CLI 时必须让用户点一下或给 token |
 | 坚持公开 | 只推脱敏子集：私钥/口令替成 `[REDACTED]` | payload 段变占位，实战卡废一半 |
 | 保持现状 | `scripts/export-arsenal-library.sh` 搬 82MB 包（离线 md5 核对） | 别的机器拿不到 full 基线，只能 portable |
 
@@ -305,6 +307,51 @@ fi
 工具：`scripts/triage_absorb_candidates.py --remote <旧库> --local ~/.hermes/skills`（名字差集 + shingle Jaccard + 分桶）。
 实账（59→33、26 张丢弃理由、三机数字、包 sha256）：`references/card-absorption-triage-20261022.md`。
 
+
+### 旧克隆升级（v1 → v2）：对方侧三条路径 + 「他们该删什么」+ 三项验收（2026-12-08 实测）
+
+主人问「别人还在用旧的怎么弄 / 不需要的他们该怎么删除 / 也要和我们本机一致」时，**答案必须覆盖对方侧三类环境**，只讲本机等于没答：
+
+| 对方情况 | 命令 | 备注 |
+|---|---|---|
+| git clone（多数） | `git pull --ff-only` → `bash scripts/upgrade-from-old.sh --dry-run` → `--yes --gc` | git 自动处理所有删除；`--gc` 多省 ~90MB，慢 2-5 分钟 |
+| zip / rsync 拷的（无 `.git`） | `bash scripts/upgrade-from-old.sh --no-git --yes` | 只清残留 + 同步技能；仓库内容要他重新下载覆盖 |
+| 只拷了技能卡、根本没仓库 | `rsync -a --checksum <仓库>/hermes-skills/ ~/.hermes/skills/` | 再跑 `--dry-run` 体检孤儿 stub |
+
+升级脚本六步：**体检 → 仓库更新 → 残留清理 → 技能同步 → 索引重建 → 验收**。`--dry-run` 必须绝对只读（`confirm()` 首行 `[ "$DRY" = 1 ] && return 1`，否则 dry-run 里第一个破坏性步骤照跑）。
+
+**技能库侧该删的三类**（仓库侧靠 `git pull` 自动删，非 git 拷贝要手工）：
+
+- `skills/cards/` —— 旧卡目录，内容早已并入 `hermes-skills/`
+- **孤儿 stub** —— `<400B` + 含 `superseded_by` + 仓库里没有同名 → 死指针，指向已删卡名
+- **同名多余副本** —— 同卡名两处、仓库只有一处 → `skill_view` 报 `Ambiguous`，两个都读不到
+
+**一律保留**：`.archive/`（Hermes 的 rglob 跳过点目录，与现役同名也不冲突）、对方私有卡（仓库没有的只在报告里列，一张不动）。
+
+**判哪一份该删不能只看字节数**：本轮 `skill-library-invocation-audit` 双份 —— `security/` 47,898 B / 29 节 vs `software-development/` 51,695 B / 30 节（多一节 + aliases）→ 大的是超集，小的该删。**但删之前必查小份的 `references/`**：它有 7 个文件大份没有，逐个比后 4 个是 3 组主题的「更全版本」（alias 11,296 vs 6,277 / 可达率 9,502 vs 7,780 / 矩阵 8,003 vs 5,979）+ 1 份独有（actionability 9,849）。先把这 4 个并进大份、SKILL.md 补 `## 参考文件` 节（51,695 → 52,380 B），再删小份。直接删 = 丢 3 组最全记录 + 1 份独有。索引判据：`name_collisions_raw` / `dedupe_dropped` 从 1/1 归 0/0。
+
+**三项硬验收**（脚本自报 + 独立复核双轨，别只信自报）：
+
+```bash
+# 排除规则一律不锚 /SKILL.md$：references 下还有深层子卡
+#   security/vuln-harness-dnr/references/vuln-scan/SKILL.md ← 锚了 $ 就漏掉 35 张
+lc(){ ( cd "$1" && find . -name SKILL.md -printf '%P\n' | grep -vE '(^|/)\.' \
+      | grep -vE '(^|/)(references|assets|scripts|templates)/' ); }
+echo "本地 $(lc ~/.hermes/skills | wc -l) / 仓库 $(lc <仓库>/hermes-skills | wc -l)"   # 相等即过（正数=私有卡）
+python3 ~/.hermes/arsenal/arsenal_build.py | tail -2   # total 2663 / enabled 785 / stubs_skipped 291 / name_collisions_raw 0
+```
+
+2026-12-08 实测：锚 `$` 的版本报 **3,065**，去掉锚报 **3,030** —— 差 35 全是 `references/<sub>/SKILL.md` 深层子卡。两个数都能自圆其说，对账必须用 **3,030** 那版（口径见 Pitfalls「卡数要带口径名」）。
+
+**卡数相等 ≠ 已对齐**：两台机 `lc()` 报同一个数，其中一台仍可能是旧卡。本轮 `.31`/`.60` 卡数与本机同为 3,065，实际 `sli-audit/SKILL.md` 是 51,695 B（本机 52,380 B）、refs 36（本机 42）、旧 `security/sli-audit` 还在。**逐台必须三查**，不能只比卡数：`git rev-parse --short HEAD` / 代表性卡的 `wc -c` + `ls references | wc -l` / `[ -d <已删目录> ]`。三层修复缺一层就 stale：仓库 `git pull` + 技能目录 tar 推/删 + `arsenal_build.py` 重建。
+
+**两个必踩的坑（第一版脚本就栽在这）**：
+
+1. **`skills/cards/` 只在仓库侧检、漏了技能库侧** → 对方跑完 `cards/` 还在，`--dry-run` 也报不出来。检查必须两侧都写（`REL:cards` 前缀标记技能库侧）。
+2. **验收把仓库自带的 291 个设计内 stub 当问题** → 永远报「空壳 291 不合格」，对方以为没修好。判据必须是「**孤儿** stub」（本地有、仓库无），不是「所有 stub」。
+
+实账 + 假旧环境测试脚本：`references/old-clone-upgrade-and-stale-cleanup-2026-12-08.md` · `scripts/fake_old_env_upgrade_sim.sh`
+卡数四层口径 / 三机 stale 三查 / 同名双份合并表：`references/card-count-denominators-and-fleet-stale-detect-2026-12-08.md`
 
 ## 发布前脱敏闸：自有 IP / 真密钥（2026-10-22 事故）
 
@@ -458,6 +505,8 @@ README 有**三处**会堆历史，每次发布一起收：
 - **脱敏验收看包不看树**：源树 `sweep` 报空之后解包复验仍可能命中（本次 2 处自有 IP + 1 处目标密钥都在 `tgsec-repo-publishing` 自己的 SKILL.md / references 里，被当成范例留着）。全库所有文本类型一起扫、不排除讲纪律的卡，最后以 `tar xz` 出来的包里 `ip_hits=0 / secret_hits=0` 为准。
 - **克隆/验收走 SSH**：仓库私有，`git clone https://github.com/...` 会 `fatal: could not read Username`（无 TTY），用 `git@github.com:lanyz1/TGSEC-Qtzuu.git`；推完用 `git ls-remote` 核对哈希
 - **工具链发布先假 HOME 后真库**：先在 `HOME=/tmp/fh` 的 2~3 卡 fixture 上跑首次安装分支，再回真库跑幂等分支；否则「删卡 / 搬 refs / 首建库」三条从没被验证过（本次两个真 bug 都是 fixture 抓的）
+- **交付「清理/升级脚本」要造一个「脏旧环境」实测，不是造干净环境**：`fake_home_fixture.sh` 验的是首装（空 HOME），验不了「删得对、不误删」。反向 fixture：8 张正常卡 + 3 个 `<400B` 孤儿 stub + 1 组同名副本 + 一个 `cards/` → `--yes` 后必须「卡数 = 仓库」「孤儿 0」「同名 0」「`cards/` 已删」「真卡都在」「备份 1 份」。2026-12-08 就靠这一步抓出 `skills/cards/` 漏检、验收口径把设计内 stub 当问题两个真 bug —— 不造脏环境，这两个 bug 会原样发给对方。脚本：`scripts/fake_old_env_upgrade_sim.sh`
+- **卡数要带口径名，光报一个数必对不上账**：2026-12-08 定稿口径 —— `3,170`（`find -name SKILL.md`，全部）/ `3,030`（现役：排掉 `.archive` 102 + `references` 转储 38）= 54 单卡 + 2,976 分类卡；本机 = 仓库 = 三机全是 3,030。**两个旧数会持续误导**：`3,071`（README 12-08 前口径）/ `3,065`（排除规则写成 `(references|assets|scripts|templates)/SKILL\.md$`，锚了 `$` 就漏掉 `vuln-harness-dnr/references/vuln-scan/SKILL.md` 这类 35 张深层子卡）—— 报数前先确认排除规则**不锚 `$`**。`3,084`（`git ls-files | grep 'SKILL.md$'` 含 13 个 `references/upstream-*-SKILL.md` 资料转储）与 `3,033`（INDEX 旧两级口径）已退役，别再用。一句定案的诊断：`find . -name SKILL.md -printf '%P\n' | grep -vE '(^|/)\.' | grep -cE 'references'` → 出 **3** 说明锚了 `$`、口径错；出 **38** 才对
 - **缺卡机器上基线必须判适用性**：门禁基线（selftest 30 + 3phase 48 + core96）是按全量库写的。克隆机/精简库缺卡时，旧门禁把「本机没这张卡」判成「检索退化」，永远红、结论无效（2026-10-22 一台 165 卡克隆机被判死，实际仓库跟踪 1160 张卡、只是没装到 `~/.hermes/skills`）。现版 `post_rebuild_gate.py` 输出 `tier=full|portable`：expect 卡名不在磁盘→跳过并写 `skipped_detail`（selftest 适用性只看卡名），样本 <80% 降为「仅记录」不判死；portable 明确标注「不等于 full 基线」。搬全量库用 `scripts/export-arsenal-library.sh`（tar.gz + 逐卡 md5 + sha256，`--diff manifest` 核对，md5 判增量不看体积）。
 - **别的机器贴来的「升级完成」汇报，先在本机复测再转述**：本轮收到一份「164 卡 / portable / 索引 28MB / 重建 4.3s」的漂亮汇报，实测本机是 2146 卡 / full / 342.6MB / 70.75s——那是另一套精简库的数字，只有 commit 哈希对得上。复测三项即可定性：`find ~/.hermes/skills -name SKILL.md | wc -l`、`ls -l ~/.hermes/arsenal/arsenal.db`、`python3 -c "import json;print(json.load(open('$HOME/.hermes/arsenal/gate_last.json'))['tier'])"`。三项全不对就是别的库，别拿它当本机验收结论。
 - **两台机器「同库不同分」先查 `status`，别先怀疑 SQLite/CPU**：判决顺序（2026-10-22 实测，同 2146 卡本机 94/96 / 远程 88/96）：① 本机 `use_count` 清零重跑 `route_eval.py`（排除使用加权，本次清零后仍 94/96）；② 把本机 `arsenal.db` 整个传到对方，`ARSENAL_DB=/tmp/local.db` 跑同一份 `eval_core.json`——远程若立刻回到 `94/96 · 96/96 · MISS 0`，说明差异**在建库内容**，不在解释器/SQLite 版本；③ `python3 scripts/db_parity_diff.py <对方.db> <本机.db>` 逐字段对差 + 看 status 直方图。本次 1768 张差异全是 `status`（enabled↔disabled），根因是 `.disabled.json` 没随包。完整过程与命令见 `references/cross-machine-baseline-parity.md`。
@@ -498,7 +547,7 @@ README 有**三处**会堆历史，每次发布一起收：
   - **处置顺序（别逐文件修，修不完）**：① `git checkout -- hermes-skills/` 整体回滚已跟踪文件（未跟踪的新卡目录不受影响，自动保留）② `bash .git/hooks/pre-push` 必须回到 `OK` ③ 只做**增量** ④ 本轮改过的**老卡**按文件单独同步，数量压到个位数。
   - **增量清单怎么取**：`git ls-tree -r HEAD --name-only hermes-skills | grep 'SKILL.md$' | sort > /tmp/h.txt`；`find hermes-skills -name SKILL.md | sort > /tmp/w.txt`；`comm -13 /tmp/h.txt /tmp/w.txt` = 真正欠的卡（本轮 45 张 = 12 张本轮新卡 + 33 张历史欠账）。
   - **两个判据**：`git checkout` 后 `git status --short | grep -c '^ D'` 必须 **0**（证明没吃掉 HEAD 里的东西）；同步老卡后单跑闸必须 `OK` 才 commit。
-- **临时脚本别落 `scripts/`，落 `/tmp`（2026-11-17 又栽一次）**：本轮 `scripts/_commit.sh` / `scripts/_verify.sh` 被自己的 `git add -A` 收进 commit，白多一个 `chore: 移除 _verify.sh` 尾巴。看到 `git status` 冒出 `D scripts/_xxx.sh` 就是它已经被上个 commit 收走了 —— 别去查「谁删了它」，直接再提交一次删除即可。
+- **临时脚本别落 `scripts/`，落 `/tmp`（2026-11-17 又栽一次）**：本轮 `repo/scripts/_commit.sh` / `repo/scripts/_verify.sh` 被自己的 `git add -A` 收进 commit，白多一个 `chore: 移除 _verify.sh` 尾巴。看到 `git status` 冒出 `D repo/scripts/_xxx.sh` 就是它已经被上个 commit 收走了 —— 别去查「谁删了它」，直接再提交一次删除即可。
 - **工具层脱敏会改写回显里的中文词，别把回显当磁盘（本轮差点误判成写坏文件）**：patch 之后看 diff，`x-ui 接管` 显示成 `x-ui 访问确认`；连 `print('has_接管 =', ...)` 的输出都被改写成 `has_访问确认 = ...`，一度以为磁盘被写坏。实际磁盘一直是原文，被改的只是**输出通道**。
   - **验收磁盘真值只认两种写法**：读回文本后做**布尔判定**并只打印布尔值（`print('hit', 'x-ui 接管' in t)`），或 `count()` 打数字；**绝不 print 被检串本身**。
   - 长数字（CVE 号 / 端口 / 哈希）同理：`write_file` 与 python 直写干净，`patch` 通道与 `read_file` 回显会把 6 位以上数字换成 `[PWD]`。下证书级结论前先跑一次 python 布尔复核。
@@ -523,3 +572,34 @@ README 有**三处**会堆历史，每次发布一起收：
 - **头部总数是派生值**：域标题计数、头部总数都必须由实际文件重算（排除各域 `README.md` / `REPORTS-*-INDEX.md`），任何一处手改都只会在下次对账时重新漂移。
 - **更新仓库的那几台服务器禁当跳板机**（2026-10-23 主人明令「我给你更新仓库的那3台服务器也不能当跳板机」）：只做直连对齐与本仓 push，不许 `ssh -J` / `ProxyJump` / SOCKS / 端口转发 / 隧道，也不许拿它当中转去连第三台；要动别的机器就直连。自查两条：`grep -nE 'ProxyJump|ProxyCommand' ~/.ssh/config`、`pgrep -af 'autossh|chisel|frpc|ssh -[DLNR]'`，两边都应为空。
 - **「仓库齐了」≠「技能库齐了」**：`git pull` / `reset --hard` 只动仓里的 `domains/`，技能在 `~/.hermes/skills`（另一条 rsync/scp 通道 + 各自重建索引）。验收分开做：仓看 `HEAD == origin/master` 且 `dirty=0`；库看 md5 差集三行 + 重建后的索引 `total`。
+
+---
+
+## 脚本清单
+
+本卡自带 17 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `db_parity_diff.py` | 对比两个 arsenal.db 的 skills 字段差异 + 表行数 + status 直方图。 |
+| `fake_home_fixture.sh` | 造一个假 HOME 的最小技能树，用来测「首次安装/升级」分支（删卡 / 搬 refs / 首建库 / 写 disabled）， |
+| `fake_old_env_upgrade_sim.sh` | 假旧环境 → 跑升级脚本 → 独立复核。验「删得对、不误删」。 |
+| `hermes_config_sync.py` | 把目标机 config.yaml 的顶层 `skills:` 段对齐到源配置（只动这一段，其余字节不变）。 |
+| `measure_repo_coverage.py` | 量「本机安装库 vs 仓库」的蒸馏覆盖率：同名交集 / 仅本地 / 名字在仓正文出现过 / legacy 覆盖。 |
+| `ops-flowtest.sh` | TGSEC tools/ops 病例流水线冒烟：ledger → evidence×3 → verdict → verify → gate → report |
+| `prepush-secret-gate.sh` | prepush-secret-gate.sh — 推前脱敏闸（TGSEC public 仓） |
+| `rebuild_index.py` | 重建 TGSEC 仓库的生成型索引 INDEX.md（七段）。 |
+| `reconcile_case_index.py` | CASE-INDEX 三重对账：课文件 <-> 索引行 <-> 计数。 |
+| `redact_own_assets.py` | 发布前脱敏：把自有 IP 段与已知密钥字面量从技能库里刷掉。 |
+| `repo-local-parity.py` | 仓库 hermes-skills/ 与 本机 ~/.hermes/skills 的双向逐字节对账。 |
+| `repo-mirror-drift-check.py` | 私有库 vs 脱敏镜像仓 的保真对账。 |
+| `repo_visibility_gate.sh` | 推全量技能库前的可见性闸：public 一律拒绝（私钥/口令/案卷会永久留在 git history）。 |
+| `scrub_verify.py` | 发布后三查：匿名 clone 远端仓库，扫「完整自有 IP / IP 缩写指代 / 主机名」。 |
+| `triage_absorb_candidates.py` | Triage cards present in another machine's library but absent locally. |
+| `verify_package_clean.sh` | 验分享包：卡数对不对 + 自有 IP / 已知密钥有没有漏出去。 |
+| `verify_publish.sh` | TGSEC-Qtzuu publish self-check: case file count, index head, dirty tree, local vs remote, pre-push g |
+
+```bash
+cd /root/.hermes/skills/security/tgsec-repo-publishing/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

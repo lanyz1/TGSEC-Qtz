@@ -73,3 +73,19 @@ Stable hostname → payloads survive restarts (unlike quick tunnels whose random
 - `scripts/tls_callback_listener.py` — HTTP/HTTPS listener, logs IP/XFF/Host/path/UA/Referer/POST body.
 - `scripts/xss_hit_monitor.sh` — cron watchdog, prints only new non-self marker hits.
 - `references/sslip-letsencrypt-listener.md` — exact verified commands and validation transcript.
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `tls_callback_listener.py` | Dual-purpose OOB callback listener. |
+| `xss_hit_monitor.sh` | OOB callback watchdog. Cron: no_agent=true, deliver=origin. |
+
+```bash
+cd /root/.hermes/skills/security/oob-callback-infrastructure/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

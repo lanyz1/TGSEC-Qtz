@@ -61,3 +61,26 @@ Cool? Cool.
 - [Claude.ai-specific instructions](references/split-07-claude-ai-specific-instructions.md)
 - [Cowork-Specific Instructions](references/split-08-cowork-specific-instructions.md)
 - [Reference files](references/split-09-reference-files.md)
+
+---
+
+## 脚本清单
+
+本卡自带 9 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `__init__.py` | (无 docstring) |
+| `aggregate_benchmark.py` | Aggregate individual run results into benchmark summary statistics. |
+| `generate_report.py` | Generate an HTML report from run_loop.py output. |
+| `improve_description.py` | Improve a skill description based on eval results. |
+| `package_skill.py` | Skill Packager - Creates a distributable .skill file of a skill folder |
+| `quick_validate.py` | Quick validation script for skills - minimal version |
+| `run_eval.py` | Run trigger evaluation for a skill description. |
+| `run_loop.py` | Run the eval + improve loop until all pass or max iterations reached. |
+| `utils.py` | Shared utilities for skill-creator scripts. |
+
+```bash
+cd /root/.hermes/skills/security/skill-creator/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

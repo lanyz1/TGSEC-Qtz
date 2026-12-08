@@ -201,3 +201,19 @@ Interceptor.attach(sendPtr, {
 - `templates/frida_dns_handler.js` — Frida DNS hook 模板:代理屏蔽 TCP 时定位验证服务器域名(见 Procedure 4.7)
 - `references/qingyun-38-case.md` — 轻云3.8 实战案例:PyInstaller+Nuitka 识别、解包、字符串挖掘、webview2_token 绕过、验证架构的完整记录
 - `references/fndata-network-verification.md` — fndata 类网络验证平台协议知识库:API 端点/AppId、硬编码 Token/KEY/AES/RSA 凭证、API 函数清单、响应结构与加密流程(见 Procedure 4.8)
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `extract_nicegui_ui.py` | Extract NiceGUI initial UI structure from a saved page HTML. |
+| `pe_recon.py` | PE recon: parse header, list sections with entropy, scan packer signatures. |
+
+```bash
+cd /root/.hermes/skills/security/windows-exe-cracking/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

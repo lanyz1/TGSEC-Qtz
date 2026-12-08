@@ -87,3 +87,18 @@ A credential campaign's counters lie in three ways: the egress never rotated, th
 ## Scripts
 
 - `scripts/newnym_verify.py` — cookie-auth NEWNYM + before/after exit-IP check, non-zero exit when rotation is broken.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `newnym_verify.py` | Prove Tor per-request NEWNYM actually rotates the exit. |
+
+```bash
+cd /root/.hermes/skills/brute-campaign-integrity/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

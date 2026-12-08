@@ -161,3 +161,18 @@ GET /api/user/getPrizePool  → rating_configs[].user_count 统计真实用户�
 - 配置仓库字段指南: `references/config-repo-field-guide.md`(news*/im/jylj/web/debug 各文件结构与解密、服务端配置字段、实测坑)
 - 提取脚本: `scripts/uni_app_config_extract.py`
 - 相关: `apk-backend-pentest`(通用 uni-app 逆向/后台)、`gambling-api-crypto-reversal`(签名/加密逆向)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `uni_app_config_extract.py` | Extract backend/config clues from a uni-app app-service.js. |
+
+```bash
+cd /root/.hermes/skills/security/uni-app-remote-config-reverse/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

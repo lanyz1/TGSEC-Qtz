@@ -245,3 +245,18 @@ print([ord(c) for c in v])   # [49,51,57,53,48,54,56,52,53,52,49]
 `references/ocr-throughput-engineering.md`：三轮提速的全部测点（配置对照表、文件大小分位、样本偏倚复现、最终 worker 参数与分片脚本要点）。
 `references/file-store-mirror-and-docs.md`：镜像主机列举差集、附件类型优先级、OLE 解析与 500 号 xlsx 实测。
 `scripts/extract_attachments.py`：附件批量取 PII（xlsx/doc/docx/csv/pdf → 手机号/身份证/卡号，增量落盘）。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `extract_attachments.py` | 附件库批量取 PII：xlsx/xls/csv/doc/docx/txt/pdf -> 11 位手机号 / 身份证 / 银行卡。 |
+
+```bash
+cd /root/.hermes/skills/security/media-archive-pii-harvest/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

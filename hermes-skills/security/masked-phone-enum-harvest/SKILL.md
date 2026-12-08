@@ -212,3 +212,18 @@ CDN     源站直连 / Host 伪造 / X-Forwarded-For / 节点群全扫 / Quake �
 - `scripts/gen_surname_dict.py` — 百家姓拼音 × 数字后缀字典生成器（可直接跑）。
 - `references/multi-tenant-one-pool-and-masking-wall.md` — 家族盘统一网关/单一用户池/服务端打码墙、周边死路清单、接口级细节、交付形态。
 - `references/tenant-row-attribution.md` — 拿到行到底是哪一盘的：`register_domain` 分桶、各盘是否有列表接口、分站 CSV 交付与报告口径。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `gen_surname_dict.py` | 百家姓拼音 x 数字后缀 密码字典生成器。 |
+
+```bash
+cd /root/.hermes/skills/security/masked-phone-enum-harvest/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

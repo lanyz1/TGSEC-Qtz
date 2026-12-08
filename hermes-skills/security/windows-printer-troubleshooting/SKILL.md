@@ -101,3 +101,18 @@ Paper emerges cleanly = data path OK, ink failed. Cartridge ink check: pull the 
 - Deleting + re-adding the printer instance (`Remove-Printer` + `Add-Printer` on USB001) does NOT fix a broken driver path — tested 2026-08, test page still Error.
 - `pnputil /scan-devices` does not always auto re-add a USB printer after Remove-Printer — re-add manually with `Add-Printer -Name X -DriverName '<driver>' -PortName 'USB001'`.
 - `pnputil /disable-device` can fail with "not supported on this OS product" on some device classes — fall back to PowerShell `Disable-PnpDevice` / `Enable-PnpDevice`.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `print-status.ps1` | (PowerShell 脚本) |
+
+```bash
+cd /root/.hermes/skills/security/windows-printer-troubleshooting/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

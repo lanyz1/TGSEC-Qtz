@@ -46,3 +46,18 @@ An unauthenticated VNC-over-WebSocket endpoint (Kasm-style cloud browsers, cloud
 
 - `references/rfb-protocol.md` — byte-level RFB message formats, encodings, Kasm quirks.
 - `scripts/vnc_ws_client.py` — tested client: `shot` / `clip` / `paste` / `click` / `key` CLI + importable helpers (WS class, handshake, decode_stream, hextile decoder, input, clipboard).
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `vnc_ws_client.py` | noVNC / websockify VNC client - handshake, capture, input, clipboard. |
+
+```bash
+cd /root/.hermes/skills/security/novnc-websockify-control/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -72,3 +72,18 @@ export TELEGRAM_API_ID=... TELEGRAM_API_HASH=...
 
 - 手法：`docs/playbooks/博彩站代理社工+后台接管杀伤链.md`
 - 工具：`python3 tools/ops/tg_cmd_enum.py --help`
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `enumerate_tma_bots.py` | [已合并] scripts/enumerate_tma_bots.py —— 2026-10-21 合并中未落盘，别当成可用工具。 |
+
+```bash
+cd /root/.hermes/skills/security/telegram-bot-discovery/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

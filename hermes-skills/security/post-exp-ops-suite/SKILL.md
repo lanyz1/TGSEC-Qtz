@@ -221,3 +221,24 @@ scripts/persist-cleanup/verify.sh / verify.ps1                  # 持久化自�
 - 收 dsh-update-20261125：新增 5 卡（ssh-attack / kernel-exploit / webshell-evasion / source-leak / anti-sandbox），扩写 6 卡（c2-covert +21,632B、ot-ics +25,822B、internal-protocol +17,716B、mobile-attack +15,704B、hardware-firmware +19,792B、voip-print-iot +11,190B），索引 4 件同步。
 - 37 篇合计 **32,566 行 / 2,007 代码块**；`references/cards/` 12 个文件已更新，repo `domains/post-exp-ops` 同步 11 文件。
 - 保留：旧 25 卡逐字节相同（md5 对齐），未覆盖任何本地改动。
+
+---
+
+## 脚本清单
+
+本卡自带 12 个脚本（`scripts/` 下含分组子目录）。
+
+| 文件 | 用途 |
+|---|---|
+| `persist-cleanup/README.md` | (无说明) |
+| `persist-cleanup/cleanup-linux.sh` | ============================================================================== |
+| `persist-cleanup/cleanup-win.ps1` | (无说明) |
+| `persist-cleanup/linux-persist.sh` | ============================================================================== |
+| `persist-cleanup/verify.ps1` | (无说明) |
+| `persist-cleanup/verify.sh` | ============================================================================== |
+| `persist-cleanup/win-persist.ps1` | (无说明) |
+| `recon-takehold/README.md` | (无说明) |
+| `recon-takehold/cred-dump.ps1` | (无说明) |
+| `recon-takehold/lateral.ps1` | (无说明) |
+| `recon-takehold/recon.sh` | ============================================================================= |
+| `recon-takehold/responder-run.sh` | ============================================================================= |

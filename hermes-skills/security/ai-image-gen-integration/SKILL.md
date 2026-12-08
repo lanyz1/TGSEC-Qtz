@@ -54,3 +54,18 @@ description: AI生图/写真站建设:APIMart网关接入与人像一致性实�
 - 待做:用户选定像的模型 → 铺开 汉服/晚礼服/职业/海岛 场景 → Phase1 FastAPI 后台(任务队列:提交→轮询→落盘 + 素材工厂页,简体中文后台)
 - 商业背景与成本测算见 references/aigc-market-notes.md
 - 可复用脚本:scripts/apimart_gen.py(上传→多模态描述→多模型生成→轮询→下载)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `apimart_gen.py` | APIMart 人像写真生成通用脚本:上传底图 -> 多模态描述 -> 多模型x场景 -> 轮询 -> 下载 |
+
+```bash
+cd /root/.hermes/skills/security/ai-image-gen-integration/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

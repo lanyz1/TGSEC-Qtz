@@ -100,3 +100,18 @@ Python 包装器: subprocess.Popen 拉起 N 个 node 实例
 
 - `scripts/bulk_extract_template.js` — 可直接复用的批量注册+全局接口提取脚本模板(node + wasm C 库,含独立输出)
 - `references/m9600-getmobiles-case.md` — m9600 实战案例(池子 1.2 万/9248 提取/客户分层交付/并发覆盖丢失教训)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `bulk_extract_template.js` | (Node 脚本) |
+
+```bash
+cd /root/.hermes/skills/security/ws-global-data-extraction/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

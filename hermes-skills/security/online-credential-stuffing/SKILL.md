@@ -194,3 +194,18 @@ HTTP 目标不会断连,但会**被封**,续跑逻辑要换一套:
 - `references/lockout-key-rotation-xff.md` — 锁定计数器与 XFF 键位轮换(锁定是"按什么维度记账"的判定)
 - `references/challenge-accepted-vs-credential-rejected.md` — 区分"挑战已接受"与"凭据被拒"(验证码/风控层是否已通过)
 - `scripts/lowrate_cred_probe.py` — 低频定向凭据核查器(冻结列表 + 下标续跑 + 三态分类 + 熔断 + 连接重试)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `lowrate_cred_probe.py` | 低频定向凭据核查器(HTTP 后台类目标) |
+
+```bash
+cd /root/.hermes/skills/security/online-credential-stuffing/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

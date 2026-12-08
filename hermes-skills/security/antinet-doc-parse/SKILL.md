@@ -122,3 +122,18 @@ python3 tools/ops/core_web_surface_probe.py \
  --out exports/bot-recovery/<案卷>/docs/ 2>/dev/null || \
 echo "手动解析: python3 -c 'import fitz; ...'"
 ```
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `run_doc_parse.py` | doc-parse Skill 执行脚本（密卷房 / mijuanfang）。 |
+
+```bash
+cd /root/.hermes/skills/security/antinet-doc-parse/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

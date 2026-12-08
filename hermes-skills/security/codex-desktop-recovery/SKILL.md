@@ -105,3 +105,18 @@ UI 索引库 `sqlite/codex-dev.db` 的 `local_thread_catalog` 表被重建/损�
 
 - 桌面版 CLI 用法（exec/resume/PR）见 `codex` 技能。
 - App 闪退/崩溃类问题见 `windows-app-crash-diagnosis`。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `rebuild_thread_catalog.py` | Rebuild Codex Desktop UI's local_thread_catalog from state_5.sqlite. |
+
+```bash
+cd /root/.hermes/skills/security/codex-desktop-recovery/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -121,3 +121,20 @@ A local tor daemon outlives every proxy contract and survives CF far enough to b
 ## Reporting
 
 Every conclusion carries its egress state: `verified clean exit → request → result`. A negative obtained from an exit the target itself rejects is not a dead end; a negative obtained from three verified exits with identical bodies is a global rule and can be closed.
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cdn_edge_falsify.py` | Enumerate CDN edge IPs for one hostname and falsify each with a nonexistent account. |
+| `edge_once_cred.py` | Fused screen + attack against one host fronted by many CDN edges. |
+| `proxy_test.py` | Test a free proxy list against one probe URL; keep the exits that answer like the direct hit. |
+
+```bash
+cd /root/.hermes/skills/ip-ban-vs-waf-rule/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -263,3 +263,18 @@ author: 思念 (狗盾思念)
 - 分册索引（按需加载，不要一次全读）
 
 加载：`skill_view(name='sinian-omnipotent', file_path='references/full.md')`
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `sinian_pipeline.py` | 思念全能安全技能集 — 统一自动化Pipeline v1.0 |
+
+```bash
+cd /root/.hermes/skills/security/sinian-omnipotent/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -158,3 +158,18 @@ GET /index.php?s=pro&c=show&m=index&id=N    # 200 且 >5KB = 商品页
 - `references/zengda-cod-case.md` — zengda.shop(长安COD)实战: 完整接口契约/响应格式/SKU结构/订单流程/资产清单
 - `references/rebuild-notes.md` — 重建版(自建 PHP8+SQLite)技术笔记: 路由 {c}_{m} 命名坑/CSRF复刻/SQLite统计SQL/城市名映射/后台UI重设计位置
 - 重建版**生产部署上线**(服务器/域名HTTPS/斗篷/像素/上线清单): 见 `cod-ecommerce-launch` 技能。关键: CentOS7 老 SQLite(3.7.17)无 UPSERT, 一律 INSERT OR REPLACE; 批量同步代码排除 config.php(防本地配置覆盖服务器密码)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `e2e_buy_test.sh` | 长安COD/XunRuiCMS 系站点端到端下单验证: CSRF -> buy -> buysuccess -> 后台确认 |
+
+```bash
+cd /root/.hermes/skills/security/xunruicms-recon/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

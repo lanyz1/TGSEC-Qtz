@@ -43,3 +43,18 @@ When your host, Tor, and every cloud VPS get the **same small 403 page** while t
 ## Scripts
 
 - `scripts/cn_proxy_pool.sh <target-url> [timeout]` — harvest a free `country=CN` list and print only exits that pass both the baidu control and the target.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cn_proxy_pool.sh` | Harvest free CN residential proxies and keep only exits the target's edge accepts. |
+
+```bash
+cd /root/.hermes/skills/geo-allowlist-egress/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

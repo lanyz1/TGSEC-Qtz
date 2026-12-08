@@ -107,3 +107,18 @@ tags: [voice, building]
 | 语音自问自答 | 回声 | 播放TTS时暂停麦克风 |
 | bat命令截断/乱码 | UTF-8+LF | GBK+CRLF, chcp 65001 |
 | ModuleNotFoundError | python命令指向错误venv | 全路径调用 + python -m pip |
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `find_mic.py` | 自动找真实麦克风: 扫描所有输入设备, 逐个录0.5s测音量, 最高的就是真麦 |
+
+```bash
+cd /root/.hermes/skills/security/local-ai-assistant-windows/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

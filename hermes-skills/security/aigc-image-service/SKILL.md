@@ -62,3 +62,18 @@ description: "AI写真/结婚照/发型/素材等AI生图服务集成站搭建: 
 - 本机直连 api/docs.apimart.ai 不通(HTTP:000),requests 需显式 `proxies={"http":"http://127.0.0.1:10808","https":...}`(v2rayN 代理)。
 - web_extract 多后端不稳(403/Unrecognized MCP shape)时:curl -x 代理抓 markdown 文档最快最稳。
 - 视觉通道收不到本地大 PNG 时:Pillow 缩到 900px JPEG 供显示;最终效果判定始终交用户。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `poc_gen.py` | APIMart 多模型出图跑分:并行提交 -> 统一轮询 -> 下载对比。 |
+
+```bash
+cd /root/.hermes/skills/security/aigc-image-service/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

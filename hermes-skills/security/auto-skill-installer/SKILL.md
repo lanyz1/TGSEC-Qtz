@@ -49,3 +49,19 @@ python scripts/auto_install.py list-sources
 - Only install directories that contain `SKILL.md`.
 - Reject archive paths that escape the temporary extraction root.
 - If a network source fails, explain the failure briefly and continue with remaining sources.
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `auto_install.py` | CLI for searching and installing skills. |
+| `skill_registry.py` | Search and install AI agent skills from local folders and GitHub registries. |
+
+```bash
+cd /root/.hermes/skills/security/auto-skill-installer/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

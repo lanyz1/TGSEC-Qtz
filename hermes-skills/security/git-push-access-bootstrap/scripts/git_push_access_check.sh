@@ -6,7 +6,7 @@ set -u
 REMOTE="${1:-}"
 
 echo "===== [1] remote SSH auth ====="
-out=$(ssh -o StrictHostKeyChecking=accept-new -o BatchMode=yes -T <EMAIL-REDACTED> 2>&1 | head -3)
+out=$(ssh -o StrictHostKeyChecking=accept-new -o BatchMode=yes -T git@github.com 2>&1 | head -3)
 echo "$out"
 case "$out" in
   *"successfully authenticated"*) echo "  -> key IS registered upstream" ;;

@@ -133,3 +133,18 @@ APK 常伪装成 `.bin`。若 `unzip -l` 报 `compression method 0x388` / `904`�
 
 - `scripts/host_rotating_harvest.py` —— 可直接改参数复用的多域名采集器（断点续跑）
 - `references/zq-<im3>-case.md` —— 目标会员盘实战：完整端点面、字段映射、已判死清单
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `host_rotating_harvest.py` | Hostname-rotating collector for one backend reachable under N hostnames. |
+
+```bash
+cd /root/.hermes/skills/security/multi-hostname-harvest-ops/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

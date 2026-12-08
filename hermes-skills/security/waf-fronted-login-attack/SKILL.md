@@ -216,3 +216,18 @@ Success criterion: the live handshake endpoint returns `{sessionId, serverPubKey
 - [ ] Lockout threshold measured and bypass demonstrated on a throwaway identifier
 - [ ] Crypto client validated against the live handshake
 - [ ] Campaign resumable + watchdog cron registered
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `tor_post_json.py` | Tor-fronted POST helper: hunt a clean exit, then retry-until-JSON. |
+
+```bash
+cd /root/.hermes/skills/security/waf-fronted-login-attack/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

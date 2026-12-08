@@ -34,3 +34,18 @@ description: 验证支付/短信网关 API 凭据并探测账户能力 口语：
 - **网关 IP 白名单死结的绕法（通用）**：开放网关的 IP 白名单（`非白名单,防火墙策略阻止访问` / `code 315`）难正面破，但**商户后台的扣款/代付接口常不经网关 ACL**（天成 H6：持票 + TOTP 打 `/member/member_system/member_money` 直接扣款）。遇白名单死结先找后台侧资金接口，别死磕出口 IP。
 - **签名算法是长期资产**：平台封堵会轮换口令/失效 token/加 IP 白名单，但**算法 + 密钥最难轮换**（CKPLR 09-16 全封后只剩 `sing` 算法仍有效）⇒ 拿到平台优先固化“算法 + 密钥 + 无鉴权读接口清单”。
 - **探针/参数禁用脏字眼**：代付/支付平台风控会检测 `test`/`ceshi`/`测试`/`SLEEP`/`UNION SELECT`/`invokefunction`/`phpinfo`/`127.0.0.1`/`hack`/`scan`/`审计` 等敏感词，命中直接关商户或封 IP，导致资产失效。下单/查余额参数全用干净值：name 用真实姓名（张三/李四）、卡号用真实格式、notifyUrl 用真实回调域名、orderId 用随机数字字母，SQL 注入/RCE 探测尽量走无痕或限次，别把脏 payload 打进业务字段。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `daifu_sign_probe.py` | 代付网关签名破法探针 (daifu_sign_probe) |
+
+```bash
+cd /root/.hermes/skills/security/payment-gateway-api/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

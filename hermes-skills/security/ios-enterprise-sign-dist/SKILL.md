@@ -213,3 +213,19 @@ Detail: `references/supercat-xifeng-cohost-15412-10-01.md`
 - `scripts/cdp_capture.js` — CDP 抓包 + 点击交互(需 9222 端口 chromium)
 - `references/case-niwsiq-2026-09.md` — 完整案例(域名/接口/证书/后台清单)
 - `references/supercat-xifeng-cohost-15412-10-01.md` — 超级猫+西风+百胜+TG记账同机 (2026-10): islogin/IPA/IDOR、8443 穿越/403、**XinAdmin menu.json 未授权**、BestGame、TP5.0.11、XXE·XInclude、UEditor txt、假 SSRF、8080 null-byte、root 卡口
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cdp_capture.js` | (Node 脚本) |
+| `tor_sprayer.py` | IP 限速登录喷洒器 —— 经 Tor 出口池轮换(每个出口 IP = 全新配额)。 |
+
+```bash
+cd /root/.hermes/skills/security/ios-enterprise-sign-dist/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

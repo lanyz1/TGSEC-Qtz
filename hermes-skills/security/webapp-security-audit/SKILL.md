@@ -44,3 +44,18 @@ Use when asked to audit a web application's login/authentication/authorization c
 
 - `scripts/csrf_forge_probe.py` — forge a dual-submit CSRF cookie/token (`token.hmac` with known/derivable secret) and POST it to a target; print response for the differential oracle.
 - `references/emshop-audit-2026.md` — full EMSHOP v1.3.15 audit (findings, file+lines, live-verified results, payloads, throttle test recipe).
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `csrf_forge_probe.py` | Forge a dual-submit CSRF cookie (token.hmac) and POST it to a target URL. |
+
+```bash
+cd /root/.hermes/skills/security/webapp-security-audit/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

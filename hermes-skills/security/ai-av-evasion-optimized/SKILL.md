@@ -299,3 +299,21 @@ gcc -mwindows -o loader.exe loader_v5.c -s
 **最后更新：2026-08-10**
 **当前版本：v5.2 — Indirect Syscall + 单文件部署版**
 **测试环境：Windows 10/11 Pro x64**
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `gen_embed_data.py` | Reads payload_dll.c, extracts IPv4 strings and encryption key, |
+| `shellcode-encrypt.py` | Shellcode加密工具 |
+| `shellcode-obfuscate-ipv4.py` | Shellcode IPv4混淆工具 |
+| `shellcode-patch.py` | Shellcode Patch工具 |
+
+```bash
+cd /root/.hermes/skills/security/ai-av-evasion-optimized/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

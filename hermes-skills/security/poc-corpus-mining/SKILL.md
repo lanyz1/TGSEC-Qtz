@@ -72,3 +72,18 @@ description: "Use when 挖 PoC 语料：聚合站全文或 GitHub 直搜新 PoC 
 - **批量 `skill_manage` 是全有或全无**：一批 4 张卡里只要 1 张 description 超 60 字符，整批回滚，连已经成功的也撤。先在脚本里预算 description 长度（中文按 1 字符算），再提交。
 
 落地脚本、字段归一化、差集统计、台账模板：`references/exploitgrid-pipeline-202611.md`。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `parse_nomi_index.py` | Parse nomi-sec/PoC-in-GitHub README into CVE -> {date,desc,repos} JSON, |
+
+```bash
+cd /root/.hermes/skills/security/poc-corpus-mining/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -241,3 +241,19 @@ limiter is out of the path.
 - Files
 
 加载：`skill_view(name='anti-bot-wall-bypass', file_path='references/full.md')`
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `deobfuscate-obfuscatorio.js` | (Node 脚本) |
+| `solve-acw-sc-v2.js` | (Node 脚本) |
+
+```bash
+cd /root/.hermes/skills/security/anti-bot-wall-bypass/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

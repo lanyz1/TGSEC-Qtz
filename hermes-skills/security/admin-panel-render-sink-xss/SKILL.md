@@ -91,3 +91,18 @@ description: Use when an admin panel renders attacker-controlled fields.
 - `references/fastadmin-backend-internals.md` — FastAdmin 1.3.4 formatter source, admin lock math,
   public JS paths, upload whitelist, XFF→loginip chain, GA gate internals, second-deployment pivot.
 - `scripts/xss_payload_server.py` — CORS payload server serving `/p` and logging every hit.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `xss_payload_server.py` | CORS payload server for javascript:-loader XSS. |
+
+```bash
+cd /root/.hermes/skills/security/admin-panel-render-sink-xss/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

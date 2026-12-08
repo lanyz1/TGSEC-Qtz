@@ -66,3 +66,22 @@ P7-MITIGATION-PLAN.md
 - `references/WORKFLOW.md` — 工作流定义
 - `references/security-controls/` — 控制集知识库（认证/授权/输入校验/输出编码…）
 - `scripts/phase_data.py` — 阶段数据工具
+
+---
+
+## 脚本清单
+
+本卡自带 5 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `module_discovery.py` | Module Discovery Script for STRIDE Threat Modeling (P1 Phase). |
+| `phase_data.py` | Phase Data Manager for STRIDE Threat Modeling Workflow. |
+| `report_generator.py` | Report Generator: Batch Markdown → HTML converter for threat modeling reports. |
+| `stride_matrix.py` | STRIDE per Interaction Matrix Calculator. |
+| `unified_kb_query.py` | Unified Security Knowledge Base Query Tool for STRIDE Threat Modeling. |
+
+```bash
+cd /root/.hermes/skills/security/threat-modeling-stride/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

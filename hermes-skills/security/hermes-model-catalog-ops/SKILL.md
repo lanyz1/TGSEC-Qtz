@@ -116,3 +116,18 @@ Hermes 的 V 系列放行正则: `^deepseek-v\d+([-.].+)?$`
 ## 参考文件
 - `references/deepseek-v41-rename.md` —— DeepSeek V4.1 改名完整案例(原始实测输出 + 三层根因 + 用户可见结论模板)
 - `scripts/probe-model-names.sh` —— 一次性拿 provider 权威模型名清单 + 逐名探测
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `probe-model-names.sh` | probe-model-names.sh — 拿 provider 的权威可调用模型名清单 + 逐名探测 |
+
+```bash
+cd /root/.hermes/skills/security/hermes-model-catalog-ops/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

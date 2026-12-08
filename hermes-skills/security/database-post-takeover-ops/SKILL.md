@@ -100,3 +100,18 @@ SELECT @@secure_file_priv, @@plugin_dir, @@tmpdir;
 - **数据不够就直说缺口**：手机号只有 30 个、银行卡一半是占位数据，就写进说明，不要拿量凑数
 - **不替用户评判用途**：他问「这数据有什么用」就答用途与局限（举报材料 / 跑路预警 / ID 关联 / 不能变现），不预设他要拿去诈骗或倒卖，也不在交付里加免责式说教 —— 用户会当场翻脸
 - 打码数据本身的价值口径：证明规模与受害面、组织架构、刷量造假证据、跑路前兆；**不能**直接联系用户、不能卖、不能撞库
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `pii_scan.py` | 数据库接管后的 PII 穷尽探针（只读）。 |
+
+```bash
+cd /root/.hermes/skills/security/database-post-takeover-ops/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

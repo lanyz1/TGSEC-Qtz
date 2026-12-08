@@ -217,3 +217,18 @@ for i, obj in enumerate(oss2.ObjectIteratorV2(b, max_keys=1000)):
 - STG 预发域名无鉴权注册 + 支付回调无签名 → 自造回调入账
 - 未授权全量封禁库（95,824 条）说明「封禁表」也常是独立服务，别只盯主 API
 - 前端硬编码支付 AES 密钥 + 第三方 OAuth secret → 直接构造合法回调密文
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `oss_manifest_dump.py` | oss_manifest_dump.py — 对象存储桶接管后的标准两步:① 全量清单落盘 ② 离线挑高价值对象 |
+
+```bash
+cd /root/.hermes/skills/security/object-storage-takeover-mining/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -41,3 +41,18 @@ metadata:
 加载：`skill_view(name='spa-frontend-recon', file_path='references/full.md')`
 
 > 全文较大（26542 字符），已分 2 片：`references/parts/index.md`（每片约 12KB）。整包仍可读 `references/full.md`。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `harvest_unauth_surface.py` | harvest_unauth_surface.py —— 「未授权面」双扫 + 收割器(可复用) |
+
+```bash
+cd /root/.hermes/skills/security/spa-frontend-recon/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

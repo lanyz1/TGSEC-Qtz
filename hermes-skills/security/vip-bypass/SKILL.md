@@ -32,3 +32,19 @@ Patch: $OFFSET → $BEFORE → $AFTER
 Status: VIP UNLOCKED
 Files: $PATHS
 ```
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `app_patcher.py` | VIP/Premium Bypass — patch mobile & desktop apps for subscription/license bypass |
+| `iap_bypass.py` | vip-bypass: iap bypass.py |
+
+```bash
+cd /root/.hermes/skills/security/vip-bypass/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

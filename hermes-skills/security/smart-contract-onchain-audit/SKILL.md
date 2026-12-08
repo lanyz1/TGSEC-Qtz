@@ -157,3 +157,18 @@ EVM/TVM 分发器模式 = `PUSH4 <sel>`(0x63) 紧跟 `EQ`(0x14)。扫全指令�
 - `references/worked-example-escrow-factory.md` —— ★ 完整实务例子（未开源担保合约）：字节码对差、
   权限矩阵真实输出、资金取证、H1..H6 与排除项、报告形状。**下次开工先读这个。**
 - `scripts/dispatcher_extract.py` —— 字节码 selector 提取 + ABI 对差 + 危险 opcode 普查
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `dispatcher_extract.py` | 字节码 selector 提取 + ABI 对差 + 危险 opcode 普查 |
+
+```bash
+cd /root/.hermes/skills/security/smart-contract-onchain-audit/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

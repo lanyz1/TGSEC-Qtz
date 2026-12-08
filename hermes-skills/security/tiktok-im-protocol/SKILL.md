@@ -56,3 +56,18 @@ Outcome: **完整复刻** — WS 认证连接 + protobuf 收发消息全通;作�
 - 账号库里 50 个账号是 **TikTok APP cookie 格式**(install_id/odin_tt/ttreq/deviceInfo/x-Tt-Token)
 - Web cookie(sessionid/ttwid)走 Web IM(wssLetterUtilWeb)✓;saveImport 解析 APP 格式,Web cookie 导入失败
 - 消息收发前提: 账号有真实会话(新账号 0 会话,发消息 500)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `wukong-replicate.md` |  |
+
+```bash
+cd /root/.hermes/skills/security/tiktok-im-protocol/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

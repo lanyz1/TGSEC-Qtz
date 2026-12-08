@@ -52,3 +52,18 @@ bash scripts/arsenal_inventory.sh --json /tmp/a.json   # 落 JSON，便于二次
 - JSON 数组/对象单行落盘时 `wc -l` 只回 **1**，须用 python `len()` 数（`kev.json`/`trickest_index.json`/`product_index.json`/`poc_unified.json` 全是这种）。
 - 唯一 CVE 用 `grep -ohE 'CVE-[0-9]{4}-[0-9]{4,7}' | sort -u | wc -l`；`grep -c` 数的是匹配**行**不是唯一号，会把数字虚高数倍。
 - 同一技能同时存在于 `skills/security/` 与 `skills/security.bak.*/` 时，裸技能名 `skill_view(name)` 会报 ambiguous → 传分类路径（如 `security/0day-exploit-library`）。目录遍历的清点不受影响。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `arsenal_inventory.sh` | arsenal_inventory.sh — 军火库清点：用磁盘事实回答「手里有多少漏洞」。 |
+
+```bash
+cd /root/.hermes/skills/security/arsenal-inventory/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

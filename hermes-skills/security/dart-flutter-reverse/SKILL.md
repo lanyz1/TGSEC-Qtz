@@ -126,3 +126,18 @@ apt-get -o Acquire::http::Proxy=false -o Acquire::https::Proxy=false update
     **注意**：同批测试里 `1.1.1.1:443` 全 DEAD，容易被误判成「整池国外出站已死」——**实际上只是 Cloudflare DNS 被 GFW 拦，GitHub/codeload 完全可用**。别凭 1.1.1.1 下结论。
     **套路**：`paramiko` 连跳板机 → 远端 `curl` 拉大文件 → `sftp get` 回本机（回传实测 27 MB/s）。36.5 MB 的 Dart SDK tarball 全程 4.2 秒。
     取件/回传脚本模板见 `references/blutter-gfw-bypass.md`。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `dartvm_make_version.py` | [已合并] scripts/dartvm_make_version.py —— 2026-10-21 合并中未落盘，别当成可用工具。 |
+
+```bash
+cd /root/.hermes/skills/security/dart-flutter-reverse/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

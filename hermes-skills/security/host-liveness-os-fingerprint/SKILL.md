@@ -169,3 +169,18 @@ ufw status verbose; iptables -S INPUT | head -20   # 先看是不是 default den
 | `ip-ban-bypass` | 确认是源 IP 被封之后的换出口 |
 | `linux-host-hardening` | 目标侧加固：sshd/ufw/fail2ban |
 | `rdp-*` / `windows-*` | 确认是 Windows 之后的打法分诊 |
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `fingerprint_ttl_ipid.py` | 主机存活判定 + OS 指纹：TTL / IP ID 序列 / TCP 栈行为 / ICMP 行为 |
+
+```bash
+cd /root/.hermes/skills/security/host-liveness-os-fingerprint/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

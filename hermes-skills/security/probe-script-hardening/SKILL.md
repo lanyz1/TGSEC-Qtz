@@ -1801,3 +1801,18 @@ for bucket in (lambda v: v <= LIMIT, lambda v: v > LIMIT):   # 或按分位数�
 - 坑 31 的完整数据在 `infra-credential-replay` → `references/gcp-sa-key-control-plane-replay.md`：
   SA key 五种来源、`getIamPolicy` 必须 POST、IAM 按 member 反读、Cloud Function v2 env 明文 +
   `gcf-v2-sources-*` 源码包、API Gateway aud 三步发现、网关 401 vs 应用 403 分层、Pub/Sub 绕过。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `collect_paged.py` | 分页全集采集器 —— 坑 10 / 坑 11 的可复用实现。 |
+
+```bash
+cd /root/.hermes/skills/security/probe-script-hardening/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

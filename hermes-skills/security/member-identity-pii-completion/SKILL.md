@@ -58,3 +58,18 @@ Yield observed on this family: 472 tokens → 472 rows, 389 with `hand_hold_pic`
 ## Scripts
 
 - `scripts/member_pii_harvest.py` — token list → account/info + bankcard/list → rich CSV, with an optional `--ocr` pass over `hand_hold_pic` for the 18-digit ID + address.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `member_pii_harvest.py` | Member PII completion: token list -> account/info + bankcard/list -> CSV, optional hand-held ID OCR. |
+
+```bash
+cd /root/.hermes/skills/security/member-identity-pii-completion/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -98,3 +98,18 @@ description: >-
 - 不把子 agent 的"我发现了"当事实,主 agent 复验是义务
 - 不因一次 403/拦截就放弃攻击面——换真实浏览器/CDP/换入口(用户:「锁死就能突破」,但换面 ≠ 重复同一路径)
 - 高价值漏洞(后台/webshell/资金链)发现立即通知用户,不等整轮结束
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `target_triage.py` | cyber-ops 目标分类辅助:关键词 → 匹配候选技能(从 profile security 技能库检索)。 |
+
+```bash
+cd /root/.hermes/skills/security/cyber-ops/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

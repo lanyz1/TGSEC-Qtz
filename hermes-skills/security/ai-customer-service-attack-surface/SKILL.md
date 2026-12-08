@@ -283,3 +283,18 @@ file:///etc/passwd    gopher://127.0.0.1:6379/_
 - 完整总图(含全部探测命令/检测线索/来源清单):`D:/渗透/_kits/ai_attack_surface/AI客服与Agent攻击面总图.md`
 - 持续更新的弹药源:**llm-hacking.com**(开放 LLM 攻击库,701+ 条案例,每日更新,按 AGENTS / INFRASTRUCTURE / DATA LEAK / SUPPLY CHAIN / PROMPT INJECTION / INDIRECT INJECTION / MULTIMODAL 分类)
 - 标准:OWASP LLM Top 10 + **OWASP Top 10 for Agentic Applications 2026 (ASI01–ASI10)**;NSA MCP 安全信息表(8 类弱点/5 事件/9 建议);Meta **Agents Rule of Two**(不可信输入 / 敏感数据 / 改变状态,三者最多占二)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `ai_stack_unauth_probe.py` | AI 应用 / 客服系统 未授权面批量探测 —— 指纹 → 产品识别 → 打权威配置端点 |
+
+```bash
+cd /root/.hermes/skills/security/ai-customer-service-attack-surface/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

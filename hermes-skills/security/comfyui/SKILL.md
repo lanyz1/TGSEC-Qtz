@@ -612,3 +612,28 @@ Use `python scripts/health_check.py` to run the whole list at once. Manual:
 - [ ] `check_deps.py` reports `is_ready: true` (or only `node_check_skipped`
       on cloud free tier)
 - [ ] Test run with a small workflow completes; outputs land in `--output-dir`
+
+---
+
+## 脚本清单
+
+本卡自带 11 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `_common.py` | _common.py — Shared logic for ComfyUI skill scripts. |
+| `auto_fix_deps.py` | auto_fix_deps.py — Run check_deps.py, then attempt to install whatever is missing. |
+| `check_deps.py` | check_deps.py — Verify a ComfyUI workflow's dependencies (custom nodes, models, |
+| `comfyui_setup.sh` | ComfyUI Setup — Install, launch, and verify using the official comfy-cli. |
+| `extract_schema.py` | extract_schema.py — Analyze a ComfyUI API-format workflow and extract |
+| `fetch_logs.py` | fetch_logs.py — Retrieve workflow execution diagnostics from a ComfyUI server. |
+| `hardware_check.py` | hardware_check.py — Detect whether this machine can realistically run ComfyUI locally. |
+| `health_check.py` | health_check.py — One-stop verification that the ComfyUI environment is ready. |
+| `run_batch.py` | run_batch.py — Run a workflow many times, varying parameters per run. |
+| `run_workflow.py` | run_workflow.py — Inject parameters into a ComfyUI workflow, submit it, monitor |
+| `ws_monitor.py` | ws_monitor.py — Real-time ComfyUI WebSocket monitor. |
+
+```bash
+cd /root/.hermes/skills/security/comfyui/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -129,3 +129,18 @@ whois <IP> | grep -iE 'netname|descr|country|route|inetnum'
 | 文件 | 内容 |
 |---|---|
 | `scripts/allowlist_egress_probe.py` | 并发分类代理出口，按响应码分桶、命中放行码单独列出 |
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `allowlist_egress_probe.py` | Allowlist egress discovery probe. |
+
+```bash
+cd /root/.hermes/skills/security/allowlist-egress-discovery/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -153,3 +153,20 @@ Hermes 插件只在进程启动时扫描加载，没有 `importlib.reload` / mti
 
 - `references/2026-11-26-fleet-audit.md`：四机版本、hook 数字、备份/重启状态、两跳命令。
 - `scripts/hook_matrix.py`：固定三问回归，直接跑，exit 0 才算过。
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `fleet_active_names.sh` | 只列 active 卡名（排除 .archive），用于多机卡名差集/一致性核查。 |
+| `hook_matrix.py` | Run the auto-skill-recall hook against a fixed query matrix. |
+| `phase_route_matrix.py` | Regression matrix for auto-skill-recall + phase_cards. |
+
+```bash
+cd /root/.hermes/skills/hermes-recall-plugin-ops/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

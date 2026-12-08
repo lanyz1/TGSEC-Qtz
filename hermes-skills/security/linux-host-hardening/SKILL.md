@@ -97,3 +97,18 @@ ufw --force enable
 ## 支持文件
 - `references/fail2ban-sshd-ufw-field-notes.md` — 完整 jail.local / sshd drop-in / ufw 规则 + 实测量级（43k 次爆破、12 IP 封禁）与命令原文
 - `scripts/verify_hardening.sh` — 只读复验（sshd -T / ufw / fail2ban / 失败计数 / 端口 / 可选口令认证测试）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `verify_hardening.sh` | 只读复验：不改任何状态。用法: bash verify_hardening.sh [测试口令] |
+
+```bash
+cd /root/.hermes/skills/security/linux-host-hardening/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

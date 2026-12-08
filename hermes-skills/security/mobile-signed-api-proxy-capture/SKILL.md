@@ -107,3 +107,18 @@ A native shield (`libcf-msc.so`, `AppVest.init`, QLCK-style `initQLCK`/`qlckServ
 - `mobile-app-api-contract-extraction` — recover endpoints/keys from the APK first.
 - `flutter-app-reverse` — blutter / `pp.txt` workflow.
 - `offline-api-signer-replication` — when the signer can be lifted and run offline instead.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `patch_dart_urls.py` | Same-length patch of Dart AOT strings in an APK, then repack. |
+
+```bash
+cd /root/.hermes/skills/security/mobile-signed-api-proxy-capture/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

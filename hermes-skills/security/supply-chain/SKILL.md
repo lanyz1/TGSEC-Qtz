@@ -53,3 +53,19 @@ CI/CD 注入: PR 改 workflow / .npmrc / Makefile;pull_request_target + checkout
 ## 3. 关联
 - 相关技能: cve-2026-1day-family(TeamCity 等构建系统 1day)、ai-agent-runtime-pentest(AI Agent 蜂群战力)、apk-reverse(应用商店批量挖密钥 = 同一"工业化流水线"思路)、docker-image-extraction
 - 脚本见 scripts/ 目录
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `dep_scan.py` | supply-chain: dep_scan.py |
+| `typosquat_check.py` | supply-chain: typosquat_check.py |
+
+```bash
+cd /root/.hermes/skills/security/supply-chain/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

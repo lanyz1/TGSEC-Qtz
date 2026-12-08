@@ -132,3 +132,19 @@ pack: survey-skill
 2. 调用 analyze_stock.py --data_file stock_data_AAPL.json
 3. 提供全面的技术分析报告
 ```
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `analyze_stock.py` | 股票技术分析脚本 |
+| `fetch_stock_data.py` | 股票数据获取脚本 |
+
+```bash
+cd /root/.hermes/skills/security/stock-analysis/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

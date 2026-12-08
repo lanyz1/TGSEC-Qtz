@@ -139,3 +139,25 @@ description: "停止所有进程任务/收网/停机时用: kill-switch全机清
 - `scripts/watch_respawn.sh` — 重投递盯盘(二进制/unit/进程/keeper 目录,180s 采样,自带自身排除)
 - `references/remote-replanter-forensics.md` — 远程 SSH 重投递取证实录(environ/lstart↔auth.log 对齐、伪装 argv 形态、归因纪律)
 - `scripts/fleet_survey.sh` — Phase 1 一次性摸底(审批黑名单/族名进程/PPID=1 孤儿/监听面/cron/手工 systemd 单元/用户态 keeper/全档 hermes job),分节落盘,`grep '^##########'` 秒跳段
+
+---
+
+## 脚本清单
+
+本卡自带 8 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `browser_tree_kill.sh` | browser_tree_kill.sh — 清 browser_harness 托管的浏览器任务树(daemon + chrome + profile) |
+| `disable_jobs.py` | 禁用 Hermes 全部 cron 任务(跨 default + profiles/*,自动备份)。 |
+| `fleet_survey.sh` | fleet_survey.sh — 全机停机 Phase 1 一次性摸底（只读，不写系统） |
+| `jobs_check.py` | Hermes 全档 cron 任务状态扫描 + executions.db mtime(停机核验用)。 |
+| `kill_sweep_pids.sh` | kill_sweep_pids.sh — 子孙树杀进程(停机收网用) |
+| `kill_task_procs.sh` | kill_task_procs.sh — 停机杀进程(排除自身血统,防自杀) |
+| `tmp_crumb_sweep.sh` | tmp_crumb_sweep.sh — 收网时的 /tmp 碎屑清扫（keep-list 法）。 |
+| `watch_respawn.sh` | watch_respawn.sh — 杀完盯盘:判"本地自愈"还是"远程重投递" |
+
+```bash
+cd /root/.hermes/skills/security/fleet-task-shutdown/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

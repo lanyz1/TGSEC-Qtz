@@ -82,3 +82,19 @@ Methodology for defeating license/card-key/activation verification in Windows de
 - `references/oneclick-relaunch-bypass.md` — relaunch script recipe: launch EXE → poll token file → scan random port → attach Frida to child PID.
 - `scripts/pe_entropy_scan.py` — reusable PE section entropy + packer signature scanner.
 - `scripts/frida-vip-expiry-timeshift.js` — verified Frida time-shift hook (bypass VipTime expiry).
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `frida-vip-expiry-timeshift.js` | (Node 脚本) |
+| `pe_entropy_scan.py` | PE section entropy + packer signature scanner for Windows binaries. |
+
+```bash
+cd /root/.hermes/skills/security/windows-binary-cracking/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

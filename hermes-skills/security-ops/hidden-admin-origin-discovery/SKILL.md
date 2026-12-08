@@ -67,3 +67,18 @@ The hostname alone gives no data. When the panel stays gated (random 64-hex bear
 
 - `scripts/vhost_matrix.py` — status/size/title matrix over a host list against one origin IP.
 - `references/review-queue-gating.md` — queue-viability decision table + CN fund-platform phase signals.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `vhost_matrix.py` | Vhost matrix against one origin IP. |
+
+```bash
+cd /root/.hermes/skills/security-ops/hidden-admin-origin-discovery/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

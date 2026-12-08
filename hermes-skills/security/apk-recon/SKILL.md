@@ -105,7 +105,7 @@ exports/bot-recovery/<案卷>/测绘/apk/
 
 读完本文件后，不允许只回复“已读/已理解”。必须按顺序执行：
 
-1. `NOW`：跑平台原生 router（Windows `scripts/master-route.ps1`；Linux/macOS/Kali `scripts/master-route.sh`），从 `config/routing.json` 定 PRIMARY；疑难再读 `routing.md` 三轴附录。
+1. `NOW`：跑平台原生 router（Windows（reverse-skill 仓 `master-route.ps1`）；Linux/macOS/Kali（reverse-skill 仓 `master-route.sh`）），从 `config/routing.json` 定 PRIMARY；疑难再读 `routing.md` 三轴附录。
 2. `NOW`：平台原生 `case-init` 落地当前分析项目的 `work/<case>/scope.md`；**auth 未 granted 禁止对目标 ACT**。本地离线样本使用 `offline-sample` preset + explicit sample；Force 不得绕过硬门。
 3. `ACT`：立即打开 PRIMARY `SKILL.md` 执行 ACTION REQUIRED。
 4. `NEXT`：工具路径只认 `tool-index.md`；缺工具 → 平台原生 bootstrap（仅 manifest）。
@@ -179,7 +179,7 @@ exports/bot-recovery/<案卷>/测绘/apk/
 
 遇到逆向、CTF、抓包、前端签名、APK 改包、二进制分析类任务时，先按这个顺序进入：
 
-1. 平台原生 router（Windows `scripts/master-route.ps1`；Linux/macOS/Kali `scripts/master-route.sh`）→ PRIMARY（`config/routing.json`）
+1. 平台原生 router（Windows（reverse-skill 仓 `master-route.ps1`）；Linux/macOS/Kali（reverse-skill 仓 `master-route.sh`））→ PRIMARY（`config/routing.json`）
 2. 平台原生 `case-init` → `scope.md`
 3. 打开 PRIMARY `SKILL.md`
 4. 疑难时读 `routing.md`，需要本机路径时读 `tool-index.md`
@@ -291,3 +291,20 @@ bash <package-root>/kali/scripts/bootstrap-reverse.sh 工具名 --start-services
 - 静态找：`SharedPreferences` 里的 `tenant`/`cluster` 常量、`enroll` 接口、证书 pin
 - 处置：只在隔离机装；装完立即看有没有产生注册请求（抓包或服务端日志）
 - 判据：APK 启动后服务端多出一台设备记录
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `bootstrap-manifest.json` |  |
+| `bootstrap-reverse.sh` | [已合并] scripts/bootstrap-reverse.sh —— 2026-10-21 合并中未落盘，别当成可用工具。 |
+| `master-route.sh` | [已合并] scripts/master-route.sh —— 2026-10-21 合并中未落盘，别当成可用工具。 |
+
+```bash
+cd /root/.hermes/skills/security/apk-recon/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

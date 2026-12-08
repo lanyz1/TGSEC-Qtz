@@ -64,3 +64,18 @@ description: "Use when 边缘 WAF 下发 JS 挑战页：跑它的 JS 拿 cookie�
 - [ ] 拿到 cookie 后打印一次 `COOKIE_SET` 自证，排除 argv 错位
 - [ ] 带 cookie 重放同一 URL 拿到 200 且 body 不含挑战特征
 - [ ] cookie 有 max-age（常见 3600s）⇒ 拿到就把该 host 的请求批处理打完
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `acw_sc_v2_solver.py` | 边缘 WAF JS 挑战求解器 —— 轻量变体 (var arg1 / acw_sc__v2)，2026-11-12 实测跑通。 |
+
+```bash
+cd /root/.hermes/skills/security/edge-js-challenge-execution/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

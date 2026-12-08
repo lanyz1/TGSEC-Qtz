@@ -342,3 +342,18 @@ curl -x socks5h://u2:x@127.0.0.1:9060 https://api.ipify.org   # 不同 IP
 - 资金面链上核验：`wallet-exchange-fund-verification`（用户自有，改动需 `hermes curator adopt`）
 - 喷密锁窗：`password-spray-lockout-bypass`
 - 同机庄园扩张：`operator-estate-pivoting`
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `download_all_chunks.py` | Download every webpack lazy chunk when all chunks share one hash. |
+
+```bash
+cd /root/.hermes/skills/security/admin-plane-access-matrix/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

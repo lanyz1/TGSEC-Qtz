@@ -44,3 +44,28 @@ description: 95306数据池/菜单B/bot运维与菜单样式对齐, 触发词 95
 
 12台国内采集机(SHARD 0-11)→ 主服 `192.0.2.92`(`ssh -i ~/.ssh/v6_master_key -p 12971`;旧卡写的 192.0.2.73 **实测已不通,勿再用**):/data_pool → pix_bot_server 菜单B。
 **★编队名单唯一权威 = 主控 `/opt/v6/jumpers.json`**(`collectors[]` = `{shard,name,ip,port,pwd}`;`conf/master.ini` 的 `jumpers` 键指向它)。**一律现读,不按记忆/旧卡写死** —— 台会换机、名
+
+---
+
+## 脚本清单
+
+本卡自带 11 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `_drain_fleet_sweep.py` | 95306 采集机队 drain 当日口径 sweep(经主服 paramiko 跳转) |
+| `check_intercept.py` | 95306 拦截度/覆盖度 一键实测(本机运行; 本地→主服 中转) |
+| `fleet_code_drift_sweep.sh` | 95306 机队体检 / 代码漂移核对 —— 在主控上执行,纯只读;名单现读 /opt/v6/jumpers.json(pwd 一律不打印) |
+| `fleet_daily_throughput.py` | 95306 机队当日产能 sweep(只读)。 |
+| `handwritten_static_audit.py` | 手搓版静态核查 + 离线自测一键跑（交付「没有 bug」结论前的最后一道闸）。 |
+| `menuB_flip_catcher.py` | 菜单B 抖动捕翻器（跑在主服；定位 /data_pool/<pid>/pack_map.json 的两版本交替） |
+| `probe_project_visibility.py` | probe_project_visibility.py —— 只读:某项目在池里的哪一组、第几位、时间字段为什么是空的。 |
+| `probe_xa79_channels.py` | -*- coding: utf-8 -*- |
+| `rail_liveness_probe.py` | rail 票龄→token 存活率探针 + 缺口账号活票盯守（**只读**；在采集机上跑） |
+| `regcsv_recon.py` | 报名总表对账探针（只读，零平台请求）。 |
+| `xa79_flip_watch.py` | -*- coding: utf-8 -*- |
+
+```bash
+cd /root/.hermes/skills/security/95306-data-collection-ops/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

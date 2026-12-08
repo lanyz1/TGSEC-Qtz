@@ -88,3 +88,18 @@ Full verified numbers (specs, pricing, rack math, form-factor table) in `referen
 - `scripts/hf_model_sizing.py` — one-shot probe of any HF model id → weight size + arch summary
 - `references/deepseek-v4-flash-0731.md` — DeepSeek-V4-Flash-0731 full case study (config, official launches, hardware matrix, RunPod prices 2026-08)
 - `references/b300-gb300-hardware-pricing.md` — B300/GB300/DGX B300 verified specs, AC-vs-DC SKUs, on-prem rack power math, rental vs buy pricing 2026-08
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `hf_model_sizing.py` | Probe a HuggingFace model repo and print deployment-sizing info. |
+
+```bash
+cd /root/.hermes/skills/security/llm-cloud-deployment/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

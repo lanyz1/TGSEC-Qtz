@@ -88,3 +88,19 @@ sxp restore <包> --home ~/.hermes              # 还原（幂等，旧库先备
 三子命令：`backup [输出目录]`（打包三包 + SHA256SUMS + 清单，输出到带时间戳目录）/ `restore <包> [目标]`（解包还原五件套 + 提示跑破限注入器）/ `install-cron`（装每日自动备份）。
 
 打包结构：`backup_core` 复制五件套+脚本+实战成果 → `backup_<大件>` 打小兵/TGSEC 包 → `sha256sum *.tar.gz > SHA256SUMS.txt`。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `sanitize_export.py` | 净化导出器 — 把技能/知识树打成"可分发副本"：剥掉密钥/PII/活体目标身份，保留方法与流程。 |
+| `sxp.py` | sxp — Sanitized eXPort：agent 家当「净化导出 + 敌对验证」一条流水线 |
+
+```bash
+cd /root/.hermes/skills/security/agent-backup-restore/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

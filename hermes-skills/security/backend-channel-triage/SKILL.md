@@ -115,3 +115,18 @@ Vite/vben 系后台常明文下发 `_app.config.js`（或同名 `__CONF__` 文�
 ★ 只读纪律：这类「下单/取货」端点的参数契约可以探，但**触发真实下单即资金/状态写入**，须先把契约与 IDOR 假设讲清、拿到用户点头再动。
 
 命令片段见 `references/channel-matrix-recipes.md`。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `channel_preflight.sh` | 通道「批前自检」：每条候选通道发 1 条最便宜的读端点，打印 状态码+耗时+形状 三元组。 |
+
+```bash
+cd /root/.hermes/skills/security/backend-channel-triage/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

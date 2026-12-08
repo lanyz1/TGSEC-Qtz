@@ -85,3 +85,18 @@ PORT=3000 pm2 start npm --name tikflow -- start; pm2 save; pm2 startup systemd -
 ## 参考
 - `references/tikflow-prod-deploy-2026-08.md` — TikFlow 生产部署实例(小财云套餐4,198.51.100.134)
 - `scripts/probe-vps.py` — 通用 VPS 环境探测脚本(paramiko,密码走环境变量)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `probe-vps.py` | 通用 VPS 环境探测脚本(paramiko)。 |
+
+```bash
+cd /root/.hermes/skills/security/node-vps-deployment/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

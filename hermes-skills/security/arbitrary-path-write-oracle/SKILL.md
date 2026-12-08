@@ -105,3 +105,18 @@ python3 scripts/fs_oracle_scan.py \
 - `arbitrary-write-to-rce` — 内存任意值写（不是本卡）
 - `server-getshell-playbook` / `cms-updater-zip-extract-rce` / `file-upload-webshell` — 内容可控时的 RCE 路径
 - `lowcode-admin-rce-primitives` — 后台文件写/执行原语体检
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `fs_oracle_scan.py` | fs_oracle_scan.py — 磁盘 oracle 扫描器 |
+
+```bash
+cd /root/.hermes/skills/security/arbitrary-path-write-oracle/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

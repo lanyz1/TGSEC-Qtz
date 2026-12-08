@@ -116,3 +116,18 @@ session-scoped; default persists in `model.default` and needs a gateway restart 
 
 See `references/hermes-alias-gotcha.md` for the full diagnostic transcript / root-cause lines,
 and `scripts/verify_model_alias.py` to re-run the probe.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `verify_model_alias.py` | Verify Hermes model-alias registration + resolution without needing a TTY. |
+
+```bash
+cd /root/.hermes/skills/autonomous-ai-agents/hermes-model-providers/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -264,3 +264,18 @@ n = len(d["list"]) if isinstance(d.get("list"), list) else len(d)   # d = resp["
 - `references/hybrid-apk-and-im-tree-recon.md` — 加固 APK 里 `assets/public/` 挖 API 契约、Capacitor 配置、上传树反推 IM 用户池、DNSVIP 高防 CNAME 链
 - `references/full-dataset-ceiling-math.md` — 返回行数审计全表 / 打码不可解矩阵 / 吞吐天花板算账 / nginx 502-404-403 三分 / CDN 前置绕 fail2ban
 - `scripts/multi-egress-activity-harvest.py` — 多 SOCKS 出口 × 多账号并行收割 activity 流水模板(apply 解锁 + token 轮换 + 429 退避 + 断点续跑,填 BASE/账号/出口即可跑)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `multi-egress-activity-harvest.py` | 多 SOCKS 出口 × 多账号并行收割社区/群组 activity 流水（成员列表截断时拿全量姓名）。 |
+
+```bash
+cd /root/.hermes/skills/security/member-data-surface-audit/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

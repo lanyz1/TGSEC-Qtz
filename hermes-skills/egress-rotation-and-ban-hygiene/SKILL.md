@@ -56,3 +56,18 @@ State the egress state with each conclusion: `verified clean exit → tested →
 ## Scripts
 
 - `scripts/check_exit_clean.sh` — one-line exit-IP + clean/banned verdict through a given interface.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `check_exit_clean.sh` | Usage: check_exit_clean.sh <iface> <probe_url> [ban_pattern] |
+
+```bash
+cd /root/.hermes/skills/egress-rotation-and-ban-hygiene/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

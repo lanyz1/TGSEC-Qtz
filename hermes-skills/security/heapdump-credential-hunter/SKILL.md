@@ -101,3 +101,20 @@ python3 tools/ops/heap_cred_scan.py from-probe \
 | Redis | Redis 卡 |
 | Shiro Base64 钥 | Shiro rememberMe |
 | ENC( | Gateway jasypt |
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `README.md` |  |
+| `lanniao-hunter.jar` |  |
+| `spiders.json` |  |
+
+```bash
+cd /root/.hermes/skills/security/heapdump-credential-hunter/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

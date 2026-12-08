@@ -97,3 +97,19 @@ curl -s 'https://api.certspotter.com/v1/issuances?domain=<apex>&include_subdomai
 - The Flutter H5 (`web.<apex>`, `main.dart.js`) is the same member app: no admin routes, `.map` normally 404, CORS `*` alone is not data access (token lives in localStorage).
 - A host-level 403 is not bypassed by forwarding headers; run one header matrix, then move to the sibling host.
 - Account creation and full-table access are different tiers; report them separately.
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `rsa_admin_login.py` | Admin login for RSA-gated UmiJS backends seen on these apps. |
+| `unwrap_api_json.py` | Decode API envelopes of the form {"code":200,"data":"<base64>"} where the |
+
+```bash
+cd /root/.hermes/skills/security/flutter-app-backend-admin-discovery/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

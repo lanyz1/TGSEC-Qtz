@@ -276,3 +276,18 @@ for h in HOSTS:
 - `decoy-page-and-deception-layer-triage.md` —— 诱饵/欺骗层(假后台登录页 + `/gotcha.html`)的三组判别矩阵、
   触发路径全表、页面解剖与处置红线(§34)。
 - `size-oracle-compression-and-cf-header-traps.md` —— 体积一律取落盘 `wc -c`,优先用 md5/稳定子串(§31)。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `probe_alpn_http2.py` | 判定目标是否 HTTP/2-only,并给出可用的取值方式。 |
+
+```bash
+cd /root/.hermes/skills/security/recon-discriminators/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

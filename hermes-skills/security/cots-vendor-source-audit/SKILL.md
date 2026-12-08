@@ -466,3 +466,19 @@ ok = r.status_code == 200 and len(r.content) > 80000 and b'authenticity_token' i
 20. **PHP 警告必须先跑基线再判 LFI**：`failed to open stream: rfc2397` 这类警告若在**无参数**请求上同样出现（同一 URL 在 302/0B 与 200/290B 之间跳），是应用自身配置问题，不是 include 可控点；先记录基线再逐参数对比。
 21. **大规模枚举后的封禁判读**：直连全超时 ≠ 服务停了。换出口打 `/healthz` 得 200 = 服务活着、只是本 IP 被拉黑；再验「根目录 403 但子目录 200、单文件 200」= 运营方只删了根 index，数据面仍能按已知路径继续取。枚举量越大越要提前备第二出口。
 22. **别用重算的值覆盖采集器的权威计数**：全量清单 JSON 往往自带 `uids` 字段，从文件路径正则反推会漏（实测 13,691 → 错算成 12,390）。交付前对不上先读采集器统计字段，而不是改提取逻辑。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `php_api_method_enum.py` | PHP(FastAdmin/ThinkPHP5) 全量方法枚举 + 未授权面扫描 |
+| `wdsxh_member_index_pull.py` | 沃德云商协 V4.3.2 — 客户站 member/index 未授权批量拉取 |
+
+```bash
+cd /root/.hermes/skills/security/cots-vendor-source-audit/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

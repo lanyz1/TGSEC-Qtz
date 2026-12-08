@@ -167,3 +167,18 @@ ThinkPHP 后台的登录页是 `$.ajax(...dataType:'json')`；**不带 `X-Reques
 - `scripts/captcha_race_bruteforce.py` —— 换 Content-Type + 验证码竞态 + ddddocr 的通用爆破器。
 - `references/cloud-tp-panel-2026-11.md` —— ThinkPHP(Cloud/TP8) 面板实测：XHR 头、JSON 成功判据、验证码 OCR 波动与重试。
 - `references/umi-remote-api-geo-gate-2026-11.md` —— umi 壳 + 远程 API 出口闸速查（完整版在 admin-panel-access-gates）。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `captcha_race_bruteforce.py` | captcha_race_bruteforce.py — 图形码 + WAF 登录面通用爆破器 |
+
+```bash
+cd /root/.hermes/skills/security/admin-login-wall-triage/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -30,7 +30,7 @@ echo "=== ② preview 探活 :$PORT_PREVIEW ==="
 PV=$(curl -s -o /dev/null -w "%{http_code}" --max-time 5 "http://127.0.0.1:$PORT_PREVIEW/")
 echo "preview=$PV"
 if [ "$PV" != "200" ]; then
-  (cd "$APP" && powershell.exe -NoProfile -Command "Start-Process -FilePath 'cmd.exe' -ArgumentList '/c','npx vite preview --port $PORT_PREVIEW --strictPort' -WorkingDirectory '$(cygpath -w "$APP" 2>/dev/null || echo "$APP")" -WindowStyle Hidden" >/dev/null 2>&1)
+  (cd "$APP" && powershell.exe -NoProfile -Command "Start-Process -FilePath 'cmd.exe' -ArgumentList '/c','npx vite preview --port $PORT_PREVIEW --strictPort' -WorkingDirectory '$(cygpath -w "$APP" 2>/dev/null || echo "$APP")' -WindowStyle Hidden" >/dev/null 2>&1)
   for i in 1 2 3 4 5 6 7; do sleep 2; PV=$(curl -s -o /dev/null -w "%{http_code}" --max-time 5 "http://127.0.0.1:$PORT_PREVIEW/"); [ "$PV" = "200" ] && break; done
   echo "preview(重试)=$PV"
 fi

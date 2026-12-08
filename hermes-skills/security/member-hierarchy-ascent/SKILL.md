@@ -286,3 +286,18 @@ print('masked', masked, '/', len(rows))   # >0 就必须拆表
 - `references/member-hierarchy-ascent-ato.md` —— 完整剧本：端点、实测数字、七条坑、交付模板。
 - `references/mask-locate-oracle.md` —— 打码号中间 4 位定位器：判据、并发、成本模型、可复用脚本骨架（§5.5 配套）。
 - `scripts/member_hierarchy_ascent.py` —— 批量 dump 器（last-write-wins token 表 + 断点续传 + 按 id 去重）。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `member_hierarchy_ascent.py` | 会员盘上下级批量 dump —— 对全部在控 token 拉 level=1..N 子树，按 id 去重落 jsonl。 |
+
+```bash
+cd /root/.hermes/skills/security/member-hierarchy-ascent/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

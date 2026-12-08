@@ -276,3 +276,20 @@ read from the processes and the JSON they wrote.
 - [ ] Important-only mode: post-filter applied before merge, merge run with `--important`, unfiltered results preserved in `raw/`
 - [ ] Results summary reported with severity and category breakdown
 - [ ] Cloned repos (if any) cleaned up from `$OUTPUT_DIR/repos/`
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `merge_sarif.py` | Merge SARIF files into a single consolidated output. |
+| `run-scans.sh` | Step 4 of the semgrep skill: run the selected rulesets and report what each scan produced. |
+| `test_merge_sarif.py` | Tests for merge_sarif.py, with the weight on --important. |
+
+```bash
+cd /root/.hermes/skills/security/semgrep/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

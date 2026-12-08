@@ -46,3 +46,18 @@ PoC 自报「已执行」不算证据；crash 不算 RCE。本卡管两件事：
 - 需要源站/真实 IP → `cdn-origin-tracing`
 - 单主机全链路 → `single-host-external-pentest`
 - 拿到 shell 后 → `linux-privilege-escalation` / `internal-tunnel`
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `tls_relay.py` | Local TLS bridge for raw-socket PoCs aimed at a TLS-only / SNI-routed vhost. |
+
+```bash
+cd /root/.hermes/skills/security-ops/remote-poc-delivery-verification/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

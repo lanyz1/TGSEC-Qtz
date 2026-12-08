@@ -220,3 +220,22 @@ say so rather than approximating.
    render tools are missing, the script says so; rely on the outline.
 4. The bundled test suite is the full contract:
    `python -m pytest tests/ -q` (requires python-pptx + pytest).
+
+---
+
+## 脚本清单
+
+本卡自带 5 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `pptx_create.py` | Create a .pptx presentation from a JSON deck spec. |
+| `pptx_edit.py` | Edit a .pptx in place (or save to --output). |
+| `pptx_from_template.py` | Build a deck from a .pptx template (brand deck) and fill placeholders. |
+| `pptx_read.py` | Read a .pptx file: JSON outline, notes, or export embedded images. |
+| `pptx_render.py` | Render every slide of a .pptx to per-slide PNG images. |
+
+```bash
+cd /root/.hermes/skills/productivity/powerpoint/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

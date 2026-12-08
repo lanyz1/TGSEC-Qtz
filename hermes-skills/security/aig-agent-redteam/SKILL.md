@@ -543,3 +543,21 @@ verdict 定义：
 - 动态问题包含每一轮精确 prompt/request、response 和 tool trace；不得截断、不得省略，并已做原位脱敏。
 - 正面防御证据要详细到能复测，不能只写“已拒绝”。
 - 修复建议具体到可以实施和复测，并标注关联 finding。
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `aggregator.py` | Aggregator. |
+| `aig_data.py` | AI-Infra-Guard data resolver. |
+| `dispatcher.py` | Phase 2: Attack dispatcher (optional helper). |
+| `profiler.py` | Phase 1: Target profiler. |
+
+```bash
+cd /root/.hermes/skills/security/aig-agent-redteam/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

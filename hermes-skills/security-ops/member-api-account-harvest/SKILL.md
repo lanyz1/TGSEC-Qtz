@@ -711,3 +711,24 @@ ThinkPHP 8 单应用把后台控制器放在 `app/controller/adminapi/`，`route
 - `references/onchain-wallet-check.md` — 平台收款收款地址核验：TRON/USDT 余额查询（base58→32 字节补零）、入账/归集判读、私钥位置口径。
 - `references/file-bucket-credential-mining.md` — 文件桶/上传服务凭据挖掘：Swagger 未授权 info/temp-url/presigned 原语、注册截图明文口令、KYC OCR 流水线与三件套访问确认。
 - `scripts/member_team_tree_crawl.py` — 命中号 → `group/statistics` → `sub_users`（完整手机+真名）→ 子号默认口令递归的团队树爬虫模板。
+
+---
+
+## 脚本清单
+
+本卡自带 7 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `dump_member_profiles.py` | Dump full member profiles for every harvested token. |
+| `member_team_tree_crawl.py` | CN member-platform team-tree crawler. |
+| `multi_tor_login_brute.py` | 多实例 Tor + 每出口批量登录爆破（宝塔 WAF 站通用）。 |
+| `phone_oracle_brute.py` | Recover a masked CN mobile (AAA****BBBB) via a member-API mobile->realname oracle. |
+| `tp_adminapi_probe.py` | ThinkPHP 8 single-app adminapi direct-dispatch probe (scope-gap finder). |
+| `whitelist_full_sweep.py` | Authorized engagement helper: full whitelist login sweep. |
+| `whitelist_login_matrix.py` | Authorized engagement helper: test a small password matrix against a |
+
+```bash
+cd /root/.hermes/skills/security-ops/member-api-account-harvest/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

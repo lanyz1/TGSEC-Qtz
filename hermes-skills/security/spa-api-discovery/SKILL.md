@@ -230,3 +230,23 @@ webpack chunk 那套 grep 全部失效。路径映射：`model/x/x` → `/comps/
 - 能从 resource timing / XHR hook 拿到至少一个真实 API 请求(method+url+body)
 - curl 复现该请求得到与页面一致的业务响应(而非"解析错误")
 - 定位到 token 存储位置与传递头名
+
+---
+
+## 脚本清单
+
+本卡自带 6 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `crack_encrypted_envelope.py` | crack_encrypted_envelope.py — 前端 AES 信封逆向:捞候选密钥 + 零依赖(openssl)解密 |
+| `enum_unauth_api.py` | enum_unauth_api.py — 从 JS 抠全量接口 + "全局登录过滤器/白名单"未授权枚举(通用,断点续跑) |
+| `extract_route_table.py` | 从 SPA bundle 提取权威 (path, method) 路由表, 并对只读类路径做未授权探测。 |
+| `fetch_range.py` | 确认水平越权后的全库 uid 字段遍历器(跳板机用,urllib 零依赖) |
+| `socketio_poll_client.py` | Minimal native Socket.IO v4 (Engine.IO 4) client over HTTP long-polling. |
+| `walk_gateway_params.py` | 网关必填参数链 oracle 走链器 + 未授权面分档器 |
+
+```bash
+cd /root/.hermes/skills/security/spa-api-discovery/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

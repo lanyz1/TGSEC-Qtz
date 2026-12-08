@@ -33,3 +33,19 @@ Printer security testing — PJL command injection, PostScript exploitation, net
 - 打印机本体 PJL/PostScript 注入见本技能 `scripts/pjl_inject.py`、`scripts/postscript_exploit.py`
 
 来源: BleepingComputer / The Register / GreyNoise(2026-09-10);PaperCut KB security-bulletin-27-aug-2026
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `pjl_inject.py` | printer-security: pjl_inject.py |
+| `postscript_exploit.py` | printer-security: postscript_exploit.py |
+
+```bash
+cd /root/.hermes/skills/security/printer-security/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

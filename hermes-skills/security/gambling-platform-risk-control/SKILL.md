@@ -26,3 +26,18 @@ platforms: [windows, linux, macos]
 - [Verification](references/split-06-verification.md)
 - [References](references/split-07-references.md)
 - [2026-10 未授权游戏点控 / 养客杀客（ttzslots 类）](references/split-08-2026-10-ttzslots.md)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `usdt_payment_scan.py` | 批量扫描赌场站点的 USDT/加密支付支持(并行快速版)。 |
+
+```bash
+cd /root/.hermes/skills/security/gambling-platform-risk-control/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

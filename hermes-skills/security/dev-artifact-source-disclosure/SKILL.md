@@ -174,3 +174,18 @@ file_put_contents('data.txt', file_get_contents("php://input").PHP_EOL, FILE_APP
 - `ip-ban-bypass`:CDN/WAF 封禁粒度与响应体指纹（为什么在 CDN 后面碰 `.git` 会即时封 IP）
 - `thinkphp-modern-pentest` / `web-cms-pentest`:框架侧漏洞面
 - `pentest-report-autogen`:把本轮结果落成正式报告
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `git_dump_manual.py` | 手工 dump 暴露在 HTTP 上的 .git 仓库（GitHacker / git-dumper 失败时用）。 |
+
+```bash
+cd /root/.hermes/skills/security/dev-artifact-source-disclosure/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

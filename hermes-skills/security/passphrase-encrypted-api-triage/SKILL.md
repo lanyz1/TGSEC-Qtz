@@ -92,3 +92,18 @@ pt = pt[:-pt[-1]]               # PKCS7；末字节被污染时退回 pt.rstrip(
 - 裸 key/ECB/CBC 矩阵破解（非 `Salted__` 形态）：`api-response-encryption-recovery`
 - 管理登录面 oracle 化（未加密形态）：`admin-auth-oracle-triage`
 - 白标客服 SaaS 作为目标类：`support-chat-platform-pentest`
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `decrypt_salted.py` | Decrypt CryptoJS/OpenSSL 'Salted__' blobs (EVP_BytesToKey MD5 + AES-CBC). |
+
+```bash
+cd /root/.hermes/skills/security/passphrase-encrypted-api-triage/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

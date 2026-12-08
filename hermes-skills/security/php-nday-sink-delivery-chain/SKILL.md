@@ -169,3 +169,19 @@ $hash_key = _hash($key);  $iv = _generate_iv($cc_encryption_hash);
 - `patch-diff-exploit`(二进制补丁差分)、`ghsa-diff-unauth-mining`(版本差分)、`web-deserialization`(反序列化入口/gadget 家族)、`php-security-audit`、`admin-backend-source-audit`、`probe-script-authoring`、`object-matrix-authz`。
 - 脚本：`scripts/session_diff_hook.php`、`scripts/unserialize_probe.php`(均在 PHP 8.3.33 实跑验证)。
 - 案例全文：`references/whmcs-cve-2026-67399-report.md`。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `session_diff_hook.php` |  |
+| `unserialize_probe.php` |  |
+
+```bash
+cd /root/.hermes/skills/security/php-nday-sink-delivery-chain/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

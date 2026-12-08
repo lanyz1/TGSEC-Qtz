@@ -103,3 +103,18 @@ App 的 `/v1/blob/qiniu`（或同类 upload-token 端点）即使返回**服务�
 - **源码包**：`dist.zip`、`source.zip`、`backup.sql`
 - 判定顺序：`GET /?list-type=2`（S3）→ `?prefix=` 分页 → 已知 key 直取；GCS 用 `storage.googleapis.com/<bucket>?prefix=`
 - 交付：对象数、总大小、命中文件名（不下载全量业务数据）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `oss_bucket_classify.py` | Classify Aliyun OSS buckets: region mismatch, listing ACL, anonymous object read. |
+
+```bash
+cd /root/.hermes/skills/security/cloud-storage-bucket-recon/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

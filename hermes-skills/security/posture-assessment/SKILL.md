@@ -30,3 +30,19 @@ description: >-
 
 ## Note
 目标资格先过 `engagement-scope-gating`；本卡只做评估编排，不替代具体打法卡。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `config_audit.py` | posture-assessment: config audit.py |
+| `vuln_check.py` | posture-assessment: vuln check.py |
+
+```bash
+cd /root/.hermes/skills/security/posture-assessment/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

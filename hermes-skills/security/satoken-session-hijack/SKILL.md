@@ -53,3 +53,18 @@ localStorage.setItem('Admin-Token','<jwt>');location.reload();
 
 - `scripts/grab_live_token.py` —— Range 取日志尾 + 带 clientid 校验，输出最新活 token。
 - `references/ruoyi-plus-verified-surface.md` —— 匿名面/持 token 面的实测端点表、前端键名、落盘清单。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `grab_live_token.py` | 从 RuoYi-Vue-Plus /actuator/logfile 尾部抓最新活 token（带 clientid 校验）。 |
+
+```bash
+cd /root/.hermes/skills/security/satoken-session-hijack/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

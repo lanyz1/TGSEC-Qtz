@@ -558,3 +558,21 @@ Take a known generative pattern (flow field, particle system, L-system, cellular
    - Medium (interesting): one fish in a school swimming the wrong way, a phone with no notifications, the gap between subway cars
    - Far (abstract): prime numbers, asymptotic curves, the color of 3am
 3. Develop the medium-distance associations — they're specific enough to visualize but unexpected enough to be interesting
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `export-frames.js` | (Node 脚本) |
+| `render.sh` | p5.js Skill — Headless Render Pipeline |
+| `serve.sh` | p5.js Skill — Local Development Server |
+| `setup.sh` | p5.js Skill — Dependency Verification |
+
+```bash
+cd /root/.hermes/skills/creative/p5js/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

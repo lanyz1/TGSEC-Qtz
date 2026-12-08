@@ -248,3 +248,20 @@ walk → 正则 `RULES` 分类 → markdown 表 → **打印 unmatched 数，必
 - 技能怎么写/容量治理/批量替换纪律 → `skill-engineering`
 - 情报源抓取 → `intel-source-harvest`
 - 脚本模板：`references/report-pack-distillation.md`
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `coverage_audit.py` | 报告包覆盖审计：去重 → 抽 finding 标题行 → 按技术族聚类 → 列未映射清单。 |
+| `ledger.py` | 报告包逐篇处置台账生成器。 |
+| `sync_update_pack.py` | 按 md5 增量把自家 KB 更新包里的卡文件同步到技能切片与仓库副本。 |
+
+```bash
+cd /root/.hermes/skills/security/report-pack-distillation/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

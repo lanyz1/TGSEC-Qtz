@@ -184,3 +184,18 @@ POST /api/<prefix>/zzzz_not_exist_12345  {}
 ## 附带
 
 - `scripts/bot_ratio.py` —— 机器号/批量注册比例测算（同秒簇 + 连续 uid 段 + 掩码手机聚簇）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `bot_ratio.py` | 机器号 / 批量注册比例测算 —— 对已导出的用户表做真实性取证。 |
+
+```bash
+cd /root/.hermes/skills/security/masked-api-data-recovery/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

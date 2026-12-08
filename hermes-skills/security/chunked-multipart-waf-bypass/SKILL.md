@@ -56,3 +56,19 @@ nginx usually only hands `\.php$` to PHP-FPM. After every successful upload, **f
 ## Support files
 - `scripts/chunked_upload.py` — re-runnable chunked multipart uploader (host/ip/path/filename/payload as args).
 - `scripts/cdp_eval.py` — drive a headless Chrome over raw CDP when `browser_exec` cannot attach (start Chrome with `--remote-debugging-port=9222`).
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cdp_eval.py` | Raw CDP driver: evaluate JS in a headless Chrome tab. |
+| `chunked_upload.py` | Chunked-multipart uploader that bypasses body-inspecting WAFs (宝塔 etc.). |
+
+```bash
+cd /root/.hermes/skills/security/chunked-multipart-waf-bypass/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

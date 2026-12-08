@@ -236,3 +236,18 @@ bundle 里搜三个符号定位协议：`public-key`、`handshake`、请求拦�
 - 资金盘/会员盘业务面:`chinese-fund-scam-platform-pentest`
 - 对象存储:`object-storage-takeover-mining`
 - 免登录写面 → 审核队列 XSS / 管理员探针:`references/unauth-write-surface-harvest.md`
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `admin_surface_probe.py` | Probe an admin API surface with a low-privilege client token. |
+
+```bash
+cd /root/.hermes/skills/client-token-admin-triage/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

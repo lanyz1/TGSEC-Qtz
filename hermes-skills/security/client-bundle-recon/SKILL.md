@@ -136,3 +136,19 @@ python3 scripts/secret_scan.py --dir <chunks> --ext .js,.map,.json --full
 - 端点授权测试：`api-authz-idor-testing` / `api-object-scope-audit`
 - 前端加密/签名：`webapp-api-crypto-reverse` / `signature-gate-bypass`
 - 本卡只管「把契约挖出来」，不管「挖出来之后怎么打」。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `extract_client_api.py` | extract_client_api.py — 从 Web 前端产物里抽出真实 API 面 |
+| `secret_scan.py` | secret_scan.py — 通用凭据 + AI 厂商 key 扫描器（双通道） |
+
+```bash
+cd /root/.hermes/skills/security/client-bundle-recon/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

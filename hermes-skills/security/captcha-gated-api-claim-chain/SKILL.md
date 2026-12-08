@@ -48,3 +48,18 @@ platforms: [linux, macos, windows]
 
 ## 脚本
 `scripts/seg_solve.py` — 图标网格挑战的形状匹配求解器(PIL+numpy)。`python3 seg_solve.py <png> [grid_size]` → `BEST=<序号或None> SCORES=[...] META={margin}`;`None` = 置信不足,回退人工。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `seg_solve.py` | seg_solve.py — 离线解「图标网格」挑战:顶部目标图标 vs 下方 N×N 网格,按【形状】匹配。 |
+
+```bash
+cd /root/.hermes/skills/security/captcha-gated-api-claim-chain/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

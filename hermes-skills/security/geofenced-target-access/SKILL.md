@@ -373,3 +373,20 @@ grep -oE '"/app/[a-z/]{3,50}"' x/**/app-service.js | sort -u
 - 托管客服 SaaS → `support-chat-platform-pentest`
 - iOS 签名分发面板（`:8443` + `/api/c/<code>` + mobileprovision）→ `ios-signing-distribution-panel`
 
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `harvest_geofence_egress.py` | harvest_geofence_egress.py — 为地域墙目标建"能过墙"的出口池 |
+| `kefu_reply_watch.py` | 通用「客服是否回话」盯梢（cron no_agent 用：有变化才打印，否则静默）。 |
+| `xss_hit_listener.py` | XSS 回连监听器（储存型 XSS 投递后收割 cookie/localStorage）。 |
+
+```bash
+cd /root/.hermes/skills/security/geofenced-target-access/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

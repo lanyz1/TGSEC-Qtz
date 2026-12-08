@@ -100,3 +100,18 @@ login:    {phone, loginPwd, deviceId, captchaId, captchaPassToken}
 
 - `scripts/slider_movex.py` —— init → 竖边配对定位 → 合成轨迹 → verify，一条命令拿 `captchaPassToken`（参数化 base/scene/phone，失败自动换新 captcha）
 - `references/zglw-gtgm-2026-11.md` —— 国投六网/国梦族实战记录：captcha 契约、注册/登录字段、邀请码枚举命中 `100001`、会员 API 95 端点与 POST-only 判据
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `slider_movex.py` | Canvas 滑块：init -> 竖边配对定位缺口 -> 合成轨迹 -> verify -> captchaPassToken |
+
+```bash
+cd /root/.hermes/skills/security/slider-captcha-solving/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

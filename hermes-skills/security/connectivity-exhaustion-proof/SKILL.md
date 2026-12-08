@@ -190,3 +190,19 @@ python3 scripts/conn_matrix.py TARGET \
   当模板拄；里面的「否」是**该案例当时**的结论，换目标必须重测。
 - `host-reachability-verification` —— 单次探测可信度的上游卡（中间层撒谎、假阳性、防抖）。
 - `attribution-disproof-gate` §2.1 —— 证书 + 反向 IP 的归属裁决闸，投入前先过。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `conn_matrix.py` | conn_matrix.py — 连通性六层矩阵探针（stdlib only） |
+| `quic_probe.py` | quic_probe.py — 真 QUIC 握手探测（HTTP/3 可用性） |
+
+```bash
+cd /root/.hermes/skills/security/connectivity-exhaustion-proof/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -45,3 +45,18 @@ pack: survey-skill
 - **官方店价 ≠ Amazon 套装价**：Amazon 常含渠道溢价 + 捆绑件（如 LED Kit），上架定价以官方店为基准，Amazon 五点卖点文案当素材参考。
 - **商品信息.txt 编码**：必须 UTF-8 写（Windows 记事本/Excel 打开正常），不要 GBK。
 - **先确认模板真实来源**：用户给的模板文件先验货——xlsm 可能是恶意宏（见 desktop-software-reversing 的 Office 宏排查），别直接双击/信任；干净模板在 `D:\跨境商城\会话产物\Qavlixor卖家端批量上传商品模板.xlsx`。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `bambu_store_collect.py` | 通用 JSON-LD 商品采集器（Bambu Lab 官方店验证过，适配任何内嵌 ProductGroup/Product JSON-LD 的商店） |
+
+```bash
+cd /root/.hermes/skills/security/ecommerce-product-scraping/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

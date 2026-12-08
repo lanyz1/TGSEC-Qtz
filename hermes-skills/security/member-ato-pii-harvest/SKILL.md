@@ -834,3 +834,22 @@ python3 scripts/mask_upline_harvest.py --csv out/users_FINAL.csv \
 
 
 
+
+---
+
+## 脚本清单
+
+本卡自带 5 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `ancestor_unlock_queue.py` | 缺失用户 -> 最近已解锁祖先 的队列计算器（只读，不登录）。 |
+| `check_phones.py` | 号码核对器：一批号码 vs 已收割明文名册，逐号 HIT/MISS。 |
+| `mask_diff_probe.py` | Masking differential prober — find the list endpoint that does NOT mask a field. |
+| `mask_upline_harvest.py` | 从「仍掩码的行」反推上级 → 登录 → sing_user_list 拉明文。 |
+| `verify_unmask_hits.py` | 校验 unmask hits：只放行 parentId == masked_id 且手机号 11 位的行。 |
+
+```bash
+cd /root/.hermes/skills/security/member-ato-pii-harvest/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

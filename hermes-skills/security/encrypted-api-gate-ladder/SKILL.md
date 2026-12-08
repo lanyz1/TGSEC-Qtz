@@ -142,3 +142,18 @@ Vite + `javascript-obfuscator` 的目标，`grep '/api/'` 只能捞到主路径�
   CDN 报错 `HostId` 泄真桶名
 - `references/guomeng-xxl-handshake.md` — Expo/国梦 X-XL RSA 握手 + AES 信封 + HMAC 签名、
   注册直吐 JWT、登录 500 时的 token 路径
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `deob_vite_obfuscator.py` | obfuscator.io (javascript-obfuscator) + Vite bundle deobfuscator. |
+
+```bash
+cd /root/.hermes/skills/security/encrypted-api-gate-ladder/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

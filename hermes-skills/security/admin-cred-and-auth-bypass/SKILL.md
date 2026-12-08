@@ -28,3 +28,19 @@ metadata:
 - [7. Pitfalls](references/split-09-7-pitfalls.md)
 - [8. Verification](references/split-10-8-verification.md)
 - [支持文件](references/split-11-section.md)
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `admin_cred_hunter.py` | admin_cred_hunter.py — 管理端后台「凭据来源」系统化清道夫(纯 stdlib,零依赖) |
+| `vuln_admin_site.py` | 本机靶场:模拟一个"凭据到处漏"的管理后台,用来验证 admin_cred_hunter.py。 |
+
+```bash
+cd /root/.hermes/skills/security/admin-cred-and-auth-bypass/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

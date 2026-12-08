@@ -62,3 +62,18 @@ addr = (Bip44.FromSeed(Bip39SeedGenerator(m).Generate(), Bip44Coins.TRON)
 ## 参考
 - `references/hi-remote-control-family.md` — Hi远程控制/BLYL8 族实测（端点、字段、样本形态、监控）
 - `scripts/rat_keyboard_watch.py` — 键盘记录增量监控（cron no_agent）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `rat_keyboard_watch.py` | 远控面板键盘记录增量监控（cron no_agent 用）。 |
+
+```bash
+cd /root/.hermes/skills/security/remote-control-panel-intel/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

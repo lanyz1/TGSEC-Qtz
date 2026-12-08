@@ -199,3 +199,18 @@ See `references/colors.md` for full color tables. Quick reference:
 - For larger examples, see `references/examples.md`
 
 
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `upload.py` | Upload an .excalidraw file to excalidraw.com and print a shareable URL. |
+
+```bash
+cd /root/.hermes/skills/security/excalidraw/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

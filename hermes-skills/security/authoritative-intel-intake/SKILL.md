@@ -74,3 +74,18 @@ description: "Use when 外部情报/清单落库或补录:增量追加+回读校
 - `scripts/append_daily_entries.py` — 增量补录（去重 / append / 计数 `+=` / 锚点插章节 / 回读校验），默认 dry-run。
 - `templates/probe_selftest.py` — 本地假目标自测模板，改两处 TODO 即可验探针三条行为。
 - `references/权威字段源与补丁差分.md` — 字段源端点、bugzilla 状态语义、差分读法、证据分级。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `append_daily_entries.py` | 增量补录：把新条目 append 进「按日期分片的 data JSON」，并往配套报告里插一节。 |
+
+```bash
+cd /root/.hermes/skills/security/authoritative-intel-intake/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

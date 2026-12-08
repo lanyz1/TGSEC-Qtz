@@ -101,3 +101,18 @@ Pitfalls:
 
 - `scripts/query_crash_log.sh` — crash forensics query (Event Log Id 1000 + WER archive listing) for any app name.
 - `references/telegram-desktop-crash-case.md` — full worked case.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `query_crash_log.sh` | Crash forensics query for Windows apps. |
+
+```bash
+cd /root/.hermes/skills/security/windows-app-crash-troubleshooting/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

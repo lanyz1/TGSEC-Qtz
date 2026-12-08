@@ -674,3 +674,18 @@ fixed path. See `references/mass-link-hijack-and-write-verification.md`.
 - `references/mass-link-hijack-and-write-verification.md` — per-surface inventory and read-back verification for
   "change every link/redirect" jobs: product/ad/channel/static-page split, derived fields, CDN/legacy checks,
   file-create vs file-update test, and the exact-count report shape.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `classify_api_auth_surface.py` | Classify the auth surface of an API described by an OpenAPI document. |
+
+```bash
+cd /root/.hermes/skills/security/web-api-auth-surface-audit/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

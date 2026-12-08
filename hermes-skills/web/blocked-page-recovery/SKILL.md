@@ -176,3 +176,18 @@ Generic "web proxy" relays are man-in-the-middle by construction. Never send
 cookies or Authorization headers through one, and don't use them for anything
 the user will rely on — provenance is unverifiable. Prefer archives, which at
 least timestamp their copies.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `recover_page.py` | Recover a blocked / paywalled / WAF'd page from third-party copies. |
+
+```bash
+cd /root/.hermes/skills/web/blocked-page-recovery/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

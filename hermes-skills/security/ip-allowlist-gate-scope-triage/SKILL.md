@@ -189,3 +189,19 @@ done
 - `references/non-credential-access-matrix.md` —— 非凭据类访问通道清扫矩阵：SPA 基线、方法层、
   路径重写头、参数/编码、认证载体、vhost、应用面，逐条给命令与判读，用于把「只剩密码」这个
   结论做实。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `gate_scope_probe.py` | Classify which endpoints sit behind an IP allowlist vs token-only. |
+| `subnet_attribution.py` | Attribute hosts in a subnet before assuming they belong to the target. |
+
+```bash
+cd /root/.hermes/skills/security/ip-allowlist-gate-scope-triage/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

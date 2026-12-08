@@ -130,3 +130,18 @@ curl -s "https://api.hackertarget.com/hostsearch/?q=<d>"
 - 存储型 XSS 通用面 → `stored-xss-field-planting` / `xss-session-harvest`
 - 地域拦截/换出口 → `cdn-geo-block-subdomain-pivot` / `egress-proxy-pool`
 - 白标家族分流 → `gambling-family-router` / `whitelabel-gambling-pentest`
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `free_subdomain_recon.sh` | 无 key 子域测绘：certspotter(CT) + hackertarget(历史DNS) |
+
+```bash
+cd /root/.hermes/skills/security/cn-scam-operator-surface-attack/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

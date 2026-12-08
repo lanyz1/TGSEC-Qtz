@@ -100,3 +100,18 @@ description: "验证弱PRNG助记词/密钥漏洞爆料并构建恢复工具时�
 - `references/mnemonic-crack-tooling.md` — 三类破解器(mnemonic_cracker.py / fast 版 / rng_time_window_crack.py)的完整代码模式、地址派生加速链、imToken 案例验证结论
 - `references/weak-prng-imtoken-case.md` — imToken 爆料完整验证: 技术原理成立但指控被 Rust thread_rng 源码证伪;BIP39 校验和错误;钓鱼才是主因
 - `scripts/java_lcg_break.py` — java.util.Random 种子反推 POC(从 2 个连续输出 O(2^16) 反推,10/10 轮验证)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `java_lcg_break.py` | java.util.Random 种子反推 POC |
+
+```bash
+cd /root/.hermes/skills/security/prng-secret-recovery/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

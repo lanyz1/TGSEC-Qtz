@@ -170,3 +170,21 @@ node scripts/validate-coverage-ledger.cjs <output-dir>/coverage-ledger.json
 `references/` 16 件（11 领域文档 + HUNTING/VALIDATION/RECON/ATTACK-CLASSES + schema + 仓库 README）
 `scripts/` 4 件（2 个校验器 + 2 个自测）
 本地全量：`/root/j4ck_absorb/repos/security-audit-skill/`
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `validate-coverage-ledger.cjs` |  |
+| `validate-coverage-ledger.test.cjs` |  |
+| `validate-findings.cjs` |  |
+| `validate-findings.test.cjs` |  |
+
+```bash
+cd /root/.hermes/skills/security/security-audit-method/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

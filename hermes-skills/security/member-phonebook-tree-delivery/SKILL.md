@@ -245,3 +245,20 @@ tags: [member-api, phonebook-idor, team-members, realname, weak-password, relati
 - **读回显里的 `[PWD]`／占位符当作脱敏，不要据此判定脚本坏了**：`read_file`/`grep` 会把真实口令替换成占位符，于是脚本里正常的一行会显示成 `h.get("[PWD]")`，看着像字段名写错的真 bug。改文件前先用行为验证：跑一次看日志里的 `todo=N`／`hits=N` 计数，或用 `python3 -c` 打印 `ord(k)`/`len(k)` 核对真实字段名。照脱敏回显去「修」脚本，会把本来正确的代码改坏。
 - **nick 旁路不得覆盖真名 CSV**：userIm nick 链落独立文件；仅把「整串 2–4 汉字且非团队词」合入 `name` 为空的行；改写前备份全 schema。误写成两列 `phone,name` → 立刻从备份恢复。
 - **头像 JWT 测活必须带 `device`**：无 device 的 401 ≠ 签名失败；999 = 签名已通、缺绑定设备。
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `leader_priority_spray.py` | Team-LEADER priority spray: crack the parents that own the big teams first. |
+| `pw_reuse_cluster.py` | Cluster password reuse for member APIs. |
+| `watchdog_pipeline.py` | Generic self-healing watchdog for a long-running member-data harvest. |
+
+```bash
+cd /root/.hermes/skills/security/member-phonebook-tree-delivery/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

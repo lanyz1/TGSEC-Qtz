@@ -164,3 +164,32 @@ python scripts/pdf_meta.py doc.pdf --list-attachments | --extract-attachments di
 - After metadata/attachment edits: `pdf_read.py --meta` / `pdf_meta.py --list-attachments`, and re-extract an attachment to byte-compare.
 - After encrypt: `--meta` shows `"encrypted": true` and opening without a password fails; after decrypt, text extraction matches the original.
 - For anything visual (watermarks, flattened forms), render and inspect with `vision_analyze`.
+
+---
+
+## 脚本清单
+
+本卡自带 15 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `_raster.py` | Shared page rasterizer with a fallback chain: pypdfium2 -> pdftoppm. |
+| `extract_marker.py` | Extract text from documents using marker-pdf. High-quality OCR + layout analysis. |
+| `extract_pymupdf.py` | Extract text from documents using pymupdf. Lightweight (~25MB), no models. |
+| `pdf_create.py` | Create a PDF from a JSON spec using reportlab platypus. |
+| `pdf_fill_form.py` | Fill AcroForm fields from a UTF-8 JSON file; optionally flatten. |
+| `pdf_form_layout.py` | Validate a form-spec layout BEFORE building the PDF, with optional |
+| `pdf_make_form.py` | Create a fillable AcroForm PDF from a JSON spec (reportlab canvas.acroForm). |
+| `pdf_merge.py` | Merge multiple PDFs into one, optionally adding a bookmark per source file. |
+| `pdf_meta.py` | Document metadata and file attachments for PDFs (pypdf). |
+| `pdf_page_image.py` | Export PDF pages as PNG images at a chosen DPI. |
+| `pdf_read.py` | Read a PDF: per-page text, tables, metadata, or form fields. JSON to stdout. |
+| `pdf_secure.py` | Encrypt or decrypt a PDF with passwords (AES-256 via pypdf). |
+| `pdf_split.py` | Extract page ranges from a PDF, optionally rotating and/or compressing pages. |
+| `pdf_stamp.py` | Stamp text or an image at coordinates onto selected PDF pages. |
+| `pdf_watermark.py` | Stamp/watermark every page of a PDF with page 1 of another PDF. |
+
+```bash
+cd /root/.hermes/skills/productivity/pdf/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

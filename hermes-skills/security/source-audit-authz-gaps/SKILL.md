@@ -136,3 +136,20 @@ python <skill_dir>/scripts/audit_go.py  <源码根>   # 危险模式扫描(宽�
 - [ ] 每条候选都追到了数据源(资源 ID 确实来自请求)
 - [ ] 合理例外已逐个人工排除, 留下的候选数得过来
 - [ ] 报告里「强候选」与「确认漏洞」分开写, 未实测的没写成确认
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `audit_apidog_mw.py` | apidog/Hyperf 风格控制器的鉴权覆盖差分扫描。 |
+| `audit_go.py` | Go 项目危险模式定向扫描: 只列候选点, 不判结论(人工复核)。 |
+| `audit_perm.py` | 权限覆盖率分析: 列出「函数体内没调权限校验」的 API handler。 |
+
+```bash
+cd /root/.hermes/skills/security/source-audit-authz-gaps/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

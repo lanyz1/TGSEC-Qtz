@@ -119,3 +119,18 @@ token so the authenticated session can be attacked normally.
   token minting failed from both a datacenter and a Tor exit, and the session-handoff ask.
 - `scripts/localproxy.py` — credential-free local CONNECT proxy chaining to an authenticated
   upstream proxy (the browser-compatible egress shim).
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `localproxy.py` | localproxy.py - local, credential-free HTTP proxy that chains to an UPSTREAM |
+
+```bash
+cd /root/.hermes/skills/security/cloudflare-turnstile-bypass/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

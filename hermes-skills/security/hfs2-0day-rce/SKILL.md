@@ -91,3 +91,19 @@ python3 hfs2_pwn.py delete|exists|mkdir <ip> <port> <win路径>
 2. **命中判定字符串绝不能出现在请求里**（否则是本机 payload 回显）。
 3. `curl -F` 投不出漏洞，必须 raw socket + `latin-1` 编码 filename。
 4. 2.3.x 走此路不通（实测宏被引号化）；CVE-2024-23692 (`?search=` 注入) 在本批 2.3m 上同样被挡—待复测。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `hfs2_pwn.py` | ================================================================================ |
+| `hfs2_rce.py` | Rejetto HFS 2.x 未授权 RCE (CVE-2026-97359) 单目标利用器 |
+
+```bash
+cd /root/.hermes/skills/security/hfs2-0day-rce/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

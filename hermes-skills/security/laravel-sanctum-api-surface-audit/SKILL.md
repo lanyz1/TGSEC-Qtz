@@ -191,3 +191,19 @@ Laravel 12.57.0 < 12.68.0 命中 GHSA-f9x3-7vq9-cph6（TokenGuard 类型混淆�
 - `references/laravel12-sanctum-case-2026-11.md` —— 完整案例数据（端点矩阵、中间件符号、探测数值）。
 - `scripts/method_route_oracle.py` —— 方法感知路由 oracle。
 - `scripts/token_pool.py` —— 账号池 + 自动剥 `Bearer` + code:3 自动换号重登。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `method_route_oracle.py` | Method-aware route oracle for Laravel-style APIs. |
+| `token_pool.py` | Rotating account pool for Laravel/Sanctum member APIs. |
+
+```bash
+cd /root/.hermes/skills/security/laravel-sanctum-api-surface-audit/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -106,3 +106,21 @@ Phase 5 — Report:
 
 Chat shows: [OK] → $PATH/vuln-report.md
 
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `install-arsenal-macos.sh` | [已合并] scripts/install-arsenal-macos.sh —— 2026-10-21 合并中未落盘，别当成可用工具。 |
+| `rop_chain.py` | [已合并] scripts/rop_chain.py —— 2026-10-21 合并中未落盘，别当成可用工具。 |
+| `service_enum.py` | [已合并] scripts/service_enum.py —— 2026-10-21 合并中未落盘，别当成可用工具。 |
+| `shellcode_gen.py` | [已合并] scripts/shellcode_gen.py —— 2026-10-21 合并中未落盘，别当成可用工具。 |
+
+```bash
+cd /root/.hermes/skills/security/1day-nuclei-kit/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

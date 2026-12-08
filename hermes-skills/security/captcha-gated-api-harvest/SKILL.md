@@ -73,3 +73,18 @@ sign = md5( md5(code + ip) + "<盐>" )   ← 盐/层数在 chunk 里，逐字核
 ## 参考
 - `references/gate-probing-recipes.md` — 签名提取流程、四组对照实测模板、oracle 消息判别表、卡点→转场表
 - `scripts/captcha_contact_sheet.py` — N 张验证码图 → 带行号联系表（一次读全）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `captcha_contact_sheet.py` | N 张验证码图 → 一张带行号的纵向联系表，供一次视觉调用读全。 |
+
+```bash
+cd /root/.hermes/skills/security/captcha-gated-api-harvest/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

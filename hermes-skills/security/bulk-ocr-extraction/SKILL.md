@@ -81,3 +81,19 @@ tags: [ocr, rapidocr, screenshots, attachments, pii, pipeline, many]
 - 流程：列目录 → 按扩展名过滤图片 → 并发下载（≤5）→ ddddocr/PaddleOCR 提字 → 人工核验关键字段
 - 产出结构：`文件名 | 姓名 | 手机 | 证件号 | 地址 | 金额`，标注命中来源 URL 与 mtime
 - 判据：OCR 置信度低的字段留空并在报告标注「未核验」，别硬填
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cdp_download.py` | Download binary files through a logged-in browser session over CDP. |
+| `ocr_rapid.py` | Bulk OCR with RapidOCR: parallel, resumable, dark-mode safe. |
+
+```bash
+cd /root/.hermes/skills/security/bulk-ocr-extraction/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

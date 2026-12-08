@@ -100,3 +100,21 @@ python3 law-to-markdown/scripts/law_to_markdown.py "input.pdf"
 python3 law-to-markdown/scripts/law_to_markdown.py "input.docx" --allow-fallback
 python3 law-to-markdown/scripts/law_to_markdown.py "input.pdf" --allow-fallback
 ```
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cn_law_normalizer.py` | (无 docstring) |
+| `law_to_markdown.py` | (无 docstring) |
+| `requirements.txt` |  |
+| `stage3_checker.py` | (无 docstring) |
+
+```bash
+cd /root/.hermes/skills/security/law-to-markdown/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

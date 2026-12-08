@@ -155,3 +155,19 @@ When the only missing piece is a runtime artifact, ask for the smallest one: one
 - `scripts/patch_apk_urls.py` — same-length `libapp.so` URL patcher with repack and re-sign.
 - `references/flutter-blutter-notes.md` — APK layout detection, blutter outputs, closure disassembly, manifest paths.
 - `references/apk-base-url-patching.md` — exact patch/repack/sign commands, the one-byte alias case, and signature-verification fallbacks.
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `forward_proxy.py` | Logging reverse proxy for signed mobile API requests. |
+| `patch_apk_urls.py` | Patch same-length URL constants in an APK's libapp.so, then re-sign. |
+
+```bash
+cd /root/.hermes/skills/security/mobile-app-signing-interception/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

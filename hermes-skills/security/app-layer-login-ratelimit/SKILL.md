@@ -111,3 +111,20 @@ Don't use for: slowapi 已确认只键 peer 且 XFF 差分无效时的长喷；B
 - [ ] 至少一条「真路由」用 GET 401/302 对 GET 404 证伪过中间件
 - [ ] 未把写方法全局 401 算高危未授权
 - [ ] 短主题词有上限；不中已停并换格子
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cross_lock_matrix.py` | 多实例账号锁等价判定矩阵（先判独立实例数, 再决定并行投入）。 |
+| `tor_batch_brute.py` | Tor batch-rotation brute engine — v23 design, battle-tested 2026-10 (bidi/fragment). |
+| `tor_rotate.py` | Tor circuit rotation helper for rate-limit bypass |
+
+```bash
+cd /root/.hermes/skills/security/app-layer-login-ratelimit/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

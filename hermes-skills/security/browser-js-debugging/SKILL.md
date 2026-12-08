@@ -105,3 +105,22 @@ harness 的 `Runtime.evaluate` 依赖页面主线程，`--dump-dom` 依赖 `load
 - `scripts/navwatch_cdp.js` — **双层导航监视器**（浏览器层 `Target.*` + 页面层 `frameNavigated`/`frameRequestedNavigation`）：渲染进程崩溃后仍能读数，是「重载风暴 vs 卡死」的唯一判据工具；输出行含 `reason=`/`frameNavigated`/`loadEventFired`/`targetCrashed` 可直接 grep 计数
 - `scripts/gate_runtime.sh` — 一条命令的运行期闸门（前置 build/预览/Chrome 探活 + 重载计数 + 可选 DOM/异常读数）
 - `references/hung-spa-cdp-playbook.md` — 白屏/卡死 SPA 的分级二分法（`?diag=N` 完整分级表、收缩规则、判据与纪律）
+
+---
+
+## 脚本清单
+
+本卡自带 5 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cdp_console_diag.js` | (Node 脚本) |
+| `evaluate_cdp.js` | (Node 脚本) |
+| `events_cdp.js` | (Node 脚本) |
+| `gate_runtime.sh` | gate_runtime.sh —— 本地 Web 工程「一条命令」运行期闸门 |
+| `navwatch_cdp.js` | (Node 脚本) |
+
+```bash
+cd /root/.hermes/skills/security/browser-js-debugging/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

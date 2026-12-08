@@ -185,3 +185,21 @@ ls -d <案卷目录> <本役venv> ~/.cache/ms-playwright    # 全部 No such fil
 - **中文词典要白名单。** SCWS 的 `dict.utf8.xdb` 自带行业词条（伪科学词、器械名都会命中），它是工具本体，删不动也不该删；扫到就跳过。
 - **关键词可能落在另一个旧 session 里。** 早前会话引用过同一域名时，`messages` 的命中行属于**别的 session_id**。删前先 `SELECT DISTINCT session_id`，确认是本役还是历史引用，别把旧案卷的上下文一起扬了。
 - **`patch` 改 MEMORY.md 后一定 `read_file` 复核。** 命中的是行内片段时，返回的 diff 可能显示成整行重复，看着像写坏了；实际落盘往往正确，别据此二次乱改。
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `locate_state_residue.py` | locate_state_residue.py — 关键词到底藏在 state.db 的哪张表哪一列 |
+| `purge_case_traces.py` | purge_case_traces.py — 案卷痕迹六层清理 + state.db 深清 + strings 自证 |
+| `residual_scan_bounded.sh` | residual_scan_bounded.sh — 收尾残留有界扫描（替代裸 grep -rl /root，后者 13G 必超时） |
+| `state_db_purge_hex.py` | state.db 关键词 purge —— 关键词走 hex 传入，避免把明文再次写回当前轮 tool_calls。 |
+
+```bash
+cd /root/.hermes/skills/security/engagement-trace-purge/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -312,3 +312,18 @@ done
 - `references/nickname-chain-mining.md` — 团队昵称链拆解：分隔符规律、团队词剔除表、与关系表互补用法、绝不做的事。
 - `references/phone-ledger-join-recipe.md` — 手机号/真名/上下级三件套的多源合并配方：字段来源优先级、行展开规则、落盘自证计数、交付列。
 - `scripts/oracle_probe.py` — 三向 oracle 判据探针：正/负对照、JSON 解码后匹配、429 退避、枚举化结论。交付前自证「这些号是真的存在」用它，别手写临时脚本。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `oracle_probe.py` | 三向 oracle 判据探针：证明某个标识（手机号/证件/邮箱）在目标平台是否真实存在。 |
+
+```bash
+cd /root/.hermes/skills/security-ops/member-pii-reachability-audit/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

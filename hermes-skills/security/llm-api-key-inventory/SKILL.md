@@ -142,3 +142,18 @@ cat keys.txt | python3 scripts/check_llm_key_balances.py --stdin
 
 - `llm-key-pool-failover`：池内轮换、健康度、429/5xx 退避与熔断；本卡只做库存与余额。
 - `references/deepseek-key-source-audit.md`：备份 key 来源追踪、完整值输出校验与同前后缀碰撞的实战细节。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `check_llm_key_balances.py` | Read-only DeepSeek API key balance audit. |
+
+```bash
+cd /root/.hermes/skills/security/llm-api-key-inventory/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

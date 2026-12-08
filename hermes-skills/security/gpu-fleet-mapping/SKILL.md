@@ -161,3 +161,19 @@ GCP GFE 段（34.111/34.117/136.x）对任意端口都回 SYN-ACK：19.4M IP 跑
 - `references/measured-2026-11.md` — 本轮全量实测数据、样本清单、3 台 GPU + 3 台 root 明细
 - `scripts/jupyter_exec.py` — kernel WS 执行器（本轮已拿到 3 台 root）
 - `scripts/panel_verify.py` — 批量面板鉴权判定（读 URL 列表，输出硬判据）
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `jupyter_exec.py` | Jupyter kernel WS 执行器 —— 已实测拿到 root（2026-11-19）。 |
+| `panel_verify.py` | 批量面板鉴权硬判据。 |
+
+```bash
+cd /root/.hermes/skills/security/gpu-fleet-mapping/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -182,3 +182,18 @@ Sanctum，接口在 `/api/v1`；数据组织成「社区 → 团队 → 上下�
 - `references/incremental-refresh-r72.md` — R72 增量刷新全案：55 页重拉、键类型假缺口、105 新社区/486 万、裂变社区名单、交付件 11 表口径。
 - `references/phone-mask-layer-triage.md` — 打码手机号三层判定（终端 / 文件 / 服务端 accessor）+ 子号挂靠实测法 + ATO 命中率实测。
 - `scripts/community_activity_harvest.py` — 逐社区 apply → 全量 activity 落 JSONL（断点续跑；**单流节流，别开并发**）。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `community_activity_harvest.py` | 逐社区 apply → 全量 activity 落 JSONL（Laravel v3 系互助/会员盘）。 |
+
+```bash
+cd /root/.hermes/skills/security/invite-gated-member-app-harvest/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

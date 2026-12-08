@@ -87,3 +87,19 @@ grep -oE "[0-9a-fA-F]{32,64}" deob.js | sort -u      # AES key 常在这
 - `scripts/js_stringarray_dump.py` — javascript-obfuscator 字符串数组还原 + 调用点替换
 - `scripts/api_method_sweep.py` — GET/POST 方法差分扫描与闸门分类
 - `references/cn-member-platform-gates.md` — CN 会员盘「线路」闸门、RuoYi 面与登录闸门判读
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `api_method_sweep.py` | GET/POST method-differential sweep for AES-ECB-encrypted CN app APIs. |
+| `js_stringarray_dump.py` | Deobfuscate a javascript-obfuscator string-array bundle (uni-app / SPA). |
+
+```bash
+cd /root/.hermes/skills/security/hybrid-app-api-contract-mining/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

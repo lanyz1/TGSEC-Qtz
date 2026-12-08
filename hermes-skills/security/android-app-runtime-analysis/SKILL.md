@@ -122,3 +122,18 @@ App 启动常做**出口 IP 探测**（`api.ipify.org` / `api.ipify.cn` / `api-i
 
 ## 支撑文件
 - `scripts/adbkb_input.sh` — 安装/设默认 ADBKeyboard + 文本输入封装（给 Flutter 输入的唯一可靠方式）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `adbkb_input.sh` | ADBKeyboard 文本输入封装 —— 给 Flutter/自绘 UI 输入文字的唯一可靠方式 |
+
+```bash
+cd /root/.hermes/skills/security/android-app-runtime-analysis/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

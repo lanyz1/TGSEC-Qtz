@@ -112,3 +112,18 @@ NITTER_OUT=/root/intel/x python3 scripts/nitter_agent2.py <handle> <pages> [inst
 - `D:\CVE研究\tools\cve_hunt.py` = **单洞研判**(KEV 命中/EPSS/CVSS/影响版本/PoC/本地 nuclei 模板), KEV 全量 1716 条 + EPSS 全量 37.6 万条已落盘, **断网可用**
 - `fetch_cve.py` = 用 cveawg 批量拉官方详情 → `数据/cve_details/`
 - 打击执行仍归 1day-kit(`od_kit.py nuclei`), 本包只做情报与研判
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `nitter_agent2.py` | nitter fetcher with Anubis PoW solving + rate-limit retry. (intel-ingest toolkit) |
+
+```bash
+cd /root/.hermes/skills/security/intel-ingest/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

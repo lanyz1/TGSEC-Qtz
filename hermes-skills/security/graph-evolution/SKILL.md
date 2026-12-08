@@ -357,3 +357,18 @@ Use `call-graph` or `data-flow` diagrams focused on changed nodes.
  What each structural metric means and why it matters for security
 - **[references/report-format.md](references/report-format.md)** —
  Report template, severity classification, and example findings
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `graph_diff.py` | Compute structural diff between two Trailmark graph JSON exports. |
+
+```bash
+cd /root/.hermes/skills/security/graph-evolution/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

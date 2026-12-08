@@ -257,3 +257,19 @@ Case detail (endpoint contracts, gate ladder, auth oracles):
 - 客服面本身是一整套多租户 SaaS（一个后端服务十几个盘口）时——租户名就是品牌名表，坐席 `faceURL` 还能
   反查出客服工作台域名——走 `cs-saas-tenant-enumeration`（访客 JWT、`agent/list`/`position/list` 鉴权漏配、
   按租户抓品牌名/APK 直链/`toAgentID`）。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `beacon_static_server.py` | Beacon listener: serves REAL files (so a reviewer judges a plausible document) and logs hits. |
+| `gen_cn_idcard.py` | Generate a plausible CN ID card front+back with MIXED fonts. |
+
+```bash
+cd /root/.hermes/skills/security/synthetic-kyc-documents/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

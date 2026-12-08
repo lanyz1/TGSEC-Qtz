@@ -336,3 +336,18 @@ curl -s -X POST $API/entrance/loginByPasswd -H 'Content-Type: application/json' 
 - **dzzznr / twtc114 家族 (2026-11)**:8 个「同运营方」域名实际是 **3 套独立部署、独立用户库**（前缀 `/front-api/`、`/apid/`、`/front/`,加密栈各不相同）；用户给的 `478764` 全灭,**真码是 `00478764`（8 位定宽,两个前导零）**,补零后一发命中;验证码先于邀请码校验,枚举方案经济性崩塌。完整契约见 `references/spring-satoken-member-register-contract.md`。
 - **国梦资产 gmxkoci.pdoob.com (2026-11)**:Expo SPA + EdgeOne；API `guomeng.zglw-ops.top`；邀请码 **尾5 = uid+23456**（`223457`=`uid1`）；圆码 `444444` 曾可用后停；注册直吐 JWT（登录常 500）；team 仅自树明文手机、无跨用户 IDOR。见 `references/guomeng-expo-invite-formula.md`。
 - **Face-Book / RuoYi-Vue-Plusfacebook H5 (2026-11，源站 catch-all)**:`POST /prod-api/facebook/user/registerH5` 字段 `{username,password,code}`；系统 `/register`关着不挡 H5；圆码 **`888888`** 一发命中；注册回 base64 `encodedStr` → `tryLogin` → 鉴权头 **`fb-id`**（非 Bearer）。后续 IDOR/提现见 `origin-ip-catchall-admin-recon/references/facebook-ruoyi-plus-catchall.md`。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `probe_invite_codes.py` | Sweep structured invite/referral-code candidates against a register endpoint. |
+
+```bash
+cd /root/.hermes/skills/security/invite-code-gate-bypass/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

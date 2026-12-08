@@ -91,3 +91,18 @@ Reverse-IP the shared host (`api.hackertarget.com/reverseiplookup/?q=<ip>`) — 
 ## Delivery
 
 A table: what was obtained, how many rows, hit rate, file names landed. No images, no APK, no video left in the case directory.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `extract_apk_dex.py` | Extract the real .dex from an armored APK, decoy-sibling safe. |
+
+```bash
+cd /root/.hermes/skills/security/armored-apk-api-recovery/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

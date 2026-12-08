@@ -74,3 +74,18 @@ IP 被封（「当前IP禁止登录」）→ Tor SOCKS5 恢复（`curl --socks5-
 
 - `references/dl9-fumin-case.md`：中国富民（dl9-fumin）完整实证——架构指纹、白名单、团队树层级语义、业务 oracle、关联资产负结果、全部坑。
 - `scripts/tor_member_spray.py`：Tor 出口的无锁登录撞库器（手机号文件 × 口令文件，断点续传，可选 AES 响应解密）。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `tor_member_spray.py` | Tor-backed member-login password spray for CN member platforms with NO lockout. |
+
+```bash
+cd /root/.hermes/skills/security/ruoyi-admin-xss-takeover/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

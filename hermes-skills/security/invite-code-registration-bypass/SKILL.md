@@ -196,3 +196,18 @@ APK/前端配置 JSON → 主域
 - 案例：`references/rmzc-brand-family-2026-10.md`
 - 案例：`references/202631-multitenant-fleet-2026-10.md` — 6 位数字码 + 多租户舰队：三层闸表、`IP_REGISTER_FAIL` 作 oracle、三头绕过、码制逐家不同的假阴性、`isEffect` 数据面闸、连号采样定表上界
 - 锁面测量：`login-lockout-profiling`（先清 IP 维度，再用倒计时秒数辨锁键）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `invite_scan.py` | Invite-code space scanner for invite-gated registration. |
+
+```bash
+cd /root/.hermes/skills/security/invite-code-registration-bypass/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

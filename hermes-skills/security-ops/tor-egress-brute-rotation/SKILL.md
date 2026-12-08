@@ -77,3 +77,18 @@ Before deleting the case directory (scripts, tokens, harvested PII), **revert ev
 ## Scripts
 
 - `scripts/rotate_verify.py` — cookie-authenticated NEWNYM plus before/after exit-IP check; exits non-zero when the exit did not change.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `rotate_verify.py` | Cookie-authenticated Tor NEWNYM + exit-IP change verification. |
+
+```bash
+cd /root/.hermes/skills/security-ops/tor-egress-brute-rotation/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -637,7 +637,7 @@ def main(argv: list[str] | None = None) -> int:
     api_key = resolve_api_key(args.api_key)
     partner_key = args.partner_key or None
     if args.use_partner_key_as_auth and not api_key and partner_key:
-        api_key = <REDACTED>
+        api_key = partner_key
 
     # ---- Connect ----
     runner = ComfyRunner(

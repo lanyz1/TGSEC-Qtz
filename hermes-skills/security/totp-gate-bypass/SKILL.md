@@ -136,3 +136,18 @@ FastAdmin 常见硬编码 `if ($username !== 'root') { check GA }`，精确匹�
 |------|------|
 | `scripts/totp_brute.py` | 可配置的 TOTP 窗口爆破：每线程 session、命中检测、用户名枚举、密码阶段、自动导出 |
 | `references/fastadmin-ga-login.md` | FastAdmin/TP5 登录流程行号、错误文案顺序、`fa_admin` 锁定字段与免 2FA 后门细节 |
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `totp_brute.py` | TOTP/GA gate brute force with hit detection, username enumeration and password phase. |
+
+```bash
+cd /root/.hermes/skills/security/totp-gate-bypass/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

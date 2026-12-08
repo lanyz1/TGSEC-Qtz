@@ -135,3 +135,20 @@ triggers: 缺的列能不能补齐, 缺口核验, 列覆盖率, 缺列, 补不�
 - 渗透报告结论复核/证据分级:见 `pentest-finding-verification`
 - 同族白标会员表 47 列导出与逐列映射:见 `member-archive-47col-export`(用户自有技能,只读参考)
 - 长时作业汇报纪律:见 `long-run-engagement-discipline`
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `db_value_sweep.py` | db_value_sweep.py — MSSQL 实例级「值穷举」探针 (data-gap-closure-verification 第 7b 节) |
+| `frag_lookup.py` | 片段定位探针 — 客户丢来「987——267」这类带空缺占位的数字片段时,一次跑完四步并给随机基线。 |
+| `gap_probe.py` | dump 列缺口核验三件套(配合 SKILL.md 核验流程步骤 1-3) |
+
+```bash
+cd /root/.hermes/skills/productivity/data-gap-closure-verification/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

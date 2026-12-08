@@ -45,3 +45,19 @@ pixeldrain（`/u/<id>` → `https://pixeldrain.com/api/file/<id>?download`）、
 - store 下载不带票 = SPA 壳（3,358B HTML）；判断看 body 是不是 HTML，而不是文件流。
 - wt 签的是**账号 token**，不是 contentId（早期按 contentId 签会 401）。
 - 直链里文件名写错会被弹回 SPA 壳，别拿它探文件是否存在。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `gofile_fetch.mjs` | (Node 脚本) |
+| `unzip_gbk.py` | 解压中文 Windows 打的 zip（GBK 文件名、无 UTF-8 标志）。 |
+
+```bash
+cd /root/.hermes/skills/security/large-file-intake/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

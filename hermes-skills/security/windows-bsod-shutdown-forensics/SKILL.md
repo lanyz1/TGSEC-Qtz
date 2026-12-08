@@ -64,3 +64,18 @@ Get-WinEvent -FilterHashtable @{LogName='System'; Id=1001} -MaxEvents 20 |
 ## 参考
 - `references/minidump-internals.md` — DUMP_HEADER64 / TRIAGE_DUMP64 / DUMP_DRIVER_ENTRY / 字符串池 字段偏移、备用 stride 与自检方法。
 - `scripts/minidump_analyze.py` — 无 WinDbg 解析 small memory dump 的现成脚本。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `minidump_analyze.py` | Analyze a Windows kernel *small memory dump* (minidump) without WinDbg. |
+
+```bash
+cd /root/.hermes/skills/security/windows-bsod-shutdown-forensics/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

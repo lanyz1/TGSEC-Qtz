@@ -79,3 +79,18 @@ x86_64 上 `struct lastlog { int32 ll_time; char ll_line[32]; char ll_host[256];
 ## 支持文件
 - `scripts/scrub_logs.py` — 标记驱动的就地清洗 + 大日志尾部手术 + 命中数回报
 - `references/jy5678-2026-10.md` — 实战：实数、命令、残留清单
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `scrub_logs.py` | 目标机侧日志清洗：标记驱动、就地重写（保持 inode）、大文件只做尾部手术。 |
+
+```bash
+cd /root/.hermes/skills/security/linux-remote-anti-forensics/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

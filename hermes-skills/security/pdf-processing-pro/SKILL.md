@@ -310,3 +310,25 @@ For detailed documentation on specific topics, see:
 - [FORMS.md](FORMS.md) - Complete form processing guide
 - [TABLES.md](TABLES.md) - Advanced table extraction
 - [OCR.md](OCR.md) - Scanned PDF processing
+
+---
+
+## 脚本清单
+
+本卡自带 8 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `analyze_form.py` | PDF 表单分析 — 抽出全部 AcroForm 字段，生成可填写的 JSON schema。 |
+| `extract_tables.py` | PDF 表格提取 — 优先用 pdfplumber（精确），退回 pypdf 文本分列（近似）。 |
+| `extract_text.py` | PDF 文本提取 — 逐页抽文字，可选保留分页标记。 |
+| `fill_form.py` | PDF 表单填写 — 用 JSON 数据填 AcroForm，可选回读校验。 |
+| `merge_pdfs.py` | PDF 合并 — 多文件按给定顺序拼成一个。 |
+| `split_pdf.py` | PDF 拆分 — 按页拆成单文件，或按区间拆。 |
+| `validate_form.py` | 表单数据校验 — 拿 analyze_form.py 产出的 schema 校验一份待填 JSON。 |
+| `validate_pdf.py` | PDF 结构校验 — 页数 / 加密 / 表单 / 元数据 / 可提取性。 |
+
+```bash
+cd /root/.hermes/skills/security/pdf-processing-pro/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

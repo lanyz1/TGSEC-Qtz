@@ -120,3 +120,19 @@ DNS 有 A 记录 + 全球全超时 + 同域其他子域正常 ⇒ 实例停机�
 ## 脚本
 - `scripts/same_backend_probe.py` — 多域 token 复用探针（带 App 契约头）
 - `scripts/cloak_xor.py` — data_char 单字节 XOR 解码 + 分组打印
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cloak_xor.py` | 解 cloaking 落地页里的 window.data_char（单字节 XOR）。 |
+| `same_backend_probe.py` | 多域后端归属探针：同一 Bearer 打多个域名，比对返回体。 |
+
+```bash
+cd /root/.hermes/skills/security/platform-backend-triangulation/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -87,3 +87,18 @@ curl -sk 'https://api.trongrid.io/v1/accounts/<TRON_ADDR>/transactions?limit=50'
 ## Support files
 
 - `scripts/unpack_xor_shell.py` — 自动定位指针文件、试首字节 XOR、校验 `dex\n` 头并落盘。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `unpack_xor_shell.py` | Unpack an XOR-first-byte-shelled Android dropper payload. |
+
+```bash
+cd /root/.hermes/skills/security/android-dropper-unpack/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

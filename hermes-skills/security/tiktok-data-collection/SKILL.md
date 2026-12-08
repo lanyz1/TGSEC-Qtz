@@ -47,3 +47,22 @@ pack: survey-skill
 - [★Cookie 有效性验证 = 官方 tokenBeatWeb 协议(2026-08-16 实测,wukong 参考,最终方案)](references/split-21-cookie-tokenbeatweb-2026-08-16-wukong.md)
 - [参考](references/split-22-section.md)
 - [给用户看 dev 预览的技巧](references/split-23-dev.md)
+
+---
+
+## 脚本清单
+
+本卡自带 5 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `proxy_bridge_srv.py` | socks5 认证代理 -> 本地 HTTP CONNECT 代理桥（服务器端）。 |
+| `repro-bind-flow.js` | (Node 脚本) |
+| `start-cdp-browser.cjs` |  |
+| `抓tk_ck.py` | TikTok 登录 Cookie 一键抓取（智能版 v2） |
+| `鎶搕k_ck.py` | TikTok 登录 Cookie 一键抓取（智能版 v2） |
+
+```bash
+cd /root/.hermes/skills/security/tiktok-data-collection/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

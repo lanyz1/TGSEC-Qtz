@@ -137,3 +137,18 @@ python3 /root/.hermes/arsenal/skill_find.py "<口语查询>"   # 命中首位才
 ## 附件
 
 - `scripts/osv_ecosystem_scan.py` — OSV 全量镜像拉取 + 本地过滤（按 published / severity / 关键词），输出 `/tmp/osv_<eco>_filtered.json`，并打印 TOP 组件聚合
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `osv_ecosystem_scan.py` | OSV 全量镜像拉取 + 本地过滤。 |
+
+```bash
+cd /root/.hermes/skills/security/vuln-data-source-routing/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

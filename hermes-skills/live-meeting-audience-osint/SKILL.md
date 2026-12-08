@@ -572,3 +572,18 @@ www.shiatzychen.com.a1.initmm.com
 - **会员站资金面：充值/提现通道枚举 + 独立实名闸门**：`references/payment-rail-plane-2026-11-11.md`（`getRechargeChannel` 零权限吐收款矩阵、六家码商代号、`submitRecharge` 与 `is_realname` 不是同一道门、`julipay` 等 code 不是域名）、
 - **会员站证件桶 STS（拿到凭证但策略锁死）+ 同族负面结果**：`references/member-site-oss-sts-plane-2026-11-11.md`（`/appai/oss/sts` 响形状、九种 `dir` 注入全失效、`oss2` 端点选择、对象名 `<13位ts>-<8位随机>` 为何不可枚举、`code:1` 成功码、`mz.admin` 302/500 矩阵、`/wap/market/list` 只有 8 条、`.t`/`.dev` 测试环境空库）
 - **源站/CDN 溯源 + APK 动态分析分诊**：`references/target-origin-cdn-and-apk-triage-2026-11-11.md`（多层国内 CDN 图谱、hostsearch 挖出 `gmweb` 新子域、`rapiddns sameip` 反查揭穿 43.109 是共享 ESA 节点、全端口矩阵与 zabbix 10050 全拒；**DCloud 壳包在 x86_64 模拟器能跑但没必要——业务逻辑全在 H5 bundle，arm64-only 的 Flutter 包才需要真动态分析**）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `room_scan_and_extract.py` | 扫 zmengzhu 直播房间号段 → 找目标盘的历史场次 → 全量拉聊天 → 提取姓名/手机号/团队前缀。 |
+
+```bash
+cd /root/.hermes/skills/live-meeting-audience-osint/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

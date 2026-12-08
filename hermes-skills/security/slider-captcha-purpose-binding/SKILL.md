@@ -85,3 +85,18 @@ HSV 分离、形态学去线、逐字符分割四版预处理也救不回来。�
 - 轨迹不带 `{0,0,0}` 起点 → 恒报过期，看起来像 token 失效。
 - 重试时复用旧 captchaID → 一次性 token，旧的一定失败，以为是定位不准。
 - 连续跑几百次滑块把出口 IP 跑封 → 整条线路空响应，误判为「服务挂了」。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `slide_var.py` | Generic slider captcha solver: minimum local variance inside pieceY band. |
+
+```bash
+cd /root/.hermes/skills/security/slider-captcha-purpose-binding/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

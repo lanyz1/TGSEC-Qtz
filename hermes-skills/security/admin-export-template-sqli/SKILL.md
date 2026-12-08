@@ -97,3 +97,18 @@ CONCAT(0x515158, (<你的查询>), 0x3c3c3c)     -- 标记 QQX … <<<
 - `references/gva-export-template-sqli-write.md` —— Gin-Vue-Admin(GVA)整条链实测:
   语句形状证据、行数验证、单列限制的失败点、伪造账号为何登录不了(`sys_user_authority` 三列)、
   casbin 角色权限怎么读、桌面端分角色登录的陷阱。打 GVA/二开低代码后台时先读这份。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `gva_import_xlsx.py` | GVA 系「导出模板导入」注入的最小可用工具包。 |
+
+```bash
+cd /root/.hermes/skills/security/admin-export-template-sqli/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

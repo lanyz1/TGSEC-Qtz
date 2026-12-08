@@ -107,3 +107,18 @@ location.hash='#/home'                 # 导航；配 Network.enable 抓 App 真
 
 - `scripts/repack_apk_aligned.py` — 保持 4096 对齐的 APK 重打包（改 .so / 换资源）
 - `references/ndk-translation-crypto-sigill.md` — PMULL SIGILL 完整诊断算例（logcat → 模块 → 反汇编）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `repack_apk_aligned.py` | Rebuild an APK keeping STORED .so entries 4096-byte aligned (extractNativeLibs=false). |
+
+```bash
+cd /root/.hermes/skills/security/android-app-runtime-instrumentation/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

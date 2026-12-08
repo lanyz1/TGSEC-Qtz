@@ -381,3 +381,19 @@ arp.spoof on
 ## 七、与相邻卡分工
 
 `lateral-movement` 只管"用已有凭据打下一台并留痕"；凭据从哪来归 `host-credential-harvest`，落到域里怎么到域管归 `ad-domain-dominance`。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `psexec_lateral.py` | lateral-movement: psexec lateral.py |
+| `wmi_lateral.py` | lateral-movement: wmi lateral.py |
+
+```bash
+cd /root/.hermes/skills/security/lateral-movement/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

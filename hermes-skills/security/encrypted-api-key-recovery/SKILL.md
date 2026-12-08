@@ -180,3 +180,19 @@ ok = ok and len(body) == 64 and all(c in b'0123456789abcdefABCDEF' for c in body
 - `references/hardcoded-key-patterns.md` — bundle/SDK 里的 key 形态、GCM 解密代码对照、后台面映射实例
 - `references/devicepro-path-obfuscation-aes-2026-11.md` — CN 资金盘 devicepro 栈：路径 base64 混淆 + CryptoJS OpenSSL AES key、拦截器 `includes("admin")` 泄露端点分类、GET-only 管理路由、验证码绑 IP
 - `references/slide-captcha-answer-scan.md` — 滑块验证码：`{key,x,y}` 扫 x（y=thumbY）拿 token，~14s/次、100% 命中，比 vision/拖拽稳
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `aes_key_scan.c` |  |
+| `gcm_api_client.py` | AES-256-GCM 加密 API 客户端模板(后台/SPA 场景) |
+
+```bash
+cd /root/.hermes/skills/security/encrypted-api-key-recovery/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

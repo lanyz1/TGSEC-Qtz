@@ -143,3 +143,18 @@ assert before != after
 |---|---|
 | `scripts/verify_rotation.py` | 批量验证每个 Tor 实例 NEWNYM 后出口 IP 是否真的改变 |
 | `references/lock-semantics-lab.md` | 三步测出「永久账号锁 / 冷却 IP 锁 / 静态黑名单」，含判读矩阵 |
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `verify_rotation.py` | Verify each Tor instance actually rotates its exit IP on NEWNYM. |
+
+```bash
+cd /root/.hermes/skills/verified-egress-brute/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

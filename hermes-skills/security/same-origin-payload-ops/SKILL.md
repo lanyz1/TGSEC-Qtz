@@ -115,3 +115,19 @@ uploading; one unbalanced brace wastes a whole plant.
   usernames lock too, so lock behaviour is not a username oracle. One careless variant sweep costs
   another half hour; a locked login is not the door anyway — the session is.
 - Keep the low-priv account used for route probes separate from the account the payload logs into.
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cdp_payload_e2e.py` | Prove a same-origin payload fires, in a real browser, before spending an operator click. |
+| `selfapi_collector.py` | Reassemble chunked exfil written into the target's own API (address-book style field). |
+
+```bash
+cd /root/.hermes/skills/security/same-origin-payload-ops/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -108,3 +108,18 @@ Never present a reset path as available when it still requires receiving mail at
 - `smtp-pentesting` — SMTP mechanics, open-relay and spoofing detail.
 - `egress-rotation-and-ban-hygiene` — exit rotation and per-IP ban triage.
 - `password-spray-methodology` — dictionary/pattern generation once a valid user list exists.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `smtp_catchall_dsn.py` | Unauthenticated SMTP probe: catch-all detection + optional DSN request. |
+
+```bash
+cd /root/.hermes/skills/security/domain-owner-credential-recon/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

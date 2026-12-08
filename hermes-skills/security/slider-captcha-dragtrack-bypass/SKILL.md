@@ -89,3 +89,18 @@ payPwd 非 6 位数字    -> 10006 确认支付密码必须为 6 位数字
 ## 支持文件
 - `scripts/slider_solve.py` — 开箱即用：handshake → init → Sobel 竖边对检测 → synth_track → verify，打印 `captchaPassToken`。改 BASE/scene/phone 即可复用。
 - `references/member-register-gate-chain-2026-11.md` — 一次完整实操链：POST-only 后端（GET 回 500 不等于路径不存在）、注册字段阶梯、低号段邀请码枚举（`100000→100001` 命中）、注册后的接口面与全阴性 IDOR 矩阵、会员 JWT 形状（HS256 + sess JSON）与跨系统不复用、客服 IM 访客会话保持 token+conversationId 的坑。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `slider_solve.py` | 滑块拼图验证码：handshake -> init -> Sobel 竖边对检测 -> synth_track -> verify |
+
+```bash
+cd /root/.hermes/skills/security/slider-captcha-dragtrack-bypass/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

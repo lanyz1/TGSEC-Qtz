@@ -76,3 +76,18 @@ b.put_object("path/x.png", html_bytes, headers={"Content-Type": "text/html; char
 报告分开写「接口可达 / 有权限 / 已生效」；**不要把「拿到 STS」写成「拿到全桶」**。
 
 脚本：`scripts/sts_upload_probe.py` —— 端点矩阵 + PUT/GET/DELETE 闭环，一次跑完给出每个端点的判定。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `sts_upload_probe.py` | Probe a cloud-storage STS credential across endpoint variants. |
+
+```bash
+cd /root/.hermes/skills/security/user-media-url-abuse/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

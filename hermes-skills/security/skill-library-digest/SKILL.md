@@ -66,3 +66,18 @@ tags: [inst, learn, asks]
 ## Files
 - `scripts/skill_digest.py` — inventory + frontmatter/key-line extraction (parametrized output dir).
 - `~/Desktop/skill_learning/generate_manual.py` — manual generator with curated NOTES + learning paths (session-versioned; the skill points to it rather than duplicating the 94-entry dict).
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `skill_digest.py` | Inventory + digest the Hermes skill library. |
+
+```bash
+cd /root/.hermes/skills/security/skill-library-digest/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

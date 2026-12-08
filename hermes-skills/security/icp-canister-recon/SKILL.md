@@ -74,3 +74,18 @@ canister id 就是 principal：`crc32(0x01 || index_be) || 0x01 || index_be`，b
 ## References
 
 - `references/chainlink-stake-icp-mirror.md` — 2026-11 实战：Vercel 死模板 → ICP 镜像 → owdog 控制器工厂 387 台样本
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `icp_canister.py` | ICP canister recon (stdlib only). |
+
+```bash
+cd /root/.hermes/skills/security/icp-canister-recon/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -489,3 +489,21 @@ cd /root/.hermes/arsenal && TGSEC_REPO=/root/TGSEC-Qtzuu /usr/bin/python3 arsena
 2. 直接跑终检（第 9.5 节那张表），拿现有数据出一版可用件。
 3. 回话顺序：**结论 → 硬数字 → 唯一未落地项 → 一条可执行命令**。不解释「之前为什么没发」。
 4. 落盘报告 + `MEDIA:` 发文件，别只发聊天文本。
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `fleet_deep_parity.py` | 逐文件深比对：本机 vs 远端（支持两跳），输出 miss/extra/diff + 过滤后的内容树哈希。 |
+| `fleet_probe.py` | 单机技能库/插件/网关体检。设计目标：零引号嵌套，可 base64 直送远端 python3 -。 |
+| `probe_fleet.sh` | 多机技能库体检分发器。参数化，不写死 IP/口令。 |
+| `repo_ff_fleet.py` | 把三台远端的 TGSEC 仓库快进到 origin/master，并打印 HEAD/DIRTY/FILES。 |
+
+```bash
+cd /root/.hermes/skills/devops/fleet-parity-ops/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

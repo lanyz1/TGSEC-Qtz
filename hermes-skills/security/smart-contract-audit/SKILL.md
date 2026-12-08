@@ -229,3 +229,20 @@ v3 `previewRefund(uint256,uint8,uint256)`）。**元数调错时它可能不 rev
 - `scripts/view_param_sweep.py` — **view/写函数全参数空间扫描**：网格枚举 + 三态判读 + energy 分组（自动标出"参数未影响路径"）
 - `references/business-logic-probing.md` — ★ **业务逻辑挖洞详解**：活靶筛选 / previewRefund 实测全矩阵 / 读-写路径校验不对称 / energy 作死参数探测 / 可上报类别与严重度
 - `references/accounting-vs-onchain-reconciliation.md` — ★★ **账实对账详解**：账面 vs 事件级实收对账法 / Approval 事件过滤 / `depositFor` 记账注入面 energy 矩阵 / 担保兑付缺口实测数字与报告写法
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `dispatcher_selectors.py` | 字节码 dispatcher 提取 + 与 ABI 对差 —— 找出 ABI 漏报 / 隐藏函数 |
+| `readonly_role_matrix.py` | 只读「角色 × 函数」权限矩阵仿真 —— 智能合约权限边界审计主力工具 |
+| `view_param_sweep.py` | 只读全参数空间扫描（TRON triggerconstantcontract）—— 绝不广播。 |
+
+```bash
+cd /root/.hermes/skills/security/smart-contract-audit/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

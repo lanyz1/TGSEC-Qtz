@@ -37,3 +37,18 @@ When the real origin IP is a provider address in a shared subnet, sweep the whol
 ## Files
 - `scripts/subnet_titles.py` — threaded title/status sweep of a /24.
 - `references/management-plane-probes.md` — concrete probes for RabbitMQ mgmt, Spring Actuator/Nacos, ELB and vendor agent-JS extraction.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `subnet_titles.py` | Threaded title/status sweep of a cloud subnet. |
+
+```bash
+cd /root/.hermes/skills/security/cloud-subnet-sibling-recon/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

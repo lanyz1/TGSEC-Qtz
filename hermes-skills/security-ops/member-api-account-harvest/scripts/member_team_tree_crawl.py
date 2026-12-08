@@ -51,7 +51,7 @@ def solve_captcha(sess, base, d2):
     return cap, j['key']
 
 
-def login(sess, base, login_path, phone, [PWD], d2):
+def login(sess, base, login_path, phone, pwd, d2):
     for _ in range(5):
         try:
             cap, key = solve_captcha(sess, base, d2)
@@ -188,7 +188,7 @@ def main():
                 return
             if depth > args.max_depth:
                 continue
-            tok = login(sess, args.base, args.login_path, phone, args.[PWD], d2)
+            tok = login(sess, args.base, args.login_path, phone, args.pwd, d2)
             if not tok:
                 continue
             t = fetch_team(sess, args.base, args.team_path, tok)

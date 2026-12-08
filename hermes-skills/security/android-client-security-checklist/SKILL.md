@@ -232,3 +232,18 @@ keyGen.initialize(512);                                                         
 本卡由《Android APP渗透测试方法大全》（137 页）系统提炼，叠加本库既有 Android 卡的实战积累。
 原报告配套工具多为 2015~2019 年代产物（dex2jar / ZjDroid / Xposed / APKAnalyser / Portecle），正文「老方案 → 现代等价」表给出替代；**判据与风险定级口径按原文保留**（人行/金融客户端安全评估口径）。
 换评估对象时只替换命令里的包名/路径，12 类骨架与定级表直接用。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `android_client_audit.sh` | ============================================================================= |
+
+```bash
+cd /root/.hermes/skills/security/android-client-security-checklist/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

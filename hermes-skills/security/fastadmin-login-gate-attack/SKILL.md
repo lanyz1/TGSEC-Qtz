@@ -94,3 +94,18 @@ AND now - logintime < 86400  ->  "请于1天后再尝试登录"
 ## References
 
 - `references/fastadmin-login-oracle.md` — request matrix, lock math, ddddocr login function.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `ga_oracle.py` | FastAdmin GA-exemption oracle. |
+
+```bash
+cd /root/.hermes/skills/security/fastadmin-login-gate-attack/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

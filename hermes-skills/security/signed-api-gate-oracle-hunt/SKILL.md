@@ -25,3 +25,18 @@ tags: [gated]
 - [8. Web/H5 前端签名还原 —— 密钥通常是**明牌**,先找再算](references/split-10-8-web-h5.md)
 - [信封闸(请求体加密):三档错误码判据 + 自实现坑](references/split-11-section.md)
 - [Pitfalls](references/split-12-pitfalls.md)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `envelope_rsa_aes.py` | RSA-wrapped AES request envelope: build + parse (sign/encrypt-gated admin APIs). |
+
+```bash
+cd /root/.hermes/skills/security/signed-api-gate-oracle-hunt/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

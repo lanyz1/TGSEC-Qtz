@@ -268,3 +268,18 @@ WordPress = 36.5% of all US SMB targets. All CORS/XMLRPC vulns occur EXCLUSIVELY
 - Every source leak must pass content verification (not just HTTP 200). Skip HTML/SPA responses.
 - Every XMLRPC finding must have `system.listMethods` response containing `<string>` method names.
 - Score targets with v2 thresholds: WP=+1, users (+2), CORS=+3, XMLRPC multicall=+3, open reg=+2. Score >=6 = deep-dive candidate (Phase 3).
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `scanner.py` | Production batch scanner — 20 workers, ThreadPoolExecutor, v2 scoring. |
+
+```bash
+cd /root/.hermes/skills/security/wp-mass-recon/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

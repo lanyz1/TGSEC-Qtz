@@ -224,3 +224,19 @@ arsenal card admin-panel-postauth               # 直接出卡全文
 arsenal stage auth                              # 当前阶段该用哪些卡（含 1,825 张归档）
 arsenal grep "heapdump.*JWT"                    # 全库正文 grep，带卡名+行号
 ```
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `admin_surface.py` | admin_surface.py — 管理面快速确认：一个站点 -> 管理面矩阵（在哪 / 什么状态 / 能不能进） |
+| `site_triage.py` | site_triage.py — 站点快速分诊：一条命令把「一个域名」变成「可打的攻击面清单」 |
+
+```bash
+cd /root/.hermes/skills/security/site-triage-fast/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

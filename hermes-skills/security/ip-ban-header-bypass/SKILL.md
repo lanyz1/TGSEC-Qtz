@@ -82,3 +82,18 @@ Forwarded
 - 头全失败 → `egress-rotation-and-ban-hygiene`（隧道/Tor/住宅池、出口预算、token 绑 IP）
 - 拿到会话后要判管理面 → `admin-plane-access-matrix`（只交 true/false 表）
 - 首分钟后要跑全量分诊 → `site-triage-fast`
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `probe_ip_headers.py` | 逐个探测 IP 伪造头，找出本地有效的那一个。 |
+
+```bash
+cd /root/.hermes/skills/security/ip-ban-header-bypass/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

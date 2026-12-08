@@ -109,3 +109,18 @@ iptables-save > /etc/iptables/rules.v4
 4. **已处置**：逐条列出做了啥，附验证结果（`Unit could not be found`、90 秒无复活、`no c2 conn`）。
 5. **二次排查干净项**：明确「无第二样本 / 无公钥 / 无新用户 / 无 ld.so.preload / 监听只剩 N 个」。
 6. **残留风险 + 必须人工点头的事**：改口令、关密码登录或 fail2ban、轮换凭据清单、数据外泄评估、是否重装。最后用一句话问「要我现在换口令吗」——改 root 口令会改变用户访问方式，必须他点头。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `host_triage.sh` | 只读主机入侵快检。不做任何修改，输出可按段截取。 |
+
+```bash
+cd /root/.hermes/skills/security/linux-host-ir/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

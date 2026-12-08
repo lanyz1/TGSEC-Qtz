@@ -83,3 +83,19 @@ center 不只是配置仓库，它自己就是一个可打的 app（自研 PHP�
 ## 参考
 - `references/2026-11-xx-family-topology.md` — 八盘 IP/域池快照、center 密钥、逐接口行为实测、数据量口径
 - `scripts/decrypt_center.py` — 一键解 center 配置：`--center --code --key --iv`（默认自带 XFF 过域名门）
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `decrypt_center.py` | Decrypt a multi-tenant farm's center config endpoint. |
+| `fleet_sitemap.py` | 多租户农场实例地图：扫一段 CIDR 的同端口，抠 window.siteCode / |
+
+```bash
+cd /root/.hermes/skills/security/multi-tenant-farm-api-mapping/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

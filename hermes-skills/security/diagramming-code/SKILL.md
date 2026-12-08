@@ -223,3 +223,18 @@ you need to exclude unrelated components.
  Detailed docs and Mermaid examples for each diagram type
 - **[references/mermaid-syntax.md](references/mermaid-syntax.md)** -
  ID sanitization, escaping, style definitions, and common pitfalls
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `diagram.py` | Generate Mermaid diagrams from Trailmark code graphs. |
+
+```bash
+cd /root/.hermes/skills/security/diagramming-code/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -81,3 +81,18 @@ bundle / APK 里出现下面任一特征，就说明包里躺着**服务端 API 
 2. 管理端命名空间清单 + 各自 Guard 实测状态
 3. 已开放写接口清单（只列自己记录验证过的）
 4. 未验证项 + 原因（避免破坏 / 需 admin 票）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `extract_client_routes.py` | Heuristic route-table extractor for OpenAPI-generated JS clients. |
+
+```bash
+cd /root/.hermes/skills/security/generated-api-client-mining/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

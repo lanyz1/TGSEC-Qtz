@@ -344,3 +344,18 @@ Policy-shaped lists are short (~2k) and high-yield; rank them ahead of the gener
 - 某账号本窗预算打完就立刻落「本窗耗尽 + 复工绝对时刻」，别让脚本靠 `while` 重试去发现。
 - 清场别用 `pkill -f <脚本名>` —— 它匹配到的是**自己这条 shell 的命令行**，会把自己一起杀掉（`exit -15`，看起来像命令超时）。
   用 `ps -eo pid,cmd | grep <脚本名> | grep -v grep | awk '{print $1}' | while read p; do kill -9 $p; done`。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `lock_scope_probe.py` | lock_scope_probe.py — 60 发以内摸清一个登录锁的全部维度。 |
+
+```bash
+cd /root/.hermes/skills/security/password-spray-lockout-bypass/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

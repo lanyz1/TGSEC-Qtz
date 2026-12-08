@@ -117,3 +117,18 @@ state plus an archive, reported as counts, not as a narrative.
   target you worked is the one they gave you, answer 是/否 in the first line, name the target from their own messages in
   this session, then name what you actually worked on and what it produced. A compacted context carries *other*
   engagements' targets, so a summary's "current target" is not evidence of assignment — only the user's own message is.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `teardown_sweep.py` | Teardown inventory: what of <prefix> is still on this box. Deletes nothing. |
+
+```bash
+cd /root/.hermes/skills/security/engagement-teardown/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

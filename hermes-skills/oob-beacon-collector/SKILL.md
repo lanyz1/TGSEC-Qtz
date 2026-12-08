@@ -72,3 +72,18 @@ A public IP is scanned continuously. Classify by source: `zgrab`, `masscan`, clo
 - **A hit from an image-URL field proves rendering, not script execution.** The tell is the hit path: if the only request is the exact URL you stored in the field (e.g. `/kyc/front.png`), the field was rendered as an escaped `src` and no script ran — no token will ever arrive. Script execution arrives as a path your own code built, with the stolen value in the query. Confirm the reviewer really opened the record from its state flip (pending → approved), then move the injection to a rich-text field.
 - `<img src>` beacons survive CSP less often than you expect; if the target sets `img-src`, prefer a same-origin stored injection.
 - Bind explicitly to `0.0.0.0` and verify external reachability from outside your own box — `curl http://<public-ip>:<port>/` from the same host proves nothing about inbound filtering.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `https_collector.py` | HTTPS OOB collector. Receives XSS / SSRF / blind-injection beacons. |
+
+```bash
+cd /root/.hermes/skills/oob-beacon-collector/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

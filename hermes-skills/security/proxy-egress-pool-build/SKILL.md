@@ -131,3 +131,20 @@ PROXY_POOL.md        # 口径(样本数/判据/时间点)+ 完整表 + 复测方
 **中间产物必须带口径**(样本N/判据/时间点),否则下一轮会和全量结果混用、被当成终版。
 
 详规与实测数字:`references/public-proxy-pool-build-and-validation.md`。
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `proxy_pool_build.py` | Build a tiered pool JSON + markdown table from bench rounds + TLS verdicts. |
+| `proxy_probe_ledger.py` | Probe candidates against the REAL target API with a tested-ledger (resumable). |
+| `proxy_tls_gate.py` | TLS MITM gate: is this proxy intercepting TLS, or reaching the real certificate? |
+
+```bash
+cd /root/.hermes/skills/security/proxy-egress-pool-build/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

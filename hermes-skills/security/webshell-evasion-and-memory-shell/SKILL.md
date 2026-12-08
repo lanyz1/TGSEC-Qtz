@@ -60,3 +60,18 @@ python3 scripts/webshell_static_scan.py --path ./upload --json out.json --show
 
 - `references/webshell-evasion.md` · `references/memory-shell.md` · `references/detect-and-kill.md`
 - 探针：`scripts/webshell_static_scan.py`（已实测）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `webshell_static_scan.py` | Webshell / 内存马 静态线索扫描（只读）。 |
+
+```bash
+cd /root/.hermes/skills/security/webshell-evasion-and-memory-shell/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

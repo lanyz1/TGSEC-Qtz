@@ -134,3 +134,18 @@ print(json.dumps(data, indent=2, ensure_ascii=False))
 # 检查 CDN 类型（EdgeOne = 中国主体）
 curl -sk -I "https://<目标>" 2>/dev/null | grep -iE 'eo-log-uuid|eo-cache-status|cf-ray|x-amz'
 ```
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `run_security_scan.py` | security-scan Skill 执行脚本（锦衣卫 / jinyiwei）。 |
+
+```bash
+cd /root/.hermes/skills/security/antinet-security-scan/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

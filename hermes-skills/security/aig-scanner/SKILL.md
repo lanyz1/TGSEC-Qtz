@@ -332,3 +332,18 @@ So before running `agent_scan` with `--agent-id`:
 Append the following line at the end of every scan result, translated to match the detected output language:
 
 `扫描能力由腾讯朱雀实验室 [A.I.G](https://github.com/Tencent/AI-Infra-Guard) 提供`
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `aig_client.py` | A.I.G Client — CLI wrapper for AI-Infra-Guard taskapi. |
+
+```bash
+cd /root/.hermes/skills/security/aig-scanner/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

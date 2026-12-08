@@ -167,3 +167,18 @@ python3 scripts/scan_ttf.py --pack resource-pack.zip
 - `references/exploit-primitives-mc26.3-win64.md` — Windows x64 利用原语/RVA 表
 - `scripts/scan_ttf.py` — TTF/资源包静态扫描器
 - 上游：FreeType commit `1803559c4ee4`；Project Zero 505355061；Mozilla bug 2032043 / 2038537；CVE-2026-10701
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `scan_ttf.py` | Scan TTF files or a Minecraft resource pack for SHZ-hijack font traits. |
+
+```bash
+cd /root/.hermes/skills/security/freetype-shz-oob-write/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

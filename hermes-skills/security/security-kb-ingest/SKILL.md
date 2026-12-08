@@ -97,3 +97,21 @@ the router entry; 8 known cross-repo duplicate names exist among the absorbed re
 加载：`skill_view(name='security-kb-ingest', file_path='references/full.md')`
 
 > 全文较大（21823 字符），已分 2 片：`references/parts/index.md`（每片约 12KB）。整包仍可读 `references/full.md`。
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `audit-skill-conflicts.py` | Audit local security knowledge repos for cross-repo skill-name collisions. |
+| `fetch_tme_channel.py` | Fetch recent posts from a public Telegram channel preview (t.me/s/<ch>). |
+| `gh013_sanitize.py` | GH013 sanitizer: neutralize fake-credential fixtures so GitHub push |
+| `push_verify_live.sh` | TGSEC push 验收一键脚本 — 用法: bash push_verify_live.sh [repo_dir]（默认 /root/TGSEC-Qtzuu） |
+
+```bash
+cd /root/.hermes/skills/security/security-kb-ingest/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

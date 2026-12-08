@@ -181,3 +181,20 @@ WHOIS on `.cn` / `.中国` often returns the real registrant while `.com` / `.vi
 - `references/phalapi-probing.md` — service-resolution/error table, `getRules` contract dump, upload-gateway method matrix, bulk XSS seeding recipe, token-revocation warning.
 - `references/upload-idor-ocr-harvest.md` — cor_id 越权枚举、候选几何筛选、下载池/OCR 池线程模型、亮度误杀与二轮阈值、人员表合并与校验。
 - `references/michat-visitor-chat.md` — 在线客服（MICHAT/emdalk）游客协议：init/start/leavemessage 端点、会话 cookie、客服真名与留言表单、断点轮询脚本。
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `build_evidence_pack.py` | Build victims.csv + coverage summary from harvest JSONL and optional fund JSONL. |
+| `case_phone_pool.py` | Scan local case dirs for CN mobile numbers and phone->password pairs. |
+| `login_oracle.py` | Resume-safe login oracle / credential replay for CN member apps (?s=User.login). |
+
+```bash
+cd /root/.hermes/skills/security/cn-fund-scam-account-harvest/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

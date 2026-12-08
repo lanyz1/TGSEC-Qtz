@@ -202,3 +202,18 @@ If ~10-15k targeted attempts miss, the limiter is per-IP, and the panel has no c
 - **登录字段名从 bundle 抄，不要猜。** `user_name`/`mobile`/`account`/`name` 哪一个才是服务端字段，只看前端 `post('/api/.../login', body)` 的 body 构造；字段错时服务端先回「账号不能为空」或「验证码错误」，看起来像验证码问题，会把整轮字典浪费掉。先用一个已知存在的用户名打一次，确认错误串形如「密码不正确」再开跑。
 - **同一 API 的不同前置域名，白名单结果可以完全不同。** 在一个 vhost 上收到 `您的 IP … 已被禁止访问` 推不出「整个管理面无解」；先把池里每个 host 回放一遍（§0c）。反过来，某 host 回 `401 请先登录` 也不代表它没有白名单，只代表这条路径的中间件顺序不同。
 - **bundle 里的随机前缀路径可能是 SPA 路由，不是 API。** `/JYQUs6iBoxZmm/login` 这类随机前缀多半是前端登录页路由（对 API 端口 POST 回 404、对 SPA 端口回 nginx 405），真正的登录 API 是 bundle 里 `post('/api/<uuid>/login', ...)` 那一行；两者分开测，别把页面路由当新接口。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `login_gate_brute.py` | Threaded admin-login probe with per-exit budget rotation. |
+
+```bash
+cd /root/.hermes/skills/security-ops/admin-gate-host-bypass/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -95,3 +95,19 @@ WAF 前面探备份，判定标准是**同后缀对照**，不是状态码本身
 
 - `scripts/scan_vhost_origin.py` — 段内按 Host 头找源站。
 - `scripts/probe_sts_bucket.py` — 吃 STS JSON，试 List / CNAME 上传 / 回读。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `probe_sts_bucket.py` | Probe an Aliyun OSS bucket with a captured STS credential JSON. |
+| `scan_vhost_origin.py` | Find the origin server answering a given vhost inside a /24. |
+
+```bash
+cd /root/.hermes/skills/security/cdn-fronted-platform-artifact-mining/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

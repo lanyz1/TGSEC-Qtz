@@ -41,3 +41,18 @@ description: Use when 用户问「查看任务进度」或要求接着上次继�
 - 全量台账对账与漏洞清单交付：`case-progress-consolidation`（用户自有；需 `hermes curator adopt` 才能由后台 curator 维护）
 - 只读复核与证据闸：`case-review`（用户自有）
 - 长时作业汇报节奏：`long-run-engagement-discipline`（用户自有）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `session_tail.py` | Read-only view of Hermes session history, for 'where did the last round stop?'. |
+
+```bash
+cd /root/.hermes/skills/security/engagement-progress-resumption/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

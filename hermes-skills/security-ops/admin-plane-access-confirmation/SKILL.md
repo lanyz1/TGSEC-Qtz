@@ -341,3 +341,18 @@ APK | 空 | 解包仅 SDK 字符串（setAccessKeySecret/resetSecurityToken）�
 最后另起一行写**外部条件依赖项**（不是技术面，但会把路打开）：坐班时间后的社工窗口、`admin.js` hash 变更监控、版本更新。这三条要写清「需要什么条件」，不要写成建议清单让人选。
 
 **全端口扫描是这一步的必答题**：没做 `nmap -p-` 就不能写「只有 80/443」；高端口 SSH/面板是该类目标最常见的真实入口，`--top-ports 1000` 永远看不见。一次扫出成百上千个开放端口（实测 1,591 个）= 端口转发/动态端口节点，不是上千个服务：只挑 22/443/管理端口深挖，其余统一记「转发面」，别逐个当服务探。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `captcha_vote.py` | 多阈值投票 OCR 一张图形验证码。 |
+
+```bash
+cd /root/.hermes/skills/security-ops/admin-plane-access-confirmation/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

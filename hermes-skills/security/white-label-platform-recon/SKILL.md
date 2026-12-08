@@ -663,3 +663,19 @@ lo, hi = START_TS-3600*3, END_TS+3600*6
 加载：`skill_view(name='white-label-platform-recon', file_path='references/full.md')`
 
 > 全文较大（30767 字符），已分 3 片：`references/parts/index.md`（每片约 12KB）。整包仍可读 `references/full.md`。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `bucket_fleet_probe.py` | Classify a subdomain fleet as: public-list bucket / NoSuchKey static bucket / |
+| `cdp_driver.py` | Minimal CDP driver: drive a system Chromium over websocket when the built-in |
+
+```bash
+cd /root/.hermes/skills/security/white-label-platform-recon/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -448,3 +448,23 @@ The `examples/` directory holds real, attributed rules worth reading before writ
 **Guides:** [YARA Style Guide](https://github.com/Neo23x0/YARA-Style-Guide) and [YARA Performance Guidelines](https://github.com/Neo23x0/YARA-Performance-Guidelines) (Neo23x0), [YARA-X documentation](https://virustotal.github.io/yara-x/).
 
 **macOS specifics:** Apple's own production rules ship at `/System/Library/CoreServices/XProtect.bundle/`; [objective-see](https://objective-see.org/) publishes macOS malware research and samples.
+
+---
+
+## 脚本清单
+
+本卡自带 6 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `atom_analyzer.py` | YARA-X string atom quality analyzer. |
+| `pyproject.toml` |  |
+| `test_yara_rules.py` | Tests for the shared YARA rule parsing and analysis helpers. |
+| `uv.lock` |  |
+| `yara_lint.py` | YARA-X rule linter for style, metadata, compatibility, and common anti-patterns. |
+| `yara_rules.py` | Dependency-free parsing and analysis of YARA-X rule sources. |
+
+```bash
+cd /root/.hermes/skills/security/yara-rule-authoring/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

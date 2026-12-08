@@ -264,3 +264,18 @@ hermes config set auxiliary.vision.api_key sk-***   # 从 DB 提取，勿硬编�
 ## 支持文件
 
 - `references/lingboli-0.2-portable-build.md` — 绫波丽0.2 便携版（NERV-BREAK-5.6 NSIS 打包）拆解：安装位置、panel 菜单、101 vs 28 技能核对方法、故障排查（"Proxy starting..." 启动流程、破甲失败=换中转或清环境）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `vision-api.py` | 看图工具 - 统一走 API 调用(会话内约定,用户 2026-08-04 定) |
+
+```bash
+cd /root/.hermes/skills/security/ai-api-relay-configuration/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

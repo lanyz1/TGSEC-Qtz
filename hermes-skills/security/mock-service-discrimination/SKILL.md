@@ -95,3 +95,19 @@ curl -sk --max-time 40 --socks5-hostname 127.0.0.1:9050 https://TARGET:8888/api/
 - `references/2026-11-20-fingerprints.md` — 本轮实测的农场指纹、原始响应、数量口径
 - `scripts/jupyter_real_check.py` — Jupyter create→persist→WS 执行 三段式验真（支持 socks 代理）
 - `scripts/ollama_fleet_check.py` — Ollama tags→ps(size_vram)→generate 体检，自动排除测试网格
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `jupyter_real_check.py` | Jupyter 端点真伪三段式判定：create -> persist -> WS 执行。 |
+| `ollama_fleet_check.py` | Ollama 端点体检：tags -> ps(size_vram) -> generate。 |
+
+```bash
+cd /root/.hermes/skills/security/mock-service-discrimination/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

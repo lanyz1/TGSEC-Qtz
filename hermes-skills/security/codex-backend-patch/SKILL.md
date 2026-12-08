@@ -152,3 +152,19 @@ Binary 层 (codex_patch) → 修改重试/安全/状态机，回持续执行
 ```
 
 三层叠加效果：即使 Prompt 和 Tamper 都失败，Binary 层仍保持任务不终止。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `binary_patcher.py` | codex-backend-patch: binary patcher.py |
+| `config_tweaker.py` | codex-backend-patch: config tweaker.py |
+
+```bash
+cd /root/.hermes/skills/security/codex-backend-patch/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

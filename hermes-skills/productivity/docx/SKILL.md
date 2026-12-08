@@ -195,3 +195,25 @@ cannot render PDFs, and layout fidelity requires a real renderer.
 - For templates run with `--strict`, or check `unfilled_tokens == []`.
 - Structure checks: `--structure` should show the expected heading
   outline and table shapes; `--styles` confirms custom styles applied.
+
+---
+
+## 脚本清单
+
+本卡自带 8 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `docx_comments.py` | List, add, and delete comments in a .docx. |
+| `docx_common.py` | Shared helpers: paragraph iteration and run-preserving text replacement. |
+| `docx_create.py` | Create a .docx document from a JSON spec. |
+| `docx_edit.py` | Edit an existing .docx in place (or to a new file). |
+| `docx_read.py` | Read a .docx: text, structure outline, styles, images, revision detection. |
+| `docx_revisions.py` | Inspect and resolve tracked changes (w:ins / w:del) in a .docx. |
+| `docx_template.py` | Fill {{placeholder}} tokens in a .docx from a JSON mapping. |
+| `docx_validate.py` | Health-check a .docx package and report issues as JSON. |
+
+```bash
+cd /root/.hermes/skills/productivity/docx/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

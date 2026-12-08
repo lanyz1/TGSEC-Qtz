@@ -262,3 +262,19 @@ opinion and measurement apart: a Reddit thread is evidence that users *report*
 something, not that it is true; pair it with a primary source or label it as
 sentiment. Report per-platform coverage gaps ("Reddit search returned nothing
 newer than March") rather than silently narrowing to what worked.
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `_hermes_home.py` | Resolve HERMES_HOME for standalone skill scripts. |
+| `sources.py` | Citation ledger for grounded answers and documents. |
+
+```bash
+cd /root/.hermes/skills/security/grounded-citations/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

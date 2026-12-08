@@ -718,3 +718,19 @@ Consequences that generalise:
 - `references/masked-phone-geo-segment-convergence-2026-11.md` — ID-card → city → segment convergence for masked
   phone recovery: the 1.6% → 19% → 67% yield ladder, the 48% stale area-code cause and 6→4→2 fallback, the tiered
   ordering, the Session-vs-per-request 9.5× measurement, and the index-slicing bug that orphaned 631 targets.
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `paced_dual_channel_sweeper.py` | Paced dual-channel sweeper template. |
+| `tor_multi_exit_pool.sh` | tor_multi_exit_pool.sh — N independent Tor SOCKS listeners, one circuit set each. |
+
+```bash
+cd /root/.hermes/skills/security/rate-limit-throughput-engineering/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

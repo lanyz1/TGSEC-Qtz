@@ -161,3 +161,37 @@ so rather than approximating. For other sheets use
   `xlsx_recalc.py` when cached values matter.
 - The bundled tests are the full contract:
   `"$PY" -m pytest tests/ -q` (needs pytest in that interpreter).
+
+---
+
+## 脚本清单
+
+本卡自带 20 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `csv_to_xlsx.py` | Convert a CSV file to a styled .xlsx workbook with type inference. |
+| `docx_comments.py` | List, add, and delete comments in a .docx. |
+| `docx_common.py` | Shared helpers: paragraph iteration and run-preserving text replacement. |
+| `docx_create.py` | Create a .docx document from a JSON spec. |
+| `docx_edit.py` | Edit an existing .docx in place (or to a new file). |
+| `docx_read.py` | Read a .docx: text, structure outline, styles, images, revision detection. |
+| `docx_revisions.py` | Inspect and resolve tracked changes (w:ins / w:del) in a .docx. |
+| `docx_template.py` | Fill {{placeholder}} tokens in a .docx from a JSON mapping. |
+| `docx_validate.py` | Health-check a .docx package and report issues as JSON. |
+| `pptx_create.py` | Create a .pptx presentation from a JSON deck spec. |
+| `pptx_edit.py` | Edit a .pptx in place (or save to --output). |
+| `pptx_from_template.py` | Build a deck from a .pptx template (brand deck) and fill placeholders. |
+| `pptx_read.py` | Read a .pptx file: JSON outline, notes, or export embedded images. |
+| `pptx_render.py` | Render every slide of a .pptx to per-slide PNG images. |
+| `xlsx_create.py` | Create an .xlsx workbook from a JSON spec. |
+| `xlsx_edit.py` | Edit an existing .xlsx workbook in place (or to --out). |
+| `xlsx_read.py` | Read an .xlsx workbook: inventory, JSON/CSV dumps, formula listing. |
+| `xlsx_recalc.py` | Recalculate a workbook's formulas headlessly with LibreOffice. |
+| `xlsx_restructure.py` | Reference-aware row/column insert and delete for .xlsx workbooks. |
+| `xlsx_to_csv.py` | Export one sheet of an .xlsx workbook to CSV. |
+
+```bash
+cd /root/.hermes/skills/productivity/microsoft-office/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

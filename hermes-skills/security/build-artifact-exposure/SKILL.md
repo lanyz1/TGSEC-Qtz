@@ -142,3 +142,18 @@ grep -rl 'chatUserId\|alipays://\|memo' "$OUTDIR/src"     # 生成后的支付�
 
 - `references/rmzc-deployment-zip-walkthrough.md` — 实测：双包在根与 `/admin/` 下、解包产出的字段形态与踩坑
 - `scripts/artifact_fuzz.py` — 24 线程并发扫部署包/备份（50 名 × 10 后缀 × 4 目录 ≈ 2280 条，按魔数判真伪）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `artifact_fuzz.py` | 并发扫描部署产物/备份包暴露（build artifact fuzz）。 |
+
+```bash
+cd /root/.hermes/skills/security/build-artifact-exposure/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

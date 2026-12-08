@@ -43,9 +43,9 @@ tar czf /root/skillbak/security_skills_$(date +%Y%m%d_%H%M).tar.gz -C /root/.her
 ## 4. 技能灌进本地（overlay）
 ```bash
 cd /root/security-suite
-grep -n 'SRC=' scripts/sync-hermes-skills.sh scripts/sync-agent-skills.sh
-sed -i 's#\$ROOT/hermes-skills#$ROOT/.claude/skills#; s#\$SUITE_DIR/hermes-skills#$SUITE_DIR/.claude/skills#' scripts/sync-hermes-skills.sh
-bash scripts/sync-hermes-skills.sh          # overlay：覆盖同名，保留私有
+grep -n 'SRC=' repo/scripts/sync-hermes-skills.sh repo/scripts/sync-agent-skills.sh
+sed -i 's#\$ROOT/hermes-skills#$ROOT/.claude/skills#; s#\$SUITE_DIR/hermes-skills#$SUITE_DIR/.claude/skills#' repo/scripts/sync-hermes-skills.sh
+bash repo/scripts/sync-hermes-skills.sh          # overlay：覆盖同名，保留私有
 ```
 - **脚本会静默失效**：`SRC` 指向已不存在的目录时它打印 `[!] missing … repo incomplete` 然后 `exit 1`，**一张技能都不装**却像跑完了。改完 SRC 必须重跑并核对（§5）。
 - 默认 overlay = 不删本地私有技能（要的就是这个）；`--prune` 会删，一般别用。
@@ -97,3 +97,18 @@ git grep -i -F "关键词" origin/master | head -12 | cut -c1-165
 ## 支持文件
 - `references/repo-history-purge-verification.md` — 托管侧旧对象探测（三条口 + API 假 404）、第三方副本检查、泄漏量化扫描器的写法与误报清单、干净镜像验收与删仓重建流程
 - `scripts/verify-skill-sync.sh` — 逐张对比仓库 `.claude/skills/` 与 `~/.hermes/skills/security/`，打印**仓库独有/本地独有**方向；仓库独有非 0 即失败。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `verify-skill-sync.sh` | 校验本地技能与仓库技能的一致性 —— 关键是方向: |
+
+```bash
+cd /root/.hermes/skills/security/tgsec-kb-sync/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

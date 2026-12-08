@@ -109,3 +109,18 @@ GET /api/invite/my-team        # member token
 - **先把「自己的密码」从命中里排掉**：clone 上几个 staff 号同时命中同一个口令时，第一嫌疑是自己过去改密脚本里设过的值。`grep -rn '<候选口令>' /root/cases/<案卷>/*.py` 一秒证伪；命中自己的 `new_password` 说明拿到的是回音，不是情报。
 - **不要把根路径的 WAF 当成整站被封**：源站 `IP:port` 上 `/`、`/.env`、`/.git` 回 461，而真实业务路径（`/api/admin/auth/login`）直接回业务 JSON。判定「源站被 WAF 挡死」之前先用目标真实路径打一发。
 - **只扫前几十个账号就外推整体**：小样本里缺口占比可能过半，大样本会掉到 5~15%；先扫够 200 个再给外推区间。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `rate_limit_probe.py` | Measure a login/API rate limit before committing to any enumeration. |
+
+```bash
+cd /root/.hermes/skills/security-ops/snapshot-delta-harvest/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

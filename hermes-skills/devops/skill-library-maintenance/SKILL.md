@@ -275,11 +275,11 @@ def splice(text, block):
     return text[:m.start()] + block + '\n' + text[m.start():]
 ```
 
-`.sh` 换成 `bash scripts/x.sh`；`--write` 之前先 dry-run 打前 3 张样例核对，并备份到
+`.sh` 换成 `bash <脚本名>.sh`；`--write` 之前先 dry-run 打前 3 张样例核对，并备份到
 `/root/card_backup_<kind>_<ts>/<卡名>/SKILL.md`。
 
 - **描述**：优先 docstring 里含「用法 / Usage / Examples / `python3 xxx.py`」的那一行，否则 docstring 首句，否则首行注释。
-- **参数形态按序判**：`add_argument('--x')` → 列参数名；`sys.argv[1]` → 「位置参数」；`os.environ.get('X')` → 列环境变量名；有 argparse 无参 → 「-h 看全参」；`.sh` → `bash scripts/x.sh`。
+- **参数形态按序判**：`add_argument('--x')` → 列参数名；`sys.argv[1]` → 「位置参数」；`os.environ.get('X')` → 列环境变量名；有 argparse 无参 → 「-h 看全参」；`.sh` → `bash <脚本名>.sh`。
 
 **坑一（真踩过）：docstring 正则窗口太窄。** `(.{0,200}?)` 对 61 个脚本里大半返回空 —— 长 docstring 直接不匹配，
 清单全变成「（无 docstring，读源码顶部）」。放宽到 `.{0,900}?` 后 **61/61 全抓到**。

@@ -174,3 +174,19 @@ When real-time recognition returns empty despite healthy mic volume, do NOT keep
 - **[xiyue-jarvis-build.md](references/xiyue-jarvis-build.md)** — concrete build state of the user's D:\xibei project: locked decisions, layout, exact download URLs, resume checklist
 - **[sherpa-onnx-official-pattern.md](references/sherpa-onnx-official-pattern.md)** — verified 48kHz + is_ready-loop microphone skeleton (stops GetFrames assertions)
 - **[voice-cloning.md](references/voice-cloning.md)** — clone a persona voice from a user-supplied video (Douyin acquisition, ffmpeg extraction, CosyVoice2 zero-shot, fully local). **Resume state 2026-08 (pipeline RUNS end-to-end on CPU; quality gate remains):** the box's OS-level PYTHONPATH redirects imports to Hermes's venv (must `set PYTHONPATH=` / `env -u PYTHONPATH -u PYTHONHOME` first); "torch import hangs" was MISSING NUMPY — CPU torch 2.11.0 imports fine (<60s) once numpy is installed; CosyVoice deps are scattered and surface at BOTH import and model-load time (openai-whisper, inflect, omegaconf, scipy, conformer, diffusers, wget) — use the two-stage auto-dependency loop `scripts/fix_cosy_deps.py`; torchaudio 2.11 forces torchcodec — patch `cosyvoice/utils/file_utils.py load_wav` to stdlib wave+numpy and your save calls to a stdlib wav writer; **CPU clone now works after patching `cosyvoice/cli/model.py` to `.float()` the three sub-models on CPU (bf16-checkpoint vs fp32-input crash) — output WAVs generated (clone_test_1/2.wav), BUT user judged CPU synthesis quality 杂音/破音/语调怪, so a GPU (cu128) torch install via Aliyun pytorch-wheels mirror is the pending quality step**; model already at `D:\xibei\data\clone\CosyVoice2-0.5B`, clean reference at `D:\xibei\data\clone\vocals_mono_denoised.wav`.
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `find_mic.py` | find_mic.py — scan all audio input devices and rank by captured peak volume. |
+| `fix_cosy_deps.py` | CosyVoice dependency auto-loop: import AutoModel AND load the model, catching |
+
+```bash
+cd /root/.hermes/skills/security/local-voice-assistant/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

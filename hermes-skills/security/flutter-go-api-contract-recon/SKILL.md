@@ -85,3 +85,18 @@ for pre in range(4):
 ## 支持文件
 - `scripts/decode_offset_b64.py` — 直接跑：offset-base64 → JSON。
 - `references/go-proto-error-ladder.md` — 实测错误码阶梯与下一步动作。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `decode_offset_b64.py` | Decode offset-base64 JSON from Chinese Go/proto APIs. |
+
+```bash
+cd /root/.hermes/skills/security/flutter-go-api-contract-recon/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

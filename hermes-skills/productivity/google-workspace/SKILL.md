@@ -336,3 +336,21 @@ All commands return JSON. Parse with `jq` or read directly. Key fields:
 ```bash
 $GSETUP --revoke
 ```
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `_hermes_home.py` | Resolve HERMES_HOME for standalone skill scripts. |
+| `google_api.py` | Google Workspace API CLI for Hermes Agent. |
+| `gws_bridge.py` | Bridge between Hermes OAuth token and gws CLI. |
+| `setup.py` | Google Workspace OAuth2 setup for Hermes Agent. |
+
+```bash
+cd /root/.hermes/skills/productivity/google-workspace/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

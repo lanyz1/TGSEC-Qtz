@@ -370,3 +370,18 @@ If not using the wrapper script, invoke directly:
 "$BURP_JAVA" -jar -Djava.awt.headless=true "$BURP_JAR" \
  --project-file=/path/to/project.burp [FLAGS]
 ```
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `burp-search.sh` | burp-search.sh - Search Burp Suite project files using burpsuite-project-file-parser |
+
+```bash
+cd /root/.hermes/skills/security/burpsuite-project-parser/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

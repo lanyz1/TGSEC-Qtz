@@ -204,3 +204,19 @@ curl -s "https://pool.kryptex.com/prl/api/v1/pool/hashrate"     # 池子总算�
 - **一台机两个矿工进程是正常的**（`/tmp/.xm` + `/usr/local/lib/.xm`）：watchdog 与 @reboot 各拉一份，池上会显示更大 hashrate，不是重复计费
 
 _（`v100.70` = bzminer 版本号，不是算力节点个数）_
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `deploy_prl.sh` | deploy_prl.sh <user@host> [ssh_key] |
+| `stratum_auth_test.py` | 挖矿池 + 收款地址连通验证（不需要显卡）。 |
+
+```bash
+cd /root/.hermes/skills/security/miner-deployment-ops/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -123,3 +123,20 @@ python3 fcgi_client.py status  --target ... --script ...
 - 落盘后门（框架核心注入 / 触发设计 / 隐蔽性）: `admin-backdoor-persistence`
 - 协议与恶意扩展细节: `references/fcgi-protocol.md`、`references/fuckfastcgi-extension.md`
 
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `fcgi_client.py` | FastCGI(FPM) 客户端 —— open_basedir 绕过 / disable_functions 下的 PHP 代码执行 / 恶意扩展加载 |
+| `mock_fpm.py` | Mock PHP-FPM：按 FastCGI 协议解析请求，验证 fcgi_client.py 发出的包是否合法。 |
+| `test_fcgi.py` | 端到端自测：fcgi_client.py  <->  mock_fpm.py（含 7 字节 BEGIN body 反例） |
+
+```bash
+cd /root/.hermes/skills/security/php-fpm-fastcgi-rce/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

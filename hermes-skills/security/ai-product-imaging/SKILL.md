@@ -63,3 +63,18 @@ pack: survey-skill
 - `references/catalog-detail.md` — SKU 明细解析/防溢出参数、采集原链接提取(商品信息.txt)、单商品重生成
 - `scripts/batch_gen_images.py` — 批量生图脚本模板(并发/压缩/断点/日志,改 SRC/OUT_DIR/prompt 即用)
 - `templates/catalog.html` — A4 产品图册模板(封面+一页一品+价目总表+SKU 明细区,改 BRAND/PRODUCTS 即用)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `batch_gen_images.py` | 批量 AI 产品场景图生成 (gpt-image-2 via apimart 异步任务) — 3 并发/断点续跑/大图压缩 |
+
+```bash
+cd /root/.hermes/skills/security/ai-product-imaging/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

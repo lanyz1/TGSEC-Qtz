@@ -80,3 +80,19 @@ grep -rhoE 'is[A-Z][A-Za-z]+Required|loginType|accessToken|captcha|googleCode' c
 - 大量脚本输出被折叠/截断时别重复猜：结果一律落盘 JSON/日志，再单独读文件统计。
 - 用户说「继续」= 加深不是收尾；挂着长跑时不回来问「要不要继续」。阶段性结论落 `REPORT_R<n>_<date>.md` 并以 `MEDIA:` 发文件。
 - 别把「失败」当结论：两条 500 基线、三次 401 不是穷尽，先跑完矩阵再写「无」。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `lock_safe_slow_brute.py` | 锁安全低速口令长跑器（可续跑）。 |
+| `lock_threshold_probe.py` | 实测登录锁阈值：顺序发错口令，找「第几次转锁 / 锁多久 / 换IP是否有效」。 |
+
+```bash
+cd /root/.hermes/skills/security/auth-surface-exhaustion/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

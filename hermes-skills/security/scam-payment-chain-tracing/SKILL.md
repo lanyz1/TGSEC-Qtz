@@ -77,3 +77,18 @@ function r(e){return t("/app/recharge",e,{needAuth:!0})}
 
 - 链上热钱包侧验证见 `wallet-exchange-fund-verification`(user-owned,未改)
 - 前端协议/接口抽取见 `spa-js-api-mapping`、`frontend-js-api-recon`
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `emvco_qr_decode.py` | Decode an EMVCo / UnionPay merchant-presented QR string (TLV) and report |
+
+```bash
+cd /root/.hermes/skills/security/scam-payment-chain-tracing/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

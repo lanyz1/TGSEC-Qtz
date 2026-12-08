@@ -145,3 +145,18 @@ EOF
 - `references/sundapp-no2fa-agent-spray.md` — 从 SA.proxies 抽无2FA目录；单密 `123456` 宽度喷 ≥51 HIT；员工改密可登录不升权；HIT≠enc/私钥。
 - `references/sundapp-settings-collection-gates.md` — umi settings 门闸（dataPerm≠路由权）；`/api/auth/refresh`；归集报错吐手续费地址；改密范围。
 - `references/sundapp-collection-wallet-and-release.md` — 平台归集地址写死；configuration 改址 200 假阳性；用户指定归集地址纪律；ETH/BSC 双授权密文；activity/complete/release 库内改址≠链上打款；features 软链字段。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `gcm_envelope.py` | AES-256-GCM 信封 dec/enc —— base64( 12B IV \|\| ciphertext \|\| 16B tag ) |
+
+```bash
+cd /root/.hermes/skills/security/spa-admin-crypto-recon/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

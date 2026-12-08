@@ -279,3 +279,18 @@ grep -c ":" ai_review_findings.txt     # candidate findings
 ```
 
 Key insight: autonomous agents told "find bugs" in a whole codebase burn budget and miss things. A guaranteed per-file pass with fixed output structure produces repeatable hits. Each finding still needs manual PoC verification.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `scan_js.py` | JavaScript bundle secret scanner — 11 regex patterns. |
+
+```bash
+cd /root/.hermes/skills/security/js-secrets-extraction/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

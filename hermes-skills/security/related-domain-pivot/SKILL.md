@@ -138,3 +138,18 @@ done
 
 ## 支持文件
 - `scripts/fleet_topology_probe.py` — 一枚 token 跑完整入口矩阵，输出是否共享后端
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `fleet_topology_probe.py` | Fleet topology probe - determine whether sibling hosts share one backend. |
+
+```bash
+cd /root/.hermes/skills/security/related-domain-pivot/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

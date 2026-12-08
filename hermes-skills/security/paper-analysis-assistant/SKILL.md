@@ -105,3 +105,25 @@ pack: survey-skill
  python scripts/analyze_word_frequency.py --txt ./user-data/paper.txt --output ./user-data/word_freq.csv
  python scripts/extract_references.py --txt ./user-data/paper.txt --output ./user-data/references.csv
  ```
+
+---
+
+## 脚本清单
+
+本卡自带 8 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `analyze_word_frequency.py` | 词频分析，过滤停用词 |
+| `dialogue_to_podcast.py` | 对话脚本转语音（使用 pyttsx3） |
+| `download_pdf.py` | 下载 arXiv 论文 PDF |
+| `extract_references.py` | 提取论文中的引用链接 |
+| `extract_text.py` | 从 PDF 文件中提取纯文本 |
+| `generate_html.py` | 生成交互式网页 |
+| `generate_ppt.py` | 生成 PPT 演示文稿 |
+| `text_to_speech.py` | 文本转语音（使用 pyttsx3） |
+
+```bash
+cd /root/.hermes/skills/security/paper-analysis-assistant/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

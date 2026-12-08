@@ -30,3 +30,18 @@ pack: survey-skill
 - [触发条件](references/split-02-section.md)
 - [核心流程](references/split-03-section.md)
 - [生产部署速查（详见 references/production-deploy.md）](references/split-04-references-production-deploy-md.md)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `verify-i18n-langs.mts` |  |
+
+```bash
+cd /root/.hermes/skills/security/qavlixor-marketplace/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

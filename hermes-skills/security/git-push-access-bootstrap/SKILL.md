@@ -82,3 +82,18 @@ Expected: `Hi <user>! You've successfully authenticated` plus `ls-remote` return
 ## Files
 
 - `scripts/git_push_access_check.sh` — one-shot verification of SSH auth + remote write.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `git_push_access_check.sh` | Verify git remote WRITE access over SSH. |
+
+```bash
+cd /root/.hermes/skills/security/git-push-access-bootstrap/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

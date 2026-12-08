@@ -151,3 +151,18 @@ imToken 案例实证: 爆料称其用 java.util.Random 生成助记词,实际官
 - `references/prng-claim-verification.md` — PRNG/助记词漏洞爆料验证工作流(imToken 案例):五步法、源码取证链、BIP39 规范核对、LCG 反推技术要点
 - `references/browser-session-takeover.md` — 已登录浏览器窗口接管:无 CDP 时用 UI Automation + 截图 OCR + SendKeys 翻页驱动用户已登录的 Chrome,并提取 localStorage token(Shodan 批量抓取/分享页 token 提取)
 - `scripts/java_random_break.py` — java.util.Random 48 位 LCG 可预测性 POC(种子反推 O(2^16),可复现)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `java_random_break.py` | java.util.Random 可预测性验证 POC |
+
+```bash
+cd /root/.hermes/skills/security/security-case-research/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

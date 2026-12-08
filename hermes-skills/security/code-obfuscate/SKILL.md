@@ -35,3 +35,19 @@ When triggered:
 
 - 混淆/去混淆脚本：`scripts/obfuscator.py`（本卡目录下）
 - 完整逆向打法：`code-obfuscation-deobfuscation`（14KB playbook，含花指令/平坦化/VM 保护/字符串加密）
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `obfuscator.py` | code-obfuscate: obfuscator.py |
+| `string_encrypt.py` | code-obfuscate: string encrypt.py |
+
+```bash
+cd /root/.hermes/skills/security/code-obfuscate/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

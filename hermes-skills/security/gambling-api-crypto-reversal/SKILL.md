@@ -102,3 +102,18 @@ Enumerate real accounts; gate brute force on whether GeeTest is required.
 - 协商 SECP256R1 + HKDF-SHA256（固定产品串 salt/info）+ AES-256-GCM 载荷 + HMAC-SHA256(base64) 签名
 - 信封字段 `v/sid/iv/data/ts/nonce/sign`；ts+nonce 防重放；风控头 `X-Fingerprint/X-Node/X-Trace`（visitorId 可随机化）
 - 同族对照：82vip（AES adj 类）/ xingyun（ECDH-ES+JWE 类）均为不同实现 → **先定协商算法再套信封**
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `signed_api_client.py` | [已合并] scripts/signed_api_client.py —— 2026-10-21 合并中未落盘，别当成可用工具。 |
+
+```bash
+cd /root/.hermes/skills/security/gambling-api-crypto-reversal/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -76,3 +76,18 @@ wc -c < ~/.bash_history                                         # 0
 留:   后门四件套(已回验 enabled+active) · /root/.ssh 跳板 key
 没复核: 桶上 6 个对象（WAF 挡出口），上轮已覆盖为空
 ```
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `verify_host_clean.sh` | 目标侧痕迹自证。改下面三个变量后 scp 上去跑： |
+
+```bash
+cd /root/.hermes/skills/security/pwned-host-trace-removal/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

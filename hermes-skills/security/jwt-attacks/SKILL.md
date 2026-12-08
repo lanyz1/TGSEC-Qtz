@@ -127,3 +127,18 @@ curl -s -X POST https://kc/realms/<realm>/protocol/openid-connect/token \
 
 同批还有 5 条 keycloak-services（UMA 权限范围越权、URI 路径授权绕过、禁用客户端重新启用接管、大小写不敏感 XSS、任意信息泄露），
 详见 `infra-daemon-vuln-matrix/references/java-ruby-2026-11-osv-critical.md`。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `jwt_toolkit.py` | jwt-attacks: jwt toolkit.py |
+
+```bash
+cd /root/.hermes/skills/security/jwt-attacks/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

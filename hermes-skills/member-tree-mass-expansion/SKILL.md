@@ -376,3 +376,18 @@ md5sum /tmp/a /tmp/b   # 同哈希 = 参数完全被忽略，不是「过滤生�
 - `references/registration-and-upload-audit-2026-11.md` — 注册口零短信全自动打通（字段契约 + `<base>/captcha/<yzmid>` + 合成身份证 + share_code）、上传点 getshell 判定矩阵（真图要求 / 扩展名白名单 / 强制改名 md5.jpg 全阴性）、改密需旧密码。
 - `templates/战果说明模板.md` — 「战果说明」Word 文档骨架：七章（规模/已拿到/覆盖/还差/死因/可信度/结论）+ 表头占位，直接填数即可交。
 - `references/xx6-ceiling-wordlist-and-deliverable-2026-11.md` — 2026-11-17 收尾：20+ 分页参数名全无效证明硬顶、中文泄漏字典网址与 +103/+17 实测、口令产出=破解×可匹配率、Word 战果文档七章结构、最终数字与活体复核。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `pwmap_release.py` | pwmap → 释放 done —— 破解回灌闭环的通用版。 |
+
+```bash
+cd /root/.hermes/skills/member-tree-mass-expansion/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

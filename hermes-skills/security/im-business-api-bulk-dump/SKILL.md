@@ -95,3 +95,18 @@ POST /chat/user/account/log
 ## 脚本
 
 `scripts/dump_chat_business.py`：按 `--base/--token` 拉用户表或流水，自动分页、去重、断点续跑、输出 gzip JSONL 与计数。先 `--mode users` 验证 token，再 `--mode ledger`。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `dump_chat_business.py` | Generic openim-chat business API bulk dumper. |
+
+```bash
+cd /root/.hermes/skills/security/im-business-api-bulk-dump/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

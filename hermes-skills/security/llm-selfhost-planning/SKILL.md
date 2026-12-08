@@ -92,3 +92,18 @@ When the user says "我有机柜 XXU / XXA 供电,能装吗" — power, cooling,
 - `references/deepseek-v4-flash-0731.md` — full worked assessment of DeepSeek-V4-Flash-0731 (arch, weights, official launch commands, live rental findings)
 - `references/b300-gb300-specs.md` — verified B300/GB300 Blackwell Ultra spec bank (SXM AC/DC SKUs, DGX B300 8-card module, NVL4 tray, NVL72 rack, DGX Spark cluster, power/cooling/weight, rack power-ceiling math, RunPod + Spheron prices)
 - `scripts/hf_model_sizing.sh` — one-shot HF model footprint probe (meta + config + total weight size)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `hf_model_sizing.sh` | hf_model_sizing.sh — one-shot footprint probe for any HuggingFace model. |
+
+```bash
+cd /root/.hermes/skills/security/llm-selfhost-planning/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

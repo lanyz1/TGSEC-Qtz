@@ -21,3 +21,19 @@ description: Use when 打 JS 挑战型 WAF(ACW/CF 质询)挡住时. 通道矩阵
 - [7. 侦察纪律](references/split-09-7.md)
 - [8. 批量扫路径：逐路径 doc 导航，别用页内 fetch 扫](references/split-10-8-doc-fetch.md)
 - [9. 拦截分层 = 免鉴权面的判决依据](references/split-11-9.md)
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `acw_ticket_http.py` | acw_ticket_http.py —— 挑战型 WAF（ACW 回跳票）的纯 HTTP 回放器 |
+| `cdp_fetch.py` | 浏览器上下文 fetch 客户端（CDP）— 过 JS 质询 WAF 后打受保护端点的主工具。 |
+
+```bash
+cd /root/.hermes/skills/security/challenge-waf-channel-ops/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

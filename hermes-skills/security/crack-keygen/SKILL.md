@@ -184,3 +184,20 @@ def reset_sqlite_trial(db_path: str):
 | ASProtect | Find stolen bytes, rebuild OEP | Stripper tools |
 | Safengine | Unpack via hardware BP on VirtualAlloc | x64dbg |
 | Obsidium | API redirection bypass, dump after decrypt | x64dbg |
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `keygen.py` | Universal key generator — RSA/XOR/timed/hwid-bound license fabrication. |
+| `license_bypass.py` | License bypass utilities -- Android/iOS/SQLite DB patcher, trial reset. |
+| `patch_binary.py` | Binary patching toolkit -- JE->JMP, NOP sled, conditional bypass. |
+
+```bash
+cd /root/.hermes/skills/security/crack-keygen/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

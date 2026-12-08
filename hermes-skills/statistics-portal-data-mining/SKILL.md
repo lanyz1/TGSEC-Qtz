@@ -113,3 +113,18 @@ pdftotext -layout report.pdf report.txt
 - 大数据交付：`dataset-completeness-delivery`、`deliverable-packaging`
 - 分国别站点布局：`references/vietnam-gso-nso.md`
 - 抽表脚本：`scripts/parse_stat_table.py`
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `parse_stat_table.py` | 从 pdftotext -layout 输出里抽「名称 + N 个数字」的统计表。 |
+
+```bash
+cd /root/.hermes/skills/statistics-portal-data-mining/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

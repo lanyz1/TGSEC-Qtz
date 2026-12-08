@@ -162,3 +162,18 @@ X({name, password: md5(h), confirmPassword: md5(h),
 ## 参考
 - `references/o8ycc6-3udk4f-2026-10.md` —— 九游系 `o8ycc6.com` / `htyyds.com` 实战全记录：SNI 命中的精确字节数、26 个 admin 接口清单、注册字段全集、全部死路与实测错误串。
 - `scripts/aes_envelope.py` —— 一键把 JSON 包成 `{"X": ...}` 信封。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `aes_envelope.py` | AES 信封编码器 —— 把 JSON 包成 {"X": "<base64 密文>"}。 |
+
+```bash
+cd /root/.hermes/skills/security/admin-panel-edge-bypass/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

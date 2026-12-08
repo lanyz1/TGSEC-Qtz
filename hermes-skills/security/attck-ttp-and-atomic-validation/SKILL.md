@@ -71,3 +71,18 @@ Invoke-AtomicTest T1059.001 -TestNumbers 1 -Cleanup
 
 - `PurpleSharp`（Windows 行为模拟）、`Stratus Red Team`（AWS/云场景）、`SCYTHE` / `Nighthawk`（商业 BAS/C2）
 - 纪律：检测规则仍以 atomic-red-team 逐条验证为准；BAS 一把梭噪声大、映射含糊，只能当覆盖度参考
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `ttp_map.py` | 现场证据 → ATT&CK T-ID 映射（只读文本分析，不执行任何命令）。 |
+
+```bash
+cd /root/.hermes/skills/security/attck-ttp-and-atomic-validation/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

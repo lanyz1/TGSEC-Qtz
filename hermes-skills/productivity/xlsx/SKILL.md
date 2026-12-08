@@ -196,3 +196,24 @@ LibreOffice or hand the file to the user unconverted.
   where expected.
 - For a full visual check, open in LibreOffice:
   `soffice --headless --convert-to pdf out.xlsx` and inspect the PDF.
+
+---
+
+## 脚本清单
+
+本卡自带 7 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `csv_to_xlsx.py` | Convert a CSV file to a styled .xlsx workbook with type inference. |
+| `xlsx_create.py` | Create an .xlsx workbook from a JSON spec. |
+| `xlsx_edit.py` | Edit an existing .xlsx workbook in place (or to --out). |
+| `xlsx_read.py` | Read an .xlsx workbook: inventory, JSON/CSV dumps, formula listing. |
+| `xlsx_recalc.py` | Recalculate a workbook's formulas headlessly with LibreOffice. |
+| `xlsx_restructure.py` | Reference-aware row/column insert and delete for .xlsx workbooks. |
+| `xlsx_to_csv.py` | Export one sheet of an .xlsx workbook to CSV. |
+
+```bash
+cd /root/.hermes/skills/productivity/xlsx/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

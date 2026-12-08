@@ -107,3 +107,21 @@ The script writes `comments.xml`, `commentsExtended.xml`, `commentsIds.xml`, `co
 ## Dependencies
 
 `docx` (npm, preinstalled — install only if `require('docx')` fails) · `pandoc` · LibreOffice (`soffice`) · `pdftoppm` (Poppler)
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `__init__.py` | (无 docstring) |
+| `accept_changes.py` | Accept all tracked changes in a DOCX file using LibreOffice. |
+| `comment.py` | Add comments to a DOCX document. |
+| `merge_runs.py` | Merge adjacent identically-formatted runs in a DOCX. |
+
+```bash
+cd /root/.hermes/skills/security/docx-processing-pro/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

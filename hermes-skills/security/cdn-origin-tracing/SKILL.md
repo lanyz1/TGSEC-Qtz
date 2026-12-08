@@ -215,3 +215,19 @@ curl -sIk -H "Host: target.com" https://<候选IP> | head -20
 - v5.2 本库实战增量（已拆为分册）
 
 加载：`skill_view(name='cdn-origin-tracing', file_path='references/full.md')`
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cdn_quick_trace.py` | CDN quick origin tracer — passive discovery + Host-header verify. |
+| `cdn_ranges.py` | Minimal CDN IP range classifier + candidate filter (stdlib only). |
+
+```bash
+cd /root/.hermes/skills/security/cdn-origin-tracing/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

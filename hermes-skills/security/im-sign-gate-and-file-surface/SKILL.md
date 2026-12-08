@@ -367,3 +367,18 @@ GET https://server.<domain>/files/      → autoindex
   口令变体「手机号后 6 位」774/774 零命中的校准数据。
 - `references/v3-community-membership-surface.md` — 业务站 v3 社区/团队面：路由 × 身份态对照表、
   404 两种文案 oracle、成员身份门三步、配额字段、覆盖率与去重口径。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `sni_relay.py` | SNI-peek TCP relay for capturing Flutter/Dart TLS traffic. |
+
+```bash
+cd /root/.hermes/skills/security/im-sign-gate-and-file-surface/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -193,3 +193,18 @@ Reboot required — Windows then deletes C:\pagefile.sys and creates D:\pagefile
 - **`docker image prune -a` can destroy the user's pentest sandbox images** (vxcontrol/kali-linux, strix-sandbox) — they show as "unused" when containers are stopped. Always show `docker images` (U column) and confirm before pruning.
 - **SodaMusic**: `AppData\Roaming\SodaMusic\LunaCacheV2` is the 3-5GB song cache — kill SodaMusic.exe processes (often many PIDs) before deleting.
 - **Recycle Bin**: `powershell.exe -NoProfile -Command "Clear-RecycleBin -Force"` — faster than scanning `$Recycle.Bin` with du.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `scan_c_drive.ps1` | (PowerShell 脚本) |
+
+```bash
+cd /root/.hermes/skills/security/windows-disk-recovery/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

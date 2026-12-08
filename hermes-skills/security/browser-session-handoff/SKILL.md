@@ -108,3 +108,18 @@ curl -s --socks5-hostname 127.0.0.1:1080 -b /tmp/t.jar https://<target>/wp-json/
 ## 配套
 - `scripts/cdp_cookie_jar.py` —— CDP 导 cookie 成 Netscape jar(依赖 `websocket-client`)
 - `references/wall-fieldnotes.md` —— 三类墙的实测读数样本(含"硬封"与"我方才问题"的对照记录)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cdp_cookie_jar.py` | 从已过墙的 Chrome 导出指定域 cookie 为 Netscape jar,供 curl/requests/nuclei/sqlmap 复用。 |
+
+```bash
+cd /root/.hermes/skills/security/browser-session-handoff/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

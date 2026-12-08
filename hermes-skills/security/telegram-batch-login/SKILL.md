@@ -34,3 +34,18 @@ description: Use when 批量做 TG 号：发码→取码源→代理直登→导
 
 ## 汇报格式（用户偏好）
 先给数字（成功/失败）→ 逐号表格（号 / 源 / 原因）→ Telegram 侧实证 → 「需要你解锁的」清单 → 一条重跑命令。不写过程长篇。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `tg_batch_login_runner.py` | TG 批量做号 runner（类级模板，断点续跑） |
+
+```bash
+cd /root/.hermes/skills/security/telegram-batch-login/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

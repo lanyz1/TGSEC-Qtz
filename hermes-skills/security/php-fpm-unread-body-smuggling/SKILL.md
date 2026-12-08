@@ -141,3 +141,26 @@ print(s.recv(65535)[8:].decode('utf-8', 'replace'))
 - `php-fpm-fastcgi-rce`：FPM socket / `:9000` 直连的协议硬事实 + open_basedir / disable_functions 三级阶梯（本卡 direct 模式复用它的参数约束）。
 - `hunt-http-smuggling`：通用走私判据。
 - `1day-nuclei-kit`：批量面扫描。
+
+---
+
+## 脚本清单
+
+本卡自带 14 个脚本（`scripts/` 下含分组子目录）。
+
+| 文件 | 用途 |
+|---|---|
+| `poc-toolkit/.gitignore` | (无说明) |
+| `poc-toolkit/LICENSE` | (无说明) |
+| `poc-toolkit/README.md` | (无说明) |
+| `poc-toolkit/SOURCE.md` | (无说明) |
+| `poc-toolkit/exploit/exploit.py` | (无说明) |
+| `poc-toolkit/lib/config.py` | (无说明) |
+| `poc-toolkit/lib/fcgi.py` | (无说明) |
+| `poc-toolkit/lib/http_client.py` | (无说明) |
+| `poc-toolkit/lib/logger.py` | (无说明) |
+| `poc-toolkit/lib/php_ranges.py` | (无说明) |
+| `poc-toolkit/lib/reporting.py` | (无说明) |
+| `poc-toolkit/poc/poc.py` | (无说明) |
+| `poc-toolkit/requirements.txt` | (无说明) |
+| `poc-toolkit/scanner/scanner.py` | (无说明) |

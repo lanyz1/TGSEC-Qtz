@@ -269,7 +269,7 @@ def check_deps(
 ) -> dict:
     headers: dict[str, str] = {}
     if api_key:
-        <REDACTED>"X-API-Key"] = api_key
+        headers["X-API-Key"] = api_key
 
     is_cloud = is_cloud_host(host)
     base = host.rstrip("/")

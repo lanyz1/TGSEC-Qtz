@@ -157,3 +157,18 @@ TOP.6add6729.00072276	folder_config->cwd	/root/engagements/<case>/loot
 - **别用通配符批量删 blob**：`rm blobs/*` 会连他案的备份一起清掉。只删 grep 归因出来的那批。
 - **清理完要回验**：再跑一次审计脚本确认每层归零；回验那一步本身也会写日志，如实说明。
 - 这一类任务与 `engagement-teardown` 重叠：那边管「停进程 / 归档 / 换目标」，这边管「痕迹到底清没清」。用户只问「清干净了吗」时用本卡。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `trace_audit.py` | 全层痕迹审计 —— 一次跑完 trace-audit-and-purge 的分层清单并逐文件归因。 |
+
+```bash
+cd /root/.hermes/skills/security/trace-audit-and-purge/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

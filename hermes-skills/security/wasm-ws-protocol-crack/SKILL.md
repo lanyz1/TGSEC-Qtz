@@ -291,3 +291,18 @@ HXWS 模板的 `GetMobiles(1278)`(CMD_MB_Common_Query 无参数)是**全局手�
 - **并发加速**: 5-6 个 node 实例同时跑(每实例独立 start 偏移),20 分钟可拉 8000+
 - 输出: `m9600_mobiles_master.json`(8090 唯一手机号,巴西 41 区号)
 - 修复建议: 归属校验 + 注册限流 + 验证码逻辑
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `wasm-loader-template.js` | (Node 脚本) |
+
+```bash
+cd /root/.hermes/skills/security/wasm-ws-protocol-crack/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

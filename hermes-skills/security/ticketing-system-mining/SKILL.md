@@ -62,3 +62,18 @@ The corpus maps the org's external footprint — mine it for leads, not just cre
 - `references/shortcut-clubhouse.md` — Shortcut private-API endpoints/headers, CDP eval pattern, entity shape, resumable sweep design.
 - `references/corpus-lead-expansion.md` — command patterns for GitHub-org / Google-Docs / OneTimeSecret / attachment / GitBook / OpenAPI lead expansion.
 - `scripts/cred_scan.py` — standalone credential-regex scanner over a fetched corpus.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cred_scan.py` | Credential-shaped regex scanner over a mined corpus (ticket dumps, chat logs, docs). |
+
+```bash
+cd /root/.hermes/skills/security/ticketing-system-mining/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

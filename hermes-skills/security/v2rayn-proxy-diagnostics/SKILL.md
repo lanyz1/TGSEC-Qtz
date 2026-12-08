@@ -65,3 +65,18 @@ User's proxy is v2rayN at `C:\Users\Administrator\Desktop\新v2包\v2rayN-window
 - Do not kill any process without explicit user consent (hard user rule).
 - v2rayN config writes: xray binds 10808, sing-box binds 10814 — verify with `netstat -ano | grep LISTENING`.
 - Chinese path (`新v2包`) breaks some tools — always quote paths: `"/c/Users/Administrator/Desktop/新v2包/..."`.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `update_nodes.py` | v2rayN 节点换血脚本(模板) — 把实测可用的 VLESS+REALITY 节点原地写入 guiNDB.db。 |
+
+```bash
+cd /root/.hermes/skills/security/v2rayn-proxy-diagnostics/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

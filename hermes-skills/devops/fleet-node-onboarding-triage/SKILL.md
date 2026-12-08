@@ -185,3 +185,18 @@ bash /root/ir/test_msg.sh                    # ASR / AE_PRE / AE_GATE
 - `references/multi-profile-host-sync-2026-11-26.md` — 多 profile bot 农场接入、默认网关替换、bundled 卡与 tests 复现细节。
 - `scripts/verify_parity.sh` — 在每台机上跑一遍，输出 digest/files/active/插件/config/repo/DB/test_msg 的同构验收块；两侧块逐字对比。
 - `fleet-parity-ops` — 已登录后的四层同步与深度对齐。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `verify_parity.sh` | Run on each host; compare the printed blocks byte-for-byte. |
+
+```bash
+cd /root/.hermes/skills/devops/fleet-node-onboarding-triage/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

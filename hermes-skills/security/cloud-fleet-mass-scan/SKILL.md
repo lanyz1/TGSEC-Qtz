@@ -137,3 +137,18 @@ HTTP 指纹命中      = 像那个面板（大量 mock）
 - `references/egress-ban-and-recovery.md` —— 全端口 filtered 的判据与 Tor/SOCKS 回场（含 python-socks 坑）
 
 对用户侧台账口径：先给「复核后的开放数 / 真服务数 / 拿到身份数」三档，别只报 raw open。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `jupyter_strict_check.py` | Jupyter 面板严格验收：L1 结构自证 + L2 命令自证。 |
+
+```bash
+cd /root/.hermes/skills/security/cloud-fleet-mass-scan/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

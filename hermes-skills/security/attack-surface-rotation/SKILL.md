@@ -172,3 +172,18 @@ VITE_RESOURCE_BASE_URL / VITE_UPDATE_API_BASE_URL
 - 后台/API 分流总卡：`campaign-router`
 - 后台已进：`admin-panel-postauth`
 - 证据闸：`pentest-finding-verification`
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `bundle_surface_mine.py` | bundle_surface_mine.py — 前端产物一次扫出所有「漏面」线索。 |
+
+```bash
+cd /root/.hermes/skills/security/attack-surface-rotation/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

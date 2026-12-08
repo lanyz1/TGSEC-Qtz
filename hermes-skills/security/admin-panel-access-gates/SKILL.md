@@ -210,3 +210,18 @@ evidence of a locked route until you show the 401/200 from the same path with th
 - `scripts/host_vs_blocked.py` — `python3 host_vs_blocked.py <ip:port> [--proxy URL]`: asks
   check-host for foreign vantage points and prints `host ALIVE / blocked is source-specific`,
   `DOWN everywhere`, or `inconclusive`. Run it before recording any host as a dead end.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `host_vs_blocked.py` | Decide whether a host is dead, or just blocking YOU / your egress class. |
+
+```bash
+cd /root/.hermes/skills/security/admin-panel-access-gates/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -49,3 +49,18 @@ pack: survey-skill
 - [Rust / Tauri Desktop App Deployment on Windows](references/split-21-rust-tauri-desktop-app-deployment-on-win.md)
 - [Hermes Agent 安装（Windows + 中国网络）](references/split-22-hermes-agent-windows.md)
 - [Pitfalls](references/split-23-pitfalls.md)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `todesk_ctl.ps1` | (PowerShell 脚本) |
+
+```bash
+cd /root/.hermes/skills/security/windows-cli-deployment/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

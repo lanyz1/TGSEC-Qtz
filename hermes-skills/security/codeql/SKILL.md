@@ -302,3 +302,33 @@ A complete CodeQL analysis run should satisfy:
 - [ ] Final results in `$OUTPUT_DIR/results/results.sarif` (filtered for important-only, copied for run-all)
 - [ ] Zero-finding results investigated (database quality, model coverage, suite selection)
 - [ ] Build log preserved at `$OUTPUT_DIR/build.log` with all commands, fixes, and quality assessments
+
+---
+
+## 脚本清单
+
+本卡自带 16 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `build_log.sh` | Logging helpers shared by the build-database workflow and its reference docs. |
+| `check_db_quality.py` | Fail unless a CodeQL database extracted enough source to be worth analysing. |
+| `find_databases.sh` | Print every real CodeQL database under the given roots, one path per line. |
+| `generate_suite.sh` | Write the query suite for one scan mode, and prove it resolves to at least one query. |
+| `pyproject.toml` |  |
+| `test_build_log.py` | Run build_log.sh, rather than reading it. |
+| `test_build_mode_claims.py` | Keep the build-mode claims in the docs consistent with each other. |
+| `test_check_db_quality.py` | Regression tests for the database quality gate. |
+| `test_find_databases.py` | Run find_databases.sh, which exists because bash arrays cannot cross Bash calls. |
+| `test_generation_scripts.py` | Run generate_suite.sh for real, in both modes. |
+| `test_script_flags.py` | Every flag the docs pass to this plugin's own scripts must be a flag they accept. |
+| `test_section_pointers.py` | A pointer to a section must land on a section that exists. |
+| `test_shell_blocks.py` | Lint the shell that lives inside this skill's markdown. |
+| `test_suite_templates.py` | Structural checks on the `.qls` templates in the suite reference docs. |
+| `test_verify_query_suite.py` | Regression tests for CodeQL query-suite validation. |
+| `verify_query_suite.py` | Fail unless a CodeQL query suite resolves to one or more queries. |
+
+```bash
+cd /root/.hermes/skills/security/codeql/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

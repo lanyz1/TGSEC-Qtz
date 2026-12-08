@@ -136,3 +136,18 @@ curl -X POST $T/api/<route> -H "x-token: $TK" -H 'Content-Type: application/json
 - `userdata-grab`: 脱库决策树(本技能是它 T1「后台导出=隐藏全量口」的具体实现)
 - `cn-admin-framework-pentest`: 国产后台家族总纲(若依/芋道/GVA/宝塔)
 - `api-authz-idor-testing`: 越权测试;`spa-api-discovery`: 前端 chunk 挖接口
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `gva_export_dump.py` | GVA(gin-vue-admin) sysExportTemplate 跨库脱库驱动。 |
+
+```bash
+cd /root/.hermes/skills/security/lowcode-admin-data-exfil/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

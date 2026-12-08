@@ -241,3 +241,19 @@ curl -sk -F "file=@<archive>" "https://$SRV.gofile.io/contents/uploadfile" -o re
 5. 跑完重新合表 → 重打 tar → 换新 md5 重发链接；旧链接作废要明确说。
 
 报告模板与本会话实测的口径见 `references/coverage-gap-report.md`。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `find_id_head.py` | Binary-search the highest existing object id on an id-addressed API. |
+| `multihost_asset_pull.py` | 多 CDN 主机分片拉取二进制资产（KYC 证件图 / 视频 / 附件）。 |
+
+```bash
+cd /root/.hermes/skills/devops/full-dataset-export-ops/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

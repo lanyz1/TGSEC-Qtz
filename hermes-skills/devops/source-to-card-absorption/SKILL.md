@@ -225,3 +225,21 @@ cd /root/absorb2 && set -a && . /root/.deploy_env && set +a && python3 repo_pull
 `references/case-2026-11-22-post-exp-ops-suite.md` — dsh 包 32 篇后渗透手册整域吸收：上位卡结构、逐篇台账数字、unzip 漏文件与字面量被改写的实测、未吸收件理由。
 `references/case-2026-11-24-abraxas-increment.md` — abraxas 320 仓增量（9 新仓）+ 2 个点名 CVE：分片阅读法、回源改掉的 4 处臆造、A/B/C 判档、8 新卡与检索数字。
 `references/case-2026-11-25-minecraft2shell.md` — 单仓双卡（机制 `freetype-shz-oob-write` + 投递 `minecraft-resource-pack-rce`）：TTF 逐表验证改掉 README 的组件数、上游补丁与 Firefox CVE 分层、扫描器正负样本、索引 2,915→2,917。
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `extract_pack.py` | 解压外部 zip 包：反斜杠路径归一 + cp437->gbk 文件名重解 + 条目数对账。 |
+| `ledger_by_fingerprint.py` | ledger_by_fingerprint.py — 整域吸收台账：按内容指纹对齐源文 ↔ 卡片。 |
+| `scan_ttf.py` | TrueType 字体异常扫描 — 找 fpgm 体积 / IDEF opcode / maxp 异常 / 复合字形 SHZ。 |
+| `wx_mp_fetch.py` | 抓微信公众号长文正文（mp.weixin.qq.com/s/...）。 |
+
+```bash
+cd /root/.hermes/skills/devops/source-to-card-absorption/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

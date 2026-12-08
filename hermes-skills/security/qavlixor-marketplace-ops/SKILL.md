@@ -77,3 +77,19 @@ pack: survey-skill
 - [服务器 522 / "全部404"事故排查（2026-08-10 实录，非攻击判定）](references/split-49-522-404-2026-08-10.md)
 - [2026-08-11 下半场实录（翻译/精度/表单/性能/通知/客服）](references/split-50-2026-08-11.md)
 - [参考资料](references/split-51-section.md)
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `admin-i18n-verify.py` | 管理端批量 i18n 验证脚本(qavlixor-marketplace)。 |
+| `qav-prod-query.py` | Qavlixor 生产 DB 查询脚本上传执行器（paramiko 环境修复版） |
+
+```bash
+cd /root/.hermes/skills/security/qavlixor-marketplace-ops/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

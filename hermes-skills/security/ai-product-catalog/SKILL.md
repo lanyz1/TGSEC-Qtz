@@ -106,3 +106,18 @@ pack: survey-skill
 - apimart 是异步任务模式,不是同步返回;没有 task_id 的响应 = 参数错误
 - 素材图大的商品(Amazon 原图 1-3MB)必须压缩;压缩阈值宁低勿高(500KB 稳)
 - 图册模板规格字段是描述文本时,用品牌/材料/SKU/发货等实用字段,别硬解析描述
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `verify_catalog.py` | A4 产品图册(catalog.html)无头验证:逐页溢出检测 + 价格条/SKU 重合检测 + 可选 PDF 预览渲染。 |
+
+```bash
+cd /root/.hermes/skills/security/ai-product-catalog/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

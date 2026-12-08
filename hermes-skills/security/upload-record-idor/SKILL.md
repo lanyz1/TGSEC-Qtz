@@ -69,3 +69,18 @@ When the same target lets you PUT files to its upload host, test `.htm`, `.shtml
 - `scripts/upload_record_sweep.py` — parameterised multiprocess sweep (token-file based, resumable, URL-only output).
 - `references/file-read-oracle-enumeration.md` — classification pipeline: geometry, fast OCR, vision confirmation, disk-safe download.
 - `references/api-surface-capture.md` — recovering hidden API paths from obfuscated bundles (chromium NetLog / dump-dom) and reading third-party chat-SaaS tenant config for operator attribution.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `upload_record_sweep.py` | Sweep an upload-record id space through a bind endpoint, recording resolved URLs only. |
+
+```bash
+cd /root/.hermes/skills/security/upload-record-idor/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

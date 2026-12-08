@@ -77,3 +77,18 @@ python3 scripts/socks_dir_scan.py --base http://T:8081 \
 - 判据可复现：同一未知路径两次请求，404 body 一致且带框架 cookie → 应用层 404
 - 目录 oracle 可复现：`/storage` → 301，`/storage/` → 403，`/storage/log` → 404
 - 覆盖率可复现：`wc -l out.jsonl` 对上字典词数（含 resume 去重后的差值）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `socks_dir_scan.py` | SOCKS-pool directory scanner. |
+
+```bash
+cd /root/.hermes/skills/security/proxied-dir-bruteforce/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

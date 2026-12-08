@@ -129,3 +129,18 @@ marker paths, magic bytes).
 - Escaped-field misses and mixed-content blocks are INVISIBLE failures — before concluding "the
   operator never opened the panel", re-audit every injected field against the render code and
   confirm the end-to-end self-test from an external vantage.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `oob_hit_watch.sh` | oob_hit_watch.sh <logfile> [marker] [interval_seconds] |
+
+```bash
+cd /root/.hermes/skills/security/xss-session-harvest/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

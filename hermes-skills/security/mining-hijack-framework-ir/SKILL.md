@@ -117,3 +117,19 @@ python3 scripts/selftest_icc_triage.py
 - `detection-engineering-sigma-attack` / `yara-rule-authoring`：把本卡 IOC 与命名规律写成检测规则。
 - `operator-attribution`：用对手 wallet/worker/fleet-tag 做跨机同一运营方判定。
 - `covering-tracks`：本方作业后的痕迹与反取证纪律。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `icc_triage.py` | icc_triage.py -- 挖矿劫持框架(icc / nvpmgr 类)布点只读排查 |
+| `selftest_icc_triage.py` | selftest_icc_triage.py -- icc_triage.py 自带 mock 靶机自测(三例) |
+
+```bash
+cd /root/.hermes/skills/security/mining-hijack-framework-ir/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

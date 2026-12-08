@@ -36,3 +36,19 @@ description: "VPN assessment — IKE aggressive mode, weak ciphers, certificate 
 ## 5. 关联
 - 相关技能: cve-2026-1day-family、network-pentest、lateral-movement、auth-server-emulation、fake-auth-server-redirect、wireguard-vpn-pivot、proxy-chaining
 - 脚本: scripts/ike_scan.py、scripts/cert_bypass.py
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cert_bypass.py` | vpn-attacks: cert_bypass.py |
+| `ike_scan.py` | vpn-attacks: ike_scan.py |
+
+```bash
+cd /root/.hermes/skills/security/vpn-attacks/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -120,3 +120,19 @@ done < chunks.txt
 
 - SPA 路由/XHR/token 测绘（用户自有技能）→ `spa-api-discovery`、`spa-js-api-mapping`
 - 假阳性与镜像控制 → `http-signal-false-positive-triage`
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `extract_vite_chunks.py` | Extract Vite chunk names from __vite__mapDeps arrays or quoted JS paths. |
+| `mine_endpoints.py` | Mine candidate backend endpoints from JS chunks. |
+
+```bash
+cd /root/.hermes/skills/security/spa-source-leak-endpoint-mining/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

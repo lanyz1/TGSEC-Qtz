@@ -179,3 +179,19 @@ PX-Web = Statistics Sweden 的发布系统，政府统计站几乎都用。三�
 
 关联（user-owned，只读不改）：`wordpress-attack-router`、`spring-actuator-cloud-takeover`、
 `dataset-completeness-delivery`、`campaign-router`。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `http-connect-relay.py` | Local TCP relay: 127.0.0.1:<listen> -> HTTP CONNECT proxy -> target:port |
+| `ntlm-info-leak.py` | NTLM info leak (type-2 challenge) from an HTTP Negotiate endpoint. |
+
+```bash
+cd /root/.hermes/skills/security/gov-statistics-portal-ops/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

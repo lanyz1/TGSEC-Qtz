@@ -55,3 +55,18 @@ description: Use when 要拉上游安全技能仓库补库。38 源索引+内容
 ## 交接
 
 `skill-creator`（建卡） · `skill-engineering`（写卡规范） · `intel-ingest`（常态情报） · 知识库类走 `surveyengine-knowledge-pack`。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `dedupe_gate.py` | dedupe_gate.py - 上游技能包 vs 本库 的内容级去重闸。 |
+
+```bash
+cd /root/.hermes/skills/security/upstream-sec-skill-registry/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

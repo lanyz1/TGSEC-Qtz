@@ -61,3 +61,18 @@ tags: [fastadmin, thinkphp, admin-panel, recon, debug-page, google-auth, account
 
 - `references/fastadmin-probes.md` — 具体 curl/python 探针：后台 JS 枚举、登录 token 链、GA oracle 爆破、调试页 SQL 触发、前台 IDOR 自检。
 - `scripts/ga_oracle_brute.py` — 参数化 GA 六位码 oracle 爆破 + 命中后多用户名/密码试探。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `ga_oracle_brute.py` | FastAdmin GA 六位码 oracle 爆破 + 命中后多用户名/密码试探。 |
+
+```bash
+cd /root/.hermes/skills/security/fastadmin-backend-surface-recon/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

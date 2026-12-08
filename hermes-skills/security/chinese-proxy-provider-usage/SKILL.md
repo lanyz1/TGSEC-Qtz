@@ -82,3 +82,18 @@ When using an HTTP proxy to scan non-HTTP ports with `CONNECT host:port`, some p
 ## Related
 
 - `ruoyi-framework-pentest` §15: Chinese RuoYi/WS gateways may be mainland-only; use this skill to choose an exit.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `fetch_dmdaili.py` | Fetch and normalize a dmdaili proxy API response. |
+
+```bash
+cd /root/.hermes/skills/security/chinese-proxy-provider-usage/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

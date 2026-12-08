@@ -160,3 +160,19 @@ idx[key] = {'明文': set(), '掩码': set(), '虚拟号': set()}
 - `references/k11-jxck-2026-09-case.md` — 353 万单实战全量数字与结论
 - `sensitive-dir-credential-hunt`、`userdata-grab` — 上游:先把数据搞到手
 - `ip-ban-bypass` — 打上游业务系统时的出口/风控绕过
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `embedded_number_column_writeback.py` | 把「内嵌在自由文本列里的明文手机号」写回电话列, 并剔除拿不到明文号的行。 |
+| `tel_shape_classify.py` | 脱敏手机号字段:形态分类 / 虚拟号池判定 / 双校验交叉还原 |
+
+```bash
+cd /root/.hermes/skills/security/redacted-pii-recovery/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

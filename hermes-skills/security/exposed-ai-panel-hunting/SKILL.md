@@ -113,3 +113,19 @@ Jupyter root → GCP metadata → 实例 SA token → `compute.instances.setMeta
 - **SSH 蜜罐也收 root:toor**：登录成功回 `uid=0`，但 `cat /proc/mounts` 空、`ps aux` 空、`df` 报 `Exec format error`、`hostname` 与 `/etc/hostname` 不一致、多台 `/etc/shadow` 同哈希 → 假 shell，别记战果（实测 <TARGET_IP> / <TARGET_IP>）。
 - **Docker mock 的另一处破绽**：`POST /containers/create` 回 201，但 `GET /containers/json` 里没有这个容器，`GET /containers/<id>/logs` 返回的是另一台容器的日志（实测一台返回 llm-inference 的 vLLM 启动日志）。
 - **本机 proxy 变量会毁掉直连探针**：`HTTP_PROXY/HTTPS_PROXY/ALL_PROXY=socks5h://127.0.0.1:9050` 时 Python 打私有 IP / 直连目标会走 Tor 或抛 `unknown url type: socks5h`，症状像「目标全死」。修法：`urllib.request.build_opener(ProxyHandler({}))` 或 `env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 ...`。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `jroot.py` | 严格 Jupyter root 收割：create -> GET 验真 -> WS 执行。 |
+| `ollama_ps_sweep.py` | 批量 Ollama /api/ps：只打印模型真常驻显存的端点。 |
+
+```bash
+cd /root/.hermes/skills/security/exposed-ai-panel-hunting/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

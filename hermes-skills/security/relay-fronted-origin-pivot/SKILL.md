@@ -127,3 +127,18 @@ for x in json.load(sys.stdin):
 
 - `edgeone-origin-bypass`、`origin-ip-discovery`、`recon-discriminators`、`host-reachability-verification`
   覆盖相邻面;本技能只专注**中转型**入口与端口×Host 直连判别。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `relay_host_matrix.py` | Probe a relay/CDN IP across web ports with candidate Host headers. |
+
+```bash
+cd /root/.hermes/skills/security/relay-fronted-origin-pivot/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -80,3 +80,18 @@ rm -rf <工作目录>
 ## 脚本
 
 - `scripts/stop_and_verify.py` —— `--list` / `--kill` / `--verify`（进程、监听、cron、Hermes 状态、网络污染一次打印）。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `stop_and_verify.py` | Stop a campaign and verify a zero state. |
+
+```bash
+cd /root/.hermes/skills/devops/campaign-stop-and-switch/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -147,3 +147,18 @@ POST /merchantApi/sms/send {event:register, mobile, ticket} → 人机验证失�
 - **自测回执必须与第三方命中分开记账**：自家浏览器验证会往 `/root/coll.log` 写回执（出口 IP 固定 + 合成标记如 `NEWPAY_*`），**别把它当"真实访客中招"**；报战果前先按 IP/标记剔除自测条目。
 - **"过 WAF + 落库" ≠ "会执行"**：必须浏览器实机 fire 验证（`render_test.html` 本地 + 真站无票访问各一次），两类假阳性——`/` 被吸进未加引号的前属性值、JS 含空格被属性值截断（`var o`）——都要排除。
 - **改任何已上线载荷前先存旧值**（还原脚本 `pt_undeploy.py`：先 fetchData 存档 → save 新值 → 读回确认）。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `merchant_api_probe.py` | 鲸商城PRO 商家 API 未授权批量探测脚本 |
+
+```bash
+cd /root/.hermes/skills/security/jingsoft-merchant-platform/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

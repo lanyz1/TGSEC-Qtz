@@ -153,3 +153,26 @@ See **[references/examples.md](references/examples.md)** for a full workflow exa
 5. Flowchart must come strictly from the contract text
 6. Summary is objective only; no risk analysis
 7. Opinion only reflects findings already identified
+
+---
+
+## 脚本清单
+
+本卡自带 9 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `__init__.py` | Package marker for contract-review scripts. |
+| `contract_analyzer.py` | 合同智能分析模块 |
+| `document.py` | Minimal DOCX comment editor for contract review. |
+| `error_handling.py` | 错误处理和用户反馈工具 |
+| `mermaid_renderer.py` | Render Mermaid flowcharts to image files via mermaid-cli (mmdc). |
+| `opinion_renderer.py` | Render comprehensive review opinion text to a styled DOCX document. |
+| `summary_renderer.py` | Render contract summary text to a styled DOCX document. |
+| `utilities.py` | Lightweight XML helpers for OOXML editing. |
+| `workflow.py` | 标准合同审核工作流程 |
+
+```bash
+cd /root/.hermes/skills/security/contract-review/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

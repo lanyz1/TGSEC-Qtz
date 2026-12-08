@@ -130,8 +130,7 @@ def main():
     for s, pos in extra:
         print("  ★★ %s @%-7d %s" % (s, pos, hints.get(s, "")))
     print("\n提示：用 --extra-sigs 传候选签名清单（每行一个）可自动反查。"
-          "仍查不到的多为 Solidity 内部函数分发表条目（在字节码里会被主流程调用多次），
-"
+          "仍查不到的多为 Solidity 内部函数分发表条目（在字节码里会被主流程调用多次），"
           "属正常现象，不要当后门。")
 
     print("\n=== 真实 opcode 计数（已跳过立即数）===")

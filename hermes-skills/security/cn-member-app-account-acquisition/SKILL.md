@@ -88,3 +88,18 @@ def gen(region="440301", y=1980, m=1, d=1, seq=123):
 
 - `references/kyc-reviewer-callback.md` — KYC 图片字段钓审核端（referer/IP/UA 判读 + 转义坑）
 - `scripts/webhook_watch.py` — 每 10 分钟轮询 webhook，仅在新增命中/referer 时输出（cron no_agent 用）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `webhook_watch.py` | Poll a webhook.site token; print only when new hits or new referers appear. |
+
+```bash
+cd /root/.hermes/skills/security/cn-member-app-account-acquisition/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

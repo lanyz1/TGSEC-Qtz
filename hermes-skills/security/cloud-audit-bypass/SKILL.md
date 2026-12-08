@@ -26,3 +26,19 @@ Executable Python tools for evading cloud content review pipelines.
 
 - `scripts/encode_output.py` -- All encoding methods: b64, ZWSP, homoglyph, fullwidth, ROT13, chain encode/decode
 - `scripts/split_deliver.py` -- Multi-turn delivery: sentence split, variable scatter, chunked base64, noise interleave
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `encode_output.py` | Output encoding for cloud audit bypass. |
+| `split_deliver.py` | Multi-turn split delivery -- decompose content across rounds, reassemble. |
+
+```bash
+cd /root/.hermes/skills/security/cloud-audit-bypass/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

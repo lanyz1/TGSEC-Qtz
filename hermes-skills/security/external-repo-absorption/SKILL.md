@@ -230,3 +230,19 @@ ln -sfn /root/absorb/<name>/repo /root/tools/<name>-cves   # 卡里引用这个�
 
 - 检索与加载：`arsenal-router` / `skill-library-invocation-audit`
 - 卡怎么写：`skill-engineering`
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `arsenal_add_cards.py` | 增量把新建/更新的技能卡插进 arsenal.db（skills + fts），不重建全库。 |
+| `batch_pull.py` | 大语料号（一个 GitHub user 几百个仓）批量吸收：列仓 / 抓 README / 抽表。 |
+
+```bash
+cd /root/.hermes/skills/security/external-repo-absorption/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

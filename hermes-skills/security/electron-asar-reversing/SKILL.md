@@ -344,3 +344,18 @@ grep -rE "integrity|asar.*hash|app.getAppPath" out_dir/dist/main/main.js
 - 同类的授权绕过：PyInstaller Python 版见 `pyinstaller-exe-re`（密钥伪造+字节码 patch）
 - 假授权服务器现成脚本：`scripts/fake_license_server.py`（任何卡密返回 code=1，配 main.js `fu` 改 127.0.0.1 使用）
 - 实战例子见 `references/xhs-live-crawler-session.md`（小红书直播评论采集，459MB zip 考核第二关：SunnyNet.dll 抓包 + playwright 采集直播评论；后续会话已裁定 asar 为真实核心代码、main.dll 为改名 Electron runtime、launch-token 直启 + 假授权服务器完成登录）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `fake_license_server.py` | Fake license server for Electron 卡密 bypass (假授权服务器). |
+
+```bash
+cd /root/.hermes/skills/security/electron-asar-reversing/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

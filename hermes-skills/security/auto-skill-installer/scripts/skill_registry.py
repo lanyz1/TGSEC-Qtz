@@ -142,7 +142,7 @@ def github_request(url: str) -> bytes:
     }
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     if token:
-        <REDACTED>"Authorization"] = f"Bearer {token}"
+        headers["Authorization"] = f"Bearer {token}"
     request = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(request, timeout=DEFAULT_TIMEOUT) as response:
         return response.read()

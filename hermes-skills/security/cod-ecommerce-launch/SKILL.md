@@ -43,3 +43,18 @@ platforms: [windows, linux, macos]
 - [12i. 新建落地页 slug 自动生成(投手零门槛)⭐](references/split-23-12i-slug.md)
 - [12j. 后台列表 UI 迭代坑(操作列/弹层/手机预览)⭐](references/split-24-12j-ui.md)
 - [References](references/split-25-references.md)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cdp_page_probe.js` | (Node 脚本) |
+
+```bash
+cd /root/.hermes/skills/security/cod-ecommerce-launch/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

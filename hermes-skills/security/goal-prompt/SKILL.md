@@ -93,3 +93,19 @@ Missing:
 - measurable end state — which metric and threshold count as "faster"
 - verification — the benchmark or command that proves it
 - stop bound — e.g. "or stop after 20 turns"
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `format_goal_prompt.py` | Format a /goal command with deterministic whitespace normalization. |
+| `test_format_goal_prompt.py` | Unit tests for format_goal_prompt.py. |
+
+```bash
+cd /root/.hermes/skills/security/goal-prompt/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

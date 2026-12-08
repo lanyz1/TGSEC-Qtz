@@ -180,3 +180,18 @@ env/source 抽取、`X-Apigateway-Api-Userinfo` 只 base64 不验签、Pub/Sub �
   要声称 RCE 必须先审清 worker 侧 sink 的参数是否**请求可控**:列表式 `Popen([bin, ...])` 且参数来自
   常量 / `tempfile` / `get_temp_file_path()` = 不可控,链断;只有字符串拼接进 shell/powershell 才算。
   先花 20 分钟读源码否证,比反复投 payload 确定得多,也不在客户环境留垃圾任务。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `resp.py` | 纯 socket RESP 客户端。目标机没有 redis-cli / redis-py 时用。 |
+
+```bash
+cd /root/.hermes/skills/security/infra-credential-replay/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -154,3 +154,23 @@ score_ip() {  # 前置: crtsh_ips.txt / historical_dns.txt / subdomain_ips.txt /
 ## 输出与结案
 - 工具输出: 终端彩色排名表 + report_target_<时间戳>.json
 - 判胜: 找到 IP → JA3/JA4+页面哈希确认 → 记录证据(证书/响应头/页面哈希)
+
+---
+
+## 脚本清单
+
+本卡自带 6 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cdn_ip_collector.py` | cdn_ip_collector.py — CDN 厂商 IP 段深度收集器 (8 源并发 · v5.0) |
+| `cdn_origin_monitor.py` | cdn_origin_monitor.py — 源站 IP 漂移实时监控 (v5.0) |
+| `cdn_ranges.py` | cdn_ranges.py — CDN 厂商 IP 段数据库 + 过滤器 (v5.1 — IP段已与官方源同步校验) |
+| `cdn_tracer.py` | cdn_tracer.py — CDN/WAF 真实 IP 溯源主入口 (v5.0) |
+| `internet_wide_scanner.py` | internet_wide_scanner.py — 全网 IP 扫描溯源引擎 (v1.4) |
+| `ja3extract.py` | ja3extract.py — TLS 服务端指纹提取器 (JA3S / JA4S + 证书指纹) |
+
+```bash
+cd /root/.hermes/skills/security/cdn-origin-tracing-v51/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

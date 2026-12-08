@@ -89,3 +89,21 @@ headers['X-Forwarded-For'] = random_xff()
 - `v2rayn-proxy-ops`:v2rayN 节点运维(换节点动全局,先问用户)
 - `tg-bot-live-pentest`:商户 API 网关场景(本技能是它的「换出口」升级件)
 - `cyber-ops`:作战指挥层(本技能作为战术件被引用)
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `jump_socks.py` | paramiko SOCKS5 动态隧道: 本地监听 127.0.0.1:<local_port>, 经跳板 SSH 转发。 |
+| `mjump.py` | mjump —— 多台跳板机并行执行同一个脚本 (变量隔离实验 / 换出口对比)。 |
+| `ratelimit_curve_probe.py` | 限流伪装探测 —— 同一请求连发 N 次,打印「序号 -> 错误码」曲线。 |
+| `robust_socks.py` | 自愈 SOCKS5 over SSH(direct-tcpip)。本地监听常驻,SSH 掉线自动重连,支持并发。 |
+
+```bash
+cd /root/.hermes/skills/security/ip-ban-bypass/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

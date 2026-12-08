@@ -85,3 +85,18 @@ dig +short randomxyz123.SUFFIX A; dig +short 886.SUFFIX A
 - `references/flutter-im-enterprise-host.md` — 完整指纹、误报表、攻击序、mxl JNI、同公司旁路、CheckApp URL
 - `references/jjld-cn-same-company-bypass.md` — jjld.cn Druid/SPA 超管与 dump 参数
 - `references/popim-yinxin-im.md` — pop_im/音信 全链：认证载荷、Redis 键谱、PHP 会话伪造、主机层端口谱、边界判定、工程坑
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `openim_admin_dump.py` | OpenIM (OpenCorp 壳) 管理员线: 出 admin token -> 全量 dump 用户 |
+
+```bash
+cd /root/.hermes/skills/security/chinese-private-im/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

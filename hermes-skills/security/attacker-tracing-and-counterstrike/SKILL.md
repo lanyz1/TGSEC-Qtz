@@ -66,3 +66,18 @@ python3 scripts/scan_log_fingerprint.py --log /var/log/nginx/access.log --top 20
 - 反制细节（服务端/蜜罐/rogue MySQL）：`references/counterstrike-server-side.md`
 - 指纹字典：`references/attacker-fingerprint-dict.md`
 - 探针：`scripts/scan_log_fingerprint.py`（日志→IP 聚合+指纹，已实测）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `scan_log_fingerprint.py` | access.log 攻击者指纹识别 —— 溯源第一步（只读，不改目标、不外连）。 |
+
+```bash
+cd /root/.hermes/skills/security/attacker-tracing-and-counterstrike/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

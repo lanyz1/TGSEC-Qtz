@@ -146,3 +146,18 @@ if raw[:2] == b'\x1f\x8b':
 从业务 chunk 批量提取:`/account/list2 /account/save /account/deleteBatch /agent/list /agent/detail /agent/save /character/profile/* /cloud/task/* /conversation/channel/task/* /edevicelist/* /userinfo/getUserListEx /userinfo/resetPwdChild /staff/list /staff/resetPwd /search/search /receive/send/account/*` 等
 提取法: 主 bundle 正则 `["'`](?:\./|assets/)?([a-zA-Z0-9_-]+-[a-f0-9]{8})\.js["'`]` 拿全部 chunk 名 → 批量下载 → 正则 `["'`](/[a-zA-Z0-9_/${}.-]{3,80})["'`]` 过滤业务关键词
 
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `source_map.py` | Electron 源码地图批量提取(通用版)。 |
+
+```bash
+cd /root/.hermes/skills/security/electron-app-source-recon/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

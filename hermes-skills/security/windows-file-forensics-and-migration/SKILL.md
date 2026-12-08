@@ -119,3 +119,21 @@ Expand-Archive 'D:\DIR\_av_blocked_tools.zip' -DestinationPath 'D:\DIR' -Force
 - `scripts/verify_subset_then_clean.py` — 逐文件校验 源 ⊆ 目标，通过后才清理源残留（先清只读）
 - `scripts/who_touched_path.py` — 进程表 + 全 profile 会话库：那一刻谁碰了这个路径
 - `references/windows-move-pitfalls.md` — 跨盘移动/只读/占用/长路径 的行为细节与实测失败样本
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `recycle_probe.py` | 枚举 Windows 回收站: 真实删除时间($I) / 原始完整路径 / 实体大小。 |
+| `recycle_restore.py` | 按关键字把回收站里的文件还原回 $I 记录的原始路径。 |
+| `verify_subset_then_clean.py` | 跨盘移动失败后的收尾: 逐文件校验 源 ⊆ 目标, 校验通过才清理源残留。 |
+| `who_touched_path.py` | 那一刻谁碰了这个路径: 进程表 + 所有 Hermes profile 的会话库。 |
+
+```bash
+cd /root/.hermes/skills/security/windows-file-forensics-and-migration/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

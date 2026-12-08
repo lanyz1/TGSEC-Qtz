@@ -86,3 +86,18 @@ select group_concat(concat_ws(0x7c,id,user,host,db,ifnull(info,0x2d))) from info
 
 - `scripts/error_sqli_extract.py` — 现成取数器(hex 分片、抗多字节截断、自动抓站点令牌 `t`、支持 and/or/union/updatexml 四种 payload);改 prefix/参数名即可跑
 - `references/xiaomuzhi-commonxmz-family.md` — 小木子(Commonxmz/xiaomuzhi)系棋牌平台实例:指纹、资产分层、接口面、表结构、实战要点
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `error_sqli_extract.py` | 报错型 SQLi 取数器(CodeIgniter / 自研 PHP MVC 通用) |
+
+```bash
+cd /root/.hermes/skills/security/php-error-based-sqli/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -54,3 +54,18 @@ python3 scripts/apk_implant_probe.py so  --path libztgame.so --dump-dex out/
 
 上级 `client-crack-cheat` ｜ 解包重打包 `apk-reverse` ｜ 卡密家族 `net-license-crack` ｜ 运行时 `android-app-runtime-analysis` ｜ 壳 `vm-and-bytecode-reverse`
 细节：`references/so-implant-forensics.md`、`cheat-mechanics.md`、`cardkey-so-protocol.md`、`case-ztgame-keymouse.md`；探针 `scripts/apk_implant_probe.py`
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `apk_implant_probe.py` | APK 内置外挂 / so 替换式植入探针（纯 stdlib，无需 readelf/objdump/NDK） |
+
+```bash
+cd /root/.hermes/skills/security/apk-implant-cheat-reverse/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

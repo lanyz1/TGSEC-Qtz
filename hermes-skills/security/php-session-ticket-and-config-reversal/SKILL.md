@@ -168,3 +168,18 @@ _b.verify(candidate, dumped_hash)      # 或 bcrypt 库 / hashcat -m 3200
   自动按长度标注哈希家族，md5 校验失败时按「keystream 正确」判据放行
 - `references/php-serialized-config-and-manifest-oracles.md` — 序列化配置解析细节、
   缓存重建判据、`.git/index` 与本地项目做 blob 比对的命令、静态资源收割纪律
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `authcode_decode.py` | Discuz authcode DECODE — 从 cookie 票取 uid / sid / expiretime。 |
+
+```bash
+cd /root/.hermes/skills/security/php-session-ticket-and-config-reversal/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

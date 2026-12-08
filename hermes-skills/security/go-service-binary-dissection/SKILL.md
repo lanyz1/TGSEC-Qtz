@@ -54,3 +54,19 @@ description: "Use when 从 Go 服务端二进制反推校验逻辑(错误串 xre
 
 > **中间件语义与请求契约(DWARF 直读闸门/实体/DAO、逐函数反汇编读头名与查询串参数、错误码表类「无 xref」的止损线、静态走不通时的对照组行为差分)见 `references/middleware-and-dwarf-contract-recovery.md`。**
 > 完整扫描脚本(可复制)、字符串还原代码、中间件解剖样例、**无代码 xref 的数据段指针链(路由表/白名单→变量名)**、**GoFrame 403/报错判层速查**见 `references/go-service-error-xref.md`;itab/类型描述符/gf 布局与 ABI 读参见 `references/go-runtime-metadata-decode.md`;VA→宿主函数一步定位见 `scripts/find_host_func.py`(配 `go tool nm -size -sort address` 导出的 symtab);**LE64 指针槽扫描见 `scripts/find_ptr_refs.py`**;**路由表/契约元数据的 strings 直取与 sweep 分类、以及「模块/控制器文件全集 + 合并体识别 + 文件模块指纹」见 `references/route-surface-and-contract-extraction.md`**。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `find_host_func.py` | find_host_func.py — VA → 宿主函数一步定位(未剥离 Go 二进制) |
+| `find_ptr_refs.py` | LE64 pointer-slot scanner for Go binary dissection. |
+
+```bash
+cd /root/.hermes/skills/security/go-service-binary-dissection/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -141,3 +141,18 @@ When victim is **v2-only**:
 - `references/lf-cve-2026-15413-dissection.md` — 2026-10 field dissection: 8-station fleet matrix, stack-leak transcript, exhaustive source-hunt log, CVE intel closure
 - `references/lf-network-mapping.md` — census + quantification: station lists + states, verification-page mechanics, quant numbers, byline signatures, clone-mirror layer with key-reuse + RDAP node profiles, donor output capture (sentences render) + client taxonomy, public-research cross-ref
 - `scripts/fingerprint_signed_rest.py` — runnable error-differential probe (health + gate-order + 63/64/65B sig cases)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `fingerprint_signed_rest.py` | Error-differential fingerprint probe for signed-REST WP backdoors (link-factory class). |
+
+```bash
+cd /root/.hermes/skills/security/wp-signed-plugin-c2/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

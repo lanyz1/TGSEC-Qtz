@@ -56,3 +56,18 @@ CREATE/CREATE ROUTINE 有也没用：UDF 要 FILE 写 plugin 目录。
 - 导出 ZIP 里常是 `1.txt`（一行一条记录），字段用固定分隔符（如 `----`）——先看样本再写解析器，别假设 CSV。
 
 脚本：`scripts/backup_sqli_copy_export.py`（摸分布→搬运→导出）。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `backup_sqli_copy_export.py` | 适用：PHP 管理后台暴露 /admin/backups + /admin/data/export，且 /backend/*.php 源码泄露 |
+
+```bash
+cd /root/.hermes/skills/security/backup-restore-sqli-exfil/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

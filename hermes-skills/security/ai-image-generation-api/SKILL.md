@@ -68,3 +68,18 @@ description: "Use when generating AI images via multi-model API gateway."
 ## 参考文件
 - `references/apimart-api.md` —— 端点/参数/响应结构/错误码/模型清单/环境配置
 - `references/prompt-templates.md` —— 场景模板库(婚纱/写真/证件照/电商素材)+ 提示词结构拆解
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `apimart_multimodel_run.py` | APIMart 多模型生图一条龙:上传参考图 -> 并行提交 -> 统一轮询 -> 下载落盘。 |
+
+```bash
+cd /root/.hermes/skills/security/ai-image-generation-api/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

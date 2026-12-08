@@ -105,3 +105,22 @@ kernel 建出来但 WS 404 的其他原因：多 worker 反代状态分裂（重
 - `scripts/jprobe.py` — Jupyter 三测 + 蜜罐判据
 - `scripts/jexec.py` — Jupyter kernel WS 执行器（XSRF cookie + Host 伪装）
 - `scripts/jterm.py` — Jupyter terminal WS 执行器
+
+---
+
+## 脚本清单
+
+本卡自带 5 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `jexec.py` | jexec: 未授权 Jupyter Notebook RCE（含 Host 校验伪装） |
+| `jprobe.py` | jprobe: 判别真 Jupyter（蜜罐过滤）。判据： |
+| `jterm.py` | jterm: 通过 Jupyter /api/terminals WS 执行命令 |
+| `panel_classify.py` | masscan -oJ 命中 → 端口探针分类（comfyui/ray/jupyter/ollama/gradio/openai_api + 版本）。 |
+| `verify_incr.py` | 增量验证 masscan 结果：JSON 指纹命中落盘去重，可重启追新行 |
+
+```bash
+cd /root/.hermes/skills/security/gpu-panel-unauth-hunting/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -57,3 +57,18 @@ description: Use when an IP may be a CDN edge, not the origin.
 ## References
 - `references/probe-recipes.md` — copy-paste commands for header triage, wildcard checks, passive sources, cert checks, block replay, proxy benchmarking.
 - `scripts/proxy_benchmark.py` — benchmark a proxy list against one URL and print the fastest working proxies.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `proxy_benchmark.py` | Benchmark a proxy list against one URL and print the fastest working proxies. |
+
+```bash
+cd /root/.hermes/skills/security/cdn-edge-origin-triage/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

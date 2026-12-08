@@ -397,3 +397,24 @@ token 若为 32 位 hex，先算 `md5(client_order_id / pf_order_id / id)` 候�
 - 报告落点
 
 加载：`skill_view(name='api-contract-mining', file_path='references/full.md')`
+
+---
+
+## 脚本清单
+
+本卡自带 7 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `codepush_update_check.py` | CodePush 热更通道探针 —— 零鉴权读当前生产发布包。 |
+| `deob_js_strings.js` | (Node 脚本) |
+| `gen_policy_wordlist.py` | Generate a policy-compliant password candidate list for a credential spray. |
+| `input_shape_matrix.py` | 输入形态旁路矩阵：服务端到底 honour 哪些输入（platform 参数 × 信任 IP 头）。 |
+| `lock_granularity_probe.py` | 锁粒度探针：判定登录锁是「账号级」还是「IP 级」。 |
+| `mine_spa_chunks.py` | SPA chunk API miner (stdlib only). |
+| `path_normalization_matrix.py` | 认证中间件路径归一化绕过探针（通用 · 只读 · 零副作用） |
+
+```bash
+cd /root/.hermes/skills/api-contract-mining/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

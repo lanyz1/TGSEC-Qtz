@@ -59,3 +59,18 @@ powershell -NoProfile -Command "Add-Type -Path 'C:\path\query_audio_endpoints.cs
 ## Support files
 - `scripts/query_audio_endpoints.cs` — CoreAudio 查询默认输出 + 全部活动端点（名字+ID+状态）
 - `references/kugou-audio-output.md` — 酷狗音频输出设置路径 + 自绘UI自动化实测记录（坐标系统、窗口漂移、Cua 0.17 限制）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `query_audio_endpoints.cs` |  |
+
+```bash
+cd /root/.hermes/skills/security/windows-audio-device-management/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

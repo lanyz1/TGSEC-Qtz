@@ -116,3 +116,18 @@ python3 scripts/chunked_multipart.py https://ORIGIN/api/common/upload HOST.TLD a
 - `references/bt-waf-chunked-multipart-2026-11.md` — 宝塔 WAF + TP6 上传面实测记录（扩展名矩阵、403 页面原文、lang/header 行为、MySQL 分诊、listener 诱饵步骤）。
 - `references/fake-local-cdn-upload-2026-11.md` — 假 `storage=local` + CloudFront/S3 落地、源站 404、G3 死判（清廉工程/uni-app+ThinkPHP）。
 - `scripts/chunked_multipart.py` — chunked multipart 上传器（可指定文件名/扩展名/content-type/body 文件）。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `chunked_multipart.py` | Chunked multipart uploader for WAF body-inspection bypass. |
+
+```bash
+cd /root/.hermes/skills/security/upload-rce-layer-triage/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

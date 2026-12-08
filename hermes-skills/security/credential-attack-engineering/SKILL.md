@@ -164,3 +164,18 @@ sock = socket.socket(); sock.bind((src_ip, 0)); sock.connect((host, port))
 
 - 决定**该不该喷**、破坏性端点纪律、覆盖矩阵、运营级口径：`pentest-execution`（优先于本技能）。
 - 现成脚本：`scripts/ssh_multi_source_ip.py` —— 多源 IP 并发、明确/不确定分类、不确定结果补测、独立 hit 文件。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `ssh_multi_source_ip.py` | 多源 IP 并发 SSH 口令验证（区分「明确失败」与「不确定」+ 不确定补测）。 |
+
+```bash
+cd /root/.hermes/skills/security/credential-attack-engineering/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

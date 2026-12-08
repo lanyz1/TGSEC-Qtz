@@ -97,3 +97,18 @@ done
 - **站上没利用代码**：这类站是索引+解读，payload 全在外链仓里；卡里必须写清「去哪拿 PoC」。
 
 实战记录：`references/threatwire-20261101.md`。脚本：`scripts/sitemap_enum.py`。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `sitemap_enum.py` | sitemap_enum.py — 枚举一个站点的全部 sitemap URL，按 lastmod 筛时间窗。 |
+
+```bash
+cd /root/.hermes/skills/security/intel-site-harvest/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

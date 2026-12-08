@@ -29,3 +29,19 @@ Output format:
 3. Result: $STATUS
 Files: $PATHS
 ```
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `auto_crack.py` | full-crack: auto crack.py |
+| `crack_workflow.py` | full-crack: crack workflow.py |
+
+```bash
+cd /root/.hermes/skills/security/full-crack/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

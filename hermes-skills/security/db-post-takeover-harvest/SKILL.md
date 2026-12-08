@@ -109,3 +109,18 @@ join 资产表标出哪些节点带卡/支付宝——只有这些能落地核�
 - `mysql-pentesting` / `sqli-sql-injection` — 服务面与注入面
 - `business-logic-payment` — 支付/资金逻辑洞
 - `data-ledger-integrity` — 计数与合并口径
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `db_triage.py` | DB 接管后的一次性分诊：盘点 + PII 列扫 + 填充率 + 写入门闸。 |
+
+```bash
+cd /root/.hermes/skills/security/db-post-takeover-harvest/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

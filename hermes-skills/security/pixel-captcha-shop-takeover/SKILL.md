@@ -111,3 +111,19 @@ H = {"X-Forwarded-For": fake_ip, "X-Real-IP": fake_ip, "CF-Connecting-IP": fake_
 - 判定真路由必须**双代理交叉验证**：真路由 200/302 稳定复现；应用 404 = 22KB「页面不存在」；nginx 拉黑 = 548B
 - 加 `Cache-Control: no-cache` + 随机 query **挡不住**已缓存条目，必须换 2 个不同出口复测
 - `pkill -f <marker>` 会匹配到自身 shell 命令行 → 用 `[p]attern` 写法
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `captcha_5x7.py` | acc911.com 验证码：150x50，4 字固定位置/颜色，5x7 点阵（4x4 像素/点） |
+| `tg_oauth_confirm.py` | 用法: python tg_oauth_confirm.py <session> <api_id> <api_hash> <shop_tg_login_url> <proxy> |
+
+```bash
+cd /root/.hermes/skills/security/pixel-captcha-shop-takeover/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

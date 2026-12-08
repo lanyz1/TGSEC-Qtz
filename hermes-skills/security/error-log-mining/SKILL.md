@@ -351,3 +351,18 @@ def mine_error_log(txt):
 - Server paths MUST match the known directory structure (e.g., `/home/user/public_html/`).
 - Document the error log URL, file size, date range, and key findings for the report.
 - API keys from error logs are almost always production keys (unlike JS bundle keys which are often restricted).
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `mine_error_log.py` | Error log credential miner — extracts DB creds, API keys, SQL, emails, paths. |
+
+```bash
+cd /root/.hermes/skills/security/error-log-mining/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

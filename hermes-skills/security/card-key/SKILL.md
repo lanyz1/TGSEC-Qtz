@@ -32,3 +32,19 @@ Algorithm: $ALGO | Checksum: $CHECK
 Generated: $COUNT keys → $PATH/keys.txt
 Verified: $VERIFIED/$TESTED valid
 ```
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cdkey_gen.py` | card-key: cdkey gen.py |
+| `key_validator.py` | card-key: key validator.py |
+
+```bash
+cd /root/.hermes/skills/security/card-key/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -268,3 +268,19 @@ Fetch the stage-2 JS and run it in node with stubs (`global.Image`, `location`, 
 - Admin actions are usually not reachable with a user token; do not spend the budget on BFLA before the XSS plant is complete (verified: 1049 actions × GET+POST → only self-scoped endpoints).
 - **同源 HTML 文件 = 潜在 XSS，但不等于可执行 XSS。** 上传口接受 `.html`/`.svg`、文件也真的能 200 取回，只证明「文件被同一 origin 托管」；能不能执行取决于渲染方（详见 §4b-quater）。先花两分钟读后台那一列的渲染代码，比埋完等一周快得多。
 - **埋在别人浏览器里的探针只有一次机会：第一版就必须回传所有响应。** 不要一开始就用 `if(b.size>100)` 过滤——RuoYi 系接口缺 `X-Requested-With: XMLHttpRequest` 时只回 85 字节小错误，会被过滤器全部吃掉，日志里只剩 HTML，看起来像「接口不存在」。先 XHR + `withCredentials` + `X-Requested-With` 做诊断轮，把 `:empty`/`:xhrerr`/`:exc` 也打标签，确认响应形状后再收紧。后台页面 HTML 内联的 `var prefix/listUrl/exportUrl/exportAll` 是接口真名的权威来源（详见 `references/https-xss-chain-ruoyi-2026-11.md` §9）。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `filter_ladder.py` | Content-filter ladder probe for a single JSON field. |
+| `https_payload_server.py` | HTTPS payload host + same-origin exfil log (for stored-XSS into an HTTPS admin panel). |
+
+```bash
+cd /root/.hermes/skills/security/stored-xss-field-planting/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

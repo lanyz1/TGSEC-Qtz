@@ -194,3 +194,18 @@ openssl x509 -in c.crt -noout -pubkey | openssl rsa -pubin -noout -modulus   # �
 - 收款链上游溯源 → `payment-collection-chain-tracing`
 - 平台自身出金链（会员侧能提多少）→ `payout-rail-capability-triage`
 - 证明到「能付款」为止；真要动钱按授权口径另派
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `ali_openapi.py` | 支付宝商户 OpenAPI 凭据作业器 — 证书模式签名 / 零资金权限探针 / 官方账单下载。 |
+
+```bash
+cd /root/.hermes/skills/security/alipay-merchant-api-credential-ops/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

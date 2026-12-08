@@ -98,3 +98,18 @@ This user pushes with `？` and expects motion. Send a short numeric progress li
 - A single check-host node answering a China IP in ~2ms is a transparent proxy on that node, not a live host. Cross-check 5+ nodes; near-zero latency across borders is the tell.
 - Open-proxy lists are mostly non-forwarders: a 200 whose body is the proxy's own device page (`<title>ZXHN H168N`, `<title>DSL Router`, vendor config UIs) proves it never forwarded anything. Validate every proxy against a control URL and inspect the body, not just the status code — and treat a whole CN proxy list that fails the control as stale rather than as "the target is blocked in China".
 - A host that answers 80/443 on a shared-hosting /24 is not the target: fingerprint every host with the target's own Host header *and* the target's known block-page size before calling anything an origin.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `checkhost_probe.py` | Multi-node liveness + GeoDNS edge discovery via check-host.net. |
+
+```bash
+cd /root/.hermes/skills/security/cdn-fronted-target-triage/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

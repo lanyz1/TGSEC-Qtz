@@ -81,3 +81,19 @@ grep -oP '.{280}<endpoint 路径>.{480}' index-*.js                             
 - JS 混淆（obfuscator.io）去混淆 → `js-deobfuscation`
 - 逆向任务路由（webpack/前端加密）→ `reverse-skill`（js-reverse）
 - 管理面（OpenMetadata/Grafana/Airflow 等）测试 → `oss-deployed-app-audit`
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `capture_net.py` | Playwright headless: capture XHR/fetch/WS traffic for API surface mapping. |
+| `extract_js_strings.py` | Extract string literals + path/API tokens from (minified) JS for API surface mapping. |
+
+```bash
+cd /root/.hermes/skills/security/spa-js-api-mapping/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -248,3 +248,18 @@ nginx 层，不代表业务拒绝。
   走用户自有技能 `dart-flutter-reverse`。
 - `scripts/cs_tenant_harvest.py` — 一条命令跑完「租户表 → 坐席表 → 每租户欢迎语/APP 直链/toAgentID」，
   结果落 JSON，可重跑。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cs_tenant_harvest.py` | 客服 SaaS 多租户枚举：租户表 → 坐席表 → 每租户欢迎语/toAgentID/URL。 |
+
+```bash
+cd /root/.hermes/skills/security/cs-saas-tenant-enumeration/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

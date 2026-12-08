@@ -139,3 +139,18 @@ whoami  # Colab/Docker 常直接是 root
 
 - https://github.com/Iyashinouta/sd-colab-commands-browser（命令执行扩展源码）
 - SD WebUI `/internal/sysinfo-download` 是**内置端点**（非扩展），源码在 `modules/sysinfo.py`
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `colab.py` | [已合并] scripts/colab.py —— 2026-10-21 合并中未落盘，别当成可用工具。 |
+
+```bash
+cd /root/.hermes/skills/security/stable-diffusion-webui-rce/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

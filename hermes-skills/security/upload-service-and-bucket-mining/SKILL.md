@@ -82,3 +82,18 @@ Treat **list / read / write / delete** as four separate verdicts and report them
 - Verb verdict line: `list OK / read OK / write OK (self-cleaned) / delete disabled`.
 - Key inventory (`key`, size, mtime) and the harvested-PII CSV with one row per image.
 - A short note on where the credential chain terminates (looted account / team view / blocked by level gate).
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `bucket_screenshot_harvest.py` | Harvest PII/credentials from user-uploaded screenshots in an anonymously |
+
+```bash
+cd /root/.hermes/skills/security/upload-service-and-bucket-mining/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

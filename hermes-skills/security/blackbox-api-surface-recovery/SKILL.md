@@ -109,3 +109,18 @@ treat noise as noise and do not build a spray on it.
 - Don't report "route exists" from `token不能为空`; see §1.
 - Don't treat "field accepted" as "value valid"; identical strings often cover both.
 - Don't spend a spray on a version middleware — solve it with a header, not with requests.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `keyname_bisect.py` | Recover an unknown JSON field name from a black-box API via the all-keys + bisect oracle. |
+
+```bash
+cd /root/.hermes/skills/security/blackbox-api-surface-recovery/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

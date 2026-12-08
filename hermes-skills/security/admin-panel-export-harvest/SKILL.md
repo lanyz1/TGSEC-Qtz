@@ -91,3 +91,18 @@ planFollow / product / vip / feedback / message / authorizationCode。
 
 ## 支持文件
 - `scripts/xlsx_dump.py` — inlineStr / 共享串 / 数字单元格三态解析，输出 CSV + 行数统计。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `xlsx_dump.py` | Dump any xlsx (inlineStr / sharedStrings / numeric) into CSV + row stats. |
+
+```bash
+cd /root/.hermes/skills/security/admin-panel-export-harvest/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

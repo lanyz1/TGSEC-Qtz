@@ -118,3 +118,18 @@ Steps:
 
 - `scripts/extract_tls_sni.py` — parse a netsh ETL into unique connections + TLS SNI domains
 - `references/qingyun-case-study.md` — worked example: 轻云3.8 PUBG tool (PyInstaller6+Nuitka, webview2_token bypass, NiceGUI driving, proxy-masked server discovery)
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `extract_tls_sni.py` | Parse a netsh trace ETL into unique network connections + TLS SNI domains. |
+
+```bash
+cd /root/.hermes/skills/security/windows-binary-reversing/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

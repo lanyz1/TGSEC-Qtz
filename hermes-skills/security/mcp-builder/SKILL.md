@@ -250,3 +250,21 @@ Load these resources as needed during development:
  - XML format specifications
  - Example questions and answers
  - Running an evaluation with the provided scripts
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `connections.py` | Lightweight connection handling for MCP servers. |
+| `evaluation.py` | MCP Server Evaluation Harness |
+| `example_evaluation.xml` |  |
+| `requirements.txt` |  |
+
+```bash
+cd /root/.hermes/skills/security/mcp-builder/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

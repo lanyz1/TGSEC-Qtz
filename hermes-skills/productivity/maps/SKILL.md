@@ -195,3 +195,18 @@ python ~/.hermes/skills/maps/scripts/maps_client.py search "Statue of Liberty"
 python ~/.hermes/skills/maps/scripts/maps_client.py nearby --near "Times Square" --category restaurant --limit 3
 # Should return a list of restaurants within ~500m of Times Square
 ```
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `maps_client.py` | maps_client.py - CLI tool for maps, geocoding, routing, POI search, and more. |
+
+```bash
+cd /root/.hermes/skills/productivity/maps/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

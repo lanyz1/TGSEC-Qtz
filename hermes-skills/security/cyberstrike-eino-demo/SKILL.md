@@ -77,3 +77,20 @@ L2=技能柜可检索且有 frontmatter。证据进案卷 `测绘/`。
 
 这是技能包装结构演示，不是打站专卡。写卡规范走 `docs/playbooks/技能工程规范.md`。
 盘点：`python3 tools/ops/skill_catalog.py doctor`
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `check-env.sh` | Demo only — not executed by CyberStrike server; safe to display when previewing the skill package. |
+| `payloads.txt` |  |
+| `report-snippet.json` |  |
+
+```bash
+cd /root/.hermes/skills/security/cyberstrike-eino-demo/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

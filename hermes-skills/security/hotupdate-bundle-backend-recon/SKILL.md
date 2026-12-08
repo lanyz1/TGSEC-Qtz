@@ -34,3 +34,18 @@ Use when an APK/IPA is a shell (DCloud/uni-app, Flutter, packed dex) or the inst
 
 - `references/uni-app-wgt-layout.md` — bundle layout, extraction commands, exact fields to grep, and the server-side config keys that point at other bundles.
 - `scripts/mine_wgt.py` — download a wgt/zip and print manifest version, `API_BASE_URL`, hosts, and deduped endpoints.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `mine_wgt.py` | Download a uni-app wgt/zip and print manifest version, API base, hosts, endpoints. |
+
+```bash
+cd /root/.hermes/skills/security/hotupdate-bundle-backend-recon/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

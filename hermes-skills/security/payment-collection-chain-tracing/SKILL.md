@@ -140,3 +140,19 @@ EOF
 
 ## 附带产出
 收款链常和"下一层漏斗"绑在一起: 充值成功页/客服消息里会出现税费、保证金、解冻费的收款入口 ⇒ 把每个收费节点的渠道号单独记一行, 这些是二次收割的定价证据。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `emvco_qr_decode.py` | EMVCo / UnionPay / 本地 QR 支付码解码。 |
+| `mchid_oracle_enum.py` | 通用 mchId 存在性枚举器 —— 支付网关查单接口三态 oracle。 |
+
+```bash
+cd /root/.hermes/skills/security/payment-collection-chain-tracing/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

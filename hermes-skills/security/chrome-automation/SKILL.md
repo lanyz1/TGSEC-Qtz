@@ -214,3 +214,25 @@ AGENT_BROWSER_HOME=$AB_HOME ./bin/agent-browser --cdp 9222 screenshot /tmp/resul
 - Profile Management
 
 加载：`skill_view(name='chrome-automation', file_path='references/full.md')`
+
+---
+
+## 脚本清单
+
+本卡自带 8 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `README.md` |  |
+| `auto-install-mac.sh` | 已停用：不要往 ~/.claude 装 Rust/pnpm/agent-browser。 |
+| `auto-install-windows.ps1` | (PowerShell 脚本) |
+| `connect_chrome.sh` | Connect to or start Chrome with remote debugging |
+| `install-scripts.md` |  |
+| `setup.sh` | Setup agent-browser for Chrome automation |
+| `start-chrome-mac.sh` | 独立作业 profile，默认不拷个人 Chrome 主号（防漏 Cookie）。 |
+| `start-chrome-windows.ps1` | (PowerShell 脚本) |
+
+```bash
+cd /root/.hermes/skills/security/chrome-automation/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

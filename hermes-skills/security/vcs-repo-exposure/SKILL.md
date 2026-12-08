@@ -157,3 +157,18 @@ python3 scripts/git_walk_dump.py https://target/.git/ ./out --all      # 全量�
 | `recon-discriminators` | 判读总纲(含 `references/cdn-origin-and-waf-discriminators.md`:CDN 边缘 vs 真源站、WAF 页面分类) |
 | `path-traversal-pentest` | 路径穿越与 LFI(把落地 `.txt` 升级成 shell 的那一环) |
 | `php-security-audit` / `php-webapp-security-audit` | PHP 源码审计方法论 |
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `git_walk_dump.py` | 手工 dump 暴露的 .git 仓库 —— git-dumper 跑不通时的备用方案。 |
+
+```bash
+cd /root/.hermes/skills/security/vcs-repo-exposure/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

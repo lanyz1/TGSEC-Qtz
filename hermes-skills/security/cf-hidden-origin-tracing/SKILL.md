@@ -60,3 +60,20 @@ cookie contents**, **in-app config endpoints**, and **proof-of-death for candida
 能把泛域名证书下签发过的具体子域连根扒出来，含从未公开链接、DNS 已经不解析的隐藏镜像。
 
 > 全文较大（44559 字符），已分 2 片：`references/parts/index.md`（每片约 12KB）。整包仍可读 `references/full.md`。
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `host_differential_probe.py` | Host-differential vhost prober — the md5 control for CDN-origin hunting. |
+| `link_farm_miner.py` | Link-farm miner: given N known SEO-farm pages, find the domain pool the same buyer owns. |
+| `triple_fp_verify.py` | Triple fingerprint gate for CF-hidden static SEO landers. |
+
+```bash
+cd /root/.hermes/skills/security/cf-hidden-origin-tracing/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -254,3 +254,21 @@ ls -1 "$PWD"/slide-*.jpg
 ## Dependencies
 
 `pptxgenjs` (npm, preinstalled — install only if `require('pptxgenjs')` fails) · `markitdown[pptx]`, `Pillow`, `defusedxml`, `lxml` (pip — text dump, thumbnail, clean, validate) · LibreOffice (`soffice`, auto-configured for sandboxed environments via `scripts/office/soffice.py`) · `pdftoppm` (Poppler)
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `__init__.py` | (无 docstring) |
+| `add_slide.py` | Add a slide to a PPTX: duplicate an existing slide or instantiate a layout. |
+| `clean.py` | Remove unreferenced files from an unpacked PPTX directory. |
+| `thumbnail.py` | Create thumbnail grids from PowerPoint presentation slides. |
+
+```bash
+cd /root/.hermes/skills/security/pptx/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

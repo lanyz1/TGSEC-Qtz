@@ -145,3 +145,19 @@ done
 定时弹窗 = 计划任务在拉 console 程序；**先 `Get-ScheduledTask` 盘 Action，再读入口 exe 的 PE `Subsystem`**
 （`cmd`/`.bat`/`powershell` 恒 3=弹，`wscript` 恒 2=安全；**`pythonw.exe` 这个名字不算数**，venv 里的实测是 3），
 用 `LastRunTime` + 产物日志 mtime 互钉证明它还在不在跑，改入口（不砍功能）去掉窗，全程系统级改动先获同意。
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `audit_scheduled_tasks.py` | audit_scheduled_tasks.py -- 体检本机所有非 Microsoft 计划任务， |
+| `console_flash_watch.py` | 闪窗观测器 —— 跨触发点实测"到底有没有可见控制台窗口弹出"。 |
+
+```bash
+cd /root/.hermes/skills/security/windows-scheduled-task-ops/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

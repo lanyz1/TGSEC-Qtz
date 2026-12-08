@@ -166,3 +166,18 @@ nc -zvw3 <IP> <port>                             # 超时 vs 秒拒，两者结�
 
 - `site-triage-fast` — **正向最快**：从域名到「栈 + 面 + 下一步」的 3 分钟流水线（本卡管结论可信度，它管先打哪）
 - `proxy-pool-rotation` — 代理池本身的部署、轮换与出口管理（本技能管**探测结论可信度**，它管**中间层怎么搭**）
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `probe_control_test.py` | 探针对照组测试 —— 检测中间层(代理/网关)是否在撒谎 |
+
+```bash
+cd /root/.hermes/skills/security/host-reachability-verification/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

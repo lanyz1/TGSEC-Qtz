@@ -75,3 +75,19 @@ e. deobfuscated.js 里 grep:`clientapi`、`/api`、URL、密钥、`getinfo`/`inh
 - `scripts/acorn_inject_exports.js` — acorn 精确注入导出桩(可直接跑)
 - `scripts/js_decode.py` — 自定义字母表 base64+URI 解码器(与 Node 交叉验证过)
 - `references/case-niwsiq-obfuscatorio.md` — 完整实战案例(全部数字/命令/踩坑)
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `acorn_inject_exports.js` | (Node 脚本) |
+| `js_decode.py` | obfuscator.io 自定义字母表 Base64 + URI 解码器(Python 复刻,已与 Node 交叉验证 200/200)。 |
+
+```bash
+cd /root/.hermes/skills/security/js-deobfuscation/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -240,3 +240,18 @@ zip -j session_package.zip *.json *.session manifest.json
 - DC5: `91.108.56.150:443`（标准）
 - DC2: `149.154.167.50:443`（标准）
 转换后文件中的 addr/port 应与 StringSession 解码一致，不一致即为解析错误。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `batch_convert_stringsessions.py` | Batch convert StringSession list -> .session files + JSON cards + manifest |
+
+```bash
+cd /root/.hermes/skills/security/tg-session-asset-engineering/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

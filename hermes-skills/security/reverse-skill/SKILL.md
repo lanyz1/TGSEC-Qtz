@@ -149,7 +149,7 @@ bash /root/reverse-skill/skills/scripts/refresh-tool-index.sh
 
 读完本文件后，不允许只回复“已读/已理解”。必须按顺序执行：
 
-1. `NOW`：跑平台原生 router（Windows `scripts/master-route.ps1`；Linux/macOS/Kali `scripts/master-route.sh`），从 `config/routing.json` 定 PRIMARY；疑难再读 `routing.md` 三轴附录。
+1. `NOW`：跑平台原生 router（Windows（本仓 `master-route.ps1`）；Linux/macOS/Kali（本仓 `master-route.sh`）），从 `config/routing.json` 定 PRIMARY；疑难再读 `routing.md` 三轴附录。
 2. `NOW`：平台原生 `case-init` 落地当前分析项目的 `work/<case>/scope.md`；**auth 未 granted 禁止对目标 ACT**。本地离线样本使用 `offline-sample` preset + explicit sample；Force 不得绕过硬门。
 3. `ACT`：立即打开 PRIMARY `SKILL.md` 执行 ACTION REQUIRED。
 4. `NEXT`：工具路径只认 `tool-index.md`；缺工具 → 平台原生 bootstrap（仅 manifest）。
@@ -224,7 +224,7 @@ bash /root/reverse-skill/skills/scripts/refresh-tool-index.sh
 
 遇到逆向、CTF、抓包、前端签名、APK 改包、二进制分析类任务时，先按这个顺序进入：
 
-1. 平台原生 router（Windows `scripts/master-route.ps1`；Linux/macOS/Kali `scripts/master-route.sh`）→ PRIMARY（`config/routing.json`）
+1. 平台原生 router（Windows（本仓 `master-route.ps1`）；Linux/macOS/Kali（本仓 `master-route.sh`））→ PRIMARY（`config/routing.json`）
 2. 平台原生 `case-init` → `scope.md`
 3. 打开 PRIMARY `SKILL.md`
 4. 疑难时读 `routing.md`，需要本机路径时读 `tool-index.md`
@@ -330,3 +330,21 @@ bash <package-root>/kali/scripts/bootstrap-reverse.sh 工具名 --start-services
 - [ ] 我是否在路由成功后读取了目标 skill 的 SKILL.md？
 - [ ] 路由未命中时，我是否提议了新增 skill 而非强行匹配？
 - [ ] 我是否基于 `tool-index` 使用了真实工具路径？
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `bootstrap-manifest.json` |  |
+| `bootstrap-reverse.sh` | [已合并] scripts/bootstrap-reverse.sh —— 2026-10-21 合并中未落盘，别当成可用工具。 |
+| `master-route.sh` | [已合并] scripts/master-route.sh —— 2026-10-21 合并中未落盘，别当成可用工具。 |
+| `refresh-tool-index.sh` | [已合并] scripts/refresh-tool-index.sh —— 2026-10-21 合并中未落盘，别当成可用工具。 |
+
+```bash
+cd /root/.hermes/skills/security/reverse-skill/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -46,3 +46,18 @@ Class: unauthenticated installer endpoint + SSRF (port oracle) + potential arbit
 ## References
 - `references/zms8-installer-case.md`
 - `scripts/rogue_mysql.py`
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `rogue_mysql.py` | Rogue MySQL server: complete auth, then answer the first COM_QUERY with a |
+
+```bash
+cd /root/.hermes/skills/security/installer-endpoint-abuse/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

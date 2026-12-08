@@ -92,3 +92,18 @@ function a9_0x32a9(i){ return a9_0x49d0()[i - 0xaf]; }                  // 偏�
 | 隐藏接口清单 | `spa-js-api-mapping` / `api-param-name-discovery` |
 | 上传字段 | `upload-to-execution-lastmile` |
 | 路径变量型接口 | `api-authz-idor-testing` |
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `js_string_array_decode.py` | Static decoder for obfuscator.io / javascript-obfuscator string-array obfuscation. |
+
+```bash
+cd /root/.hermes/skills/security/frontend-bundle-static-deobfuscation/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

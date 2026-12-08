@@ -435,3 +435,38 @@ def _read_body(h):
 - `references/reachability-and-actionability-2026-12-08.md` — 可达率口径修正 + 整改实操
 
 历史 references 37 份（`channel-deadlocks.md`、`library-merge-playbook.md`、`split-01..08-section.md`、`fleet-parity-orphan-node.md` 等）同目录，`ls references/` 查看。
+
+---
+
+## 脚本清单
+
+本卡自带 21 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `actionability_scan.py` | 调得到 ≠ 用得到：扫全库正文，看每张卡里有没有能直接执行的东西。只读。 |
+| `add_meta_triggers.py` | 把 TTP 关键词补进卡片 frontmatter 的 tags —— 让现场口语能检索到。 |
+| `archive_full.py` | 把 card_diff.json 里「包内更全」的卡归档成 <skill>/references/full.md，并在主卡插指引行。 |
+| `audit_enabled_ops_coverage.py` | Audit enabled skill cards' tools/ops references (portable stdlib + PyYAML). |
+| `audit_external_ops_refs.py` | Audit skill cards for references to external ops/playbook paths. |
+| `audit_session_skill_calls.py` | 会话级技能调用审计 — 回答「渗透过程中到底调没调技能库/知识卡」。 |
+| `audit_skill_paths.py` | Audit absolute /root paths referenced by skill markdown files. |
+| `chain_node_recall_matrix.py` | chain_node_recall_matrix.py — 链路节点召回矩阵（只读，不改库） |
+| `diff_cards.py` | 技能包吸收：md5 内容级比对包内 SKILL.md 与本地库，四分类 + 包内更全清单。 |
+| `full_reachability_audit.py` | 全库反向可达测试：用每张卡自己的描述里最稀有的词当现场说法，看检索能否把它调出来。 |
+| `library_index_health.py` | 技能库索引健康检查（只读；--fix 触发重建）。 |
+| `library_repo_diff.py` | 本地技能库 vs TGSEC 仓库 全量对账 |
+| `prepush_plaintext_scan.py` | 推送前明文闸：拦住真实目标 IP / PII / 凭据 / 私钥，豁免卡名数字与公开 URL。 |
+| `prompt_index_probe.py` | 读 state.db 里渲染后的系统提示，量出模型实际看到的技能目录。 |
+| `route_eval.py` | 现场口语评测：用渗透现场的说法（不是卡片名）测路由命中率。 |
+| `route_eval_long.py` | 长任务/长跑作业场景的现场口语检索评测。 |
+| `split_oversized_skill.py` | Split an oversized SKILL.md into references/ parts by H2 blocks, with verification. |
+| `trim_execute.sh` | 技能库裁卡执行器：解析 → 备份 → 删 → 清单 → 重建 → 门禁 |
+| `trim_scan.py` | 只读裁卡扫描：重复簇 / 桩卡 / 零使用重资产 / 体积账。不删任何东西。 |
+| `ttp_metadata_check.py` | TTP 元数据可调率体检（吸收后必跑）。 |
+| `verify_new_card.sh` | verify_new_card.sh — 新卡落位后：查别名 → 重建索引 → 三路召回自证 |
+
+```bash
+cd /root/.hermes/skills/software-development/skill-library-invocation-audit/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

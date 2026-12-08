@@ -137,3 +137,27 @@ or framing.
  scope, and worth saying so if the user seems to expect them.
 - Ecosystems other than npm, PyPI, and Go; say the ecosystem is unsupported rather than
  improvising an audit for it.
+
+---
+
+## 脚本清单
+
+本卡自带 10 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `collect.py` | Collect supply-chain risk signals for a project's direct dependencies. |
+| `model.py` | Tri-state signal model and the checks that keep a report honest. |
+| `pyproject.toml` |  |
+| `render.py` | Turn a collector artifact into a Markdown supply-chain report. |
+| `sources.py` | Data-source adapters. Each returns measurements; none decides risk. |
+| `test_collect.py` | Collector tests: manifest parsing, signal judgement, and the offline pipeline. |
+| `test_model.py` | Invariant tests for the tri-state model. |
+| `test_render.py` | Renderer tests: every flag reaches a reader, and no wording outruns the data. |
+| `test_sources.py` | Source-adapter tests: identifier parsing, the caching client, and OSV batching. |
+| `uv.lock` |  |
+
+```bash
+cd /root/.hermes/skills/security/supply-chain-risk-auditor/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

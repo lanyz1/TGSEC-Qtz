@@ -75,3 +75,18 @@ python3 scripts/skew_probe.py https://target/api/health --host-compare www.baidu
 - 对齐时钟后**立刻**重试,不要等下一轮;30s 步长在边界附近抖动,连打 2-3 次比只打一次稳。
 - 校准结果写进**单一共享常量**(一个 `skew.py` / 配置项,所有脚本与函数 import 它),而不是每个脚本/每个 mint 函数各写一遍:多份时钟修正并存时,漏写的那一处会把**自己的 bug 伪装成服务端拒绝**(报「验证码错误」),让人回头去怀疑 secret / 算法,白跑几轮。页内(浏览器侧 mint)与后端脚本侧两处用同一个值,并在报告里披露 skew —— 后续复现依赖它;报「谷歌验证码错误」时**先 grep 自己所有算码处**是否都乘上了 skew。
 - 用 `requests` 测钟时把 `trust_env` 关掉并显式给代理,否则系统代理会静默接管出口,测到的是代理的钟。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `skew_probe.py` | skew_probe.py -- 测目标服务器时钟偏差, 并给出 TOTP 候选码。 |
+
+```bash
+cd /root/.hermes/skills/security/time-sensitive-credential-diagnostics/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

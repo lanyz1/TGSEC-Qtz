@@ -26,3 +26,21 @@ Packer: $PACKER | Strings: $COUNT | Entry: $EP
 Key functions: $FUNCTIONS
 Analysis: $PATH/report.md
 ```
+
+---
+
+## 脚本清单
+
+本卡自带 4 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `disasm_guide.py` | [已合并] scripts/disasm_guide.py —— 2026-10-21 合并中未落盘，别当成可用工具。 |
+| `packet_hook.py` | [已合并] scripts/packet_hook.py —— 2026-10-21 合并中未落盘，别当成可用工具。 |
+| `reverse_workflow.py` | full-reverse: reverse workflow.py |
+| `unpacker.py` | [已合并] scripts/unpacker.py —— 2026-10-21 合并中未落盘，别当成可用工具。 |
+
+```bash
+cd /root/.hermes/skills/security/full-reverse/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

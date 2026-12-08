@@ -37,3 +37,18 @@ description: Use when 要给实物找全网真实实拍图,或判断商品图是
 - 同时出两件:`scripts/bing_image_harvest.py` 生成的 `00_gallery.html`(用 `::preview{file=...}` 内嵌聊天)+ 手写的 `货源与实拍索引.txt`(可点击链接 + 渠道/门槛说明写进文件,不要只留在聊天)。
 - 聊天里只内嵌 3–5 张最贴近的图(`MEDIA:<绝对路径>`),不要全铺。
 - 用户只说「找一下」时不要中途发问:三条线抓齐、图册落盘,最后再问一句方向。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `bing_image_harvest.py` | Bing 图库批量抓取 -> 下载 -> md5 去重 -> 出总览图册 (stdlib only). |
+
+```bash
+cd /root/.hermes/skills/productivity/product-photo-sourcing/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

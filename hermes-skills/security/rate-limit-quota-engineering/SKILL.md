@@ -196,3 +196,18 @@ than reporting the endpoint as closed.
 - `scripts/paced_sweeper.py` — multi-channel paced sweeper: config JSON in, per-channel rate,
   adaptive 429 backoff, body-order classification, HIT/expiry stop conditions.
 - `references/case-jinmaiyuan-buckets.md` — measured bucket/channel numbers from a live case.
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `paced_sweeper.py` | Paced multi-channel quota sweeper. |
+
+```bash
+cd /root/.hermes/skills/security/rate-limit-quota-engineering/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

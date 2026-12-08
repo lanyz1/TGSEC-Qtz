@@ -96,3 +96,18 @@ pymongo 4.x 硬性要求 wire version ≥8，MongoDB 4.0/4.1 **直接拒连**。
 - `network-pentest`：上游的端口扫描 / 服务枚举环节
 - `password-cracking`：拿到哈希之后的离线阶段
 - `heapdump-credential-hunter`：拿到可复用连接串的上游来源
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `mongo_scram_client.py` | MongoDB 裸 wire 协议客户端 —— pymongo 4.x 拒连 MongoDB <=4.1 (wire version <=7) 时使用。 |
+
+```bash
+cd /root/.hermes/skills/security/raw-wire-protocol-probing/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

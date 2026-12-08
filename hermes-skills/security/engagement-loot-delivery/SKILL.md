@@ -158,3 +158,20 @@ join 断了，而不是业务为空。直接跑 `scripts/verify_delivery_pack.py
 - 用 `utf-8` 而非 `utf-8-sig` 写 CSV → Excel 里中文列名全是乱码，用户第一眼就以为数据坏了。
 - 只发一个巨型 zip → 超过传输上限或用户解不开；分件 + 附清单才是稳的。
 - 面板/后台能暴露的表 = 全部可得；**密码哈希/salt、KYC 证件扫描件常属库内未暴露列/表**，需 root 或 DB。汇报时如实标注「未取得」及原因，别含糊成「全部拿到」。
+
+---
+
+## 脚本清单
+
+本卡自带 3 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `ranged_download_server.py` | 单文件 Range 下载服务（交付包 → 下载链接） |
+| `stream_json_array.py` | 流式迭代「单行巨型 JSON 数组」dump —— 几百 MB 写在一行的那种，json.load 会炸。 |
+| `verify_delivery_pack.py` | 交付包校验器 —— 发货前跑一遍，别把 join 断掉的表发出去。 |
+
+```bash
+cd /root/.hermes/skills/security/engagement-loot-delivery/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

@@ -69,3 +69,19 @@ python3 scripts/cn_proxy_pool.py get  https://<api>/v1/captcha # 带轮换请求
 - `scripts/subdomain_geo_pivot.py` — 枚举 + 逐主机测地域墙（含 CNAME 分类）
 - `scripts/cn_proxy_pool.py` — 中国住宅代理池（取批 / 筛活 / 轮换取用）
 - `references/hongchuan-sscavu-2026-10.md` — 实战细节与实战数字
+
+---
+
+## 脚本清单
+
+本卡自带 2 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `cn_proxy_pool.py` | 中国住宅代理池（dmdaili 接口）——取批 / 筛活 / 轮换取用。 |
+| `subdomain_geo_pivot.py` | CN 站地域墙 → 子域跳板。 |
+
+```bash
+cd /root/.hermes/skills/security/cdn-geo-block-subdomain-pivot/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

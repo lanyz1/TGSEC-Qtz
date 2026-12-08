@@ -70,3 +70,18 @@ description: >-
 ## 支持文件
 - `scripts/i18n_template.js` — SPA 注入脚本模板（词条表+按钮+翻译+MutationObserver）
 - `references/vida-finalvnc-panel-deploy.md` — vida C&C 面板（FastAPI+React+AndroidRAT）部署与 APK 重建全流程
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `i18n_template.js` | (Node 脚本) |
+
+```bash
+cd /root/.hermes/skills/security/web-ui-i18n-injection/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

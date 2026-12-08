@@ -85,3 +85,18 @@ Flutter 不走系统证书库，普通代理抓不到。要 hook 必须定位 `S
 - ✅ 无 IDA：遍历 PT_LOAD 算 `VA - p_vaddr + p_offset`
 - 定位特征：`SSL_write` 附近有 `SSL_get_error` / `SSL_do_handshake` 错误串；`SSL_read` 附近有 `SSL_ERROR_WANT_READ`。
 - 完整流程与 Frida 路线 → `mobile-ssl-traffic-analysis`
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `decrypt_b64_candidates.py` | Try decrypting base64 blobs with candidate AES keys/modes (anti-block list pattern). |
+
+```bash
+cd /root/.hermes/skills/security/flutter-app-reverse/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```

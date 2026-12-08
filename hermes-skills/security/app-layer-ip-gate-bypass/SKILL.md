@@ -68,3 +68,18 @@ curl -s -X POST https://api.example/api/client/app/health -d '{}' \
 ## 支持文件
 
 - `scripts/xff_gate_probe.py` — 一头一测的探针骨架（基线 vs 逐头差分，输出 code/message 变化）。
+
+---
+
+## 脚本清单
+
+本卡自带 1 个脚本（`scripts/` 目录），全部可 `-h` / `--help` 查看参数。
+
+| 文件 | 用途 |
+|---|---|
+| `xff_gate_probe.py` | XFF 门型探针：先打基线，再逐头试，打印 code/message 差分。 |
+
+```bash
+cd /root/.hermes/skills/security/app-layer-ip-gate-bypass/scripts
+for f in *.py *.sh; do [ -e "$f" ] || continue; echo "=== $f"; head -3 "$f" | sed -n "/^#/p" | head -2; done
+```
