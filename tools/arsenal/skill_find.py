@@ -9,7 +9,164 @@ Usage:
 import os, re, sys, json, sqlite3, math, argparse
 from pathlib import Path
 
-DB = os.environ.get("ARSENAL_DB", "/root/.hermes/arsenal/arsenal.db")
+import functools
+
+# ── 子串误命中闸（ASCII 词边界）─────────────────────────────────────
+# 老口径是裸 `tok in text`，ASCII 短词于是吃进更长的词：
+#   word ⊂ password / wordpress、orm ⊂ ObjectStateFormatter、us/se ⊂ reuse，
+#   结果「word 报告」被 password-spray 抢走、「ORM 注入」被 ObjectStateFormatter 抢走。
+# 现在：纯 ASCII 且长度 >=3 的 token 按词边界匹配；含中文（二字组靠子串才有用）
+# 或含 -/_ 等符号的 token（cve-2024-xxx / ci/cd / ad ）保持原子串语义。
+# 开关（默认关 = 老口径）：SKILLFIND_TOKEN_BOUNDARY=1 打开 ASCII 词边界闸。
+TOKEN_BOUNDARY = os.environ.get("SKILLFIND_TOKEN_BOUNDARY", "0") == "1"
+# 正文深度计数要不要也走词边界。正文只在前 80 名里重排（造不出假候选），而英文正文里
+# 屈折形（Kerberoasting / scanners）是正常写法，卡死边界会白丢召回 —— 默认关闭，
+# 要连正文计数一起卡边界时设 SKILLFIND_BODY_BOUNDARY=1。
+BODY_BOUNDARY = os.environ.get("SKILLFIND_BODY_BOUNDARY", "0") == "1"
+# 边界口径：
+#   strict  只用 (?<![a-z0-9])tok(?![a-z0-9]) —— 字面口径。
+#           实测代价：英文屈折形全丢（kerberoasting 不再命中 kerberoast、scanners 不再
+#           命中 scanner），Set A/同口径 top3 掉 ~0.9pp，而 word⊂password、orm⊂ObjectStateFormatter
+#           这类 infix 假命中跟屈折是两回事。
+#   inflect 词边界 + 右侧英文屈折后缀白名单（s/es/ed/ing/ings/er/ers/ion/ions/ly/al）。
+#           屈折照旧命中，而 password/wordpress/ObjectStateFormatter 仍然被挡住
+#           （press 不在白名单、orm 在 ObjectStateFormatter 里是 infix，左侧边界就否了）。
+#   graded  词边界命中给满分、只被更长单词撞上的子串命中按 SUB_W 折算（默认 0.25）。
+#           既不丢「creds→credentials」「exist→existing」这种词形模糊召回，也不让
+#           password/wordpress/ObjectStateFormatter 这种撞进别人单词的命中把分吃满。
+BOUNDARY_MODE = os.environ.get("SKILLFIND_BOUNDARY_MODE", "graded")
+SUB_W = float(os.environ.get("SKILLFIND_SUB_W", "0.25"))
+_INFLECTS = ("ings", "ing", "ion", "ions", "ers", "er", "es", "ed", "ly", "al", "s", "")
+_ASCII_TOK_RE = re.compile(r"^[a-z0-9]+$", re.I)
+# 词边界判定用的「词内字符」集合（等价于正则里的 [a-z0-9] + IGNORECASE）
+_ALNUM = frozenset("abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+
+
+@functools.lru_cache(maxsize=4096)
+def _tok_pattern(tok):
+    """按 token 缓存编译好的边界正则（2657 张卡 x 多 token 不重复编译）。"""
+    core = r"(?<![a-z0-9])" + re.escape(tok)
+    if BOUNDARY_MODE == "inflect":
+        core += r"(?:ings|ing|ion|ions|ers|er|es|ed|ly|al|s)?"
+    return re.compile(core + r"(?![a-z0-9])", re.I)
+
+
+def _needs_boundary(tok):
+    return TOKEN_BOUNDARY and len(tok) >= 3 and _ASCII_TOK_RE.match(tok) is not None
+
+
+def _right_ok(text, j):
+    """右侧边界：strict 要求立刻断词；inflect 允许后面跟一个英文屈折后缀。"""
+    if BOUNDARY_MODE == "strict":
+        return j >= len(text) or text[j] not in _ALNUM
+    for sfx in _INFLECTS:
+        k = j + len(sfx)
+        if text.startswith(sfx, j) and (k >= len(text) or text[k] not in _ALNUM):
+            return True
+    return False
+
+
+def _needs_boundary_n(tok):
+    """正文计数口：多一道 BODY_BOUNDARY 开关（正文只重排已有候选，召回风险更大）。"""
+    return BODY_BOUNDARY and _needs_boundary(tok)
+
+
+def _hit(tok, text):
+    """查询词是否命中字段文本：ASCII 短词走词边界，其余保持子串。
+
+    text 需已 lower()（现有调用点都在 lower 过的字段上判断）。
+    """
+    if not tok or not text:
+        return False
+    if not _needs_boundary(tok):
+        return tok in text
+    if tok not in text:      # 便宜的子串预判：绝大多数 token 在这张卡的字段里根本不出现
+        return False
+    return _tok_pattern(tok).search(text) is not None
+
+
+def _hitw(tok, text):
+    """命中强度：1.0=词边界命中，SUB_W=只被更长单词撞上，0=没命中。
+
+    graded 模式下用它替代布尔 _hit —— 假命中的分被压低而不是清零，
+    这样「creds 撞上 credentials」这类词形模糊召回还在，但压不过真正写对词的卡。
+    """
+    if BOUNDARY_MODE != "graded":
+        return 1.0 if _hit(tok, text) else 0.0
+    if not tok or not text:
+        return 0.0
+    if not _needs_boundary(tok):
+        return 1.0 if tok in text else 0.0
+    if tok not in text:          # 便宜的子串预判先走：绝大多数 token 根本不出现
+        return 0.0
+    if _tok_pattern(tok).search(text):
+        return 1.0
+    return SUB_W
+
+
+def _hit_n(tok, text, cap=8):
+    """命中次数，封顶 cap（正文深度加分沿用 min(c,8) 的口径）。
+
+    口径与 _hit 相同，但用 find() 逐次定位再看两侧字符，代价 O(命中数)，
+    不用整段正文过一遍正则 —— 2657 张卡 x 5466 条评测查询才扛得住。
+    """
+    if not tok or not text:
+        return 0
+    if not _needs_boundary_n(tok):
+        return min(text.count(tok), cap)
+    raw = text.count(tok)
+    if not raw:
+        return 0
+    # graded 下结果 = min(n + (raw-n)*SUB_W, cap)，随 n 单调增；撞满 cap 的两种情形直接返回，
+    # 不必把正文里每一次出现都走一遍（否则 the/use 这类高频词的正文计数会把整轮评测拖慢十倍）。
+    graded = BOUNDARY_MODE == "graded"
+    if graded and raw * SUB_W >= cap:
+        return float(cap)
+    n = 0
+    L = len(tok)
+    i = text.find(tok)
+    while i >= 0:
+        j = i + L
+        if (i == 0 or text[i - 1] not in _ALNUM) and _right_ok(text, j):
+            n += 1
+            if n >= cap:
+                return float(cap)
+        i = text.find(tok, i + 1)
+    if graded:
+        return min(n + (raw - n) * SUB_W, float(cap))
+    return float(min(n, cap))
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DB = os.environ.get("ARSENAL_DB") or "/root/.hermes/arsenal/arsenal.db"
+
+# 卡片口语别名（frontmatter 的 aliases）命中权重：name 是 110、desc 是 45，
+# 别名取 name 的 0.8 倍 = 88 —— 介于两者之间：口语整句命中别名时压得住泛卡，
+# 但不会盖过卡名本身。回滚只改这一个常量（或环境变量 SKILLFIND_ALIAS_W=0 直接关掉）。
+ALIAS_W = float(os.environ.get("SKILLFIND_ALIAS_W", "88"))
+# 别名命中口径：
+#   phrase（默认）整句别名被查询包含（或查询是别名前缀）才算命中 —— 口语整句才有用；
+#   bigram        任何一个查询词是别名的子串就算（实测把 A/core96 拖垮：别名里的
+#                 "怎么/去哪/有没有" 这类二字词命中 2733 张卡，泛卡全被顶上来）；
+#   off           完全不看别名列。
+ALIAS_MODE = os.environ.get("SKILLFIND_ALIAS_MODE", "phrase")
+# 整句命中权重：整句别名对上了就是"这张卡本来就是为这句话写的"，必须压得住泛卡用
+# 共享二字词堆出来的分。实测（别名 200 条抽样 / core96）：
+#   PW=88 → 别名 top1 28.5%（打不过泛卡）    PW=400 → 74.5%   PW=700 → 80.5%
+#   PW=1000 → 86.5% top1 / 93.0% top3；core96 全程 96/96 不动。
+# 2026-12-06 复核（同一 200 条抽样；A pass700 抽样、B 240 条全程零退化）：
+#   PW=1500 → 97.5/98.5   PW=2000 → 98.5/100.0   PW=3000 → 99.0/100.0 → 默认取 2000。
+# 风险面已实测：Set A 5466 条里只有 42 条(0.77%)查询含某张卡的整段别名，
+# 其中 41 条正是本卡（加分对），1 条是错卡。0 = 沿用 ALIAS_W。
+ALIAS_PW = float(os.environ.get("SKILLFIND_ALIAS_PW", "2000")) or ALIAS_W
+# deep 正文加分要不要把 frontmatter 里的 aliases 行算进去。默认 1=剔掉：
+# 别名走独立通道（skills.aliases + body_fts 尾巴），不再重复进正文字面计数
+# （实测不剔时 core96 TOP3 96/96 → 86/96）。
+ALIAS_STRIP = os.environ.get("SKILLFIND_ALIAS_STRIP_BODY", "1") == "1"
+ALIAS_LINE_RE = re.compile(r"(?m)^aliases:[^\n]*\n?")
+# 别名 token 通道两道闸（默认全关=老行为）：idf 门槛（口语高频词不许加息）
+# 与单项加分上限（设 1.0 即"命中一个词记一份 ALIAS_W"，别名里的稀有词涨不到 88×idf 顶掉正确卡）。
+ALIAS_IDF_MIN = float(os.environ.get("SKILLFIND_ALIAS_IDF_MIN", "0"))
+ALIAS_TOKEN_CAP = float(os.environ.get("SKILLFIND_ALIAS_TOKEN_CAP", "0"))
 
 PHASES = {
     "recon":   ["recon", "enum", "discovery", "osint", "subdomain", "cdn", "origin", "fingerprint", "port", "dir", "fuzz", "asset", "space", "fofa", "shodan", "censys", "证书", "测绘", "侦察", "指纹", "子域", "源站", "目录"],
@@ -94,7 +251,10 @@ def card_text(r):
         total += len(txt)
         if total >= 600000:
             break
-    return "\n".join(chunks)
+    text = "\n".join(chunks)
+    if ALIAS_STRIP and "aliases:" in text:
+        text = ALIAS_LINE_RE.sub("", text)
+    return text
 
 def main():
     ap = argparse.ArgumentParser()
@@ -111,8 +271,14 @@ def main():
     phase = args.phase.lower() or detect_phase(q)
     db = sqlite3.connect(DB)
     db.row_factory = sqlite3.Row
-    NARROW = "id,name,description,tags,category,catalog,status,legacy,path,body_path,use_count,headings"
-    rows = [dict(r) for r in db.execute(f"SELECT {NARROW} FROM skills")]
+    NARROW = ("id,name,description,tags,category,catalog,status,legacy,path,body_path,"
+              "use_count,headings,aliases")
+    try:
+        rows = [dict(r) for r in db.execute(f"SELECT {NARROW} FROM skills")]
+    except sqlite3.OperationalError:
+        # 老库还没有 aliases 列：退回不含别名的查询，别名通道自动关闭
+        NARROW = NARROW.replace(",aliases", "")
+        rows = [dict(r) for r in db.execute(f"SELECT {NARROW} FROM skills")]
     if args.enabled_only:
         rows = [r for r in rows if r["status"] == "enabled"]
     phase_terms = PHASES.get(phase, [])
@@ -149,31 +315,67 @@ def main():
             dfn = sum(1 for b in blob_map.values() if t in b)
         idf[t] = max(0.35, math.log((n_docs + 1) / (dfn + 1)) + 0.45)
     ql = q.lower()
+    ALIAS_PHRASES = {}
+    if ALIAS_MODE != "off":
+        for r in rows:
+            a = (r.get("aliases") or "").lower().strip()
+            # 防御：builder 旧版把 yaml null 写成字符串 "None"，全库每张卡 alias 都成 "none"，
+            # 查询里只要出现 none → 全库 +ALIAS_PW → 排序退化成按其它分排（2026-12-08 实测）
+            if a and a not in ("none", "null", "nil", "~"):
+                ALIAS_PHRASES[r["id"]] = [x for x in a.split() if x]
 
     def score_row(r, heads="", exc=""):
         name = (r["name"] or "").lower()
         desc = (r["description"] or "").lower()
+        alias = (r.get("aliases") or "").lower()
         tags = (r["tags"] or "").lower()
+        # tags 的人工 token 集：查询词命中整 token（不是子串）是最强信号。
+        # 泛词如「未授权」在几百张 desc 里都出现，score_row 的 desc 通道会把它拉平；
+        # 整 token 命中能把它和「只是正文提过」区分开。
+        tag_toks = set(t for t in re.split(r"[\s,;，；|/]+", tags) if t) if tags else set()
         heads = (heads or "").lower()
         exc = (exc or "").lower()
         s = 0.0
         hit = []
         if ql and ql in name:
             s += 300; hit.append("name")
+        if ALIAS_MODE in ("phrase", "both") and len(ql) >= 4:
+            best = 0.0
+            for a in ALIAS_PHRASES.get(r["id"], ()):
+                # 强命中：整条口语短语出现在查询里。≥6 字符下限把 none/null 这类
+                # 通用词挡在外面 —— 否则「查询里恰好有这个词」就变成全库加分。
+                if len(a) >= 6 and a in ql:
+                    best = 1.0
+                    break
+                # 弱命中：查询是短语的子串，≥10 字符才给，防短词互撞。
+                if len(a) >= 10 and ql in a:
+                    best = max(best, 0.35)
+            if best:
+                s += ALIAS_PW * best; hit.append("alias")
         for t, w in terms:
             if not t:
                 continue
             wt = w * idf.get(t, 1.0)
-            if t in name:
-                s += 110 * wt; hit.append("name")
-            if t in desc:
-                s += 45 * wt; hit.append("desc")
-            if t in tags:
-                s += 40 * wt; hit.append("tags")
-            if t in heads:
-                s += 25 * wt; hit.append("head")
-            if t in exc:
-                s += 8 * wt; hit.append("body")
+            g = _hitw(t, name)
+            if g:
+                s += 150 * wt * g; hit.append("name")
+            if ALIAS_MODE in ("bigram", "both") and _hitw(t, alias) and idf.get(t, 1.0) >= ALIAS_IDF_MIN:
+                s += ALIAS_W * (min(wt, ALIAS_TOKEN_CAP) if ALIAS_TOKEN_CAP > 0 else wt); hit.append("alias")
+            g = _hitw(t, desc)
+            if g:
+                s += 45 * wt * g; hit.append("desc")
+            g = _hitw(t, tags)
+            if g:
+                s += 62 * wt * g; hit.append("tags")
+            # 整 token 命中 tags：比子串命中强得多，给固定加成
+            if t in tag_toks:
+                s += 80; hit.append("tagtok")
+            g = _hitw(t, heads)
+            if g:
+                s += 25 * wt * g; hit.append("head")
+            g = _hitw(t, exc)
+            if g:
+                s += 8 * wt * g; hit.append("body")
         if len(hit) >= 2:
             s += len(set(hit)) * 12
         if phase_terms:
@@ -234,14 +436,14 @@ def main():
     if not args.fast:
         for i, (s, r, hit) in enumerate(top):
             try:
-                body = card_text(r)
+                body = card_text(r).lower()
             except Exception:
                 continue
             cnt = 0
             for t, w in terms:
-                c = body.lower().count(t)
+                c = _hit_n(t, body, 8)
                 if c:
-                    cnt += min(c, 8) * w * idf.get(t, 1.0)
+                    cnt += c * w * idf.get(t, 1.0)
             if cnt:
                 top[i] = (s + min(25.0, cnt * 0.8), r, hit | {"deep"})
         top.sort(key=lambda x: (-x[0], -(x[1]["use_count"] or 0), x[1]["name"]))
@@ -265,7 +467,7 @@ def main():
     if q and os.environ.get("SKILL_FIND_NOLOG") != "1":
         try:
             import time as _t
-            with open("/root/.hermes/arsenal/query.log", "a", encoding="utf-8") as f:
+            with open(os.environ.get("ARSENAL_LOG") or "/root/.hermes/arsenal/query.log", "a", encoding="utf-8") as f:
                 f.write(json.dumps({"ts": _t.strftime("%Y-%m-%d %H:%M:%S"), "q": q,
                                     "phase": phase, "top": [x["name"] for x in out]},
                                    ensure_ascii=False) + "\n")

@@ -13,8 +13,10 @@ import os, re, json, glob, sqlite3, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KB = os.path.abspath(os.environ.get("ARSENAL_KB") or os.path.dirname(HERE))
-# 本地（Windows）兜底根：%USERPROFILE%\.dsh\tgsec-kb 下的 hermes-skills + cards
-_KBHOME = os.path.join(os.path.expanduser("~"), ".dsh", "tgsec-kb")
+# 服务器兜底根（本机部署版）：只走 skills 根。
+# 2026-12-08：cards/ 111 张已全部物理复制进 skills/（同名同长，原双根会让 dedupe 保留
+# TGSEC 仓库路径，skill_view 读不到只能靠 [ARSENAL FALLBACK] 兜底）。去掉 cards 根即消除该单点。
+_SRV_ALT = ["/root/.hermes/skills"]
 
 def resolve_roots():
     env = os.environ.get("ARSENAL_ROOTS")
@@ -28,9 +30,8 @@ def resolve_roots():
     # （rebuild.log 自 2026-12-05T02:51 起 total=0，闸门 2733 张磁盘卡全部「索引无」）。
     # 未显式给 ARSENAL_ROOTS 时按现存目录兜底，顺序：现行 skills 根 + TGSEC cards 根。
     if not any(os.path.isdir(p) for p in base):
-        alt = [os.path.join(_KBHOME, "hermes-skills"), os.path.join(_KBHOME, "cards")]
-        if any(os.path.isdir(p) for p in alt):
-            return [os.path.abspath(p) for p in alt]
+        if any(os.path.isdir(p) for p in _SRV_ALT):
+            return [os.path.abspath(p) for p in _SRV_ALT]
     return base
 
 ROOTS = resolve_roots()
@@ -218,11 +219,16 @@ def alias_text(meta):
     v = meta.get("aliases")
     if v is None:
         v = meta.get("alias")
+    if v is None:
+        return ""
     if isinstance(v, (list, tuple)):
         return " ".join(str(x).strip() for x in v if str(x).strip())
     if isinstance(v, dict):
         return ""
-    return re.sub(r"\s+", " ", str(v)).strip()
+    s = re.sub(r"\s+", " ", str(v)).strip()
+    # 防御：yaml 里写 aliases: null / 空值时 str(None)="None" 会污染全库（2026-12-08 实测
+    # 每张卡 alias 都成 "none"，查询含 none 时全库 +ALIAS_PW 2000 分，排序完全失效）
+    return "" if s.lower() in ("none", "null", "nil", "~") else s
 
 def is_stub(text):
     return bool(STUB_RE.search("\n".join(text.splitlines()[:8])))
@@ -286,10 +292,20 @@ roots_seen = {}
 # 改 os.walk：点目录照进，但跳过元数据/工具点目录（.git / .curator_backups / .hub / .curator_ledger*）。
 # 非点目录下的遍历结果与原 glob('**/SKILL.md') 逐文件比对完全一致（2581/2581、111/111）。
 DOT_SKIP_RE = re.compile(r"^\.(git|curator_backups|hub)$|^\.curator_ledger")
+# .archive 是归档区（服务器实测 102 张、本地 2 张差异极大）：归档卡自带 aliases，
+# ALIAS_W=88 命中口语别名后直接压过现役卡——实测 selftest「jwt alg none」TOP3 被
+# crypto-web-campaign-patterns / manim-video / smart-contract-onchain-audit 三张归档卡占满，
+# jwt-abuse / jwt-attack 掉出榜外（selftest 29/30）；同名去重里还有 8 例归档卡赢现役卡
+# （airport-panel-pentest / staff-review-xss-arming / sdlc-review / github / docx …）。
+# 默认排除 .archive；ARSENAL_INCLUDE_ARCHIVE=1 可恢复纳入（保留点目录遍历能力）。
+ARCHIVE_SKIP_RE = re.compile(r"^\.archive$")
+INCLUDE_ARCHIVE = os.environ.get("ARSENAL_INCLUDE_ARCHIVE") == "1"
 
 def iter_skill_md(root):
     for dp, dns, fns in os.walk(root):
-        dns[:] = [d for d in dns if not DOT_SKIP_RE.match(d)]
+        dns[:] = [d for d in dns
+                  if not DOT_SKIP_RE.match(d)
+                  and (INCLUDE_ARCHIVE or not ARCHIVE_SKIP_RE.match(d))]
         f = os.path.join(dp, "SKILL.md")
         if "SKILL.md" in fns and os.path.isfile(f):
             yield f

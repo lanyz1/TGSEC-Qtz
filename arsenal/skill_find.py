@@ -137,7 +137,7 @@ def _hit_n(tok, text, cap=8):
     return float(min(n, cap))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DB = os.environ.get("ARSENAL_DB") or os.path.join(HERE, "arsenal.db")
+DB = os.environ.get("ARSENAL_DB") or "/root/.hermes/arsenal/arsenal.db"
 
 # 卡片口语别名（frontmatter 的 aliases）命中权重：name 是 110、desc 是 45，
 # 别名取 name 的 0.8 倍 = 88 —— 介于两者之间：口语整句命中别名时压得住泛卡，
@@ -318,8 +318,10 @@ def main():
     ALIAS_PHRASES = {}
     if ALIAS_MODE != "off":
         for r in rows:
-            a = (r.get("aliases") or "").lower()
-            if a:
+            a = (r.get("aliases") or "").lower().strip()
+            # 防御：builder 旧版把 yaml null 写成字符串 "None"，全库每张卡 alias 都成 "none"，
+            # 查询里只要出现 none → 全库 +ALIAS_PW → 排序退化成按其它分排（2026-12-08 实测）
+            if a and a not in ("none", "null", "nil", "~"):
                 ALIAS_PHRASES[r["id"]] = [x for x in a.split() if x]
 
     def score_row(r, heads="", exc=""):
@@ -327,6 +329,10 @@ def main():
         desc = (r["description"] or "").lower()
         alias = (r.get("aliases") or "").lower()
         tags = (r["tags"] or "").lower()
+        # tags 的人工 token 集：查询词命中整 token（不是子串）是最强信号。
+        # 泛词如「未授权」在几百张 desc 里都出现，score_row 的 desc 通道会把它拉平；
+        # 整 token 命中能把它和「只是正文提过」区分开。
+        tag_toks = set(t for t in re.split(r"[\s,;，；|/]+", tags) if t) if tags else set()
         heads = (heads or "").lower()
         exc = (exc or "").lower()
         s = 0.0
@@ -334,21 +340,25 @@ def main():
         if ql and ql in name:
             s += 300; hit.append("name")
         if ALIAS_MODE in ("phrase", "both") and len(ql) >= 4:
-            n_al = 0
+            best = 0.0
             for a in ALIAS_PHRASES.get(r["id"], ()):
-                if len(a) >= 4 and (a in ql or ql in a):
-                    n_al += 1
-                    if n_al >= 2:
-                        break
-            if n_al:
-                s += ALIAS_PW * n_al; hit.append("alias")
+                # 强命中：整条口语短语出现在查询里。≥6 字符下限把 none/null 这类
+                # 通用词挡在外面 —— 否则「查询里恰好有这个词」就变成全库加分。
+                if len(a) >= 6 and a in ql:
+                    best = 1.0
+                    break
+                # 弱命中：查询是短语的子串，≥10 字符才给，防短词互撞。
+                if len(a) >= 10 and ql in a:
+                    best = max(best, 0.35)
+            if best:
+                s += ALIAS_PW * best; hit.append("alias")
         for t, w in terms:
             if not t:
                 continue
             wt = w * idf.get(t, 1.0)
             g = _hitw(t, name)
             if g:
-                s += 110 * wt * g; hit.append("name")
+                s += 150 * wt * g; hit.append("name")
             if ALIAS_MODE in ("bigram", "both") and _hitw(t, alias) and idf.get(t, 1.0) >= ALIAS_IDF_MIN:
                 s += ALIAS_W * (min(wt, ALIAS_TOKEN_CAP) if ALIAS_TOKEN_CAP > 0 else wt); hit.append("alias")
             g = _hitw(t, desc)
@@ -356,7 +366,10 @@ def main():
                 s += 45 * wt * g; hit.append("desc")
             g = _hitw(t, tags)
             if g:
-                s += 40 * wt * g; hit.append("tags")
+                s += 62 * wt * g; hit.append("tags")
+            # 整 token 命中 tags：比子串命中强得多，给固定加成
+            if t in tag_toks:
+                s += 80; hit.append("tagtok")
             g = _hitw(t, heads)
             if g:
                 s += 25 * wt * g; hit.append("head")
@@ -454,7 +467,7 @@ def main():
     if q and os.environ.get("SKILL_FIND_NOLOG") != "1":
         try:
             import time as _t
-            with open(os.environ.get("ARSENAL_LOG") or os.path.join(HERE, "query.log"), "a", encoding="utf-8") as f:
+            with open(os.environ.get("ARSENAL_LOG") or "/root/.hermes/arsenal/query.log", "a", encoding="utf-8") as f:
                 f.write(json.dumps({"ts": _t.strftime("%Y-%m-%d %H:%M:%S"), "q": q,
                                     "phase": phase, "top": [x["name"] for x in out]},
                                    ensure_ascii=False) + "\n")

@@ -46,12 +46,22 @@ def qdf(t):
     return 10**6  # 索引里没有的词：可能是新模式的好词，优先试
 
 def build_query(r):
-    cand = toks(r["description"] or "") + toks(r["tags"] or "")
-    if not cand:
-        return r["name"].replace("-", " ")
-    # 稀有优先，长词优先；去重保序
-    scored = sorted(set(cand), key=lambda t: (qdf(t), -len(t)))
-    return " ".join(scored[:3])
+    """构造「用户真实会问的话」：
+       ① 卡名拆词（用户常直接说产品/主题名）
+       ② tags 里的中文口语词（用户真正的说法）
+       偏序：中文 tags 优先，其次卡名，最后 description 前 4 个非停用词。
+       旧测法取「description 里最稀有的 3 个词」→ 常拼成不成句的词袋
+       （如 'accepts member any'），不是任何真人会输入的查询，已废弃。
+    """
+    zh = [t for t in toks(r["tags"] or "") if re.search(r"[\u4e00-\u9fff]", t)]
+    name_q = r["name"].replace("-", " ")
+    parts = [name_q]
+    if zh:
+        parts.extend(zh[:2])
+    else:
+        d = [t for t in toks(r["description"] or "") if t not in STOP]
+        parts.extend(d[:4])
+    return " ".join(p for p in parts if p).strip()
 
 def find(q, top=10):
     sys.argv = ["skill_find.py", q, "--fast", "--top", str(top), "--json"]
