@@ -286,10 +286,20 @@ roots_seen = {}
 # 改 os.walk：点目录照进，但跳过元数据/工具点目录（.git / .curator_backups / .hub / .curator_ledger*）。
 # 非点目录下的遍历结果与原 glob('**/SKILL.md') 逐文件比对完全一致（2581/2581、111/111）。
 DOT_SKIP_RE = re.compile(r"^\.(git|curator_backups|hub)$|^\.curator_ledger")
+# .archive 是归档区（服务器实测 102 张、本地 2 张，两份口径差极大）：归档卡自带 aliases，
+# ALIAS_W=88 命中口语别名后直接压过现役卡——实测 selftest「jwt alg none」TOP3 被
+# crypto-web-campaign-patterns / manim-video / smart-contract-onchain-audit 三张归档卡占满，
+# jwt-abuse / jwt-attack 掉出榜外（selftest 29/30）；同名去重里还有 8 例归档卡赢现役卡
+# （airport-panel-pentest / staff-review-xss-arming / sdlc-review / github / docx …）。
+# 默认排除 .archive；ARSENAL_INCLUDE_ARCHIVE=1 可恢复纳入（保留点目录遍历能力）。
+ARCHIVE_SKIP_RE = re.compile(r"^\.archive$")
+INCLUDE_ARCHIVE = os.environ.get("ARSENAL_INCLUDE_ARCHIVE") == "1"
 
 def iter_skill_md(root):
     for dp, dns, fns in os.walk(root):
-        dns[:] = [d for d in dns if not DOT_SKIP_RE.match(d)]
+        dns[:] = [d for d in dns
+                  if not DOT_SKIP_RE.match(d)
+                  and (INCLUDE_ARCHIVE or not ARCHIVE_SKIP_RE.match(d))]
         f = os.path.join(dp, "SKILL.md")
         if "SKILL.md" in fns and os.path.isfile(f):
             yield f
